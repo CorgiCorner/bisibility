@@ -20,7 +20,9 @@
         "subdomainsHelp": "A blog.acme-store.com és a többi aldomain linkjeit is a profilba számítja. Az árat nem befolyásolja.",
         "pricing": "Hogyan működik az árazás?",
         "needTarget": "Először adj meg egy domaint - az ár itt jelenik meg",
-        "provider": "Backlink-forrás"
+        "provider": "Backlink-forrás",
+        "changeTarget": "Cél módosítása",
+        "collapseForm": "Elrejtés"
       },
       "demo": {
         "title": "Backlinks",
@@ -74,7 +76,7 @@
         "freeFilters": "A lekért sorok rendezése és szűrése ingyenes",
         "fetched": "Lekérve {fetched, plural, one {#} other {#}} / {total, plural, one {# link} other {# link}}",
         "coverage": "Lefedettség",
-        "domainAuthority": "Domain-autoritás",
+        "domainAuthority": "Domain Rating",
         "spam": "Spam",
         "links": "Linkek",
         "firstSeen": "Első észlelés",
@@ -97,7 +99,8 @@
         "aggregateWithin": "{label} nézet a lekért sorok között ({fetched, number} / {total, number})",
         "anchor": "Horgonyszöveg",
         "referringDomain": "Hivatkozó domain",
-        "topPage": "Top oldal"
+        "topPage": "Top oldal",
+        "domainRatingAbbr": "DR"
       },
       "filters": {
         "anyTime": "Bármikor",
@@ -111,7 +114,7 @@
         "title": "Szűrők",
         "linkType": "Linktípus",
         "metrics": "Mutatók",
-        "domainAuthority": "Domain-autoritás",
+        "domainAuthority": "Domain Rating",
         "spamScore": "Spam-pontszám",
         "firstSeen": "Első észlelés",
         "textMatch": "Szöveges egyezés",
@@ -151,7 +154,11 @@
         "removeRecent": "{target} eltávolítása a legutóbbi célok közül",
         "historyUnavailable": "Ehhez az eredményhez nincs előzmény. Az összefoglaló és a linkek továbbra is elérhetők.",
         "source": "Forrás: {provider}",
-        "unknownSource": "Ismeretlen forrás"
+        "unknownSource": "Ismeretlen forrás",
+        "costDetails": "Költségrészletek",
+        "hideSummary": "Összegzés elrejtése",
+        "showSummary": "Összegzés megjelenítése",
+        "cacheExpiredHint": "A mentett gyorsítótár lejárt. Ellenőrizd a fenti becsült árat, és indíts új elemzést."
       },
       "summary": {
         "per30Days": "/ 30 nap",
@@ -173,12 +180,13 @@
         "totalsAria": "Backlink-összesítések",
         "backlinks": "Backlinkek",
         "referringDomains": "Hivatkozó domainek",
-        "domainRank": "Domain-rang",
+        "domainRank": "Domain Rating",
         "targetSpam": "Cél spam-pontszáma",
         "dofollowLinks": "Dofollow linkek",
         "referringPages": "Hivatkozó oldalak",
         "brokenBacklinks": "Törött backlinkek",
-        "brokenPages": "Törött oldalak"
+        "brokenPages": "Törött oldalak",
+        "lossSummaryMonths": "hivatkozás {months, plural, one {# hónap} other {# hónap}} alatt – legnagyobb veszteség: {loss, number} ({month})"
       },
       "export": {
         "button": "Exportálás",
@@ -205,6 +213,27 @@
         "costUnknown": "A teljes költség ismeretlen.",
         "knownSummaryCost": "Az összefoglaló ismert költsége: {cost}",
         "previousResult": "Előző sikeres eredmény. A sikertelen elemzés nem írta felül."
+      },
+      "referringDomainsPanel": {
+        "promptDescription": "Showing referring domains grouped from fetched link rows. Load the full referring domains list directly from the index (estimated {count, number} total).",
+        "loadButton": "Load referring domains",
+        "loading": "Loading referring domains...",
+        "loadNext": "Load next 100 domains",
+        "loadingNext": "Loading next 100 domains...",
+        "refresh": "Refresh",
+        "loadFailed": "Referring domains could not be loaded. Try again.",
+        "loadedSummary": "Showing {loaded, number} of {total, number} referring domains",
+        "searchAria": "Filter referring domains",
+        "searchPlaceholder": "Filter domain...",
+        "columns": {
+          "domain": "Referring domain",
+          "rank": "DR",
+          "backlinks": "Backlinks",
+          "dofollow": "Dofollow",
+          "pages": "Ref. pages",
+          "spam": "Spam",
+          "firstSeen": "First seen"
+        }
       }
     }
   }

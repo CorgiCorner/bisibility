@@ -13,6 +13,7 @@ import {
   competitorSavedViewHref,
 } from "@/lib/competitors/saved-view-model";
 import { competitorScopeHref } from "@/lib/competitors/scope-model";
+import type { CompetitorWorkspaceTab } from "@/lib/competitors/workspace-navigation";
 import type { DeleteSavedViewInput } from "@/lib/keywords/saved-view-model";
 import type { ProjectRef } from "@/lib/routing/app-path";
 import type { KeywordPersonalViewContext } from "@/lib/saved-views/keyword-personal-context";
@@ -32,6 +33,7 @@ import { CompetitorPersonalViewControl } from "./CompetitorPersonalViewControl";
 import { SaveCompetitorViewModal } from "./SaveCompetitorViewModal";
 
 type CompetitorSavedViewsControlProps = {
+  activeTab?: CompetitorWorkspaceTab;
   activeViewId: string | null;
   config: CompetitorSavedViewConfig;
   createSavedViewAction?: (input: CreateProjectSavedViewInput) => Promise<SavedViewResource>;
@@ -52,6 +54,7 @@ export function CompetitorSavedViewsControl(props: Readonly<CompetitorSavedViews
   if (props.personalViews)
     return (
       <CompetitorPersonalViewControl
+        activeTab={props.activeTab}
         context={props.personalViews}
         config={props.config}
         activeViewId={props.activeViewId}
@@ -66,6 +69,7 @@ export function CompetitorSavedViewsControl(props: Readonly<CompetitorSavedViews
 }
 
 function SharedCompetitorSavedViewsControl({
+  activeTab,
   activeViewId,
   config,
   createSavedViewAction,
@@ -96,7 +100,7 @@ function SharedCompetitorSavedViewsControl({
         .then(() => {
           showToast(t("viewDeleted"), { severity: "success" });
           if (view.id === activeViewId) {
-            router.push(competitorScopeHref(projectRef, config.scope));
+            router.push(competitorScopeHref(projectRef, config.scope, undefined, activeTab));
           }
           router.refresh();
         })
@@ -137,7 +141,9 @@ function SharedCompetitorSavedViewsControl({
           <MenuItem
             disabled={pending}
             key={view.id}
-            onClick={() => router.push(competitorSavedViewHref(projectRef, view.id, view.config))}
+            onClick={() =>
+              router.push(competitorSavedViewHref(projectRef, view.id, view.config, activeTab))
+            }
           >
             <span className="mr-2 grid w-4 place-items-center">
               {view.id === activeViewId ? <Check size={13} weight="regular" /> : null}
@@ -176,6 +182,7 @@ function SharedCompetitorSavedViewsControl({
       </Menu>
       {saveOpen ? (
         <SaveCompetitorViewModal
+          activeTab={activeTab}
           config={config}
           createSavedViewAction={createSavedViewAction}
           onClose={() => setSaveOpen(false)}

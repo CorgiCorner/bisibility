@@ -2342,6 +2342,21 @@
         "promptSchedules": "การตรวจสอบพรอมต์ต่อสัปดาห์"
       },
       "previewFailed": "แสดงตัวอย่างการเปลี่ยนแปลงนี้ไม่ได้ ลองอีกครั้ง"
+    },
+    "domainContext": {
+      "aria": "โมดูลโดเมน",
+      "domainOverview": "Domain Overview",
+      "backlinks": "Backlinks",
+      "competitors": "คู่แข่ง",
+      "quickPickAria": "ตัวเลือกโดเมนด่วน",
+      "quickPickLabel": "สลับด่วน:",
+      "yourSite": "เว็บไซต์ของคุณ",
+      "moreCompetitors": "+{count, number} เพิ่มเติม",
+      "lessCompetitors": "แสดงน้อยลง",
+      "tracked": "กำลังติดตาม",
+      "trackCompetitor": "ติดตามคู่แข่ง",
+      "tracking": "กำลังเพิ่ม...",
+      "trackError": "ไม่สามารถเพิ่มคู่แข่งได้ รีเฟรชแล้วลองอีกครั้ง"
     }
   }
 }

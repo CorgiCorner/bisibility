@@ -20,7 +20,9 @@
         "subdomainsHelp": "blog.acme-store.com ve diğer alt domain’lere gelen bağlantıları profilin parçası sayar. Fiyat değişmez.",
         "pricing": "Fiyat nasıl hesaplanır?",
         "needTarget": "Önce bir domain girin - fiyat burada görünür",
-        "provider": "Backlink kaynağı"
+        "provider": "Backlink kaynağı",
+        "changeTarget": "Hedefi değiştir",
+        "collapseForm": "Gizle"
       },
       "demo": {
         "title": "Backlinks",
@@ -74,7 +76,7 @@
         "freeFilters": "Alınan satırları sıralamak ve filtrelemek ücretsizdir",
         "fetched": "{fetched, plural, one {#} other {#}} / {total, plural, one {# bağlantı} other {# bağlantı}} alındı",
         "coverage": "Kapsam",
-        "domainAuthority": "Domain otoritesi",
+        "domainAuthority": "Domain Rating",
         "spam": "Spam",
         "links": "Bağlantılar",
         "firstSeen": "İlk görülme",
@@ -97,7 +99,8 @@
         "aggregateWithin": "Alınan satırlarda {label} görünümü ({fetched, number} / {total, number})",
         "anchor": "Bağlantı metni",
         "referringDomain": "Yönlendiren domain",
-        "topPage": "En iyi sayfa"
+        "topPage": "En iyi sayfa",
+        "domainRatingAbbr": "DR"
       },
       "filters": {
         "anyTime": "Tüm zamanlar",
@@ -111,7 +114,7 @@
         "title": "Filtreler",
         "linkType": "Bağlantı türü",
         "metrics": "Metrikler",
-        "domainAuthority": "Domain otoritesi",
+        "domainAuthority": "Domain Rating",
         "spamScore": "Spam puanı",
         "firstSeen": "İlk görülme",
         "textMatch": "Metin eşleşmesi",
@@ -151,7 +154,11 @@
         "removeRecent": "Son hedeflerden {target} hedefini kaldır",
         "historyUnavailable": "Bu sonuç için geçmiş kullanılamıyor. Özet ve bağlantılar kullanılabilir.",
         "source": "Kaynak: {provider}",
-        "unknownSource": "Bilinmeyen kaynak"
+        "unknownSource": "Bilinmeyen kaynak",
+        "costDetails": "Maliyet ayrıntıları",
+        "hideSummary": "Özeti gizle",
+        "showSummary": "Özeti göster",
+        "cacheExpiredHint": "Kaydedilen önbelleğin süresi doldu. Yukarıdaki tahmini fiyatı kontrol edip yeni bir analiz başlatın."
       },
       "summary": {
         "per30Days": "/ 30 gün",
@@ -173,12 +180,13 @@
         "totalsAria": "Backlink toplamları",
         "backlinks": "Backlink’ler",
         "referringDomains": "Yönlendiren domain’ler",
-        "domainRank": "Domain sırası",
+        "domainRank": "Domain Rating",
         "targetSpam": "Hedef spam puanı",
         "dofollowLinks": "Dofollow bağlantılar",
         "referringPages": "Yönlendiren sayfalar",
         "brokenBacklinks": "Kırık backlink’ler",
-        "brokenPages": "Kırık sayfalar"
+        "brokenPages": "Kırık sayfalar",
+        "lossSummaryMonths": "{months, plural, one {# ayda} other {# ayda}} bağlantı - en büyük kayıp: {loss, number} ({month})"
       },
       "export": {
         "button": "Dışa aktar",
@@ -205,6 +213,27 @@
         "costUnknown": "Toplam maliyet bilinmiyor.",
         "knownSummaryCost": "Bilinen özet maliyeti: {cost}",
         "previousResult": "Önceki başarılı sonuç korundu. Başarısız analiz üzerine yazılmadı."
+      },
+      "referringDomainsPanel": {
+        "promptDescription": "Showing referring domains grouped from fetched link rows. Load the full referring domains list directly from the index (estimated {count, number} total).",
+        "loadButton": "Load referring domains",
+        "loading": "Loading referring domains...",
+        "loadNext": "Load next 100 domains",
+        "loadingNext": "Loading next 100 domains...",
+        "refresh": "Refresh",
+        "loadFailed": "Referring domains could not be loaded. Try again.",
+        "loadedSummary": "Showing {loaded, number} of {total, number} referring domains",
+        "searchAria": "Filter referring domains",
+        "searchPlaceholder": "Filter domain...",
+        "columns": {
+          "domain": "Referring domain",
+          "rank": "DR",
+          "backlinks": "Backlinks",
+          "dofollow": "Dofollow",
+          "pages": "Ref. pages",
+          "spam": "Spam",
+          "firstSeen": "First seen"
+        }
       }
     }
   }

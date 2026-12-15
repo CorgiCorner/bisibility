@@ -1,36 +1,43 @@
 ---
-title: "Manage teams and roles"
-description: "Invite teammates, assign roles, transfer ownership, and recover from invitation problems."
+title: "Teams and roles"
+description: "Invite members to a project, choose their roles, and transfer ownership."
 ---
 
-Open **Settings → Team** to manage project membership.
+Each project has its own team. Open **Settings > Team** to manage members and invitations.
 
-| UI role | Stored role | Main access |
+## Roles
+
+| Role | Stored as | What you can do |
 | - | - | - |
-| Owner | `owner` | All access, billing, project deletion, and ownership transfer. |
-| Admin | `admin` | Providers, API keys, team management, keywords, alerts, and exports. |
-| Editor | `member` | Keywords, alerts, dashboards, and exports. |
-| Viewer | `viewer` | Read-only dashboards and exports. |
+| **Owner** | `owner` | Manage everything, including billing, project deletion, and ownership transfers. |
+| **Admin** | `admin` | Manage settings, members, providers, API keys, and deletions. |
+| **Editor** | `member` | Manage keywords, tags, alert rules, and views. |
+| **Viewer** | `viewer` | Read dashboards, exports, and reports. |
+| **Viewer / audit** | `auditor` | Do everything a Viewer can do and read the audit log. You cannot assign this role in **Team**. |
 
-The owner is unique. Only the owner can promote or demote the admin tier and
-transfer ownership. The application also prevents removing or demoting the last
-remaining owner/admin manager.
+A project has exactly one Owner. Only the Owner can appoint or remove Admins and
+transfer ownership. bisibility never lets you remove or demote the last member who
+can manage the team.
 
-## Invite a teammate
+## Invite a member
 
-1. Select **Invite member**, enter the teammate's email, and choose a role.
-2. Send the invitation or copy the generated link.
-3. The recipient signs in using exactly the invited email and accepts the link.
+1. Select **Invite member**.
+2. Enter the email address and choose a role.
+3. Select **Send invite**. To share the link yourself, select **Copy invite link** on the
+   confirmation screen.
 
-Invitations expire after seven days. Resending replaces the token and restarts
-the expiry period; revoking deletes the pending invite. A token is stored only as
-a hash.
+The invited person signs in with that exact email address and opens the link. Invitations
+expire after seven days. Resending creates a new link and restarts the seven days; revoking
+deletes the invitation.
 
-Production invitation delivery requires a configured
-[email provider](/self-hosting/email) with a verified sender. Without one,
-non-production environments log the invite link for local testing.
-Set `SITE_URL` or `BETTER_AUTH_URL` correctly so generated links use the public
-origin.
+A self-hosted instance needs a configured email provider before it can create
+invitations. See [Email delivery](/self-hosting/email).
 
-All invitation, role, removal, and ownership changes are written to the audit
-log. API inventory is under [Team](/api/team).
+## Change a role or transfer ownership
+
+Open the member's menu and choose **Change role** or **Transfer ownership**. Every invite,
+role change, removal, and ownership transfer is recorded in the [Audit log](/audit-log).
+
+## Next step
+
+Automate member management with the [Team](/api/team) API.

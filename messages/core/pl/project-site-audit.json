@@ -164,6 +164,20 @@
       "observed": "Co znaleziono",
       "whatToCheck": "Co sprawdzić",
       "openSource": "Otwórz stronę źródłową",
+      "openInPages": "Otwórz w Stronach",
+      "searchPlaceholder": "Filtruj problemy lub adresy URL…",
+      "urlSearchPlaceholder": "Filtruj adresy URL…",
+      "noMatchingIssues": "Brak problemów pasujących do filtra.",
+      "noMatchingUrls": "Brak adresów pasujących do wyszukiwania.",
+      "onlyWithIssues": "Tylko z problemami ({count, number})",
+      "allPages": "Wszystkie URL-e ({count, number})",
+      "severityFilter": {
+        "ariaLabel": "Filtruj problemy według ważności",
+        "all": "Wszystkie ({count, number})",
+        "error": "Błędy ({count, number})",
+        "warning": "Ostrzeżenia ({count, number})",
+        "info": "Info ({count, number})"
+      },
       "rules": {
         "http_5xx": "Strony zwracające 5xx",
         "http_404": "Strony zwracające 404",
@@ -236,7 +250,18 @@
       "healthScore": "Zdrowie strony",
       "crawledPages": "Przeskanowane strony",
       "errors": "Błędy",
-      "warnings": "Ostrzeżenia"
+      "warnings": "Ostrzeżenia",
+      "partial": "Częściowy"
+    },
+    "config": {
+      "pageLimit": "{count, plural, one {Limit: # strona} few {Limit: # strony} many {Limit: # stron} other {Limit: # stron}}",
+      "schedule": "Harmonogram: {cadence}",
+      "cadences": {
+        "off": "Wyłączone",
+        "daily": "Codziennie",
+        "weekly": "Co tydzień",
+        "monthly": "Co miesiąc"
+      }
     }
   }
 }

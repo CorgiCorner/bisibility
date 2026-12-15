@@ -1,6 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { checkLegacyUpgradeContract, LEGACY_UPGRADE_PAGE } from "./legacy-upgrade-contract.mjs";
 import { checkSecurityContract } from "./doc-content-security.mjs";
 import {
   checkTroubleshootingContract,
@@ -19,12 +18,10 @@ export function checkSelfHostingContract(root, docsRoot) {
     "self-hosting.mdx",
     "self-hosting/docker.mdx",
     "self-hosting/upgrades.mdx",
-    LEGACY_UPGRADE_PAGE,
     "self-hosting/railway.mdx",
     "self-hosting/temporal.mdx",
     "self-hosting/configuration.mdx",
     "self-hosting/google-oauth.mdx",
-    "self-hosting/legacy-upgrades.mdx",
     "self-hosting/email.mdx",
     "self-hosting/security.mdx",
     "self-hosting/backup-restore.mdx",
@@ -87,7 +84,6 @@ export function checkSelfHostingContract(root, docsRoot) {
     }
   }
 
-  failures.push(...checkLegacyUpgradeContract(selfHostingPages));
   failures.push(...checkSecurityContract(selfHostingPages, docsRoot));
 
   const selfHostingConfiguration = selfHostingPages.get("self-hosting/configuration.mdx") ?? "";
@@ -137,9 +133,8 @@ export function checkSelfHostingContract(root, docsRoot) {
   }
 
   failures.push(...checkUpgradesContract(selfHostingPages));
-  failures.push(...checkGuideHandoff(docsRoot));
   failures.push(...checkTroubleshootingContract(docsRoot));
-  failures.push(...checkTroubleshootingHandoffs(selfHostingPages, docsRoot));
+  failures.push(...checkTroubleshootingHandoffs(selfHostingPages));
   failures.push(...runTroubleshootingNegativeProof(docsRoot));
   failures.push(...checkOperationsContract(docsRoot));
   failures.push(...runOperationsNegativeProof(docsRoot));
@@ -157,7 +152,6 @@ const UPGRADE_HEADINGS = [
   "### Validate readiness",
   "### Failure paths",
   "### Restore from backup",
-  "### Legacy upgrades",
 ];
 
 function checkUpgradesContract(selfHostingPages) {
@@ -165,13 +159,6 @@ function checkUpgradesContract(selfHostingPages) {
   const upgrades = selfHostingPages.get("self-hosting/upgrades.mdx") ?? "";
   if (!upgrades) {
     failures.push("self-hosting/upgrades.mdx is missing.");
-    return failures;
-  }
-
-  const legacyMarker = '<span id="upgrade-from-v010-to-v020"></span>';
-  const legacyIndex = upgrades.indexOf(legacyMarker);
-  if (legacyIndex === -1) {
-    failures.push("self-hosting/upgrades.mdx is missing the legacy upgrade marker.");
     return failures;
   }
 
@@ -187,9 +174,6 @@ function checkUpgradesContract(selfHostingPages) {
       continue;
     }
     const idx = upgrades.indexOf(heading);
-    if (idx > legacyIndex) {
-      failures.push(`self-hosting/upgrades.mdx heading ${heading} appears after the legacy section.`);
-    }
     if (idx < lastIndex) {
       failures.push(`self-hosting/upgrades.mdx heading ${heading} is out of order.`);
     }
@@ -206,7 +190,6 @@ function checkUpgradesContract(selfHostingPages) {
     "prisma migrate deploy",
     "db-migrations",
     "does not perform automatic rollback",
-    "(/self-hosting/legacy-upgrades/v0-1-to-v0-2)",
     "GET /api/v1/health",
     "services.migrations",
     "INTERNAL_PROBE_TOKEN",
@@ -247,49 +230,6 @@ function checkUpgradesContract(selfHostingPages) {
     failures.push(
       "self-hosting/upgrades.mdx must layer compose.yaml before the worker and Temporal overlays.",
     );
-  }
-
-  return failures;
-}
-
-function checkGuideHandoff(docsRoot) {
-  const failures = [];
-  const guidePath = join(docsRoot, "guides/operations.mdx");
-  if (!existsSync(guidePath)) {
-    failures.push("guides/operations.mdx is missing.");
-    return failures;
-  }
-  const guide = readFileSync(guidePath, "utf8");
-
-  for (const term of [
-    "[Self-hosted upgrades](/self-hosting/upgrades)",
-    "[Backup and restore](/self-hosting/backup-restore)",
-  ]) {
-    if (!guide.includes(term)) {
-      failures.push(`guides/operations.mdx must link to the canonical page: ${term}`);
-    }
-  }
-
-  for (const forbidden of [
-    "./upgrade.sh --version",
-    "prisma migrate deploy",
-    "pg_restore",
-    "npm run db:backfill:competitor-organics",
-  ]) {
-    if (guide.includes(forbidden)) {
-      failures.push(`guides/operations.mdx must not contain upgrade implementation: ${forbidden}`);
-    }
-  }
-
-  for (const heading of [
-    "## What to back up",
-    "## Upgrade Docker Compose",
-    "## Keep web and worker on the same version",
-    "## Verify and roll back",
-  ]) {
-    if (!guide.includes(heading)) {
-      failures.push(`guides/operations.mdx is missing stable heading: ${heading}`);
-    }
   }
 
   return failures;

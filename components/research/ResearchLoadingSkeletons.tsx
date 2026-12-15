@@ -1,5 +1,6 @@
 "use client";
 import { PageContent } from "@/components/shell/PageContent";
+import { LoadingStatus } from "@/components/ui/LoadingStatus";
 import { pricingTriggerClassName } from "@/components/ui/PricingPopover";
 import { tableHeaderBorderClassName } from "@/components/ui/table-header-styles";
 import { cn } from "@/lib/ui/cn";
@@ -8,7 +9,9 @@ import { useTranslations } from "next-intl";
 import { ResearchIdleLoading } from "./ResearchIdleLoading";
 
 function Bar({ className }: Readonly<{ className?: string }>) {
-  return <div className={cn("animate-pulse rounded-control bg-bg-sunken", className)} />;
+  return (
+    <div className={cn("motion-safe:animate-pulse rounded-control bg-bg-sunken", className)} />
+  );
 }
 
 const tableHeaderKeys = [
@@ -87,7 +90,7 @@ function ResultsTableLoading() {
           </div>
           {tableRowKeys.map((key, rowIndex) => (
             <div className={cn(tableGrid, "h-[54px] border-b border-border px-2")} key={key}>
-              <Bar className="size-4 rounded" />
+              <Bar className="size-4 rounded-control" />
               <Bar className={cn("h-3.5", rowIndex % 2 === 0 ? "w-[72%]" : "w-[58%]")} />
               <Bar className="h-3 w-12" />
               <Bar className="h-6 w-[74px]" />
@@ -128,22 +131,32 @@ function ResultsDetailLoading() {
 
 export function ResearchResultsLoading({ ariaLabel }: Readonly<{ ariaLabel: string }>) {
   return (
-    <div
-      aria-label={ariaLabel}
-      aria-busy="true"
-      className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1.65fr)_minmax(300px,1fr)]"
-    >
-      <ResultsTableLoading />
-      <ResultsDetailLoading />
+    <div className="min-w-0">
+      <LoadingStatus text={ariaLabel} />
+      <section
+        aria-label={ariaLabel}
+        aria-busy="true"
+        className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1.65fr)_minmax(300px,1fr)]"
+      >
+        <div aria-hidden="true" className="contents" inert>
+          <ResultsTableLoading />
+          <ResultsDetailLoading />
+        </div>
+      </section>
     </div>
   );
 }
 
 export function ResearchPageLoading({ variant }: Readonly<{ variant?: "analytics" | "section" }>) {
   return (
-    <PageContent variant={variant} aria-hidden className="grid gap-4">
-      <SearchCardLoading />
-      <IdleStateLoading />
+    <PageContent variant={variant}>
+      <LoadingStatus />
+      <div aria-busy="true" className="min-w-0">
+        <div aria-hidden="true" className="grid gap-4" inert>
+          <SearchCardLoading />
+          <IdleStateLoading />
+        </div>
+      </div>
     </PageContent>
   );
 }

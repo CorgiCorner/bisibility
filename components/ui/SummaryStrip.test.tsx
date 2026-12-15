@@ -21,6 +21,6 @@ describe("SummaryStrip", () => {
 
     rerender(<SummaryStrip loading />);
     const skeleton = container.firstChild as HTMLElement;
-    expect(skeleton).toHaveClass("h-8.5", "w-full", "animate-pulse", "motion-reduce:animate-none");
+    expect(skeleton).toHaveClass("h-8.5", "w-full", "motion-safe:animate-pulse");
   });
 });

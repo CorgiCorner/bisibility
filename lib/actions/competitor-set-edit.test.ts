@@ -1,3 +1,8 @@
+import { registerCompetitorAuditDeclarations } from "@/lib/auth/audit-field-declarations-competitors";
+import {
+  type AuditPayloadPolicy,
+  sanitizeDeclaredAuditPayload,
+} from "@/lib/auth/audit-payload-policy";
 import { Prisma } from "@/lib/generated/prisma/client";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { updateCompetitorDetails } from "./competitor-set-edit";
@@ -7,12 +12,19 @@ const competitorId = "cmp_aaaaaaaaaaaaaaaaaaaaaaaa";
 const before = {
   aliases: ["Old brand"],
   domain: "old.example.com",
+  excludedNames: [] as string[],
   id: "competitor_db",
+  label: "Old label",
   publicId: competitorId,
   source: "suggested",
 };
 const mocks = vi.hoisted(() => {
-  const tx = { competitor: { findFirst: vi.fn(), update: vi.fn() } };
+  const tx = {
+    $executeRaw: vi.fn(),
+    $queryRaw: vi.fn(),
+    alertRule: { findMany: vi.fn(), updateMany: vi.fn() },
+    competitor: { findFirst: vi.fn(), update: vi.fn() },
+  };
   return {
     tx,
     transaction: vi.fn(),
@@ -20,6 +32,7 @@ const mocks = vi.hoisted(() => {
     scope: vi.fn(),
     audit: vi.fn(),
     revalidate: vi.fn(),
+    revalidateAlerts: vi.fn(),
   };
 });
 vi.mock("@/lib/db/prisma", () => ({ prisma: { $transaction: mocks.transaction } }));
@@ -29,6 +42,7 @@ vi.mock("./_shared", () => ({
   requireProjectScope: mocks.scope,
   parseActionInput: (schema: { parse: (value: unknown) => unknown }, input: unknown) =>
     schema.parse(input),
+  revalidateAlertViews: mocks.revalidateAlerts,
   revalidateCompetitorViews: mocks.revalidate,
 }));
 
@@ -38,7 +52,10 @@ describe("updateCompetitorDetails", () => {
     mocks.actor.mockResolvedValue({ id: "actor_1" });
     mocks.scope.mockResolvedValue({ id: "project_db", publicId: projectId });
     mocks.transaction.mockImplementation((callback) => callback(mocks.tx));
+    mocks.tx.$executeRaw.mockResolvedValue(0);
+    mocks.tx.$queryRaw.mockResolvedValue([{ id: "competitor_db" }]);
     mocks.tx.competitor.findFirst.mockResolvedValue(before);
+    mocks.tx.alertRule.findMany.mockResolvedValue([]);
     mocks.tx.competitor.update.mockImplementation(({ data }) =>
       Promise.resolve({ ...before, ...data }),
     );
@@ -68,10 +85,20 @@ describe("updateCompetitorDetails", () => {
         },
       }),
     );
+    expect(mocks.tx.alertRule.findMany).toHaveBeenCalledWith({
+      select: { competitorDomain: true, id: true, publicId: true },
+      where: {
+        competitorDomain: { not: null },
+        conditionType: "competitor_overtake",
+        projectId: "project_db",
+      },
+    });
+    expect(mocks.tx.alertRule.updateMany).not.toHaveBeenCalled();
     expect(result).toEqual({
       id: competitorId,
       aliases: ["New brand"],
       domain: "docs.example.com",
+      excludedNames: [],
       source: "manual",
     });
     expect(mocks.audit).toHaveBeenCalledWith(
@@ -82,6 +109,7 @@ describe("updateCompetitorDetails", () => {
         before: {
           aliases: ["Old brand"],
           domain: "old.example.com",
+          excludedNames: [],
           id: competitorId,
           source: "suggested",
         },
@@ -97,6 +125,7 @@ describe("updateCompetitorDetails", () => {
     expect(mocks.tx.competitor.update).toHaveBeenCalledWith(
       expect.objectContaining({ data: { domain: before.domain, aliases: [] } }),
     );
+    expect(mocks.tx.alertRule.updateMany).not.toHaveBeenCalled();
   });
 
   it("rejects invalid domains and duplicate aliases before authorization or writes", async () => {
@@ -134,5 +163,130 @@ describe("updateCompetitorDetails", () => {
     ).rejects.toThrow("This domain is already in your competitors.");
     expect(mocks.audit).not.toHaveBeenCalled();
     expect(mocks.revalidate).not.toHaveBeenCalled();
+  });
+
+  it("rejects updating a competitor to the project's own normalized domain", async () => {
+    mocks.scope.mockResolvedValueOnce({
+      domain: "https://www.acme.com",
+      id: "project_db",
+      publicId: projectId,
+    });
+    await expect(
+      updateCompetitorDetails({ projectId, competitorId, domain: "acme.com", aliases: [] }),
+    ).rejects.toThrow(/own domain/i);
+    expect(mocks.transaction).not.toHaveBeenCalled();
+  });
+
+  it("persists excludedNames and rejects overlap with aliases", async () => {
+    await updateCompetitorDetails({
+      projectId,
+      competitorId,
+      domain: before.domain,
+      aliases: ["Alpha"],
+      excludedNames: ["Beta"],
+    });
+    expect(mocks.tx.competitor.update).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: { aliases: ["Alpha"], domain: before.domain, excludedNames: ["Beta"] },
+      }),
+    );
+    await expect(
+      updateCompetitorDetails({
+        projectId,
+        competitorId,
+        domain: before.domain,
+        aliases: ["Alpha"],
+        excludedNames: ["alpha"],
+      }),
+    ).rejects.toThrow();
+  });
+
+  it("rejects excluding the competitor label or domain and catches rename conflicts with stored exclusions", async () => {
+    await expect(
+      updateCompetitorDetails({
+        projectId,
+        competitorId,
+        domain: before.domain,
+        aliases: [],
+        excludedNames: ["OLD.example.com"],
+      }),
+    ).rejects.toThrow(/cannot be excluded/);
+    await expect(
+      updateCompetitorDetails({
+        projectId,
+        competitorId,
+        domain: before.domain,
+        aliases: [],
+        excludedNames: ["old label"],
+      }),
+    ).rejects.toThrow(/cannot be excluded/);
+    mocks.tx.competitor.findFirst.mockResolvedValueOnce({
+      ...before,
+      excludedNames: ["renamed.example.com"],
+    });
+    await expect(
+      updateCompetitorDetails({
+        projectId,
+        competitorId,
+        domain: "renamed.example.com",
+        aliases: [],
+      }),
+    ).rejects.toThrow(/cannot be excluded/);
+  });
+
+  it("locks the row, backfills legacy alert payloads, migrates noncanonical overtake alerts on domain rename, audits IDs, and revalidates alerts", async () => {
+    const ops: string[] = [];
+    mocks.tx.$executeRaw.mockImplementation(async () => {
+      ops.push("backfill");
+      return 2;
+    });
+    mocks.tx.alertRule.updateMany.mockImplementation(async () => {
+      ops.push("updateMany");
+      return { count: 2 };
+    });
+    mocks.tx.alertRule.findMany.mockResolvedValueOnce([
+      { competitorDomain: "https://www.OLD.example.com/pricing", id: "r_1", publicId: "alr_1" },
+      { competitorDomain: "old.example.com.", id: "r_2", publicId: "alr_2" },
+      { competitorDomain: "*", id: "r_star", publicId: "alr_star" },
+      { competitorDomain: "other.example.com", id: "r_other", publicId: "alr_other" },
+    ]);
+    await updateCompetitorDetails({
+      projectId,
+      competitorId,
+      domain: "docs.example.com",
+      aliases: ["New brand"],
+    });
+    expect(mocks.tx.$queryRaw).toHaveBeenCalledTimes(2);
+    expect(mocks.tx.$executeRaw).toHaveBeenCalledOnce();
+    const sqlArg = mocks.tx.$executeRaw.mock.calls[0]?.[0];
+    expect(sqlArg.values).toEqual(["old.example.com", "old.example.com", "r_1", "r_2"]);
+    expect(ops).toEqual(["backfill", "updateMany"]);
+    expect(mocks.tx.alertRule.updateMany).toHaveBeenCalledWith({
+      data: { competitorDomain: "docs.example.com" },
+      where: {
+        conditionType: "competitor_overtake",
+        id: { in: ["r_1", "r_2"] },
+        projectId: "project_db",
+      },
+    });
+    expect(mocks.audit).toHaveBeenCalledWith(
+      expect.objectContaining({
+        after: expect.objectContaining({ migratedAlertRuleIds: ["alr_1", "alr_2"] }),
+      }),
+      mocks.tx,
+    );
+    const policies = new Map<string, AuditPayloadPolicy>();
+    registerCompetitorAuditDeclarations((actions, policy) => {
+      if (!policy) return;
+      for (const action of actions) policies.set(action, policy);
+    });
+    const auditCall = mocks.audit.mock.calls[0]?.[0];
+    expect(
+      sanitizeDeclaredAuditPayload(
+        auditCall.after,
+        policies.get("competitor.details.update")?.after,
+      ),
+    ).toMatchObject({ migratedAlertRuleIds: ["alr_1", "alr_2"] });
+    expect(mocks.revalidateAlerts).toHaveBeenCalledOnce();
   });
 });

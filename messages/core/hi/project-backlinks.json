@@ -20,7 +20,9 @@
         "subdomainsHelp": "blog.acme-store.com और अन्य सबडोमेन के लिंक को प्रोफ़ाइल का हिस्सा गिनता है। कीमत नहीं बदलती।",
         "pricing": "इसकी कीमत कैसे तय होती है?",
         "needTarget": "पहले डोमेन दर्ज करें - कीमत यहां दिखेगी",
-        "provider": "बैकलिंक स्रोत"
+        "provider": "बैकलिंक स्रोत",
+        "changeTarget": "लक्ष्य बदलें",
+        "collapseForm": "छिपाएं"
       },
       "demo": {
         "title": "Backlinks",
@@ -74,7 +76,7 @@
         "freeFilters": "प्राप्त पंक्तियों को छांटना और फ़िल्टर करना मुफ़्त है",
         "fetched": "{total, plural, one {# लिंक} other {# लिंक}} में से {fetched, plural, one {# प्राप्त हुआ} other {# प्राप्त हुए}}",
         "coverage": "कवरेज",
-        "domainAuthority": "डोमेन अथॉरिटी",
+        "domainAuthority": "Domain Rating",
         "spam": "स्पैम",
         "links": "लिंक",
         "firstSeen": "पहली बार दिखा",
@@ -97,7 +99,8 @@
         "aggregateWithin": "प्राप्त पंक्तियों में {label} व्यू ({total, number} में से {fetched, number})",
         "anchor": "एंकर",
         "referringDomain": "रेफ़रिंग डोमेन",
-        "topPage": "शीर्ष पेज"
+        "topPage": "शीर्ष पेज",
+        "domainRatingAbbr": "DR"
       },
       "filters": {
         "anyTime": "कोई भी समय",
@@ -111,7 +114,7 @@
         "title": "फ़िल्टर",
         "linkType": "लिंक प्रकार",
         "metrics": "मेट्रिक्स",
-        "domainAuthority": "डोमेन अथॉरिटी",
+        "domainAuthority": "Domain Rating",
         "spamScore": "स्पैम स्कोर",
         "firstSeen": "पहली बार दिखा",
         "textMatch": "टेक्स्ट मैच",
@@ -151,7 +154,11 @@
         "removeRecent": "{target} को हाल के टारगेट से हटाएं",
         "historyUnavailable": "इस नतीजे के लिए इतिहास उपलब्ध नहीं है। सारांश और लिंक अब भी उपलब्ध हैं।",
         "source": "स्रोत: {provider}",
-        "unknownSource": "अज्ञात स्रोत"
+        "unknownSource": "अज्ञात स्रोत",
+        "costDetails": "लागत विवरण",
+        "hideSummary": "सारांश छिपाएँ",
+        "showSummary": "सारांश दिखाएँ",
+        "cacheExpiredHint": "सहेजा गया कैश समाप्त हो गया है। ऊपर अनुमानित कीमत देखें और नया विश्लेषण चलाएँ।"
       },
       "summary": {
         "per30Days": "/ 30 दिन",
@@ -173,12 +180,13 @@
         "totalsAria": "कुल बैकलिंक",
         "backlinks": "बैकलिंक",
         "referringDomains": "रेफ़रिंग डोमेन",
-        "domainRank": "डोमेन रैंक",
+        "domainRank": "Domain Rating",
         "targetSpam": "टारगेट स्पैम स्कोर",
         "dofollowLinks": "Dofollow लिंक",
         "referringPages": "रेफ़रिंग पेज",
         "brokenBacklinks": "टूटे हुए बैकलिंक",
-        "brokenPages": "टूटे हुए पेज"
+        "brokenPages": "टूटे हुए पेज",
+        "lossSummaryMonths": "{months, plural, one {# महीने} other {# महीनों}} में लिंक - सबसे बड़ा नुकसान: {loss, number} ({month})"
       },
       "export": {
         "button": "एक्सपोर्ट करें",
@@ -205,6 +213,27 @@
         "costUnknown": "कुल लागत अज्ञात है।",
         "knownSummaryCost": "ज्ञात सारांश लागत: {cost}",
         "previousResult": "पिछला सफल नतीजा। विफल विश्लेषण ने उसे नहीं बदला।"
+      },
+      "referringDomainsPanel": {
+        "promptDescription": "Showing referring domains grouped from fetched link rows. Load the full referring domains list directly from the index (estimated {count, number} total).",
+        "loadButton": "Load referring domains",
+        "loading": "Loading referring domains...",
+        "loadNext": "Load next 100 domains",
+        "loadingNext": "Loading next 100 domains...",
+        "refresh": "Refresh",
+        "loadFailed": "Referring domains could not be loaded. Try again.",
+        "loadedSummary": "Showing {loaded, number} of {total, number} referring domains",
+        "searchAria": "Filter referring domains",
+        "searchPlaceholder": "Filter domain...",
+        "columns": {
+          "domain": "Referring domain",
+          "rank": "DR",
+          "backlinks": "Backlinks",
+          "dofollow": "Dofollow",
+          "pages": "Ref. pages",
+          "spam": "Spam",
+          "firstSeen": "First seen"
+        }
       }
     }
   }

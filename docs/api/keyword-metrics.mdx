@@ -1,12 +1,11 @@
 ---
 title: "Keyword metrics"
-description: "Hydrate nullable DataForSEO Labs metrics for up to 700 keywords with per-keyword caching."
+description: "Get volume, CPC, difficulty, and intent for up to 700 keywords."
 ---
 
-`max_cost_cents=0` returns cached metrics only, for free. If any requested keyword
-is missing from cache, the request returns `cost_limit_exceeded` with
-`estimated_cost_cents` before provider calls, holds or attempts.
-
+Keyword metrics fills in search data for a list of keywords you already have.
+Cached keywords are free. Only cache misses incur charges through your
+project's DataForSEO provider connection.
 
 ## Get keyword metrics
 
@@ -17,39 +16,39 @@ Content-Type: application/json
 
 {
   "keywords": ["rank tracker", "seo api"],
-  "include_clickstream": false,
-  "fresh": false,
-  "estimate_only": false,
-  "max_cost_cents": 5
+  "estimate_only": true
 }
 ```
 
-POST is used only to accommodate up to 700 keyword strings in the request body.
-The operation has GET-like semantics, mutates no bisibility resource, and does
-not require an Idempotency-Key. It is a paid BYO-key DataForSEO Labs lookup on
-cache misses. Endpoints that can spend provider budget require write scope.
-The MCP tool is `get_keyword_metrics`. See [Paid MCP tools](/agents/paid-tools).
+The request uses `POST` only so the body can hold up to 700 keywords. It changes
+nothing in bisibility and needs no `Idempotency-Key`.
 
-Each normalized keyword has its own 12-hour cache entry. A request reads cached
-metrics first and sends only misses to the provider. The envelope reports
-`cached_count`, `fetched_count`, and the provider-reported `cost_cents` for the
-keywords fetched by this request. `fresh=true` bypasses reads and refreshes all
-entries. `include_clickstream=true` requests clickstream-refined volumes and
-doubles the provider price. Current estimates come from bisibility's maintained
-provider rates table.
+1. Send `estimate_only: true` first. The free estimate returns no rows and
+   reports `cached_count`, `fetched_count_estimate`, and `estimated_cost_cents`.
+2. Send the same keywords with `max_cost_cents` set to the amount you accept. A
+   higher estimate returns `cost_limit_exceeded` before any provider call.
+   `max_cost_cents: 0` returns cached metrics only.
 
-Use `estimate_only: true` for a free, cache-aware dry run. It returns no rows,
-sets `estimate: true`, and reports `cached_count`, `fetched_count_estimate`, and
-`estimated_cost_cents` without calling the provider, consuming budget, or
-writing the cost ledger. `max_cost_cents` rejects the lookup with stable code
-`cost_limit_exceeded` before the paid call when the estimate is too high.
-Estimates come from the maintained rates table, and actual provider cost can
-differ slightly. The monthly provider budget remains the hard stop.
+Every request needs the `write` scope, including estimates and cache-only requests.
+AI agents using the MCP server call `get_keyword_metrics`
+(see [Paid MCP tools](/agents/paid-tools)).
 
-Search volume, monthly trend, CPC cents, competition, difficulty, and intent are
-nullable. Ads-only markets can return volume and CPC without difficulty or
-intent. Unsupported locations, exhausted budgets, provider throttling,
-reauthorization, and missing eligible sources use the standard problem response.
+## Caching and cost
+
+Each keyword has its own 12-hour cache entry. The response reports
+`cached_count`, `fetched_count`, and `cost_cents` for the keywords fetched by
+this request. `fresh: true` refreshes every keyword. `include_clickstream: true`
+requests clickstream-refined volumes and doubles the provider price. Estimates
+can differ slightly from the actual provider cost; the monthly provider budget
+is the hard stop.
+
+## Read the result
+
+Search volume, monthly trend, CPC in cents, competition, difficulty, and intent
+are all nullable. Ads-only markets can return volume and CPC without difficulty
+or intent. Unsupported markets and budget or provider errors return the standard
+[problem response](/api/errors). Market coverage works as described in
+[Keyword Research](/api/keyword-research#market-coverage).
 
 ## Related operations
 

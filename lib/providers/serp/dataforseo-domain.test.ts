@@ -221,4 +221,87 @@ describe("createDataForSeoDomainMethods", () => {
       },
     );
   });
+
+  it("fetches organic competitors excluding self target with catalog-compatible payload", async () => {
+    const request = vi.fn().mockResolvedValue(
+      response({
+        status_code: 20000,
+        tasks: [
+          {
+            cost: 0.018,
+            status_code: 20000,
+            result: [
+              {
+                total_count: 3,
+                items: [
+                  {
+                    avg_position: 4.5,
+                    domain: "www.example.com",
+                    intersections: 500,
+                    metrics: { organic: { count: 500, etv: 12000 } },
+                  },
+                  {
+                    avg_position: 11.2,
+                    domain: "rival.io",
+                    intersections: 120,
+                    metrics: { organic: { count: 120, etv: 1400 } },
+                    full_domain_metrics: { organic: { count: 800, etv: 5400 } },
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      }),
+    );
+    const { methods } = methodsWith(request);
+
+    const out = await methods.fetchOrganicCompetitors(credentials, {
+      includeSubdomains: true,
+      limit: 50,
+      location,
+      target: "example.com",
+      targetKeywordsCount: 400,
+    });
+
+    expect(out).toEqual({
+      costCents: 1.8,
+      totalCount: 3,
+      rows: [
+        {
+          avgPosition: 11.2,
+          domain: "rival.io",
+          estimatedTraffic: 5400,
+          etv: 5400,
+          intersections: 120,
+          organicKeywords: 800,
+          visibilityOverlapPct: 30,
+        },
+      ],
+    });
+    expect(request).toHaveBeenCalledWith(
+      "https://api.dataforseo.com/v3/dataforseo_labs/google/competitors_domain/live",
+      credentials,
+      {
+        exclude_top_domains: true,
+        language_code: "en",
+        limit: 50,
+        location_code: 2840,
+        target: "example.com",
+      },
+    );
+    const firstCall = request.mock.calls[0];
+    if (!firstCall) throw new Error("Expected organic competitors request call");
+    const [url, , payload] = firstCall;
+    const matched = nativeProviderCatalog.match("dataforseo", {
+      method: "POST",
+      url,
+      body: [payload],
+    });
+    if (matched.operation === "unknown") throw new Error("Expected organic competitors match");
+    expect(matched.operation).toMatchObject({
+      id: "dataforseo_labs.google.competitors_domain.live",
+    });
+    expect(matched.options).toEqual({ clickstream: "false", itemCount: "50" });
+  });
 });

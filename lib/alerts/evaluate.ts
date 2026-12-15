@@ -1,9 +1,12 @@
 import "server-only";
 
+import { competitorAppliesToMarket } from "@/lib/competitors/serp-comparison";
 import { prisma } from "@/lib/db/prisma";
 import { normalizeDomain } from "@/lib/domains/normalize";
 import type { AlertRule } from "@/lib/generated/prisma/client";
+import { loadCompetitorPolicies } from "@/lib/queries/competitor-policies";
 import { trackedProjectDomain } from "@/lib/schemas/project";
+import { findOvertakingCompetitors, matchesCompetitorOvertake } from "./competitor-overtake";
 import { type CtrDropMetrics, hasCtrDrop, loadGscCtrMetrics } from "./ctr-drop";
 import { alertDepthConflict } from "./depth-conflict";
 import { emitDepthConflictSignal } from "./depth-conflict-signal";
@@ -12,7 +15,7 @@ import { loadRecentCompletedChecks } from "./history";
 import { alertMarketMatches } from "./market-scope";
 import { hasPositionDrop } from "./position-drop";
 import { alertPayload } from "./presentation";
-import type { AlertConditionTypeInput } from "./schema";
+import { type AlertConditionTypeInput, ANY_TRACKED_COMPETITOR } from "./schema";
 import { activeAlertSnoozeWhere } from "./snooze";
 import {
   isStatefulAlertCondition,
@@ -40,7 +43,7 @@ export type AlertRankSnapshot = {
 export type AlertConditionRule = Pick<
   AlertRule,
   "changePct" | "competitorDomain" | "dropPositions" | "serpFeature" | "thresholdPosition" | "topN"
-> & { conditionType: AlertConditionTypeInput };
+> & { conditionType: AlertConditionTypeInput; trackedCompetitorDomains?: readonly string[] };
 
 function numberValue(value: unknown) {
   if (value === null || value === undefined) {
@@ -103,8 +106,12 @@ const conditionMatchers: Partial<Record<AlertConditionRule["conditionType"], Con
     return changePct ? changedByPercent(before.position, after.position, changePct) : false;
   },
   competitor_overtake: (rule, before, after) =>
-    includesNormalized(after.competitorsAbove, rule.competitorDomain) &&
-    !includesNormalized(before.competitorsAbove, rule.competitorDomain),
+    matchesCompetitorOvertake(
+      rule.competitorDomain,
+      before.competitorsAbove,
+      after.competitorsAbove,
+      rule.trackedCompetitorDomains,
+    ),
   ctr_drop: (rule, _before, after) => hasCtrDrop(after.ctrDropMetrics, rule.changePct),
   downtrend: (_rule, _before, after) => hasDowntrend(after.recentChecks),
   enters_top_n: (rule, before, after) =>
@@ -220,7 +227,12 @@ export async function evaluateKeywordAlerts(
     rankCheckId: afterSnapshot.rankCheckId,
     requestedDepth: afterSnapshot.requestedDepth,
   };
-  const [recentChecks, ctrDropMetrics] = await Promise.all([
+  const needsTrackedCompetitors = targetRules.some(
+    (rule) =>
+      rule.conditionType === "competitor_overtake" &&
+      rule.competitorDomain?.trim() === ANY_TRACKED_COMPETITOR,
+  );
+  const [recentChecks, ctrDropMetrics, competitorPolicies] = await Promise.all([
     comparisonAllowed && targetRules.some((rule) => rule.conditionType === "downtrend")
       ? loadRecentCompletedChecks(keyword.id, currentCheck)
       : undefined,
@@ -231,7 +243,11 @@ export async function evaluateKeywordAlerts(
           projectId: keyword.projectId,
         }).catch(() => null)
       : undefined,
+    needsTrackedCompetitors ? loadCompetitorPolicies(keyword.projectId) : Promise.resolve([]),
   ]);
+  const trackedCompetitorDomains = competitorPolicies
+    .filter((competitor) => competitorAppliesToMarket(competitor, keyword.locationId))
+    .map((competitor) => competitor.domain);
   const hydratedAfterSnapshot = {
     ...afterSnapshot,
     ...(recentChecks ? { recentChecks } : {}),
@@ -262,9 +278,14 @@ export async function evaluateKeywordAlerts(
       });
       continue;
     }
-    const matched = matchesAlertCondition(rule, beforeSnapshot, hydratedAfterSnapshot);
+    // biome-ignore format: compact overtake calculation reuses result for both match and payload.
+    const overtakingDomains = rule.conditionType === "competitor_overtake" ? findOvertakingCompetitors(rule.competitorDomain, beforeSnapshot.competitorsAbove, hydratedAfterSnapshot.competitorsAbove, trackedCompetitorDomains) : undefined;
+    // biome-ignore format: compact match check avoids double-evaluating overtakingDomains.
+    const matched = overtakingDomains !== undefined ? overtakingDomains.length > 0 : matchesAlertCondition({ ...rule, trackedCompetitorDomains }, beforeSnapshot, hydratedAfterSnapshot);
     const persistMatched = (client?: Parameters<typeof persistAndDeliverTriggeredAlert>[1]) => {
-      const payload = alertPayload(rule, keyword, beforeSnapshot, hydratedAfterSnapshot);
+      const payload = alertPayload(rule, keyword, beforeSnapshot, hydratedAfterSnapshot, {
+        overtakingDomains,
+      });
       const downtrend =
         rule.conditionType === "downtrend"
           ? downtrendSummary(hydratedAfterSnapshot.recentChecks)

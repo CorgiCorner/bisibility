@@ -180,14 +180,17 @@ describe("ShellSkeleton", () => {
     expect(sidebar).not.toHaveClass("animate-pulse");
   });
 
-  it("is hidden from assistive tech and holds nothing interactive", () => {
+  it("hides decorative chrome individually without hiding the content slot or busy descendants", () => {
     const { container } = render(
       <ShellSkeleton>
-        <div>content</div>
+        <div aria-busy="true">content</div>
       </ShellSkeleton>,
     );
 
-    expect(screen.getByTestId("shell-skeleton")).toHaveAttribute("aria-hidden", "true");
+    expect(screen.getByTestId("shell-skeleton").getAttribute("aria-hidden")).toBeNull();
+    expect(screen.getByTestId("shell-skeleton-sidebar")).toHaveAttribute("aria-hidden", "true");
+    expect(screen.getByTestId("shell-skeleton-header")).toHaveAttribute("aria-hidden", "true");
+    expect(container.querySelector('[aria-hidden="true"] [aria-busy="true"]')).toBeNull();
     expect(container.querySelectorAll("a, button, input, select, textarea")).toHaveLength(0);
   });
 

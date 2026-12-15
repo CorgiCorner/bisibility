@@ -1,131 +1,66 @@
 ---
 title: "Versioning and support"
-description: "How bisibility app, REST API, and client package versions relate, and what is supported."
+description: "How bisibility app, REST API, and client versions relate, and what is supported."
 ---
 
-The application version, the REST API contract, and the SDK, CLI, and MCP
-packages version independently. Do not treat an app release such as `0.53.2`
-as the TypeScript, Python, Go, CLI, or MCP version.
+The app, the REST API, and each client package (SDKs, CLI, and MCP server)
+have their own version numbers. An app release does not set the version of any
+client package.
 
-This source tree identifies its application package as `0.53.2` in root
-`package.json`. That value identifies the application code, rather than a promise
-that a hosted instance or a client package already runs that release. Check the
-instance's reported application version and the installed client's own version
-when comparing compatibility.
+## How versions relate
 
-application version ≠ REST API contract ≠ OpenAPI document version ≠
-client-package version
-
-## Version axes
-
-| Axis | What it identifies | How to read it |
+| Part | Version | Where to read it |
 | - | - | - |
-| Application | The self-hosted or hosted product release | Root `package.json` and the [changelog](https://github.com/CorgiCorner/bisibility/blob/main/CHANGELOG.md) |
-| REST API | The HTTP contract served at `/api/v1` | `GET /capabilities` `apiVersions`, optional `Bisibility-API-Version: v1` |
-| OpenAPI document | The machine-readable API contract label | `info.version` in `/api/v1/openapi.json` (`1.0.0` today). This is not the app version. |
-| Client packages | Language SDKs, CLI, and MCP | Each package's own registry version and changelog |
+| App | Release number, pre-1.0 | The app's `package.json` and the [Changelog](https://github.com/CorgiCorner/bisibility/blob/main/CHANGELOG.md) |
+| REST API | `v1`, served at `/api/v1` | `apiVersions` in `GET /capabilities` |
+| Client packages | Independent release numbers | Each package registry and changelog |
 
-bisibility is a pre-1.0 product. Core workflows are available, but breaking
-changes can still land before 1.0. Public behavior changes are listed in the
-changelog of the component that changed.
+Every listed client targets REST API `v1`. You can declare the version with the
+optional `Bisibility-API-Version: v1` header. An unsupported value returns
+`409 Conflict` with the
+[`unsupported_api_version`](/api/errors#unsupported_api_version) error.
 
-## API compatibility
+## Support policy
 
-REST API v1 is the current public HTTP contract. Clients may send
-`Bisibility-API-Version: v1`. The header is optional; an undeclared request
-uses the same authentication, validation, and routing path.
+bisibility is pre-1.0, so breaking changes can still ship in a minor release.
 
-An unsupported declared version returns `409 Conflict` with problem type
-`unsupported_api_version`. See [API errors](/api/errors) and
-[API version declarations](/api/overview#api-version-declarations).
+- Additive changes, such as new fields, endpoints, or optional parameters, can
+  ship in any app release without a new API version.
+- Breaking changes are listed in the changelog of the part that changed, and the
+  affected guide or reference describes the replacement.
+- Only one API version, `v1`, is served. Follow its current documentation.
+- Only the latest app release receives security fixes. See the
+  [Security Policy](https://github.com/CorgiCorner/bisibility/blob/main/.github/SECURITY.md)
+  and [Upgrades](/self-hosting/upgrades).
 
-Until 1.0:
+## Docs-tested versions
 
-- Additive changes (new fields, new endpoints, new optional parameters) can
-  appear in a minor app release without a new API version.
-- Breaking API changes are announced in the public changelog and, when a
-  migration is required, in the affected guide.
-- There is no long-term parallel-version window yet. Plan to follow the latest
-  documented v1 contract.
+These are the exact versions the runnable examples in this documentation are
+checked against. Later releases may also work. [Client versions](/compatibility)
+lists the checked releases.
 
-## Tested client versions
-
-The packages below version independently.
-
-See [released client support](/compatibility) for the exact inspected SDK,
-CLI, and MCP releases and their Domain Overview entry points. Package inspection
-and the example integration versions below are different checks.
-
-"Docs-tested version" means the exact package version used by the runnable
-examples that generated or validated this documentation. It does not mean that
-newer releases are incompatible.
-
-The Application row identifies the package version of this documentation's source
-tree. Its source-package inspection does not certify a hosted deployment or a full
-application acceptance run. All listed clients target REST API v1 unless a row
-says otherwise.
-
-| Component | Distribution | Docs-tested version | API contract | Runtime | Test artifact | Last verified | Support |
-| - | - | - | - | - | - | - | - |
-| Application | bisibility | `0.53.2` | `v1` | Node 22 | `package.json` | 2026-12-13 | pre-1.0 source package |
-| REST API | `/api/v1` | `v1` | `v1` | HTTP | `docs/openapi.snapshot.json` | 2026-09-12 | current contract |
-| TypeScript SDK | `@bisibility/sdk` | `0.14.1` | `v1` | Node 18+ | `examples/ts/package.json` | 2026-10-07 | independently versioned |
-| Python SDK | `bisibility` | `0.11.1` | `v1` | Python 3.10+ | `examples/python/requirements.txt` | 2026-10-07 | independently versioned; package metadata may mark it Alpha |
-| Go SDK | `bisibility.com/sdk-go` | `v0.12.0` | `v1` | Go 1.22+ | `examples/go/go.mod` | 2026-10-07 | independently versioned |
-| CLI | `@bisibility/cli` | `0.7.0` | `v1` | Node 22+ | `examples/cli/README.md` | 2026-10-07 | independently versioned |
-| MCP | `@bisibility/mcp` | `0.10.0` | `v1` | Node 18+ | `examples/mcp/quickstart.mjs` | 2026-09-12 | independently versioned |
-
-Install the client version you intend to run. The examples in this repository
-are the versions the documentation snippets are checked against; they are not
-a promise that every later client release is already documented here.
-
-The Python example pin is `bisibility==0.11.1`. The Go example pin is
-`bisibility.com/sdk-go v0.12.0`.
-
-Shared client behavior (retries, errors, pagination, headers) lives in the
-[SDK behavior contract](/sdks/behavior). Language-specific install steps live
-on the [SDK pages](/sdks/overview).
+| Component | Distribution | Docs-tested version | API contract | Runtime | Test artifact | Last verified |
+| - | - | - | - | - | - | - |
+| App | bisibility | `0.54.0` | `v1` | Node 22 | `package.json` | 2026-12-15 |
+| REST API | `/api/v1` | `v1` | `v1` | HTTP | `docs/openapi.snapshot.json` | 2026-09-12 |
+| TypeScript SDK | `@bisibility/sdk` | `0.14.1` | `v1` | Node 18+ | `examples/ts/package.json` | 2026-10-07 |
+| Python SDK | `bisibility` | `0.11.1` | `v1` | Python 3.10+ | `examples/python/requirements.txt` | 2026-10-07 |
+| Go SDK | `bisibility.com/sdk-go` | `v0.12.0` | `v1` | Go 1.22+ | `examples/go/go.mod` | 2026-10-07 |
+| CLI | `@bisibility/cli` | `0.7.0` | `v1` | Node 22+ | `examples/cli/README.md` | 2026-10-07 |
+| MCP server | `@bisibility/mcp` | `0.10.0` | `v1` | Node 18+ | `examples/mcp/quickstart.mjs` | 2026-09-12 |
 
 ## API base URL
 
-Use the API base URL shown for your project. Keep it in
-`BISIBILITY_BASE_URL` for the API, SDKs, CLI, and examples:
+Set `BISIBILITY_BASE_URL` to the API root of your instance. The CLI reads it
+directly. The examples use it to build REST request URLs or configure SDK clients.
 
 ```bash
 export BISIBILITY_BASE_URL="https://<region-host>/api/v1"
 ```
 
-Call the regional host directly instead of relying on a redirect from the
-marketing domain. See [API overview](/api/overview) for the current hosted
-regional example and the self-hosted pattern.
-
-## Breaking changes and deprecations
-
-A breaking change removes or changes documented public behavior: a request
-field, response field, status code, permission, or client method that callers
-already depend on.
-
-When a breaking change is required:
-
-1. It is listed in the public changelog of the component that changed.
-2. The affected guide or API reference describes the replacement.
-3. Deprecated compatibility behavior stays available for the window documented
-   with that change.
-
-There is no separate sunset HTTP header contract yet. Watch the changelog and
-this page.
-
-## Self-hosting support
-
-Only the latest application release is supported for security fixes. See
-[SECURITY.md](https://github.com/CorgiCorner/bisibility/blob/main/.github/SECURITY.md).
-Upgrade through the [self-hosting upgrades](/self-hosting/upgrades) guide.
-Historical one-time procedures live under
-[Legacy upgrades](/self-hosting/legacy-upgrades).
+On the hosted Cloud, call the regional host directly; the
+[API overview](/api/overview) shows it.
 
 ## Next step
 
-- [API overview](/api/overview) for the HTTP contract.
-- [SDK overview](/sdks/overview) to pick a client.
-- [Changelog](https://github.com/CorgiCorner/bisibility/blob/main/CHANGELOG.md)
-  for application releases.
+To pick a client, see [Choose a tool](/sdks/overview).

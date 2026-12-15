@@ -7,10 +7,18 @@ import type {
 } from "@/lib/competitors/types";
 import { normalizeCompetitorDomain } from "@/lib/competitors/types";
 import { isPublicIdOfType } from "@/lib/db/public-id";
+import { domainMatches } from "@/lib/domains/normalize";
 import type { OrganicDomainRank } from "@/lib/rank-check/organic-ranks";
 import { storedOrganicDomainRanks } from "@/lib/rank-check/organic-ranks";
 
-export type ManagedRow = { domain: string; label: string | null; publicId: string | null };
+export type ManagedRow = {
+  aliases?: string[];
+  domain: string;
+  excludedNames?: string[];
+  label: string | null;
+  publicId: string | null;
+  source?: "manual" | "suggested";
+};
 export type LatestRank = { checkedAt?: Date; organicRanks: unknown; position: number | null };
 export type QueryKeywordSummary = {
   device: "desktop" | "mobile";
@@ -36,10 +44,13 @@ export function managedCompetitor(row: ManagedRow): ManagedCompetitor {
     throw new Error("Competitor public ID is not available.");
   }
   return {
+    aliases: row.aliases ?? [],
     domain,
+    excludedNames: row.excludedNames ?? [],
     id: row.publicId,
     initials: competitorDomainInitials(domain),
     label: row.label ?? domain,
+    source: row.source ?? "manual",
   };
 }
 
@@ -90,6 +101,7 @@ export function competitorSuggestions(
   legacyRows: Array<{ ranks: OrganicDomainRank[] }>,
   ownDomain: string,
   managed: ManagedCompetitor[],
+  dismissedDomains: ReadonlySet<string> = new Set(),
 ) {
   const counts = new Map<string, number>();
   for (const ranks of [
@@ -99,9 +111,15 @@ export function competitorSuggestions(
     for (const rank of ranks) counts.set(rank.domain, (counts.get(rank.domain) ?? 0) + 1);
   }
   const managedDomains = new Set(managed.map((item) => item.domain));
+  const dismissedList = [...dismissedDomains];
   const suggestions: SuggestedCompetitor[] = [];
   for (const [domain, overlap] of counts) {
-    if (domain !== ownDomain && !managedDomains.has(domain) && overlap > 0) {
+    if (
+      domain !== ownDomain &&
+      !managedDomains.has(domain) &&
+      !dismissedList.some((dismissed) => domainMatches(domain, dismissed)) &&
+      overlap > 0
+    ) {
       suggestions.push({ domain, initials: competitorDomainInitials(domain), overlap });
     }
   }

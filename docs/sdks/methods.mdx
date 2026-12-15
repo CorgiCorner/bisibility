@@ -1,11 +1,13 @@
 ---
 title: "SDK method reference"
-description: "Map common bisibility workflows to Python, TypeScript, Go, and MCP method names."
+description: "Map common bisibility workflows to Python, TypeScript, and Go methods and MCP tools."
 ---
 
-Use this page to find the language-level method or MCP tool for a common
-workflow. The SDK source packages remain the complete reference for exported
-methods, options, and types.
+Find the method or MCP tool for a common workflow. Each SDK's source is the
+complete reference for its methods, options, and types.
+
+Tables headed **Source operation** list methods from the SDK source. Check that
+your installed package includes a method before you rely on it.
 
 | Workflow | Python | TypeScript | Go | MCP tool |
 | - | - | - | - | - |
@@ -15,87 +17,68 @@ methods, options, and types.
 | Run a rank check | `run_rank_check` | `runRankCheck` | `RunRankCheck` | `run_rank_check` |
 | Read a rank-check result | `get_rank_check_result` | `getRankCheckResult` | `GetRankCheckResult` | `get_rank_check_result` |
 
-Creating a project requires a personal access token. Project API keys can use
-the project-scoped methods in the remaining rows.
+Creating a project requires a personal access token. A project API key works
+for the other operations.
 
-The TypeScript SDK prefers resource namespaces such as `projects.list()`. The
-table lists the current method names, including the deprecated flat
-compatibility form still used by the longer repository examples.
+In TypeScript, prefer resource methods such as `projects.list()`. The flat
+methods in this table are deprecated and will be removed in 1.0.
 
-For version-specific Domain Overview methods and Python project creation, see
-[released client support](/compatibility).
+For Domain Overview methods, see [Client versions](/compatibility).
 
 ## Prompt Tracker methods
 
-Use these methods to configure tracking, inspect retained evidence and review model-generated
-prompt hypotheses. REST, Python, TypeScript, Go and MCP preserve the same project scope,
-prompt revisions and cost provenance. See the [dashboard workflow](/guides/prompt-tracker)
-and [API contract](/api/ai-tracking) for the complete review and consent flow.
+Configure **Prompt Tracker**, read stored results, and review AI-generated
+prompt ideas. For the review and consent flow, see the [Prompt Tracker](/guides/prompt-tracker)
+guide and the [Prompt Tracker](/api/ai-tracking) API page.
 
 | Source operation | Python | TypeScript | Go | MCP tool |
 | - | - | - | - | - |
-| get AI research Catalog | `get_ai_research_catalog` | `getAiResearchCatalog` | `GetAIResearchCatalog` | `get_ai_research_catalog` |
-| list Prompt Tracker Topics | `list_prompt_tracker_topics` | `listPromptTrackerTopics` | `ListPromptTrackerTopics` | `list_prompt_tracker_topics` |
-| create Prompt Tracker Topic | `create_prompt_tracker_topic` | `createPromptTrackerTopic` | `CreatePromptTrackerTopic` | `create_prompt_tracker_topic` |
-| update Prompt Tracker Topic | `update_prompt_tracker_topic` | `updatePromptTrackerTopic` | `UpdatePromptTrackerTopic` | `update_prompt_tracker_topic` |
-| archive Prompt Tracker Topic | `archive_prompt_tracker_topic` | `archivePromptTrackerTopic` | `ArchivePromptTrackerTopic` | `archive_prompt_tracker_topic` |
-| list Prompt Tracker Prompts | `list_prompt_tracker_prompts` | `listPromptTrackerPrompts` | `ListPromptTrackerPrompts` | `list_prompt_tracker_prompts` |
-| create Prompt Tracker Prompt | `create_prompt_tracker_prompt` | `createPromptTrackerPrompt` | `CreatePromptTrackerPrompt` | `create_prompt_tracker_prompt` |
-| update Prompt Tracker Prompt | `update_prompt_tracker_prompt` | `updatePromptTrackerPrompt` | `UpdatePromptTrackerPrompt` | `update_prompt_tracker_prompt` |
-| archive Prompt Tracker Prompt | `archive_prompt_tracker_prompt` | `archivePromptTrackerPrompt` | `ArchivePromptTrackerPrompt` | `archive_prompt_tracker_prompt` |
-| list Prompt Tracker Schedules | `list_prompt_tracker_schedules` | `listPromptTrackerSchedules` | `ListPromptTrackerSchedules` | `list_prompt_tracker_schedules` |
-| create Prompt Tracker Schedule | `create_prompt_tracker_schedule` | `createPromptTrackerSchedule` | `CreatePromptTrackerSchedule` | `create_prompt_tracker_schedule` |
-| update Prompt Tracker Schedule | `update_prompt_tracker_schedule` | `updatePromptTrackerSchedule` | `UpdatePromptTrackerSchedule` | `update_prompt_tracker_schedule` |
-| archive Prompt Tracker Schedule | `archive_prompt_tracker_schedule` | `archivePromptTrackerSchedule` | `ArchivePromptTrackerSchedule` | `archive_prompt_tracker_schedule` |
-| preview Prompt Tracker Run | `preview_prompt_tracker_run` | `previewPromptTrackerRun` | `PreviewPromptTrackerRun` | `preview_prompt_tracker_run` |
-| create Prompt Tracker Run | `create_prompt_tracker_run` | `createPromptTrackerRun` | `CreatePromptTrackerRun` | `create_prompt_tracker_run` |
-| list Prompt Tracker Runs | `list_prompt_tracker_runs` | `listPromptTrackerRuns` | `ListPromptTrackerRuns` | `list_prompt_tracker_runs` |
-| get Prompt Tracker Run | `get_prompt_tracker_run` | `getPromptTrackerRun` | `GetPromptTrackerRun` | `get_prompt_tracker_run` |
-| list Prompt Tracker Samples | `list_prompt_tracker_samples` | `listPromptTrackerSamples` | `ListPromptTrackerSamples` | `list_prompt_tracker_samples` |
-| cancel Prompt Tracker Run | `cancel_prompt_tracker_run` | `cancelPromptTrackerRun` | `CancelPromptTrackerRun` | `cancel_prompt_tracker_run` |
-| retry Prompt Tracker Run | `retry_prompt_tracker_run` | `retryPromptTrackerRun` | `RetryPromptTrackerRun` | `retry_prompt_tracker_run` |
-| get Prompt Tracker History | `get_prompt_tracker_history` | `getPromptTrackerHistory` | `GetPromptTrackerHistory` | `get_prompt_tracker_history` |
-| get Prompt Tracker Trends | `get_prompt_tracker_trends` | `getPromptTrackerTrends` | `GetPromptTrackerTrends` | `get_prompt_tracker_trends` |
-| export Prompt Tracker Evidence | `export_prompt_tracker_evidence` | `exportPromptTrackerEvidence` | `ExportPromptTrackerEvidence` | `export_prompt_tracker_evidence` |
-| suggest Prompt Research Prompts | `suggest_prompt_research_prompts` | `suggestPromptResearchPrompts` | `SuggestPromptResearchPrompts` | `suggest_prompt_research_prompts` |
-| accept Prompt Research Suggestions | `accept_prompt_research_suggestions` | `acceptPromptResearchSuggestions` | `AcceptPromptResearchSuggestions` | `accept_prompt_research_suggestions` |
+| Get AI research catalog | `get_ai_research_catalog` | `getAiResearchCatalog` | `GetAIResearchCatalog` | `get_ai_research_catalog` |
+| List Prompt Tracker topics | `list_prompt_tracker_topics` | `listPromptTrackerTopics` | `ListPromptTrackerTopics` | `list_prompt_tracker_topics` |
+| Create Prompt Tracker topic | `create_prompt_tracker_topic` | `createPromptTrackerTopic` | `CreatePromptTrackerTopic` | `create_prompt_tracker_topic` |
+| Update Prompt Tracker topic | `update_prompt_tracker_topic` | `updatePromptTrackerTopic` | `UpdatePromptTrackerTopic` | `update_prompt_tracker_topic` |
+| Archive Prompt Tracker topic | `archive_prompt_tracker_topic` | `archivePromptTrackerTopic` | `ArchivePromptTrackerTopic` | `archive_prompt_tracker_topic` |
+| List Prompt Tracker prompts | `list_prompt_tracker_prompts` | `listPromptTrackerPrompts` | `ListPromptTrackerPrompts` | `list_prompt_tracker_prompts` |
+| Create Prompt Tracker prompt | `create_prompt_tracker_prompt` | `createPromptTrackerPrompt` | `CreatePromptTrackerPrompt` | `create_prompt_tracker_prompt` |
+| Update Prompt Tracker prompt | `update_prompt_tracker_prompt` | `updatePromptTrackerPrompt` | `UpdatePromptTrackerPrompt` | `update_prompt_tracker_prompt` |
+| Archive Prompt Tracker prompt | `archive_prompt_tracker_prompt` | `archivePromptTrackerPrompt` | `ArchivePromptTrackerPrompt` | `archive_prompt_tracker_prompt` |
+| List Prompt Tracker schedules | `list_prompt_tracker_schedules` | `listPromptTrackerSchedules` | `ListPromptTrackerSchedules` | `list_prompt_tracker_schedules` |
+| Create Prompt Tracker schedule | `create_prompt_tracker_schedule` | `createPromptTrackerSchedule` | `CreatePromptTrackerSchedule` | `create_prompt_tracker_schedule` |
+| Update Prompt Tracker schedule | `update_prompt_tracker_schedule` | `updatePromptTrackerSchedule` | `UpdatePromptTrackerSchedule` | `update_prompt_tracker_schedule` |
+| Archive Prompt Tracker schedule | `archive_prompt_tracker_schedule` | `archivePromptTrackerSchedule` | `ArchivePromptTrackerSchedule` | `archive_prompt_tracker_schedule` |
+| Preview Prompt Tracker run | `preview_prompt_tracker_run` | `previewPromptTrackerRun` | `PreviewPromptTrackerRun` | `preview_prompt_tracker_run` |
+| Create Prompt Tracker run | `create_prompt_tracker_run` | `createPromptTrackerRun` | `CreatePromptTrackerRun` | `create_prompt_tracker_run` |
+| List Prompt Tracker runs | `list_prompt_tracker_runs` | `listPromptTrackerRuns` | `ListPromptTrackerRuns` | `list_prompt_tracker_runs` |
+| Get Prompt Tracker run | `get_prompt_tracker_run` | `getPromptTrackerRun` | `GetPromptTrackerRun` | `get_prompt_tracker_run` |
+| List Prompt Tracker samples | `list_prompt_tracker_samples` | `listPromptTrackerSamples` | `ListPromptTrackerSamples` | `list_prompt_tracker_samples` |
+| Cancel Prompt Tracker run | `cancel_prompt_tracker_run` | `cancelPromptTrackerRun` | `CancelPromptTrackerRun` | `cancel_prompt_tracker_run` |
+| Retry Prompt Tracker run | `retry_prompt_tracker_run` | `retryPromptTrackerRun` | `RetryPromptTrackerRun` | `retry_prompt_tracker_run` |
+| Get Prompt Tracker history | `get_prompt_tracker_history` | `getPromptTrackerHistory` | `GetPromptTrackerHistory` | `get_prompt_tracker_history` |
+| Get Prompt Tracker trends | `get_prompt_tracker_trends` | `getPromptTrackerTrends` | `GetPromptTrackerTrends` | `get_prompt_tracker_trends` |
+| Export Prompt Tracker evidence | `export_prompt_tracker_evidence` | `exportPromptTrackerEvidence` | `ExportPromptTrackerEvidence` | `export_prompt_tracker_evidence` |
+| Suggest Prompt Research prompts | `suggest_prompt_research_prompts` | `suggestPromptResearchPrompts` | `SuggestPromptResearchPrompts` | `suggest_prompt_research_prompts` |
+| Accept Prompt Research suggestions | `accept_prompt_research_suggestions` | `acceptPromptResearchSuggestions` | `AcceptPromptResearchSuggestions` | `accept_prompt_research_suggestions` |
 | Preview AI prompt generation | `prompt_research_suggestions_preview` | `promptResearchSuggestionsPreview` | `PromptResearchSuggestionsPreview` | `prompt_research_suggestions_preview` |
-| Generate AI prompt hypotheses | `prompt_research_suggestions_generate` | `promptResearchSuggestionsGenerate` | `PromptResearchSuggestionsGenerate` | `prompt_research_suggestions_generate` |
+| Generate AI prompt ideas | `prompt_research_suggestions_generate` | `promptResearchSuggestionsGenerate` | `PromptResearchSuggestionsGenerate` | `prompt_research_suggestions_generate` |
 
-Tracking previews never submit paid provider work. Launch and retry require explicit consent,
-reviewed preview revisions, and a stable retry key. Export returns bounded JSON evidence with
-completeness and continuation metadata by default; select CSV explicitly. Prompt Research suggestions read saved project context and competitors, remain
-editable hypotheses, and become Prompt Tracker prompts only after acceptance. Unknown costs stay null decimal USD
-amounts, and cached observations keep their original timestamps.
-
-Model generation first freezes the complete reviewed context, selected competitors, model and
-market. Generation requires that unexpired preview, explicit paid consent and a stable UUID
-retry header. The forecast is not a guaranteed maximum. Edited hypotheses retain a verified
-generation and draft reference; provider dataset prompts require a verified stored report row.
+Previews are free. To start or retry a run or generate prompt ideas, you need
+explicit consent, a reviewed preview, and a stable idempotency key. See
+[Paid MCP tools](/agents/paid-tools). Exports use JSON by default. Request CSV
+explicitly. Accepted **Prompt Research** suggestions become **Prompt Tracker**
+prompts.
 
 ## Client pages
 
-- [Python SDK](/sdks/python)
-- [TypeScript SDK](/sdks/typescript)
-- [Go SDK](/sdks/go)
-- [MCP server](/sdks/mcp)
-
-Use the **API Reference** tab when you need the underlying HTTP route, payload
-fields, status codes, or response shape.
+- [Python SDK](/sdks/python), [TypeScript SDK](/sdks/typescript), [Go SDK](/sdks/go),
+  and [MCP server](/sdks/mcp)
+- The **API Reference** tab for HTTP routes, fields, and response shapes
 
 ## Page indexing methods
 
-Stored URL lists include current sitemaps and keyword targets. Request
-`source=manual` explicitly for manual-only URLs. Filter missing Google reasons
-with `coverage_state=Unspecified`; synthetic reasons have null coverage state
-and use the group filter alone. `inspection_failed_at` records the last failed
-attempt independently of the last Google result time in `checked_at`.
-
-
-These contract mappings return Google's indexed state as already known to Google,
-not a live test. Results may be partial or delayed. Use the project's existing
-connection; no property override is accepted. Client package support depends on
-version. See [Page indexing](/api/search-index) for REST requests and error handling.
+These methods read the indexing state Google already reports for your
+connected Search Console property; they are not a live test, and results can
+be delayed. See [Page indexing](/api/search-index) for filters, errors, and
+the daily inspection allowance.
 
 | Source operation | Python | TypeScript | Go | MCP tool |
 | - | - | - | - | - |
@@ -107,22 +90,16 @@ version. See [Page indexing](/api/search-index) for REST requests and error hand
 | Read Page indexing settings | `get_page_indexing_settings` | `getPageIndexingSettings` | `GetPageIndexingSettings` | `get_page_indexing_settings` |
 | Update Page indexing settings | `update_page_indexing_settings` | `updatePageIndexingSettings` | `UpdatePageIndexingSettings` | `update_page_indexing_settings` |
 
-Inspection requires write scope, accepts 1-10 URLs and returns per-URL errors.
-URLs are normalized; duplicates after normalization count once. Manual and
-background inspections share one project daily allowance that resets at midnight
-Pacific time (`America/Los_Angeles`), including daylight saving changes.
-Every URL sent counts even on failure; admitted URLs not sent after a batch stops
-are released. This application allowance is not Google's quota and may change.
-`provider_rate_limited` errors include `reset_at` and `scope` (`daily`, `minute` or
-`unknown`); no further URLs in the request are sent.
+Inspection needs `write` scope and accepts 1 to 10 URLs per request. Every
+URL sent counts toward the project's daily allowance, even if it fails.
 
 ## MCP tool index
 
 {/* Generated from the application's canonical MCP contract. */}
 
-These tools describe the application contract in this documentation snapshot.
-The separately published MCP package is versioned independently; see
-[released client support](/compatibility) for inspected package versions.
+This index covers the shared MCP tools. Call `tools/list` for the full list
+on your instance, including additions such as `get_ai_search_performance`.
+For the `@bisibility/mcp` package version, see [Client versions](/compatibility).
 
 | Tool | Title |
 | - | - |

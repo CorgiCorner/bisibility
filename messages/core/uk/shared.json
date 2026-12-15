@@ -2342,6 +2342,21 @@
         "promptSchedules": "Перевірок промптів на тиждень"
       },
       "previewFailed": "Не вдалося показати попередній перегляд цієї зміни. Спробуйте ще раз."
+    },
+    "domainContext": {
+      "aria": "Модулі домену",
+      "domainOverview": "Domain Overview",
+      "backlinks": "Backlinks",
+      "competitors": "Конкуренти",
+      "quickPickAria": "Швидкий вибір домену",
+      "quickPickLabel": "Швидкий перехід:",
+      "yourSite": "Ваш сайт",
+      "moreCompetitors": "+{count, number} ще",
+      "lessCompetitors": "Показати менше",
+      "tracked": "Відстежується",
+      "trackCompetitor": "Відстежувати конкурента",
+      "tracking": "Додавання...",
+      "trackError": "Не вдалося додати конкурента. Оновіть сторінку та спробуйте знову."
     }
   }
 }

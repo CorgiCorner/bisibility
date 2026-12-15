@@ -126,7 +126,8 @@
         "rule": "Taisyklė",
         "project": "Projektas",
         "condition": "Sąlyga"
-      }
+      },
+      "anyTrackedCompetitor": "Bet kuris stebimas konkurentas"
     },
     "delivery": {
       "deadLetter": "Nepavyko / prarastas pranešimas",
@@ -175,7 +176,8 @@
       "statusLearning": "Mokymasis",
       "statusSetup": "Reikia nustatymų",
       "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · rodiklis „Spustelėjimai“ sumažėjo · {percent, number}%} rise {AI Search · rodiklis „Spustelėjimai“ padidėjo · {percent, number}%} other {AI Search rodiklio pokytis · {percent, number}%}}} impressions {{direction, select, drop {AI Search · rodiklis „Rodymai“ sumažėjo · {percent, number}%} rise {AI Search · rodiklis „Rodymai“ padidėjo · {percent, number}%} other {AI Search rodiklio pokytis · {percent, number}%}}} ctr {{direction, select, drop {AI Search · rodiklis „CTR“ sumažėjo · {percent, number}%} rise {AI Search · rodiklis „CTR“ padidėjo · {percent, number}%} other {AI Search rodiklio pokytis · {percent, number}%}}} other {AI Search rodiklio pokytis · {percent, number}%}}",
-      "aiSearchPeriod": "{days, number} d."
+      "aiSearchPeriod": "{days, number} d.",
+      "anyTrackedCompetitor": "Bet kuris stebimas konkurentas"
     },
     "drawer": {
       "savePaused": "Įrašyti pristabdytą",
@@ -296,7 +298,13 @@
         "target": "Pasirinkite bent vieną tikslą.",
         "thresholdPosition": "Pasirinkite slenkstinę poziciją.",
         "topN": "Pasirinkite Top N ribą."
-      }
+      },
+      "anyTrackedCompetitor": "Bet kuris stebimas konkurentas",
+      "chooseCompetitor": "Pasirinkite konkurentą",
+      "customCompetitorDomain": "Pasirinktas domenas...",
+      "customCompetitorLabel": "Pasirinktas konkurento domenas",
+      "useAnyTrackedCompetitor": "Arba stebėti bet kurį stebimą konkurentą",
+      "customCompetitorPlaceholder": "competitor.com"
     },
     "webhook": {
       "description": "Įvykiai: alert.fired, alert.digest ir alert.daily_cap_reached. Kiekvienas šiame projekte įjungtas galinis taškas gauna visus įspėjimus, siunčiamus webhook kanalu. HMAC slaptasis raktas saugomas užšifruotas, skirtas tik įrašymui ir jo nebegalima perskaityti.",

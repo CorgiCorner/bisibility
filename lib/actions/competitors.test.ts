@@ -2,6 +2,7 @@ import { appPath } from "@/lib/routing/app-path";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   addManagedCompetitor,
+  discoverOrganicCompetitorsAction,
   removeManagedCompetitor,
   renameManagedCompetitor,
 } from "./competitors";
@@ -40,6 +41,7 @@ const mocks = vi.hoisted(() => {
   };
   prisma.$transaction.mockImplementation((callback) => callback(prisma));
 
+  const discoverOrganicCompetitors = vi.fn();
   return {
     AuthorizationError,
     authorize: vi.fn((actor, action, resource) => {
@@ -57,6 +59,7 @@ const mocks = vi.hoisted(() => {
       }
       return { actorId: actor.id, projectId: resource.projectId, role };
     }),
+    discoverOrganicCompetitors,
     prisma,
     requireSession: vi.fn(),
     revalidatePath: vi.fn(),
@@ -64,6 +67,9 @@ const mocks = vi.hoisted(() => {
   };
 });
 
+vi.mock("@/lib/competitors/discover", () => ({
+  discoverOrganicCompetitors: mocks.discoverOrganicCompetitors,
+}));
 vi.mock("@/lib/auth/authorize", () => ({
   AuthorizationError: mocks.AuthorizationError,
   authorize: mocks.authorize,
@@ -116,7 +122,12 @@ describe("competitor actions", () => {
     });
 
     expect(mocks.prisma.competitor.findUnique).toHaveBeenCalledWith({
-      select: { domain: true, id: true, label: true, publicId: true },
+      select: {
+        domain: true,
+        id: true,
+        label: true,
+        publicId: true,
+      },
       where: {
         projectId_domain: { domain: "competitor.example.com", projectId: "project_1" },
       },
@@ -128,7 +139,15 @@ describe("competitor actions", () => {
         projectId: "project_1",
         publicId: expect.stringMatching(/^cmp_[a-z][a-z0-9]{23}$/),
       }),
-      select: { domain: true, id: true, label: true, publicId: true },
+      select: {
+        aliases: true,
+        domain: true,
+        excludedNames: true,
+        id: true,
+        label: true,
+        publicId: true,
+        source: true,
+      },
     });
     expect(mocks.writeAudit).toHaveBeenCalledWith(
       expect.objectContaining({ action: "competitor.add", targetId: competitorPublicId }),
@@ -138,9 +157,12 @@ describe("competitor actions", () => {
     await expect(
       addManagedCompetitor({ domain: "second.example.com", projectId: projectPublicId }),
     ).resolves.toEqual({
+      aliases: [],
       domain: "competitor.example.com",
+      excludedNames: [],
       id: competitorPublicId,
       label: "Competitor",
+      source: "manual",
     });
   });
 
@@ -187,6 +209,7 @@ describe("competitor actions", () => {
         action: "competitor.rename",
         before: expect.objectContaining({ label: "Competitor" }),
       }),
+      mocks.prisma,
     );
   });
 
@@ -223,10 +246,13 @@ describe("competitor actions", () => {
       expect.objectContaining({
         action: "competitor.remove",
         before: {
+          aliases: [],
           disabledAlertRuleIds: [],
           domain: "competitor.example.com",
+          excludedNames: [],
           id: competitorPublicId,
           label: "Competitor",
+          source: "manual",
         },
       }),
       mocks.prisma,
@@ -243,5 +269,56 @@ describe("competitor actions", () => {
     ).rejects.toThrow("Competitor not found.");
 
     expect(mocks.prisma.competitor.findFirst).not.toHaveBeenCalled();
+  });
+
+  it("rejects discoverOrganicCompetitorsAction without cost cap or acceptedPayment", async () => {
+    await expect(
+      discoverOrganicCompetitorsAction({ limit: 25, projectId: projectPublicId }),
+    ).rejects.toThrow();
+    expect(mocks.requireSession).not.toHaveBeenCalled();
+    expect(mocks.discoverOrganicCompetitors).not.toHaveBeenCalled();
+  });
+
+  it("enforces requirePayment=true server-side and forwards locationId on discovery", async () => {
+    mocks.discoverOrganicCompetitors.mockResolvedValue({
+      cached: false,
+      costCents: 1.5,
+      fetchedAt: "2026-07-24T12:00:00.000Z",
+      ok: true,
+      provider: "dataforseo",
+      rows: [],
+      target: "acme.com",
+      totalCount: 0,
+    });
+    await discoverOrganicCompetitorsAction({
+      acceptedPayment: { quoteToken: "signed_token" },
+      limit: 25,
+      locationId: "loc_pl",
+      projectId: projectPublicId,
+      requirePayment: false,
+      targetKeywordsCount: 40,
+    });
+    expect(mocks.discoverOrganicCompetitors).toHaveBeenCalledWith(
+      expect.objectContaining({ projectId: "project_1" }),
+      expect.objectContaining({
+        acceptedPayment: { quoteToken: "signed_token" },
+        locationId: "loc_pl",
+        requirePayment: true,
+        targetKeywordsCount: 40,
+      }),
+    );
+  });
+
+  it("rejects adding the project's own normalized domain as a competitor", async () => {
+    mocks.prisma.project.findFirst.mockResolvedValue({
+      domain: "https://www.acme-self.example/",
+      id: "project_1",
+      ownerId: "user_1",
+      publicId: projectPublicId,
+    });
+    await expect(
+      addManagedCompetitor({ domain: "acme-self.example", projectId: projectPublicId }),
+    ).rejects.toThrow(/own domain/i);
+    expect(mocks.prisma.competitor.create).not.toHaveBeenCalled();
   });
 });

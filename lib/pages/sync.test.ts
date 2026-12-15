@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { MAX_PROJECT_PAGES_PER_SYNC } from "./observations";
 import { addManualProjectPages, syncProjectPages } from "./sync";
 
 const mocks = vi.hoisted(() => ({
@@ -173,6 +174,56 @@ describe("syncProjectPages", () => {
       status: "error",
     });
   });
+
+  it("queries persisted site_audit_pages, completed rank_checks, and latest domain overview snapshots", async () => {
+    const baseQueryRaw = mocks.queryRaw.getMockImplementation();
+    mocks.queryRaw.mockImplementation((query: TemplateStringsArray, ...values: unknown[]) => {
+      const sql = sqlText(query);
+      if (sql.includes("site_audit_pages")) {
+        return Array.from({ length: 16 }, (_, index) => ({
+          createdAt: later,
+          facts: { url: `https://example.com/crawled-${index + 1}`, status: 200 },
+        }));
+      }
+      return baseQueryRaw?.(query, ...values);
+    });
+
+    const result = await syncProjectPages("project_1", { now });
+    expect(result).toMatchObject({ pages: 19, status: "ok", truncated: false });
+
+    const sqlCalls = mocks.queryRaw.mock.calls.map((call) => sqlText(call[0]));
+    expect(
+      sqlCalls.some(
+        (sql) => sql.includes('"site_audit_pages"') && sql.includes('"site_audit_runs"'),
+      ),
+    ).toBe(true);
+    expect(sqlCalls.some((sql) => sql.includes("rc.status = 'completed'"))).toBe(true);
+    expect(
+      sqlCalls.some(
+        (sql) =>
+          sql.includes('"domain_overview_snapshots"') &&
+          sql.includes('ORDER BY latest."fetchedAt" DESC'),
+      ),
+    ).toBe(true);
+    expect(sqlCalls.some((sql) => sql.includes('"backlink_snapshots"'))).toBe(true);
+  });
+
+  it("flags truncation when site_audit_pages reaches the per-sync read cap", async () => {
+    const baseQueryRaw = mocks.queryRaw.getMockImplementation();
+    mocks.queryRaw.mockImplementation((query: TemplateStringsArray, ...values: unknown[]) => {
+      const sql = sqlText(query);
+      if (sql.includes("site_audit_pages")) {
+        return Array.from({ length: MAX_PROJECT_PAGES_PER_SYNC + 1 }, () => ({
+          createdAt: later,
+          facts: { url: "https://example.com/crawled", status: 200 },
+        }));
+      }
+      return baseQueryRaw?.(query, ...values);
+    });
+
+    const result = await syncProjectPages("project_1", { now });
+    expect(result).toMatchObject({ status: "ok", truncated: true });
+  }, 20_000);
 });
 
 describe("addManualProjectPages", () => {

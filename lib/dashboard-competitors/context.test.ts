@@ -40,7 +40,7 @@ beforeEach(() => {
   mocks.scope.mockResolvedValue(comparisonProject);
   mocks.options.mockResolvedValue({ context: { actor: { id: "viewer" }, transport: "session" } });
   tx.project.findUniqueOrThrow.mockResolvedValue(comparisonProject);
-  tx.projectDefaults.findUnique.mockResolvedValue({ enabledExperimentalModules: ["competitors"] });
+  tx.projectDefaults.findUnique.mockResolvedValue({ enabledExperimentalModules: [] });
   tx.savedView.findMany.mockResolvedValue([comparisonView()]);
   tx.savedView.findFirst.mockResolvedValue(comparisonView());
   tx.projectMarket.findMany.mockResolvedValue([
@@ -88,7 +88,7 @@ it("does not accept a different session actor or a project credential as persona
   ).rejects.toBeInstanceOf(AuthorizationError);
   expect(transaction).not.toHaveBeenCalled();
 });
-it.each(["missing", "stale", "foreign", "conflict", "disabled"])(
+it.each(["missing", "stale", "foreign", "conflict"])(
   "retains explicit %s unavailability without a report read",
   async (kind) => {
     const args = input();
@@ -98,8 +98,6 @@ it.each(["missing", "stale", "foreign", "conflict", "disabled"])(
     if (kind === "foreign")
       tx.savedView.findFirst.mockResolvedValue({ ...comparisonView(), projectId: "other" });
     if (kind === "conflict") Object.assign(args.scopeParams, { device: "all" });
-    if (kind === "disabled")
-      tx.projectDefaults.findUnique.mockResolvedValue({ enabledExperimentalModules: [] });
     const result = await loadDashboardComparisonContext(
       comparisonProject.publicId,
       comparisonContext,

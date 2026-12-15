@@ -73,9 +73,12 @@ function referenceVariants(provider: string, restoreAlteredSerpResults?: boolean
         ? "keyword_research"
         : rate.feature.startsWith("backlinks_")
           ? "backlinks"
-          : ["domain_rank_overview", "historical_rank_overview", "relevant_pages"].includes(
-                rate.feature,
-              )
+          : [
+                "competitors_domain",
+                "domain_rank_overview",
+                "historical_rank_overview",
+                "relevant_pages",
+              ].includes(rate.feature)
             ? "domain_overview"
             : rate.feature;
       variants.push({

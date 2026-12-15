@@ -573,7 +573,13 @@
         "impressions": "Impressions (28d)",
         "ctr": "CTR",
         "avgPosition": "Avg. position",
-        "noData": "No data"
+        "noData": "No data",
+        "partialAudit": "partiell granskning",
+        "checkedOfTotal": "av {total, number} spårade ({checked, number} rankade)",
+        "filtered": "Filtered",
+        "filterImproved": "Filter improved keywords ({count, number})",
+        "filterDeclined": "Filter declined keywords ({count, number})",
+        "partialBadge": "Delvis"
       },
       "frozenPrompt": "Det här projektet är fryst. <verify>Verifiera ägarskapet för din webbplats</verify> för att aktivera det.",
       "quickCheck": {

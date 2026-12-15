@@ -164,6 +164,20 @@
       "observed": "What we found",
       "whatToCheck": "What to check",
       "openSource": "Open source page",
+      "openInPages": "Open in Pages",
+      "searchPlaceholder": "Filter issues or URLs…",
+      "urlSearchPlaceholder": "Filter URLs…",
+      "noMatchingIssues": "No issues match the current filter.",
+      "noMatchingUrls": "No URLs match this search.",
+      "onlyWithIssues": "Only with issues ({count, number})",
+      "allPages": "All URLs ({count, number})",
+      "severityFilter": {
+        "ariaLabel": "Filter issues by severity",
+        "all": "All ({count, number})",
+        "error": "Errors ({count, number})",
+        "warning": "Warnings ({count, number})",
+        "info": "Info ({count, number})"
+      },
       "rules": {
         "http_5xx": "Pages returning 5xx",
         "http_404": "Pages returning 404",
@@ -236,7 +250,18 @@
       "healthScore": "Health Score",
       "crawledPages": "Crawled pages",
       "errors": "Errors",
-      "warnings": "Warnings"
+      "warnings": "Warnings",
+      "partial": "Partial"
+    },
+    "config": {
+      "pageLimit": "{count, plural, one {Limit: # page} other {Limit: # pages}}",
+      "schedule": "Schedule: {cadence}",
+      "cadences": {
+        "off": "Off",
+        "daily": "Daily",
+        "weekly": "Weekly",
+        "monthly": "Monthly"
+      }
     }
   }
 }

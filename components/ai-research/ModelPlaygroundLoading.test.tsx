@@ -4,7 +4,6 @@ import aiMessages from "@/messages/core/en/project-ai-research.json";
 import trackingMessages from "@/messages/core/en/project-ai-tracking.json";
 import historyMessages from "@/messages/core/en/research-history.json";
 import sharedMessages from "@/messages/core/en/shared.json";
-import { render } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { ModelPlayground } from "./ModelPlayground";
 import { ModelPlaygroundLoading } from "./ModelPlaygroundLoading";
@@ -49,7 +48,7 @@ describe("model playground loading", () => {
       <ModelPlayground {...base} catalog={aiResearchCatalogFixture} engineOptions={[]} />,
       { messages },
     );
-    const loading = render(<ModelPlaygroundLoading />);
+    const loading = renderWithFeatureMessages(<ModelPlaygroundLoading />, { messages });
     expect(blocks(loading.container)).toEqual(blocks(page.container));
     expect(blocks(loading.container)).toEqual(["composer", "results", "toolbar"]);
     expect(loading.container.querySelector("[data-model-playground-layout]")).toHaveClass(
@@ -70,7 +69,7 @@ describe("model playground loading", () => {
       <ModelPlayground {...base} catalogFailure="no_source" engineOptions={[]} />,
       { messages },
     );
-    const loading = render(<ModelPlaygroundLoading />);
+    const loading = renderWithFeatureMessages(<ModelPlaygroundLoading />, { messages });
     expect(page.container.querySelector("[data-provider-locked]")).not.toBeNull();
     expect(loading.container.querySelector("[data-provider-locked]")).toBeNull();
     expect(

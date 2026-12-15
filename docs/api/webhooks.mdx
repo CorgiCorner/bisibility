@@ -1,25 +1,20 @@
 ---
 title: "Webhook endpoints"
-description: "Create, test, verify, update, and delete signed project webhook endpoints."
+description: "Receive signed alert events at your own HTTPS endpoint."
 ---
 
-Webhook endpoints are project resources. A write-capable token can list, create,
-and update them; deletion requires admin access. Personal-token access is also
-capped by the user's project membership role. A project can have at most 10
-endpoints. Existing projects above the cap can keep and update their endpoints,
-but must delete endpoints before creating another.
+A webhook endpoint receives alert events from bisibility as signed JSON `POST`
+requests. Every alert rule that uses the **Webhook** channel sends to every
+enabled endpoint in its project; endpoints have no per-rule or per-event filters.
+A project can have up to 10 endpoints.
 
-Every webhook-channel rule fans out to every enabled endpoint in its project.
-Endpoints are not selected per rule and do not have event filters.
+## Create an endpoint
 
-| Method | Path | Purpose |
-| - | - | - |
-| `GET` | `/projects/{project_id}/webhooks` | List endpoints. |
-| `POST` | `/projects/{project_id}/webhooks` | Create an endpoint. |
-| `PATCH` | `/projects/{project_id}/webhooks/{webhook_id}` | Update or rotate its secret. |
-| `DELETE` | `/projects/{project_id}/webhooks/{webhook_id}` | Delete an endpoint. |
-
-Create request:
+```http
+POST /api/v1/projects/{project_id}/webhooks
+Authorization: Bearer <api_key>
+Content-Type: application/json
+```
 
 ```json
 {
@@ -30,35 +25,91 @@ Create request:
 }
 ```
 
-`hmac_secret` is required on create, optional on patch, non-null, at least 16
-characters, and write-only. It is encrypted at rest and is never returned.
-Omit it on patch to keep the current secret, or send a non-empty value to
-rotate. Sending `null` or `""` is a validation error.
+`hmac_secret` is required, at least 16 characters, and never returned. To rotate
+it, send a new value with `PATCH`; omit it to keep the current one. The response
+has `id` (`we_...`), `url`, `description`, `enabled`, `last_delivery_at` (last
+successful delivery), `created_at`, and `updated_at`.
 
-Every endpoint response has this exact shape:
+Only project admins and owners can manage endpoints. Creating and updating
+require the `write` scope, and deleting requires the `admin` scope. Private-network and
+loopback URLs are rejected. A self-hosted instance can allow them with
+`WEBHOOK_ALLOW_PRIVATE_NETWORK=1`; read
+[Webhook SSRF and private-network delivery](/self-hosting/security#webhook-ssrf-and-private-network-delivery)
+first.
 
-| Field | Type | Meaning |
+| Method | Path | Purpose |
 | - | - | - |
-| `id` | string | Strict v3 public endpoint ID (`we_` plus a 24-character CUID2 suffix). |
-| `url` | string | Delivery URL. |
-| `description` | string or null | Optional label. |
-| `enabled` | boolean | Whether delivery is active. |
-| `last_delivery_at` | date-time or null | Most recent successful delivery. |
-| `created_at` | date-time | Creation time. |
-| `updated_at` | date-time | Last resource update. |
+| `GET` | `/api/v1/projects/{project_id}/webhooks` | List endpoints. |
+| `POST` | `/api/v1/projects/{project_id}/webhooks` | Create an endpoint. |
+| `PATCH` | `/api/v1/projects/{project_id}/webhooks/{webhook_id}` | Update an endpoint or rotate its secret. |
+| `DELETE` | `/api/v1/projects/{project_id}/webhooks/{webhook_id}` | Delete an endpoint. |
 
-Failed attempts do not change `last_delivery_at`. Private-network and loopback
-targets are rejected by default. Self-hosters who deliberately need them can
-set `WEBHOOK_ALLOW_PRIVATE_NETWORK=1` after reviewing the SSRF implications;
-see [Webhook SSRF and private-network delivery](/self-hosting/security#webhook-ssrf-and-private-network-delivery).
+## Verify signatures
+
+Each request carries two headers:
+
+- `X-Bisibility-Timestamp`: Unix seconds.
+- `X-Bisibility-Signature`: `sha256=<hex digest>`.
+
+The digest is HMAC-SHA256 of `` `${timestamp}.${body}` ``, where `body` is the
+raw request body before JSON parsing. Reject timestamps more than 300 seconds
+old to block replays.
+
+```js
+import { createHmac, timingSafeEqual } from "node:crypto";
+
+export function verifyBisibilityWebhook({ rawBody, secret, signature, timestamp }) {
+  const sentAt = Number(timestamp);
+  const now = Math.floor(Date.now() / 1000);
+  if (!Number.isInteger(sentAt) || Math.abs(now - sentAt) > 300) return false;
+  if (!signature?.startsWith("sha256=")) return false;
+
+  const supplied = Buffer.from(signature.slice("sha256=".length), "hex");
+  const expected = createHmac("sha256", secret)
+    .update(`${timestamp}.${rawBody}`)
+    .digest();
+
+  return supplied.length === expected.length && timingSafeEqual(supplied, expected);
+}
+```
+
+## Test delivery
+
+In the app's endpoint list, select **Send test event**. The result shows the HTTP
+status and latency, or the reason for a failure. Your receiver gets a signed
+`webhook.test` event:
+
+```json
+{
+  "event": "webhook.test",
+  "schemaVersion": 3,
+  "created_at": "2026-07-25T12:00:03.000Z",
+  "data": {
+    "project_domain": "example.com",
+    "project_id": "prj_a00000000000000000000000",
+    "webhook_id": "we_a00000000000000000000000"
+  }
+}
+```
 
 ## Event envelopes
 
-All outbound bodies are JSON objects with `event`, `created_at`, `data`, and
-`schemaVersion`. Keyword alert events, the daily cap notice and test deliveries use version 3.
-Non-keyword alert events use their own names and version. Every resource ID in
-`data` is a strict v3 public ID. Raw database and Temporal identifiers never
-cross this boundary.
+Every body is a JSON object with `event`, `schemaVersion`, `created_at`, and
+`data`. Check `event` and `schemaVersion` before you read `data`, and ignore
+events you do not handle. Events carry no event or delivery ID.
+
+| Event | `schemaVersion` | Sent when |
+| - | - | - |
+| `alert.fired` | 3 | A keyword alert fires. |
+| `alert.digest` | 3 | Several keyword alerts are grouped. `data.alerts` holds up to 200 `alert.fired` data objects, plus the rule fields and `suppressed_today_count`. |
+| `alert.subject.fired` | 1 | A non-keyword alert fires, such as an AI Search change. |
+| `alert.subject.digest` | 1 | Non-keyword alerts are grouped. AI Search alerts always use this. |
+| `alert.daily_cap_reached` | 3 | A rule used up its daily delivery budget. Sent once, with `rule_id`, `rule_name`, and `suppressed_count`. The rule may be one the REST API does not list. |
+| `webhook.test` | 3 | You sent a test event. |
+
+Keyword and non-keyword alerts are never mixed in one digest. Turn on the
+**Webhook** channel for a non-keyword rule only when your receiver can handle or
+safely ignore `alert.subject.*` events.
 
 ### `alert.fired`
 
@@ -85,83 +136,19 @@ cross this boundary.
 }
 ```
 
-Consumers should branch on the event and schema version before interpreting
-`data`. Version 3 establishes the final public-ID prefix contract; a future
-semantic change requires a `schemaVersion` bump. It intentionally has no event
-or delivery ID.
+### `alert.subject.fired`
 
-A test delivery uses the `webhook.test` envelope below on the same signed
-posting path.
+`data` has a `subject` and `evidence` instead of keyword and position fields.
 
-### `alert.digest`
-
-`data.alerts` contains full `alert.fired.data` objects. Webhook batches contain
-at most 200 alerts and are not shortened.
-
-```json
-{
-  "event": "alert.digest",
-  "schemaVersion": 3,
-  "created_at": "2026-07-25T12:05:00.000Z",
-  "data": {
-    "alert_count": 1,
-    "alerts": [
-      {
-        "action": "Review the ranking page and recent SERP changes.",
-        "after_position": 11,
-        "alert_id": "al_a00000000000000000000000",
-        "before_position": 4,
-        "condition_type": "position_drop",
-        "fired_at": "2026-07-25T12:00:00.000Z",
-        "headline": "Rank tracker dropped from #4 to #11",
-        "keyword": "rank tracker",
-        "keyword_id": "kw_a00000000000000000000000",
-        "project_domain": "example.com",
-        "project_id": "prj_a00000000000000000000000",
-        "rule_id": "alr_a00000000000000000000000",
-        "rule_name": "Important position drops"
-      }
-    ],
-    "condition_type": "position_drop",
-    "project_domain": "example.com",
-    "project_id": "prj_a00000000000000000000000",
-    "rule_id": "alr_a00000000000000000000000",
-    "rule_name": "Important position drops",
-    "suppressed_today_count": 0
-  }
-}
-```
-
-### `alert.subject.fired` and `alert.subject.digest`
-
-These separate event names use `schemaVersion: 1`. The existing version 3
-`alert.fired` and `alert.digest` events contain keyword alerts only. A digest
-that would mix the two contracts is split into separate deliveries.
-
-Endpoints do not subscribe to individual event names. All enabled project
-endpoints receive the new events when a non-keyword rule uses the **Webhook**
-channel. Leave that channel off until your receiver supports the new event
-names or can ignore them safely. Receivers should dispatch on `event` and
-`schemaVersion` before decoding the body.
-
-`alert.subject.fired` carries a `subject` and `evidence` in `data`, without
-keyword or position fields. `alert.subject.digest` uses the digest metadata
-shown above, with `data.alerts` containing only `alert.subject.fired.data`
-objects. AI Search uses digest delivery.
-
-`subject` identifies what the alert is about:
-
-- `kind` names the subject type. Today it is `search_property`, a Search
-  Console property. Later alert types add new kinds, so ignore a kind you do
-  not handle.
-- `key` identifies the subject, such as `sc-domain:example.com`.
-- `scope` narrows the subject. For a Search Console property it is the search
+- `subject.kind` names the subject type, such as `search_property` (a Search
+  Console property). Ignore kinds you do not handle.
+- `subject.key` identifies it, such as `sc-domain:example.com`.
+- `subject.scope` narrows it. For a Search Console property it is the search
   type: `web`, `webMultimodal`, or `discover`.
-- `occurrence` identifies the event within that subject and scope. For a
-  Search Console property it is the last date of the evaluated period.
+- `subject.occurrence` identifies this event, such as the last date of the
+  evaluated period.
 
-`evidence` has a `condition` and a `version`. Read the rest of the object only
-when you recognize both.
+Read `evidence` only when you recognize both its `condition` and `version`.
 
 #### AI Search metric changes
 
@@ -214,100 +201,28 @@ when you recognize both.
 }
 ```
 
-The dates are inclusive Search Console dates. `metric` is `clicks`,
-`impressions`, or `ctr`, and `direction` is `drop` or `rise`.
-`window_days` is the length of each period. `threshold_pct` is the relative
-change threshold, even for CTR.
+`metric` is `clicks`, `impressions`, or `ctr`, and `direction` is `drop` or
+`rise`. Dates are inclusive Search Console dates, and `window_days` is the length
+of each period. `threshold_pct` is the relative change threshold, including for CTR.
+`pages` lists up to eight affected pages with whole-period values (ratios for CTR,
+such as `0.13` for 13%). `matching_page_count` counts every affected page. Page
+URLs longer than 500 characters are shortened with an ellipsis; the **Alerts** page
+shows them in full.
 
-`pages` shows up to eight affected pages with their `earlier` and `later`
-values. These are whole-period sums for clicks and impressions, and ratios
-for CTR (for example, `0.13` for 13%). `matching_page_count` includes every
-affected page after cooldown, even when the event retains only the top 5,000.
-Preview URLs are limited to 500 characters and end with an ellipsis when
-shortened. The Alerts feed shows full URLs for the previewed pages. The evidence
-version is 3. The webhook envelope version is unchanged.
+## Retries
 
-### `alert.daily_cap_reached`
+Each request times out after 10 seconds, and redirects are not followed. Network
+errors, `408`, `429`, and `5xx` responses are retried; other `4xx` responses are
+final. bisibility makes up to five attempts, retrying after about 10, 20, 40, and
+80 seconds. For `429`, it honors `Retry-After` (seconds or an HTTP date, up to 10
+minutes) and waits 60 seconds when the header is missing or invalid. Failed
+attempts do not change `last_delivery_at`.
 
-This notice is sent once when a rule exhausts its daily delivery-batch budget.
-App-only rule kinds, such as AI Search metric-change rules, may send this notice
-even though the REST API does not list the rule. Receivers must tolerate an
-unknown `data.rule_id`.
+## Related operations
 
-```json
-{
-  "event": "alert.daily_cap_reached",
-  "schemaVersion": 3,
-  "created_at": "2026-07-25T18:00:00.000Z",
-  "data": {
-    "project_id": "prj_a00000000000000000000000",
-    "rule_id": "alr_a00000000000000000000000",
-    "rule_name": "Important position drops",
-    "suppressed_count": 1
-  }
-}
-```
+- [`GET /projects/{project_id}/webhooks`](/api-reference/webhooks/list-webhook-endpoints) (`listWebhookEndpoints`)
+- [`POST /projects/{project_id}/webhooks`](/api-reference/webhooks/create-a-webhook-endpoint) (`createWebhookEndpoint`)
+- [`PATCH /projects/{project_id}/webhooks/{webhook_id}`](/api-reference/webhooks/update-a-webhook-endpoint) (`updateWebhookEndpoint`)
+- [`DELETE /projects/{project_id}/webhooks/{webhook_id}`](/api-reference/webhooks/delete-a-webhook-endpoint) (`deleteWebhookEndpoint`)
 
-### `webhook.test`
-
-Sent by **Send test event**. It carries no alert data.
-
-```json
-{
-  "event": "webhook.test",
-  "schemaVersion": 3,
-  "created_at": "2026-07-25T12:00:03.000Z",
-  "data": {
-    "project_domain": "example.com",
-    "project_id": "prj_a00000000000000000000000",
-    "webhook_id": "we_a00000000000000000000000"
-  }
-}
-```
-
-`webhook_id` identifies the endpoint the test was sent to.
-
-## Verify signatures
-
-Each request has:
-
-- `X-Bisibility-Timestamp`: Unix seconds.
-- `X-Bisibility-Signature`: `sha256=<hex digest>`.
-
-The digest is HMAC-SHA256 over the exact UTF-8 signing string
-`` `${timestamp}.${body}` ``, where `body` is the raw request body before JSON
-parsing. Reject timestamps outside a 300-second window to prevent replay.
-
-```js
-import { createHmac, timingSafeEqual } from "node:crypto";
-
-export function verifyBisibilityWebhook({ rawBody, secret, signature, timestamp }) {
-  const sentAt = Number(timestamp);
-  const now = Math.floor(Date.now() / 1000);
-  if (!Number.isInteger(sentAt) || Math.abs(now - sentAt) > 300) return false;
-  if (!signature?.startsWith("sha256=")) return false;
-
-  const supplied = Buffer.from(signature.slice("sha256=".length), "hex");
-  const expected = createHmac("sha256", secret)
-    .update(`${timestamp}.${rawBody}`)
-    .digest();
-
-  return supplied.length === expected.length && timingSafeEqual(supplied, expected);
-}
-```
-
-## Test and delivery behavior
-
-In the endpoint list, select **Send test event**. A successful result shows the
-HTTP status and latency. A failure also shows the concrete reason. The receiver
-can identify the signed test through `event === "webhook.test"`.
-
-Each request has a 10-second timeout and redirects are not followed. HTTP 4xx
-responses are permanent except 408 and 429. Network errors, 408, and 5xx
-responses are retryable. Webhook delivery makes at most five attempts: the
-first attempt, then exponential retries after about 10, 20, 40, and 80 seconds.
-
-For 429, `Retry-After` accepts delta-seconds or an HTTP date. A missing, invalid,
-non-positive, or expired 429 value uses 60 seconds. The requested delay is
-capped at 10 minutes. This 60-second default applies only to 429, not to generic
-5xx backoff.
+Exact request and response schemas live in the generated API Reference.

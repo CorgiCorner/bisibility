@@ -126,7 +126,8 @@
         "rule": "Aturan",
         "project": "Proyek",
         "condition": "Kondisi"
-      }
+      },
+      "anyTrackedCompetitor": "Kompetitor mana pun yang dipantau"
     },
     "delivery": {
       "deadLetter": "Gagal / dead letter",
@@ -175,7 +176,8 @@
       "statusLearning": "Mempelajari",
       "statusSetup": "Perlu penyiapan",
       "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · Klik turun · {percent, number}%} rise {AI Search · Klik naik · {percent, number}%} other {Perubahan metrik AI Search · {percent, number}%}}} impressions {{direction, select, drop {AI Search · Tayangan turun · {percent, number}%} rise {AI Search · Tayangan naik · {percent, number}%} other {Perubahan metrik AI Search · {percent, number}%}}} ctr {{direction, select, drop {AI Search · CTR turun · {percent, number}%} rise {AI Search · CTR naik · {percent, number}%} other {Perubahan metrik AI Search · {percent, number}%}}} other {Perubahan metrik AI Search · {percent, number}%}}",
-      "aiSearchPeriod": "{days, number} hari"
+      "aiSearchPeriod": "{days, number} hari",
+      "anyTrackedCompetitor": "Kompetitor mana pun yang dipantau"
     },
     "drawer": {
       "savePaused": "Simpan (dijeda)",
@@ -296,7 +298,13 @@
         "target": "Pilih setidaknya satu target.",
         "thresholdPosition": "Pilih posisi ambang batas.",
         "topN": "Pilih batas Top N."
-      }
+      },
+      "anyTrackedCompetitor": "Kompetitor mana pun yang dipantau",
+      "chooseCompetitor": "Pilih kompetitor",
+      "customCompetitorDomain": "Domain kustom...",
+      "customCompetitorLabel": "Domain kompetitor kustom",
+      "useAnyTrackedCompetitor": "Atau pantau semua kompetitor yang dilacak",
+      "customCompetitorPlaceholder": "competitor.com"
     },
     "webhook": {
       "description": "Event: alert.fired, alert.digest, dan alert.daily_cap_reached. Setiap endpoint yang aktif di proyek ini menerima semua peringatan dari kanal webhook. Secret HMAC dienkripsi saat tersimpan, hanya bisa ditulis, dan tidak bisa dibaca kembali.",

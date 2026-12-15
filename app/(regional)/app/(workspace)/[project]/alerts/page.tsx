@@ -6,6 +6,7 @@ import { loadCoreMessages } from "@/i18n/catalog-loader.server";
 import { resolveRegionalDocumentLocale } from "@/i18n/document-locale.server";
 import { deleteAlertRule, deleteWebhookEndpoint, testWebhookEndpoint } from "@/lib/actions/alerts";
 import { alertTemplates } from "@/lib/alerts/alert-data";
+import { ANY_TRACKED_COMPETITOR } from "@/lib/alerts/schema";
 import { getAlertFeedStats } from "@/lib/api/alert-list";
 import { canProjectAction, canReadProjectAudit } from "@/lib/auth/capabilities";
 import {
@@ -53,6 +54,19 @@ export default async function AlertsPage({ params, searchParams }: Readonly<Aler
     isProviderConnected(active.id, "gsc"),
   ]);
   const canCreateKeyword = canProjectAction(active.role, "create", "keyword");
+  const rawNewRule = Array.isArray(feedSearchParams?.newRule)
+    ? feedSearchParams?.newRule[0]
+    : feedSearchParams?.newRule;
+  const rawCompetitor = Array.isArray(feedSearchParams?.competitor)
+    ? feedSearchParams?.competitor[0]
+    : feedSearchParams?.competitor;
+  const initialNewRule =
+    rawNewRule === "competitor_overtake"
+      ? {
+          competitorDomain: rawCompetitor?.trim() || ANY_TRACKED_COMPETITOR,
+          conditionType: "competitor_overtake" as const,
+        }
+      : null;
 
   if (
     active.keywordCount === 0 &&
@@ -94,6 +108,7 @@ export default async function AlertsPage({ params, searchParams }: Readonly<Aler
           gscConnected={gscConnected}
           gscInstallHref={gscInstallUrl(active.id)}
           hasTrackedKeywords={active.keywordCount > 0}
+          initialNewRule={initialNewRule}
           projectDomain={view.project.domain}
           projectId={view.project.id}
           projectName={view.project.name}

@@ -1,4 +1,5 @@
 import { appPath, type ProjectRef } from "@/lib/routing/app-path";
+import { experimentalModuleKeys } from "@/lib/settings/experimental-modules";
 import type { Icon } from "@phosphor-icons/react";
 import { ChartBarIcon as ChartBar } from "@phosphor-icons/react/dist/ssr/ChartBar";
 import { CodeIcon as Code } from "@phosphor-icons/react/dist/ssr/Code";
@@ -44,7 +45,14 @@ export const settingsSectionGroups = [
   { id: "project", sections: ["general", "tags", "context", "business-locations"] },
   { id: "measurement", sections: ["data-sources", "conversions", "tracking", "competitors"] },
   { id: "team", sections: ["notifications", "team", "billing", "usage"] },
-  { id: "administration", sections: ["developers", "experimental", "advanced"] },
+  {
+    id: "administration",
+    sections: [
+      "developers",
+      ...(experimentalModuleKeys.length > 0 ? (["experimental"] as const) : []),
+      "advanced",
+    ],
+  },
 ] as const satisfies ReadonlyArray<{ id: string; sections: readonly SettingsSectionId[] }>;
 
 export function settingsSectionLabel(t: SettingsShellTranslations, section: SettingsSectionId) {

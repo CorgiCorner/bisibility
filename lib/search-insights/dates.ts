@@ -173,3 +173,25 @@ export function formatDateLabel(key: string, format: DateFormat = "month_first")
 export function formatDateRangeLabel(window: DateWindow, format: DateFormat = "month_first") {
   return formatDateRange(window.start, window.end, format);
 }
+
+export function organicSessionsImportCoversWindow(
+  importState: {
+    cursorDate: string | null;
+    earliestTargetDate: string | null;
+    finalizedThroughDate: string | null;
+    state: string;
+  } | null,
+  window: FinalizedWindow,
+  comparesPrevious = true,
+) {
+  if (!importState?.finalizedThroughDate) return false;
+  if (importState.finalizedThroughDate < window.current.end) return false;
+  const oldestStoredDate =
+    importState.state === "completed"
+      ? importState.earliestTargetDate
+      : importState.cursorDate
+        ? addDays(importState.cursorDate, 1)
+        : null;
+  const earliestRequiredDate = comparesPrevious ? window.previous.start : window.current.start;
+  return Boolean(oldestStoredDate && oldestStoredDate <= earliestRequiredDate);
+}

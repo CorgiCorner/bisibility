@@ -148,4 +148,23 @@ describe("backlinks filters model", () => {
       ),
     ).toHaveLength(0);
   });
+
+  it("keeps spam scores above 10 visible under default Filters 0 and only filters when narrowed", () => {
+    expect(activeBacklinksFilterCount(emptyBacklinksFilters)).toBe(0);
+    for (const spamScore of [0, 11, 52, 100]) {
+      const group = groupBacklinksByDomain(
+        [row({ sourceDomain: `s${spamScore}.example`, spamScore })],
+        now,
+      )[0];
+      expect(groupMatchesBacklinksFilters(group, emptyBacklinksFilters, now)).toBe(true);
+    }
+
+    const narrowed = filters({ spamScore: [0, 10] });
+    expect(activeBacklinksFilterCount(narrowed)).toBe(1);
+    const highSpam = groupBacklinksByDomain(
+      [row({ sourceDomain: "highspam.example", spamScore: 11 })],
+      now,
+    )[0];
+    expect(groupMatchesBacklinksFilters(highSpam, narrowed, now)).toBe(false);
+  });
 });

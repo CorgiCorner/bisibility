@@ -573,7 +573,13 @@
         "impressions": "Impressions (28d)",
         "ctr": "CTR",
         "avgPosition": "Avg. position",
-        "noData": "No data"
+        "noData": "No data",
+        "partialAudit": "부분 감사",
+        "checkedOfTotal": "추적 {total, number}개 중 ({checked, number}개 순위 노출)",
+        "filtered": "Filtered",
+        "filterImproved": "Filter improved keywords ({count, number})",
+        "filterDeclined": "Filter declined keywords ({count, number})",
+        "partialBadge": "부분"
       },
       "frozenPrompt": "이 프로젝트는 동결되었습니다. 활성화하려면 <verify>웹사이트 소유권을 확인</verify>하세요.",
       "quickCheck": {

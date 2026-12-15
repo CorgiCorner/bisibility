@@ -2342,6 +2342,21 @@
         "promptSchedules": "Vérifications de prompts par semaine"
       },
       "previewFailed": "Impossible de prévisualiser ce changement. Réessaie."
+    },
+    "domainContext": {
+      "aria": "Modules du domaine",
+      "domainOverview": "Domain Overview",
+      "backlinks": "Backlinks",
+      "competitors": "Concurrents",
+      "quickPickAria": "Sélection rapide de domaine",
+      "quickPickLabel": "Changement rapide :",
+      "yourSite": "Votre site",
+      "moreCompetitors": "+{count, number} autres",
+      "lessCompetitors": "Voir moins",
+      "tracked": "Suivi",
+      "trackCompetitor": "Suivre ce concurrent",
+      "tracking": "Ajout...",
+      "trackError": "Impossible d'ajouter le concurrent. Actualisez et réessayez."
     }
   }
 }

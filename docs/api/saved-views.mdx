@@ -1,31 +1,24 @@
 ---
 title: "Saved views"
-description: "Manage saved keyword and competitor comparison views."
+description: "Save, list, and delete named filter views for keywords and competitors."
 ---
 
-Paths are relative to `/api/v1`. All routes use a project-scoped API key -
-`Authorization: Bearer <api_key>` - that must belong to the project in the
-path. See [Authentication](/authentication) for scopes.
+A saved view stores a named set of filters and display settings for the
+**Rank Tracker** keyword list or the **Competitors** report. It changes no data: deleting a
+view leaves keywords untouched. Listing requires the `read` scope. Saving and
+deleting require the `write` scope. To delete a view, you also need an admin or owner role
+unless you use your personal access token to delete a view you created.
 
-| Method | Path | Purpose |
-| - | - | - |
-| `GET` | `/projects/{project_id}/saved-views?surface=keywords` | List views for one surface (`keywords` by default or `competitors`). |
-| `POST` | `/projects/{project_id}/saved-views` | Save a named, versioned surface config. |
-| `DELETE` | `/projects/{project_id}/saved-views/{view_id}` | Delete a view through the project-scoped route. |
-| `DELETE` | `/saved-views/{view_id}` | Delete the same view through the short route. |
+| Field | Description |
+| - | - |
+| `name` | 1 to 48 characters. Unique per project and surface. |
+| `surface` | `keywords` (default) or `competitors`. |
+| `config` | The view's settings. A competitor view uses `version: 1`, an exact location and device, filters, and excluded keyword IDs. |
 
-Every response includes `surface`. A create request accepts either a keyword
-config or a competitor config with `surface: "competitors"`, `version: 1`, an
-exact Google location/device scope, filters, and public keyword exclusions. The
-optional top-level `surface` is also accepted for API clients. Names are scoped
-by project and surface, so a Keywords view and a Competitors view may share a
-name without overwriting one another.
-
-Saved views store presentation state; deleting one does not mutate keywords.
-
-The generated
-[OpenAPI JSON](https://bisibility.com/api/v1/openapi.json) remains the
-machine-readable source of truth for request and response schemas.
+A keyword view and a competitor view can share a name. List one surface at a
+time with `GET /projects/{project_id}/saved-views?surface=competitors`. Delete
+through the project route or the short `/saved-views/{view_id}` route; both do
+the same thing.
 
 ## Related operations
 
@@ -33,5 +26,3 @@ machine-readable source of truth for request and response schemas.
 - [`POST /projects/{project_id}/saved-views`](/api-reference/saved-views/create-a-saved-view) (`createSavedView`)
 - [`DELETE /projects/{project_id}/saved-views/{view_id}`](/api-reference/saved-views/delete-a-project-saved-view) (`deleteProjectSavedView`)
 - [`DELETE /saved-views/{view_id}`](/api-reference/saved-views/delete-a-saved-view-by-id) (`deleteSavedView`)
-
-Exact request and response schemas live in the generated API Reference.

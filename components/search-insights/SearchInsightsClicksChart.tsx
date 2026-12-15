@@ -4,6 +4,8 @@ import { ChartMarkerLegend } from "@/components/charts/ChartMarkerLegend";
 import { TimeSeriesChart } from "@/components/charts/TimeSeriesChart";
 import { Card } from "@/components/ui/Card";
 import { ChartRegion } from "@/components/ui/ChartRegion";
+import { SkeletonBar } from "@/components/ui/LoadingSkeleton";
+import { LoadingStatus } from "@/components/ui/LoadingStatus";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import type { ChartMarker } from "@/lib/annotations/marker-style";
 import type { DailyClickPoint } from "@/lib/search-insights/queries/daily-clicks-model";
@@ -16,9 +18,31 @@ export type SearchInsightsClicksChartProps = {
   projectId: string;
 };
 
+export function SearchInsightsClicksChartSkeletonCard() {
+  return (
+    <Card
+      className="flex min-w-0 flex-col px-5 py-4.5"
+      data-search-insights-clicks-chart-skeleton=""
+      size="md"
+    >
+      <SkeletonBar className="h-[1lh] w-32 text-ui-section" />
+      <SkeletonBar radius="card" className="mt-3 h-64 w-full" />
+    </Card>
+  );
+}
+
 export function SearchInsightsClicksChartLoading() {
   const t = useTranslations("projectSearchInsights.copy");
-  return <Card aria-label={t("clicksPerDayLoading")} className="h-64 animate-pulse bg-bg-sunken" />;
+  return (
+    <>
+      <LoadingStatus text={t("clicksPerDayLoading")} />
+      <section aria-busy="true" aria-label={t("clicksPerDayLoading")} className="min-w-0">
+        <div aria-hidden="true" className="min-w-0">
+          <SearchInsightsClicksChartSkeletonCard />
+        </div>
+      </section>
+    </>
+  );
 }
 
 export function SearchInsightsClicksChart({

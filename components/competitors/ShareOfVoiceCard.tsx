@@ -1,22 +1,34 @@
+"use client";
+
 import { LocalizedMeasurementHelp } from "@/components/measurement-help/LocalizedMeasurementHelp";
 import { Card } from "@/components/ui/Card";
+import { type RowActionItem, RowActionsMenu } from "@/components/ui/RowActionsMenu";
 import { SectionTitle } from "@/components/ui/SectionTitle";
+import type { CompetitorScope } from "@/lib/competitors/scope-model";
 import type { CompetitorFilter, CompetitorKind, CompetitorMarket } from "@/lib/competitors/types";
+import { competitorWorkspaceHref } from "@/lib/competitors/workspace-navigation";
+import { appPath, type ProjectRef } from "@/lib/routing/app-path";
 import { InfoIcon as Info } from "@phosphor-icons/react/dist/csr/Info";
+import { useRouter } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { CompetitorFilterControls } from "./CompetitorFilterControls";
 import { CompetitorTile } from "./CompetitorTile";
+import { SOV_LIST_CLASS, SOV_NAME_COL_CLASS, SOV_ROW_CLASS } from "./competitors-sov-layout";
 import { ManagedCompetitorControls } from "./ManagedCompetitorControls";
 
 type ShareOfVoiceCardProps = {
+  activeViewId?: string | null;
   canDelete: boolean;
   canUpdate: boolean;
   filter: CompetitorFilter;
   market: CompetitorMarket;
   onFilterChange: (filter: CompetitorFilter) => void;
   projectId: string;
+  projectRef?: ProjectRef;
+  scope?: CompetitorScope | null;
   scopeControls?: ReactNode;
+  showFilters?: boolean;
 };
 
 const kindStyles = {
@@ -28,17 +40,22 @@ const kindStyles = {
 } satisfies Record<CompetitorKind, { color: string; background: string }>;
 
 export function ShareOfVoiceCard({
+  activeViewId = null,
   canDelete,
   canUpdate,
   filter,
   market,
   onFilterChange,
   projectId,
+  projectRef,
+  scope = null,
   scopeControls,
+  showFilters = true,
 }: Readonly<ShareOfVoiceCardProps>) {
   const t = useTranslations("projectCompetitors.ui");
+  const sovCol = useTranslations("projectCompetitors.ui.sovCol");
+  const router = useRouter();
   const format = useFormatter();
-  const maxShare = Math.max(1, ...market.shares.map((competitor) => competitor.shareOfVoice ?? 0));
   const emptyCopy = {
     quality_unknown: t("sovQualityUnknown"),
     completed_unranked: t("sovCompletedUnranked"),
@@ -60,7 +77,7 @@ export function ShareOfVoiceCard({
               report={{ counts: market.quality }}
             />
           </div>
-          <span>
+          <span className="text-xs text-fg-muted">
             {t("sovScope", {
               device: market.device === "mobile" ? t("mobile") : t("desktop"),
               language: market.languageLabel,
@@ -70,11 +87,13 @@ export function ShareOfVoiceCard({
             })}
           </span>
         </div>
-        <CompetitorFilterControls
-          filter={filter}
-          onFilterChange={onFilterChange}
-          tags={market.tags}
-        />
+        {showFilters ? (
+          <CompetitorFilterControls
+            filter={filter}
+            onFilterChange={onFilterChange}
+            tags={market.tags}
+          />
+        ) : null}
       </div>
 
       <p className="mt-3 text-xs text-fg-muted" aria-live="polite">
@@ -100,10 +119,11 @@ export function ShareOfVoiceCard({
       ) : null}
 
       {market.dataState === "ranked" ? (
-        <div className="mt-4.5 flex flex-col gap-[13px]">
+        <div className={SOV_LIST_CLASS}>
           {market.shares.map((competitor) => {
             const kind = kindStyles[competitor.kind];
-            const barWidth = `${Math.round(((competitor.shareOfVoice ?? 0) / maxShare) * 100)}%`;
+            const sovValue = Math.max(0, Math.min(100, competitor.shareOfVoice ?? 0));
+            const barWidth = sovValue > 0 ? `${Math.max(2, Math.round(sovValue))}%` : "0%";
             const managed =
               competitor.id && competitor.kind === "Managed"
                 ? {
@@ -113,21 +133,54 @@ export function ShareOfVoiceCard({
                     label: competitor.label,
                   }
                 : null;
+            const actionItems: RowActionItem[] =
+              managed && projectRef
+                ? [
+                    {
+                      label: sovCol("compareRival"),
+                      onSelect: () =>
+                        router.push(
+                          competitorWorkspaceHref(projectRef, {
+                            rival: managed.id,
+                            scope,
+                            tab: "gap",
+                            viewId: activeViewId,
+                          }),
+                        ),
+                    },
+                    {
+                      label: t("inspectDomainOverview", { domain: competitor.domain }),
+                      onSelect: () =>
+                        router.push(
+                          `${appPath(projectRef, "domain-overview")}?domain=${encodeURIComponent(competitor.domain)}`,
+                        ),
+                    },
+                    {
+                      label: sovCol("inspectBacklinks", { domain: competitor.domain }),
+                      onSelect: () =>
+                        router.push(
+                          `${appPath(projectRef, "backlinks")}?target=${encodeURIComponent(competitor.domain)}&scope=site`,
+                        ),
+                    },
+                    {
+                      label: sovCol("manageTracked"),
+                      onSelect: () =>
+                        router.push(competitorWorkspaceHref(projectRef, { tab: "tracked" })),
+                    },
+                  ]
+                : [];
 
             return (
-              <div
-                className="flex flex-wrap items-center gap-x-3 gap-y-2 sm:flex-nowrap"
-                key={competitor.id ?? competitor.domain}
-              >
+              <div className={SOV_ROW_CLASS} key={competitor.id ?? competitor.domain}>
                 <CompetitorTile domain={competitor.domain} initials={competitor.initials} />
-                <span className="flex min-w-0 flex-1 items-center gap-[7px] sm:w-[190px] sm:flex-none">
+                <span className={SOV_NAME_COL_CLASS}>
                   <span className="min-w-0">
                     <span className="block truncate text-[13px] font-semibold">
                       {competitor.label}
                     </span>
                     {competitor.kind === "Managed" ? (
                       <a
-                        className="block truncate font-sans tabular-nums text-[10px] text-fg-muted outline-none transition-colors hover:text-accent-text focus-visible:text-accent-text"
+                        className="block truncate font-sans tabular-nums text-[10.5px] text-fg-muted outline-none transition-colors hover:text-accent-text focus-visible:text-accent-text"
                         href={`https://${competitor.domain}`}
                         rel="noopener noreferrer"
                         target="_blank"
@@ -135,7 +188,7 @@ export function ShareOfVoiceCard({
                         {competitor.domain}
                       </a>
                     ) : competitor.label !== competitor.domain ? (
-                      <span className="block truncate font-sans tabular-nums text-[10px] text-fg-muted">
+                      <span className="block truncate font-sans tabular-nums text-[10.5px] text-fg-muted">
                         {competitor.domain}
                       </span>
                     ) : null}
@@ -149,26 +202,67 @@ export function ShareOfVoiceCard({
                     </span>
                   ) : null}
                 </span>
-                <span className="h-2.5 min-w-[160px] flex-1 overflow-hidden rounded-full bg-bg-sunken">
+                <span className="h-2.5 min-w-[120px] flex-1 overflow-hidden rounded-full bg-bg-sunken">
                   <span
                     aria-hidden
                     className="block h-full rounded-full"
                     style={{ backgroundColor: competitor.color, width: barWidth }}
                   />
                 </span>
-                <span className="w-full text-right font-sans tabular-nums text-xs text-fg-muted sm:w-[130px]">
+                <span className="w-[104px] text-right font-sans tabular-nums text-xs font-semibold text-fg">
                   {t("sharedKeywordsPercent", {
                     count: competitor.sharedKeywords,
                     percent: Math.round(competitor.shareOfVoice ?? 0),
                   })}
                 </span>
+                <div className="hidden items-center gap-3 font-sans tabular-nums text-[11px] text-fg-muted xl:flex">
+                  <span className="w-16 text-right">
+                    {sovCol("avgPos")}{" "}
+                    <strong className="font-semibold text-fg">
+                      {competitor.avgPosition != null
+                        ? `#${competitor.avgPosition.toFixed(1)}`
+                        : "-"}
+                    </strong>
+                  </span>
+                  <span className="w-14 text-right">
+                    {sovCol("top3")}{" "}
+                    <strong className="font-semibold text-fg">
+                      {format.number(competitor.top3Count ?? 0)}
+                    </strong>
+                  </span>
+                  <span className="w-16 text-right">
+                    {sovCol("top10")}{" "}
+                    <strong className="font-semibold text-fg">
+                      {format.number(competitor.top10Count ?? 0)}
+                    </strong>
+                  </span>
+                  {competitor.kind === "Managed" ? (
+                    <span className="w-24 text-right">
+                      {sovCol("aheadBehindValue", {
+                        ahead: competitor.aheadOfYouCount ?? 0,
+                        behind: competitor.behindYouCount ?? 0,
+                      })}
+                    </span>
+                  ) : (
+                    <span aria-hidden className="w-24" />
+                  )}
+                </div>
                 {managed ? (
-                  <ManagedCompetitorControls
-                    canDelete={canDelete}
-                    canUpdate={canUpdate}
-                    competitor={managed}
-                    projectId={projectId}
-                  />
+                  <div className="flex items-center gap-1.5">
+                    <ManagedCompetitorControls
+                      canDelete={canDelete}
+                      canUpdate={canUpdate}
+                      competitor={managed}
+                      projectId={projectId}
+                    />
+                    {actionItems.length > 0 ? (
+                      <RowActionsMenu
+                        ariaLabel={t("actionsFor", { domain: competitor.domain })}
+                        items={actionItems}
+                        size="xs"
+                      />
+                    ) : null}
+                  </div>
                 ) : null}
               </div>
             );

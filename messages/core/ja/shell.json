@@ -573,7 +573,13 @@
         "impressions": "Impressions (28d)",
         "ctr": "CTR",
         "avgPosition": "Avg. position",
-        "noData": "No data"
+        "noData": "No data",
+        "partialAudit": "一部監査",
+        "checkedOfTotal": "追跡 {total, number} 件中（順位獲得 {checked, number} 件）",
+        "filtered": "Filtered",
+        "filterImproved": "Filter improved keywords ({count, number})",
+        "filterDeclined": "Filter declined keywords ({count, number})",
+        "partialBadge": "部分的"
       },
       "frozenPrompt": "このプロジェクトは凍結されています。有効にするには<verify>ウェブサイトの所有権を確認</verify>してください。",
       "quickCheck": {

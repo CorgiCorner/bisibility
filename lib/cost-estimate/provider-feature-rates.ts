@@ -1,6 +1,6 @@
+import { dataForSeoProviderModule } from "@/lib/provider-rates/catalog-source";
 import { type ResolveProviderRateInput, resolveProviderRate } from "@/lib/provider-rates/resolver";
 import { formatQuantity } from "@usagekit/core";
-import { dataforseo } from "@usagekit/providers";
 
 export type ProviderFeatureRate = {
   baseCostCents?: number;
@@ -12,8 +12,10 @@ export type ProviderFeatureRate = {
     | "prompt_explorer"
     | "prompt_research"
     | "backlinks_history"
+    | "backlinks_referring_domains"
     | "backlinks_rows"
     | "backlinks_summary"
+    | "competitors_domain"
     | "domain_rank_overview"
     | "historical_rank_overview"
     | "keyword_metrics"
@@ -31,7 +33,9 @@ const featureOperations = {
   ranked_keywords: "dataforseo_labs.google.ranked_keywords.live",
   backlinks_summary: "backlinks.summary.live",
   backlinks_history: "backlinks.history.live",
+  backlinks_referring_domains: "backlinks.referring_domains.live",
   backlinks_rows: "backlinks.backlinks.live",
+  competitors_domain: "dataforseo_labs.google.competitors_domain.live",
   domain_rank_overview: "dataforseo_labs.google.domain_rank_overview.live",
   historical_rank_overview: "dataforseo_labs.google.historical_rank_overview.live",
   relevant_pages: "dataforseo_labs.google.relevant_pages.live",
@@ -64,7 +68,9 @@ export function providerFeatureOverrideBasis(feature: string): "call" | "item" {
 
 function featurePrice(feature: CatalogFeature) {
   const operation = featureOperations[feature];
-  const price = dataforseo.descriptor.prices.find((row) => row.operation === operation);
+  const price = dataForSeoProviderModule.descriptor.prices.find(
+    (row) => row.operation === operation,
+  );
   if (price?.unit !== "cents" || price.calculation?.kind !== "base_plus_items")
     throw new Error("Feature catalog price is unavailable");
   return price;
@@ -79,14 +85,14 @@ function catalogFeatureAmount(
   itemPrice?: number,
 ) {
   if (!Number.isSafeInteger(count) || count < 0) return null;
-  const operation = dataforseo.descriptor.operations.find(
+  const operation = dataForSeoProviderModule.descriptor.operations.find(
     (entry) => entry.id === featureOperations[feature],
   );
   if (!operation) return null;
   const price = featurePrice(feature);
   const calculation = price.calculation;
   if (calculation?.kind !== "base_plus_items") return null;
-  const quantities = dataforseo.extractors.estimate({
+  const quantities = dataForSeoProviderModule.extractors.estimate({
     operation,
     options: { itemCount: String(count), clickstream: String(clickstream) },
     prices: [
@@ -122,7 +128,7 @@ export const PROVIDER_FEATURE_RATES: ProviderFeatureRate[] = (
     checkedAt: row.checkedAt,
     costCents,
     feature,
-    providerId: dataforseo.descriptor.id,
+    providerId: dataForSeoProviderModule.descriptor.id,
     sourceUrl: row.source,
     unitCostCents: Number(calculation.perItem),
   };

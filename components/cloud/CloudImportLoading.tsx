@@ -1,8 +1,22 @@
+import { LoadingStatus } from "@/components/ui/LoadingStatus";
 import { cn } from "@/lib/ui/cn";
 import type { ComponentPropsWithoutRef } from "react";
 
-function Bar({ className, ...props }: Readonly<ComponentPropsWithoutRef<"div">>) {
-  return <div className={cn("animate-pulse rounded-control bg-bg-sunken", className)} {...props} />;
+function Bar({
+  className,
+  tone = "default",
+  ...props
+}: Readonly<ComponentPropsWithoutRef<"div"> & { tone?: "default" | "header" }>) {
+  return (
+    <div
+      className={cn(
+        "motion-safe:animate-pulse rounded-control",
+        tone === "header" ? "bg-border" : "bg-bg-sunken",
+        className,
+      )}
+      {...props}
+    />
+  );
 }
 
 function TokenCardLoading() {
@@ -26,10 +40,10 @@ function TokenCardLoading() {
         <Bar className="mt-4.5 h-[42px] w-[210px] rounded-control" />
       </div>
       <div className="flex items-start gap-[9px] border-border border-t bg-bg-sunken px-[22px] py-3.5">
-        <Bar className="mt-0.5 h-3.5 w-3.5 flex-none rounded-control" />
+        <Bar tone="header" className="mt-0.5 h-3.5 w-3.5 flex-none rounded-control" />
         <div className="min-w-0 flex-1 space-y-1.5">
-          <Bar className="h-3 w-full" />
-          <Bar className="h-3 w-[70%]" />
+          <Bar tone="header" className="h-3 w-full" />
+          <Bar tone="header" className="h-3 w-[70%]" />
         </div>
       </div>
     </div>
@@ -39,10 +53,15 @@ function TokenCardLoading() {
 export function CloudImportSettingsLoading() {
   return (
     <div data-cloud-import-loading="settings">
-      <Bar className="mt-7 h-3 w-[72px]" data-cloud-import-loading-frame="back" />
-      <section className="mt-1">
-        <TokenCardLoading />
-      </section>
+      <LoadingStatus />
+      <div aria-busy="true">
+        <div aria-hidden="true">
+          <Bar className="mt-7 h-3 w-[72px]" data-cloud-import-loading-frame="back" />
+          <section className="mt-1">
+            <TokenCardLoading />
+          </section>
+        </div>
+      </div>
     </div>
   );
 }

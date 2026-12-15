@@ -393,7 +393,10 @@
             "bestRetainedShort": "Thứ hạng tốt nhất đã lưu #{position}",
             "retainedUrlShort": "Ghi nhận gần nhất",
             "freshnessUnknownHelp": "Chúng tôi không thể xác nhận kết quả này mới đến mức nào."
-          }
+          },
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "runChecks": {
           "top": "Top {depth, number}",
@@ -715,7 +718,10 @@
           "aiOverviewShown": "AI Overview đã lưu",
           "aiOverviewShownDescription": "Lần kiểm tra hoàn tất gần nhất đã lưu kết quả AI Overview.",
           "volumeMinimumAria": "Lượng tìm kiếm hằng tháng tối thiểu",
-          "volumeMaximumAria": "Lượng tìm kiếm hằng tháng tối đa"
+          "volumeMaximumAria": "Lượng tìm kiếm hằng tháng tối đa",
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "savedViews": {
           "allKeywords": "Tất cả từ khóa",

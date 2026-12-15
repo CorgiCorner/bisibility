@@ -21,7 +21,9 @@
         "wholeDomain": "gesamte Domain",
         "change": "Ändern",
         "scopeHelp": "Der Bereich ergibt sich aus deiner Eingabe - bei einer Subdomain wird nur diese Subdomain analysiert.",
-        "previousResult": "Die Ergebnisse unten gelten noch für {target}."
+        "previousResult": "Die Ergebnisse unten gelten noch für {target}.",
+        "changeTarget": "Ziel ändern",
+        "collapseForm": "Ausblenden"
       },
       "demo": {
         "title": "Domain Overview",
@@ -196,7 +198,12 @@
           "rate_limited": "Die Anfrage hat das Anfragelimit erreicht. Versuche es in Kürze erneut.",
           "provider_error": "Der Anbieter konnte diese Zeilen nicht liefern.",
           "unexpected": "Ein unerwarteter Fehler hat die Erfassung verhindert."
-        }
+        },
+        "costDetails": "Kostendetails",
+        "pageBacklinks": "Backlinks",
+        "openPageBacklinks": "Backlinks für {path} prüfen",
+        "pagePages": "Pages",
+        "openPageInPages": "Open {path} in Pages"
       }
     }
   }

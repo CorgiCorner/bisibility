@@ -1,6 +1,6 @@
 import { renderWithShellMessages as render } from "@/i18n/test-support/render-with-feature-messages";
-import { screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 import { RankTrackerSummaryStrip } from "./RankTrackerSummaryStrip";
 
 describe("RankTrackerSummaryStrip", () => {
@@ -53,6 +53,37 @@ describe("RankTrackerSummaryStrip", () => {
 
     const strip = screen.getByTestId("rank-tracker-summary-strip");
     expect(strip).toHaveTextContent("2");
-    expect(strip).toHaveTextContent("—");
+    expect(strip).toHaveTextContent("Avg. position-");
+  });
+
+  it("renders interactive mover buttons and filtered indicator when wired", () => {
+    const onToggleChange = vi.fn();
+    render(
+      <RankTrackerSummaryStrip
+        activeChange="up"
+        filtered
+        onToggleChange={onToggleChange}
+        tracked={{
+          avgPosition: 5,
+          checked: 3,
+          declined: 0,
+          improved: 2,
+          lastCheckedAt: null,
+          pos21Plus: 0,
+          top11_20: 1,
+          top3: 1,
+          top4_10: 1,
+          total: 3,
+        }}
+      />,
+    );
+
+    expect(screen.getByText("Filtered")).toBeInTheDocument();
+    const improvedBtn = screen.getByRole("button", { name: "Filter improved keywords (2)" });
+    const declinedBtn = screen.getByRole("button", { name: "Filter declined keywords (0)" });
+    expect(improvedBtn).toHaveAttribute("aria-pressed", "true");
+    expect(declinedBtn).toHaveAttribute("aria-pressed", "false");
+    fireEvent.click(declinedBtn);
+    expect(onToggleChange).toHaveBeenCalledWith("down");
   });
 });

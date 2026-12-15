@@ -5,6 +5,7 @@ const mocks = vi.hoisted(() => ({
   cacheEntries: new Map<unknown, Map<string, unknown>>(),
   prisma: {
     alertRule: { findMany: vi.fn() },
+    competitor: { findMany: vi.fn().mockResolvedValue([]) },
     slackConnection: { findUnique: vi.fn().mockResolvedValue(null) },
     searchInsightsPropertyRegistry: { findMany: vi.fn().mockResolvedValue([]) },
     keyword: { findMany: vi.fn() },
@@ -49,6 +50,7 @@ describe("getAlertsView", () => {
       },
     });
     mocks.prisma.alertRule.findMany.mockResolvedValue([]);
+    mocks.prisma.competitor.findMany.mockResolvedValue([]);
     mocks.prisma.triggeredAlert.findMany.mockResolvedValue([]);
     mocks.prisma.keyword.findMany.mockResolvedValue([]);
     mocks.prisma.projectDefaults.findUnique.mockResolvedValue(null);

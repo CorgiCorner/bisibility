@@ -21,7 +21,9 @@
         "wholeDomain": "celá doména",
         "change": "Změnit",
         "scopeHelp": "Rozsah se pozná z toho, co zadáte - subdoména se analyzuje samostatně.",
-        "previousResult": "Výsledky níže jsou stále pro {target}."
+        "previousResult": "Výsledky níže jsou stále pro {target}.",
+        "changeTarget": "Změnit cíl",
+        "collapseForm": "Skrýt"
       },
       "demo": {
         "title": "Domain Overview",
@@ -196,7 +198,12 @@
           "rate_limited": "Počet požadavků byl dočasně omezen. Zkuste to za chvíli znovu.",
           "provider_error": "Poskytovatel tyto řádky nevrátil.",
           "unexpected": "Načítání dat zastavila neočekávaná chyba."
-        }
+        },
+        "costDetails": "Podrobnosti o ceně",
+        "pageBacklinks": "Zpětné odkazy",
+        "openPageBacklinks": "Zkontrolovat zpětné odkazy pro {path}",
+        "pagePages": "Pages",
+        "openPageInPages": "Open {path} in Pages"
       }
     }
   }

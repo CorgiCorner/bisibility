@@ -237,9 +237,9 @@ export function SearchInsightsDrawer({
       {entry?.status === "loading" || entry === undefined ? (
         <div className="flex flex-col gap-2" role="status">
           <span className="sr-only">{t("drawerLoading")}</span>
-          <span className="h-16.5 animate-pulse rounded-control bg-bg-sunken" />
-          <span className="h-13.5 animate-pulse rounded-card bg-bg-sunken" />
-          <span className="h-27.5 animate-pulse rounded-card bg-bg-sunken" />
+          <span className="h-16.5 motion-safe:animate-pulse rounded-control bg-bg-sunken" />
+          <span className="h-13.5 motion-safe:animate-pulse rounded-card bg-bg-sunken" />
+          <span className="h-27.5 motion-safe:animate-pulse rounded-card bg-bg-sunken" />
         </div>
       ) : null}
     </AppDrawer>

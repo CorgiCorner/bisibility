@@ -20,7 +20,9 @@
         "subdomainsHelp": "Povezave do blog.acme-store.com in drugih poddomen šteje kot del profila. Ne spremeni cene.",
         "pricing": "Kako se izračuna cena?",
         "needTarget": "Najprej vnesite domeno - cena se prikaže tukaj",
-        "provider": "Vir povratnih povezav"
+        "provider": "Vir povratnih povezav",
+        "changeTarget": "Spremeni cilj",
+        "collapseForm": "Skrij"
       },
       "demo": {
         "title": "Backlinks",
@@ -74,7 +76,7 @@
         "freeFilters": "Razvrščanje in filtriranje pridobljenih vrstic je brezplačno",
         "fetched": "{fetched, plural, one {Pridobljena #} two {Pridobljeni #} few {Pridobljene #} other {Pridobljenih #}} od {total, plural, one {# povezave} two {# povezav} few {# povezav} other {# povezav}}",
         "coverage": "Pokritost",
-        "domainAuthority": "Avtoriteta domene",
+        "domainAuthority": "Domain Rating",
         "spam": "Spam",
         "links": "Povezave",
         "firstSeen": "Prvič zaznano",
@@ -97,7 +99,8 @@
         "aggregateWithin": "Pogled {label} znotraj pridobljenih vrstic ({fetched, number} od {total, number})",
         "anchor": "Sidrno besedilo",
         "referringDomain": "Napotitvena domena",
-        "topPage": "Najboljša stran"
+        "topPage": "Najboljša stran",
+        "domainRatingAbbr": "DR"
       },
       "filters": {
         "anyTime": "Kadar koli",
@@ -111,7 +114,7 @@
         "title": "Filtri",
         "linkType": "Vrsta povezave",
         "metrics": "Metrike",
-        "domainAuthority": "Avtoriteta domene",
+        "domainAuthority": "Domain Rating",
         "spamScore": "Ocena spama",
         "firstSeen": "Prvič zaznano",
         "textMatch": "Ujemanje besedila",
@@ -151,7 +154,11 @@
         "removeRecent": "Odstranite {target} iz nedavnih ciljev",
         "historyUnavailable": "Zgodovina za ta rezultat ni na voljo. Povzetek in povezave so še vedno na voljo.",
         "source": "Vir: {provider}",
-        "unknownSource": "Neznan vir"
+        "unknownSource": "Neznan vir",
+        "costDetails": "Podrobnosti o stroških",
+        "hideSummary": "Skrij povzetek",
+        "showSummary": "Prikaži povzetek",
+        "cacheExpiredHint": "Shranjeni predpomnilnik je potekel. Preverite ocenjeno ceno zgoraj in zaženite novo analizo."
       },
       "summary": {
         "per30Days": "/ 30 dni",
@@ -173,12 +180,13 @@
         "totalsAria": "Skupno število povratnih povezav",
         "backlinks": "Povratne povezave",
         "referringDomains": "Napotitvene domene",
-        "domainRank": "Rang domene",
+        "domainRank": "Domain Rating",
         "targetSpam": "Ocena spama cilja",
         "dofollowLinks": "Povezave dofollow",
         "referringPages": "Napotitvene strani",
         "brokenBacklinks": "Nedelujoče povratne povezave",
-        "brokenPages": "Nedelujoče strani"
+        "brokenPages": "Nedelujoče strani",
+        "lossSummaryMonths": "povezav v {months, plural, one {# mesecu} two {# mesecih} few {# mesecih} other {# mesecih}} – največja izguba: {loss, number} ({month})"
       },
       "export": {
         "button": "Izvozi",
@@ -205,6 +213,27 @@
         "costUnknown": "Skupni strošek ni znan.",
         "knownSummaryCost": "Znani strošek povzetka: {cost}",
         "previousResult": "Prejšnji uspešen rezultat. Neuspela analiza ga ni nadomestila."
+      },
+      "referringDomainsPanel": {
+        "promptDescription": "Showing referring domains grouped from fetched link rows. Load the full referring domains list directly from the index (estimated {count, number} total).",
+        "loadButton": "Load referring domains",
+        "loading": "Loading referring domains...",
+        "loadNext": "Load next 100 domains",
+        "loadingNext": "Loading next 100 domains...",
+        "refresh": "Refresh",
+        "loadFailed": "Referring domains could not be loaded. Try again.",
+        "loadedSummary": "Showing {loaded, number} of {total, number} referring domains",
+        "searchAria": "Filter referring domains",
+        "searchPlaceholder": "Filter domain...",
+        "columns": {
+          "domain": "Referring domain",
+          "rank": "DR",
+          "backlinks": "Backlinks",
+          "dofollow": "Dofollow",
+          "pages": "Ref. pages",
+          "spam": "Spam",
+          "firstSeen": "First seen"
+        }
       }
     }
   }

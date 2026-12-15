@@ -21,7 +21,9 @@
         "wholeDomain": "whole domain",
         "change": "Change",
         "scopeHelp": "Scope is read from what you type - a subdomain analyzes that subdomain only.",
-        "previousResult": "Results below are still for {target}."
+        "previousResult": "Results below are still for {target}.",
+        "changeTarget": "Change target",
+        "collapseForm": "Hide form"
       },
       "demo": {
         "title": "Domain Overview",
@@ -196,7 +198,12 @@
           "rate_limited": "The request was rate limited. Try again shortly.",
           "provider_error": "The provider could not return these rows.",
           "unexpected": "An unexpected error prevented collection."
-        }
+        },
+        "costDetails": "Cost details",
+        "pageBacklinks": "Backlinks",
+        "openPageBacklinks": "Inspect backlinks for {path}",
+        "pagePages": "Pages",
+        "openPageInPages": "Open {path} in Pages"
       }
     }
   }

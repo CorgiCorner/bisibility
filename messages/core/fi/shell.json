@@ -573,7 +573,13 @@
         "impressions": "Impressions (28d)",
         "ctr": "CTR",
         "avgPosition": "Avg. position",
-        "noData": "No data"
+        "noData": "No data",
+        "partialAudit": "osittainen auditointi",
+        "checkedOfTotal": "/ {total, number} seuratusta ({checked, number} sijoittui)",
+        "filtered": "Filtered",
+        "filterImproved": "Filter improved keywords ({count, number})",
+        "filterDeclined": "Filter declined keywords ({count, number})",
+        "partialBadge": "Osittainen"
       },
       "frozenPrompt": "Tämä projekti on jäädytetty. <verify>Vahvista verkkosivustosi omistajuus</verify> aktivoidaksesi sen.",
       "quickCheck": {

@@ -35,7 +35,9 @@ describe("DomainOverviewLoadingSkeletons", () => {
     );
 
     expect(screen.getByLabelText("Domain Overview loading")).toHaveAttribute("aria-busy", "true");
-    expect(container.querySelectorAll(".animate-pulse").length).toBeGreaterThan(30);
+    expect(
+      container.querySelectorAll('[class~="motion-safe:animate-pulse"]').length,
+    ).toBeGreaterThan(30);
     expect(container.querySelectorAll('[class~="rounded-card"]')).toHaveLength(11);
     expect(
       container.querySelectorAll('[class~="min-w-[1180px]"], [class~="min-w-[900px]"]'),

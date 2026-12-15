@@ -406,6 +406,7 @@ describe("BacklinksWorkspace", () => {
       }),
     );
     expect(screen.getByRole("region", { name: "Backlinks results" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Change target" }));
     expect(screen.getByRole("button", { name: /^Analyze/ })).toBeEnabled();
     expect(screen.getByRole("button", { name: "Backlinks limit" })).toHaveTextContent(
       "Top 100 links",
@@ -633,6 +634,363 @@ it("shows a wallet budget denial without a project settings link", async () => {
   fireEvent.click(screen.getByRole("button", { name: /^Analyze/ }));
   expect(await screen.findByText("Deployment spending budget is exhausted.")).toBeVisible();
   expect(screen.queryByRole("link", { name: /raise.*budget/i })).not.toBeInTheDocument();
+});
+
+it("preserves unresolved protection when clicking the already-selected quick-pick domain", async () => {
+  const analyzeAction = vi.fn().mockRejectedValueOnce(new Error("network drop"));
+  renderWorkspace({
+    analyzeAction: analyzeAction as unknown as AnalyzeBacklinksAction,
+    context: { ...context, competitorDomains: ["rival.example.com"] },
+    initialTarget: "example.com",
+    initialEstimate: { cached: false, costCents: 5, loading: false, valid: true },
+  });
+
+  const submit = screen.getByRole("button", { name: /^Analyze/ });
+  fireEvent.click(submit);
+  expect(await screen.findByText(/could not be loaded|failed/i)).toBeInTheDocument();
+  expect(submit).toBeDisabled();
+
+  fireEvent.click(screen.getByRole("button", { name: /Your site/i }));
+  expect(submit).toBeDisabled();
+});
+
+it("schedules a fresh estimate when correcting an unsupported protocol in site scope", async () => {
+  vi.useFakeTimers();
+  const analyzeAction = vi.fn(async (input: unknown) => {
+    const req = input as { target: string };
+    return req.target.startsWith("ftp://")
+      ? { ok: false as const, reason: "unsupported_target" as const }
+      : estimate(req.target);
+  });
+  renderWorkspace({
+    analyzeAction: analyzeAction as unknown as AnalyzeBacklinksAction,
+    initialEstimate: { cached: false, costCents: 0, loading: false, valid: false },
+    initialTarget: "ftp://rival.com",
+  });
+
+  const submit = screen.getByRole("button", { name: /^Analyze/ });
+  expect(submit).toBeDisabled();
+
+  fireEvent.change(screen.getByRole("textbox", { name: "Backlinks target" }), {
+    target: { value: "https://rival.com" },
+  });
+  await act(async () => vi.advanceTimersByTimeAsync(320));
+
+  expect(analyzeAction).toHaveBeenLastCalledWith(
+    expect.objectContaining({ estimateOnly: true, target: "https://rival.com" }),
+  );
+  expect(submit).toBeEnabled();
+});
+
+it("preserves pathname case in page scope when rapidly editing URL before debounce completes", async () => {
+  vi.useFakeTimers();
+  const analyzeAction = vi.fn(async (input: unknown) => outcome(input));
+  renderWorkspace({
+    analyzeAction: analyzeAction as unknown as AnalyzeBacklinksAction,
+    initialScope: "page",
+    initialTarget: "",
+  });
+
+  const input = screen.getByRole("textbox", { name: "Backlinks target" });
+  fireEvent.change(input, { target: { value: "https://rival.com/News" } });
+  await act(async () => vi.advanceTimersByTimeAsync(150));
+  fireEvent.change(input, { target: { value: "https://rival.com/news" } });
+  await act(async () => vi.advanceTimersByTimeAsync(320));
+
+  expect(analyzeAction).toHaveBeenCalledTimes(1);
+  expect(analyzeAction).toHaveBeenCalledWith(
+    expect.objectContaining({
+      estimateOnly: true,
+      target: "https://rival.com/news",
+      targetScope: "page",
+    }),
+  );
+  vi.useRealTimers();
+});
+
+it("preserves unresolved protection on the retained snapshot and across scope changes", async () => {
+  vi.useFakeTimers();
+  const analyzeAction = vi.fn(async (input: unknown) => {
+    const req = input as { estimateOnly?: boolean; target: string };
+    if (req.estimateOnly) return estimate(req.target);
+    throw new Error("network drop");
+  });
+  renderWorkspace({
+    analyzeAction: analyzeAction as unknown as AnalyzeBacklinksAction,
+    initialEstimate: { cached: false, costCents: 5, loading: false, valid: true },
+    initialScope: "site",
+    initialSnapshot: snapshot("example.com"),
+    initialTarget: "example.com",
+  });
+
+  fireEvent.click(screen.getByRole("button", { name: /Refresh now/ }));
+  await act(async () => vi.advanceTimersByTimeAsync(0));
+  expect(screen.queryByRole("button", { name: /Refresh now/i })).not.toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole("button", { name: "Change target" }));
+  expect(screen.getByRole("button", { name: /^Analyze/ })).toBeDisabled();
+
+  fireEvent.click(screen.getByRole("radio", { name: "Exact page" }));
+  await act(async () => vi.advanceTimersByTimeAsync(320));
+  expect(screen.getByRole("button", { name: /^Analyze/ })).toBeEnabled();
+  expect(screen.queryByRole("button", { name: /Refresh now/i })).not.toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole("radio", { name: "Whole site" }));
+  await act(async () => vi.advanceTimersByTimeAsync(320));
+  const submit = screen.getByRole("button", { name: /^Analyze/ });
+  expect(submit).toBeDisabled();
+  fireEvent.click(submit);
+
+  const nonEstimateCalls = analyzeAction.mock.calls.filter(
+    (call) => !(call[0] as { estimateOnly?: boolean } | undefined)?.estimateOnly,
+  );
+  expect(nonEstimateCalls).toHaveLength(1);
+  vi.useRealTimers();
+});
+
+it.each(["ftp://rival.com", "https://user@rival.com"])(
+  "lets the site quick pick correct an unsupported target (%s)",
+  async (invalidTarget) => {
+    vi.useFakeTimers();
+    const analyzeAction = vi.fn(async (input: unknown) => outcome(input));
+    renderWorkspace({
+      analyzeAction: analyzeAction as unknown as AnalyzeBacklinksAction,
+      context: { ...context, competitorDomains: ["rival.com"] },
+      initialEstimate: { cached: false, costCents: 0, loading: false, valid: false },
+      initialScope: "site",
+      initialTarget: invalidTarget,
+    });
+
+    const chip = screen.getByRole("button", { name: "rival.com" });
+    expect(chip).toHaveAttribute("aria-pressed", "false");
+    fireEvent.click(chip);
+    await act(async () => vi.advanceTimersByTimeAsync(320));
+
+    expect(screen.getByRole("button", { name: "Remove rival.com" })).toBeInTheDocument();
+    expect(analyzeAction).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        estimateOnly: true,
+        target: "rival.com",
+        targetScope: "site",
+      }),
+    );
+    expect(chip).toHaveAttribute("aria-pressed", "true");
+    vi.useRealTimers();
+  },
+);
+
+it("preserves unresolved protection across consecutive failures in different scopes", async () => {
+  vi.useFakeTimers();
+  const analyzeAction = vi.fn(async (input: unknown) => {
+    const req = input as { estimateOnly?: boolean; target: string };
+    if (req.estimateOnly) return estimate(req.target);
+    throw new Error("network drop");
+  });
+  renderWorkspace({
+    analyzeAction: analyzeAction as unknown as AnalyzeBacklinksAction,
+    initialEstimate: { cached: false, costCents: 5, loading: false, valid: true },
+    initialScope: "site",
+    initialSnapshot: snapshot("example.com"),
+    initialTarget: "example.com",
+  });
+
+  fireEvent.click(screen.getByRole("button", { name: /Refresh now/ }));
+  await act(async () => vi.advanceTimersByTimeAsync(0));
+
+  fireEvent.click(screen.getByRole("button", { name: "Change target" }));
+  fireEvent.click(screen.getByRole("radio", { name: "Exact page" }));
+  await act(async () => vi.advanceTimersByTimeAsync(320));
+
+  const submit = screen.getByRole("button", { name: /^Analyze/ });
+  expect(submit).toBeEnabled();
+  fireEvent.click(submit);
+  await act(async () => vi.advanceTimersByTimeAsync(0));
+
+  expect(screen.queryByRole("button", { name: /Refresh now/i })).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Change target" }));
+  expect(screen.getByRole("button", { name: /^Analyze/ })).toBeDisabled();
+
+  fireEvent.click(screen.getByRole("radio", { name: "Whole site" }));
+  await act(async () => vi.advanceTimersByTimeAsync(320));
+  const wholeSiteSubmit = screen.getByRole("button", { name: /^Analyze/ });
+  expect(wholeSiteSubmit).toBeDisabled();
+  fireEvent.click(wholeSiteSubmit);
+
+  const nonEstimateCalls = analyzeAction.mock.calls.filter(
+    (call) => !(call[0] as { estimateOnly?: boolean } | undefined)?.estimateOnly,
+  );
+  expect(nonEstimateCalls).toHaveLength(2);
+  vi.useRealTimers();
+});
+
+it("preserves an unresolved identity after opening a cached recent target on the same provider", async () => {
+  vi.useFakeTimers();
+  const analyzeAction = vi.fn(async (input: unknown) => {
+    const req = input as { estimateOnly?: boolean; fresh?: boolean; target: string };
+    if (req.estimateOnly) return estimate(req.target);
+    if (req.target === "example.org") {
+      return {
+        ...snapshot("example.org"),
+        cached: !req.fresh,
+        costCents: 0,
+        estimate: false,
+        estimatedCostCents: 5,
+      };
+    }
+    throw new Error("network drop");
+  });
+  renderWorkspace({
+    analyzeAction: analyzeAction as unknown as AnalyzeBacklinksAction,
+    context: {
+      ...context,
+      recentTargets: [
+        {
+          cachedUntil: new Date(Date.now() + 24 * 3_600_000).toISOString(),
+          fetchedAt: new Date(Date.now() - 41 * 60_000).toISOString(),
+          includeSubdomains: true,
+          resultLimit: 100,
+          target: "example.org",
+          targetScope: "site",
+        },
+      ],
+    },
+    initialEstimate: { cached: false, costCents: 5, loading: false, valid: true },
+    initialScope: "site",
+    initialSnapshot: snapshot("example.com"),
+    initialTarget: "example.com",
+  });
+
+  fireEvent.click(screen.getByRole("button", { name: /Refresh now/ }));
+  await act(async () => vi.advanceTimersByTimeAsync(0));
+  expect(screen.queryByRole("button", { name: /Refresh now/i })).not.toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole("button", { name: /example\.org.*whole site/i }));
+  await act(async () => vi.advanceTimersByTimeAsync(320));
+  expect(screen.getByRole("button", { name: /Refresh now/i })).toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole("button", { name: /Your site/i }));
+  await act(async () => vi.advanceTimersByTimeAsync(320));
+  expect(analyzeAction).toHaveBeenLastCalledWith(
+    expect.objectContaining({ estimateOnly: true, target: "example.com", targetScope: "site" }),
+  );
+  const submit = screen.getByRole("button", { name: /^Analyze/ });
+  expect(submit).toBeDisabled();
+  fireEvent.click(submit);
+
+  const nonEstimateExampleCalls = analyzeAction.mock.calls.filter((call) => {
+    const req = call[0] as { estimateOnly?: boolean; target?: string } | undefined;
+    return !req?.estimateOnly && req?.target === "example.com";
+  });
+  expect(nonEstimateExampleCalls).toHaveLength(1);
+  vi.useRealTimers();
+});
+
+it("opens a cached recent target under a different provider on the first click after an unresolved refresh", async () => {
+  vi.useFakeTimers();
+  const analyzeAction = vi.fn(async (input: unknown) => {
+    const req = input as {
+      estimateOnly?: boolean;
+      fresh?: boolean;
+      provider?: string;
+      target: string;
+    };
+    if (req.estimateOnly) return estimate(req.target);
+    if (req.provider === "unknown") {
+      return {
+        ...snapshot("example.com"),
+        cached: !req.fresh,
+        costCents: 0,
+        estimate: false,
+        estimatedCostCents: 5,
+        provider: "unknown",
+      };
+    }
+    throw new Error("network drop");
+  });
+  renderWorkspace({
+    analyzeAction: analyzeAction as unknown as AnalyzeBacklinksAction,
+    context: {
+      ...context,
+      recentTargets: [
+        {
+          cachedUntil: new Date(Date.now() + 24 * 3_600_000).toISOString(),
+          fetchedAt: new Date(Date.now() - 41 * 60_000).toISOString(),
+          includeSubdomains: true,
+          provider: "unknown",
+          resultLimit: 100,
+          target: "example.com",
+          targetScope: "site",
+        },
+      ],
+    },
+    initialEstimate: { cached: false, costCents: 5, loading: false, valid: true },
+    initialScope: "site",
+    initialSnapshot: snapshot("example.com"),
+    initialTarget: "example.com",
+  });
+
+  fireEvent.click(screen.getByRole("button", { name: /Refresh now/ }));
+  await act(async () => vi.advanceTimersByTimeAsync(0));
+  expect(screen.queryByRole("button", { name: /Refresh now/i })).not.toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole("button", { name: /example\.com.*whole site/i }));
+  await act(async () => vi.advanceTimersByTimeAsync(320));
+
+  expect(analyzeAction).toHaveBeenCalledWith(
+    expect.objectContaining({
+      estimateOnly: false,
+      fresh: false,
+      maxCostCents: 0,
+      provider: "unknown",
+      target: "example.com",
+      targetScope: "site",
+    }),
+  );
+  expect(screen.getByRole("region", { name: "Backlinks results" })).toBeInTheDocument();
+  vi.useRealTimers();
+});
+
+it("blocks reopening a cached recent target on the same provider after an unresolved refresh", async () => {
+  vi.useFakeTimers();
+  const analyzeAction = vi.fn(async (input: unknown) => {
+    const req = input as { estimateOnly?: boolean; target: string };
+    if (req.estimateOnly) return estimate(req.target);
+    throw new Error("network drop");
+  });
+  renderWorkspace({
+    analyzeAction: analyzeAction as unknown as AnalyzeBacklinksAction,
+    context: {
+      ...context,
+      recentTargets: [
+        {
+          cachedUntil: new Date(Date.now() + 24 * 3_600_000).toISOString(),
+          fetchedAt: new Date(Date.now() - 41 * 60_000).toISOString(),
+          includeSubdomains: true,
+          provider: "dataforseo",
+          resultLimit: 100,
+          target: "example.com",
+          targetScope: "site",
+        },
+      ],
+    },
+    initialEstimate: { cached: false, costCents: 5, loading: false, valid: true },
+    initialScope: "site",
+    initialSnapshot: snapshot("example.com"),
+    initialTarget: "example.com",
+  });
+
+  fireEvent.click(screen.getByRole("button", { name: /Refresh now/ }));
+  await act(async () => vi.advanceTimersByTimeAsync(0));
+  expect(screen.queryByRole("button", { name: /Refresh now/i })).not.toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole("button", { name: /example\.com.*whole site/i }));
+  await act(async () => vi.advanceTimersByTimeAsync(320));
+
+  const nonEstimateCalls = analyzeAction.mock.calls.filter(
+    (call) => !(call[0] as { estimateOnly?: boolean } | undefined)?.estimateOnly,
+  );
+  expect(nonEstimateCalls).toHaveLength(1);
+  vi.useRealTimers();
 });
 
 // Consent lifecycle is covered by the real useActionPaymentReview and workspace payment tests.

@@ -393,7 +393,10 @@
             "bestRetainedShort": "保存済み最高：{position}位",
             "retainedUrlShort": "最終確認",
             "freshnessUnknownHelp": "この結果の最新性を確認できません。"
-          }
+          },
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "runChecks": {
           "top": "上位{depth, number}位",
@@ -715,7 +718,10 @@
           "aiOverviewShown": "保存済みのAI Overview",
           "aiOverviewShownDescription": "直近の完了したチェックでAI Overviewの結果が保存されました。",
           "volumeMinimumAria": "月間検索数の最小値",
-          "volumeMaximumAria": "月間検索数の最大値"
+          "volumeMaximumAria": "月間検索数の最大値",
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "savedViews": {
           "allKeywords": "すべてのキーワード",

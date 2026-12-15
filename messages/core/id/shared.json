@@ -2342,6 +2342,21 @@
         "promptSchedules": "Pengecekan prompt per minggu"
       },
       "previewFailed": "Tidak bisa menampilkan pratinjau perubahan ini. Coba lagi."
+    },
+    "domainContext": {
+      "aria": "Modul domain",
+      "domainOverview": "Domain Overview",
+      "backlinks": "Backlinks",
+      "competitors": "Kompetitor",
+      "quickPickAria": "Pemilih cepat domain",
+      "quickPickLabel": "Pindah cepat:",
+      "yourSite": "Situs Anda",
+      "moreCompetitors": "+{count, number} lainnya",
+      "lessCompetitors": "Lebih sedikit",
+      "tracked": "Dipantau",
+      "trackCompetitor": "Pantau kompetitor",
+      "tracking": "Menambahkan...",
+      "trackError": "Tidak dapat menambahkan kompetitor. Muat ulang dan coba lagi."
     }
   }
 }

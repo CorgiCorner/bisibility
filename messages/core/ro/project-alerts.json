@@ -126,7 +126,8 @@
         "rule": "Regulă",
         "project": "Proiect",
         "condition": "Condiție"
-      }
+      },
+      "anyTrackedCompetitor": "Orice competitor urmărit"
     },
     "delivery": {
       "deadLetter": "Eșuat / nelivrabil",
@@ -175,7 +176,8 @@
       "statusLearning": "În calibrare",
       "statusSetup": "Necesită configurare",
       "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · scădere pentru Clicuri · {percent, number}%} rise {AI Search · creștere pentru Clicuri · {percent, number}%} other {Variația unei valori AI Search · {percent, number}%}}} impressions {{direction, select, drop {AI Search · scădere pentru Impresii · {percent, number}%} rise {AI Search · creștere pentru Impresii · {percent, number}%} other {Variația unei valori AI Search · {percent, number}%}}} ctr {{direction, select, drop {AI Search · scădere pentru CTR · {percent, number}%} rise {AI Search · creștere pentru CTR · {percent, number}%} other {Variația unei valori AI Search · {percent, number}%}}} other {Variația unei valori AI Search · {percent, number}%}}",
-      "aiSearchPeriod": "{days, number} zile"
+      "aiSearchPeriod": "{days, number} zile",
+      "anyTrackedCompetitor": "Orice competitor urmărit"
     },
     "drawer": {
       "savePaused": "Salvează în pauză",
@@ -296,7 +298,13 @@
         "target": "Alegeți cel puțin o țintă.",
         "thresholdPosition": "Alegeți o poziție prag.",
         "topN": "Alegeți limita Top N."
-      }
+      },
+      "anyTrackedCompetitor": "Orice competitor urmărit",
+      "chooseCompetitor": "Alege un competitor",
+      "customCompetitorDomain": "Domeniu personalizat...",
+      "customCompetitorLabel": "Domeniu personalizat al competitorului",
+      "useAnyTrackedCompetitor": "Sau monitorizează orice competitor urmărit",
+      "customCompetitorPlaceholder": "competitor.com"
     },
     "webhook": {
       "description": "Evenimente: alert.fired, alert.digest și alert.daily_cap_reached. Fiecare endpoint activat din acest proiect primește toate alertele de pe canalul webhook. Secretul HMAC este criptat la stocare, poate fi doar scris și nu poate fi citit ulterior.",

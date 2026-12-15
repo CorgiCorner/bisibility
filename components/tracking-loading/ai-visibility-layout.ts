@@ -10,10 +10,21 @@ export const aiVisibilityLayoutClassName = {
 
 export const aiVisibilityBlocks = {
   engines: ["tabs", "lead", "table", "providers"],
-  overview: ["tabs", "lead", "stats", "insight", "brands", "spellings", "engines", "trend"],
+  overview: [
+    "tabs",
+    "lead",
+    "filters",
+    "stats",
+    "searchConsole",
+    "insight",
+    "brands",
+    "spellings",
+    "engines",
+    "trend",
+  ],
   prompts: ["tabs", "filters", "table"],
   research: ["tabs", "lead", "lookup", "results"],
-  sources: ["tabs", "lead", "tiles", "table", "plan"],
+  sources: ["tabs", "lead", "filters", "tiles", "groupToggle", "plan", "table"],
 } as const satisfies Record<AiVisibilityTabId, readonly string[]>;
 
 export const aiVisibilityRunsBlocks = ["tabs", "history"] as const;

@@ -1,6 +1,6 @@
 {
   "name": "bisibility",
-  "version": "0.53.2",
+  "version": "0.54.0",
   "private": true,
   "description": "Self-hostable open-source keyword rank tracker with keyword and backlink research, MCP, and bring-your-own providers.",
   "license": "AGPL-3.0-only",
@@ -126,7 +126,7 @@
     "check:docs-deployed": "node scripts/checks/check-docs-deploy-parity.mjs --require-live",
     "check:docs-terms": "node scripts/checks/check-docs-terms.mjs",
     "check:docs-external-links": "node scripts/checks/check-docs-external-links.mjs",
-    "check:doc-content": "node --test scripts/checks/doc-content-helpers.test.mjs scripts/checks/legacy-upgrade-contract.test.mjs scripts/checks/api-reference-paths.test.mjs scripts/checks/rest-guide-links.test.mjs && node scripts/checks/check-doc-content.mjs && npm run check:docs-ecosystem",
+    "check:doc-content": "node --test scripts/checks/doc-content-helpers.test.mjs scripts/checks/api-reference-paths.test.mjs scripts/checks/rest-guide-links.test.mjs && node scripts/checks/check-doc-content.mjs && npm run check:docs-ecosystem",
     "check:docs-ecosystem": "node --test scripts/generate/ecosystem-contract.test.mjs && node scripts/generate/docs-ecosystem.mjs --check",
     "check:docs-published": "node scripts/generate/docs-ecosystem.mjs --verify-published",
     "generate:docs-ecosystem": "node scripts/generate/docs-ecosystem.mjs --refresh",

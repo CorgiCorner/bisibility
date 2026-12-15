@@ -8,6 +8,7 @@ export type PageColumnFacts = {
   keywords: number;
   listed: number;
   monthsStored: number;
+  pagespeedPages?: number;
   plausiblePages: number;
   presenceTotal: number;
   prompts: number;
@@ -63,7 +64,7 @@ export function projectPageColumnSources(
     {
       kind: "pagespeed",
       note: "",
-      pages: 0,
+      pages: count(facts.pagespeedPages ?? 0),
       state: connections.pagespeedConnected ? "connected" : "not_connected",
     },
     { kind: "analytics", ...analytics },

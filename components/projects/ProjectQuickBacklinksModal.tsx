@@ -74,6 +74,7 @@ function QuickBacklinksBody({
   const run = useBacklinksRun({
     analyzeAction: analyzeBacklinksAction,
     requestInput,
+    scope,
     target,
     resultLimit,
     paymentReview,
@@ -107,7 +108,7 @@ function QuickBacklinksBody({
       >
         <div className="grid min-w-0 gap-3">
           <AnalyzeCard
-            disabled={run.unresolved}
+            disabled={run.draftUnresolved}
             estimate={estimate}
             includeSubdomains={includeSubdomains}
             onIncludeSubdomainsChange={(value) => {
@@ -146,7 +147,7 @@ function QuickBacklinksBody({
             onSubmit={() => void run.analyze()}
             onTargetChange={(nextTarget) => {
               setTarget(nextTarget);
-              run.clearResult();
+              run.clearReport();
               scheduleEstimate(nextTarget);
             }}
             provider={provider}

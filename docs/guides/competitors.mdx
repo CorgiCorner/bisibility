@@ -1,48 +1,41 @@
 ---
-title: "Track competitors"
-description: "Add managed competitor domains and compare share of voice and keyword ranks."
+title: "Competitors and discovery"
+description: "Discover organic competitors, compare share of voice, and inspect keyword gaps."
 ---
 
-Competitor reporting is derived from completed rank-check payloads. Add tracked
-keywords and run checks before expecting share-of-voice or head-to-head data.
+**Competitors** combines free competitor discovery from your saved search results, optional on-demand DataForSEO organic database discovery, share of voice benchmarking, and head-to-head keyword gap analysis.
 
-## Add competitors
+## Discover competitors
 
-1. Open **Competitors**.
-2. Select **Add competitor** and enter a domain with an optional display label.
-3. Add suggested domains when they match real organic competitors.
+Open **Competitors > Discover** at any time, including before adding keywords:
 
-Domains are normalized and unique per project. Renaming changes only the label;
-removing a competitor does not delete keywords or rank history.
+1. **Detected in your SERPs (Free):** Lists domains extracted automatically from completed rank checks across your tracked markets. Known mega-platforms and directories stay hidden behind an explicit toggle so direct rivals appear first with non-brand phrase counts and best observed positions. Select domains individually or in bulk to **Track** or **Dismiss**.
+2. **Organic database (DataForSEO):** Pick any supported country and language market, review the estimated provider cost before running, and query competing domains on demand. Results cache according to your project policy and link directly to Domain Overview, Backlinks, or your tracked set.
+
+## Add and organize competitors
+
+1. Select **Add competitor** in the header to add a single domain (such as `competitor.example`) with an optional label, or switch to **Bulk paste** to add a multiline or comma-separated list at once.
+2. Open the **Tracked** tab or **Settings > Competitors** to set brand aliases and choose whether each competitor applies across **All markets** (with optional exclusions) or **Selected markets** only.
+
+Each normalized domain is unique per project. Renaming changes only the label, and removing a competitor leaves your keywords and rank history intact. Domains owned by the same company stay separate; bisibility does not merge them.
 
 ## Read the report
 
-Choose a market made from location, language, and device. Google is the current
-search engine. A language-qualified location is a separate market, so Spain in
-Spanish and Spain in English do not share a share-of-voice calculation.
-Unavailable markets stay visible but disabled when their language has no search
-volume data, and the default market is the one with the most completed checks.
+On **Overview**, choose the location, language, and device for the report. Google is the search engine. Each location and language pair is a market: Spain in Spanish and Spain in English have separate share-of-voice scores. A market without search volume data stays visible but disabled. The report opens on the market with the most completed checks.
+
 The report shows:
 
-- share of voice across keywords where comparable organic ranks exist;
-- shared keyword count for each managed competitor;
-- a head-to-head rank table and gap;
-- filters for keyword tag and position range plus explicit keyword exclusions;
-- CSV export for the selected market and filters.
+- a **KPI strip** with your share of voice and rank in the set, mutual keyword overlap, mutually exclusive primary outcomes (**Winning**, **Losing**, confirmed **Missing rank**), plus **Quick wins** (a subset of **Losing** where you rank `#4-20` and a rival ranks `#1-3`), and your average position;
+- **share of voice** for your domain and each competitor weighted by search volume (see [Read rank results](/guides/rank-measurements#measurement-competitor-share-of-voice-top10)), along with average position, Top 3 / Top 10 counts, and ahead/behind counts;
+- a **Keyword gap** tab with keyword search, 1-vs-1 competitor focus, outcome and position filters, sortable columns including **Best rival**, and tag/keyword exclusions;
+- a **CSV** export for the selected market and active filters. Exports include every effective competitor, even those collapsed behind **+N more**.
 
-Suggestions use compact organic snapshots from tracked keywords. Top 20 checks
-request the full configured depth even if your domain is found early. For other
-depths, choose **Full search results** in project defaults when competitor
-coverage matters more than early-stop savings. Providers can still return fewer
-results; missing competitors remain unknown rather than being treated as absent.
-The selected market is queried without a silent keyword cap. Providers that
-omit organic result details cannot contribute competitor-domain observations.
-CSV generation happens only when requested and always includes every managed
-competitor, even when the table initially collapses lower-ranked columns behind
-the **+N more** control.
+Outcome counts and best-rival calculations read every effective keyword in the market, with no silent keyword cap. Save a set of filters as a comparison view to reuse it.
 
-Use separate competitors for domains that belong to the same company when you
-need domain-level comparison; bisibility does not merge them into an organization.
+## Get complete competitor data
 
-API routes are listed under
-[Competitors](/api/competitors).
+By default a rank check stops once it finds your site, so competitors ranking below you may be missing. Top 20 checks always read the full Top 20. For other depths, choose **Full search results** in **Settings > Tracking > Check defaults**. This can cost more. A provider can still return fewer results; an unmeasured position is kept unknown rather than counted as a loss.
+
+## Next step
+
+API routes are listed under [Competitors](/api/competitors).

@@ -163,6 +163,7 @@ it("renders loading and shared missing-budget errors", async () => {
   const loading = screen.getByRole("status");
   expect(loading).toHaveTextContent("Preparing a free cost estimate");
   expect(loading.querySelector("[data-payment-skeleton]")).toBeInTheDocument();
+  expect(loading.closest('[aria-busy="true"]')).toBeNull();
   expect(loading.closest('[role="dialog"]')).toBeInTheDocument();
   finish({ ok: false, reason: "budget_missing", message: "raw" });
   expect(await screen.findByRole("alert")).toHaveTextContent(shared.shared.errors.budgetMissing);
@@ -271,4 +272,28 @@ it("asks for a paid plan instead of offering a refused estimate retry", async ()
     tracking.projectAiTracking.research.activationRequired,
   );
   expect(screen.queryByRole("button", { name: "Refresh estimate" })).not.toBeInTheDocument();
+});
+
+it("keeps paid lookup status and partial-failure alert outside aria-busy", async () => {
+  const user = userEvent.setup();
+  let finishPaid!: (value: unknown) => void;
+  const pendingPaid = new Promise((resolve) => {
+    finishPaid = resolve;
+  });
+  view("tools");
+  await waitFor(() => expect(mocks.lookup).toHaveBeenCalledTimes(1));
+  await user.click(screen.getByRole("button", { name: /Find prompts/ }));
+  const dialog = await screen.findByRole("dialog", { name: "Review cost" });
+  const start = await within(dialog).findByRole("button", { name: "Start" });
+  mocks.lookup.mockReturnValueOnce(pendingPaid);
+  await user.click(start);
+  const status = screen.getByRole("status");
+  expect(status.closest('[aria-busy="true"]')).toBeNull();
+  finishPaid({
+    ...researchResultFixture,
+    result: { ...researchResultFixture.result, failure: "Incomplete provider response" },
+  });
+  const alerts = await screen.findAllByRole("alert");
+  expect(alerts.some((el) => /incomplete evidence/i.test(el.textContent ?? ""))).toBe(true);
+  for (const el of alerts) expect(el.closest('[aria-busy="true"]')).toBeNull();
 });

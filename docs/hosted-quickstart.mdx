@@ -1,91 +1,68 @@
 ---
 title: "Hosted quickstart"
-description: "Sign in to the hosted Cloud, create a project, and optionally verify live ranking data."
+description: "Create a project on the hosted Cloud and run its first rank check."
 ---
 
-Use the hosted Cloud when you want bisibility to operate the runtime for you.
-A hosted workspace and project do not require a SERP provider. A live rank
-check needs your own supported provider account or optional Cloud credits.
-With your own keys, you pay the provider directly.
+Use the hosted Cloud to run bisibility without managing servers. For live rank
+data, connect your own SERP provider account, billed by the provider, or use
+Cloud credits.
 
-This path is not a production uptime or restore guarantee. See
-[Deployment options](/deployment-options) for current hosted limits, who runs
-what, and how this compares to the local demo and production self-hosting.
+This guide covers setup and is not a production uptime or restore guarantee.
+[Deployment options](/deployment-options) lists the hosted limits and compares
+the hosted Cloud with a self-hosted instance.
 
 ## Before you begin
 
-- A browser and an email address for the hosted Cloud.
+- Email address to sign in.
+- Website address, such as `example.com`.
+- Keywords you want to track.
+
+Plans and prices are on the [pricing page](https://bisibility.com/pricing).
 
 ## 1. Sign in
 
-Open [bisibility.com](https://bisibility.com) and create an account or sign in.
-A new Cloud account starts on the Free plan, which keeps your setup and runs nothing; rank checks, AI prompt runs and crawls need a paid plan, billed monthly or annually. Some accounts must pay before onboarding. See [Cloud pricing](https://bisibility.com/pricing) for current amounts, credit packages and terms.
-Use your own provider keys or buy optional one-off credit packages separately.
-Self-hosted software stays free.
+Open [bisibility.com](https://bisibility.com) and sign in or create an account.
+If you see a subscription prompt, follow it before creating your project.
 
-## 2. Create the project
+## 2. Add your website
 
-The hosted onboarding starts at **Website**. Enter the site name and domain you
-want to track, then continue.
+On **Create a project**, enter your domain in **Your website** and select
+**Create project**. Your first project opens the **Get set up** checklist.
 
-## Your hosted project is ready
+## 3. Choose rank data
 
-At this point you have a working hosted workspace and project. You can
-continue exploring project settings without connecting a provider.
+If the checklist shows **Connect a data source**, select **Connect data source**
+to open **Providers**. You can add keywords first, but finish this step before
+running the check.
 
-## Optional next milestone: verify live ranking data
+For your own SERP account, select **Connect** and enter your credentials.
+Select **Test connection**. When the test passes, select **Connect provider**.
 
-For your own-key path, a live rank check requires a supported SERP provider
-account, billed directly by that provider. You can also buy optional Cloud
-credits in the app and use supported checks without connecting your own keys.
+## 4. Add keywords
 
-### Connect a provider
+Return to **Get set up** and select **Add keywords** under **Track your first
+keywords**. In **Rank Tracker**, start with a small set of keywords. See
+[Add your first keywords](/guides/choose-first-keywords).
 
-On **Provider**, connect a SERP provider and complete **Test connection**
-before saving. Credential-based, non-OAuth providers must pass the test.
-Provider billing stays between you and the provider. See
-[Integrations](/integrations) for supported providers and the budget cap.
+## 5. Run the first check
 
-Optional Search Console or Google Analytics 4 connections can wait until after
-the first check.
+Return to **Get set up** and open **Run your first rank check**. If prompted,
+verify your domain. For a manual check, select **Run first check**, review the
+cost, and select **Start run**.
 
-### Add keywords
+## Verify
 
-On **Keywords**, add the first search terms and tracking defaults. Start with a
-small set so the first check is cheap and easy to verify. See
-[Choose first keywords](/guides/choose-first-keywords) if you need a starting
-list.
-
-### Run the first check
-
-On **First check**, start the check and wait for it to complete. Open the
-dashboard when it finishes.
-
-## Success
-
-Your hosted project is ready when:
-
-1. Sign-in succeeds on the hosted app.
-2. The project shows the website you entered.
-
-Live ranking data is a second milestone. It is complete when:
-
-1. A SERP provider is connected.
-2. The first check returns ranking data for the keywords you added.
+When the check finishes, the **Dashboard** shows the positions it found. The
+run is also listed in **Runs**.
 
 ## Troubleshoot
 
-- If the first check cannot start, confirm the provider connection passed
-  **Test connection** and that the project still has budget remaining. See
-  [Integrations](/integrations#budget-cap).
-- If you need a throwaway evaluation without a provider account, use the
-  [local demo quickstart](/quickstart) instead.
+First check blocked? Make sure the project is within its budget.
+See [Budget cap](/integrations#budget-cap).
+If you use your own keys, confirm that you saved the connection after testing it.
 
 ## Next step
 
-- [Deployment options](/deployment-options) to compare hosting paths and read
-  current hosted limits.
-- [API quickstart](/api/quickstart) to verify a REST credential against the
-  same project.
-- [Versioning and support](/versioning) for how app, API, and client versions
-  relate.
+- Connect a script or agent with the [API quickstart](/api/quickstart).
+- To try bisibility without a provider account, follow the
+  [Local demo quickstart](/quickstart).

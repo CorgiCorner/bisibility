@@ -1,9 +1,17 @@
 ---
 title: "Domain Overview"
-description: "Estimate and load public organic-search visibility for a domain or subdomain through a BYO DataForSEO connection."
+description: "Estimate and load organic-search visibility for any domain or subdomain."
 ---
 
+**Domain Overview** reports a domain's organic-search visibility: an overview,
+ranked keywords, top pages, and a six-month history. It uses your project's
+DataForSEO provider connection.
+For the app workflow, see [Domain Overview](/guides/domain-overview).
+
 ## Analyze a domain
+
+For any call on this page, send a cost cap (`max_cost_cents`) or accept a quote
+with `accepted_payment.quote_token`. Estimates (`estimate_only: true`) need neither.
 
 ```http
 POST /api/v1/projects/{project_id}/domain-overview/analyze
@@ -18,49 +26,33 @@ Content-Type: application/json
 }
 ```
 
-Domain Overview can spend the project's connected provider account, so start
-with `estimate_only: true`. The MCP tool is `analyze_domain_overview`. See
-[Paid MCP tools](/agents/paid-tools). To accept a paid result, repeat the request with an
-explicit `max_cost_cents`. Provider estimates and charges may contain fractional
-cents, but request caps must be nonnegative whole cents; round an accepted
-estimate up. A cap of `0` permits cache hits only. A cache miss returns
-`cost_limit_exceeded` instead of spending. `fresh: true` skips cached data but
-never removes the explicit cap requirement.
+To buy the report, repeat the request without `estimate_only` and send the cap
+or accepted quote. Caps are whole cents, so round a fractional estimate up. A cap
+of `0` allows cached data only, and a cache miss returns `cost_limit_exceeded`.
+`fresh: true` skips the cache. AI agents using the MCP server call
+`analyze_domain_overview` (see [Paid MCP tools](/agents/paid-tools)).
 
-Omit `scope_override` to detect scope from `target`: a registrable domain uses
-`root`, while a subdomain uses `subdomain`. Set it explicitly only to override
-that behavior. `keyword_limit` accepts 1-100 and `page_limit` accepts 1-1000.
+The scope follows `target`: a registrable domain is analyzed as `root`, a
+subdomain as `subdomain`. Set `scope_override` only to change that.
+`keyword_limit` accepts 1 to 100 and `page_limit` accepts 1 to 1,000.
 
-The report combines the overview, first keyword page, and first relevant-pages
-page. It returns `history_mode: "lazy"`; history is not embedded in the report
-and must be loaded separately. Individual keyword or page modules can fail while
-the report remains successful. Each nested module preserves its `ok`, `reason`,
-and actual `cost_cents`. Reopening the same snapshot within twelve hours is free.
+The report includes the overview and the first page of results for both ranked
+keywords and top pages.
+Each part keeps its own `ok`, `reason`, and `cost_cents`, so one part can fail
+while the report succeeds. Reopening the same snapshot within 12 hours is free.
+History is not included (`history_mode: "lazy"`).
 
-## Load history
+## Load more data
 
-```http
-POST /api/v1/projects/{project_id}/domain-overview/history
-Authorization: Bearer <api_key>
-Content-Type: application/json
+Each call below works on an active snapshot for the same `target`,
+`location_code`, and `language_code`. If you get `snapshot_expired`, analyze
+the domain again.
 
-{
-  "target": "example.com",
-  "location_code": 2840,
-  "language_code": "en",
-  "max_cost_cents": 13
-}
-```
-
-History is a separately priced monthly index series for an active Domain
-Overview snapshot, bounded to the previous six full UTC calendar months.
-The estimate and provider request use the same fixed date window; actual
-provider cost is recorded from its response. A missing or expired snapshot
-returns the standard
-`snapshot_expired` problem response. Use `max_cost_cents: 0` for a cache-only
-attempt.
-
-## Load ranked keywords
+| Call | Body additions | Returns |
+| - | - | - |
+| `POST .../domain-overview/history` | None | Monthly index data on organic search visibility for the previous six full UTC months. |
+| `POST .../domain-overview/keywords` | `limit` (1 to 100), `offset` | One page of ranked keywords. |
+| `POST .../domain-overview/pages` | `limit` (1 to 1,000), `offset` | One page of results for top pages. |
 
 ```http
 POST /api/v1/projects/{project_id}/domain-overview/keywords
@@ -77,30 +69,9 @@ Content-Type: application/json
 }
 ```
 
-Keyword pages accept `limit` from 1 through 100. Sort or filter returned rows
-locally without another provider call.
-
-## Load relevant pages
-
-```http
-POST /api/v1/projects/{project_id}/domain-overview/pages
-Authorization: Bearer <api_key>
-Content-Type: application/json
-
-{
-  "target": "example.com",
-  "location_code": 2840,
-  "language_code": "en",
-  "limit": 1000,
-  "offset": 0,
-  "max_cost_cents": 25
-}
-```
-
-Relevant-page requests accept `limit` from 1 through 1000. All four operations
-return the standard `{ "data": ... }` response envelope. Top-level failures use
-RFC 9457 Problem Details and preserve `errors.reason`, actual
-`errors.cost_cents`, and `errors.reset_at` when available.
+Sort and filter returned rows locally; that needs no further provider call.
+Top-level failures use the standard [problem response](/api/errors) and include
+`errors.reason`, `errors.cost_cents`, and `errors.reset_at` when available.
 
 ## Related operations
 

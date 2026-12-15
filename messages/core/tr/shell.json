@@ -573,7 +573,13 @@
         "impressions": "Impressions (28d)",
         "ctr": "CTR",
         "avgPosition": "Avg. position",
-        "noData": "No data"
+        "noData": "No data",
+        "partialAudit": "kısmi denetim",
+        "checkedOfTotal": "{total, number} takip edilenden ({checked, number} sıralandı)",
+        "filtered": "Filtered",
+        "filterImproved": "Filter improved keywords ({count, number})",
+        "filterDeclined": "Filter declined keywords ({count, number})",
+        "partialBadge": "Kısmi"
       },
       "frozenPrompt": "Bu proje donduruldu. Etkinleştirmek için <verify>web sitenizin sahipliğini doğrulayın</verify>.",
       "quickCheck": {

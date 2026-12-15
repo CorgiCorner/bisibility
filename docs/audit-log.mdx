@@ -1,265 +1,71 @@
 ---
 title: "Audit log"
-description: "Audit-log entry shape, retention, and action strings emitted by bisibility."
+description: "See who changed what in a project, and export the record as CSV or JSON."
 ---
 
-The audit log records security- and data-relevant activity for a project. It is
-append-only during normal product workflows: a write creates a new row instead
-of rewriting an earlier event. Retention maintenance can delete old rows after
-the configured retention window.
+The audit log records who made security and data changes in a project, what
+changed, and when. Entries are never edited after they are written.
 
-Each entry records:
+## Open the audit log
+
+Open **Settings > Advanced** and select **Open audit log**. Owners, admins, and members
+listed as **Viewer / audit** in **Team** can open it.
+
+1. Choose a period: 7, 30, or 90 days, or every retained entry.
+2. Filter by search text, event type, actor, or status.
+3. Select an entry to see its details and the before and after values.
+
+The page loads the newest 200 entries for the period and says when more exist.
+Search and filters apply only to those entries.
+
+## Read an entry
 
 | Field | Meaning |
 | - | - |
-| `actor` | User that caused the action. A null actor is displayed as System; background workers and project-scoped API-key calls do not have a user actor. |
-| `action` | Stable event string, such as `keyword.add` or `rank_check.completed`. |
-| `created_at` | Time the audit row was written. |
-| `target` | The affected resource type and id, plus project id when the action is project-scoped. |
-| `before` | Previous state when it is useful and available. |
-| `after` | New state or summary when it is useful and available. |
-| `status` | `success` by default, or `failed` for recorded authorization and scheduling failures. |
-| `metadata` | Request context such as masked IP, hashed IP, user agent, app version, and correlation id when available. |
+| Time | When the entry was written. |
+| Actor | The member who acted. **System** means a background job or a project API key. |
+| Event | A stable action name, such as `keyword.add`. |
+| Resource | The affected item, such as a keyword, provider, or API key. |
+| Operation | Create, update, delete, export, import, or sign-in. |
+| Status | `success`, or `failed` for a refused or unsuccessful action. |
+| Source | App, API, or connected app, with a masked IP address. |
+| Changes | Before and after values, when they are useful. |
 
-Secrets are not stored raw in audit payloads. Values whose keys look like
-credentials, tokens, API keys, or passwords are redacted before insertion.
+Passwords, tokens, API keys, and other secrets are redacted before the entry is
+written and are never stored in the log. Details that were not captured appear
+as **Not recorded**.
 
-## Example event
+## What is recorded
 
-The JSON export uses the same presentation-safe shape as the audit detail view.
-Stored `target`, `before`, and `after` values are mapped to the export's
-`resource` and `diff` fields after public-ID filtering and redaction.
+| Area | Example actions |
+| - | - |
+| Account and sign-in | `auth.sign_in`, `account.sessions_revoked`, `account.deleted` |
+| Access checks | `authorization.update.forbidden` |
+| Project and settings | `project.update`, `project.delete`, `settings.budget_updated`, `project_defaults.update` |
+| Keywords, tags, and views | `keyword.add`, `keyword.bulk_delete`, `keyword.csv_import`, `tag.rename`, `saved_view.create` |
+| Rank checks and runs | `rank_check.run_now`, `rank_check.completed`, `rank_check.failed`, `check_schedule.*` |
+| Providers and costs | `provider.connect`, `provider.disconnect`, `provider.test_failed`, `cost_item.*` |
+| Alerts and notifications | `alert_rule.create`, `triggered_alert.snooze`, `webhook_endpoint.create`, `notification_preferences.update` |
+| Competitors and locations | `competitor.add`, `business_location.*` |
+| Annotations, reports, and traffic | `signal.note_added`, `report_share.*`, `search_insights.sync_now`, `traffic.sync_now` |
+| Team and API keys | `team.invite.create`, `team.member.role_change`, `team.ownership.transfer`, `api_key.issue`, `api_key.revoke` |
+| Migration and import | `migration_token.mint`, `migration_token.consume`, `cloud_import.begin`, `cloud_import.session_create`, `cloud_import.done`, `cloud_import.fail`, `project.migration_hold.auto_release` |
+| The audit log itself | `audit_log.view`, `audit_log.purge` |
 
-Opening the audit log emits `audit_log.view`. A mapped export row for that real
-application event has this shape:
+Triggered alerts are not audit entries; they appear in [Alerts](/guides/alerts).
 
-```json
-{
-  "id": "audit_abcdefghijklmnopqrstuvwx",
-  "timestamp": "2026-07-16T14:32:00.000Z",
-  "timestampLabel": "2026-07-16 14:32:00 UTC",
-  "eventName": "Audit log view",
-  "eventType": "system",
-  "actor": {
-    "id": "usr_abcdefghijklmnopqrstuvwx",
-    "name": "Auditor",
-    "email": "auditor@example.com",
-    "initials": "AU"
-  },
-  "resource": {
-    "id": "prj_abcdefghijklmnopqrstuvwx",
-    "type": "project",
-    "name": "prj_abcdefghijklmnopqrstuvwx"
-  },
-  "operation": "UPDATE",
-  "status": "success",
-  "source": {
-    "channel": "ui",
-    "ip": "203.0.113.0"
-  },
-  "diff": [],
-  "metadata": {
-    "event_id": "audit_abcdefghijklmnopqrstuvwx",
-    "correlation_id": "[redacted]",
-    "user_agent": "Mozilla/5.0 Example Browser/123.0",
-    "app_version": "1.2.3"
-  }
-}
-```
+## Export
 
-Source IPs are masked before display. Missing source, user-agent, version, and
-correlation evidence is exported as `Not recorded`; the UI does not invent a
-value.
+Use the export menu to download the filtered entries as CSV or JSON, or download one entry
+as JSON from its details. An export contains only the rows on screen after filtering
+(up to 200), so it is a working set, not a full archive.
 
-## Filter and export
-
-Open a project's audit log from project settings. Admin and Auditor roles can
-select a 7, 30, or 90 day window, or all retained rows, then filter the loaded
-events by search text, event type, actor, and status.
-
-The server loads the newest 200 matching rows for the selected date window.
-CSV and JSON downloads contain only the rows visible after the in-page filters
-are applied. When more than 200 rows match, the UI reports that the result is
-truncated. An export is therefore a filtered working set, not a complete
-database archive.
-
-CSV contains timestamp, actor email, event, resource type and id, operation,
-status, event id, correlation id, masked source IP, user agent, app version,
-and failure reason. JSON also retains the actor, source channel, resource,
-diff, and metadata objects shown in the detail view.
+The CSV export includes the time, actor email, event, resource type and ID,
+operation, status, event ID, correlation ID, masked IP, user agent, app version,
+and failure reason. JSON also includes the actor, source, resource, and metadata
+objects and a `diff` array of changes.
 
 ## Retention
 
-Audit rows are kept for `AUDIT_RETENTION_DAYS`, defaulting to 365 days when the
-variable is unset. The value must be between 1 and 3650 days.
-
-Worker maintenance can run a daily audit-log purge, and the self-hosted purge
-route calls the same retention helper. The purge deletes rows older than the
-cutoff; it does not rewrite retained rows.
-
-## Action registry
-
-The actions below are the current audit-log action values emitted by the
-application. `API` means a project-scoped API-key call; those rows have a null
-actor and are shown as System in the audit UI.
-
-### Account, auth, and access
-
-| Action | Actor | Trigger |
-| - | - | - |
-| `account.avatar_updated` | User | The signed-in user sets or clears their avatar URL. |
-| `account.deleted` | User | The signed-in user confirms account deletion. |
-| `account.profile_updated` | User | The signed-in user changes their display name. |
-| `account.session_revoked` | User | The signed-in user revokes one of their other sessions. |
-| `account.connected_app_revoked` | User | The signed-in user revokes an OAuth app and optionally its linked personal tokens. |
-| `account.sessions_revoked` | User | The signed-in user revokes all other sessions. |
-| `auth.sign_in` | User | Email one-time-code sign-in succeeds. |
-| `audit_log.purge` | System | Retention maintenance deletes audit rows older than the configured cutoff. |
-| `audit_log.view` | User | An authorized user opens a project audit log. |
-| `authorization.{create,read,update,delete,manage}.forbidden` | User | Authorization rejects a project, owner, or resource action. |
-
-### Projects, settings, and onboarding
-
-| Action | Actor | Trigger |
-| - | - | - |
-| `onboarding.matching_scope.set` | User | Onboarding saves the matching-scope choice for a project. |
-| `project.create` | User | A user creates a project in the app. API keys are scoped to one existing project and cannot create projects, so this action always has a user actor. |
-| `project.delete` | User or API | A project is deleted from settings or the REST API. |
-| `project.migration_hold.enable` | User | A manager places a project into migration hold. |
-| `project.migration_hold.release` | User | A manager releases a project from migration hold. |
-| `project.migration_hold.auto_release` | System | Worker maintenance releases an expired migration hold. |
-| `project.update` | User or API | Project name or domain is updated. |
-| `project_defaults.update` | User or API | Project default rank-check settings or default market values are updated. |
-| `sample_data.install` | User | A user installs the sample project and dashboard data. |
-| `sample_data.remove` | User | A user removes a sample project. |
-| `settings.budget_updated` | User | An owner or admin changes the monthly provider budget; the entry records the old and new cap. |
-| `settings.defaults.update` | User | Settings updates default schedule and market values. |
-| `settings.project_details.update` | User | Settings updates project name or domain. |
-| `settings.project_tracking_scope.update` | User | Settings updates project tracking scope. |
-| `settings.rank_check_frequency.update` | User | Settings updates the default rank-check frequency. |
-| `settings.run_check_now` | User | Settings queues manual checks for all project keywords. |
-
-### Keywords, tags, and saved views
-
-| Action | Actor | Trigger |
-| - | - | - |
-| `keyword.add` | User | A user creates or upserts one keyword. |
-| `keyword.batch_add` | User or API | A user or API call creates keywords in a batch. |
-| `keyword.bulk.add_tags` | API | The REST bulk endpoint adds tags to keywords. |
-| `keyword.bulk.delete` | API | The REST bulk endpoint deletes keywords. |
-| `keyword.bulk.remove_tags` | API | The REST bulk endpoint removes tags from keywords. |
-| `keyword.bulk.set_frequency` | API | The REST bulk endpoint updates keyword schedules. |
-| `keyword.bulk.set_target_url` | API | The REST bulk endpoint updates keyword target URLs. |
-| `keyword.bulk_clear_target` | User | The keyword table bulk action clears selected target URLs. |
-| `keyword.bulk_delete` | User | The keyword table bulk action deletes selected keywords. |
-| `keyword.bulk_set_frequency` | User | The keyword table bulk action updates selected keyword schedules. |
-| `keyword.bulk_set_target` | User | The keyword table bulk action updates selected target URLs. |
-| `keyword.bulk_tag` | User | The keyword table bulk action adds tags to selected keywords. |
-| `keyword.csv_export` | User | A user exports keywords as CSV. |
-| `keyword.csv_import` | User | CSV or spreadsheet import creates keywords. |
-| `keyword.delete` | API | The REST keyword delete endpoint deletes one keyword. |
-| `keyword.matrix_add` | User | Matrix add creates keyword, location, and device combinations. |
-| `keyword.update` | User or API | A keyword's text, market, target URL, topic, intent, tags, or schedule is updated. |
-| `keyword_schedule.update` | User | A user updates or creates the schedule override for one keyword. |
-| `saved_view.create` | User | A saved keyword-table view is created. |
-| `saved_view.delete` | User | A saved keyword-table view is deleted. |
-| `tag.create` | User | A project tag is created. |
-| `tag.delete` | User | A project tag is deleted. |
-| `tag.rename` | User | A tag is renamed or merged into an existing tag. |
-
-### Rank checks and worker maintenance
-
-| Action | Actor | Trigger |
-| - | - | - |
-| `rank_check.completed` | System | A worker persists a successful rank check. |
-| `rank_check.deferred` | System | A worker discards a running reservation when rate limits, read-only mode, or budget limits defer execution. |
-| `rank_check.failed` | System | A worker persists a failed rank check. |
-| `rank_check.queue_first` | User | A user queues initial checks for schedulable keywords, or records that no provider is connected. |
-| `rank_check.requested` | API | The async REST check endpoint creates a running check or records scheduler unavailability. |
-| `rank_check.run_now` | User or API | A manual rank check is requested and either queued, completed, or failed. |
-| `rank_check.running` | System | A worker creates or updates the running check reservation. |
-| `rank_check.stale_failed` | System | Maintenance marks stale running checks as failed. |
-
-### Providers and notification channels
-
-| Action | Actor | Trigger |
-| - | - | - |
-| `notification_preferences.update` | User | A user changes notification preferences or delivery-channel toggles. |
-| `provider.connect` | User | A provider connection is created. |
-| `provider.disconnect` | User | A provider connection is removed. |
-| `provider.set_settings` | User | Provider enabled, primary, or priority settings are changed. |
-| `provider.test` | User | A provider connection test succeeds. |
-| `provider.test_failed` | User | A provider connection test fails. |
-| `provider.update` | User | An existing provider connection is reconnected or refreshed. |
-| `provider.update_cost` | User | A provider connection's cost estimate is updated. |
-| `ingest_hook.create` | User | A deploy ingest hook is created. |
-| `ingest_hook.delete` | User | A deploy ingest hook is deleted. |
-| `ingest_hook.disable` | User | A deploy ingest hook is disabled. |
-| `slack_connection.create` | User | A notification-channel connection is installed. |
-| `slack_connection.update` | User | A notification-channel connection is reinstalled or enabled state changes. |
-| `webhook_endpoint.create` | User | A webhook endpoint is created. |
-| `webhook_endpoint.update` | User | A webhook endpoint is updated. |
-
-### Alerts and competitors
-
-| Action | Actor | Trigger |
-| - | - | - |
-| `alert_rule.create` | User | An alert rule is created. |
-| `alert_rule.delete` | User | An alert rule is deleted. |
-| `alert_rule.set_enabled` | User | An alert rule is enabled or paused. |
-| `alert_rule.update` | User | An alert rule's condition, targets, channels, or metadata is updated. |
-| `competitor.add` | User | A managed competitor is added to a project. |
-| `competitor.remove` | User | A managed competitor is removed from a project. |
-| `competitor.rename` | User | A managed competitor label is changed. |
-| `triggered_alert.mark_all_read` | User | All firing alerts in a project are acknowledged. |
-| `triggered_alert.snooze` | User | One triggered alert is snoozed. |
-
-### Signals, reports, and traffic
-
-| Action | Actor | Trigger |
-| - | - | - |
-| `report.weekly_digest_sent` | System | The weekly digest worker sends a project report email. |
-| `search_insights.sync_now` | User | A user starts an immediate Search Console insights sync for a project. |
-| `signal.ingested` | API or System | A REST API signal ingest or deploy webhook creates a timeline signal. |
-| `signal.note_added` | User | A user adds a manual timeline note. |
-| `signal.note_removed` | User | A user removes a manual timeline note. |
-| `traffic.sync_now` | User | A user starts an immediate analytics traffic sync for a project. |
-
-### Team and API keys
-
-| Action | Actor | Trigger |
-| - | - | - |
-| `api_key.issue` | User or API | An API key is issued from onboarding, settings, or the REST API. |
-| `api_key.regenerate` | User | An API key is revoked and replaced. |
-| `api_key.revoke` | User or API | An API key is revoked. |
-| `team.invite.accept` | User | An invited user accepts a team invite. |
-| `team.invite.create` | User | A manager creates or replaces an invite. |
-| `team.invite.resend` | User | A manager resends an invite with a fresh token. |
-| `team.invite.revoke` | User | A manager revokes a pending invite. |
-| `team.member.remove` | User | A manager removes a project member. |
-| `team.member.role_change` | User | A manager changes a member role. |
-| `team.ownership.transfer` | User | The project owner transfers ownership to another member. |
-
-### Migration and import
-
-| Action | Actor | Trigger |
-| - | - | - |
-| `cloud_import.advance` | User | A manager advances an import job state. |
-| `cloud_import.begin` | System | A migration-token import starts processing. |
-| `cloud_import.create` | System | A valid migration token creates or starts an import job. |
-| `cloud_import.session_create` | System | A chunked import session is created. |
-| `cloud_import.done` | System | An import finishes successfully. |
-| `cloud_import.fail` | System | An import fails after processing starts. |
-| `cloud_import.export_package` | User | A user exports an instance import package. |
-| `migration_token.consume` | System | A valid migration token is consumed by an import request. |
-| `migration_token.mint` | User | A manager creates a migration token and idle import job. |
-| `migration_token.regenerate` | User | A manager replaces the active migration token. |
-| `migration_token.revoke` | User | A manager revokes the active migration token. |
-
-## Related lifecycle events
-
-These related lifecycle events are not recorded as audit-log rows:
-
-| Name | Current behavior |
-| - | - |
-| `alert.{conditionType}` | Alert evaluation creates `TriggeredAlert` rows and sends `alert.fired` notifications for `threshold`, `change_pct`, `position_drop`, `downtrend`, `enters_top_n`, `exits_top_n`, `competitor_overtake`, `serp_feature`, and `url_mismatch`; it does not write `alert.*` audit actions. |
+Entries are kept for `AUDIT_RETENTION_DAYS` days: 365 by default, from 1 to 3650. A daily
+job deletes older entries and records `audit_log.purge`.

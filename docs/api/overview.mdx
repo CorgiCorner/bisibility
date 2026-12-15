@@ -1,69 +1,49 @@
 ---
 title: "API overview"
-description: "Common request and response behavior for the bisibility REST API."
+description: "Base URL, retries, pagination, versioning, and errors shared by every REST API route."
 ---
 
-Use REST API v1 to complete a typical rank-tracking workflow:
+The REST API lets you script everything the app does: create a project, add
+keywords, [run rank checks](/api/checks), and [read rank history](/api/rank-history).
+This page covers the rules every route shares. The **API Reference** tab lists
+each operation with its full request and response schema.
 
-1. Create a project.
-2. Add tracked keywords.
-3. [Start a rank check](/api/checks).
-4. [Retrieve ranking history](/api/rank-history).
+Using TypeScript, Python, or Go? Start with [Choose a tool](/sdks/overview).
+To choose and send a credential, see [Authentication](/authentication#project-selection).
 
-This guide documents behavior shared across the HTTP API: base URLs, safe
-retries, response envelopes, pagination, and errors. Use the **API Reference**
-tab for the complete, resource-grouped endpoint inventory, request and response
-schemas, and interactive request builder.
+## Base URL
 
-If you use an official client, start with the
-[SDK docs](/sdks/overview) for installation, language-level methods, and types.
-See [Authentication and project selection](/authentication#project-selection)
-for credential types and the PAT selector precedence contract.
+| Where bisibility runs | API root |
+| - | - |
+| Hosted Cloud | `https://eu.bisibility.com/api/v1` |
+| Self-hosted instance | `https://<your-host>/api/v1` |
 
-The REST API is served from:
-
-```text
-/api/v1
-```
-
-Use the regional API root shown by your project. The EU hosted region currently uses:
-
-```text
-https://eu.bisibility.com/api/v1
-```
-
-Call the regional host directly instead of relying on a redirect from the
-marketing domain.
-
-Self-hosted:
-
-```text
-https://your-host.example/api/v1
-```
+Call the API root directly. Do not rely on a redirect from the marketing domain.
 
 ## Retry writes safely
 
-All non-`GET` routes accept an idempotency key:
+For writes that support retries, send an `Idempotency-Key` header.
 
 ```text
 Idempotency-Key: unique-operation-id
 ```
 
-Reuse the same key only when retrying the same operation with the same
-authenticated credential, method, and path. A completed retry returns the
-original response and includes:
+Reuse a key only to retry the same request. Most routes match the credential,
+method, path, and key. Even if you change the body or query, you may get the
+original response with `Idempotency-Replayed: true`.
 
-```text
-Idempotency-Replayed: true
-```
+- A retry while the first request is still running can return `409` with
+  `Retry-After: 1`.
+- When you create a **Model Playground** run, changing the body bytes returns
+  `422` on replay. **Prompt Tracker** can return `409` if it detects a changed request.
+- **Model Playground** estimates do not store responses for replay.
+- Completed responses can be replayed for up to 24 hours. For replay across
+  app instances and restarts, use a shared Valkey or Redis-compatible store
+  (`REDIS_URL`).
 
-An operation still in progress returns `409 Conflict` with `Retry-After: 1`.
-Completed responses remain replayable for 24 hours. With Valkey or another Redis-compatible
-configured, replay works across app instances and restarts.
+## Pagination
 
-## Response shapes
-
-Cursor-paginated list routes return:
+List routes return `data` and `meta.next_cursor`:
 
 ```json
 {
@@ -72,46 +52,32 @@ Cursor-paginated list routes return:
 }
 ```
 
-Response envelopes are endpoint-specific; consult the operation response schema.
-
-Discovery routes are mixed:
-
-| Route | Shape |
-| - | - |
-| `/health`, `/readiness` | `{ "status": "ok" \| "degraded" }` |
-| `/liveness` | `{ "status": "ok" }` |
-| `/openapi.json` | Raw OpenAPI document |
-| `/capabilities` | `{ "apiVersions": ["v1"], "scheduler_driver": "temporal", "data": [...] }` |
-| `/llms.txt` | Plain text |
-
-## API version declarations
-
-`GET /capabilities` advertises the API contracts the server serves in
-`apiVersions`. Clients may declare one of those values with
-`Bisibility-API-Version: v1`. The header is optional: an undeclared request
-continues through the same authentication, validation, and routing path used
-before version negotiation was added. Application releases, this API version,
-and client package versions are independent; see
-[Versioning and support](/versioning).
-
-An unsupported declared version returns `409 Conflict` with problem type
-`https://bisibility.com/problems/unsupported_api_version`. See
-[API errors](/api/errors) for the response shape.
-
-## Pagination
-
-Cursor-paginated list routes accept:
-
 | Query | Description |
 | - | - |
 | `limit` | Page size. Defaults to `50`, maximum `200`. |
-| `cursor` | Cursor from the previous response's `meta.next_cursor`. |
+| `cursor` | The previous response's `meta.next_cursor`. Treat it as opaque. |
 
-The cursor is an opaque base64url value. Do not parse it in clients.
+Keep the same filters when you pass a cursor. A `null` cursor means you
+have reached the last page.
+
+## API version declarations
+
+`GET /capabilities` lists the API versions the server supports in `apiVersions`.
+You can pin one with the optional header:
+
+```text
+Bisibility-API-Version: v1
+```
+
+A version the server does not support returns
+[`409 unsupported_api_version`](/api/errors#unsupported_api_version). Without the
+header, requests use the current version. App, API, and client package versions
+are independent; see [Versioning and support](/versioning).
 
 ## Errors
 
-Errors use `application/problem+json`.
+Errors use `application/problem+json`. When present, `docs_url` points to the
+entry in [API errors](/api/errors).
 
 ```json
 {
@@ -120,16 +86,13 @@ Errors use `application/problem+json`.
   "status": 404,
   "detail": "Keyword not found.",
   "instance": "urn:bisibility:api:v1:/api/v1/keywords/kw_z00000000000000000000000",
-  "docs_url": "https://bisibility.com/docs/api/errors"
+  "docs_url": "https://bisibility.com/docs/api/errors#not_found"
 }
 ```
 
-See [API errors](/api/errors).
+## Next step
 
-## Integration workflows
-
-- [Run rank checks](/api/checks)
-- [Retrieve rank history](/api/rank-history)
+- [Authenticate your first request](/authentication)
 - [Receive API webhooks](/api/webhooks)
 - [Ingest deployment webhooks](/api/deploy-webhooks)
 - [Import instance data](/api/cloud-import)

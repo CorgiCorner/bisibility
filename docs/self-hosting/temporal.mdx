@@ -1,38 +1,28 @@
 ---
 title: "Temporal and scheduled checks"
-description: "Connect the bisibility worker to Temporal and configure scheduled rank checks."
+description: "Connect the worker to Temporal so schedules start runs automatically."
 ---
 
 [Production checklist](/self-hosting#production-checklist)
 
-Use Temporal Cloud or run Temporal Server yourself. Temporal Cloud leaves the
-app, worker, PostgreSQL, and Valkey on your platform. Self-management adds
-Temporal persistence, upgrades, backups, and monitoring.
+With `SCHEDULER_DRIVER=none`, manual rank checks work without Temporal.
+Schedules need a worker and a Temporal server. Only the worker's connection
+settings change between server options.
 
-## Temporal Server or Temporal Cloud
-
-The Temporal worker executes bisibility workflow code. It needs a server to
-poll; see
-[the worker is not the Temporal server](/architecture#the-worker-is-not-the-temporal-server)
-for how the two relate.
-
-Choose one server option. The worker stays identical; only its connection
-settings change.
+## Temporal server or Temporal Cloud
 
 | Option | How you get it | Suited to |
 | - | - | - |
-| Bundled with Compose | The worker and Temporal overlays start a pinned server, its database, schema and namespace jobs, and the worker. Temporal UI is an opt-in profile. | Evaluation and small self-hosted instances |
-| Self-managed cluster | You run Temporal yourself and point `TEMPORAL_ADDRESS` at it. | Instances that outgrow the bundled server |
-| Temporal Cloud | Managed by Temporal. Set `TEMPORAL_ADDRESS` and `TEMPORAL_API_KEY`. | Installations already standardized on managed Temporal |
+| Bundled with Compose | The worker and Temporal Compose files start a pinned Temporal server, its database, and the worker. Temporal UI is an optional profile. | Evaluation and small instances |
+| Self-managed cluster | Run Temporal yourself and point `TEMPORAL_ADDRESS` at it. | Instances that outgrow the bundled server |
+| Temporal Cloud | Set `TEMPORAL_ADDRESS` and `TEMPORAL_API_KEY`. | Teams already on managed Temporal |
 
-The Railway template bundles this complete Temporal topology instead of
-requiring a Temporal Cloud account.
+The Railway template includes the bundled setup. Running Temporal yourself also
+means backing up, upgrading, and monitoring it.
 
-Set the same address, namespace, rank-check task queue, and alert-delivery task
-queue on the web app and worker. A generated `BISIBILITY_DEPLOYMENT_SUFFIX`
-derives all three deployment-scoped identifiers unless you override every one.
-
-For a self-hosted plaintext Temporal Server on a private network:
+Set the same address, namespace, and both task queues on the app and the worker.
+`BISIBILITY_DEPLOYMENT_SUFFIX` derives the namespace and task queue names
+unless you set all three yourself. Plaintext server on a private network:
 
 ```dotenv
 TEMPORAL_ADDRESS=temporal.internal:7233
@@ -42,7 +32,7 @@ TEMPORAL_TASK_QUEUE=bisibility-rank-checks-a1b2c3d4
 TEMPORAL_ALERT_DELIVERY_TASK_QUEUE=bisibility-alert-deliveries-a1b2c3d4
 ```
 
-For Temporal Cloud:
+Temporal Cloud:
 
 ```dotenv
 TEMPORAL_ADDRESS=your-namespace.your-account.tmprl.cloud:7233
@@ -52,87 +42,57 @@ TEMPORAL_ALERT_DELIVERY_TASK_QUEUE=bisibility-alert-deliveries-a1b2c3d4
 TEMPORAL_API_KEY=your-api-key
 ```
 
-Choose the TLS setting from the endpoint you operate:
-
 | Endpoint | TLS setting |
 | - | - |
-| Temporal Cloud with `TEMPORAL_API_KEY` | `TEMPORAL_TLS=auto` enables TLS from the API key. |
-| Self-managed TLS without an API key | Set `TEMPORAL_TLS=true`. |
-| Plaintext Temporal on a private network | Set `TEMPORAL_TLS=false`. |
+| Temporal Cloud with `TEMPORAL_API_KEY` | `TEMPORAL_TLS=auto` |
+| Self-managed with TLS, no API key | `TEMPORAL_TLS=true` |
+| Plaintext on a private network | `TEMPORAL_TLS=false` |
 
-Keep the API key out of every `NEXT_PUBLIC_` variable. Give independent
-installations separate namespaces and task queues. Shared values can make one
-worker pick up another installation's work.
+Never put the API key in a `NEXT_PUBLIC_` variable. Give each instance its own
+namespace and task queues, or one worker can pick up another instance's work.
 
 ### Worker startup troubleshooting
 
-Configure an `on-failure` or equivalent worker restart policy. The worker
-retries transient startup stages within a bounded budget, then exits nonzero
-so persistent errors stay visible. Compose, the Railway worker config, and
-the Fly worker manifest already set this policy. Custom platforms must set
-it explicitly.
-
-If the worker restarts in a loop, follow the canonical
-[Worker restart loops](/self-hosting/troubleshooting#worker-restart-loops)
-runbook to verify `TEMPORAL_ADDRESS`, `TEMPORAL_TLS`, namespace, task queues,
-database access, and same release/schema. The worker image contains only the
-bisibility Temporal worker; it does not contain or start a Temporal server.
+The worker retries startup, then exits nonzero. Compose uses `unless-stopped`.
+Railway and Fly use `on-failure`. On other platforms, enable restarts on failure.
+For a restart loop, follow
+[Worker restart loops](/self-hosting/troubleshooting#worker-restart-loops).
 
 ## Scheduled rank checks
 
-Run manual checks without Temporal in the app or through
-`POST /api/v1/keywords/{keyword_id}/checks`. If Temporal is unavailable, interactive
-manual checks run inline.
-
-Scheduled checks are executed by the Temporal worker. With Docker, add the
-worker and bundled Temporal overlays:
+With Docker, add the Compose files for the worker and the bundled Temporal server:
 
 ```bash
 docker compose -f compose.yaml -f compose.worker.yaml -f compose.temporal.yaml up -d
 ```
 
-For non-Docker local development, run a Temporal server and the worker alongside
-the web app:
+For local development without Docker, run a Temporal server and the worker
+alongside the app:
 
 ```bash
 npm run temporal:dev
 npm run temporal:worker
 ```
 
-`SCHEDULER_DRIVER` selects the execution backend.
-`RANK_CHECK_SCHEDULER_MODE` selects the automatic scheduler owner. The settings
-are independent. `dispatcher` is the default and plans named Schedules into runs
-and bounded dispatch items. `cutover` pauses automatic starts while allowing state
-repair and already-paid collection. Manual checks remain available in both modes.
-The legacy engine is retired. Stop old workers and complete the [offline scheduler upgrade](/self-hosting/scheduler-upgrade) before starting dispatcher mode. Retired scheduler variables produce a warning, not a startup error; remove them from the configuration.
+Two settings control scheduling:
 
-The worker owns Temporal maintenance schedules. Set
-`SCHEDULED_MAINTENANCE_ENABLED` explicitly; otherwise the historical reconciler opt-out is preserved, defaulting to enabled when neither is set. It controls eight schedules: audit and raw-payload purges, queued
-ledger retention, session and verification purge, stale-check and stale-import
-cleanup, migration-hold release, and weekly digest. Sitemap and presence sync
-remain separate opt-ins. Their complete worker configuration is
-`SCHEDULED_MAINTENANCE_ENABLED`,
-`RANK_CHECK_RAW_RETENTION_DAYS`,
-`RANK_CHECK_RAW_PROGRESS_FENCE_RETENTION_DAYS`, `AUDIT_PURGE_CRON`,
-`RANK_CHECK_RAW_PURGE_CRON`, `QUEUED_RANK_CHECK_RETENTION_CRON`,
-`SESSION_PURGE_CRON`, `WEEKLY_DIGEST_CRON`,
-`SITEMAP_SYNC_ENABLED`, `SITEMAP_SYNC_CRON`, `PRESENCE_SYNC_ENABLED`, and
-`PRESENCE_SYNC_CRON`.
-The weekly digest calendar has no `timeZoneName`: Temporal evaluates Monday
-06:15 in UTC, independently of the server machine's timezone. `WEEKLY_DIGEST_CRON`
-keeps its existing override semantics. The digest reports the trailing 168 hours
-ending at the workflow's start time, using a half-open interval. Activity retries
-reuse that same period; delayed execution does not align the period to midnight.
+- `SCHEDULER_DRIVER` picks the execution backend. The worker Compose file sets
+  `temporal` on the app and the worker; `none` turns schedules off. See
+  [Temporal and the worker](/self-hosting/configuration#temporal-and-the-worker).
+- `RANK_CHECK_SCHEDULER_MODE` defaults to `dispatcher`, which turns your
+  **Schedules** into runs. `cutover` pauses automatic runs; manual checks keep
+  working. Set the same value on the app and the worker.
 
-Alert digest delivery is independent of this maintenance gate. It is enabled by
-default and controlled by `ALERT_DIGEST_FLUSH_ENABLED` and
-`ALERT_DIGEST_FLUSH_INTERVAL`.
+The worker also runs maintenance: audit and stored-response purges,
+queued-task cleanup, session cleanup, stale-check and stale-import cleanup,
+migration-hold release, and the weekly report. Maintenance defaults to on.
+If `SCHEDULED_MAINTENANCE_ENABLED` is unset or empty, the worker still honors
+`RANK_CHECK_RECONCILER_ENABLED=false`. The weekly report runs on Monday
+at 06:15 UTC (`WEEKLY_DIGEST_CRON`) and covers the previous 168 hours. Sitemap
+and presence sync are separate opt-ins (`SITEMAP_SYNC_ENABLED`, `PRESENCE_SYNC_ENABLED`).
+Alert digests use `ALERT_DIGEST_FLUSH_ENABLED` and `ALERT_DIGEST_FLUSH_INTERVAL`.
+Every schedule and retention variable is in
+[Configuration](/self-hosting/configuration).
 
-Temporal worker schedules are the only scheduled maintenance path. You do not
-need an external HTTP scheduler or a shared bearer secret. Session cleanup also
-removes expired verification rows; the retired HTTP-only
-`verifications=false` option had no repository caller and is not reproduced by
-the worker schedule.
-
-Rank checks are bounded by the project's monthly provider budget, set in
-**Settings > Provider usage**. See [Budget cap](/integrations#budget-cap).
+Runs stay within the project's monthly provider budget. See
+[Budget cap](/integrations#budget-cap).

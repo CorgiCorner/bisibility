@@ -1,0 +1,71 @@
+---
+title: "Glossary"
+description: "The words these docs use, in plain language, with a link to each canonical page."
+---
+
+These docs use each term below with one meaning. Follow the link for details.
+
+## Ways to run bisibility
+
+| Term | Meaning |
+| - | - |
+| Hosted Cloud | The managed service at bisibility.com. See the [Hosted quickstart](/hosted-quickstart). |
+| Self-hosted instance | bisibility running on infrastructure you operate. See [Self-hosting](/self-hosting). |
+| Local demo | A disposable copy on your computer with synthetic data. See the [Local demo quickstart](/quickstart). |
+
+[Deployment options](/deployment-options) compares the three.
+
+## Tracking
+
+| Term | Meaning |
+| - | - |
+| Market | A location and language pair, such as United States in English. See [Markets and languages](/markets). |
+| Tracked target | One keyword in one market on one device. |
+| Rank check | One measurement of one tracked target's position. |
+| Run | A batch of rank checks, started by you or by a schedule. **Runs** also lists Prompt Tracker runs and Search Console imports. See [Run rank checks](/guides/runs). |
+| Schedule | The rule that starts runs automatically. See [Schedules](/guides/schedules). |
+
+## Providers and access
+
+| Term | Meaning |
+| - | - |
+| Provider | An outside data service you connect for SERP results, keyword data, backlinks, or AI models. See [Providers](/integrations). |
+| Provider credentials | Your own keys for a provider (bring your own key). You manage them on the **Providers** page. |
+| Project API key | A secret for automation in one project. See [API keys](/api/api-keys). |
+| Personal access token | A secret that acts as you across your projects. See [Personal access tokens](/api/personal-access-tokens). |
+| Team, member, and role | The people in a project and what each may do. See [Teams and roles](/guides/teams). |
+
+[Authentication](/authentication) explains when to use a project API key or a
+personal access token.
+
+## App areas
+
+Feature names match the app navigation: **Dashboard**, **Rank Tracker**, **Runs**,
+**Schedules**, **Markets**, **Competitors**, **Keyword Research**, **Backlinks**,
+**Domain Overview**, **Site Audit**, **Search Console**, **Pages**, **Annotations**,
+**Alerts**, **Model Playground**, **SERP Playground**, **Reports**, **Providers**,
+**Usage**, and **Settings**. Saved Keywords is the **Saved** tab in **Rank Tracker**,
+and **Project Context** is in **Settings**. **AI Visibility** groups **Prompt Tracker**,
+**Prompt Research**, and **Brand Visibility**. Start with [Prompt Tracker](/guides/prompt-tracker).
+
+## Self-hosting parts
+
+| Term | Meaning |
+| - | - |
+| App | The web application and REST API. |
+| Worker | The process that runs scheduled and background work. |
+| Temporal | The scheduler the worker uses. See [Temporal and scheduled checks](/self-hosting/temporal). |
+| PostgreSQL | The main database. |
+| Valkey | The key-value store used for rate limits and notifications. |
+
+[Architecture](/architecture) shows how the parts fit together.
+
+## Build surfaces
+
+| Term | Meaning |
+| - | - |
+| REST API | The HTTP API under `/api/v1`. See the [API overview](/api/overview). |
+| SDKs | Typed clients for TypeScript, Python, and Go. See [Choose a tool](/sdks/overview). |
+| CLI | The `bisibility` command-line tool. See [CLI](/cli). |
+| MCP server | The server that exposes bisibility tools to MCP clients. See [MCP server](/sdks/mcp). |
+| AI agents | Assistants that use bisibility through the MCP server or API. See [AI agents](/agents). |

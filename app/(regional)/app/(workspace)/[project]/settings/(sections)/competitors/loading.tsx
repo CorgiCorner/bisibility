@@ -17,7 +17,7 @@ export default function CompetitorsSettingsLoading() {
           </div>
           <SettingsLoadingBar className="h-8.5 w-36" />
         </div>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" inert>
           <div className="min-w-[760px] border-t border-border">
             <SettingsLoadingBar className="h-[42px] w-full rounded-none" />
             {["first", "second", "third"].map((row) => (

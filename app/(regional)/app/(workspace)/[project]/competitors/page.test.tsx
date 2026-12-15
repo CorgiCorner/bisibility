@@ -4,8 +4,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import CompetitorsPage from "./page";
 
 const mocks = vi.hoisted(() => ({
+  getCompetitorDiscoveryData: vi.fn(),
+  getCompetitorSetForWorkspace: vi.fn(),
   getCompetitorsView: vi.fn(),
-  getExperimentalModules: vi.fn(),
   getProjectMarkets: vi.fn(),
   getQueryActor: vi.fn(),
   personalContext: vi.fn(),
@@ -15,8 +16,14 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("@/lib/capacity/client-actions", () => ({ addKeywords: vi.fn() }));
 vi.mock("@/components/competitors/CompetitorsWorkspace", () => ({
-  CompetitorsWorkspace: ({ view }: { view: { managedCompetitors: { label: string }[] } }) => (
-    <div>
+  CompetitorsWorkspace: ({
+    activeTab,
+    view,
+  }: {
+    activeTab?: string;
+    view: { managedCompetitors: { label: string }[] };
+  }) => (
+    <div data-tab={activeTab}>
       <span>No tracked keywords</span>
       {view.managedCompetitors.map((competitor) => (
         <span key={competitor.label}>{competitor.label}</span>
@@ -34,8 +41,12 @@ vi.mock("@/lib/queries/_auth", () => ({
   resolveProjectAccess: mocks.resolveProjectAccess,
 }));
 vi.mock("@/lib/queries/competitors", () => ({ getCompetitorsView: mocks.getCompetitorsView }));
-vi.mock("@/lib/queries/experimental-modules", () => ({
-  getExperimentalModules: mocks.getExperimentalModules,
+vi.mock("@/lib/queries/competitor-discovery", () => ({
+  getCompetitorDiscoveryData: mocks.getCompetitorDiscoveryData,
+  getCompetitorSetForWorkspace: mocks.getCompetitorSetForWorkspace,
+}));
+vi.mock("@/lib/competitors/discovery-market", () => ({
+  readCachedOrganicCompetitors: vi.fn().mockResolvedValue(null),
 }));
 vi.mock("@/lib/queries/project-markets", () => ({
   getProjectMarkets: mocks.getProjectMarkets,
@@ -61,7 +72,16 @@ describe("CompetitorsPage", () => {
       publicId: "prj_abcdefghijklmnopqrstuvwx",
     });
     mocks.getQueryActor.mockResolvedValue({ id: "actor-1" });
-    mocks.getExperimentalModules.mockResolvedValue(["competitors"]);
+    mocks.getCompetitorDiscoveryData.mockResolvedValue({
+      context: {
+        catalogScopes: [],
+        defaultScope: null,
+        providerAvailable: true,
+        trackedScopes: [],
+      },
+      suggestionEvidence: [],
+    });
+    mocks.getCompetitorSetForWorkspace.mockResolvedValue({ competitors: [], markets: [] });
     mocks.personalContext.mockResolvedValue({
       activeView: null,
       unavailable: false,
@@ -118,6 +138,7 @@ describe("CompetitorsPage", () => {
     expect(mocks.getCompetitorsView).toHaveBeenCalledWith(
       "prj_abcdefghijklmnopqrstuvwx",
       undefined,
+      null,
     );
     expect(screen.getByText("No tracked keywords")).toBeInTheDocument();
     expect(screen.getByText(/Competitor/)).toBeInTheDocument();
@@ -125,40 +146,68 @@ describe("CompetitorsPage", () => {
     expect(screen.queryByText("No competitors yet")).not.toBeInTheDocument();
   });
 
-  it("returns not found before loading competitor data when the module is disabled", async () => {
-    mocks.getExperimentalModules.mockResolvedValue([]);
+  it("renders Competitors directly without requiring an experimental flag and loads discovery tab data", async () => {
+    mocks.getCompetitorsView.mockResolvedValue({
+      managedCompetitors: [],
+      market: null,
+      markets: [],
+      projectId: "prj_abcdefghijklmnopqrstuvwx",
+      scope: null,
+      suggestions: [],
+    });
 
-    await expect(
-      CompetitorsPage({ params: Promise.resolve({ project: "prj_abcdefghijklmnopqrstuvwx" }) }),
-    ).rejects.toThrow("NEXT_NOT_FOUND");
+    render(
+      await CompetitorsPage({
+        params: Promise.resolve({ project: "prj_abcdefghijklmnopqrstuvwx" }),
+      }),
+    );
 
-    expect(mocks.listWorkspaces).not.toHaveBeenCalled();
-    expect(mocks.getCompetitorsView).not.toHaveBeenCalled();
+    expect(screen.queryByTestId("competitors-disabled")).not.toBeInTheDocument();
+    expect(screen.getByTestId("competitors-messages")).toBeInTheDocument();
+    expect(mocks.getCompetitorsView).toHaveBeenCalledWith(
+      "prj_abcdefghijklmnopqrstuvwx",
+      undefined,
+      null,
+    );
+    expect(mocks.getCompetitorDiscoveryData).toHaveBeenCalledWith(
+      "prj_abcdefghijklmnopqrstuvwx",
+      undefined,
+      undefined,
+    );
   });
-});
 
-it("selects a personal competitor default with the canonical saved scope", async () => {
-  const scope = { device: "mobile", engine: "google", locationId: "krakow" };
-  mocks.personalContext.mockResolvedValue({
-    activeView: {
-      id: "viw_abcdefghijklmnopqrstuvwx",
-      config: { scope, filters: { excludedKeywordIds: [], position: "top3", tag: null } },
-    },
-    unavailable: false,
-    personal: { views: [], scopeKey: "owned" },
+  it("selects a personal competitor default with the canonical saved scope", async () => {
+    const scope = { device: "mobile", engine: "google", locationId: "krakow" };
+    mocks.personalContext.mockResolvedValue({
+      activeView: {
+        id: "viw_abcdefghijklmnopqrstuvwx",
+        config: { scope, filters: { excludedKeywordIds: [], position: "top3", tag: null } },
+      },
+      unavailable: false,
+      personal: { views: [], scopeKey: "owned" },
+    });
+    await CompetitorsPage({ params: Promise.resolve({ project: "prj_abcdefghijklmnopqrstuvwx" }) });
+    expect(mocks.getCompetitorsView).toHaveBeenCalledWith(
+      "prj_abcdefghijklmnopqrstuvwx",
+      scope,
+      null,
+    );
   });
-  await CompetitorsPage({ params: Promise.resolve({ project: "prj_abcdefghijklmnopqrstuvwx" }) });
-  expect(mocks.getCompetitorsView).toHaveBeenCalledWith("prj_abcdefghijklmnopqrstuvwx", scope);
-});
-it("does not widen an inaccessible personal view to the default market", async () => {
-  mocks.personalContext.mockResolvedValue({
-    activeView: null,
-    unavailable: true,
-    personal: { views: [], scopeKey: "owned" },
+
+  it("does not widen an inaccessible personal view to the default market", async () => {
+    mocks.personalContext.mockResolvedValue({
+      activeView: null,
+      unavailable: true,
+      personal: { views: [], scopeKey: "owned" },
+    });
+    await CompetitorsPage({
+      params: Promise.resolve({ project: "prj_abcdefghijklmnopqrstuvwx" }),
+      searchParams: Promise.resolve({ view: "viw_bbcdefghijklmnopqrstuvwx" }),
+    });
+    expect(mocks.getCompetitorsView).toHaveBeenCalledWith(
+      "prj_abcdefghijklmnopqrstuvwx",
+      null,
+      null,
+    );
   });
-  await CompetitorsPage({
-    params: Promise.resolve({ project: "prj_abcdefghijklmnopqrstuvwx" }),
-    searchParams: Promise.resolve({ view: "viw_bbcdefghijklmnopqrstuvwx" }),
-  });
-  expect(mocks.getCompetitorsView).toHaveBeenCalledWith("prj_abcdefghijklmnopqrstuvwx", null);
 });

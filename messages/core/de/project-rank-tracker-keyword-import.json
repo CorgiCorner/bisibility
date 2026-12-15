@@ -393,7 +393,10 @@
             "bestRetainedShort": "Beste gespeicherte Position: #{position}",
             "retainedUrlShort": "Zuletzt bekannt",
             "freshnessUnknownHelp": "Die Aktualität dieses Ergebnisses lässt sich nicht bestätigen."
-          }
+          },
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "runChecks": {
           "top": "Top {depth, number}",
@@ -715,7 +718,10 @@
           "aiOverviewShown": "Gespeicherte AI Overview",
           "aiOverviewShownDescription": "Der letzte abgeschlossene Rank-Check hat ein AI-Overview-Ergebnis gespeichert.",
           "volumeMinimumAria": "Minimales monatliches Suchvolumen",
-          "volumeMaximumAria": "Maximales monatliches Suchvolumen"
+          "volumeMaximumAria": "Maximales monatliches Suchvolumen",
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "savedViews": {
           "allKeywords": "Alle Keywords",

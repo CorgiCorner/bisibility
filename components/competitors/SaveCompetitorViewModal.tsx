@@ -6,6 +6,7 @@ import { Modal } from "@/components/ui/Modal";
 import { useToast } from "@/components/ui/toast-context";
 import type { CompetitorSavedViewConfig } from "@/lib/competitors/saved-view-model";
 import { competitorSavedViewHref } from "@/lib/competitors/saved-view-model";
+import type { CompetitorWorkspaceTab } from "@/lib/competitors/workspace-navigation";
 import { useZodForm } from "@/lib/forms/use-zod-form";
 import { type SavedViewFormValues, savedViewNameSchema } from "@/lib/keywords/saved-view-model";
 import type { ProjectRef } from "@/lib/routing/app-path";
@@ -15,6 +16,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 type SaveCompetitorViewModalProps = {
+  activeTab?: CompetitorWorkspaceTab;
   config: CompetitorSavedViewConfig;
   createSavedViewAction?: (input: CreateProjectSavedViewInput) => Promise<SavedViewResource>;
   onClose: () => void;
@@ -25,6 +27,7 @@ type SaveCompetitorViewModalProps = {
 };
 
 export function SaveCompetitorViewModal({
+  activeTab,
   config,
   createSavedViewAction,
   onClose,
@@ -54,7 +57,7 @@ export function SaveCompetitorViewModal({
       onSaved();
       onClose();
       showToast(t("comparisonViewSaved"), { severity: "success" });
-      router.push(competitorSavedViewHref(projectRef, view.id, view.config));
+      router.push(competitorSavedViewHref(projectRef, view.id, view.config, activeTab));
       router.refresh();
     } catch (error) {
       setError("root", { message: presentSafeActionError(error, sharedErrors, t("saveError")) });

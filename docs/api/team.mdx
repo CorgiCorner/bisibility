@@ -1,35 +1,40 @@
 ---
 title: "Team"
-description: "List project members and manage invitations."
+description: "List members, change roles, and manage invitations over the REST API."
 ---
 
-Paths are relative to `/api/v1`. Routes accept a project-scoped API key that
-belongs to the project in the path or a personal access token. See
-[Authentication](/authentication) for scopes.
+Use these routes to see who belongs to a project and to invite or remove
+members. Listing requires the `read` scope. Changes require the `admin` scope.
+A project API key cannot exceed its creator's current role. An owner's key
+has at most admin access.
 
-| Method | Path | Purpose |
-| - | - | - |
-| `GET` | `/projects/{project_id}/team/members` | List project members and roles. |
-| `GET` | `/projects/{project_id}/team/invites` | List pending invitations. |
-| `POST` | `/projects/{project_id}/team/invites` | Create or replace an invitation. |
-| `DELETE` | `/projects/{project_id}/team/invites/{invite_id}` | Revoke an invitation through the project route. |
-| `POST` | `/projects/{project_id}/team/invites/{invite_id}/resend` | Resend a pending invitation with a new token and expiration. |
-| `PATCH` | `/projects/{project_id}/team/members/{member_id}` | Change a non-owner member role. Project API keys act as admins; changing an admin-tier member or deleting a project needs an owner's personal access token. |
-| `DELETE` | `/projects/{project_id}/team/members/{member_id}` | Remove a non-owner member. Project API keys act as admins; removing an admin-tier member or deleting a project needs an owner's personal access token. |
-| `DELETE` | `/team/invites/{invite_id}` | Revoke the same invitation through the short route. |
+## Invite a member
 
-Invite roles are `admin`, `member`, or `viewer`. Creating and revoking invites
-also applies the app's project-role authorization rules; an API key alone does
-not bypass them.
+```bash
+curl "$BISIBILITY_BASE_URL/projects/prj_a00000000000000000000000/team/invites" \
+  -X POST \
+  -H "Authorization: Bearer $BISIBILITY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{ "email": "teammate@example.com", "role": "member" }'
+```
 
-Update a member role with `{ "role": "admin" }`, `{ "role": "member" }`, or
-`{ "role": "viewer" }`. Owner role changes and ownership transfer are not
-available through REST or MCP; use the guarded app workflow. Member removal is
-permanent and clients should confirm the user's intent before calling it.
+Roles are `admin`, `member`, or `viewer`. Inviting the same address again
+replaces the earlier invitation. `resendTeamInvite` sends a pending invitation
+again with a new link and expiration time. Revoke one through the project route or the
+short `/team/invites/{invite_id}` route; both do the same thing.
+Use the owner's personal access token to invite an admin or to replace, resend,
+or revoke an admin invitation.
 
-The generated
-[OpenAPI JSON](https://bisibility.com/api/v1/openapi.json) remains the
-machine-readable source of truth for request and response schemas.
+## Change or remove a member
+
+Call `updateTeamMemberRole` with a body such as `{ "role": "admin" }`.
+The `role` field accepts `"admin"`, `"member"`, or `"viewer"`.
+`removeTeamMember` revokes access immediately and cannot be undone. Confirm
+with the user before calling it.
+
+- Use the owner's personal access token to promote someone to admin, change an
+  admin's role, or remove an admin.
+- The owner's role and project ownership can be changed only in the app.
 
 ## Related operations
 
@@ -41,5 +46,3 @@ machine-readable source of truth for request and response schemas.
 - [`POST /projects/{project_id}/team/invites/{invite_id}/resend`](/api-reference/team/resend-a-pending-team-invite) (`resendTeamInvite`)
 - [`DELETE /projects/{project_id}/team/invites/{invite_id}`](/api-reference/team/revoke-a-project-team-invite) (`revokeProjectTeamInvite`)
 - [`DELETE /team/invites/{invite_id}`](/api-reference/team/revoke-a-team-invite-by-id) (`revokeTeamInvite`)
-
-Exact request and response schemas live in the generated API Reference.

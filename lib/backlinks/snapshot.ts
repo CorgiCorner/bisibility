@@ -8,6 +8,7 @@ import {
   projectCacheFreshness,
 } from "@/lib/provider-lookups/project-cache-policy";
 import type { BacklinkRowMode, BacklinkTargetScope } from "@/lib/providers/types";
+import { snapshotMatchesProjectDomain } from "@/lib/queries/projects-overview-helpers";
 import { completedAppendSummary } from "./append-evidence";
 import { backlinksCachedUntil } from "./cache";
 import { BacklinksSnapshotExpiredError } from "./errors";
@@ -31,14 +32,36 @@ type SnapshotLookupInput = {
   target: string;
 };
 
-function snapshotLookupWhere(input: SnapshotLookupInput): Prisma.BacklinkSnapshotWhereInput {
+function rowCompletenessWhere(minRows: number): Prisma.BacklinkSnapshotWhereInput {
+  const totalRowsField = prisma.backlinkSnapshot?.fields?.totalRowsAvailable;
+  if (!totalRowsField) {
+    return { fetchedRowCount: { gte: minRows } };
+  }
   return {
-    ...(input.provider
-      ? { AND: [{ summary: { equals: input.provider, path: ["_provider"] } }] }
-      : {}),
-    ...projectCacheFreshness(input.now, instanceLookupTtl("bl:")),
+    OR: [{ fetchedRowCount: { gte: minRows } }, { fetchedRowCount: { gte: totalRowsField } }],
+  };
+}
+
+function isCompleteSnapshot(
+  snapshot: { fetchedRowCount: number; totalRowsAvailable?: number | null },
+  minRows: number,
+) {
+  if (snapshot.fetchedRowCount >= minRows) return true;
+  return (
+    typeof snapshot.totalRowsAvailable === "number" &&
+    snapshot.fetchedRowCount >= snapshot.totalRowsAvailable
+  );
+}
+
+function snapshotLookupWhere(input: SnapshotLookupInput): Prisma.BacklinkSnapshotWhereInput {
+  const andClauses: Prisma.BacklinkSnapshotWhereInput[] = [
+    ...(input.provider ? [{ summary: { equals: input.provider, path: ["_provider"] } }] : []),
+    projectCacheFreshness(input.now, instanceLookupTtl("bl:")),
+    rowCompletenessWhere(input.minRows),
+  ];
+  return {
+    AND: andClauses,
     expiresAt: { gt: input.now },
-    fetchedRowCount: { gte: input.minRows },
     includeSubdomains: input.includeSubdomains,
     projectId: input.projectId,
     summary: { equals: input.mode, path: ["_mode"] },
@@ -47,12 +70,17 @@ function snapshotLookupWhere(input: SnapshotLookupInput): Prisma.BacklinkSnapsho
   };
 }
 
-export function findBacklinksSnapshotMetadata(input: SnapshotLookupInput) {
-  return prisma.backlinkSnapshot.findFirst({
+export async function findBacklinksSnapshotMetadata(input: SnapshotLookupInput) {
+  const found = await prisma.backlinkSnapshot.findFirst({
     orderBy: { fetchedAt: "desc" },
-    select: { expiresAt: true, fetchedAt: true },
+    select: { expiresAt: true, fetchedAt: true, fetchedRowCount: true, totalRowsAvailable: true },
     where: snapshotLookupWhere(input),
   });
+  if (!found) return null;
+  if (typeof found.fetchedRowCount === "number" && !isCompleteSnapshot(found, input.minRows)) {
+    return null;
+  }
+  return { expiresAt: found.expiresAt, fetchedAt: found.fetchedAt };
 }
 
 export async function findBacklinksSnapshot(input: SnapshotLookupInput) {
@@ -72,6 +100,13 @@ export async function findBacklinksSnapshot(input: SnapshotLookupInput) {
       ...(unknownId ? { id: unknownId } : {}),
     },
   });
+  if (!snapshot) return null;
+  if (
+    typeof snapshot.fetchedRowCount === "number" &&
+    !isCompleteSnapshot(snapshot, input.minRows)
+  ) {
+    return null;
+  }
   return input.provider === "unknown" && snapshotProvider(snapshot?.summary) !== "unknown"
     ? null
     : snapshot;
@@ -137,13 +172,21 @@ export async function persistBacklinksSnapshot(input: {
       include: { rows: true },
     }),
   );
-  await recordOverviewMetricPoint({
-    projectId: input.projectId,
-    source: "backlinks",
-    capturedAt: input.fetchedAt,
-    domainRating: input.summary.domainRank,
-    referringDomains: input.summary.referringDomainsTotal,
-  });
+  const projectRow =
+    typeof prisma.project?.findUnique === "function"
+      ? await Promise.resolve(
+          prisma.project.findUnique({ where: { id: input.projectId }, select: { domain: true } }),
+        ).catch(() => null)
+      : null;
+  if (projectRow && snapshotMatchesProjectDomain(projectRow.domain, input.target, input.scope)) {
+    await recordOverviewMetricPoint({
+      projectId: input.projectId,
+      source: "backlinks",
+      capturedAt: input.fetchedAt,
+      domainRating: input.summary.domainRank,
+      referringDomains: input.summary.referringDomainsTotal,
+    });
+  }
   return created;
 }
 

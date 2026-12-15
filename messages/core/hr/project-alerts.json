@@ -126,7 +126,8 @@
         "rule": "Pravilo",
         "project": "Projekt",
         "condition": "Uvjet"
-      }
+      },
+      "anyTrackedCompetitor": "Bilo koji praćeni konkurent"
     },
     "delivery": {
       "deadLetter": "Neuspjelo / dead letter",
@@ -175,7 +176,8 @@
       "statusLearning": "Učenje",
       "statusSetup": "Zahtijeva postavljanje",
       "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · pad metrike Klikovi · {percent, number}%} rise {AI Search · rast metrike Klikovi · {percent, number}%} other {Promjena metrike AI Searcha · {percent, number}%}}} impressions {{direction, select, drop {AI Search · pad metrike Prikazi · {percent, number}%} rise {AI Search · rast metrike Prikazi · {percent, number}%} other {Promjena metrike AI Searcha · {percent, number}%}}} ctr {{direction, select, drop {AI Search · pad metrike CTR · {percent, number}%} rise {AI Search · rast metrike CTR · {percent, number}%} other {Promjena metrike AI Searcha · {percent, number}%}}} other {Promjena metrike AI Searcha · {percent, number}%}}",
-      "aiSearchPeriod": "{days, number} dana"
+      "aiSearchPeriod": "{days, number} dana",
+      "anyTrackedCompetitor": "Bilo koji praćeni konkurent"
     },
     "drawer": {
       "savePaused": "Spremi kao pauzirano",
@@ -296,7 +298,13 @@
         "target": "Odaberite barem jedan cilj.",
         "thresholdPosition": "Odaberite graničnu poziciju.",
         "topN": "Odaberite Top N granicu."
-      }
+      },
+      "anyTrackedCompetitor": "Bilo koji praćeni konkurent",
+      "chooseCompetitor": "Odaberi konkurenta",
+      "customCompetitorDomain": "Prilagođena domena...",
+      "customCompetitorLabel": "Prilagođena domena konkurenta",
+      "useAnyTrackedCompetitor": "Ili prati svakog praćenog konkurenta",
+      "customCompetitorPlaceholder": "competitor.com"
     },
     "webhook": {
       "description": "Događaji: alert.fired, alert.digest i alert.daily_cap_reached. Svaka omogućena krajnja točka u ovom projektu prima svako upozorenje putem webhook kanala. HMAC tajna šifrirana je pri pohrani, dostupna samo za upis i ne može se naknadno pročitati.",

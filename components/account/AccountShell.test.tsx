@@ -175,8 +175,12 @@ describe("AccountShell", () => {
 
       const boundary = container.querySelector("[data-account-loading-boundary]");
       expect(boundary).toHaveAttribute("data-account-loading-boundary", activeSection);
-      expect(boundary?.children).toHaveLength(1);
-      expect(boundary?.firstElementChild).toHaveAttribute("data-account-loading-grid", "");
+      const status = boundary?.querySelector('[role="status"]');
+      expect(status).toBeTruthy();
+      expect(status?.closest('[aria-busy="true"]')).toBeNull();
+      expect(
+        boundary?.querySelector('[aria-busy="true"] > [data-account-loading-grid]'),
+      ).toBeTruthy();
 
       const contentColumn = boundary?.querySelector("[data-account-loading-grid] > div.min-w-0");
       expect(contentColumn).toHaveClass("lg:max-w-[760px]");

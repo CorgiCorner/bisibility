@@ -1,4 +1,4 @@
-import { emptyKeywordFilters } from "@/lib/keywords/keyword-filter-model";
+import { ALL_POSITION_BUCKET_IDS, emptyKeywordFilters } from "@/lib/keywords/keyword-filter-model";
 import { DEFAULT_LENS_DEVICE } from "@/lib/keywords/lens-model";
 import {
   parseRankTrackerQuery,
@@ -255,5 +255,11 @@ describe("rank tracker URL query contract", () => {
       filters: { ...emptyKeywordFilters, change: "up" as const },
     };
     expect(resolveRankTrackerQuery(reparsed, saved).filters.change).toBe("any");
+  });
+
+  test("accepts all 7 ALL_POSITION_BUCKET_IDS including 4-10, 11-20, 21-50 without issues", () => {
+    const parsed = parseRankTrackerQuery({ position: [...ALL_POSITION_BUCKET_IDS] });
+    expect(parsed.issues).toEqual([]);
+    expect(parsed.state.filters.position).toEqual([...ALL_POSITION_BUCKET_IDS]);
   });
 });

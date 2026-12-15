@@ -4,7 +4,7 @@ import { LoadingBar as Bar, LoadingTable, LoadingPanel as Panel } from "./Loadin
 /** Search, market/cost line and the keyword list or question table. */
 export function PromptResearchLoading() {
   return (
-    <PageContent variant="section" aria-hidden>
+    <PageContent variant="section" aria-hidden inert>
       <div className="grid min-w-0 gap-4" data-tracking-loading="prompt-research">
         <Bar className="h-4 w-full max-w-2xl" />
         <Panel>

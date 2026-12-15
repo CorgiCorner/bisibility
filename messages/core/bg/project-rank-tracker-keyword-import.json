@@ -393,7 +393,10 @@
             "bestRetainedShort": "Най-добра запазена #{position}",
             "retainedUrlShort": "Последен известен",
             "freshnessUnknownHelp": "Не можем да потвърдим доколко актуален е този резултат."
-          }
+          },
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "runChecks": {
           "top": "Топ {depth, number}",
@@ -715,7 +718,10 @@
           "aiOverviewShown": "Запазено AI Overview",
           "aiOverviewShownDescription": "Последната завършена проверка е запазила резултат с AI Overview.",
           "volumeMinimumAria": "Минимален месечен обем на търсене",
-          "volumeMaximumAria": "Максимален месечен обем на търсене"
+          "volumeMaximumAria": "Максимален месечен обем на търсене",
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "savedViews": {
           "allKeywords": "Всички ключови думи",

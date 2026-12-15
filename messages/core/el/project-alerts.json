@@ -126,7 +126,8 @@
         "rule": "Κανόνας",
         "project": "Έργο",
         "condition": "Συνθήκη"
-      }
+      },
+      "anyTrackedCompetitor": "Οποιοσδήποτε ανταγωνιστής παρακολουθείται"
     },
     "delivery": {
       "deadLetter": "Απέτυχε / dead letter",
@@ -175,7 +176,8 @@
       "statusLearning": "Σε εκμάθηση",
       "statusSetup": "Χρειάζεται ρύθμιση",
       "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · πτώση στη μέτρηση «Κλικ» · {percent, number}%} rise {AI Search · άνοδος στη μέτρηση «Κλικ» · {percent, number}%} other {Μεταβολή μέτρησης AI Search · {percent, number}%}}} impressions {{direction, select, drop {AI Search · πτώση στη μέτρηση «Εμφανίσεις» · {percent, number}%} rise {AI Search · άνοδος στη μέτρηση «Εμφανίσεις» · {percent, number}%} other {Μεταβολή μέτρησης AI Search · {percent, number}%}}} ctr {{direction, select, drop {AI Search · πτώση στη μέτρηση «CTR» · {percent, number}%} rise {AI Search · άνοδος στη μέτρηση «CTR» · {percent, number}%} other {Μεταβολή μέτρησης AI Search · {percent, number}%}}} other {Μεταβολή μέτρησης AI Search · {percent, number}%}}",
-      "aiSearchPeriod": "{days, number} ημέρες"
+      "aiSearchPeriod": "{days, number} ημέρες",
+      "anyTrackedCompetitor": "Οποιοσδήποτε ανταγωνιστής παρακολουθείται"
     },
     "drawer": {
       "savePaused": "Αποθήκευση σε παύση",
@@ -296,7 +298,13 @@
         "target": "Επιλέξτε τουλάχιστον έναν στόχο.",
         "thresholdPosition": "Επιλέξτε θέση ορίου.",
         "topN": "Επιλέξτε το όριο Top N."
-      }
+      },
+      "anyTrackedCompetitor": "Οποιοσδήποτε ανταγωνιστής παρακολουθείται",
+      "chooseCompetitor": "Επιλογή ανταγωνιστή",
+      "customCompetitorDomain": "Προσαρμοσμένος τομέας...",
+      "customCompetitorLabel": "Προσαρμοσμένος τομέας ανταγωνιστή",
+      "useAnyTrackedCompetitor": "Ή παρακολούθηση κάθε ανταγωνιστή",
+      "customCompetitorPlaceholder": "competitor.com"
     },
     "webhook": {
       "description": "Γεγονότα: alert.fired, alert.digest και alert.daily_cap_reached. Κάθε ενεργό endpoint σε αυτό το έργο λαμβάνει κάθε προειδοποίηση του καναλιού webhook. Το μυστικό HMAC κρυπτογραφείται στην αποθήκευση, διατίθεται μόνο για εγγραφή και δεν μπορεί να αναγνωστεί ξανά.",

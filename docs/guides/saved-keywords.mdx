@@ -1,54 +1,42 @@
 ---
-title: "Save keyword ideas"
-description: "Build a free research shortlist before promoting keywords to tracking."
+title: "Saved Keywords"
+description: "Keep keyword ideas in a free shortlist until you are ready to track them."
 ---
 
-Saved is a shortlist between keyword Research and ongoing rank tracking. A saved keyword
-keeps the metrics snapshot, source search, and location from the research run without
-creating a tracked keyword or scheduling provider checks.
+The **Saved** tab in **Rank Tracker** holds keyword ideas you want to keep without
+tracking them yet. Saving is free and runs no rank checks.
 
-## Save from Research
+## Save keywords
 
-1. Open **Keyword Research** and run a keyword search.
-2. Select **Save for later** on one result, or select several results and use
-   **Save N for later**.
-3. Follow **View in Keywords / Saved** from the confirmation, or open **Keywords** and
-   select the **Saved** tab.
+- In [Keyword Research](/guides/keyword-research), select results and choose
+  **Save for later**.
+- Or open **Rank Tracker**, select the **Saved** tab, and choose **Save keyword**
+  to add one manually for a market.
 
-Saving the same normalized keyword and location again does not create a duplicate.
-Already tracked results remain tracked instead of appearing as saved.
+Saving a keyword twice in the same market does not create a duplicate.
 
-## Promote saved ideas to tracking
+## Track saved keywords
 
-In **Keywords / Saved**, use a row's **Track now** action or select several rows and
-choose **Track N**. Review the prefilled location and schedule in the add-keyword drawer,
-then confirm the tracking cost.
+1. Open **Rank Tracker** and select the **Saved** tab.
+2. Choose **Track now** on a row, or select several rows and choose **Track**.
+   The bar shows the estimated monthly cost for daily checks.
+3. Review the market and schedule in the add-keyword drawer, then confirm.
 
-After tracking succeeds, those rows leave Saved automatically and appear on the
-**Tracked** tab. Tracking starts the configured provider-check schedule; saving alone
-never runs checks.
+Tracked rows move from **Saved** to **Tracked**.
 
-## Understand snapshot staleness
+## Keep metrics current
 
-Volume, keyword difficulty, CPC, intent, and trend are snapshots from the research run.
-They do not refresh automatically because refreshing research consumes provider budget.
+Volume, KD, CPC, intent, and trend are a snapshot from the research run. They do
+not refresh on their own. After 30 days a row is marked as getting stale. Use
+**Open source search** to rerun the original research when you need fresh
+numbers.
 
-After 30 days, the Saved table marks a snapshot as getting stale. Use the source link to
-reopen the original seed and location in Research when you want current metrics. A stale
-snapshot is still available to export or promote.
+Use **Export** to download the list as CSV.
 
-## Saved keywords and Saved views
+Use Saved Keywords for keyword ideas and [Saved views](/guides/saved-views)
+for table filters.
 
-Saved keywords are individual research ideas that are not tracked yet. **Saved views**
-store a reusable filter and table scope for tracked keywords without saving or copying
-any keyword.
+## Next step
 
-See [Use saved views](/guides/saved-views) for reusable tracked-keyword table
-configurations.
-
-URL columns keep the expected page separate from the recorded ranking page. A
-qualified measurement labels its captured expected URL. A legacy comparison
-using today's target says so visibly; its current URL metadata is not relabeled
-as historical proof. When current qualification is unavailable, the retained
-ranking URL remains accessible with an explicit retained label and no Matches
-claim. Missing expected URL provenance stays unknown.
+Learn how tracked keywords are measured in [Read rank results](/guides/rank-measurements).
+For request fields, see the [Saved keywords](/api/saved-keywords) API.

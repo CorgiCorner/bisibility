@@ -1,5 +1,6 @@
 import { AI_SEARCH_RULE_DEFAULTS } from "@/lib/alerts/ai-search-rule-params";
 import type { AlertRuleView } from "@/lib/alerts/alert-data";
+import { ANY_TRACKED_COMPETITOR } from "@/lib/alerts/schema";
 import type { useTranslations } from "next-intl";
 
 type Translate = ReturnType<typeof useTranslations<"projectAlerts.rules">>;
@@ -20,7 +21,12 @@ export function presentAlertRule(rule: AlertRuleView, t: Translate) {
       case "change_pct":
         return t("conditionChangePct", { percent: numberOrZero(rule.changePct) });
       case "competitor_overtake":
-        return t("conditionCompetitor", { domain: rule.competitorDomain ?? t("unknownValue") });
+        return t("conditionCompetitor", {
+          domain:
+            rule.competitorDomain === ANY_TRACKED_COMPETITOR
+              ? t("anyTrackedCompetitor")
+              : (rule.competitorDomain ?? t("unknownValue")),
+        });
       case "ctr_drop":
         return t("conditionCtrDrop", { percent: numberOrZero(rule.changePct) });
       case "downtrend":

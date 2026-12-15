@@ -573,7 +573,13 @@
         "impressions": "Wyświetlenia (28 dni)",
         "ctr": "CTR",
         "avgPosition": "Śr. pozycja",
-        "noData": "Brak danych"
+        "noData": "Brak danych",
+        "partialAudit": "audyt częściowy",
+        "checkedOfTotal": "dla {checked, number} z {total, number} fraz",
+        "filtered": "Przefiltrowane",
+        "filterImproved": "Filtruj frazy ze wzrostem ({count, number})",
+        "filterDeclined": "Filtruj frazy ze spadkiem ({count, number})",
+        "partialBadge": "Częściowy"
       },
       "frozenPrompt": "Ten projekt jest zamrożony. <verify>Potwierdź własność swojej witryny</verify>, aby go aktywować.",
       "quickCheck": {

@@ -113,7 +113,7 @@ describe("Sidebar", () => {
 
     expect(disabled.queryByRole("link", { name: "Timeline" })).not.toBeInTheDocument();
     expect(disabled.getByRole("link", { name: "Annotations" })).toBeInTheDocument();
-    expect(disabled.queryByRole("link", { name: "Competitors" })).not.toBeInTheDocument();
+    expect(disabled.getByRole("link", { name: "Competitors" })).toBeInTheDocument();
     disabled.unmount();
 
     render(
@@ -121,7 +121,7 @@ describe("Sidebar", () => {
         <Sidebar
           activeProjectId={mockWorkspaces[0].id}
           canCreateWorkspace
-          enabledExperimentalModules={["competitors"]}
+          enabledExperimentalModules={[]}
           projectRef={mockWorkspaces[0].publicId}
           workspaces={mockWorkspaces}
         />
@@ -139,7 +139,7 @@ describe("Sidebar", () => {
         <Sidebar
           activeProjectId={mockWorkspaces[0].id}
           canCreateWorkspace
-          enabledExperimentalModules={["competitors"]}
+          enabledExperimentalModules={[]}
           projectRef={mockWorkspaces[0].publicId}
           workspaces={mockWorkspaces}
         />
@@ -324,7 +324,7 @@ describe("Sidebar", () => {
         <Sidebar
           activeProjectId={mockWorkspaces[0].id}
           canCreateWorkspace
-          enabledExperimentalModules={["competitors"]}
+          enabledExperimentalModules={[]}
           projectRef={mockWorkspaces[0].publicId}
           workspaces={mockWorkspaces}
         />
@@ -402,7 +402,7 @@ describe("Sidebar", () => {
         <Sidebar
           activeProjectId={mockWorkspaces[0].id}
           canCreateWorkspace
-          enabledExperimentalModules={["competitors"]}
+          enabledExperimentalModules={[]}
           projectRef={mockWorkspaces[0].publicId}
           workspaces={mockWorkspaces}
         />
@@ -708,6 +708,7 @@ describe("Sidebar", () => {
       "Domain Overview",
       "Backlinks",
       "Site Audit",
+      "Competitors",
       "AI Visibility",
       "Model Playground",
       "Pages",
@@ -731,7 +732,7 @@ describe("Sidebar", () => {
         <Sidebar
           activeProjectId={mockWorkspaces[0].id}
           canCreateWorkspace
-          enabledExperimentalModules={["competitors"]}
+          enabledExperimentalModules={[]}
           projectRef={mockWorkspaces[0].publicId}
           workspaces={mockWorkspaces}
         />
@@ -781,7 +782,7 @@ describe("Sidebar", () => {
         <Sidebar
           activeProjectId={mockWorkspaces[0].id}
           canCreateWorkspace
-          enabledExperimentalModules={["competitors"]}
+          enabledExperimentalModules={[]}
           projectRef={mockWorkspaces[0].publicId}
           workspaces={mockWorkspaces}
         />

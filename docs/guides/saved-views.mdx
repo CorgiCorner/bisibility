@@ -1,144 +1,60 @@
 ---
-title: "Use saved views"
-description: "Save keyword or competitor scopes and keep your own default and table layout."
+title: "Saved views"
+description: "Save filters and table layouts in Rank Tracker and Competitors, and pick your own default."
 ---
 
-Saved views preserve filters and presentation without changing keywords or
-measurement schedules. General starts with organic results. Local SEO and
-Competitors are optional views of the available data.
+A saved view stores filters, sort order, and column layout so you can return to the same scope.
+It never changes keywords, schedules, or results. Views work in **Rank Tracker** and
+**Competitors**.
 
-If you want to keep untracked ideas from Research instead, see
-[Save keyword ideas](/guides/saved-keywords).
+To keep keyword ideas instead, see [Saved Keywords](/guides/saved-keywords).
 
-## Save and edit a view
+<Warning>
+  If you self-host, upgrade all app instances and workers before saving personal views.
+  Once you have personal views, rolling back to a version that ignores visibility can
+  let other project members read or delete them.
+</Warning>
 
-Open **Keywords**, choose your location/device scope, filters and sort, then
-configure the visible columns, order and widths. Use **Save as** to create a
-named view up to 48 characters. Choose personal or project visibility explicitly.
-Personal **Save as**, editing, deletion and **Set as my default** are available in
-Keyword Tracking and Competitors, including for project viewers. A personal view is private to its owner; a project view requires the existing
-project write permission. Older project views retain their shared visibility.
+## Save a view
 
-Changing a filter or layout leaves an unsaved draft. **Save changes** updates a
-view you can edit. **Save as** creates your own copy. **Discard** restores the
-saved configuration. Merely opening a shared view never saves your changes into
-that view or changes another member's personal settings.
+1. Open **Rank Tracker** and set the location/device lens (where to search and on
+   which device), filters, sort order, and columns.
+2. Select **Save as** and enter a name of up to 48 characters.
+3. Choose **Personal** (only you) or **Project** (every member). Saving a project view
+   needs the Editor role or higher.
 
-While **Save as** is saving, editing and dismissal stay locked until the request
-finishes. If it fails, the same unchanged submission can be retried without
-creating a second copy.
+A view stores the query and layout, not ranking values, the current page, or selected rows.
+You can reorder columns with **Move up** and **Move down**.
 
-The configuration stores the query and layout, not ranking values, the current
-page or bulk-selection checkboxes. Visibility and width controls keep stable
-column IDs. Use the move-up and move-down controls to order columns with a
-keyboard.
+## Edit a view
 
-## Set your own default
+Changing a filter or column marks the view **Unsaved changes**.
 
-**Set as my default** is a separate action from selecting a view. Your preference
-belongs to your account, project and surface and follows you between devices.
-An administrator cannot set another member's personal default.
+- **Save changes** updates a view you can edit.
+- **Save as** creates your own copy.
+- **Discard changes** returns to the saved version.
 
-An explicit view link has precedence over your default, including deliberately
-empty filters. Without an explicit link, the page uses your available personal
-default and otherwise General. Deleted or inaccessible views fall back with an
-explanation; their private names are not revealed.
+Opening someone else's project view never changes it. If another member saved the view
+while you were editing, select **Reload latest revision**; your draft stays until you
+choose what to keep.
 
-A missing market or tag is reported as unavailable. It does not silently expand
-a city-specific view to all markets. Unknown or retired columns are ignored with
-an explanation while the remaining configuration stays usable.
+## Set your default
 
-## Conflicts and access
+Select **Set as my default** to open this view first in this project, on every device.
+Opening a view link always overrides your default. If your default is deleted or no longer
+available, bisibility shows **General** and tells you why.
 
-Concurrent edits use a revision check. A conflict keeps your draft and requires
-reviewing current data before another save. Choose **Reload latest revision**;
-your draft stays in place. The control shows the refreshed revision and lets you
-open the latest saved view in another tab for comparison. Then choose
-**Keep draft and use latest revision** to review it before explicitly saving
-again. A failed preference save keeps the
-local draft and the previous persisted default.
+## Filter by wrong ranking URL
 
-A viewer can configure their own presentation without acquiring permission to
-edit project data or shared views. Each read and write checks current membership.
-Removing a saved view never removes matching keywords.
+**Rank Tracker** views can keep a wrong-URL filter. It shows keywords whose ranking URL differs
+from the target URL for that check. Saving it does not change the target URL or start a
+check.
 
-## Scope and costs
+## Use views from the API
 
-The active view name is accompanied by the selected scope. The report summary
-covers the resolved filtered targets; pagination changes the rows on screen.
-The keyword configuration keeps its location/device lens and optional wrong-URL
-filter. The lens selects the market and device to read. The wrong-URL filter
-requires a qualified positive ranking URL that differs from the expected URL for
-that measurement; missing URLs or unqualified evidence do not establish a mismatch.
-Saving these settings does not change the expected page or request a new check.
-Selecting Local SEO does not assign a branch, purchase results or enable a
-schedule. Missing local configuration has a named state.
+Project views are available through the [Saved views](/api/saved-views) API. Project API
+keys and personal access tokens see only project views, never personal ones.
 
-Showing, hiding or reordering a column or dashboard section changes only
-presentation. Hiding a section does not stop an existing measurement schedule.
-Fresh paid checks and schedule changes have separate preview and confirmation
-flows.
+## Next step
 
-Competitor views retain their own location, device, Google engine and exclusion
-scope. They do not inherit an ambiguous all-device keyword configuration.
-
-API routes are listed under [Saved views](/api/saved-views). Personal preference
-transport remains limited to the authenticated user scope supported by that
-transport; a project key does not acquire access to another member's private view.
-
-## Read shared views through the API
-
-The project saved-view list exposes only project-shared resources. Project API
-keys and personal access tokens do not receive private views, owner IDs or creator
-IDs. Existing `config` stays a version 1 scope for compatible consumers. The
-additive `definition` contains the complete stored version 1 or version 2
-configuration, including version 2 sort, grouping, page size and presentation.
-`revision` is the current saved-resource revision; `visibility` is `project`.
-
-API field names use snake case, including `page_size`, `report_scope` and
-`column_order`. Column IDs inside presentation arrays and sizing/visibility maps
-remain exact opaque IDs. Reading these resources performs no checks or purchases.
-The existing API creation path still creates shared version 1 scopes; version 2
-and private writes retain their authenticated session controls.
-
-## Customize a dashboard
-
-**Customize dashboard** opens a personal layout draft. Choosing another preset
-loads your saved layout for that preset, including its widget order, visibility
-and widths. **Reset to preset** explicitly replaces that draft with the preset's
-starting template. Neither action changes the stored layout until you choose
-**Save**; **Cancel** restores the previous layout.
-
-If another tab updates your preference before **Set as my default**, review the
-current saved layout before trying again. **Reload stored layout** reads the latest
-revision without saving. Choose **Keep my draft** or **Use the current layout** to
-adopt that revision explicitly. An unavailable or failed reload keeps writes
-blocked and lets you retry the read. This changes presentation only.
-
-## Dashboard competitor comparison
-
-The dedicated Competitors preset requires an explicit saved competitor view and
-its current revision. Choose the location/device scope you want to compare. A
-comparison link takes precedence over your remembered reference; an unavailable
-revision or conflicting URL scope never expands to General or all devices.
-
-The selected range and tag apply to one frozen current target cohort. Both periods
-use the same target IDs, selected domains and volume weights with the shared
-Top10 Share of Voice definition. The dashboard shows its report time, requested
-baseline watermark and coverage. A change stays unknown when the entire selected
-cohort lacks comparable baseline evidence; current shares remain visible.
-
-Choosing a comparison changes the display URL. **Remember** is a separate personal
-preference save and leaves the General default unchanged. A revision conflict
-requires an explicit review of the newer preference before another save. Clearing
-the reference does not delete the saved view or alter measurement schedules.
-
-Operators must upgrade all application routes and processes together before
-creating private saved views. Running older application routes against the upgraded
-database can expose private views or allow them to be removed by another project member.
-
-
-Hosted release operators must also confirm that every public custom domain targets
-an upgraded backend and that older immutable deployment URLs remain protected.
-Keep the visibility-aware backend when rolling back presentation. Reverting to a
-backend that predates private views is unsafe after the first personal view is saved.
+Arrange the project overview in [Dashboard](/guides/dashboard).

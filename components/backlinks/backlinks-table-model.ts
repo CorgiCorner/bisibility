@@ -27,6 +27,7 @@ export type BacklinksAggregateRow = {
   label: string;
   linksCount: number;
   coverageKind: "coverageReferringDomains" | "coverageTargetPages";
+  rows: BacklinksRow[];
   spamScore: number;
 };
 
@@ -191,12 +192,57 @@ function aggregate(
         label: labelFor(groupedRows[0]),
         linksCount: groupedRows.reduce((sum, row) => sum + row.linksCount, 0),
         coverageKind: coverage.coverageKind,
+        rows: groupedRows,
         spamScore: Math.max(...groupedRows.map((row) => row.spamScore)),
       };
     })
     .sort(
       (left, right) => right.linksCount - left.linksCount || left.label.localeCompare(right.label),
     );
+}
+
+export type AggregateSortKey =
+  | "coverageCount"
+  | "domainAuthority"
+  | "firstSeen"
+  | "label"
+  | "linksCount"
+  | "spamScore";
+
+export type SortDirection = "asc" | "desc";
+
+export function backlinksSpamTone(score: number): "high" | "medium" | "low" {
+  if (score >= 50) return "high";
+  if (score >= 20) return "medium";
+  return "low";
+}
+
+export function safeExternalUrl(value: string | undefined) {
+  if (!value) return null;
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === "http:" || parsed.protocol === "https:" ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+export function compareAggregateRows(
+  left: BacklinksAggregateRow,
+  right: BacklinksAggregateRow,
+  key: AggregateSortKey,
+  dir: SortDirection,
+) {
+  const factor = dir === "asc" ? 1 : -1;
+  let cmp = 0;
+  if (key === "label") {
+    cmp = left.label.localeCompare(right.label);
+  } else if (key === "firstSeen") {
+    cmp = (left.firstSeen ?? "").localeCompare(right.firstSeen ?? "");
+  } else {
+    cmp = left[key] - right[key];
+  }
+  return (cmp || left.label.localeCompare(right.label)) * factor;
 }
 
 export function aggregateBacklinksView(

@@ -5,6 +5,7 @@ const mocks = vi.hoisted(() => ({
   cost: vi.fn(),
   prisma: {
     backlinkSnapshot: { findMany: vi.fn() },
+    competitor: { findMany: vi.fn().mockResolvedValue([]) },
     project: { findUniqueOrThrow: vi.fn() },
     providerConnection: { findMany: vi.fn() },
   },
@@ -27,8 +28,16 @@ describe("backlinks page context", () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
-    mocks.requireReadableProject.mockResolvedValue({ project: mocks.project });
+    mocks.requireReadableProject.mockResolvedValue({
+      actor: {
+        id: "user_1",
+        memberships: [{ projectId: "project_1", role: "owner" }],
+        role: "user",
+      },
+      project: mocks.project,
+    });
     mocks.cost.mockResolvedValue({ capCents: 5000, spentCents: 125 });
+    mocks.prisma.competitor.findMany.mockResolvedValue([]);
     mocks.prisma.project.findUniqueOrThrow.mockResolvedValue({ lookupCacheTtlSeconds: null });
     mocks.prisma.providerConnection.findMany.mockResolvedValue([
       { provider: "dataforseo", status: "connected" },
@@ -70,6 +79,8 @@ describe("backlinks page context", () => {
   it("returns the five newest distinct target keys with cost and project defaults", async () => {
     await expect(getBacklinksPageContext("prj_1")).resolves.toEqual({
       cacheTtlSeconds: 86_400,
+      canTrackCompetitor: true,
+      competitorDomains: [],
       costContext: { capCents: 5000, spentCents: 125 },
       defaultTarget: "example.com",
       providerStatus: "connected",

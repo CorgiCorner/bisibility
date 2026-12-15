@@ -24,7 +24,7 @@ vi.mock("@/lib/nav/nav-items", async (importOriginal) => {
     navItems: (
       projectRef: string,
       context?: NavContext,
-      enabledExperimentalModules?: readonly "competitors"[],
+      enabledExperimentalModules?: readonly never[],
     ) =>
       actual
         .navItems(projectRef, context, enabledExperimentalModules)
@@ -54,11 +54,7 @@ describe("SidebarNav", () => {
   it.each([false, true])("omits Alpha and Beta labels with collapsed=%s", (collapsed) => {
     setNavigationState({ pathname: appPath("prj_1", "dashboard") });
     const view = render(
-      <SidebarNav
-        collapsed={collapsed}
-        enabledExperimentalModules={["competitors"]}
-        projectRef="prj_1"
-      />,
+      <SidebarNav collapsed={collapsed} enabledExperimentalModules={[]} projectRef="prj_1" />,
     );
 
     expect(view.queryAllByText(/^(alpha|beta)$/i)).toHaveLength(0);
@@ -94,16 +90,16 @@ describe("SidebarNav", () => {
       );
     },
   );
-  it("keeps Timeline out of the mobile drawer while restoring enabled module rows", () => {
+  it("keeps Timeline out of the mobile drawer while keeping Competitors available", () => {
     setNavigationState({ pathname: appPath("prj_1", "dashboard") });
     const disabled = render(<SidebarNav enabledExperimentalModules={[]} projectRef="prj_1" />);
 
     expect(disabled.queryByRole("link", { name: "Timeline" })).not.toBeInTheDocument();
     expect(disabled.getByRole("link", { name: "Annotations" })).toBeInTheDocument();
-    expect(disabled.queryByRole("link", { name: "Competitors" })).not.toBeInTheDocument();
+    expect(disabled.getByRole("link", { name: "Competitors" })).toBeInTheDocument();
     disabled.unmount();
 
-    render(<SidebarNav enabledExperimentalModules={["competitors"]} projectRef="prj_1" />);
+    render(<SidebarNav enabledExperimentalModules={[]} projectRef="prj_1" />);
 
     expect(screen.queryByRole("link", { name: "Timeline" })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Annotations" })).toBeInTheDocument();
@@ -112,7 +108,7 @@ describe("SidebarNav", () => {
 
   it("makes expanded navigation links span the drawer width", () => {
     setNavigationState({ pathname: appPath("prj_1", "dashboard") });
-    render(<SidebarNav enabledExperimentalModules={["competitors"]} projectRef="prj_1" />);
+    render(<SidebarNav enabledExperimentalModules={[]} projectRef="prj_1" />);
 
     expect(screen.getByRole("link", { name: "Dashboard" })).toHaveClass("w-full");
   });
@@ -124,7 +120,7 @@ describe("SidebarNav", () => {
     setNavigationState({
       pathname: marketPath("prj_1", asMarketRef("pmkt_one"), "rank-tracker"),
     });
-    render(<SidebarNav enabledExperimentalModules={["competitors"]} projectRef="prj_1" />);
+    render(<SidebarNav enabledExperimentalModules={[]} projectRef="prj_1" />);
 
     const current = screen.getByRole("link", { name: "Rank Tracker" });
 
@@ -137,7 +133,7 @@ describe("SidebarNav", () => {
     setNavigationState({
       pathname: marketPath("prj_1", asMarketRef("pmkt_one"), "rank-tracker"),
     });
-    render(<SidebarNav enabledExperimentalModules={["competitors"]} projectRef="prj_1" />);
+    render(<SidebarNav enabledExperimentalModules={[]} projectRef="prj_1" />);
 
     const current = screen.getByRole("link", { name: "Rank Tracker" });
     expect(current).toHaveAttribute(
@@ -153,7 +149,7 @@ describe("SidebarNav", () => {
 
   it("keeps account-route drawer links at project level", () => {
     setNavigationState({ pathname: "/app/account/preferences" });
-    render(<SidebarNav enabledExperimentalModules={["competitors"]} projectRef="prj_1" />);
+    render(<SidebarNav enabledExperimentalModules={[]} projectRef="prj_1" />);
 
     for (const link of screen.getAllByRole("link")) {
       expect(link.getAttribute("href")).toMatch(/^\/app\/prj_1\//u);
@@ -188,9 +184,7 @@ describe("SidebarNav", () => {
 
   it("keeps Dashboard alone before purpose groups in expanded and collapsed drawers", () => {
     setNavigationState({ pathname: appPath("prj_1", "dashboard") });
-    const expanded = render(
-      <SidebarNav enabledExperimentalModules={["competitors"]} projectRef="prj_1" />,
-    );
+    const expanded = render(<SidebarNav enabledExperimentalModules={[]} projectRef="prj_1" />);
 
     expect(expanded.queryByText("Activity")).toBeNull();
     expect(expanded.getByText("SEO")).toBeInTheDocument();
@@ -228,7 +222,7 @@ describe("SidebarNav", () => {
     expanded.unmount();
 
     const collapsed = render(
-      <SidebarNav collapsed enabledExperimentalModules={["competitors"]} projectRef="prj_1" />,
+      <SidebarNav collapsed enabledExperimentalModules={[]} projectRef="prj_1" />,
     );
     expect(collapsed.queryByText("Activity")).toBeNull();
     expect(collapsed.queryByText("Project")).toBeNull();
@@ -314,7 +308,7 @@ describe("SidebarNav", () => {
   it("does not mark experimental navigation in the rail", () => {
     navBadgeOverrides.Dashboard = "new";
     setNavigationState({ pathname: appPath("prj_1", "dashboard") });
-    render(<SidebarNav enabledExperimentalModules={["competitors"]} projectRef="prj_1" />);
+    render(<SidebarNav enabledExperimentalModules={[]} projectRef="prj_1" />);
 
     const gcsInsights = screen.getByRole("link", { name: "Search Console" });
     expect(within(gcsInsights).queryByText("beta")).not.toBeInTheDocument();

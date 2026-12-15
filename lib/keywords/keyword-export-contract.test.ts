@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { keywordExportSelectionSchema } from "./keyword-export-contract";
+import { ALL_POSITION_BUCKET_IDS } from "./keyword-filter-model";
 import { defaultRankTrackerQueryState } from "./rank-tracker-query";
 
 describe("keywordExportSelectionSchema", () => {
@@ -72,5 +73,22 @@ describe("keywordExportSelectionSchema", () => {
         mode: "selected",
       }),
     ).toThrow("Selected keyword IDs must be unique.");
+  });
+
+  it("accepts all 7 ALL_POSITION_BUCKET_IDS in export query filters", () => {
+    const parsed = keywordExportSelectionSchema.parse({
+      mode: "query",
+      query: {
+        ...defaultRankTrackerQueryState,
+        filters: {
+          ...defaultRankTrackerQueryState.filters,
+          position: [...ALL_POSITION_BUCKET_IDS],
+        },
+      },
+    });
+    expect(parsed.mode).toBe("query");
+    if (parsed.mode === "query") {
+      expect(parsed.query.filters.position).toEqual([...ALL_POSITION_BUCKET_IDS]);
+    }
   });
 });

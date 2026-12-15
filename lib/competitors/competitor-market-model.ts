@@ -1,5 +1,12 @@
 import { competitorShareOfVoice } from "@/lib/rank-measurements/competitor-share";
 import { positivePosition } from "@/lib/rank-measurements/qualify";
+import {
+  classifyHeadToHeadRow,
+  computeMarketSummary,
+  computeShareBenchmarks,
+  type DomainBenchmark,
+  isConfirmedAbsent,
+} from "./head-to-head-model";
 import type {
   CompetitorColumn,
   CompetitorFilter,
@@ -80,6 +87,7 @@ function buildShare(
   total: number,
   counts: Map<string, number>,
   scores: Map<string, number>,
+  benchmark?: DomainBenchmark,
 ): CompetitorShare {
   const score = scores.get(column.domain) ?? 0;
   return {
@@ -91,6 +99,13 @@ function buildShare(
     label: column.label,
     shareOfVoice: total > 0 ? (score / total) * 100 : null,
     sharedKeywords: counts.get(column.domain) ?? 0,
+    avgPosition: benchmark?.avgPosition ?? null,
+    rankedKeywords: benchmark?.rankedKeywords ?? 0,
+    sharedWithYouCount: benchmark?.sharedWithYouCount ?? 0,
+    top3Count: benchmark?.top3Count ?? 0,
+    top10Count: benchmark?.top10Count ?? 0,
+    aheadOfYouCount: benchmark?.aheadOfYouCount ?? 0,
+    behindYouCount: benchmark?.behindYouCount ?? 0,
   };
 }
 
@@ -98,20 +113,43 @@ function buildRows(
   observations: CompetitorObservation[],
   columns: CompetitorColumn[],
 ): HeadToHeadRow[] {
+  const ownDomain = columns[0]?.domain ?? "";
+  const managedColumns = columns.slice(1);
   return observations.map((observation) => {
-    const ownRank = rankOf(observation, columns[0]?.domain ?? "");
-    const bestCompetitor = columns
-      .slice(1)
-      .map((column) => rankOf(observation, column.domain))
-      .filter((rank): rank is number => rank !== null)
-      .sort((a, b) => a - b)[0];
+    const ownRank = rankOf(observation, ownDomain);
+    const ownConfirmedAbsent = isConfirmedAbsent(observation, ownDomain, ownRank);
+    const competitorRanks = managedColumns.flatMap((column) => {
+      const rank = rankOf(observation, column.domain);
+      return rank !== null ? [{ domain: column.domain, rank }] : [];
+    });
+    const rivalConfirmedAbsent = Object.fromEntries(
+      managedColumns.map((column) => [
+        column.domain,
+        isConfirmedAbsent(observation, column.domain, rankOf(observation, column.domain)),
+      ]),
+    );
+    const allRivalsConfirmedAbsent =
+      managedColumns.length === 0 ||
+      managedColumns.every((column) => rivalConfirmedAbsent[column.domain]);
+    const classified = classifyHeadToHeadRow(
+      ownRank,
+      ownConfirmedAbsent,
+      competitorRanks,
+      allRivalsConfirmedAbsent,
+    );
     return {
-      gap: ownRank && bestCompetitor ? bestCompetitor - ownRank : null,
+      ...classified,
+      checkedAt: observation.checkedAt ?? null,
       id: observation.id,
       keyword: observation.keyword,
+      ownConfirmedAbsent,
+      ownRank,
       ranks: Object.fromEntries(
         columns.map((column) => [column.domain, rankOf(observation, column.domain)]),
       ),
+      rivalConfirmedAbsent,
+      tags: observation.tags,
+      volume: observation.volume,
     } satisfies HeadToHeadRow;
   });
 }
@@ -133,6 +171,7 @@ export function buildCompetitorMarket(
     ...quality
   } = competitorShareOfVoice(filteredObservations, domains);
   const allColumns = orderColumns(data.allColumns, scores, counts);
+  const benchmarks = computeShareBenchmarks(observations, allColumns);
   const managedDomains = allColumns.slice(1).map((column) => column.domain);
   const hasCompletedChecks = data.observations.some((observation) => observation.completed);
   const hasRankData = observations.some((observation) => observation.ranked);
@@ -149,6 +188,10 @@ export function buildCompetitorMarket(
             ? "ranked"
             : "no_volume_data"
           : "completed_unranked";
+  const rows = buildRows(observations, allColumns);
+  const shares = allColumns.map((column, index) =>
+    buildShare(column, index, total, counts, scores, benchmarks.get(column.domain)),
+  );
   return {
     ...data,
     quality,
@@ -157,10 +200,11 @@ export function buildCompetitorMarket(
     columns: allColumns,
     dataState,
     hasRankData,
-    rows: buildRows(observations, allColumns),
-    shares: allColumns.map((column, index) => buildShare(column, index, total, counts, scores)),
+    rows,
+    shares,
     sharedKeywordCount: observations.filter((observation) =>
       managedDomains.some((domain) => rankOf(observation, domain) !== null),
     ).length,
+    summary: computeMarketSummary(shares, rows, dataState),
   };
 }

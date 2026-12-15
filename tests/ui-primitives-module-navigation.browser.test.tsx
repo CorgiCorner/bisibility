@@ -33,7 +33,7 @@ it.each(viewports.flatMap((viewport) => themes.map((theme) => ({ ...viewport, th
             <SidebarNav
               activeHref="/app/prj_1/search-console"
               collapsed={collapsed}
-              enabledExperimentalModules={["competitors"]}
+              enabledExperimentalModules={[]}
               projectRef="prj_1"
             />
           </div>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { domainMatches, normalizeDomain } from "./normalize";
+import { domainMatches, domainMatchesExactHost, normalizeDomain } from "./normalize";
 
 describe("domain normalization", () => {
   it("normalizes URLs, casing, www, paths, and trailing dots consistently", () => {
@@ -11,6 +11,12 @@ describe("domain normalization", () => {
   it("matches a domain and its subdomains", () => {
     expect(domainMatches("shop.example.com.", "https://example.com")).toBe(true);
     expect(domainMatches("notexample.com", "example.com")).toBe(false);
+  });
+
+  it("matches only exact normalized host without folding subdomains in exact-host mode", () => {
+    expect(domainMatchesExactHost("https://www.Example.com/page", "example.com")).toBe(true);
+    expect(domainMatchesExactHost("blog.example.com", "example.com")).toBe(false);
+    expect(domainMatchesExactHost("example.com", null)).toBe(false);
   });
 
   it("normalizes IDN and punycode hosts to the same value", () => {

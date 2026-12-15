@@ -1,47 +1,45 @@
 "use client";
 
-import { DataTable } from "@/components/ui/data-table/DataTable";
-import type { DataTableColumn } from "@/components/ui/data-table/data-table-types";
+import { useDataTableLayout } from "@/components/ui/data-table/data-table-layout-store";
+import { observeSkeletonWidth, SkeletonTableFrame } from "@/components/ui/LoadingSkeleton";
 import { FIRST_VIEW_ROWS } from "@/lib/search-insights/constants";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useCallback, useRef, useState } from "react";
+import { SkeletonTextReserve } from "./SearchInsightsGa4Skeleton";
 import { SEARCH_INSIGHTS_TABLE_DENSITY } from "./SearchInsightsTableFrame";
-import { searchInsightsQueryColumns } from "./search-insights-data-table-columns";
+import {
+  type SearchInsightsPagesSkeletonVariant,
+  searchInsightsPagesSkeletonSpecs,
+} from "./search-insights-skeleton-layout";
 
 const BAR = "motion-safe:animate-pulse rounded-control bg-bg-sunken";
-const EMPTY_SET: ReadonlySet<string> = new Set();
-const noop = () => undefined;
-type PendingRow = { id: string };
 
-export function SearchInsightsTableLoading({ pages = false }: Readonly<{ pages?: boolean }>) {
-  const t = useTranslations("projectSearchInsights.copy");
-  const locale = useLocale();
-  const title = pages ? t("topPages") : t("topQueries");
-  const columns: DataTableColumn<PendingRow>[] = searchInsightsQueryColumns({
-    adding: EMPTY_SET,
-    tracked: EMPTY_SET,
-    locale,
-    sortable: false,
-    t,
-  }).map(({ id, header, meta, minSize, size }) => {
-    if (!id) throw new Error("Search columns require stable IDs");
-    return {
-      id,
-      header:
-        id === "actions"
-          ? () => <span className="sr-only">{t("actions")}</span>
-          : id === "text" && pages
-            ? t("page")
-            : typeof header === "string"
-              ? header
-              : undefined,
-      meta,
-      minSize,
-      size,
-      enableSorting: false,
-      enableResizing: false,
-      cell: () => <div className={`${BAR} h-3 w-full max-w-48`} />,
-    };
-  });
+export function SearchInsightsTableLoading({
+  emptyReason = "noTraffic",
+  pages = false,
+  rows = FIRST_VIEW_ROWS,
+  showPagesLens = false,
+  variant = "search",
+}: Readonly<{
+  emptyReason?: "noTraffic" | "waitingForDays";
+  pages?: boolean;
+  rows?: number;
+  showPagesLens?: boolean;
+  variant?: SearchInsightsPagesSkeletonVariant;
+}>) {
+  const t = useTranslations("projectSearchInsights");
+  const title = pages ? t("copy.topPages") : t("copy.topQueries");
+  const columnSpecs = searchInsightsPagesSkeletonSpecs(pages ? variant : "search");
+  const { columnSizing } = useDataTableLayout(
+    pages ? "search-insights-pages" : "search-insights-queries",
+  );
+  const [containerWidth, setContainerWidth] = useState(0);
+  const disconnectRef = useRef<(() => void) | undefined>(undefined);
+  const scrollRef = useCallback((node: HTMLDivElement | null) => {
+    disconnectRef.current?.();
+    disconnectRef.current = observeSkeletonWidth(node, setContainerWidth);
+  }, []);
+
   return (
     <section
       aria-hidden
@@ -53,26 +51,37 @@ export function SearchInsightsTableLoading({ pages = false }: Readonly<{ pages?:
           <div className={`${BAR} h-[1lh] w-64 max-w-full text-ui-caption`} />
         </div>
       </div>
-      <div className="flex min-w-0 flex-wrap items-center gap-2.5 px-4 pb-3">
-        <div className={`${BAR} h-[34px] min-w-0 flex-1 sm:max-w-[320px]`} />
-      </div>
-      <div className="border-t border-border">
-        <DataTable
-          ariaLabel={title}
-          bordered={false}
-          columns={columns}
-          density={SEARCH_INSIGHTS_TABLE_DENSITY}
-          id={`search-insights-${pages ? "pages" : "queries"}-loading`}
-          layout="auto"
-          onSortingChange={noop}
-          rows={Array.from({ length: FIRST_VIEW_ROWS }, (_, index) => ({ id: String(index) }))}
-          sorting={null}
-        />
-      </div>
-      <div className="flex h-[52px] items-center justify-between border-t border-border px-4">
-        <div className={`${BAR} h-3 w-24`} />
-        <div className={`${BAR} h-7 w-40`} />
-      </div>
+      {rows === 0 ? (
+        <div className="flex border-t border-border px-4 py-5" data-skeleton-empty="">
+          <SkeletonTextReserve className="text-ui-body" text={t(`body.${emptyReason}`)} />
+        </div>
+      ) : (
+        <>
+          <div className="flex min-w-0 flex-wrap items-center gap-2.5 px-4 pb-3">
+            <div className={`${BAR} h-[34px] min-w-0 flex-1 sm:max-w-[320px]`} />
+            {pages && showPagesLens ? (
+              <div
+                className="ms-auto flex min-h-[34px] shrink-0 items-center gap-0.5 rounded-control border border-border bg-bg-sunken p-0.5"
+                data-search-insights-pages-lens-skeleton=""
+              >
+                <span className="h-7 w-16 motion-safe:animate-pulse rounded-control bg-bg-elev" />
+                <span className="h-7 w-16 motion-safe:animate-pulse rounded-control bg-border" />
+              </div>
+            ) : null}
+          </div>
+          <SkeletonTableFrame
+            columnSizing={columnSizing}
+            columnSpecs={columnSpecs}
+            containerWidth={containerWidth}
+            scrollRef={scrollRef}
+            rows={rows}
+            density={SEARCH_INSIGHTS_TABLE_DENSITY}
+            bordered={false}
+            headerTopBorder
+            pagination
+          />
+        </>
+      )}
     </section>
   );
 }

@@ -35,25 +35,28 @@ describe("setExperimentalModules", () => {
     });
   });
 
-  it("upserts only the enabled set, audits normalized values, and revalidates module views", async () => {
+  it("normalizes retired keys out, persists empty active modules, and revalidates", async () => {
+    mocks.prisma.projectDefaults.upsert.mockResolvedValue({
+      enabledExperimentalModules: [],
+    });
     await expect(
       setExperimentalModules({ enabledExperimentalModules: ["competitors"], projectId }),
-    ).resolves.toEqual({ enabledExperimentalModules: ["competitors"] });
+    ).resolves.toEqual({ enabledExperimentalModules: [] });
 
     expect(mocks.requireProjectScope).toHaveBeenCalledWith({ id: "user_1" }, "update", projectId, {
       type: "project_defaults",
     });
     expect(mocks.prisma.projectDefaults.upsert).toHaveBeenCalledWith(
       expect.objectContaining({
-        create: { enabledExperimentalModules: ["competitors"], projectId: "project_1" },
-        update: { enabledExperimentalModules: ["competitors"] },
+        create: { enabledExperimentalModules: [], projectId: "project_1" },
+        update: { enabledExperimentalModules: [] },
         where: { projectId: "project_1" },
       }),
     );
     expect(mocks.writeAudit).toHaveBeenCalledWith({
       action: "settings.experimental_modules.update",
       actorId: "user_1",
-      after: { enabledExperimentalModules: ["competitors"] },
+      after: { enabledExperimentalModules: [] },
       before: { enabledExperimentalModules: [] },
       projectId: "project_1",
       targetId: projectId,
@@ -62,18 +65,18 @@ describe("setExperimentalModules", () => {
     expect(mocks.revalidateExperimentalModuleViews).toHaveBeenCalledOnce();
   });
 
-  it("drops a retired Prompt Playground key and keeps the current modules", async () => {
+  it("drops both Prompt Playground and Competitors when passed together", async () => {
     mocks.prisma.projectDefaults.upsert.mockResolvedValue({
-      enabledExperimentalModules: ["promptPlayground", "competitors"],
+      enabledExperimentalModules: [],
     });
     await expect(
       setExperimentalModules({
         enabledExperimentalModules: ["promptPlayground", "competitors"],
         projectId,
       }),
-    ).resolves.toEqual({ enabledExperimentalModules: ["competitors"] });
+    ).resolves.toEqual({ enabledExperimentalModules: [] });
     expect(mocks.prisma.projectDefaults.upsert).toHaveBeenCalledWith(
-      expect.objectContaining({ update: { enabledExperimentalModules: ["competitors"] } }),
+      expect.objectContaining({ update: { enabledExperimentalModules: [] } }),
     );
     expect(mocks.revalidateExperimentalModuleViews).toHaveBeenCalledOnce();
   });

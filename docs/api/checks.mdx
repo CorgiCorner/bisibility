@@ -1,49 +1,42 @@
 ---
 title: "Checks"
-description: "Run an immediate rank check for one keyword."
+description: "Run a rank check for one keyword now and read its result."
 ---
 
-`max_cost_cents=0` is cache-only. Fresh rank checks have no result cache, so zero
-always returns `cost_limit_exceeded` before creating a run, hold, attempt or provider
-request, including when the monetary estimate is zero or unknown.
-
-
-Use checks when you need a fresh position for one keyword immediately.
-
-Each keyword already belongs to one location-language market and one device.
-The check inherits that exact target from the keyword resource. To check the same
-phrase in another language, create a separate keyword target with a qualified
-`location_key`, such as `ES/Andalusia/Malaga@en`, then run the check for that
-keyword ID. An unqualified key uses the country's default language. See
+Run a rank check when you need a fresh position for one keyword right away. The
+check uses the keyword's own location-language market and device. To check the
+phrase in another language, add it as a separate keyword with a qualified
+`location_key`, such as `ES/Andalusia/Malaga@en`. See
 [Markets and languages](/markets).
 
-## Run rank check
+## Run a rank check
 
-```http
-POST /api/v1/keywords/{keyword_id}/checks
-Authorization: Bearer <api_key>
-Content-Type: application/json
-Idempotency-Key: run-check-001
+```bash
+curl "$BISIBILITY_BASE_URL/keywords/kw_a00000000000000000000000/checks" \
+  -X POST \
+  -H "Authorization: Bearer $BISIBILITY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: run-check-001" \
+  -d '{}'
 ```
 
-Body is optional:
+The body is optional:
 
-```json
-{}
-```
+| Field | Description |
+| - | - |
+| `provider_id` | A connected SERP provider, such as `dataforseo`. Defaults to the first provider in the project's chain. |
+| `estimate_only` | Set to `true` for a `200` response with `estimated_cost_cents` without starting a run or contacting the provider. Use a new `Idempotency-Key` to run the check. |
+| `max_cost_cents` | Refuse with `cost_limit_exceeded` if the estimated cost is higher. `0` always refuses a fresh check because checks are never cached. |
 
-Use a specific connected provider:
+The MCP tool is `run_rank_check`; see [Paid MCP tools](/agents/paid-tools).
 
-```json
-{ "provider_id": "dataforseo" }
-```
+## Read the result
 
-If `provider_id` is omitted, the primary connected SERP provider for the project
-is used. An optional `max_cost_cents` integer refuses the launch with a
-`cost_limit_exceeded` problem when its preflight cost estimate exceeds it.
-The MCP tool is `run_rank_check`. See [Paid MCP tools](/agents/paid-tools).
+When you run the check, expect one of two success responses.
 
-Response status is `201` when the check completes during the request.
+**`201` Completed.** The check finished during the request. The body is the
+rank check, with `position`, `ranking_url`, `observation_completeness`, `cost_cents`,
+and its `run`. See [Rank history](/api/rank-history#read-a-rank-check) for each field.
 
 ```json
 {
@@ -72,78 +65,42 @@ Response status is `201` when the check completes during the request.
 }
 ```
 
-`attempts` is `null` when the selected provider succeeds immediately. When
-fallback providers are tried first, it is an array of `{ "provider", "message" }`
-objects for the failed attempts.
-
-## Position semantics
-
-See [SERP positions and observations](/serp-observations) for the difference
-between organic rank, local-pack results, and AI Overview data.
-
-`position` is the 1-based position of the best matching organic result within
-the requested depth. Ads, featured snippets, local packs, and other SERP
-features do not change that value. `ranking_url` preserves the URL reported by
-the provider; bisibility does not replace it after resolving redirects or
-canonicals.
-
-`status: "completed"` describes execution, not complete observation coverage.
-Read `observation_completeness` alongside `position`: a completed check with
-`position: null` supports no match within the requested scope and depth only
-when completeness is `complete`. With `unknown` or
-`truncated_by_stop_on_match`, a null position does not establish absence. A
-valid positive position within the tracked depth remains valid with incomplete
-coverage, as in the example above. `observation_completeness: null` means no
-recognized metadata is available, including legacy checks; it is not evidence
-of complete coverage and is not backfilled. A malformed
-provider payload fails the provider attempt and can use the configured fallback
-chain; it is not stored as a completed no-match.
-
-Retained responses can also include `result_completeness` (`complete`, `partial`
-or `unresolved`), `returned_depth` and `comparison_allowed: false`. These optional
-fields describe the retained evidence. A partial no-match covers only the returned
-depth; it does not establish absence across the full requested depth.
-
-## Queued response and correlation
-
-When inline execution is unavailable, the request queues a rank-check run. The
-response status is `202`; `id` is the public run ID and `status` is `queued`:
-
-```http
-POST /api/v1/keywords/{keyword_id}/checks
-Authorization: Bearer <api_key>
-Content-Type: application/json
-Idempotency-Key: run-check-001
-```
+**`202` Queued.** The check runs in the background:
 
 ```json
-{
-  "id": "rcr_a00000000000000000000000",
-  "status": "queued"
-}
+{ "id": "rcr_a00000000000000000000000", "status": "queued" }
 ```
 
-Poll the keyword's completed rank-check history and select the row whose
-`run_id` equals the queued response's `id`. That row contains the final
-`position` and its rank-check `id`:
+`id` is the run ID. Poll the run with this request:
 
 ```http
-GET /api/v1/keywords/{keyword_id}/rank-checks?limit=10&status=completed
-Authorization: Bearer <api_key>
+GET /api/v1/projects/{project_id}/rank-check-runs/{run_id}
 ```
 
-`run_id` is `null` only for legacy rank-check rows that predate runs.
+If `polling_state` is `"blocked"`, pause polling and check `blocked_reason`.
+When `terminal` is `true`, stop polling and read the keyword's history for a
+row whose `run_id` matches:
 
-## Failure modes
+```http
+GET /api/v1/keywords/{keyword_id}/rank-checks?status=completed&limit=10
+```
 
-| Status | Reason |
-| - | - |
-| `404` | Keyword was not found in the API key's project. |
-| `400` | Request body failed validation. |
-| `400` | No connected SERP provider is available. |
-| `429` | Rank checks are paused because the monthly project budget is exhausted. |
-| `502` | The connected provider request failed. |
-| `503` | The queue worker is unavailable. |
+If no row matches, check the run's `status` and `outcome`. A canceled run or
+a deferred check can leave no completed result.
 
-Budget failures are returned as `budget_exhausted` problem responses. Provider
-failures are returned as `provider_unavailable` problem responses.
+## Failures
+
+| Status | Code | Cause |
+| - | - | - |
+| `400` | [`validation_failed`](/api/errors#validation_failed) | The body is invalid. |
+| `404` | [`not_found`](/api/errors#not_found) | The keyword is not in your project. |
+| `409` | [`provider_unavailable`](/api/errors#provider_unavailable) | No connected SERP provider is available. |
+| `422` | [`cost_limit_exceeded`](/api/errors#cost_limit_exceeded) | The estimate is above `max_cost_cents`. |
+| `429` | [`budget_exhausted`](/api/errors#budget_exhausted) | The monthly provider budget is used up. |
+| `502` | [`provider_unavailable`](/api/errors#provider_unavailable) | The provider request failed. |
+
+## Related operations
+
+- [`POST /keywords/{keyword_id}/checks`](/api-reference/rank-checks/queue-a-rank-check) (`runRankCheck`)
+- [`GET /projects/{project_id}/rank-check-runs/{run_id}`](/api-reference/rank-checks/get-a-rank-check-run) (`getRankCheckRun`)
+- [`GET /keywords/{keyword_id}/rank-checks`](/api-reference/rank-checks/list-rank-checks-for-a-keyword) (`listRankChecks`)

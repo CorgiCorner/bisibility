@@ -20,7 +20,9 @@
         "subdomainsHelp": "Враховує посилання на blog.acme-store.com та інші субдомени як частину профілю. Ціна не змінюється.",
         "pricing": "Як формується ціна?",
         "needTarget": "Спочатку введіть домен – тут з’явиться ціна",
-        "provider": "Джерело зворотних посилань"
+        "provider": "Джерело зворотних посилань",
+        "changeTarget": "Змінити ціль",
+        "collapseForm": "Згорнути"
       },
       "demo": {
         "title": "Backlinks",
@@ -74,7 +76,7 @@
         "freeFilters": "Сортування та фільтрування отриманих рядків безкоштовні",
         "fetched": "Отримано {fetched, plural, one {#} few {#} many {#} other {#}} з {total, plural, one {# посилання} few {# посилань} many {# посилань} other {# посилання}}",
         "coverage": "Охоплення",
-        "domainAuthority": "Авторитет домену",
+        "domainAuthority": "Domain Rating",
         "spam": "Спам",
         "links": "Посилання",
         "firstSeen": "Уперше виявлено",
@@ -97,7 +99,8 @@
         "aggregateWithin": "Подання «{label}» в межах отриманих рядків ({fetched, number} з {total, number})",
         "anchor": "Анкор",
         "referringDomain": "Домен-донор",
-        "topPage": "Топова сторінка"
+        "topPage": "Топова сторінка",
+        "domainRatingAbbr": "DR"
       },
       "filters": {
         "anyTime": "Будь-коли",
@@ -111,7 +114,7 @@
         "title": "Фільтри",
         "linkType": "Тип посилання",
         "metrics": "Метрики",
-        "domainAuthority": "Авторитет домену",
+        "domainAuthority": "Domain Rating",
         "spamScore": "Спам-оцінка",
         "firstSeen": "Уперше виявлено",
         "textMatch": "Збіг тексту",
@@ -151,7 +154,11 @@
         "removeRecent": "Видалити {target} з останніх цілей",
         "historyUnavailable": "Історія для цього результату недоступна. Зведення та посилання доступні.",
         "source": "Джерело: {provider}",
-        "unknownSource": "Невідоме джерело"
+        "unknownSource": "Невідоме джерело",
+        "costDetails": "Деталі витрат",
+        "hideSummary": "Сховати підсумок",
+        "showSummary": "Показати підсумок",
+        "cacheExpiredHint": "Термін дії збереженого кешу вийшов. Перевірте орієнтовну вартість вище та запустіть новий аналіз."
       },
       "summary": {
         "per30Days": "/ 30 дн.",
@@ -173,12 +180,13 @@
         "totalsAria": "Підсумкові показники зворотних посилань",
         "backlinks": "Зворотні посилання",
         "referringDomains": "Домени-донори",
-        "domainRank": "Ранг домену",
+        "domainRank": "Domain Rating",
         "targetSpam": "Спам-оцінка цілі",
         "dofollowLinks": "Dofollow-посилання",
         "referringPages": "Сторінки-донори",
         "brokenBacklinks": "Биті зворотні посилання",
-        "brokenPages": "Биті сторінки"
+        "brokenPages": "Биті сторінки",
+        "lossSummaryMonths": "посилань за {months, plural, one {# місяць} few {# місяці} many {# місяців} other {# місяця}}, найбільша втрата: {loss, number} ({month})"
       },
       "export": {
         "button": "Експорт",
@@ -205,6 +213,27 @@
         "costUnknown": "Загальна вартість невідома.",
         "knownSummaryCost": "Відома вартість зведення: {cost}",
         "previousResult": "Попередній успішний результат. Невдалий аналіз його не замінив."
+      },
+      "referringDomainsPanel": {
+        "promptDescription": "Showing referring domains grouped from fetched link rows. Load the full referring domains list directly from the index (estimated {count, number} total).",
+        "loadButton": "Load referring domains",
+        "loading": "Loading referring domains...",
+        "loadNext": "Load next 100 domains",
+        "loadingNext": "Loading next 100 domains...",
+        "refresh": "Refresh",
+        "loadFailed": "Referring domains could not be loaded. Try again.",
+        "loadedSummary": "Showing {loaded, number} of {total, number} referring domains",
+        "searchAria": "Filter referring domains",
+        "searchPlaceholder": "Filter domain...",
+        "columns": {
+          "domain": "Referring domain",
+          "rank": "DR",
+          "backlinks": "Backlinks",
+          "dofollow": "Dofollow",
+          "pages": "Ref. pages",
+          "spam": "Spam",
+          "firstSeen": "First seen"
+        }
       }
     }
   }

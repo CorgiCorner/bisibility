@@ -153,7 +153,89 @@ describe("createDataForSeoBacklinksMethods", () => {
         url,
         body: [payload],
       });
-      expect(matched.operation).not.toBe("unknown");
+      if (matched.operation === "unknown") throw new Error("Expected matched operation");
+      expect(matched.options.pricingUnknown).not.toBe("true");
     }
+  });
+
+  it("fetches referring domains with catalog-compatible payload and parses rows", async () => {
+    const request = vi.fn().mockResolvedValue(
+      response({
+        status_code: 20000,
+        tasks: [
+          {
+            cost: 0.0276,
+            status_code: 20000,
+            result: [
+              {
+                total_count: 42,
+                items: [
+                  {
+                    domain: "publisher.example",
+                    rank: 81,
+                    backlinks: 14,
+                    referring_pages: 6,
+                    first_seen: "2026-06-01 00:00:00 +00:00",
+                    lost_date: null,
+                    backlinks_spam_score: 4,
+                    referring_links_attributes: { nofollow: 2 },
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      }),
+    );
+    const methods = createDataForSeoBacklinksMethods({ request });
+
+    const out = await methods.fetchReferringDomains(credentials, {
+      ...target,
+      limit: 100,
+      offset: 0,
+    });
+    expect(out).toEqual({
+      costCents: 2.76,
+      totalCount: 42,
+      rows: [
+        {
+          domain: "publisher.example",
+          rank: 81,
+          backlinks: 14,
+          dofollowBacklinks: 12,
+          referringPages: 6,
+          firstSeen: "2026-06-01 00:00:00 +00:00",
+          lostAt: null,
+          spamScore: 4,
+        },
+      ],
+    });
+    const firstCall = request.mock.calls[0];
+    if (!firstCall) throw new Error("Expected referring domains request call");
+    const [url, , payload] = firstCall;
+    const matched = nativeProviderCatalog.match("dataforseo", {
+      method: "POST",
+      url,
+      body: [payload],
+    });
+    if (matched.operation === "unknown") throw new Error("Expected referring domains match");
+    expect(matched.operation).toMatchObject({ id: "backlinks.referring_domains.live" });
+    expect(matched.options).toEqual({ itemCount: "100" });
+  });
+
+  it("does not clamp referring domains offset at 10x limit so deep pagination past 1,000 works", async () => {
+    const request = vi.fn().mockResolvedValue(
+      response({
+        status_code: 20000,
+        tasks: [{ cost: 0.0276, status_code: 20000, result: [{ total_count: 2500, items: [] }] }],
+      }),
+    );
+    const methods = createDataForSeoBacklinksMethods({ request });
+    await methods.fetchReferringDomains(credentials, { ...target, limit: 100, offset: 1200 });
+    expect(request).toHaveBeenCalledWith(
+      "https://api.dataforseo.com/v3/backlinks/referring_domains/live",
+      credentials,
+      expect.objectContaining({ limit: 100, offset: 1200 }),
+    );
   });
 });

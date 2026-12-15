@@ -13,9 +13,11 @@ import {
 
 const mocks = vi.hoisted(() => ({
   fetchMetrics: vi.fn(),
+  recordOverviewMetricPoint: vi.fn(),
   prisma: {
     $transaction: vi.fn(),
     domainOverviewSnapshot: { findFirst: vi.fn(), updateMany: vi.fn() },
+    project: { findUnique: vi.fn() },
   },
   tx: {
     domainOverviewSnapshot: {
@@ -29,6 +31,9 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/db/prisma", () => ({ prisma: mocks.prisma }));
+vi.mock("@/lib/project-overview-refresh/metric-points", () => ({
+  recordOverviewMetricPoint: mocks.recordOverviewMetricPoint,
+}));
 vi.mock("./cache", () => ({
   withDomainOverviewCache: mocks.withCache,
 }));
@@ -77,6 +82,7 @@ describe("domain overview snapshots", () => {
     );
     mocks.tx.domainOverviewSnapshot.update.mockResolvedValue({ id: "snapshot_1" });
     mocks.prisma.domainOverviewSnapshot.updateMany.mockResolvedValue({ count: 1 });
+    mocks.prisma.project.findUnique.mockResolvedValue({ domain: "example.com" });
   });
   afterEach(() => {
     vi.unstubAllEnvs();
@@ -185,6 +191,21 @@ describe("domain overview snapshots", () => {
         }),
       }),
     );
+  });
+
+  it("skips overview metric recording when project domain lookup fails", async () => {
+    mocks.tx.domainOverviewSnapshot.findUnique.mockResolvedValue(null);
+    mocks.prisma.project.findUnique.mockRejectedValueOnce(new Error("transient db error"));
+
+    await persistDomainOverviewSnapshot({
+      ...key,
+      fetchedAt: new Date("2026-07-30T10:00:00.000Z"),
+      overview: nextMetrics,
+      provider: "dataforseo",
+      sourceSnapshotAt: new Date("2026-07-29T00:00:00.000Z"),
+    });
+
+    expect(mocks.recordOverviewMetricPoint).not.toHaveBeenCalled();
   });
 
   it("persists first-page modules only for the overview fetch it belongs to", async () => {

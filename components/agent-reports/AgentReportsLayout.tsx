@@ -1,9 +1,9 @@
 "use client";
 
 import { PageContent } from "@/components/shell/PageContent";
-import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { PlusIcon } from "@phosphor-icons/react/dist/csr/Plus";
+import { SkeletonBar } from "@/components/ui/LoadingSkeleton";
+import { LoadingStatus } from "@/components/ui/LoadingStatus";
 import type { ReactNode } from "react";
 import { useAgentWorkspaceAccess } from "./AgentWorkspaceAccessProvider";
 
@@ -11,9 +11,19 @@ export function AgentReportsLayout({
   children,
   busy = false,
 }: Readonly<{ children: ReactNode; busy?: boolean }>) {
+  if (!busy) {
+    return (
+      <PageContent variant="section" className="flex flex-col gap-4">
+        {children}
+      </PageContent>
+    );
+  }
   return (
-    <PageContent variant="section" aria-busy={busy || undefined} className="flex flex-col gap-4">
-      {children}
+    <PageContent variant="section" className="min-w-0">
+      <LoadingStatus />
+      <div aria-busy="true" className="flex min-w-0 flex-col gap-4">
+        {children}
+      </div>
     </PageContent>
   );
 }
@@ -34,29 +44,15 @@ export function AgentReportsToolbar({
   );
 }
 
-export function AgentReportsLoading({
-  description,
-  addReportLabel,
-}: Readonly<{ description: string; addReportLabel: string }>) {
+export function AgentReportsLoading({ description }: Readonly<{ description: string }>) {
   const { canCreate } = useAgentWorkspaceAccess();
   return (
     <AgentReportsLayout busy>
       <div aria-hidden>
         <AgentReportsToolbar
           description={description}
-          action={
-            canCreate ? (
-              <Button
-                disabled
-                tabIndex={-1}
-                size="sm"
-                startIcon={<PlusIcon aria-hidden size={15} weight="regular" />}
-                className="text-transparent bg-bg-sunken motion-safe:animate-pulse"
-              >
-                {addReportLabel}
-              </Button>
-            ) : undefined
-          }
+          filter={<SkeletonBar className="h-[34px] w-44" />}
+          action={canCreate ? <SkeletonBar className="h-[34px] w-28" /> : undefined}
         />
       </div>
       <Card aria-hidden className="divide-y divide-border p-0">

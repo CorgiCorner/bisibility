@@ -9,26 +9,22 @@ description: "Install and authenticate the TypeScript SDK, then list projects."
 npm install @bisibility/sdk
 ```
 
-The current docs-tested package is `@bisibility/sdk@0.14.1`. It requires
-Node 18+ and is ESM-only. See [Versioning and support](/versioning).
+The TypeScript SDK requires Node 18 or later and is ESM-only. These examples
+are tested with `@bisibility/sdk@0.14.1`.
 
 ## Authenticate
 
-Keep the API root and credential in environment variables:
+Set your [project API key or personal access token](/sdks/overview#authenticate)
+and the API root:
 
 ```bash
 export BISIBILITY_API_KEY="your-api-key"
 export BISIBILITY_BASE_URL="https://your-host.example/api/v1"
 ```
 
-The client accepts project API keys and
-[personal access tokens](/api/personal-access-tokens).
-
 ## List projects
 
-This copyable quickstart constructs the client and lists projects with the
-current resource-namespace API. Paste it into a fresh file after the install
-and environment steps above:
+Paste this into a new file and run it:
 
 {/* docs-example:start typescript-client-usage */}
 {/* Generated from examples/ts/list-projects.ts. Do not edit. */}
@@ -57,25 +53,15 @@ console.log("OK ts-list-projects");
 ```
 {/* docs-example:end typescript-client-usage */}
 
-A successful run prints each project id and name, then `OK ts-list-projects`.
+It prints each project ID and name, then `OK ts-list-projects`. The
+[full TypeScript example](https://github.com/CorgiCorner/bisibility/blob/main/examples/ts/quickstart.ts)
+also adds a keyword, runs a rank check, and cleans up.
 
-The TypeScript SDK prefers resource namespaces such as `projects.list()`.
-Flat methods such as `listProjects()` remain only as deprecated compatibility
-delegates until 1.0.
-
-See [`GET /projects`](/api-reference/projects/list-projects-visible-to-this-api-key)
-for the request and response contract.
-
-The [complete TypeScript example](https://github.com/CorgiCorner/bisibility/blob/main/examples/ts/quickstart.ts)
-also creates a keyword, runs a rank check, and cleans up.
+Methods are grouped by resource, as in `bisibility.projects.list()`. Flat
+methods such as `listProjects()` are deprecated and will be removed in 1.0.
 
 ## Next steps
 
-The [SDK method reference](/sdks/methods) maps common workflows to TypeScript
-method names.
-
-The [canonical SDK behavior contract](/sdks/behavior) defines retries, timeouts,
-cancellation, errors, headers, and cursor iteration across languages.
-
-The [TypeScript SDK source](https://github.com/CorgiCorner/bisibility-sdk-ts)
-contains the complete client surface and exported types.
+- Find method names in the [SDK method reference](/sdks/methods).
+- Read how retries, timeouts, and errors work in [SDK behavior](/sdks/behavior).
+- Browse every method and type in the [TypeScript SDK source](https://github.com/CorgiCorner/bisibility-sdk-ts).

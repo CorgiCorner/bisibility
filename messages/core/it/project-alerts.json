@@ -126,7 +126,8 @@
         "rule": "Regola",
         "project": "Progetto",
         "condition": "Condizione"
-      }
+      },
+      "anyTrackedCompetitor": "Qualsiasi concorrente monitorato"
     },
     "delivery": {
       "deadLetter": "Non riuscito / non recapitabile",
@@ -175,7 +176,8 @@
       "statusLearning": "In apprendimento",
       "statusSetup": "Da configurare",
       "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · calo della metrica Clic · {percent, number}%} rise {AI Search · aumento della metrica Clic · {percent, number}%} other {Variazione di una metrica di AI Search · {percent, number}%}}} impressions {{direction, select, drop {AI Search · calo della metrica Impressioni · {percent, number}%} rise {AI Search · aumento della metrica Impressioni · {percent, number}%} other {Variazione di una metrica di AI Search · {percent, number}%}}} ctr {{direction, select, drop {AI Search · calo della metrica CTR · {percent, number}%} rise {AI Search · aumento della metrica CTR · {percent, number}%} other {Variazione di una metrica di AI Search · {percent, number}%}}} other {Variazione di una metrica di AI Search · {percent, number}%}}",
-      "aiSearchPeriod": "{days, number} giorni"
+      "aiSearchPeriod": "{days, number} giorni",
+      "anyTrackedCompetitor": "Qualsiasi concorrente monitorato"
     },
     "drawer": {
       "savePaused": "Salva in pausa",
@@ -296,7 +298,13 @@
         "target": "Seleziona almeno un target.",
         "thresholdPosition": "Scegli una posizione soglia.",
         "topN": "Scegli la soglia Top N."
-      }
+      },
+      "anyTrackedCompetitor": "Qualsiasi concorrente monitorato",
+      "chooseCompetitor": "Scegli un concorrente",
+      "customCompetitorDomain": "Dominio personalizzato...",
+      "customCompetitorLabel": "Dominio concorrente personalizzato",
+      "useAnyTrackedCompetitor": "Oppure controlla qualsiasi concorrente monitorato",
+      "customCompetitorPlaceholder": "competitor.com"
     },
     "webhook": {
       "description": "Eventi: alert.fired, alert.digest e alert.daily_cap_reached. Ogni endpoint attivo di questo progetto riceve ogni avviso del canale webhook. Il segreto HMAC è cifrato in archivio, in sola scrittura, e non potrà più essere visualizzato.",

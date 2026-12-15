@@ -2,12 +2,20 @@
 
 import { DomainOverviewResults } from "@/components/domain-overview/DomainOverviewResults";
 import type { StoredDomainOverviewResult } from "@/lib/domain-overview/stored";
+import type { ProjectRef } from "@/lib/routing/app-path";
 import { StoredResearchEmpty } from "./StoredResearchEmpty";
 
 export function StoredDomainOverviewView({
   archive,
+  projectDomain,
+  projectRef = "",
   result,
-}: Readonly<{ archive?: boolean; result: StoredDomainOverviewResult | null }>) {
+}: Readonly<{
+  archive?: boolean;
+  projectDomain?: string;
+  projectRef?: ProjectRef | "";
+  result: StoredDomainOverviewResult | null;
+}>) {
   if (!result) return <StoredResearchEmpty module="domainOverview" />;
   const { history, keywords, pages, ...report } = result;
   return (
@@ -15,7 +23,8 @@ export function StoredDomainOverviewView({
       history={history}
       historyError={false}
       historyLoading={false}
-      projectRef=""
+      projectDomain={projectDomain}
+      projectRef={projectRef}
       readOnly
       report={report}
       storedFreshness={{ ...result, archive }}

@@ -20,7 +20,9 @@
         "subdomainsHelp": "Odkazy na blog.acme-store.com a ďalšie subdomény sa započítavajú do profilu. Cenu to nemení.",
         "pricing": "Ako sa to účtuje?",
         "needTarget": "Najprv zadaj doménu - cena sa zobrazí tu",
-        "provider": "Zdroj spätných odkazov"
+        "provider": "Zdroj spätných odkazov",
+        "changeTarget": "Zmeniť cieľ",
+        "collapseForm": "Skryť"
       },
       "demo": {
         "title": "Backlinks",
@@ -74,7 +76,7 @@
         "freeFilters": "Zoraďovanie a filtrovanie načítaných riadkov je zadarmo",
         "fetched": "{fetched, plural, one {Načítaný #} few {Načítané #} many {Načítaného #} other {Načítaných #}} z {total, plural, one {# odkazu} few {# odkazov} many {# odkazu} other {# odkazov}}",
         "coverage": "Pokrytie",
-        "domainAuthority": "Autorita domény",
+        "domainAuthority": "Domain Rating",
         "spam": "Spam",
         "links": "Odkazy",
         "firstSeen": "Prvý výskyt",
@@ -97,7 +99,8 @@
         "aggregateWithin": "Pohľad {label} v načítaných riadkoch ({fetched, number} z {total, number})",
         "anchor": "Anchor text",
         "referringDomain": "Odkazujúca doména",
-        "topPage": "Najlepšia stránka"
+        "topPage": "Najlepšia stránka",
+        "domainRatingAbbr": "DR"
       },
       "filters": {
         "anyTime": "Kedykoľvek",
@@ -111,7 +114,7 @@
         "title": "Filtre",
         "linkType": "Typ odkazu",
         "metrics": "Metriky",
-        "domainAuthority": "Autorita domény",
+        "domainAuthority": "Domain Rating",
         "spamScore": "Spam skóre",
         "firstSeen": "Prvý výskyt",
         "textMatch": "Zhoda textu",
@@ -151,7 +154,11 @@
         "removeRecent": "Odstrániť {target} z nedávnych cieľov",
         "historyUnavailable": "História pre tento výsledok nie je k dispozícii. Súhrn a odkazy sú stále k dispozícii.",
         "source": "Zdroj: {provider}",
-        "unknownSource": "Neznámy zdroj"
+        "unknownSource": "Neznámy zdroj",
+        "costDetails": "Podrobnosti o cene",
+        "hideSummary": "Skryť súhrn",
+        "showSummary": "Zobraziť súhrn",
+        "cacheExpiredHint": "Uložená vyrovnávacia pamäť vypršala. Skontrolujte odhadovanú cenu vyššie a spustite novú analýzu."
       },
       "summary": {
         "per30Days": "/ 30 d",
@@ -173,12 +180,13 @@
         "totalsAria": "Súčty spätných odkazov",
         "backlinks": "Spätné odkazy",
         "referringDomains": "Odkazujúce domény",
-        "domainRank": "Rank domény",
+        "domainRank": "Domain Rating",
         "targetSpam": "Spam skóre cieľa",
         "dofollowLinks": "Odkazy dofollow",
         "referringPages": "Odkazujúce stránky",
         "brokenBacklinks": "Nefunkčné spätné odkazy",
-        "brokenPages": "Nefunkčné stránky"
+        "brokenPages": "Nefunkčné stránky",
+        "lossSummaryMonths": "odkazov za {months, plural, one {# mesiac} few {# mesiace} many {# mesiaca} other {# mesiacov}} – najväčšia strata: {loss, number} ({month})"
       },
       "export": {
         "button": "Exportovať",
@@ -205,6 +213,27 @@
         "costUnknown": "Celkové náklady nie sú známe.",
         "knownSummaryCost": "Známe náklady na súhrn: {cost}",
         "previousResult": "Predchádzajúci úspešný výsledok. Neúspešná analýza ho nenahradila."
+      },
+      "referringDomainsPanel": {
+        "promptDescription": "Showing referring domains grouped from fetched link rows. Load the full referring domains list directly from the index (estimated {count, number} total).",
+        "loadButton": "Load referring domains",
+        "loading": "Loading referring domains...",
+        "loadNext": "Load next 100 domains",
+        "loadingNext": "Loading next 100 domains...",
+        "refresh": "Refresh",
+        "loadFailed": "Referring domains could not be loaded. Try again.",
+        "loadedSummary": "Showing {loaded, number} of {total, number} referring domains",
+        "searchAria": "Filter referring domains",
+        "searchPlaceholder": "Filter domain...",
+        "columns": {
+          "domain": "Referring domain",
+          "rank": "DR",
+          "backlinks": "Backlinks",
+          "dofollow": "Dofollow",
+          "pages": "Ref. pages",
+          "spam": "Spam",
+          "firstSeen": "First seen"
+        }
       }
     }
   }

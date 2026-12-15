@@ -206,6 +206,7 @@ export function KeywordDataTable({ bulkClearTargetAction, bulkDeleteAction, bulk
           filterChips={filterChips}
           filterCount={filterCount}
           id={KEYWORD_DATA_TABLE_ID}
+          isGeneralView={!local && !aiOverview}
           onClearFilters={onClearFilters}
           onColumnOrderChange={personalPreferences ? personalLayout.setOrder : undefined}
           onColumnSizingChange={setSizing}

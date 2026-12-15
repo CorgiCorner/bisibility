@@ -110,7 +110,7 @@ function PromptResearchKeywordContent({
     });
   }
   return (
-    <div className="grid min-w-0 gap-3" aria-busy={pending || estimate.isFetching}>
+    <div className="grid min-w-0 gap-3">
       {!data.canWrite ? <EmptyState title={t("readOnly")} description={t("readOnlyHint")} /> : null}
       {pending ? <ActionPaymentLoading label={t("loadingResults")} /> : null}
       {failed ? (
@@ -200,15 +200,17 @@ function PromptResearchKeywordContent({
             </p>
           ) : null}
           {!display.result.failure || display.prompts.length > 0 ? (
-            <PromptResearchTable
-              cached={display.cached}
-              projectId={projectId}
-              keyword={keyword}
-              reportId={display.reportId}
-              prompts={display.prompts}
-              topics={data.topics}
-              canWrite={data.canWrite}
-            />
+            <div className="min-w-0" aria-busy={pending || undefined}>
+              <PromptResearchTable
+                cached={display.cached}
+                projectId={projectId}
+                keyword={keyword}
+                reportId={display.reportId}
+                prompts={display.prompts}
+                topics={data.topics}
+                canWrite={data.canWrite}
+              />
+            </div>
           ) : null}
         </>
       ) : null}

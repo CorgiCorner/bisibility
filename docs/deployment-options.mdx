@@ -1,145 +1,41 @@
 ---
 title: "Deployment options"
-description: "Compare the hosted Cloud, the local seeded demo, and production self-hosting: who runs what, Cloud plans, scheduling, and the safe path from demo to production."
+description: "Compare the local demo, the hosted Cloud, and a self-hosted instance."
 ---
 
-bisibility runs three ways. This page is the single comparison source for the
-hosted Cloud, the local seeded demo, and production self-hosting. It covers who
-runs each component, the Cloud plans, provider billing,
-scheduling, and the safe path from a demo to a production deployment.
+bisibility runs three ways. Compare them here, then follow the quickstart for
+the one you pick.
 
-## Choose a path
-
-| Path | Use it when | Start here |
-| - | - | - |
-| Hosted Cloud | You want the service operated for you and will connect your own data providers | [Hosted quickstart](/hosted-quickstart) |
-| Local seeded demo | You want a throwaway evaluation with synthetic data and no provider account | [Local demo quickstart](/quickstart) |
-| Production self-host | You will operate the full stack yourself on your own infrastructure | [Self-hosting](/self-hosting) |
-
-## Responsibility at a glance
-
-| | Hosted Cloud | Local seeded demo | Production self-host |
+| | Local demo | Hosted Cloud | Self-hosted instance |
 | - | - | - | - |
-| PostgreSQL | Operated for you | Bundled, throwaway | You run and back it up |
-| Valkey | Operated for you | Bundled, throwaway | You run it |
-| Backups and restore testing | Platform backups | None - the demo is disposable | You run backups and test restores |
-| Provider credentials | You connect your own | None by default - no real rank data until you connect one | You connect and store your own |
-| Provider billing | Directly between you and the provider | None by default - only if you connect a provider | Directly between you and the provider |
-| Infrastructure cost | Covered by the hosted service | Your local machine | You pay for it |
-| Manual checks | Available, no Temporal needed | Available, no Temporal needed | Available, no Temporal needed |
-| Scheduled checks | Operated for you | Requires worker and Temporal overlays | Requires worker and Temporal overlays |
+| Best for | A quick look with synthetic data | Using bisibility without running servers | Running it on your own infrastructure |
+| Who runs it | You, on your computer | bisibility | You |
+| PostgreSQL and Valkey | Bundled | Managed for you | You run them |
+| Backups | None | Managed for you | You back up the data and test restores |
+| Scheduled runs | Add the worker and Temporal | Included | Add the worker and Temporal |
+| Provider data | None until you connect a provider | Your provider account or Cloud credits | Your provider account |
+| Cost | Free | A Cloud plan (see [pricing](https://bisibility.com/pricing)) | Free software; you pay for servers and providers |
+| Start here | [Local demo quickstart](/quickstart) | [Hosted quickstart](/hosted-quickstart) | [Self-hosting](/self-hosting) |
 
-For the demo and self-host paths, the core Compose stack runs the web app,
-migrations, PostgreSQL, and Valkey. Manual checks run without Temporal on every
-path. Scheduled checks require the worker plus Temporal; see
-[manual and scheduled checks](#manual-and-scheduled-checks).
+Manual rank checks work on every path without Temporal. When you use your own
+keys, the provider bills you directly. A project budget cap limits spending.
+See [Budget cap](/integrations#budget-cap).
 
-## Hosted Cloud
+## Limits
 
-The hosted Cloud operates the application infrastructure, PostgreSQL, Valkey,
-Temporal scheduling, and platform backups. You sign in to a managed instance
-and use your own data providers or optional Cloud credits.
-A new Cloud account starts on the Free plan, which keeps your setup and runs nothing; rank checks, AI prompt runs and crawls need a paid plan, billed monthly or annually. Some accounts must pay before onboarding. See [Cloud pricing](https://bisibility.com/pricing) for current amounts, credit packages and terms.
-Self-hosted software stays free.
+Hosted Cloud limits depend on your plan; see
+[pricing](https://bisibility.com/pricing). A self-hosted instance can set two
+optional limits:
 
-Provider usage is billed separately. With your own SERP provider credentials,
-billing stays directly between you and the provider. On Cloud, optional
-one-off credit packages can fund supported operations without your own keys.
-See [Integrations](/integrations) for the supported providers, credentials, and
-the per-project budget cap.
+- `BISIBILITY_MAX_KEYWORDS_PER_PROJECT` caps keywords per project.
+- `BISIBILITY_MAX_PROJECTS_PER_USER` caps the projects one user can own.
 
-See [Cloud plans](#cloud-plans) below.
-
-## Local seeded demo
-
-The local seeded demo is a disposable evaluation. It boots from seeded
-synthetic data and uses an intentionally insecure fixed sign-in code, so anyone
-who reaches the app can sign in. It is not a production base.
-
-The demo ships with no SERP provider, so it produces no real rank data until
-you connect one. It is meant to be stopped and discarded. Start it with the
-[local demo quickstart](/quickstart) or the
-[local Compose demo](/self-hosting/docker#local-demo), and never expose it on a
-public address.
-
-## Production self-host
-
-A production self-host operator owns PostgreSQL, Valkey, application secrets,
-backups and restore testing, upgrades, provider credentials, provider usage,
-and infrastructure costs. The worker plus Temporal are required only for
-scheduled work, not for manual checks.
-
-Start from the [Self-hosting](/self-hosting) operator landing page. It lists
-the required components, the canonical Compose family, the production topology,
-and the production checklist. For the full environment variable reference, see
-[self-hosting configuration](/self-hosting/configuration).
-
-## Cloud plans
-
-Cloud capacity depends on your plan. See [current plans and prices](https://bisibility.com/pricing)
-for projects, scheduled keywords, crawl budgets and seats. Full history on every plan.
-
-## Self-hosted resource limits
-
-Self-hosted deployments can set optional resource limits through two
-environment variables:
-
-- `BISIBILITY_MAX_KEYWORDS_PER_PROJECT` - per-project keyword cap
-- `BISIBILITY_MAX_PROJECTS_PER_USER` - cap on projects one user may own
-
-Unset or `0` means unlimited for both. Cloud plan limits do not apply to self-hosted installations. See
-[self-hosting configuration](/self-hosting/configuration#limits-and-networking)
-for the full variable reference.
-
-## Provider usage and billing
-
-Self-hosted bisibility ships without a data source. Provider-backed checks use
-credentials you connect, with billing directly between you and the provider.
-On Cloud, you can use your own keys, optional credits, or both; provider usage
-is separate from the Cloud subscription.
-
-You set a per-project monthly budget cap in **Settings > Provider
-usage** so spend has a ceiling. See [Budget cap](/integrations#budget-cap). A
-fresh demo with no provider connected incurs no provider cost and produces no
-real rank data.
-
-## Manual and scheduled checks
-
-Manual checks run inline in the app or through
-`POST /api/v1/keywords/{keyword_id}/checks` without Temporal. For the local demo and
-self-hosted deployments, the core Compose stack - web app, migrations,
-PostgreSQL, and Valkey - supports manual checks without the worker or Temporal.
-
-Scheduled checks are executed by the Temporal worker. To enable them on a
-self-hosted or demo Compose stack, add the worker and Temporal overlays:
-
-```bash
-docker compose -f compose.yaml -f compose.worker.yaml -f compose.temporal.yaml up -d
-```
-
-For the worker connection settings, scheduler modes, and maintenance
-schedules, see [Temporal and scheduled checks](/self-hosting/temporal). The
-hosted Cloud runs scheduling for you.
+Unset or `0` means unlimited.
+[Configuration](/self-hosting/configuration) lists every setting.
 
 ## From demo to production
 
-Moving from the demo to production means starting a fresh production
-deployment with production secrets, authentication, storage, backups, and
-provider credentials. Do not promote or harden the disposable demo in place:
-its fixed sign-in code, seeded synthetic data, and generated secrets are not
-safe to keep serving.
-
-Start a new production Compose stack from the immutable release assets in an
-empty directory, then complete the [production checklist](/self-hosting#production-checklist)
-before the instance serves anyone other than you. Keep the web app and worker
-pinned to the same release, and follow
-[upgrade with a distribution manifest](/self-hosting/upgrades#upgrade-with-a-distribution-manifest)
-for every later version.
-
-## Next steps
-
-- [Quickstart](/quickstart) - run the local demo and first manual check.
-- [Self-hosting](/self-hosting) - required components, topology, and checklist.
-- [API quickstart](/api/quickstart) - authenticate and make one verified REST request.
-- [Integrations](/integrations) - connect a SERP provider and set the budget cap.
-- [Temporal and scheduled checks](/self-hosting/temporal) - enable scheduled work.
+The local demo accepts a fixed sign-in code and holds synthetic data, so never
+expose it or build on it. For a fresh instance, follow [Self-hosting](/self-hosting).
+To move a project between the hosted Cloud and a self-hosted instance, follow
+[Migrate an instance](/guides/migration).

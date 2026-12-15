@@ -2342,6 +2342,21 @@
         "promptSchedules": "週あたりのプロンプトチェック数"
       },
       "previewFailed": "変更のプレビューを表示できませんでした。もう一度お試しください。"
+    },
+    "domainContext": {
+      "aria": "ドメインモジュール",
+      "domainOverview": "Domain Overview",
+      "backlinks": "Backlinks",
+      "competitors": "競合",
+      "quickPickAria": "クイックドメイン切替",
+      "quickPickLabel": "クイック切替:",
+      "yourSite": "自社サイト",
+      "moreCompetitors": "+{count, number}件",
+      "lessCompetitors": "折りたたむ",
+      "tracked": "追跡中",
+      "trackCompetitor": "競合を追跡",
+      "tracking": "追加中...",
+      "trackError": "競合を追加できませんでした。更新してからもう一度お試しください。"
     }
   }
 }

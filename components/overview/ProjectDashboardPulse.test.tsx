@@ -15,7 +15,7 @@ const sampleProject: ProjectOverviewItem = {
   isDefault: false,
   isSample: false,
   hasAnyData: true,
-  siteAudit: { healthScore: 98, pages: 184, errors: 4, warnings: 12 },
+  siteAudit: { healthScore: 98, pages: 184, partial: false, errors: 4, warnings: 12 },
   domainRating: 64,
   drSeries: [54, 58, 61, 64],
   backlinks: {

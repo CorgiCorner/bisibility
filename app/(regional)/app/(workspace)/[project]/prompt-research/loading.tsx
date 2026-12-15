@@ -1,1 +1,3 @@
-export { PromptResearchLoading as default } from "@/components/tracking-loading/PromptResearchLoading";
+export default function PromptResearchRedirectLoading() {
+  return null;
+}

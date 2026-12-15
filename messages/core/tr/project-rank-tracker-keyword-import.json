@@ -393,7 +393,10 @@
             "bestRetainedShort": "Tutulan en iyi #{position}",
             "retainedUrlShort": "Bilinen son",
             "freshnessUnknownHelp": "Bu sonucun ne kadar güncel olduğu doğrulanamıyor."
-          }
+          },
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "runChecks": {
           "top": "İlk {depth, number}",
@@ -715,7 +718,10 @@
           "aiOverviewShown": "Kayıtlı AI Overview",
           "aiOverviewShownDescription": "Tamamlanan son kontrol bir AI Overview sonucu kaydetti.",
           "volumeMinimumAria": "Minimum aylık arama hacmi",
-          "volumeMaximumAria": "Maksimum aylık arama hacmi"
+          "volumeMaximumAria": "Maksimum aylık arama hacmi",
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "savedViews": {
           "allKeywords": "Tüm anahtar kelimeler",

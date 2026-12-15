@@ -158,16 +158,13 @@ describe("MobileNav", () => {
         activeProjectId="project-1"
         canCreateWorkspace={false}
         defaultOpen
-        enabledExperimentalModules={["competitors"]}
+        enabledExperimentalModules={[]}
         projectRef="prj_1"
         workspaces={[]}
       />,
     );
 
-    expect(screen.getByTestId("sidebar-nav")).toHaveAttribute(
-      "data-enabled-modules",
-      "competitors",
-    );
+    expect(screen.getByTestId("sidebar-nav")).toHaveAttribute("data-enabled-modules", "");
   });
 
   it("orders the compact switcher before navigation, with the branded footer last", () => {

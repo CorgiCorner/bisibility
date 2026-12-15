@@ -51,7 +51,10 @@ describe("current competitor query", () => {
     mocks.read.mockResolvedValue({ actor, project });
     mocks.project.mockResolvedValue(project);
     mocks.transaction.mockImplementation((run) =>
-      run({ project: { findUniqueOrThrow: mocks.project } }),
+      run({
+        competitorSuggestionDismissal: { findMany: vi.fn().mockResolvedValue([]) },
+        project: { findUniqueOrThrow: mocks.project },
+      }),
     );
     mocks.policies.mockResolvedValue([
       {
@@ -153,5 +156,81 @@ describe("current competitor query", () => {
     const result = await getCompetitorsView(project.publicId);
     expect(result.market?.dataState).toBe("quality_unknown");
     expect(result.market?.shares.every((share) => share.shareOfVoice === null)).toBe(true);
+  });
+
+  it("excludes dismissed domains and prefers selected market rows for suggestions", async () => {
+    const more = {
+      ...location,
+      id: "pl",
+      canonicalKey: "country:pl",
+      displayName: "Poland",
+      countryCode: "PL",
+    };
+    mocks.transaction.mockImplementationOnce((run) =>
+      run({
+        competitorSuggestionDismissal: {
+          findMany: vi.fn(async () => [{ domain: "www.dismissed.test" }]),
+        },
+        project: { findUniqueOrThrow: mocks.project },
+      }),
+    );
+    mocks.current.mockResolvedValue({
+      candidates: [
+        { id: "kw_us", publicId: "kw_1", device: "desktop", locationRef: location },
+        { id: "kw_pl", publicId: "kw_2", device: "desktop", locationRef: more },
+      ],
+      suggestionRows: [
+        {
+          keywordId: "kw_us",
+          ranks: [
+            { domain: "dismissed.test", position: 1 },
+            { domain: "blog.dismissed.test", position: 2 },
+            { domain: "notdismissed.test", position: 4 },
+            { domain: "us-rival.test", position: 3 },
+          ],
+        },
+        { keywordId: "kw_pl", ranks: [{ domain: "pl-rival.test", position: 3 }] },
+      ],
+      observationsFor: (_columns: unknown, id: string) => (id === "us" ? [observation] : []),
+    });
+    const view = await getCompetitorsView(project.publicId, {
+      engine: "google",
+      locationId: "us",
+      device: "desktop",
+    });
+    expect(view.suggestions.map((item) => item.domain)).toEqual([
+      "notdismissed.test",
+      "us-rival.test",
+    ]);
+  });
+
+  it("prefers a compatible market containing preferredRival when no explicit market is requested", async () => {
+    const more = {
+      ...location,
+      id: "pl",
+      canonicalKey: "country:pl",
+      displayName: "Poland",
+      countryCode: "PL",
+    };
+    mocks.policies.mockResolvedValue([
+      {
+        domain: "pl-only.test",
+        label: "PL Only",
+        publicId: "cmp_bbbbbbbbbbbbbbbbbbbbbbbb",
+        scopePolicy: "selected_markets",
+        marketOverrides: [{ mode: "added", projectMarket: { locationId: "pl" } }],
+      },
+    ]);
+    mocks.current.mockResolvedValue({
+      candidates: [
+        { id: "kw_us", publicId: "kw_1", device: "desktop", locationRef: location },
+        { id: "kw_pl", publicId: "kw_2", device: "desktop", locationRef: more },
+      ],
+      suggestionRows: [],
+      observationsFor: (_columns: unknown, id: string) =>
+        id === "us" ? [observation, { ...observation, id: "kw_2" }] : [observation],
+    });
+    const view = await getCompetitorsView(project.publicId, undefined, "pl-only.test");
+    expect(view.market?.locationId).toBe("pl");
   });
 });

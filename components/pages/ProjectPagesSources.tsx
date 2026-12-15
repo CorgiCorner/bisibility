@@ -65,7 +65,9 @@ export function ProjectPagesSources({
                 <span
                   aria-hidden
                   className={
-                    source.state === "connected" && source.sitemapChecked !== false
+                    source.state === "connected" &&
+                    source.sitemapChecked !== false &&
+                    source.pages > 0
                       ? "size-1.5 rounded-full bg-green"
                       : source.state === "beta"
                         ? "size-1.5 rounded-full bg-yellow"

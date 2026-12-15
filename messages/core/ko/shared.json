@@ -2342,6 +2342,21 @@
         "promptSchedules": "주당 프롬프트 조회 횟수"
       },
       "previewFailed": "변경 사항을 미리 보지 못했어요. 다시 시도해 주세요."
+    },
+    "domainContext": {
+      "aria": "도메인 모듈",
+      "domainOverview": "Domain Overview",
+      "backlinks": "Backlinks",
+      "competitors": "경쟁사",
+      "quickPickAria": "빠른 도메인 전환",
+      "quickPickLabel": "빠른 전환:",
+      "yourSite": "내 사이트",
+      "moreCompetitors": "+{count, number}개 더보기",
+      "lessCompetitors": "접기",
+      "tracked": "추적 중",
+      "trackCompetitor": "경쟁사 추적",
+      "tracking": "추가 중...",
+      "trackError": "경쟁사를 추가하지 못했습니다. 새로고침한 후 다시 시도해 주세요."
     }
   }
 }

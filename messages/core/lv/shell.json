@@ -573,7 +573,13 @@
         "impressions": "Impressions (28d)",
         "ctr": "CTR",
         "avgPosition": "Avg. position",
-        "noData": "No data"
+        "noData": "No data",
+        "partialAudit": "daļējs audits",
+        "checkedOfTotal": "no {total, number} izsekotiem ({checked, number} ranžēti)",
+        "filtered": "Filtered",
+        "filterImproved": "Filter improved keywords ({count, number})",
+        "filterDeclined": "Filter declined keywords ({count, number})",
+        "partialBadge": "Daļējs"
       },
       "frozenPrompt": "Šis projekts ir iesaldēts. <verify>Apstipriniet savas vietnes īpašumtiesības</verify>, lai to aktivizētu.",
       "quickCheck": {

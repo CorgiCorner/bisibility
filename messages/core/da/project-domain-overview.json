@@ -21,7 +21,9 @@
         "wholeDomain": "hele domænet",
         "change": "Skift",
         "scopeHelp": "Analyseniveauet bestemmes ud fra det, du indtaster - indtaster du et underdomæne, analyseres kun det.",
-        "previousResult": "Resultaterne nedenfor gælder stadig {target}."
+        "previousResult": "Resultaterne nedenfor gælder stadig {target}.",
+        "changeTarget": "Skift mål",
+        "collapseForm": "Skjul"
       },
       "demo": {
         "title": "Domain Overview",
@@ -196,7 +198,12 @@
           "rate_limited": "Forespørgslen ramte en rate limit. Prøv igen om lidt.",
           "provider_error": "Provideren kunne ikke returnere disse rækker.",
           "unexpected": "En uventet fejl forhindrede indsamlingen."
-        }
+        },
+        "costDetails": "Omkostningsdetaljer",
+        "pageBacklinks": "Backlinks",
+        "openPageBacklinks": "Undersøg backlinks for {path}",
+        "pagePages": "Pages",
+        "openPageInPages": "Open {path} in Pages"
       }
     }
   }

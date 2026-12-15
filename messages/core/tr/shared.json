@@ -2342,6 +2342,21 @@
         "promptSchedules": "Haftalık prompt kontrolleri"
       },
       "previewFailed": "Bu değişiklik önizlenemedi. Yeniden deneyin."
+    },
+    "domainContext": {
+      "aria": "Alan adı modülleri",
+      "domainOverview": "Domain Overview",
+      "backlinks": "Backlinks",
+      "competitors": "Rakipler",
+      "quickPickAria": "Hızlı alan adı seçici",
+      "quickPickLabel": "Hızlı geçiş:",
+      "yourSite": "Siteniz",
+      "moreCompetitors": "+{count, number} daha",
+      "lessCompetitors": "Daha az göster",
+      "tracked": "İzleniyor",
+      "trackCompetitor": "Rakibi izle",
+      "tracking": "Ekleniyor...",
+      "trackError": "Rakip eklenemedi. Yenileyip tekrar deneyin."
     }
   }
 }

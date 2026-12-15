@@ -27,48 +27,52 @@ export function TrackingHistoryPanel({
   const t = useTranslations("projectAiTracking");
   const state = useTrackingHistory(data.runs, data.runsNextCursor ?? null, initialSamples, actions);
   return (
-    <section className="space-y-4" aria-busy={state.pending}>
+    <section className="space-y-4">
       <TrackingTrends runs={state.runs} onCompare={actions.compare} onExport={actions.export} />
       {state.error && (
         <p role="alert" className="text-sm text-red-text">
           {state.error}
         </p>
       )}
-      <TrackingRunHistory
-        runs={state.runs}
-        samples={state.samples}
-        canWrite={data.canWrite}
-        onSelectRun={state.selectRun}
-        onSelectSample={onSelectSample}
-        onCancel={onCancel}
-      />
-      {state.runCursor && (
-        <Button variant="secondary" size="sm" loading={state.pending} onClick={state.loadRuns}>
-          {t("loadMoreRuns")}
-        </Button>
-      )}
+      <div className="space-y-4" aria-busy={state.pending || undefined}>
+        <TrackingRunHistory
+          runs={state.runs}
+          samples={state.samples}
+          canWrite={data.canWrite}
+          onSelectRun={state.selectRun}
+          onSelectSample={onSelectSample}
+          onCancel={onCancel}
+        />
+        {state.runCursor && (
+          <Button variant="secondary" size="sm" loading={state.pending} onClick={state.loadRuns}>
+            {t("loadMoreRuns")}
+          </Button>
+        )}
+      </div>
       {state.selectedRunId && (
         <>
           <p className="text-xs text-fg-muted" role="status">
             {t("evidenceLoaded", { loaded: state.samples.length, expected: state.expected })}
           </p>
-          {state.sampleCursor && (
-            <Button
-              variant="secondary"
-              size="sm"
-              loading={state.pending}
-              onClick={state.loadSamples}
-            >
-              {t("loadMoreSamples")}
-            </Button>
-          )}
-          <TrackingCitations
-            runId={state.selectedRunId}
-            samples={state.samples}
-            expected={state.expected}
-            hasMore={Boolean(state.sampleCursor) || state.samples.length < state.expected}
-            onSelectSample={onSelectSample}
-          />
+          <div className="space-y-4" aria-busy={state.pending || undefined}>
+            {state.sampleCursor && (
+              <Button
+                variant="secondary"
+                size="sm"
+                loading={state.pending}
+                onClick={state.loadSamples}
+              >
+                {t("loadMoreSamples")}
+              </Button>
+            )}
+            <TrackingCitations
+              runId={state.selectedRunId}
+              samples={state.samples}
+              expected={state.expected}
+              hasMore={Boolean(state.sampleCursor) || state.samples.length < state.expected}
+              onSelectSample={onSelectSample}
+            />
+          </div>
         </>
       )}
     </section>

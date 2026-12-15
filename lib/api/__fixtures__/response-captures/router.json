@@ -4616,7 +4616,7 @@
     {
       "body": {
         "country": "United States",
-        "created_at": "2026-01-03T00:00:00.000Z",
+        "created_at": "2026-07-10T23:00:00.000Z",
         "device": "desktop",
         "id": "kw_a00000000000000000000000",
         "intent": "commercial",
@@ -4660,7 +4660,7 @@
           {
             "keyword": {
               "country": "Germany",
-              "created_at": "2026-01-03T00:00:00.000Z",
+              "created_at": "2026-07-10T23:00:00.000Z",
               "device": "mobile",
               "id": "kw_a00000000000000000000000",
               "intent": null,
@@ -4745,7 +4745,7 @@
           {
             "keyword": {
               "country": "United States",
-              "created_at": "2026-01-03T00:00:00.000Z",
+              "created_at": "2026-07-10T23:00:00.000Z",
               "device": "desktop",
               "id": "kw_a00000000000000000000000",
               "intent": null,
@@ -4794,7 +4794,7 @@
           {
             "keyword": {
               "country": "United States",
-              "created_at": "2026-01-03T00:00:00.000Z",
+              "created_at": "2026-07-10T23:00:00.000Z",
               "device": "desktop",
               "id": "kw_a00000000000000000000000",
               "intent": "commercial",
@@ -4879,7 +4879,7 @@
           {
             "keyword": {
               "country": "United States",
-              "created_at": "2026-01-03T00:00:00.000Z",
+              "created_at": "2026-07-10T23:00:00.000Z",
               "device": "desktop",
               "id": "kw_a00000000000000000000000",
               "intent": null,

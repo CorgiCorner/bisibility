@@ -59,7 +59,7 @@ it("renders the tables while the signals read never settles", async () => {
     searchInsightsMessagesElement(<ToastProvider>{section}</ToastProvider>),
   );
   const page = new DOMParser().parseFromString(html, "text/html");
-  const chips = [...page.querySelectorAll('button[aria-busy="true"]')];
+  const chips = [...page.querySelectorAll('div[aria-busy="true"]')];
 
   expect(html).toContain('aria-label="Top queries"');
   expect(html).toContain('aria-label="Top pages"');
@@ -74,7 +74,7 @@ it("renders the tables while the signals read never settles", async () => {
     const number = chip.querySelector("[data-signal-number]");
     expect(number?.className).toContain("w-[7ch]");
     expect(number?.textContent).toBe("");
-    expect(number?.querySelector(".animate-pulse")).not.toBeNull();
+    expect(number?.querySelector("[class*='motion-safe:animate-pulse']")).not.toBeNull();
   }
 });
 
@@ -87,8 +87,8 @@ it("renders the tables and an honest chip state when the signals read rejects", 
     searchInsightsMessagesElement(<ToastProvider>{section}</ToastProvider>),
   );
   const page = new DOMParser().parseFromString(html, "text/html");
-  const chips = [...page.querySelectorAll("button")].filter((button) =>
-    button.textContent?.includes("Could not count"),
+  const chips = [...page.querySelectorAll("div.rounded-card")].filter(
+    (el) => el.querySelector("[data-signal-number]") && el.textContent?.includes("Could not count"),
   );
 
   expect(page.querySelector('[role="table"][aria-label="Top queries"]')).not.toBeNull();

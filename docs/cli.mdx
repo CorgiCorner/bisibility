@@ -1,53 +1,70 @@
 ---
 title: "CLI"
-description: "Install the bisibility CLI, sign in, and verify that the client can list projects."
+description: "Install the bisibility CLI, sign in, and run your first rank check from a terminal."
 ---
 
-The bisibility CLI manages projects, tracked keywords, rank checks, alerts, and
-other API resources from a terminal. Use `--json` when another program consumes
-the output. The current docs-tested package is `@bisibility/cli@0.7.0`.
+The CLI manages projects, keywords, rank checks, alerts, and other resources
+from a terminal or a script. When another program reads the output, add
+`--json` to commands that support it.
 
 ## Install
 
 ```bash
 npm install -g @bisibility/cli@0.7.0
-bisibility --help
+bisibility --version
 ```
 
-## Sign in and verify the connection
+These examples are tested with `@bisibility/cli@0.7.0`.
 
-The hosted CLI login uses browser consent. It stores the resulting personal
-access token locally, so the token does not need to be copied from the browser.
+## Sign in
+
+For a self-hosted instance, set the API root and the app origin for sign-in first.
 
 ```bash
-bisibility auth login --name "mbp16-cli" --scope admin --expires 90
+bisibility config set baseUrl https://your-host.example/api/v1
+bisibility config set cloudUrl https://your-host.example
+```
+
+Sign in through your browser. The CLI stores the resulting
+[personal access token](/api/personal-access-tokens) in its config file, so you
+never have to copy it by hand:
+
+```bash
+bisibility auth login --name "laptop-cli" --scope write --expires 90
+```
+
+Choose the lowest permission level you need (`read`, `write`, or `admin`). On
+a computer without a browser, create a token in **Account > Security** and run
+`bisibility config set apiKey <token>`.
+
+## Verify
+
+```bash
 bisibility auth status
 bisibility projects list
 ```
 
-`auth status` should report that you are signed in. `projects list` should
-return at least the project you will use.
-
-Choose the smallest scope needed for the work. See the
-[personal access token guide](/api/personal-access-tokens) for scopes, expiry,
-storage, and revocation.
-
-Select a default project before mutating data:
+`auth status` reports that you are signed in, and `projects list` shows your
+projects. Set the project you work in as the default:
 
 ```bash
 bisibility config set projectId prj_a00000000000000000000000
 ```
 
-## Next: add your first keyword
+## Run your first rank check
 
-After the connection check succeeds, add a keyword and run its first check:
+Rank checks [cost money](/agents/paid-tools). In **Providers**, check that
+your SERP provider is enabled and first in the [SERP fallback order](/integrations#serp-fallback-order).
+A new SERP connection starts disabled if another is already enabled.
+
+Add a keyword, then check it with the keyword ID that `keywords add` prints:
 
 ```bash
 bisibility keywords add "headless cms" --device desktop --country "United States"
 bisibility check run kw_b00000000000000000000000 --json
 ```
 
-The completed response includes the current and previous position:
+A completed check includes the current and previous position:
 
 ```json
 {
@@ -57,35 +74,10 @@ The completed response includes the current and previous position:
 }
 ```
 
-Run `bisibility <command> --help` for command-specific options. Provider
-credentials are connected during product onboarding and are not part of the CLI
-first-run sequence.
+## Next steps
 
-## Command reference
-
-For every command and flag in the inspected release, use the generated
-[CLI command reference](/cli/reference). Its version and artifact source are
-listed in [released client support](/compatibility).
-
-`cloud` in CLI identifiers refers to the hosted service. The user-facing
-product term is **hosted Cloud**.
-
-Administrative commands require a credential with the matching scope. Create
-commands for API keys, personal tokens, and migration tokens print raw
-credentials once. Store them securely.
-
-See [Versioning and support](/versioning) for how CLI versions relate to the
-app and REST API.
-
-## Related guides
-
-- [API overview](/api/overview)
-- [SDKs](/sdks/overview)
-- [AI agents and MCP](/agents)
-
-## SERP provider activation
-
-New SERP connections start switched off unless no other SERP connection is enabled.
-They append after existing providers, including when connect supplies a priority.
-After connecting, activate or reorder a provider through provider settings.
-See [provider settings](/api/providers) and [SERP fallback order](/integrations#serp-fallback-order).
+- Look up every command and option in the [CLI command reference](/cli/reference),
+  or run `bisibility <command> --help`.
+- Sign out and revoke your token with the CLI command `auth logout --revoke`.
+- Store the secret securely when you create an API key or token. The command
+  prints it only once.

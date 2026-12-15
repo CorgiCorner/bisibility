@@ -13,6 +13,7 @@ export type SiteAuditHistoryItem = { id: string; title: string; createdAt: strin
 export function SiteAuditReportPanel({
   active,
   busy,
+  domain,
   history,
   issueActions,
   onOpen,
@@ -22,6 +23,7 @@ export function SiteAuditReportPanel({
 }: Readonly<{
   active: boolean;
   busy: boolean;
+  domain?: string;
   history: SiteAuditHistoryItem[];
   issueActions?: SiteAuditIssueActions;
   onOpen: (id: string) => void;
@@ -68,6 +70,7 @@ export function SiteAuditReportPanel({
           <SiteAuditIssues
             key={report.id}
             actions={issueActions}
+            domain={domain}
             projectId={projectId}
             report={report}
             active={active}

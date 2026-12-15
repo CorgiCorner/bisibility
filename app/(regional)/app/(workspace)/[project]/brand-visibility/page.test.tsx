@@ -13,7 +13,7 @@ describe("BrandVisibilityPage", () => {
       searchParams: Promise.resolve({ fresh: "1", q: "example.com" }),
     });
     expect(redirect).toHaveBeenCalledWith(
-      "/app/prj_public/ai-visibility?tab=research&fresh=1&q=example.com",
+      "/app/prj_public/ai-visibility?tab=research&view=brand&fresh=1&q=example.com",
     );
   });
 });

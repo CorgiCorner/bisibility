@@ -573,7 +573,13 @@
         "impressions": "Impressions (28d)",
         "ctr": "CTR",
         "avgPosition": "Avg. position",
-        "noData": "No data"
+        "noData": "No data",
+        "partialAudit": "auditoria parcial",
+        "checkedOfTotal": "de {total, number} monitoradas ({checked, number} ranqueadas)",
+        "filtered": "Filtered",
+        "filterImproved": "Filter improved keywords ({count, number})",
+        "filterDeclined": "Filter declined keywords ({count, number})",
+        "partialBadge": "Parcial"
       },
       "frozenPrompt": "Este projeto está congelado. <verify>Verifique a propriedade do seu site</verify> para ativá-lo.",
       "quickCheck": {

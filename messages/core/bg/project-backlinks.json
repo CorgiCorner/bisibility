@@ -20,7 +20,9 @@
         "subdomainsHelp": "Отчита връзките към blog.acme-store.com и други поддомейни като част от профила. Не променя цената.",
         "pricing": "Как се определя цената?",
         "needTarget": "Първо въведете домейн - цената ще се появи тук",
-        "provider": "Източник на беклинкове"
+        "provider": "Източник на беклинкове",
+        "changeTarget": "Промени цел",
+        "collapseForm": "Скрий"
       },
       "demo": {
         "title": "Backlinks",
@@ -74,7 +76,7 @@
         "freeFilters": "Сортирането и филтрирането на извлечените редове е безплатно",
         "fetched": "{fetched, plural, one {Извлечена е #} other {Извлечени са #}} от {total, plural, one {# връзка} other {# връзки}}",
         "coverage": "Покритие",
-        "domainAuthority": "Авторитет на домейна",
+        "domainAuthority": "Domain Rating",
         "spam": "Спам",
         "links": "Връзки",
         "firstSeen": "Първо откриване",
@@ -97,7 +99,8 @@
         "aggregateWithin": "Изглед „{label}“ в рамките на извлечените редове ({fetched, number} от {total, number})",
         "anchor": "Анкор",
         "referringDomain": "Рефериращ домейн",
-        "topPage": "Топ страница"
+        "topPage": "Топ страница",
+        "domainRatingAbbr": "DR"
       },
       "filters": {
         "anyTime": "По всяко време",
@@ -111,7 +114,7 @@
         "title": "Филтри",
         "linkType": "Тип връзка",
         "metrics": "Показатели",
-        "domainAuthority": "Авторитет на домейна",
+        "domainAuthority": "Domain Rating",
         "spamScore": "Спам оценка",
         "firstSeen": "Първо откриване",
         "textMatch": "Текстово съвпадение",
@@ -151,7 +154,11 @@
         "removeRecent": "Премахнете {target} от последните цели",
         "historyUnavailable": "Историята не е налична за този резултат. Обобщението и връзките остават достъпни.",
         "source": "Източник: {provider}",
-        "unknownSource": "Неизвестен източник"
+        "unknownSource": "Неизвестен източник",
+        "costDetails": "Подробности за разходите",
+        "hideSummary": "Скрий обобщението",
+        "showSummary": "Покажи обобщението",
+        "cacheExpiredHint": "Запазеният кеш изтече. Прегледайте очакваната цена по-горе и стартирайте нов анализ."
       },
       "summary": {
         "per30Days": "/ 30 д",
@@ -173,12 +180,13 @@
         "totalsAria": "Общи данни за беклинкове",
         "backlinks": "Беклинкове",
         "referringDomains": "Рефериращи домейни",
-        "domainRank": "Ранг на домейна",
+        "domainRank": "Domain Rating",
         "targetSpam": "Спам оценка на целта",
         "dofollowLinks": "Dofollow връзки",
         "referringPages": "Рефериращи страници",
         "brokenBacklinks": "Неработещи беклинкове",
-        "brokenPages": "Неработещи страници"
+        "brokenPages": "Неработещи страници",
+        "lossSummaryMonths": "връзки за {months, plural, one {# месец} other {# месеца}} – най-голяма загуба: {loss, number} през {month}"
       },
       "export": {
         "button": "Експортирайте",
@@ -205,6 +213,27 @@
         "costUnknown": "Общият разход е неизвестен.",
         "knownSummaryCost": "Известен разход за обобщението: {cost}",
         "previousResult": "Предишен успешен резултат. Неуспешният анализ не го замени."
+      },
+      "referringDomainsPanel": {
+        "promptDescription": "Showing referring domains grouped from fetched link rows. Load the full referring domains list directly from the index (estimated {count, number} total).",
+        "loadButton": "Load referring domains",
+        "loading": "Loading referring domains...",
+        "loadNext": "Load next 100 domains",
+        "loadingNext": "Loading next 100 domains...",
+        "refresh": "Refresh",
+        "loadFailed": "Referring domains could not be loaded. Try again.",
+        "loadedSummary": "Showing {loaded, number} of {total, number} referring domains",
+        "searchAria": "Filter referring domains",
+        "searchPlaceholder": "Filter domain...",
+        "columns": {
+          "domain": "Referring domain",
+          "rank": "DR",
+          "backlinks": "Backlinks",
+          "dofollow": "Dofollow",
+          "pages": "Ref. pages",
+          "spam": "Spam",
+          "firstSeen": "First seen"
+        }
       }
     }
   }

@@ -1,69 +1,47 @@
 ---
-title: "Keyword research"
-description: "Run a paid keyword research lookup in the app, read the result, and save phrases to track later."
+title: "Keyword Research"
+description: "Find related keyword ideas from seed keywords and save the ones worth tracking."
 ---
 
-Keyword Research looks up related phrases, suggestions, and ideas from one seed
-through the project's connected DataForSEO account. It does not start rank
-checks. The page is project-level; it does not follow the header market
-switcher.
+**Keyword Research** finds related phrases with search volume, difficulty, and cost
+per click. It uses your DataForSEO connection and does not start rank checks.
 
-## What you need
+## Before you begin
 
-- A connected DataForSEO account on [Integrations](/integrations).
-- Remaining monthly provider budget. Fresh lookups spend that budget. Cached
-  repeats are free.
+- Connect DataForSEO in [Providers](/integrations).
+- Read [Research costs](/guides/research-costs) to see how lookups are priced
+  and reused.
 
 ## Run research
 
 1. Open **Keyword Research**.
-2. Choose a country and language in the module. Options come from the project
-   default and from [markets](/guides/manage-markets) you already created. A
-   city or region is translated to its country while keeping the language.
-3. Enter one seed phrase. Choose **Auto**, **Related**, **Suggestions**, or
-   **Ideas**, and how many unique results you want (100, 300, or 500).
-4. Review the cost on **Research**. The button shows `~$X` before a paid
-   lookup, or **Research free, cached** when the same result is already stored.
-5. Run the lookup. Rows show Keyword, Volume, Trend, Keyword difficulty (KD),
-   Cost per click (CPC), Intent, and Source.
+2. Choose a country. **Keyword Research** starts with your project default when
+   set and ignores the market switcher in the header. The language comes from
+   your tracked market or the country's default.
+3. Enter up to five seed keywords. Each seed is priced separately.
+4. Choose a mode: **Auto**, **Related**, **Suggestions**, or **Ideas**, and how
+   many results you want (100, 300, or 500).
+5. Optionally, turn on **Clickstream-adjusted search volume** to separate close
+   keyword variants. It costs more.
+6. Select **Research**. The button shows the price, or **Research free, cached**
+   when a saved result is reused.
 
-Clickstream-refined volumes cost more. If the monthly provider budget is
-exhausted, fresh lookups are disabled until it resets; cached recent searches
-remain available.
+## Read the results
 
-An estimate-only dry run is available from the
-[Keyword research API](/api/keyword-research) if you want the cost without
-rows.
+Each row shows **Keyword**, **Volume**, **Trend**, **Keyword difficulty** (**KD**),
+**CPC**, **Intent**, and **Source**. Phrases you already track are marked **Tracked**.
+Use **Export** for CSV or JSON.
 
-## What to do with the result
+## Act on the results
 
-Select phrases and **Save for later**, or open the add-keyword flow to start
-tracking. Saved phrases also appear on
-[Saved keywords](/guides/saved-keywords). Research rows are not tracked until
-you add them as keywords. Already-tracked phrases are marked **Tracked**.
+Select one or more rows, then choose:
 
-API request shapes stay on [Keyword research](/api/keyword-research).
+- **Save for later** to keep the idea for free on
+  [Saved Keywords](/guides/saved-keywords).
+- **Add to tracking** to open the add-keyword drawer and start
+  rank checks. See [Read rank results](/guides/rank-measurements).
 
-## Project data cache
+## Next step
 
-In **Settings > General > Data cache**, project editors can choose how long results
-are reused and inspect or remove cached entries. Members with read access can inspect
-the list. The setting is shared by the project across UI, API and agent requests.
-
-It covers keyword research, keyword metrics, ranked keywords, backlinks, domain
-overview, AI Research and site-audit reuse. The instance default preserves each
-module's existing retention; an explicit duration applies across these modules.
-Shortening the duration also limits existing results. Extending it applies to new
-results and does not revive expired data. The list identifies the module, provider,
-scope and expiry when known. Keyword modes remain separate in the workspace; Auto
-may reuse the same source results as a specific mode.
-
-Removing cache does not run provider requests or delete saved reports and measurement
-history. It also leaves accepted tasks, accounting receipts, authentication sessions
-and provider capability catalogs intact. A later explicit search may require a new
-paid request and still follows its normal preview and budget controls. A refresh in
-progress keeps its lock; retry removal after it completes.
-
-Self-host upgrades require the accompanying database migration before the updated
-application starts. Rollback must retain the additive columns. Existing result
-payloads remain readable during the upgrade.
+Review your shortlist on [Saved Keywords](/guides/saved-keywords). For request
+fields, see the [Keyword Research](/api/keyword-research) API.

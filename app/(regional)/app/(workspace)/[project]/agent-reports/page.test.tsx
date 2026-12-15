@@ -1,6 +1,7 @@
 import ProjectContextRouteLayout from "@/app/(regional)/app/(workspace)/[project]/context/layout";
 import ProjectContextPage from "@/app/(regional)/app/(workspace)/[project]/context/page";
 import { AgentWorkspaceLoading } from "@/components/agent-reports/AgentWorkspaceLoading";
+import { FeatureMessagesProvider } from "@/components/i18n/FeatureMessagesProvider";
 import { PageContent } from "@/components/shell/PageContent";
 import { emptyProjectContext } from "@/lib/project-context/model";
 import messages from "@/messages/core/en/agent-workspace.json";
@@ -73,9 +74,17 @@ it.each(["empty", "populated", "loading"])(
     );
     const root = view.container.firstElementChild;
     for (const className of reference.split(" ")) expect(root).toHaveClass(className);
-    expect(root).toHaveClass("gap-4");
-    expect(root).not.toHaveClass("p-4", "m-4", "max-w-[1040px]", "mx-auto");
-    if (state === "loading") expect(root).toHaveAttribute("aria-busy", "true");
+    if (state === "loading") {
+      expect(
+        view.container.querySelector('[role="status"]')?.closest('[aria-busy="true"]'),
+      ).toBeNull();
+      const busy = view.container.querySelector('[aria-busy="true"]');
+      expect(busy).toHaveClass("gap-4");
+      expect(busy).not.toHaveClass("p-4", "m-4", "max-w-[1040px]", "mx-auto");
+    } else {
+      expect(root).toHaveClass("gap-4");
+      expect(root).not.toHaveClass("p-4", "m-4", "max-w-[1040px]", "mx-auto");
+    }
   },
 );
 
@@ -94,17 +103,20 @@ it("keeps context and its loader in the canonical settings shell without nested 
     (label) => label.textContent,
   );
   const loading = render(await AgentWorkspaceLoading({ view: "context" }));
-  expect(loading.container.firstElementChild?.className).toBe(formClasses);
+  const loadingBoundary = loading.container.querySelector(
+    '[data-settings-loading-boundary="context"]',
+  );
+  expect(loadingBoundary?.className).toBe(formClasses);
   expect(
-    [...loading.container.querySelectorAll('label[for^="context-"]')].map(
-      (label) => label.textContent,
+    loading.container.querySelector('[role="status"]')?.closest('[aria-busy="true"]'),
+  ).toBeNull();
+  expect(
+    [...(loadingBoundary?.querySelectorAll("span.font-semibold") ?? [])].map(
+      (node) => node.textContent,
     ),
   ).toEqual(labels);
-  expect(loading.container.querySelectorAll("textarea:disabled")).toHaveLength(5);
-  expect(loading.container.firstElementChild).toHaveAttribute(
-    "data-settings-loading-boundary",
-    "context",
-  );
+  expect(loading.container.querySelectorAll("[data-project-context-field]")).toHaveLength(5);
+  expect(loading.container.querySelectorAll("textarea")).toHaveLength(0);
   expect(settled.container.querySelectorAll("[data-settings-shell]")).toHaveLength(1);
   expect(screen.getByRole("link", { name: "Project Context" })).toHaveAttribute(
     "href",
@@ -128,13 +140,19 @@ it.each([
     const loading = render(await Layout({ children, params }));
     expect(mocks.permissions).toHaveBeenCalledWith(project);
     expect(loading.container.querySelectorAll("button")).toHaveLength(0);
-    if (view === "context")
-      expect(loading.container.querySelectorAll("textarea:disabled")).toHaveLength(5);
+    if (view === "context") {
+      expect(loading.container.querySelectorAll("[data-project-context-field]")).toHaveLength(5);
+      expect(loading.container.querySelectorAll("textarea")).toHaveLength(0);
+    }
   },
 );
 
 it("reserves the detail frame without exposing interactive placeholders", async () => {
-  const detail = render(await AgentReportLoading());
+  const detail = render(
+    <FeatureMessagesProvider locale="en" messages={{ ...shared, ...messages }} timeZone="UTC">
+      {await AgentReportLoading()}
+    </FeatureMessagesProvider>,
+  );
   expect(detail.container.firstElementChild).toHaveClass("max-w-[1400px]");
   expect(detail.container.querySelector('[aria-busy="true"]')).toBeInTheDocument();
   expect(detail.container).toHaveTextContent(messages.agentWorkspace.back);

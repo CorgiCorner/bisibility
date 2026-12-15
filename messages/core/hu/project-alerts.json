@@ -126,7 +126,8 @@
         "rule": "Szabály",
         "project": "Projekt",
         "condition": "Feltétel"
-      }
+      },
+      "anyTrackedCompetitor": "Bármely követett versenytárs"
     },
     "delivery": {
       "deadLetter": "Sikertelen / kézbesíthetetlen",
@@ -175,7 +176,8 @@
       "statusLearning": "Tanulás",
       "statusSetup": "Beállítás szükséges",
       "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · Kattintások csökkent · {percent, number}%} rise {AI Search · Kattintások nőtt · {percent, number}%} other {AI Search-mutató változása · {percent, number}%}}} impressions {{direction, select, drop {AI Search · Megjelenítések csökkent · {percent, number}%} rise {AI Search · Megjelenítések nőtt · {percent, number}%} other {AI Search-mutató változása · {percent, number}%}}} ctr {{direction, select, drop {AI Search · CTR csökkent · {percent, number}%} rise {AI Search · CTR nőtt · {percent, number}%} other {AI Search-mutató változása · {percent, number}%}}} other {AI Search-mutató változása · {percent, number}%}}",
-      "aiSearchPeriod": "{days, number} nap"
+      "aiSearchPeriod": "{days, number} nap",
+      "anyTrackedCompetitor": "Bármely követett versenytárs"
     },
     "drawer": {
       "savePaused": "Mentés szüneteltetéssel",
@@ -296,7 +298,13 @@
         "target": "Válasszon legalább egy célt.",
         "thresholdPosition": "Válasszon küszöbpozíciót.",
         "topN": "Válassza ki a Top N határt."
-      }
+      },
+      "anyTrackedCompetitor": "Bármely követett versenytárs",
+      "chooseCompetitor": "Válassz versenytársat",
+      "customCompetitorDomain": "Egyéni domain...",
+      "customCompetitorLabel": "Egyéni versenytárs domain",
+      "useAnyTrackedCompetitor": "Vagy figyelj minden követett versenytársat",
+      "customCompetitorPlaceholder": "competitor.com"
     },
     "webhook": {
       "description": "Események: alert.fired, alert.digest és alert.daily_cap_reached. A projekt minden engedélyezett végpontja megkapja a webhook-csatorna minden riasztását. A HMAC titkos kulcs tároláskor titkosított, csak írható, és nem olvasható vissza.",

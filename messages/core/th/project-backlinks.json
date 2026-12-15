@@ -20,7 +20,9 @@
         "subdomainsHelp": "นับลิงก์ไปยัง blog.acme-store.com และซับโดเมนอื่นรวมเป็นโปรไฟล์เดียวกัน ไม่เปลี่ยนราคา",
         "pricing": "คิดราคาอย่างไร?",
         "needTarget": "ใส่โดเมนก่อน ราคาจะแสดงที่นี่",
-        "provider": "แหล่งข้อมูลแบ็กลิงก์"
+        "provider": "แหล่งข้อมูลแบ็กลิงก์",
+        "changeTarget": "เปลี่ยนเป้าหมาย",
+        "collapseForm": "ซ่อน"
       },
       "demo": {
         "title": "Backlinks",
@@ -74,7 +76,7 @@
         "freeFilters": "การเรียงและกรองแถวที่ดึงมาแล้วไม่มีค่าใช้จ่าย",
         "fetched": "ดึงลิงก์แล้ว {fetched, plural, other {#}} จาก {total, plural, other {# รายการ}}",
         "coverage": "ความครอบคลุม",
-        "domainAuthority": "Domain Authority",
+        "domainAuthority": "Domain Rating",
         "spam": "สแปม",
         "links": "ลิงก์",
         "firstSeen": "พบครั้งแรก",
@@ -97,7 +99,8 @@
         "aggregateWithin": "มุมมอง{label}ภายในแถวที่ดึงมา ({fetched, number} จาก {total, number})",
         "anchor": "Anchor",
         "referringDomain": "โดเมนอ้างอิง",
-        "topPage": "หน้ายอดนิยม"
+        "topPage": "หน้ายอดนิยม",
+        "domainRatingAbbr": "DR"
       },
       "filters": {
         "anyTime": "ทุกช่วงเวลา",
@@ -111,7 +114,7 @@
         "title": "ตัวกรอง",
         "linkType": "ประเภทลิงก์",
         "metrics": "เมตริก",
-        "domainAuthority": "Domain Authority",
+        "domainAuthority": "Domain Rating",
         "spamScore": "คะแนนสแปม",
         "firstSeen": "พบครั้งแรก",
         "textMatch": "ตรงกับข้อความ",
@@ -151,7 +154,11 @@
         "removeRecent": "นำ {target} ออกจากเป้าหมายล่าสุด",
         "historyUnavailable": "ไม่มีประวัติสำหรับผลลัพธ์นี้ ยังดูสรุปและลิงก์ได้",
         "source": "แหล่งที่มา: {provider}",
-        "unknownSource": "ไม่ทราบแหล่งที่มา"
+        "unknownSource": "ไม่ทราบแหล่งที่มา",
+        "costDetails": "รายละเอียดค่าใช้จ่าย",
+        "hideSummary": "ซ่อนสรุป",
+        "showSummary": "แสดงสรุป",
+        "cacheExpiredHint": "แคชที่บันทึกไว้หมดอายุแล้ว ตรวจสอบราคาโดยประมาณด้านบนและเรียกใช้การวิเคราะห์ใหม่"
       },
       "summary": {
         "per30Days": "/ 30 วัน",
@@ -173,12 +180,13 @@
         "totalsAria": "ยอดรวมแบ็กลิงก์",
         "backlinks": "แบ็กลิงก์",
         "referringDomains": "โดเมนอ้างอิง",
-        "domainRank": "อันดับโดเมน",
+        "domainRank": "Domain Rating",
         "targetSpam": "คะแนนสแปมของเป้าหมาย",
         "dofollowLinks": "ลิงก์ Dofollow",
         "referringPages": "หน้าอ้างอิง",
         "brokenBacklinks": "แบ็กลิงก์เสีย",
-        "brokenPages": "หน้าเว็บเสีย"
+        "brokenPages": "หน้าเว็บเสีย",
+        "lossSummaryMonths": "ลิงก์ใน {months, plural, other {# เดือน}} - สูญเสียสูงสุด: {loss, number} ({month})"
       },
       "export": {
         "button": "ส่งออก",
@@ -205,6 +213,27 @@
         "costUnknown": "ไม่ทราบค่าใช้จ่ายรวม",
         "knownSummaryCost": "ค่าใช้จ่ายสรุปที่ทราบ: {cost}",
         "previousResult": "ผลลัพธ์ที่สำเร็จก่อนหน้านี้ การวิเคราะห์ที่ล้มเหลวไม่ได้แทนที่ผลลัพธ์นั้น"
+      },
+      "referringDomainsPanel": {
+        "promptDescription": "Showing referring domains grouped from fetched link rows. Load the full referring domains list directly from the index (estimated {count, number} total).",
+        "loadButton": "Load referring domains",
+        "loading": "Loading referring domains...",
+        "loadNext": "Load next 100 domains",
+        "loadingNext": "Loading next 100 domains...",
+        "refresh": "Refresh",
+        "loadFailed": "Referring domains could not be loaded. Try again.",
+        "loadedSummary": "Showing {loaded, number} of {total, number} referring domains",
+        "searchAria": "Filter referring domains",
+        "searchPlaceholder": "Filter domain...",
+        "columns": {
+          "domain": "Referring domain",
+          "rank": "DR",
+          "backlinks": "Backlinks",
+          "dofollow": "Dofollow",
+          "pages": "Ref. pages",
+          "spam": "Spam",
+          "firstSeen": "First seen"
+        }
       }
     }
   }

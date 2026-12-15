@@ -3,7 +3,7 @@ import type { PGlite } from "@electric-sql/pglite";
 
 export async function createPagesSitemapFixture(db: PGlite) {
   await db.exec(`DROP SCHEMA IF EXISTS pages_sitemap CASCADE; CREATE SCHEMA pages_sitemap; SET search_path TO pages_sitemap;
-    CREATE TYPE "ProjectPageSourceKind" AS ENUM ('sitemap','search_console','rank_tracker','ai_citation','manual');
+    CREATE TYPE "ProjectPageSourceKind" AS ENUM ('sitemap','search_console','rank_tracker','ai_citation','site_audit','domain_overview','backlinks','manual');
     CREATE TABLE project_pages (id text, "projectId" text, path text, "firstSeenAt" timestamp, "lastSeenAt" timestamp);
     CREATE TABLE project_page_sources ("pageId" text, source "ProjectPageSourceKind", "firstSeenAt" timestamp, "lastSeenAt" timestamp, detail jsonb);
     CREATE TABLE sitemap_snapshots (id text DEFAULT 'snapshot', "projectId" text, "fetchedAt" timestamp, entries jsonb DEFAULT '[]', "sitemapUrl" text DEFAULT 'https://example.com/sitemap.xml', "urlCount" int NOT NULL DEFAULT 0);

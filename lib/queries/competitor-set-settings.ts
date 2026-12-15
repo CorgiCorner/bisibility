@@ -16,6 +16,8 @@ export type CompetitorSetRow = {
   createdAt: Date;
   domain: string;
   evidence: unknown;
+  excludedNames?: string[];
+  label?: string | null;
   overrides: CompetitorSetOverride[];
   publicId: string;
   scopePolicy: "all_markets" | "selected_markets";
@@ -39,6 +41,8 @@ export async function getCompetitorSetSettings(
         createdAt: true,
         domain: true,
         evidence: true,
+        excludedNames: true,
+        label: true,
         marketOverrides: {
           select: {
             mode: true,
@@ -70,6 +74,8 @@ export async function getCompetitorSetSettings(
       createdAt: competitor.createdAt,
       domain: competitor.domain,
       evidence: competitor.evidence,
+      excludedNames: competitor.excludedNames ?? [],
+      label: competitor.label ?? null,
       overrides: competitor.marketOverrides.map((override) => ({
         marketId: override.projectMarket.publicId,
         marketLabel: override.projectMarket.location.displayName,

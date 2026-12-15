@@ -2342,6 +2342,21 @@
         "promptSchedules": "Kontroly promptů za týden"
       },
       "previewFailed": "Náhled této změny se nepodařilo zobrazit. Zkuste to znovu."
+    },
+    "domainContext": {
+      "aria": "Moduly domény",
+      "domainOverview": "Domain Overview",
+      "backlinks": "Backlinks",
+      "competitors": "Konkurenti",
+      "quickPickAria": "Rychlý výběr domény",
+      "quickPickLabel": "Rychlé přepnutí:",
+      "yourSite": "Váš web",
+      "moreCompetitors": "+{count, number} dalších",
+      "lessCompetitors": "Zobrazit méně",
+      "tracked": "Sledovaný",
+      "trackCompetitor": "Sledovat konkurenta",
+      "tracking": "Přidávání...",
+      "trackError": "Konkurenta se nepodařilo přidat. Obnovte stránku a zkuste to znovu."
     }
   }
 }

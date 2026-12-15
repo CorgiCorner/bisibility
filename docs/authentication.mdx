@@ -1,10 +1,9 @@
 ---
 title: "Authentication"
-description: "Choose a personal access token or project API key and send it with bearer authentication."
+description: "Choose a project API key or personal access token and send it as a bearer token."
 ---
 
-Protected API routes accept one bearer credential in the `Authorization`
-header:
+Every protected route takes one bearer credential in the `Authorization` header:
 
 ```text
 Authorization: Bearer <token>
@@ -12,133 +11,81 @@ Authorization: Bearer <token>
 
 ## Choose a credential
 
-| Credential | Prefix | Use it when | Create it in |
+| Credential | Prefix | Acts as | Use it for |
 | - | - | - | - |
-| Personal access token (PAT) | `bsb_pat_live_` | Automation acts as you across projects or performs account-level operations. The CLI uses this credential. | **Account -> Security** |
-| Project API key | `bsb_key_live_` | One service, SDK, or CI job works with one project. | **Project Settings -> API keys** |
+| Project API key | `bsb_key_live_` | One project | A service, SDK script, or CI job that works with one project. |
+| Personal access token | `bsb_pat_live_` | You, across your projects | The CLI, account tasks such as creating projects, and automation that spans projects. |
 
-Use a PAT to create projects, inspect your memberships, or automate several
-projects. Use a project API key when an integration should stay isolated to one
-project.
+Pick a project API key when the integration should stay inside one project.
+Pick a personal access token when it needs your account.
 
-Missing, malformed, revoked, expired, or invalid credentials return
-`401 Unauthorized` with an `application/problem+json` body. A valid credential
-without enough permission returns `403 Forbidden`.
+## Create a credential
 
-## Create a personal access token
+- **Project API key:** in the project, open **Settings > Developers > API keys**
+  and select **Create key**. See [API keys](/api/api-keys).
+- **Personal access token:** open **Account > Security** and select
+  **Create token**. See [Personal access tokens](/api/personal-access-tokens).
 
-Open **Account -> Security**, select **Create token**, then choose its name,
-permission level, and expiry. The full `bsb_pat_live_` secret is shown once.
+Choose a name, the lowest permission level that works, and an expiration setting.
+The full secret appears once. bisibility keeps only a hash.
 
-For local CLI work, browser sign-in creates and stores the PAT without requiring
-you to copy the secret:
+For the CLI, sign in through the browser instead. The CLI creates and stores
+a personal access token for you.
 
 ```bash
 npm install -g @bisibility/cli
-bisibility auth login --name "mbp16-cli" --scope admin --expires 90
+bisibility auth login --name "laptop-cli" --scope admin --expires 90
 ```
 
-For a self-hosted instance, configure both its REST API root and app origin
-before login. See [Use the CLI with this instance](/self-hosting/docker#use-the-cli-with-this-instance).
-
-See [Personal access tokens](/api/personal-access-tokens) for account routes,
-expiry options, project selection, and token revocation.
-
-## Create a project API key
-
-Open the target project, go to **Settings -> API keys**, and select
-**Create key**. Choose the minimum permission level the integration needs and
-store the full `bsb_key_live_` secret when it appears. bisibility stores only a hash
-and cannot show the secret again.
-
-An admin PAT can also create a key for an explicit project. This is useful for
-automated provisioning after a user has created or obtained the initial PAT:
-
-```bash
-curl "$BISIBILITY_BASE_URL/projects/prj_a00000000000000000000000/api-keys" \
-  -X POST \
-  -H "Authorization: Bearer $BISIBILITY_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{ "name": "reporting job", "scope": "read", "expires_in_days": 90 }'
-```
-
-See [API keys](/api/api-keys) for listing, creation, rotation, and revocation.
-
-## OAuth for MCP
-
-An MCP client can use browser sign-in instead of asking you to copy a PAT or
-project API key. It registers a redirect URI through dynamic client
-registration, then uses Authorization Code with PKCE S256. You approve the
-requested access on the consent screen. Delegated access still follows your
-project memberships and the token's permission level.
-
-For Cloud, the authorization server and token issuer is
-`https://eu.bisibility.com`; the MCP resource is
-`https://bisibility.com/api/mcp`. These are intentionally different addresses.
-The token's `aud` must include the MCP resource, not just the sign-in origin.
-The [MCP discovery table](/sdks/mcp#oauth-discovery-and-the-mcp-resource) links
-both metadata documents. A self-hosted client discovers the corresponding
-addresses on its own instance.
-
-MCP access tokens are sent directly to the MCP endpoint. General REST
-automation uses a PAT or project API key. The CLI's browser login exchanges
-its short-lived authorization for a PAT, which is the credential it stores.
-
-MCP access tokens currently expire after one hour. Revoking a refresh token
-prevents further refreshes; an already issued JWT access token remains usable
-until it expires. This differs from revoking a PAT or project API key.
+On a self-hosted instance, point the CLI at your instance first; see [CLI](/cli).
 
 ## Make a request
 
-Set the API root and the credential you chose:
+For examples that use `$BISIBILITY_TOKEN`, export your personal access token:
 
 ```bash
-export BISIBILITY_BASE_URL="https://eu.bisibility.com/api/v1"
 export BISIBILITY_TOKEN="bsb_pat_live_..."
 ```
 
-Then send it as a bearer token:
-
 ```bash
+export BISIBILITY_BASE_URL="https://eu.bisibility.com/api/v1"
+export BISIBILITY_API_KEY="bsb_key_live_..."
+
 curl --fail-with-body "$BISIBILITY_BASE_URL/projects" \
-  -H "Authorization: Bearer $BISIBILITY_TOKEN"
+  -H "Authorization: Bearer $BISIBILITY_API_KEY"
 ```
 
-A successful request returns `200 OK` with a `data` array and
-`meta.next_cursor`. A project API key returns its one project; a PAT returns the
-projects available through the user's memberships. See
-[List projects](/api-reference/projects/list-projects-visible-to-this-api-key) for the complete response shape.
-
-For a self-hosted instance, replace `https://eu.bisibility.com` with the app
-origin.
+Success is `200 OK` with a `data` array. A project API key returns its one
+project. A personal access token returns one page of the projects you belong to.
+To request the next page, see [API quickstart](/api/quickstart#verify).
+On a self-hosted instance, use your own API root.
 
 ## Permission levels
 
-The API uses three cumulative permission levels:
+Both credential types use the same three permission levels. Each level includes
+the permissions of the levels listed above it.
 
 | Level | Allows |
 | - | - |
-| `read` | Read protected resources. |
-| `write` | Everything in `read`, plus supported mutations. |
-| `admin` | Everything in `write`, plus sensitive operations such as credential and team management. |
+| `read` | Read project data. |
+| `write` | Create and update project data, such as keywords, and start rank checks. |
+| `admin` | Manage API keys and the team, delete webhook endpoints, and delete projects. |
 
-Both PATs and project API keys can be issued at any of these levels. Prefer the
-least privileged level that supports the integration.
-
-A PAT's effective project permission is the lower of the token level and the
-user's membership role in that project. For example, an admin PAT cannot exceed
-a viewer membership's read access. Only a project owner can delete that project.
-
-Project API keys act with at most admin-level project permissions; only an
-owner's PAT can delete a project.
+If your personal access token and project role grant different permission
+levels, the lower one applies. The viewer and auditor roles allow `read`,
+the member role allows `write`, and the admin and owner roles allow `admin`.
+Regardless of the token level, only admins and owners can manage provider
+connections and webhook endpoints, delete keywords or alert rules, remove
+competitors, or revoke invites.
+Only the project owner can delete a project, and only with a personal access token.
 
 ## Project selection
 
-A project API key always belongs to one project. `GET /projects` returns only
-that project, and requests cannot use the key to access another project.
+A project API key always works on its own project and cannot reach another.
 
-A PAT follows the user's memberships. Routes containing `{project_id}` select
-the project from the path. For routes without a project id, pass:
+A personal access token (PAT) follows your memberships. Routes with
+`{project_id}` in the path use that project. For other routes, name the project
+in a header:
 
 ```text
 X-Bisibility-Project: prj_a00000000000000000000000
@@ -146,58 +93,48 @@ X-Bisibility-Project: prj_a00000000000000000000000
 
 Selection precedence is: `{project_id}` path parameter, X-Bisibility-Project header, project query parameter, then inference when the PAT owner belongs to exactly one project.
 
-If the user belongs to multiple projects and no selector is present, the API
-returns `400 Bad Request` with `bad_request`.
+If you belong to several projects and send no selector, the request fails with
+`400 bad_request`.
 
-## Declaring the client source
+## OAuth for MCP
 
-API, MCP and SDK requests can declare which client produced them:
+MCP clients can sign you in through the browser instead of asking for a key.
+The client registers itself, you approve access on a consent screen, and the
+token it receives keeps your project roles.
 
-```text
-X-Bisibility-Source: sdk
-```
+- On the hosted Cloud, you sign in at `https://eu.bisibility.com` and the token
+  is issued for the MCP resource `https://bisibility.com/api/mcp`. A self-hosted
+  client discovers both addresses on its own instance. See
+  [OAuth discovery and the MCP resource](/sdks/mcp#oauth-discovery-and-the-mcp-resource).
+- MCP access tokens work only on the MCP endpoint, not on the REST API.
+- They expire after one hour. Revoking the app stops renewal; a token already
+  issued keeps working until it expires.
 
-Allowed values are `sdk`, `cli`, and `mcp`; any other value (or a missing
-header) counts as `api`. The header only refines usage reporting in
-**Settings > Provider usage**. It never changes authentication and never
-changes which budget applies: every bearer-authenticated request counts
-against the API and agents budget. The released SDKs send the header
-automatically.
+## Client source header
+
+SDKs, the CLI, and the MCP server send `X-Bisibility-Source` (`sdk`, `cli`, or
+`mcp`). Any other value counts as `api`. It only labels traffic on the **Usage**
+page; it does not change authentication or which budget applies.
 
 ## Rate limits
 
-Rate-limit headers:
-
-```text
-RateLimit-Limit: 600
-RateLimit-Remaining: 599
-RateLimit-Reset: 60
-X-RateLimit-Limit: 600
-X-RateLimit-Remaining: 599
-X-RateLimit-Reset: 60
-```
-
-Defaults:
-
-| Identity | Default |
+| Credential | Default limit |
 | - | -: |
 | Project API key | 600 requests per minute |
 | Personal access token | 120 requests per minute |
-| Anonymous discovery request | 60 requests per minute |
+| No credential (discovery routes) | 60 requests per minute |
 
-Self-hosters can change these defaults with the
-[API rate-limit environment variables](/self-hosting/configuration#limits-and-networking).
-When a limit is exceeded, the API returns `429 Too Many Requests` and includes
-`Retry-After`.
+Each response carries `RateLimit-Limit`, `RateLimit-Remaining`, and
+`RateLimit-Reset` (also with an `X-` prefix). Over the limit, you get
+`429 rate_limited` with `Retry-After`. Self-hosted instances can change the
+defaults; see [Configuration](/self-hosting/configuration#limits-and-networking).
 
 ## Troubleshoot the first request
 
-| Response | Check | Next step |
+| Response | Cause | Fix |
 | - | - | - |
-| `401 Unauthorized` | The header is missing or malformed, or the credential is invalid, expired, or revoked. | Send exactly one `Authorization: Bearer <token>` header. Create a replacement credential if the current one is expired or revoked; do not retry the rejected secret. |
-| `403 Forbidden` | The credential is valid but its permission level or project scope does not allow the operation. | Use a credential for the target project with the minimum permission level required by that operation. |
-| `429 Too Many Requests` | The credential or anonymous client exceeded its request limit. | Wait for the `Retry-After` interval before retrying. |
+| `401 Unauthorized` | Missing or malformed header, or an expired, revoked, or mistyped credential. | Send exactly one `Authorization: Bearer <token>` header. Replace an expired or revoked credential. |
+| `403 Forbidden` | The credential is valid but its level, your role, or its project does not allow the action. | Use a credential for that project with the level the action needs. |
+| `429 Too Many Requests` | The rate limit was exceeded. | Wait for `Retry-After`, then retry. |
 
-All API failures use `application/problem+json`; read `detail` before changing
-the request. The [API error reference](/api/errors) lists the stable codes and
-retry headers.
+Every failure includes a `detail` message. See [API errors](/api/errors) for all codes.

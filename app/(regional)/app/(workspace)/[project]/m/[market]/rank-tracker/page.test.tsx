@@ -2,6 +2,7 @@ import { KeywordHeaderContextBoundary } from "@/components/keywords/KeywordHeade
 import { RankTrackerFeatureBoundary } from "@/components/rank-tracker/RankTrackerFeatureBoundary";
 import { HEADER_CONTEXT_LABEL } from "@/components/shell/HeaderContextSlot";
 import { shellMessagesElement } from "@/i18n/test-support/render-with-feature-messages";
+import { emptyKeywordFilters } from "@/lib/keywords/keyword-filter-model";
 import { generalPreference } from "@/lib/project-surface-preferences/model";
 import { asMarketRef, asProjectRef, marketPath } from "@/lib/routing/app-path";
 import { permanentRedirect, redirect, setNavigationState } from "@/tests/next-navigation";
@@ -123,10 +124,15 @@ vi.mock("@/lib/project-usage-display/store", async () => {
     })),
   };
 });
-vi.mock("./../../../rank-tracker/rank-tracker-page-data", () => ({
-  loadRankTrackerPageList: mocks.loadRankTrackerPageList,
-  resolveRankTrackerPageQuery: mocks.resolveRankTrackerPageQuery,
-}));
+vi.mock("./../../../rank-tracker/rank-tracker-page-data", async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import("./../../../rank-tracker/rank-tracker-page-data")>();
+  return {
+    ...actual,
+    loadRankTrackerPageList: mocks.loadRankTrackerPageList,
+    resolveRankTrackerPageQuery: mocks.resolveRankTrackerPageQuery,
+  };
+});
 
 import HeaderContextRoute from "@/app/(regional)/app/(workspace)/[project]/@context/m/[market]/[...page]/page";
 import ProjectLayout from "@/app/(regional)/app/(workspace)/[project]/layout";
@@ -140,7 +146,7 @@ const MARKET_LOCATION_KEY = "BE@ar";
 
 function pageQuery(locationId: string | null) {
   return {
-    filters: {},
+    filters: emptyKeywordFilters,
     grouped: false,
     lens: { device: "all" as const, locationId },
     page: 1,

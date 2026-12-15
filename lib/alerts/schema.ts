@@ -1,3 +1,4 @@
+import { normalizeDomain } from "@/lib/domains/normalize";
 import { z } from "zod";
 import {
   AI_SEARCH_METRIC_CHANGE,
@@ -22,6 +23,7 @@ export const ALERT_RULE_RANK_MAX = 100;
 export const ALERT_RULE_RANK_MIN = 1;
 export const ALERT_RULE_TEXT_MAX_LENGTH = 120;
 export const ALERT_RULE_TEXT_MIN_LENGTH = 1;
+export const ANY_TRACKED_COMPETITOR = "*";
 
 export const idSchema = z
   .string()
@@ -95,10 +97,37 @@ const nullableText = z.preprocess(
     .optional(),
 );
 
+const competitorDomainPattern =
+  /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/;
+
+const competitorAlertDomainSchema = z.preprocess(
+  emptyToNull,
+  z
+    .string()
+    .trim()
+    .min(ALERT_RULE_TEXT_MIN_LENGTH, "Enter a competitor domain.")
+    .max(ALERT_RULE_TEXT_MAX_LENGTH)
+    .transform((value, ctx) => {
+      if (value === ANY_TRACKED_COMPETITOR) return ANY_TRACKED_COMPETITOR;
+      const domain = normalizeDomain(value);
+      if (
+        !domain ||
+        !competitorDomainPattern.test(domain) ||
+        domain.length > ALERT_RULE_TEXT_MAX_LENGTH
+      ) {
+        ctx.addIssue({ code: "custom", message: "Enter a competitor domain." });
+        return z.NEVER;
+      }
+      return domain;
+    })
+    .nullable()
+    .optional(),
+);
+
 export const alertRuleFormBaseSchema = z.object({
   channels: z.array(z.enum(alertChannels)).default([]),
   changePct: nullablePercent,
-  competitorDomain: nullableText,
+  competitorDomain: competitorAlertDomainSchema,
   conditionType: z.enum(alertConditionTypes),
   dropPositions: nullableRankNumber,
   enabled: z.coerce.boolean().default(true),

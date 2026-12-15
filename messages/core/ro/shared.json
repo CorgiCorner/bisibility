@@ -2342,6 +2342,21 @@
         "promptSchedules": "Verificări de prompt-uri pe săptămână"
       },
       "previewFailed": "Această schimbare nu a putut fi previzualizată. Încearcă din nou."
+    },
+    "domainContext": {
+      "aria": "Module domeniu",
+      "domainOverview": "Domain Overview",
+      "backlinks": "Backlinks",
+      "competitors": "Competitori",
+      "quickPickAria": "Selector rapid de domeniu",
+      "quickPickLabel": "Comutare rapidă:",
+      "yourSite": "Site-ul tău",
+      "moreCompetitors": "+{count, number} mai mult",
+      "lessCompetitors": "Arată mai puțin",
+      "tracked": "Urmărit",
+      "trackCompetitor": "Urmărește competitorul",
+      "tracking": "Se adaugă...",
+      "trackError": "Nu s-a putut adăuga competitorul. Reîmprospătați și încercați din nou."
     }
   }
 }

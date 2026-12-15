@@ -21,7 +21,9 @@
         "wholeDomain": "hele domenet",
         "change": "Endre",
         "scopeHelp": "Omfanget avgjøres av det du skriver - skriver du inn et underdomene, analyseres bare det underdomenet.",
-        "previousResult": "Resultatene nedenfor gjelder fortsatt {target}."
+        "previousResult": "Resultatene nedenfor gjelder fortsatt {target}.",
+        "changeTarget": "Endre mål",
+        "collapseForm": "Skjul"
       },
       "demo": {
         "title": "Domain Overview",
@@ -196,7 +198,12 @@
           "rate_limited": "Forespørselen ble stoppet av forespørselsgrensen. Prøv igjen om litt.",
           "provider_error": "Leverandøren kunne ikke returnere disse radene.",
           "unexpected": "En uventet feil stoppet innsamlingen."
-        }
+        },
+        "costDetails": "Kostnadsdetaljer",
+        "pageBacklinks": "Tilbakekoblinger",
+        "openPageBacklinks": "Inspiser tilbakekoblinger for {path}",
+        "pagePages": "Pages",
+        "openPageInPages": "Open {path} in Pages"
       }
     }
   }

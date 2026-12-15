@@ -21,7 +21,9 @@
         "wholeDomain": "seluruh domain",
         "change": "Ubah",
         "scopeHelp": "Cakupan dibaca dari apa yang kamu ketik: subdomain hanya menganalisis subdomain tersebut.",
-        "previousResult": "Hasil di bawah masih untuk {target}."
+        "previousResult": "Hasil di bawah masih untuk {target}.",
+        "changeTarget": "Ubah target",
+        "collapseForm": "Sembunyikan"
       },
       "demo": {
         "title": "Domain Overview",
@@ -196,7 +198,12 @@
           "rate_limited": "Permintaan terkena rate limit. Coba lagi beberapa saat lagi.",
           "provider_error": "Provider tidak bisa mengirimkan baris ini.",
           "unexpected": "Kesalahan tak terduga mencegah pengumpulan data."
-        }
+        },
+        "costDetails": "Rincian biaya",
+        "pageBacklinks": "Backlink",
+        "openPageBacklinks": "Periksa backlink untuk {path}",
+        "pagePages": "Pages",
+        "openPageInPages": "Open {path} in Pages"
       }
     }
   }

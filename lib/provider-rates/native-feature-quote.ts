@@ -33,12 +33,19 @@ export function nativeFeatureOptions(
     if (count > 700) throw new Error("Keyword metrics accepts at most 700 keywords");
     task.keywords = Array.from({ length: count }, () => "");
     task.include_clickstream_data = clickstream ?? false;
-  } else if (rate.feature.startsWith("keyword_research_")) {
-    task.limit = count;
+  } else if (
+    rate.feature.startsWith("keyword_research_") ||
+    rate.feature === "competitors_domain"
+  ) {
+    task.limit = Math.min(1_000, count);
     task.include_clickstream_data = clickstream ?? false;
   } else if (rate.feature === "domain_rank_overview") {
     task.limit = 1;
-  } else if (["ranked_keywords", "relevant_pages", "backlinks_rows"].includes(rate.feature)) {
+  } else if (
+    ["ranked_keywords", "relevant_pages", "backlinks_rows", "backlinks_referring_domains"].includes(
+      rate.feature,
+    )
+  ) {
     task.limit = Math.min(1_000, count);
   }
   const matched = nativeProviderCatalog.match("dataforseo", {

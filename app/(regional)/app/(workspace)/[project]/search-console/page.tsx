@@ -1,12 +1,15 @@
 import { FeatureMessagesProvider } from "@/components/i18n/FeatureMessagesProvider";
+import { SearchConsoleNoDataLoading } from "@/components/search-insights/SearchConsoleDestinationSkeletons";
 import { SearchInsightsClicksChartLoading } from "@/components/search-insights/SearchInsightsClicksChart";
 import { SearchInsightsNoPropertyState } from "@/components/search-insights/SearchInsightsEmptyStates";
 import {
+  SearchConsoleTabsLoading,
   SearchInsightsBodyLoading,
   SearchInsightsTrustStripLoading,
 } from "@/components/search-insights/SearchInsightsLoadingSkeletons";
 import { SearchInsightsWorkspace } from "@/components/search-insights/SearchInsightsWorkspace";
 import { searchInsightsCurrentReturnPath } from "@/components/search-insights/search-insights-return-path";
+import { searchInsightsBodySkeletonLayout } from "@/components/search-insights/search-insights-skeleton-layout";
 import { PageContent } from "@/components/shell/PageContent";
 import { loadCoreMessages } from "@/i18n/catalog-loader.server";
 import { resolveRegionalDocumentLocale } from "@/i18n/document-locale.server";
@@ -62,31 +65,15 @@ import {
   SearchInsightsTrustStripSection,
 } from "./SearchInsightsSections";
 
-type SearchParamValue = string | string[] | undefined;
-
-type SearchInsightsPageProps = {
-  params: Promise<{ project: string }>;
-  searchParams: Promise<{
-    tab?: SearchParamValue;
-    comparison?: SearchParamValue;
-    google?: SearchParamValue;
-    conv?: SearchParamValue;
-    period?: SearchParamValue;
-    property?: SearchParamValue;
-    provider?: SearchParamValue;
-    reason?: SearchParamValue;
-    surface?: SearchParamValue;
-  }>;
-};
-
-function first(value: SearchParamValue) {
-  return Array.isArray(value) ? value[0] : value;
-}
+const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
 export default async function SearchInsightsPage({
   params,
   searchParams,
-}: Readonly<SearchInsightsPageProps>) {
+}: Readonly<{
+  params: Promise<{ project: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}>) {
   const [{ project }, query, runtime] = await Promise.all([
     params,
     searchParams,
@@ -99,13 +86,13 @@ export default async function SearchInsightsPage({
   ]);
   const t = createIntlTranslator(runtime.locale, messages, { timeZone: runtime.timeZone });
   const loadingLabel = t("projectSearchInsights.copy.searchInsightsDataLoading");
+  const tab = searchConsoleTab(query.tab);
   const { publicId } = await resolveProjectAccess(project);
   const navigation = (
-    <Suspense fallback={null}>
+    <Suspense fallback={<SearchConsoleTabsLoading activeTab={tab} standalone />}>
       <SearchConsoleNavigation projectId={publicId} query={query} />
     </Suspense>
   );
-  const tab = searchConsoleTab(query.tab);
   const tabViewProps = { loadingLabel, messages, navigation, projectId: publicId, runtime };
   if (tab === "ai-search")
     return <AiSearchView {...tabViewProps} addKeywordsAction={addKeywordsMatrix} query={query} />;
@@ -168,6 +155,17 @@ export default async function SearchInsightsPage({
   const context = await phases.measure("context", () =>
     getSearchInsightsContext(publicId, { ...selection, scope }),
   );
+  const bodySkeleton = searchInsightsBodySkeletonLayout({
+    currentClicks: context.currentClicks,
+    firstViewReady: context.importState?.facts?.readyThrough.d1.current === true,
+    ga4Oauth: oauth.provider === "ga4" ? oauth : undefined,
+    lens: first(query.lens),
+    organicSessions: context.organicSessions,
+    periodId: context.period.id,
+    property: scope.property,
+    queryCount: context.counts.queries,
+    window: context.window,
+  });
   const drawers =
     connected && scope.property
       ? {
@@ -190,6 +188,13 @@ export default async function SearchInsightsPage({
   // and the no-data state only without a window. Neither renders for a project with no property,
   // so the promise needs the same handled mark as the two above.
   void status.catch(() => undefined);
+  const importActions = {
+    pauseAction: pauseSearchInsightsImport,
+    projectId: publicId,
+    resumeAction: resumeSearchInsightsImport,
+    retryAction: retrySearchInsightsImport,
+    status,
+  };
 
   // The prefix ends here: everything below streams. Reporting at this point is what makes the
   // number comparable to the 400 ms the shell, the context bar and the skeletons have to meet.
@@ -223,12 +228,8 @@ export default async function SearchInsightsPage({
                 <SearchInsightsTrustStripSection
                   canManageProviders={canManageProviders}
                   importState={context.importState}
-                  pauseAction={pauseSearchInsightsImport}
-                  resumeAction={resumeSearchInsightsImport}
-                  retryAction={retrySearchInsightsImport}
-                  projectId={publicId}
-                  status={status}
                   view={view}
+                  {...importActions}
                 />
               </Suspense>
             ) : null
@@ -237,7 +238,14 @@ export default async function SearchInsightsPage({
           {view && signals && context.window && scope.property ? (
             <Suspense
               key={viewKey}
-              fallback={<SearchInsightsBodyLoading ariaLabel={loadingLabel} />}
+              fallback={
+                <SearchInsightsBodyLoading
+                  ariaLabel={loadingLabel}
+                  projectId={publicId}
+                  showClicksChart={Boolean(clicksChart)}
+                  {...bodySkeleton}
+                />
+              }
             >
               <SearchInsightsBodySection
                 cancelAction={cancelGooglePropertySelection}
@@ -268,15 +276,11 @@ export default async function SearchInsightsPage({
           {view && !context.window ? (
             <Suspense
               key={viewKey}
-              fallback={<SearchInsightsBodyLoading ariaLabel={loadingLabel} />}
+              fallback={<SearchConsoleNoDataLoading ariaLabel={loadingLabel} />}
             >
               <SearchInsightsNoDataSection
                 canManageProviders={canManageProviders}
-                pauseAction={pauseSearchInsightsImport}
-                projectId={publicId}
-                resumeAction={resumeSearchInsightsImport}
-                retryAction={retrySearchInsightsImport}
-                status={status}
+                {...importActions}
               />
             </Suspense>
           ) : null}

@@ -1,7 +1,9 @@
+import { FeatureMessagesProvider } from "@/components/i18n/FeatureMessagesProvider";
 import {
   NotificationsLoading,
   NotificationsRouteLoading,
 } from "@/components/settings/notifications/NotificationsLoading";
+import sharedEn from "@/messages/core/en/shared.json";
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
@@ -17,7 +19,11 @@ describe("NotificationsLoading", () => {
   });
 
   it("uses the notifications route boundary", () => {
-    const { container } = render(<NotificationsRouteLoading />);
+    const { container } = render(
+      <FeatureMessagesProvider locale="en" messages={sharedEn} timeZone="UTC">
+        <NotificationsRouteLoading />
+      </FeatureMessagesProvider>,
+    );
 
     expect(
       container.querySelector('[data-settings-loading-boundary="notifications"]'),

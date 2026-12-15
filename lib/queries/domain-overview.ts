@@ -1,6 +1,7 @@
 import { moduleSupport } from "@/lib/providers/module-support";
 import "server-only";
 
+import { canProjectAction } from "@/lib/auth/capabilities";
 import { prisma } from "@/lib/db/prisma";
 import { domainOverviewCacheTtlSeconds } from "@/lib/domain-overview/cache-policy";
 import { recentDomainOverviewTargets } from "@/lib/domain-overview/recent";
@@ -8,6 +9,7 @@ import {
   domainOverviewCatalogScopes,
   domainOverviewTrackedScopes,
 } from "@/lib/domain-overview/scope-options";
+import { normalizeDomain } from "@/lib/domains/normalize";
 import { withProjectCachePolicy } from "@/lib/provider-lookups/project-cache-policy";
 import { serpProviderCapabilities } from "@/lib/providers/registry";
 import { researchScopeForLocation, researchScopeKey } from "@/lib/research/scope";
@@ -41,7 +43,8 @@ function scopeForLocation(location: {
 }
 
 export async function getDomainOverviewPageContext(projectId: string) {
-  const { project } = await requireReadableProject(projectId);
+  const { actor, project } = await requireReadableProject(projectId);
+  const role = actor.memberships?.find((m) => m.projectId === project.id)?.role;
   const [details, fallbackLocation, recentTargets, costContext] = await Promise.all([
     prisma.project.findUnique({
       select: {
@@ -88,7 +91,12 @@ export async function getDomainOverviewPageContext(projectId: string) {
     catalogScopes: domainOverviewCatalogScopes().filter(
       (scope) => !trackedKeys.has(researchScopeKey(scope)),
     ),
-    competitorDomains: details.competitors.map((competitor) => competitor.domain),
+    canTrackCompetitor: Boolean(role && canProjectAction(role, "create", "competitor")),
+    competitorDomains: [
+      ...new Set(
+        details.competitors.flatMap((competitor) => normalizeDomain(competitor.domain) ?? []),
+      ),
+    ],
     costContext,
     defaultScope: location ? scopeForLocation(location) : null,
     defaultTarget: trackedProjectDomain(project.domain) ?? "",

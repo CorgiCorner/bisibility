@@ -5,6 +5,7 @@
 
 import { ResearchIdleLoading } from "@/components/research/ResearchIdleLoading";
 import { PageContent } from "@/components/shell/PageContent";
+import { LoadingStatus } from "@/components/ui/LoadingStatus";
 import { pricingTriggerClassName } from "@/components/ui/PricingPopover";
 import { cn } from "@/lib/ui/cn";
 import { LinkIcon } from "@phosphor-icons/react/dist/csr/Link";
@@ -12,7 +13,12 @@ import { useTranslations } from "next-intl";
 import type { ComponentPropsWithoutRef } from "react";
 
 function Bar({ className, ...props }: Readonly<ComponentPropsWithoutRef<"div">>) {
-  return <div className={cn("animate-pulse rounded-control bg-bg-sunken", className)} {...props} />;
+  return (
+    <div
+      className={cn("motion-safe:animate-pulse rounded-control bg-bg-sunken", className)}
+      {...props}
+    />
+  );
 }
 
 const summaryKeys = ["authority", "backlinks", "domains", "spam"] as const;
@@ -28,7 +34,9 @@ function AnalyzeCardLoading() {
     >
       <div className="grid gap-3">
         <div className="flex flex-col gap-3 md:flex-row md:items-start">
-          <Bar className="min-h-10 max-sm:min-h-11 flex-1 rounded-control border border-border md:min-w-[240px]" />
+          <div className="flex min-h-10 max-sm:min-h-11 flex-1 items-center rounded-control border border-border bg-bg-elev px-3 md:min-w-[240px]">
+            <Bar className="h-3.5 w-44" />
+          </div>
           <Bar className="h-10 max-sm:h-11 md:w-[196px]" />
           <Bar className="min-h-10 max-sm:min-h-11 lg:w-36" />
         </div>
@@ -98,31 +106,43 @@ function ResultsTableLoading() {
 export function BacklinksResultsLoading() {
   const t = useTranslations("projectBacklinks.workspace.snapshot");
   return (
-    <div aria-label={t("loadingAria")} className="grid min-w-0 gap-4">
-      <div className="flex flex-wrap items-center gap-2.5">
-        <Bar className="h-7 w-[142px] rounded-full" />
-        <Bar className="h-3 w-[268px]" />
-        <Bar className="h-6 w-[148px] rounded-full" />
-      </div>
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        {summaryKeys.map((key) => (
-          <div className="rounded-card border border-border bg-bg-elev p-4" key={key}>
-            <Bar className="h-2.5 w-20" />
-            <Bar className="mt-3 h-6 w-16" />
+    <div className="min-w-0">
+      <LoadingStatus text={t("loadingAria")} />
+      <section aria-busy="true" aria-label={t("loadingAria")} className="grid min-w-0 gap-4">
+        <div aria-hidden="true" className="grid min-w-0 gap-4" inert>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Bar className="h-7 w-[142px] rounded-full" />
+            <Bar className="h-3 w-[268px]" />
+            <Bar className="h-6 w-[148px] rounded-full" />
           </div>
-        ))}
-      </div>
-      <ResultsTableLoading />
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            {summaryKeys.map((key) => (
+              <div className="rounded-card border border-border bg-bg-elev p-4" key={key}>
+                <Bar className="h-2.5 w-20" />
+                <Bar className="mt-3 h-6 w-16" />
+              </div>
+            ))}
+          </div>
+          <ResultsTableLoading />
+        </div>
+      </section>
     </div>
   );
 }
 
 export function BacklinksPageLoading() {
   return (
-    <PageContent aria-hidden>
-      <section className="grid min-w-0 gap-4" data-testid="backlinks-workspace-loading">
-        <AnalyzeCardLoading />
-        <IdleStateLoading />
+    <PageContent>
+      <LoadingStatus />
+      <section
+        className="grid min-w-0 gap-4"
+        data-testid="backlinks-workspace-loading"
+        aria-busy="true"
+      >
+        <div aria-hidden="true" className="grid min-w-0 gap-4" inert>
+          <AnalyzeCardLoading />
+          <IdleStateLoading />
+        </div>
       </section>
     </PageContent>
   );

@@ -12,6 +12,7 @@ import {
   parseBacklinkSummary,
   parseDomainOverviewSummary,
   parseSiteAuditSummary,
+  pickProjectDomainSnapshot,
   summarizeGscRows,
   summarizeTrackedKeywords,
   type TrackedKeywordsBucketSummary,
@@ -93,7 +94,6 @@ async function hydrateProjectsOverview(
     audits,
     { daily: gscDaily, connected: gscSet },
     ownConns,
-    metricPoints,
     paidOwnerIds,
   ] = await Promise.all([
     prisma.projectDomainVerification.findMany({
@@ -121,12 +121,25 @@ async function hydrateProjectsOverview(
     prisma.domainOverviewSnapshot.findMany({
       where: { projectId: { in: projectIds } },
       orderBy: { fetchedAt: "desc" },
-      select: { projectId: true, overview: true, previousOverview: true, history: true },
+      select: {
+        projectId: true,
+        target: true,
+        scope: true,
+        overview: true,
+        previousOverview: true,
+        history: true,
+      },
     }),
     prisma.backlinkSnapshot.findMany({
       where: { projectId: { in: projectIds } },
       orderBy: { fetchedAt: "desc" },
-      select: { projectId: true, summary: true, history: true },
+      select: {
+        projectId: true,
+        target: true,
+        targetScope: true,
+        summary: true,
+        history: true,
+      },
     }),
     prisma.domainRatingCheck.findMany({
       where: { projectId: { in: projectIds }, rating: { not: null } },
@@ -148,19 +161,6 @@ async function hydrateProjectsOverview(
       },
       select: { projectId: true },
     }),
-    prisma.projectOverviewMetricPoint?.findMany
-      ? prisma.projectOverviewMetricPoint.findMany({
-          where: { projectId: { in: projectIds } },
-          orderBy: { capturedAt: "asc" },
-          select: {
-            projectId: true,
-            source: true,
-            organicTraffic: true,
-            organicKeywords: true,
-            referringDomains: true,
-          },
-        })
-      : Promise.resolve([]),
     isCloud
       ? resolveOwnersPaidCoverage(
           projects.map((p) => p.ownerId),
@@ -187,18 +187,20 @@ async function hydrateProjectsOverview(
       .slice(0, 12)
       .reverse()
       .map((d) => Math.round(d.rating ?? 0));
-    const projectPoints = metricPoints.filter((m) => m.projectId === pid);
-    const backlinkSeries = projectPoints
-      .filter((m) => m.source === "backlinks" && typeof m.referringDomains === "number")
-      .map((m) => m.referringDomains as number);
-    const backlinkSummary = parseBacklinkSummary(
-      backlinks.find((b) => b.projectId === pid),
-      backlinkSeries,
+    const projectBacklink = pickProjectDomainSnapshot(
+      backlinks,
+      pid,
+      ws.domain,
+      (b) => b.targetScope,
     );
-    const domainOverview = parseDomainOverviewSummary(
-      overviews.find((o) => o.projectId === pid),
-      projectPoints.filter((m) => m.source === "domain_overview"),
+    const backlinkSummary = parseBacklinkSummary(projectBacklink);
+    const projectDomainOverview = pickProjectDomainSnapshot(
+      overviews,
+      pid,
+      ws.domain,
+      (o) => o.scope,
     );
+    const domainOverview = parseDomainOverviewSummary(projectDomainOverview);
     const gsc = summarizeGscRows(
       gscDaily.filter((g) => g.projectId === pid),
       gscSet.has(pid),

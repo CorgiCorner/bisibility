@@ -126,7 +126,8 @@
         "rule": "Kural",
         "project": "Proje",
         "condition": "Koşul"
-      }
+      },
+      "anyTrackedCompetitor": "İzlenen herhangi bir rakip"
     },
     "delivery": {
       "deadLetter": "Başarısız / teslim edilemedi",
@@ -175,7 +176,8 @@
       "statusLearning": "Öğreniyor",
       "statusSetup": "Kurulum gerekli",
       "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · Tıklamalar metriği düştü · {percent, number}%} rise {AI Search · Tıklamalar metriği yükseldi · {percent, number}%} other {AI Search metriğinde değişim · {percent, number}%}}} impressions {{direction, select, drop {AI Search · Gösterimler metriği düştü · {percent, number}%} rise {AI Search · Gösterimler metriği yükseldi · {percent, number}%} other {AI Search metriğinde değişim · {percent, number}%}}} ctr {{direction, select, drop {AI Search · CTR metriği düştü · {percent, number}%} rise {AI Search · CTR metriği yükseldi · {percent, number}%} other {AI Search metriğinde değişim · {percent, number}%}}} other {AI Search metriğinde değişim · {percent, number}%}}",
-      "aiSearchPeriod": "{days, number} gün"
+      "aiSearchPeriod": "{days, number} gün",
+      "anyTrackedCompetitor": "İzlenen herhangi bir rakip"
     },
     "drawer": {
       "savePaused": "Duraklatılmış olarak kaydet",
@@ -296,7 +298,13 @@
         "target": "En az bir hedef seçin.",
         "thresholdPosition": "Bir eşik konumu seçin.",
         "topN": "Top N sınırını seçin."
-      }
+      },
+      "anyTrackedCompetitor": "İzlenen herhangi bir rakip",
+      "chooseCompetitor": "Bir rakip seçin",
+      "customCompetitorDomain": "Özel alan adı...",
+      "customCompetitorLabel": "Özel rakip alan adı",
+      "useAnyTrackedCompetitor": "Veya izlenen herhangi bir rakibi takip et",
+      "customCompetitorPlaceholder": "competitor.com"
     },
     "webhook": {
       "description": "Olaylar: alert.fired, alert.digest ve alert.daily_cap_reached. Bu projedeki her etkin uç nokta, webhook kanalındaki her uyarıyı alır. HMAC gizli anahtarı saklanırken şifrelenir, yalnızca yazılabilir ve geri okunamaz.",

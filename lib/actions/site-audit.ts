@@ -34,12 +34,19 @@ import { getActionActor, parseActionInput, requireProjectScope } from "./_shared
 const historySchema = z.object({ projectId: z.string().min(1).max(120) });
 const readSchema = historySchema.extend({ reportId: z.string().min(1).max(120) });
 const pagesSchema = readSchema.extend(siteAuditPagesQuery.shape).strict();
-const pageSliceSchema = readSchema.extend({ after: z.number().int().min(0).max(100_000) }).strict();
+const pageSliceSchema = readSchema
+  .extend({
+    after: z.number().int().min(0).max(100_000),
+    onlyWithIssues: z.boolean().optional(),
+    urlQuery: z.string().trim().max(400).optional(),
+  })
+  .strict();
 const evidenceSchema = readSchema.extend({ expectedAt: z.iso.datetime() }).strict();
 const issuePagesSchema = evidenceSchema
   .extend({
     issue: siteAuditRule,
     after: z.number().int().min(0).max(100_000),
+    urlQuery: z.string().trim().max(400).optional(),
   })
   .strict();
 const recheckSchema = historySchema.extend(siteAuditRecheckInput.shape).strict();
@@ -128,7 +135,7 @@ export async function readSiteAuditIssueOverviewAction(input: unknown) {
   return readSiteAuditIssueOverview(project.id, reportId, expectedAt);
 }
 export async function listSiteAuditIssuePagesAction(input: unknown) {
-  const { projectId, reportId, expectedAt, issue, after } = parseActionInput(
+  const { projectId, reportId, expectedAt, issue, after, urlQuery } = parseActionInput(
     issuePagesSchema,
     input,
   );
@@ -140,6 +147,7 @@ export async function listSiteAuditIssuePagesAction(input: unknown) {
     expectedAt,
     issue,
     after,
+    ...(urlQuery ? { urlQuery } : {}),
   });
 }
 export async function readSiteAuditRecheckAction(input: unknown) {
@@ -186,8 +194,14 @@ export async function listSiteAuditPagesAction(input: unknown) {
 }
 
 export async function listSiteAuditPageSliceAction(input: unknown) {
-  const { projectId, reportId, after } = parseActionInput(pageSliceSchema, input);
+  const { projectId, reportId, after, onlyWithIssues, urlQuery } = parseActionInput(
+    pageSliceSchema,
+    input,
+  );
   const actor = await getActionActor();
   const project = await requireProjectScope(actor, "read", projectId, { type: "project" });
-  return listSiteAuditRunPageSlice(project.id, reportId, after);
+  return listSiteAuditRunPageSlice(project.id, reportId, after, {
+    ...(onlyWithIssues ? { onlyWithIssues } : {}),
+    ...(urlQuery ? { urlQuery } : {}),
+  });
 }

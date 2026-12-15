@@ -5,6 +5,8 @@ import type {
   BacklinkRowsResult,
   BacklinkSummary,
   BacklinkSummaryResult,
+  ReferringDomainRow,
+  ReferringDomainsResult,
 } from "@/lib/providers/types";
 import { dataForSeoTaskFailureMessage } from "./dataforseo-client";
 import {
@@ -192,6 +194,38 @@ export function dataForSeoBacklinksRows(data: unknown): BacklinkRowsResult {
   return {
     costCents: responseCostCents(data),
     rows: status === "empty" || !Array.isArray(items) ? [] : items.map(backlinkRow),
+    totalCount: status === "empty" ? 0 : number(page.total_count),
+  };
+}
+
+function referringDomainRow(raw: unknown): ReferringDomainRow {
+  const item = record(raw);
+  const backlinks = number(item.backlinks);
+  const attrs = record(item.referring_links_attributes);
+  const nofollowCount = number(attrs.nofollow);
+  const dofollowBacklinks =
+    typeof item.dofollow === "number" && Number.isFinite(item.dofollow)
+      ? item.dofollow
+      : Math.max(0, backlinks - nofollowCount);
+  return {
+    backlinks,
+    dofollowBacklinks,
+    domain: string(item.domain),
+    firstSeen: nullableString(item.first_seen),
+    lostAt: nullableString(item.lost_date),
+    rank: number(item.rank),
+    referringPages: number(item.referring_pages),
+    spamScore: coalescedNumber(item, "backlinks_spam_score", "backlink_spam_score"),
+  };
+}
+
+export function dataForSeoReferringDomains(data: unknown): ReferringDomainsResult {
+  const status = assertSuccess(data);
+  const page = result(data);
+  const items = page.items;
+  return {
+    costCents: responseCostCents(data),
+    rows: status === "empty" || !Array.isArray(items) ? [] : items.map(referringDomainRow),
     totalCount: status === "empty" ? 0 : number(page.total_count),
   };
 }

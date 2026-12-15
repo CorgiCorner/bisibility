@@ -2,6 +2,7 @@ import { z } from "zod";
 import { competitorPositionBuckets, emptyCompetitorFilter } from "./competitor-market-model";
 import { COMPETITOR_ENGINE, competitorScopeHref } from "./scope-model";
 import type { CompetitorFilter } from "./types";
+import type { CompetitorWorkspaceTab } from "./workspace-navigation";
 
 const positionValues = competitorPositionBuckets.map((bucket) => bucket.id) as [
   CompetitorFilter["position"],
@@ -39,6 +40,7 @@ export function competitorSavedViewHref(
   projectRef: string,
   viewId: string,
   config: CompetitorSavedViewConfig,
+  tab?: CompetitorWorkspaceTab | null,
 ) {
-  return competitorScopeHref(projectRef, config.scope, viewId);
+  return competitorScopeHref(projectRef, config.scope, viewId, tab);
 }

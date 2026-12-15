@@ -1,36 +1,47 @@
 ---
 title: "API keys"
-description: "Choose a PAT or project route, set scope and expiry, and store the raw token once."
+description: "Create, list, and revoke project API keys over the REST API."
 ---
 
-API-key routes require an admin-capable credential. Exact request and response
-schemas live in the **API Reference** tab.
+A project API key gives a service access to one project. To create one in the
+app or to compare it with a personal access token, see
+[Authentication](/authentication). Every route here needs the `admin` scope.
 
-A personal access token can manage keys for an explicit project through
-`POST /projects/{project_id}/api-keys`. Its effective permission for that
-project must be `admin`. The top-level `/api-keys` aliases remain useful for
-project keys and for a PAT when project selection is unambiguous.
+## Create a key
 
-## Token lifecycle
+With a personal access token, name the project in the path:
 
-The raw token is returned only in the create response. This applies to both
-`createApiKey` and `createProjectApiKey`. Store `token` immediately. It is not
-returned again. List and revoke responses expose `prefix` and `masked_value`,
-never the raw secret.
+```bash
+curl "$BISIBILITY_BASE_URL/projects/prj_a00000000000000000000000/api-keys" \
+  -X POST \
+  -H "Authorization: Bearer $BISIBILITY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{ "name": "reporting job", "scope": "read", "expires_in_days": 90 }'
+```
 
-`scope` accepts `read`, `write`, or `admin`; omitting it defaults to `admin`
-for backward compatibility. `expires_in_days` accepts `30`, `90`, `365`, or
-`null` for no expiry. A key with no expiry, or with `admin` scope, can do
-everything that scope allows until revoked. An agent can create one if you
-allowed that app to create API tokens and the credential it uses can manage
-API keys. The key's expiry is separate from the token that created it. See
+Use `POST /projects/{project_id}/api-keys` for automated provisioning, such as
+a CI job that creates its own key. The short `POST /api-keys` route works with a
+project API key, or with a personal access token when the project is clear from
+[project selection](/authentication#project-selection).
+
+| Field | Values |
+| - | - |
+| `name` | 1 to 80 characters. |
+| `scope` | `read`, `write`, or `admin`. Defaults to `admin`, so set it explicitly. |
+| `expires_in_days` | `30`, `90`, `365`, or `null` for no expiration. |
+
+Only the create response includes `token` and `masked_value`. Store the full
+secret from `token` now. List responses identify the key by its `prefix`.
+
+A key with no expiration date or the `admin` permission level keeps working
+until you revoke it. An AI agent can create keys only if you grant its connected
+app permission to create credentials. See
 [Agent permissions](/agents/permissions).
 
-`revokeApiKey` requires the complete typed `key_` public ID. The response is the
-revoked API-key resource with `revoked_at` set.
+## Revoke a key
 
-For CI automation with a PAT, create the project key through
-`POST /projects/{project_id}/api-keys` instead of inferring the project.
+Send `DELETE /api-keys/{key_id}` with the full `key_...` ID. The response is the
+key with `revoked_at` set.
 
 ## Related operations
 
@@ -39,5 +50,3 @@ For CI automation with a PAT, create the project key through
 - [`DELETE /api-keys/{key_id}`](/api-reference/api-keys/revoke-an-api-key) (`revokeApiKey`)
 - [`GET /projects/{project_id}/api-keys`](/api-reference/api-keys/list-project-api-keys) (`listProjectApiKeys`)
 - [`POST /projects/{project_id}/api-keys`](/api-reference/api-keys/create-a-project-api-key) (`createProjectApiKey`)
-
-Exact request and response schemas live in the generated API Reference.

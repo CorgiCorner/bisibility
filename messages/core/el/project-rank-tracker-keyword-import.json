@@ -393,7 +393,10 @@
             "bestRetainedShort": "Καλύτερη διατηρημένη θέση #{position}",
             "retainedUrlShort": "Τελευταίο γνωστό",
             "freshnessUnknownHelp": "Δεν μπορούμε να επιβεβαιώσουμε πόσο πρόσφατο είναι αυτό το αποτέλεσμα."
-          }
+          },
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "runChecks": {
           "top": "Top {depth, number}",
@@ -715,7 +718,10 @@
           "aiOverviewShown": "Αποθηκευμένο AI Overview",
           "aiOverviewShownDescription": "Ο τελευταίος ολοκληρωμένος έλεγχος αποθήκευσε αποτέλεσμα AI Overview.",
           "volumeMinimumAria": "Ελάχιστος μηνιαίος όγκος αναζητήσεων",
-          "volumeMaximumAria": "Μέγιστος μηνιαίος όγκος αναζητήσεων"
+          "volumeMaximumAria": "Μέγιστος μηνιαίος όγκος αναζητήσεων",
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "savedViews": {
           "allKeywords": "Όλες οι λέξεις-κλειδιά",

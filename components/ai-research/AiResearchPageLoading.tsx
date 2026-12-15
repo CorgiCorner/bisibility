@@ -1,11 +1,10 @@
 "use client";
 
 import { PageContent } from "@/components/shell/PageContent";
-import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { Checkbox } from "@/components/ui/Checkbox";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { Input } from "@/components/ui/Input";
+import { SkeletonBar } from "@/components/ui/LoadingSkeleton";
+import { LoadingStatus } from "@/components/ui/LoadingStatus";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
@@ -15,31 +14,17 @@ function Field({
   wide = false,
   multiline = false,
   hint,
-  textInput = false,
 }: Readonly<{
   label: string;
   children?: ReactNode;
   wide?: boolean;
   multiline?: boolean;
   hint?: string;
-  textInput?: boolean;
 }>) {
   return (
     <div className={`grid gap-2 text-ui-body ${wide ? "sm:col-span-2" : ""}`}>
       <span>{label}</span>
-      {children ??
-        (textInput ? (
-          <Input
-            disabled
-            tabIndex={-1}
-            aria-hidden
-            className="bg-bg-sunken motion-safe:animate-pulse"
-          />
-        ) : (
-          <div
-            className={`${multiline ? "min-h-[122px]" : "h-10"} w-full rounded-control border border-border bg-bg-sunken motion-safe:animate-pulse`}
-          />
-        ))}
+      {children ?? <SkeletonBar className={`${multiline ? "min-h-[122px]" : "h-10"} w-full`} />}
       {hint && <span className="text-ui-caption text-fg-muted">{hint}</span>}
     </div>
   );
@@ -48,47 +33,46 @@ function Field({
 export function AiResearchPageLoading() {
   const t = useTranslations("projectAiResearch");
   return (
-    <PageContent variant="section" aria-busy="true">
-      <div aria-hidden className="grid min-w-0 gap-5">
-        <p className="m-0 max-w-3xl text-ui-body leading-relaxed text-fg-muted">
-          {t("promptDescription")}
-        </p>
-        <Card>
-          <div className="grid gap-4">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Field label={t("brand")} textInput />
-              <Field label={t("domain")} textInput />
-              <Field label={t("aiEngines")} wide />
-              <Field label={t("prompt")} wide multiline />
-              <Field label={t("responseLanguage")} hint={t("responseLanguageHint")} />
-              <Checkbox
-                disabled
-                tabIndex={-1}
-                containerClassName="sm:col-span-2"
-                label={t("webSearch")}
-                description={<span>{t("engineWebSearchHint")}</span>}
-              />
-              <div className="text-ui-body sm:col-span-2">{t("advanced")}</div>
+    <PageContent variant="section">
+      <LoadingStatus />
+      <div aria-busy="true" className="min-w-0">
+        <div aria-hidden="true" className="grid min-w-0 gap-5">
+          <p className="m-0 max-w-3xl text-ui-body leading-relaxed text-fg-muted">
+            {t("promptDescription")}
+          </p>
+          <Card>
+            <div className="grid gap-4">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Field label={t("brand")} />
+                <Field label={t("domain")} />
+                <Field label={t("aiEngines")} wide />
+                <Field label={t("prompt")} wide multiline />
+                <Field label={t("responseLanguage")} hint={t("responseLanguageHint")} />
+                <div className="flex items-start gap-2.5 sm:col-span-2">
+                  <SkeletonBar className="mt-0.5 size-4 shrink-0" />
+                  <div className="grid gap-1">
+                    <span className="text-ui-body">{t("webSearch")}</span>
+                    <span className="text-ui-caption text-fg-muted">
+                      {t("engineWebSearchHint")}
+                    </span>
+                  </div>
+                </div>
+                <div className="text-ui-body sm:col-span-2">{t("advanced")}</div>
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <SkeletonBar className="h-10 w-32" />
+                <SkeletonBar className="h-10 w-36" />
+                <span className="text-ui-caption text-fg-muted">{t("cacheHint")}</span>
+              </div>
+              <p className="m-0 text-ui-caption text-fg-muted">{t("estimateRequired")}</p>
             </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <Button size="input" disabled tabIndex={-1} variant="secondary">
-                {t("estimateCost")}
-              </Button>
-              <Button size="input" disabled tabIndex={-1}>
-                {t("runAnalysis")}
-              </Button>
-              <span className="text-ui-caption text-fg-muted">{t("cacheHint")}</span>
-            </div>
-            <p className="m-0 text-ui-caption text-fg-muted">{t("estimateRequired")}</p>
-          </div>
-        </Card>
-        <div className="opacity-40 motion-safe:animate-pulse">
+          </Card>
           <EmptyState title={t("promptEmpty")} description={t("emptyDescription")} />
+          <Card>
+            <h2 className="text-ui-body font-semibold">{t("recentReports")}</h2>
+            <SkeletonBar className="mt-2 h-[1lh] w-56 text-ui-body" />
+          </Card>
         </div>
-        <Card>
-          <h2 className="text-ui-body font-semibold">{t("recentReports")}</h2>
-          <div className="mt-2 h-[1lh] text-ui-body w-56 max-w-full rounded-control bg-bg-sunken motion-safe:animate-pulse" />
-        </Card>
       </div>
     </PageContent>
   );

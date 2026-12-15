@@ -124,12 +124,7 @@ export function OssRecovery({
         (category === "closed_unknown" && row.closedUnknown)),
   );
   return (
-    <section
-      data-testid="oss-tasks"
-      className="grid min-w-0 gap-5"
-      aria-label={p("console")}
-      aria-busy={busy}
-    >
+    <section data-testid="oss-tasks" className="grid min-w-0 gap-5" aria-label={p("console")}>
       {busy && <p role="status">{p("loadingCases")}</p>}
       <div className="flex flex-wrap justify-between gap-3">
         <div>
@@ -221,7 +216,7 @@ export function OssRecovery({
           )}
         </div>
       )}
-      <div className="min-w-0 [&_.text-warning]:text-fg-muted">
+      <div aria-busy={busy || undefined} className="min-w-0 [&_.text-warning]:text-fg-muted">
         <RecoveryTable
           rows={rows}
           showAccounting={false}

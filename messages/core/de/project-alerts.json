@@ -126,7 +126,8 @@
         "rule": "Regel",
         "project": "Projekt",
         "condition": "Bedingung"
-      }
+      },
+      "anyTrackedCompetitor": "Jeder verfolgte Wettbewerber"
     },
     "delivery": {
       "deadLetter": "Fehlgeschlagen / unzustellbar",
@@ -175,7 +176,8 @@
       "statusLearning": "Lernphase",
       "statusSetup": "Einrichtung nötig",
       "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · Rückgang bei Klicks · {percent, number}%} rise {AI Search · Anstieg bei Klicks · {percent, number}%} other {Änderung einer AI Search-Kennzahl · {percent, number}%}}} impressions {{direction, select, drop {AI Search · Rückgang bei Impressionen · {percent, number}%} rise {AI Search · Anstieg bei Impressionen · {percent, number}%} other {Änderung einer AI Search-Kennzahl · {percent, number}%}}} ctr {{direction, select, drop {AI Search · Rückgang bei CTR · {percent, number}%} rise {AI Search · Anstieg bei CTR · {percent, number}%} other {Änderung einer AI Search-Kennzahl · {percent, number}%}}} other {Änderung einer AI Search-Kennzahl · {percent, number}%}}",
-      "aiSearchPeriod": "{days, number} Tage"
+      "aiSearchPeriod": "{days, number} Tage",
+      "anyTrackedCompetitor": "Jeder verfolgte Wettbewerber"
     },
     "drawer": {
       "savePaused": "Pausiert speichern",
@@ -296,7 +298,13 @@
         "target": "Wähle mindestens ein Ziel aus.",
         "thresholdPosition": "Wähle eine Schwellenposition.",
         "topN": "Wähle die Top-N-Grenze."
-      }
+      },
+      "anyTrackedCompetitor": "Jeder verfolgte Wettbewerber",
+      "chooseCompetitor": "Wettbewerber auswählen",
+      "customCompetitorDomain": "Eigene Domain...",
+      "customCompetitorLabel": "Benutzerdefinierte Wettbewerber-Domain",
+      "useAnyTrackedCompetitor": "Oder jeden verfolgten Wettbewerber überwachen",
+      "customCompetitorPlaceholder": "competitor.com"
     },
     "webhook": {
       "description": "Ereignisse: alert.fired, alert.digest und alert.daily_cap_reached. Jeder aktivierte Endpunkt in diesem Projekt erhält jeden Alert des Webhook-Kanals. Das HMAC-Secret wird verschlüsselt gespeichert, kann nur geschrieben und nicht wieder ausgelesen werden.",

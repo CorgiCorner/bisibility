@@ -126,7 +126,8 @@
         "rule": "กฎ",
         "project": "โปรเจกต์",
         "condition": "เงื่อนไข"
-      }
+      },
+      "anyTrackedCompetitor": "คู่แข่งที่ติดตามรายใดก็ได้"
     },
     "delivery": {
       "deadLetter": "ล้มเหลว / dead letter",
@@ -175,7 +176,8 @@
       "statusLearning": "กำลังเรียนรู้",
       "statusSetup": "ต้องตั้งค่า",
       "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · คลิกลดลง · {percent, number}%} rise {AI Search · คลิกเพิ่มขึ้น · {percent, number}%} other {การเปลี่ยนแปลงเมตริก AI Search · {percent, number}%}}} impressions {{direction, select, drop {AI Search · การแสดงผลลดลง · {percent, number}%} rise {AI Search · การแสดงผลเพิ่มขึ้น · {percent, number}%} other {การเปลี่ยนแปลงเมตริก AI Search · {percent, number}%}}} ctr {{direction, select, drop {AI Search · CTRลดลง · {percent, number}%} rise {AI Search · CTRเพิ่มขึ้น · {percent, number}%} other {การเปลี่ยนแปลงเมตริก AI Search · {percent, number}%}}} other {การเปลี่ยนแปลงเมตริก AI Search · {percent, number}%}}",
-      "aiSearchPeriod": "{days, number} วัน"
+      "aiSearchPeriod": "{days, number} วัน",
+      "anyTrackedCompetitor": "คู่แข่งที่ติดตามรายใดก็ได้"
     },
     "drawer": {
       "savePaused": "บันทึกแบบหยุดชั่วคราว",
@@ -296,7 +298,13 @@
         "target": "เลือกเป้าหมายอย่างน้อยหนึ่งรายการ",
         "thresholdPosition": "เลือกตำแหน่งเกณฑ์",
         "topN": "เลือกขอบเขต Top N"
-      }
+      },
+      "anyTrackedCompetitor": "คู่แข่งที่ติดตามรายใดก็ได้",
+      "chooseCompetitor": "เลือกคู่แข่ง",
+      "customCompetitorDomain": "โดเมนกำหนดเอง...",
+      "customCompetitorLabel": "โดเมนคู่แข่งที่กำหนดเอง",
+      "useAnyTrackedCompetitor": "หรือเฝ้าดูคู่แข่งที่ติดตามทั้งหมด",
+      "customCompetitorPlaceholder": "competitor.com"
     },
     "webhook": {
       "description": "เหตุการณ์: alert.fired, alert.digest และ alert.daily_cap_reached ทุกเอนด์พอยต์ที่เปิดใช้งานในโปรเจกต์นี้จะได้รับการเตือนทุกครั้งที่ส่งผ่านช่องทาง Webhook คีย์ลับ HMAC ถูกเข้ารหัสขณะจัดเก็บ เขียนได้อย่างเดียว และอ่านย้อนกลับไม่ได้",

@@ -20,7 +20,7 @@ export type ResearchTabContext = {
 export function emptyResearchTabContext(projectRef: string): ResearchTabContext {
   return {
     competitors: [],
-    competitorsHref: appPath(asProjectRef(projectRef), "settings", "competitors"),
+    competitorsHref: `${appPath(asProjectRef(projectRef), "competitors")}?tab=tracked`,
     dailyUsdPerPrompt: null,
     engines: [],
     entities: [],

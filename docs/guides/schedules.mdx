@@ -1,63 +1,67 @@
 ---
 title: "Schedules"
-description: "Create recurring rank-check schedules and manage their members."
+description: "Check your keywords automatically on a daily, weekly, monthly, or custom cadence."
 ---
 
-A schedule defines when its member keywords receive rank checks. It creates
-upcoming runs that you can review in **Runs** before they start. Runs includes
-all executions, with a **Status** filter that uses the same words as the status
-chips, such as **Planned**, **Running**, and **Failed**. The **Schedules** tab is where you create, edit, or pause the recurring
-rules and see their next execution times.
+A schedule starts runs automatically for the tracked targets assigned to it.
+Without a schedule, keywords are checked only when you start a run.
 
 ## Create a schedule
 
-Open **Runs**, then the **Schedules** tab, and select **New schedule**. Give
-the schedule a name, choose a cadence, and add the keywords that should belong
-to it. You can also set its start window, check depth, and provider policy.
+1. Open **Runs** and select the **Schedules** tab.
+2. Select **New schedule** and enter a name.
+3. Choose a cadence:
 
-The schedule editor offers these recurring cadences:
+   | Cadence | Setup |
+   | - | - |
+   | **Daily** | A time, or **No fixed time** to spread checks across the day. |
+   | **Weekly** | A day of the week and a time, or **No fixed time** to spread checks across the week. |
+   | **Monthly** | A day of the month and a time, or **No fixed time** to spread checks across the month. |
+   | **Custom cron** | A five-field cron expression. Runs must be at least one hour apart. |
 
-| Cadence | Setup |
-| - | - |
-| Daily | Choose a time. |
-| Weekly | Choose a day of week and a time. |
-| Monthly | Choose a day of month and a time. |
-| Custom cron | Enter a five-field cron expression. Runs must be at least one hour apart. |
+   Times use 30-minute steps, such as 09:00 or 09:30.
+4. Optionally, choose a time zone (the project time zone is the default), a start
+   window, a depth, and a provider. Depth and provider follow the project settings
+   unless you pick a value for this schedule.
+5. Add keywords and select **Save schedule**.
+6. If **Review schedule cost** appears, review the estimate and select **Confirm**.
+   If you cancel the keyword assignment, the new schedule stays empty.
 
-The start window can delay a scheduled start by a random number of minutes.
-Choose **None** to start exactly on time.
+The start window delays each start by up to 15 or 60 minutes, so schedules that
+fire at the same time do not reach the provider at once. Choose **None** to start
+exactly on time.
 
-## Time zone
+To assign keywords from **Rank Tracker** instead, select them and choose
+**Set schedule**.
 
-A new schedule uses the project's time zone unless you choose a specific IANA
-time zone for that schedule. The selected time zone is used to calculate the
-schedule's timing. Monthly and custom cron schedules use it as their wall-clock
-anchor.
+## Verify
 
-## Default schedule
+The list shows each schedule's next run and estimated cost per run. The monthly
+total appears above the list. Open a schedule to see **Estimated per month**.
 
-Exactly one schedule is the default for a project. Newly tracked keywords join
-that schedule automatically. Changing the default does not move the existing
-members of the previous default schedule; it stays enabled with its members.
+Look for **Planned** in **Runs**. bisibility plans seven days ahead, so a monthly
+or custom run may appear only when its start falls within that window.
 
-You cannot delete the default schedule. Choose another default first if you
-need to remove it.
+## Membership
 
-## Membership is exclusive
+A tracked target belongs to one schedule at a time. Adding it to a schedule moves
+it out of its previous one. Removing it from a schedule returns it to manual
+checks.
 
-A keyword belongs to one schedule at a time. Adding a keyword to a schedule
-moves it from any other schedule. Removing a keyword from a schedule returns it
-to manual checking rather than adding it to another schedule automatically.
+## Pause, skip and run now
 
-## Pause, skip, and run now
+- **Pause** stops all future runs of the schedule. **Resume** plans the next run
+  from now. Missed runs are not made up.
+- **Skip once** and **Run now** act on a single upcoming run. Find it in **Runs**
+  with the **Planned** status. The schedule does not change.
 
-**Pause** stops future runs for the schedule. Resuming starts the cadence from
-the current time and does not backfill missed occurrences.
+## Archive or delete
 
-Use **Skip once** in **Runs** with the **Planned** status when you only want to cancel one
-future occurrence. It cancels that planned run and its queued targets without
-pausing the schedule.
+**Archive** stops future runs and keeps past runs and results. When you archive,
+choose another schedule or manual checks for its keywords. **Restore** brings
+the schedule back in a paused state. You cannot permanently delete a rank schedule in the app.
 
-Use **Run now** in **Runs** with the **Planned** or **Blocked** status to bring
-one planned or blocked run forward immediately. It starts the existing planned
-occurrence instead of creating a separate recurring schedule.
+## Next step
+
+See what each run costs and how to follow it in [Run rank checks](/guides/runs).
+API routes are listed under [Schedules](/api/schedules).

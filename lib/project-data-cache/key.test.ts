@@ -81,4 +81,18 @@ it("resolves Postgres lookupCacheScope for project, catalog, and global cache ke
     projectId: null,
     module: null,
   });
+  expect(
+    identifyProjectCacheKey("comp:v1:projectA:dataforseo:acme.com:2616:pl:25", "projectA"),
+  ).toEqual({
+    module: "domain_overview",
+    keyword: "acme.com",
+    source: "overview",
+    providerRef: "dataforseo",
+    country: "2616",
+    language: "pl",
+  });
+  expect(lookupCacheScope("comp:v1:projectA:dataforseo:acme.com:2616:pl:25")).toEqual({
+    projectId: "projectA",
+    module: "domain_overview",
+  });
 });

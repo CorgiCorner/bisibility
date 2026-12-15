@@ -112,10 +112,7 @@ function AgentReportsStory({
       ) : view === "detail-loading" ? (
         <AgentReportDetailLoading backLabel={messages.agentWorkspace.back} />
       ) : view === "loading" ? (
-        <AgentReportsLoading
-          description={messages.agentWorkspace.reportsDescription}
-          addReportLabel={messages.agentWorkspace.addReport}
-        />
+        <AgentReportsLoading description={messages.agentWorkspace.reportsDescription} />
       ) : (
         <AgentReportsLayout>
           <AgentReportsToolbar

@@ -191,7 +191,7 @@ export function SearchInsightsGa4PropertyPicker({
   );
 }
 
-function ga4FailureMessage(
+export function ga4FailureMessage(
   failureClass: NonNullable<GoogleOAuthSetup["failureClass"]>,
   t: ReturnType<typeof useTranslations<"projectSearchInsights.copy">>,
 ) {

@@ -1,5 +1,6 @@
 import { PageContent } from "@/components/shell/PageContent";
 import { Card } from "@/components/ui/Card";
+import { LoadingStatus } from "@/components/ui/LoadingStatus";
 import { cn } from "@/lib/ui/cn";
 
 function Bar({ className }: Readonly<{ className?: string }>) {
@@ -34,32 +35,35 @@ function PendingRow() {
 
 export function TimelineLoading() {
   return (
-    <PageContent aria-busy="true">
-      <div aria-hidden className="flex min-w-0 flex-col gap-4">
-        <Card className="grid min-w-0 gap-3 p-4 sm:p-5">
-          <div className="flex min-w-0 flex-wrap items-center gap-2">
-            <div className="flex min-w-0 flex-1 items-center gap-2">
-              <Bar className="h-[34px] min-w-0 flex-1" />
-              <Bar className="h-[34px] w-20" />
+    <PageContent>
+      <LoadingStatus />
+      <div aria-busy="true" className="min-w-0">
+        <div aria-hidden className="flex min-w-0 flex-col gap-4">
+          <Card className="grid min-w-0 gap-3 p-4 sm:p-5">
+            <div className="flex min-w-0 flex-wrap items-center gap-2">
+              <div className="flex min-w-0 flex-1 items-center gap-2">
+                <Bar className="h-[34px] min-w-0 flex-1" />
+                <Bar className="h-[34px] w-20" />
+              </div>
+              <Bar className="h-[34px] w-28" />
             </div>
-            <Bar className="h-[34px] w-28" />
-          </div>
-          <div className="-mx-4 flex min-w-0 flex-wrap gap-[7px] border-t border-border px-4 pt-3 sm:-mx-5 sm:px-5">
-            {filters.map((width) => (
-              <Bar className={cn("h-8", width)} key={width} />
-            ))}
-          </div>
-        </Card>
-        {[0, 1].map((group) => (
-          <section key={group}>
-            <Bar className="mb-[9px] h-[1lh] w-20 text-[10px]" />
-            <Card className="overflow-hidden p-0" size="lg">
-              {rows.map((row) => (
-                <PendingRow key={row} />
+            <div className="-mx-4 flex min-w-0 flex-wrap gap-[7px] border-t border-border px-4 pt-3 sm:-mx-5 sm:px-5">
+              {filters.map((width) => (
+                <Bar className={cn("h-8", width)} key={width} />
               ))}
-            </Card>
-          </section>
-        ))}
+            </div>
+          </Card>
+          {[0, 1].map((group) => (
+            <section key={group}>
+              <Bar className="mb-[9px] h-[1lh] w-20 text-[10px]" />
+              <Card className="overflow-hidden p-0" size="lg">
+                {rows.map((row) => (
+                  <PendingRow key={row} />
+                ))}
+              </Card>
+            </section>
+          ))}
+        </div>
       </div>
     </PageContent>
   );

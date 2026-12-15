@@ -126,7 +126,8 @@
         "rule": "Sääntö",
         "project": "Projekti",
         "condition": "Ehto"
-      }
+      },
+      "anyTrackedCompetitor": "Mikä tahansa seurattu kilpailija"
     },
     "delivery": {
       "deadLetter": "Epäonnistui / toimituskelvoton",
@@ -175,7 +176,8 @@
       "statusLearning": "Oppimassa",
       "statusSetup": "Vaatii määrityksen",
       "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · mittari Klikkaukset laski · {percent, number}%} rise {AI Search · mittari Klikkaukset nousi · {percent, number}%} other {AI Searchin mittarin muutos · {percent, number}%}}} impressions {{direction, select, drop {AI Search · mittari Näyttökerrat laski · {percent, number}%} rise {AI Search · mittari Näyttökerrat nousi · {percent, number}%} other {AI Searchin mittarin muutos · {percent, number}%}}} ctr {{direction, select, drop {AI Search · mittari CTR laski · {percent, number}%} rise {AI Search · mittari CTR nousi · {percent, number}%} other {AI Searchin mittarin muutos · {percent, number}%}}} other {AI Searchin mittarin muutos · {percent, number}%}}",
-      "aiSearchPeriod": "{days, number} päivää"
+      "aiSearchPeriod": "{days, number} päivää",
+      "anyTrackedCompetitor": "Mikä tahansa seurattu kilpailija"
     },
     "drawer": {
       "savePaused": "Tallenna keskeytettynä",
@@ -296,7 +298,13 @@
         "target": "Valitse vähintään yksi kohde.",
         "thresholdPosition": "Valitse kynnysarvosijoitus.",
         "topN": "Valitse Top N -raja."
-      }
+      },
+      "anyTrackedCompetitor": "Mikä tahansa seurattu kilpailija",
+      "chooseCompetitor": "Valitse kilpailija",
+      "customCompetitorDomain": "Muu verkkotunnus...",
+      "customCompetitorLabel": "Kilpailijan muu verkkotunnus",
+      "useAnyTrackedCompetitor": "Tai seuraa mitä tahansa seurattua kilpailijaa",
+      "customCompetitorPlaceholder": "competitor.com"
     },
     "webhook": {
       "description": "Tapahtumat: alert.fired, alert.digest ja alert.daily_cap_reached. Jokainen tämän projektin käytössä oleva päätepiste vastaanottaa kaikki webhook-kanavan hälytykset. Salainen HMAC-avain tallennetaan salattuna. Se on vain kirjoitettavissa eikä sitä voi lukea jälkikäteen.",

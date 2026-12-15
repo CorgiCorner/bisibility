@@ -1,1 +1,3 @@
-export { AiVisibilityLoading as default } from "@/components/tracking-loading/AiVisibilityLoading";
+export default function BrandVisibilityRedirectLoading() {
+  return null;
+}

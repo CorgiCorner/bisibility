@@ -67,7 +67,20 @@ vi.mock("@/components/search-insights/SearchInsightsEmptyStates", () => ({
   },
 }));
 vi.mock("@/components/search-insights/SearchInsightsLoadingSkeletons", () => ({
-  SearchInsightsBodyLoading: (props: { ariaLabel: string }) => {
+  SearchConsoleTabsLoading: () => <div data-testid="tabs-skeleton" />,
+  SearchInsightsBodyLoading: (props: {
+    ariaLabel: string;
+    ga4Card?: unknown;
+    kpiCount?: number;
+    pagesVariant?: string;
+    projectId?: string;
+    queryEmptyReason?: string;
+    queryRows?: number;
+    showClicksChart?: boolean;
+    showConversionsCard?: boolean;
+    showHiddenSessionsNote?: boolean;
+    showPagesLens?: boolean;
+  }) => {
     mocks.bodySkeleton(props);
     return <div data-testid="body-skeleton" />;
   },
@@ -106,6 +119,7 @@ vi.mock("./SearchInsightsSections", () => ({
   },
   SearchInsightsNoDataSection: (props: unknown) => {
     mocks.noData(props);
+    if (mocks.readBody) use((props as { status: Promise<unknown> }).status);
     return <div data-testid="no-data" />;
   },
 }));
@@ -199,7 +213,7 @@ const connected = {
   yoy: { monthsImported: 9, required: 13 },
 };
 
-async function renderPage(query: Record<string, unknown> = {}) {
+async function renderPage(query: Record<string, string | string[] | undefined> = {}) {
   return render(
     await SearchInsightsPage({
       params: Promise.resolve({ project: "prj_1" }),
@@ -359,6 +373,18 @@ describe("SearchInsightsPage", () => {
     expect(await screen.findByTestId("body-skeleton")).toBeVisible();
     expect(mocks.bodySkeleton).toHaveBeenLastCalledWith({
       ariaLabel: "Search Console data loading",
+      ga4Card: { kind: "none" },
+      kpiCount: 5,
+      pagesEmptyReason: "waitingForDays",
+      pagesRows: 10,
+      pagesVariant: "search",
+      projectId: "prj_1",
+      queryEmptyReason: "waitingForDays",
+      queryRows: 10,
+      showClicksChart: true,
+      showConversionsCard: true,
+      showHiddenSessionsNote: false,
+      showPagesLens: false,
     });
     expect(screen.queryByText("28-day data")).not.toBeInTheDocument();
     await act(async () => completeView("90-day data"));
@@ -382,6 +408,306 @@ describe("SearchInsightsPage", () => {
     expect(await screen.findByTestId("body-skeleton")).toBeVisible();
     expect(mocks.bodySkeleton).toHaveBeenLastCalledWith({
       ariaLabel: "Ladowanie danych Search Console",
+      ga4Card: { kind: "none" },
+      kpiCount: 5,
+      pagesEmptyReason: "waitingForDays",
+      pagesRows: 10,
+      pagesVariant: "search",
+      projectId: "prj_1",
+      queryEmptyReason: "waitingForDays",
+      queryRows: 10,
+      showClicksChart: true,
+      showConversionsCard: true,
+      showHiddenSessionsNote: false,
+      showPagesLens: false,
+    });
+  });
+
+  it("gates traffic pagesVariant on GA4 window coverage and forwards KPI and conversion slots", async () => {
+    mocks.readBody = true;
+    mocks.firstView.mockReturnValue(new Promise(() => undefined));
+    const coveredImportState = {
+      cursorDate: null,
+      earliestTargetDate: "2026-05-14",
+      finalizedThroughDate: "2026-07-08",
+      state: "completed",
+    };
+
+    mocks.context.mockResolvedValue({
+      ...connected,
+      organicSessions: {
+        importState: null,
+        keyEventsConfigured: null,
+        property: null,
+        status: "not_connected",
+      },
+    });
+    await act(async () => {
+      await renderPage();
+    });
+    expect(mocks.bodySkeleton).toHaveBeenLastCalledWith({
+      ariaLabel: "Search Console data loading",
+      ga4Card: { kind: "connect" },
+      kpiCount: 5,
+      pagesEmptyReason: "waitingForDays",
+      pagesRows: 10,
+      pagesVariant: "search",
+      projectId: "prj_1",
+      queryEmptyReason: "waitingForDays",
+      queryRows: 10,
+      showClicksChart: true,
+      showConversionsCard: true,
+      showHiddenSessionsNote: false,
+      showPagesLens: false,
+    });
+
+    mocks.oauth.mockResolvedValueOnce({
+      error: "OAuth denied",
+      provider: "ga4",
+      setup: null,
+    });
+    await act(async () => {
+      await renderPage();
+    });
+    expect(mocks.bodySkeleton).toHaveBeenLastCalledWith({
+      ariaLabel: "Search Console data loading",
+      ga4Card: { error: "OAuth denied", kind: "oauth-error" },
+      kpiCount: 5,
+      pagesEmptyReason: "waitingForDays",
+      pagesRows: 10,
+      pagesVariant: "search",
+      projectId: "prj_1",
+      queryEmptyReason: "waitingForDays",
+      queryRows: 10,
+      showClicksChart: true,
+      showConversionsCard: true,
+      showHiddenSessionsNote: false,
+      showPagesLens: false,
+    });
+
+    mocks.oauth.mockResolvedValueOnce({
+      error: null,
+      provider: "ga4",
+      setup: { preferredProperty: null, properties: [], provider: "ga4" },
+    });
+    await act(async () => {
+      await renderPage();
+    });
+    expect(mocks.bodySkeleton).toHaveBeenLastCalledWith({
+      ariaLabel: "Search Console data loading",
+      ga4Card: {
+        error: null,
+        failure: null,
+        failureClass: undefined,
+        hasError: false,
+        kind: "oauth-manual",
+      },
+      kpiCount: 5,
+      pagesEmptyReason: "waitingForDays",
+      pagesRows: 10,
+      pagesVariant: "search",
+      projectId: "prj_1",
+      queryEmptyReason: "waitingForDays",
+      queryRows: 10,
+      showClicksChart: true,
+      showConversionsCard: true,
+      showHiddenSessionsNote: false,
+      showPagesLens: false,
+    });
+
+    mocks.oauth.mockResolvedValueOnce({
+      error: null,
+      provider: "ga4",
+      setup: {
+        preferredProperty: null,
+        properties: [{ label: "Site", value: "properties/1" }],
+        provider: "ga4",
+      },
+    });
+    await act(async () => {
+      await renderPage();
+    });
+    expect(mocks.bodySkeleton).toHaveBeenLastCalledWith({
+      ariaLabel: "Search Console data loading",
+      ga4Card: { hasError: false, kind: "oauth-select" },
+      kpiCount: 5,
+      pagesEmptyReason: "waitingForDays",
+      pagesRows: 10,
+      pagesVariant: "search",
+      projectId: "prj_1",
+      queryEmptyReason: "waitingForDays",
+      queryRows: 10,
+      showClicksChart: true,
+      showConversionsCard: true,
+      showHiddenSessionsNote: false,
+      showPagesLens: false,
+    });
+
+    mocks.oauth.mockResolvedValueOnce({
+      error: null,
+      provider: "ga4",
+      setup: {
+        preferredProperty: null,
+        properties: [],
+        provider: "ga4",
+        requiresReauth: true,
+      },
+    });
+    await act(async () => {
+      await renderPage();
+    });
+    expect(mocks.bodySkeleton).toHaveBeenLastCalledWith({
+      ariaLabel: "Search Console data loading",
+      ga4Card: { failure: null, kind: "oauth-reauth" },
+      kpiCount: 5,
+      pagesEmptyReason: "waitingForDays",
+      pagesRows: 10,
+      pagesVariant: "search",
+      projectId: "prj_1",
+      queryEmptyReason: "waitingForDays",
+      queryRows: 10,
+      showClicksChart: true,
+      showConversionsCard: true,
+      showHiddenSessionsNote: false,
+      showPagesLens: false,
+    });
+
+    mocks.context.mockResolvedValue({
+      ...connected,
+      counts: { queries: 0 },
+      importState: {
+        facts: { readyThrough: { d1: { current: true } } },
+        newestFinalizedDate: "2026-07-08",
+      },
+      organicSessions: {
+        importState: null,
+        keyEventsConfigured: true,
+        property: { displayName: "GA4", id: "properties/1" },
+        status: "connected",
+      },
+    });
+    await act(async () => {
+      await renderPage();
+    });
+    expect(mocks.bodySkeleton).toHaveBeenLastCalledWith({
+      ariaLabel: "Search Console data loading",
+      ga4Card: { kind: "none" },
+      kpiCount: 6,
+      pagesEmptyReason: "noTraffic",
+      pagesRows: 10,
+      pagesVariant: "search",
+      projectId: "prj_1",
+      queryEmptyReason: "noTraffic",
+      queryRows: 0,
+      showClicksChart: true,
+      showConversionsCard: true,
+      showHiddenSessionsNote: false,
+      showPagesLens: false,
+    });
+
+    mocks.context.mockResolvedValue({
+      ...connected,
+      counts: { queries: 3 },
+      organicSessions: {
+        importState: coveredImportState,
+        keyEventsConfigured: true,
+        property: { displayName: "GA4", id: "properties/1" },
+        status: "connected",
+      },
+    });
+    await act(async () => {
+      await renderPage();
+    });
+    expect(mocks.bodySkeleton).toHaveBeenLastCalledWith({
+      ariaLabel: "Search Console data loading",
+      ga4Card: { kind: "none" },
+      kpiCount: 6,
+      pagesEmptyReason: "waitingForDays",
+      pagesRows: 10,
+      pagesVariant: "traffic-key-events",
+      projectId: "prj_1",
+      queryEmptyReason: "waitingForDays",
+      queryRows: 3,
+      showClicksChart: true,
+      showConversionsCard: true,
+      showHiddenSessionsNote: false,
+      showPagesLens: true,
+    });
+
+    mocks.context.mockResolvedValue({
+      ...connected,
+      currentClicks: 0,
+      organicSessions: {
+        importState: coveredImportState,
+        keyEventsConfigured: true,
+        property: { displayName: "GA4", id: "properties/1" },
+        status: "connected",
+      },
+    });
+    await act(async () => {
+      await renderPage();
+    });
+    expect(mocks.bodySkeleton).toHaveBeenLastCalledWith({
+      ariaLabel: "Search Console data loading",
+      ga4Card: { kind: "none" },
+      kpiCount: 5,
+      pagesEmptyReason: "waitingForDays",
+      pagesRows: 10,
+      pagesVariant: "traffic-key-events",
+      projectId: "prj_1",
+      queryEmptyReason: "waitingForDays",
+      queryRows: 10,
+      showClicksChart: true,
+      showConversionsCard: true,
+      showHiddenSessionsNote: true,
+      showPagesLens: true,
+    });
+
+    mocks.context.mockResolvedValue({
+      ...connected,
+      organicSessions: {
+        importState: coveredImportState,
+        keyEventsConfigured: false,
+        property: { displayName: "GA4", id: "properties/1" },
+        status: "connected",
+      },
+    });
+    await act(async () => {
+      await renderPage({ lens: "traffic" });
+    });
+    expect(mocks.bodySkeleton).toHaveBeenLastCalledWith({
+      ariaLabel: "Search Console data loading",
+      ga4Card: { kind: "none" },
+      kpiCount: 6,
+      pagesEmptyReason: "waitingForDays",
+      pagesRows: 10,
+      pagesVariant: "traffic",
+      projectId: "prj_1",
+      queryEmptyReason: "waitingForDays",
+      queryRows: 10,
+      showClicksChart: true,
+      showConversionsCard: true,
+      showHiddenSessionsNote: false,
+      showPagesLens: true,
+    });
+
+    await act(async () => {
+      await renderPage({ lens: "search" });
+    });
+    expect(mocks.bodySkeleton).toHaveBeenLastCalledWith({
+      ariaLabel: "Search Console data loading",
+      ga4Card: { kind: "none" },
+      kpiCount: 6,
+      pagesEmptyReason: "waitingForDays",
+      pagesRows: 10,
+      pagesVariant: "search",
+      projectId: "prj_1",
+      queryEmptyReason: "waitingForDays",
+      queryRows: 10,
+      showClicksChart: true,
+      showConversionsCard: true,
+      showHiddenSessionsNote: false,
+      showPagesLens: true,
     });
   });
 
@@ -594,12 +920,21 @@ describe("SearchInsightsPage", () => {
 
   it("keeps the strip while a connected property still has no finalized day", async () => {
     mocks.context.mockResolvedValue({ ...connected, window: null });
+    mocks.readBody = true;
+    mocks.liveness.mockReturnValueOnce(new Promise(() => undefined));
 
+    const rendered = await renderPage();
+    expect(
+      rendered.container.querySelector('[data-search-console-loading-view="no-data"]'),
+    ).not.toBeNull();
+    expect(rendered.queryByTestId("body-skeleton")).toBeNull();
+
+    mocks.readBody = false;
     await renderPage();
 
     expect(mocks.trustSection).toHaveBeenCalled();
     expect(mocks.bodySection).not.toHaveBeenCalled();
-    const noDataProps = mocks.noData.mock.calls[0]?.[0];
+    const noDataProps = mocks.noData.mock.calls[1]?.[0];
     const status = await noDataProps.status;
     expect(mocks.noData).toHaveBeenCalledWith(
       expect.objectContaining({

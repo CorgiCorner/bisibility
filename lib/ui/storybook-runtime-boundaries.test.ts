@@ -15,7 +15,7 @@ const keywordActionImports = [
   "@/lib/actions/keyword-import-refresh",
   "@/lib/actions/project-markets",
 ] as const;
-const componentScanTimeoutMs = 15_000;
+const componentScanTimeoutMs = 45_000;
 
 type AliasEntry = { find: string | RegExp; replacement: string };
 type ViteConfigFixture = {

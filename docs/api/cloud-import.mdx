@@ -1,92 +1,67 @@
 ---
 title: "Instance import"
-description: "Import keywords and rank history with a migration token."
+description: "Import keywords and rank history from an export package with a migration token."
 ---
 
-import CloudImportSessions from "./cloud-import-sessions.mdx";
+Instance import restores keywords, optional rank history, and project settings
+from an export package into one destination project. Send small packages in one
+request and large packages as a chunked session. For the app workflow, see
+[Migrate an instance](/guides/migration).
 
-Instance import accepts an export package and restores keywords plus optional rank
-history into the project associated with a migration token. Use the single
-request endpoint for small packages and the session protocol for large packages.
+| Method | Path | Purpose |
+| - | - | - |
+| `GET` | `/api/v1/cloud/import/compatibility` | Check which package versions the destination accepts. |
+| `POST` | `/api/v1/cloud/import` | Import a package in one request. |
+| `POST` | `/api/v1/cloud/import/sessions` | Start a chunked session. |
+| `PUT` | `/api/v1/cloud/import/sessions/{sessionId}/chunks/{index}` | Upload one chunk. |
+| `POST` | `/api/v1/cloud/import/sessions/{sessionId}/finalize` | Finish the session and run the import. |
 
-These versioned paths are included in `/api/v1/openapi.json`.
+## Before you begin
 
-## Endpoints
+Get a migration token for the destination project. A migration token (`mig_...`)
+works for one project only, can be used once, and expires after
+`BISIBILITY_MIGRATION_TOKEN_TTL_MINUTES` (60 minutes by default). Open
+`/app/{project_id}/settings/import` and select **Create migration token**, or
+use a project API key for the destination. Creating or revoking a token requires
+an admin or owner role and, for API calls, `write` scope.
 
 ```http
-POST /api/v1/cloud/import
-GET  /api/v1/cloud/import/compatibility
-POST /api/v1/cloud/import/sessions
-PUT  /api/v1/cloud/import/sessions/{sessionId}/chunks/{index}
-POST /api/v1/cloud/import/sessions/{sessionId}/finalize
+POST /api/v1/projects/{project_id}/migration-tokens
+Authorization: Bearer <api_key>
 ```
 
-## Authentication
+The raw token is returned only once. Minting a new token consumes the previous
+one. Use `GET` on the same path to list tokens. To revoke one, send
+`DELETE /api/v1/projects/{project_id}/migration-tokens/{token_id}`.
 
-Import POST and PUT requests use a migration token, not a `bsb_key_live_...` API
-key. These writes require Bearer authentication:
+Import writes send the migration token, not a project API key:
 
 ```text
 Authorization: Bearer mig_...
 ```
 
-GET `/api/v1/cloud/import/compatibility` is anonymous and rate limited. Do not send
-a migration token for this preflight.
+## Check compatibility
 
-Invalid, expired, or already-used tokens return `419` with an `unauthorized`
-problem response. Missing or malformed tokens return `401`.
-
-All import request objects reject unknown fields. Public IDs and checksums must
-use their exact lowercase representation without surrounding whitespace.
-Numbers and booleans must use native JSON types rather than strings.
-
-## Migration Tokens
-
-A migration token is bound to one project by design: it authorizes importing
-into exactly the project it was minted for, is single use, and expires after
-`BISIBILITY_MIGRATION_TOKEN_TTL_MINUTES`. This is what lets the exporting side
-push data into a destination project without ever holding that project's API
-key. There is no instance-global token; a broader credential would grant more
-than an import needs.
-
-Tokens are minted and managed through the ordinary project-scoped REST API
-using an `Authorization: Bearer <api_key>` key for the destination project:
-
-| Method | Path | Purpose |
-| - | - | - |
-| `GET` | `/api/v1/projects/{project_id}/migration-tokens` | List migration tokens without exposing raw secrets. |
-| `POST` | `/api/v1/projects/{project_id}/migration-tokens` | Mint a `full` or `keywords` migration token. |
-| `DELETE` | `/api/v1/projects/{project_id}/migration-tokens/{token_id}` | Revoke through the project-scoped route. |
-| `DELETE` | `/api/v1/migration-tokens/{token_id}` | Revoke through the short route. |
-
-The raw `mig_...` value is returned only when minted. Tokens can also be minted
-from the in-app wizard. Migration-token identifiers are strict `ferry_` v3
-public IDs; import jobs and session identifiers are strict `imp_` v3 public IDs.
-
-## Compatibility Preflight
-
-Call the public compatibility endpoint before generating an export:
+Call this before you export. It needs no token and is rate limited:
 
 ```http
 GET /api/v1/cloud/import/compatibility
 ```
 
-Response:
-
 ```json
 {
   "schema_versions_supported": [7, 6],
-  "app_version": "0.2.0",
-  "latest_migration": "20260730204200_rank_check_normalization_version"
+  "app_version": "0.52.0",
+  "latest_migration": "20261210234500_alert_event_subjects"
 }
 ```
 
-The endpoint is anonymous and rate limited. `latest_migration` is `null` when
-the migration table cannot be read.
+Export the package in a version listed in `schema_versions_supported`.
 
-## Single Request Import
+## Import in one request
 
-Post the export package directly to `/api/v1/cloud/import`:
+Post the export package to `/api/v1/cloud/import`. Request bodies reject unknown
+fields, use exact lowercase public IDs, and use native JSON numbers and booleans.
 
 ```json
 {
@@ -123,76 +98,37 @@ Post the export package directly to `/api/v1/cloud/import`:
 }
 ```
 
-The endpoint accepts strict v7 packages and compatible v6 packages. Version 7
-exports identify every keyword location with `location_key`; the human-readable
-`location` label can name a country, region, or city. Version 6 continues to use
-the legacy country label. All versions accept only snake-case package fields,
-exact lowercase public IDs, and native JSON number and boolean types. They reject
-wrapper objects, body tokens, and unknown fields. A version 5 package is accepted
-only when every `rankingHistory` array is empty; update and re-export any version
-5 package that carries ranking history.
-
-Top-level fields:
-
 | Field | Description |
 | - | - |
+| `project_id` | Required. The source project ID. |
 | `keywords` | Required. Up to 500 keyword records. |
-| `exported_at` | Optional ISO-8601 timestamp. |
-| `project_id` | Required strict `prj_` v3 source project ID. |
+| `alert_rules`, `competitors`, `notification_preferences`, `saved_views` | Required. Send empty arrays when there is nothing to import. |
 | `scope` | Optional. `current` or `history`. |
-| `alert_rules` | Required alert-rule records. |
-| `competitors` | Required competitor records. |
-| `notification_preferences` | Required notification preference records. |
-| `saved_views` | Required saved-view records. |
+| `exported_at` | Optional ISO 8601 timestamp. |
 
-Keyword fields:
-
-| Field | Description |
-| - | - |
-| `id` | Required strict `kw_` v3 source keyword ID. |
-| `keyword` | Required keyword text. |
-| `device` | Required: `desktop` or `mobile`. |
-| `location` | Required human-readable source location label. |
-| `location_key` | Required in version 7. Canonical country, region, or city key, optionally qualified with `@language`. It takes precedence over `location`. |
-| `target_url` | Absolute URL, path, `null`, or omitted. |
-| `tags` | Up to 12 tags. Defaults to `[]`. |
-| `rankingHistory` | Optional. Up to 5000 historical checks per keyword. |
-
-Each competitor record requires its source `cmp_` public ID and canonical
-domain. The destination still matches and upserts competitors by domain.
-
-History fields:
+Each keyword needs `id`, `keyword`, `device` (`desktop` or `mobile`), and
+`location`. Version 7 also requires `location_key`, the market key (country,
+region, or city, optionally with `@language`) that takes precedence over the
+`location` label. In version 6, use a country name for `location` and omit
+`location_key`. `tags` holds up to 12 tags. `rankingHistory` holds up to 5,000
+completed checks per keyword:
 
 | Field | Description |
 | - | - |
-| `checkedAt` | Required ISO-8601 timestamp. |
-| `normalizationVersion` | Required normalization contract version, currently `v1`. |
-| `position` | Required integer position or `null`. |
-| `previousPosition` | Required integer previous position or `null`. |
-| `provider` | Required provider identifier captured by the source check. |
+| `checkedAt` | Required ISO 8601 timestamp. |
+| `normalizationVersion` | Required. Currently `v1`. |
+| `position`, `previousPosition` | Required integer or `null`. |
+| `provider` | Required provider identifier from the source check. |
 | `rankingUrl` | Required absolute URL, path, or `null`. |
 | `requestedDepth` | Required requested SERP depth (`10`, `20`, `50`, `100`, or `null`). `null` rows are imported and shown in ranking history. A confirmed position within the requested depth can update Visibility. Proving absence requires coverage through position 20. Checks with unknown depth do not update Visibility. Affected keywords still count toward its coverage total. |
 
-Only successfully completed source checks are exported as ranking history.
-Failed, running, and deferred attempts are not ranking observations and are not
-included. Imported rows preserve their provider, depth, and normalization
-version. Visibility measures volume-weighted ranking strength in Google's Top
-20. 100 means every measured keyword ranks #1. Rankings below #20 do not add
-Visibility. Shallow or failed checks are not treated as lost rankings. Top 10 checks update Visibility when your position is found. Otherwise, the result stays unknown.
+Visibility measures volume-weighted ranking strength in Google's Top 20. 100
+means every measured keyword ranks #1. Rankings below #20 do not add
+Visibility. Shallow or failed checks are not treated as lost rankings. Top 10
+checks update Visibility when your position is found. Otherwise, the result
+stays unknown. Export `requestedDepth` whenever the source has it.
 
-<Warning>
-  Export `requestedDepth` whenever the source instance has it. A `null` value
-  remains valid when the source did not store a depth, and the completed import
-  reports those rows as `history_unknown_depth`.
-</Warning>
-
-<Warning>
-  Version 5 history does not distinguish failed attempts from successful
-  no-match observations. bisibility rejects it rather than importing ambiguous
-  ranking data. Update the source instance and create a version 7 export.
-</Warning>
-
-Success returns `201`.
+Success returns `201`:
 
 ```json
 {
@@ -208,16 +144,102 @@ Success returns `201`.
 }
 ```
 
-Every v7 package includes every section, including empty arrays:
+Counts can also include `history_unknown_depth` (rows with
+`requestedDepth: null`), `history_skipped`, `alert_rules`,
+`alert_rules_skipped`, `competitors`, `notification_preferences`, and
+`saved_views`.
 
-| Count | Meaning |
+## Import in chunks
+
+Use a session when one request could exceed the body limit or time out.
+
+### Create the session
+
+```http
+POST /api/v1/cloud/import/sessions
+Authorization: Bearer mig_...
+Content-Type: application/json
+
+{
+  "version": 7,
+  "chunk_count": 3,
+  "source_project_id": "prj_abcdefghijklmnopqrstuvwx",
+  "totals": { "keywords": 650, "rank_checks": 12000 }
+}
+```
+
+`chunk_count` is 1 to 500. The `201` response returns `session_id` and
+`chunk_limits` (body bytes, keywords, and history rows per chunk). A token can
+have only one active session.
+
+### Upload chunks
+
+Upload each chunk with `PUT .../sessions/{sessionId}/chunks/{index}` using a
+zero-based index. A chunk is either `"kind": "keywords"` with a `keywords`
+array or `"kind": "sections"` with the other package sections nested in a
+`sections` object.
+
+For alert targets that rely on a keyword ID, map each source `keyword_id` to
+`{ text, device, location, location_key }` in `sections.source_keyword_ids`
+and include `location_key` on the target in version 7. Check
+`counts.alert_rules_skipped` for skipped rules, including those with no
+matching targets.
+
+```json
+{
+  "checksum": "sha256:378e7b03e60f0c4bbe41d1abb3ec5fe6df2b3f800ac806b77b49bd98ab76b124",
+  "kind": "keywords",
+  "keywords": [{ "id": "kw_abcdefghijklmnopqrstuvwx", "keyword": "rank tracker api", "device": "desktop", "location": "United States", "location_key": "US", "target_url": null, "tags": [], "rankingHistory": [] }]
+}
+```
+
+Before compression, serialize `{ "version": 7, ...chunk }` as compact JSON
+without `checksum`, sorting object keys recursively and preserving array order.
+Set `checksum` to `sha256:` followed by the lowercase SHA-256 hex digest of
+those UTF-8 bytes. Re-sending a chunk with the same checksum returns `200`.
+A different checksum for the same index returns `409`. You can gzip a chunk
+with `Content-Encoding: gzip`. The size limit
+applies before and after decompression.
+
+### Finalize
+
+Call `POST .../sessions/{sessionId}/finalize` with an empty body or `{}` once
+every chunk is accepted. It returns the same job response as a one-request import.
+Calling it again after success returns the finished job.
+
+### Resume after a failure
+
+Keep `session_id`, `chunk_count`, and each chunk's checksum on the client. After
+a crash, upload every chunk whose success you did not record. If the connection
+drops during finalization, repeat the request. `200` means the import is done.
+`409` means chunks are missing or finalization is still running. A session left
+unfinished for 30 minutes fails, and you need a new token and session.
+
+## Status codes
+
+| Status | Meaning |
 | - | - |
-| `history_unknown_depth` | When present, received history rows with `requestedDepth: null`. |
-| `alert_rules`, `alert_rules_skipped` | Imported and skipped alert rules. |
-| `competitors` | Imported competitors. |
-| `notification_preferences` | Imported notification preferences. |
-| `saved_views` | Imported saved views. |
+| `200` | Chunk accepted, session finalized, or compatibility returned. |
+| `201` | Import finished in one request, or session created. |
+| `400` | Invalid JSON, package, chunk, or index. |
+| `401` | Missing or malformed migration token. |
+| `409` | Session or checksum conflict, missing chunks, finalization already running, or `self_import` (the package came from the destination project). |
+| `413` | Body or session payload too large. |
+| `419` | Migration token invalid, expired, or already used. |
+| `423` | The destination project is in migration hold. |
+| `429` | Rate limit exceeded. |
+| `500` | The import failed after the job started. |
 
-## Chunked session import
+Size and token limits are set with `BISIBILITY_MIGRATION_*` variables; see
+[Configuration](/self-hosting/configuration).
 
-<CloudImportSessions />
+## Related operations
+
+- [`GET /cloud/import/compatibility`](/api-reference/migration/check-instance-import-schema-compatibility) (`getCloudImportCompatibility`)
+- [`POST /cloud/import`](/api-reference/migration/run-an-instance-import) (`importCloudExport`)
+- [`POST /cloud/import/sessions`](/api-reference/migration/create-a-chunked-instance-import-session) (`createCloudImportSession`)
+- [`PUT /cloud/import/sessions/{sessionId}/chunks/{index}`](/api-reference/migration/upload-an-instance-import-chunk) (`uploadCloudImportChunk`)
+- [`POST /cloud/import/sessions/{sessionId}/finalize`](/api-reference/migration/finalize-a-chunked-instance-import-session) (`finalizeCloudImportSession`)
+- [`POST /projects/{project_id}/migration-tokens`](/api-reference/migration/mint-a-migration-token) (`mintMigrationToken`)
+
+Exact request and response schemas live in the generated API Reference.

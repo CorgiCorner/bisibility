@@ -193,6 +193,20 @@
         "non_html": "Pokud má tato URL vracet webovou stránku, zkontrolujte typ obsahu odpovědi.",
         "robots_disallowed": "Pokud očekáváte, že k této URL budou mít crawlery přístup, zkontrolujte pravidlo v robots.txt.",
         "other": "Zkontrolujte záznam pro tuto URL."
+      },
+      "openInPages": "Open in Pages",
+      "searchPlaceholder": "Filter issues or URLs…",
+      "urlSearchPlaceholder": "Filter URLs…",
+      "noMatchingIssues": "No issues match the current filter.",
+      "noMatchingUrls": "No URLs match this search.",
+      "onlyWithIssues": "Only with issues ({count, number})",
+      "allPages": "All URLs ({count, number})",
+      "severityFilter": {
+        "ariaLabel": "Filter issues by severity",
+        "all": "All ({count, number})",
+        "error": "Errors ({count, number})",
+        "warning": "Warnings ({count, number})",
+        "info": "Info ({count, number})"
       }
     },
     "allowance": {
@@ -236,7 +250,18 @@
       "healthScore": "Health Score",
       "crawledPages": "Crawled pages",
       "errors": "Errors",
-      "warnings": "Warnings"
+      "warnings": "Warnings",
+      "partial": "Částečný"
+    },
+    "config": {
+      "pageLimit": "{count, plural, one {Limit: # str.} few {Limit: # str.} many {Limit: # str.} other {Limit: # str.}}",
+      "schedule": "Plán: {cadence}",
+      "cadences": {
+        "off": "Off",
+        "daily": "Daily",
+        "weekly": "Weekly",
+        "monthly": "Monthly"
+      }
     }
   }
 }

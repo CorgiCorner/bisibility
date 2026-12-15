@@ -1,11 +1,17 @@
 "use client";
 
-import { HERO_VALUE_CLASS, HealthScoreRing } from "@/components/projects/ProjectMetricVisuals";
+import {
+  HERO_VALUE_CLASS,
+  HealthScoreRing,
+  PartialAuditBadge,
+} from "@/components/projects/ProjectMetricVisuals";
 import { useFormatter, useTranslations } from "next-intl";
 
 export function SiteAuditHealthStrip({
+  partial = false,
   summary,
 }: Readonly<{
+  partial?: boolean;
   summary: { pages: number; errors: number; warnings: number };
 }>) {
   const t = useTranslations("projectSiteAudit.healthStrip");
@@ -26,9 +32,10 @@ export function SiteAuditHealthStrip({
       <div className="grid grid-cols-2 gap-px bg-border sm:grid-cols-4">
         <div className="flex min-w-0 flex-col justify-between gap-2 bg-bg-elev px-4 py-3.5">
           <span className="text-[11px] font-medium text-fg-muted">{t("healthScore")}</span>
-          <div className="flex items-center gap-2.5">
-            <HealthScoreRing score={healthScore} />
+          <div className="flex flex-wrap items-center gap-2.5">
+            <HealthScoreRing partial={partial} score={healthScore} />
             <span className={HERO_VALUE_CLASS}>{format.number(healthScore)}</span>
+            {partial ? <PartialAuditBadge label={t("partial")} /> : null}
           </div>
         </div>
 

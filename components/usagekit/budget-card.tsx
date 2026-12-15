@@ -275,7 +275,7 @@ export function BudgetCardsPanel({
           <span
             key={key}
             aria-hidden
-            className="rounded-xl bg-fg/[0.05] block h-52 animate-pulse motion-reduce:animate-none"
+            className="rounded-card bg-bg-sunken block h-52 motion-safe:animate-pulse"
           />
         ))}
       </div>

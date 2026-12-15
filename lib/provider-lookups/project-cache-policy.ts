@@ -12,7 +12,7 @@ export function projectCacheTtl(fallback: number) {
   return scope.getStore() ?? fallback;
 }
 export function isProjectResultKey(key: string) {
-  return /^(kr:v2|km:v1|rk:v2|bl:v3|do:v1|ai:(?:v[12](?:-provider-domain-v1)?|v3-engines|prompt-research-v2)):/.test(
+  return /^(kr:v2|km:v1|rk:v2|bl:v3|do:v1|comp:v1|ai:(?:v[12](?:-provider-domain-v1)?|v3-engines|prompt-research-v2)):/.test(
     key,
   );
 }
@@ -61,13 +61,13 @@ export function unpackProjectCache(value: unknown) {
 /** All ai: lookups, including ai:prompt-research-v2:, share the 12-hour instance default. */
 export function instanceLookupTtl(key: string) {
   if (
-    key.startsWith("do:") &&
+    (key.startsWith("do:") || key.startsWith("comp:")) &&
     (process.env.READ_ONLY_DEMO === "1" || process.env.DEMO_MODE === "editable")
   )
     return 30 * 86400;
   const [env, fallback] = key.startsWith("bl:")
     ? ([process.env.BACKLINKS_CACHE_TTL_SECONDS, 86400] as const)
-    : key.startsWith("do:")
+    : key.startsWith("do:") || key.startsWith("comp:")
       ? ([process.env.DOMAIN_OVERVIEW_CACHE_TTL_SECONDS, 43200] as const)
       : key.startsWith("rk:")
         ? ([process.env.RANKED_KEYWORDS_CACHE_TTL_SECONDS, 43200] as const)

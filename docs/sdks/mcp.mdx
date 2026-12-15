@@ -1,148 +1,115 @@
 ---
 title: "MCP server"
-description: "Connect an MCP-compatible AI client to the bisibility API."
+description: "Connect an MCP client to bisibility over the hosted endpoint or a local server."
 ---
 
-An MCP server lets an MCP-compatible AI client call bisibility operations as
-tools instead of composing HTTP requests itself.
+The MCP server lets an AI client call bisibility operations as tools instead of
+writing HTTP requests. For step-by-step setup in Claude, ChatGPT, Codex, Cursor,
+or Grok, see [AI agents](/agents).
 
-## Install
+## Choose a server
 
-```bash
-npm install @bisibility/mcp@0.10.0
-```
+| Server | Address | Sign-in |
+| - | - | - |
+| Hosted endpoint (Streamable HTTP) | `https://bisibility.com/api/mcp` on the hosted Cloud, `https://your-host.example/api/mcp` on a self-hosted instance | OAuth in the browser or a bearer token |
+| Local server (stdio) | The `@bisibility/mcp` package on your computer | A credential in environment variables |
 
-The current docs-tested package is `@bisibility/mcp@0.10.0`. See
-[Versioning and support](/versioning).
+Both accept a project API key or a personal access token. The local package
+has its own release cycle, so the two servers can offer different tools.
+Call `tools/list` on the server you use. Tools that spend money are listed in
+[Paid MCP tools](/agents/paid-tools); scopes and the consent screen are in
+[Agent permissions](/agents/permissions).
 
-## Authenticate
+## Connect to the hosted endpoint
 
-The local stdio server reads the API root and credential from its environment:
-
-```bash
-export BISIBILITY_API_KEY="your-api-key"
-export BISIBILITY_BASE_URL="https://<region-host>/api/v1"
-```
-
-It accepts project API keys and
-[personal access tokens](/api/personal-access-tokens).
-
-The hosted Streamable HTTP server is available at:
-
-```text
-https://bisibility.com/api/mcp
-```
-
-Tools that spend provider money are listed in [Paid MCP tools](/agents/paid-tools).
-Scopes and the consent screen are in [Agent permissions](/agents/permissions).
-
-MCP clients that support OAuth discover the authorization flow automatically.
-bisibility uses Authorization Code with PKCE, dynamic client registration, and
-access tokens bound to the MCP resource. API keys and personal access tokens
-remain available for clients that manage bearer credentials directly. For how
-each client differs in tool visibility and approval, see
-[what each client exposes](/agents#what-each-client-exposes).
+Add the endpoint URL to your client. Clients that support MCP OAuth find the
+sign-in flow on their own and open the bisibility consent screen, so you never
+paste a long-lived credential. Other clients send a bearer token in the
+`Authorization: Bearer <token>` header.
 
 ### OAuth discovery and the MCP resource
 
-In Cloud, sign-in and tool requests use different origins:
+On the hosted Cloud, sign-in and tool calls use different hosts:
 
 | Purpose | Address |
 | - | - |
 | Authorization server and token issuer | `https://eu.bisibility.com` |
-| Streamable HTTP MCP resource | `https://bisibility.com/api/mcp` |
+| MCP resource | `https://bisibility.com/api/mcp` |
 | Authorization server metadata | [OAuth discovery](https://eu.bisibility.com/.well-known/oauth-authorization-server) |
-| MCP protected resource metadata | [Resource discovery](https://bisibility.com/.well-known/oauth-protected-resource/api/mcp) |
+| Protected resource metadata | [Resource discovery](https://bisibility.com/.well-known/oauth-protected-resource/api/mcp) |
 
-Start with the resource metadata and follow its `authorization_servers` value.
-The authorization server metadata supplies the registration, authorization,
-token and signing-key endpoints. Register the client's redirect URI, then use
-Authorization Code with **PKCE S256**. Public clients do not need a client secret.
+If you build your own client:
 
-Request the advertised MCP URL as the OAuth `resource`. The access token's
-`aud` must include that resource; the issuer origin alone is not the audience.
-Send the access token to the MCP resource, and use the issuer's token endpoint
-to refresh it. The consent screen delegates `read`, `write` or `admin` access
-within the signed-in user's project permissions.
+1. Read the resource metadata and follow its `authorization_servers` value.
+2. Register your redirect URI through dynamic client registration. Public
+   clients need no client secret.
+3. Use Authorization Code with **PKCE S256**, and send the MCP URL as the
+   OAuth `resource`. The access token's `aud` must include that URL.
+4. Send the access token to the MCP resource, and refresh it at the issuer's
+   token endpoint.
 
-Self-hosted instances use their own app origin for both sign-in and MCP. Discover
-their metadata instead of copying Cloud addresses. See
-[Authentication](/authentication#oauth-for-mcp) for the credential differences.
+A self-hosted instance uses its own origin for both sign-in and MCP. Read its
+metadata instead of copying the hosted Cloud addresses. See
+[Authentication](/authentication#oauth-for-mcp).
 
-## HTTP failures
+## Run the local server
 
-The Streamable HTTP endpoint returns JSON-RPC error envelopes for caught application
-failures, with `Cache-Control: no-store` and an `X-Bisibility-Request-Id` for support.
-Authentication challenges, rate-limit headers and HTTP statuses remain meaningful:
-`401` requires authentication, `403` refuses access, `426` requires a client update,
-and `429` enforces a rate limit. SDK parse and validation errors retain their codes.
-
-Transient dependency failures before tool dispatch return `503`; unexpected failures
-return `500`. A `Retry-After` header does not establish that replaying a tool is safe.
-After dispatch, an operation may have completed even if its response failed. Check its
-outcome before retrying mutating or paid work.
-
-The application allows 30 seconds for authentication and transport setup, and 260
-seconds overall. Live search-performance query reads default to a 25-second provider
-deadline (`ANALYTICS_READ_TIMEOUT_MS`, from 1000 to 120000 milliseconds). Invalid
-configuration retains the default. A provider timeout returns a `504` API problem inside the usual MCP tool
-error result; caller cancellation does not mark the connection for reauthorization.
-Runtime termination, framework startup failures and upstream responses can still
-produce a non-JSON response outside this application boundary.
-
-## Start the local server
-
-This copyable quickstart starts the docs-tested stdio server.
+Set the credential and API root, then start the server:
 
 ```bash
 export BISIBILITY_API_KEY="your-api-key"
-export BISIBILITY_BASE_URL="https://<region-host>/api/v1"
+export BISIBILITY_BASE_URL="https://your-host.example/api/v1"
 
 npx -y @bisibility/mcp@0.10.0
 ```
 
-Point your MCP client at that stdio command. The first useful read is the
-`list_projects` tool, which performs
-[`GET /projects`](/api-reference/projects/list-projects-visible-to-this-api-key).
+Point your MCP client at that command. These examples are tested with
+`@bisibility/mcp@0.10.0`. The
+[full MCP example](https://github.com/CorgiCorner/bisibility/blob/main/examples/mcp/quickstart.mjs)
+starts the server and calls a tool.
 
-The [complete MCP example](https://github.com/CorgiCorner/bisibility/blob/main/examples/mcp/quickstart.mjs)
-starts the server and calls `list_projects`.
+## Verify
 
-## Track AI observations and save an analysis
+Ask your client to call `list_projects`. It returns the projects your
+credential can see. On the hosted endpoint, `get_session_profile` lists all
+server tools, including any your client hides. If `read_only` is true, the
+connection has no write access. Check `client_note` for the number of tools
+marked `readOnlyHint`.
 
-Start with `get_project_context` and `get_ai_research_catalog`, then inspect saved topics,
-prompts, runs and samples. `get_prompt_tracker_history`, `get_prompt_tracker_trends` and
-`export_prompt_tracker_evidence` retain coverage, source identity and continuation metadata.
-They read stored evidence without purchasing a new observation.
+## Errors and retries
 
-Prompt Research finds questions to track. Today that is model-generated suggestions to
-review. `prompt_research_suggestions_preview` reviews the complete context, competitors,
-model and market without paid work. `prompt_research_suggestions_generate` requires write
-scope, the unchanged preview, explicit own-key actual-cost consent and a stable UUID retry
-key. The returned drafts are editable hypotheses. Accepting one creates a Prompt Tracker
-prompt and preserves its verified generation reference. It does not launch a baseline or
-activate a schedule.
+For transport errors, check the HTTP status and keep the
+`X-Bisibility-Request-Id` header for support.
 
-Use `create_agent_report` to save an approved analysis with its sources and limitations.
-A read-only connection can review stored data but cannot save a report or generate drafts.
-See [Prompt Tracker](/guides/prompt-tracker) and [Agent Reports](/guides/agent-reports).
+| Status | Meaning and action |
+| - | - |
+| `401` | Sign in again. |
+| `403` | Your credential or role does not allow this. |
+| `426` | Update your client. |
+| `429` | Rate limit reached; wait and retry. |
+| `503`, `500` | A temporary or internal server failure. |
 
-## Interpret research results
+Even on HTTP `200`, check `result.isError`. If true, read
+`result.structuredContent.error.status` for the API status, such as `504`
+for a provider timeout.
 
-For application API responses, read [rank coverage](/serp-observations#read-a-completed-check)
-before treating a null position as absence within the requested depth.
-Execution status and observation completeness describe different facts.
+A failed response does not prove the tool did nothing. Before you retry a tool
+that changes data or spends money, check whether it already ran.
 
-[Backlinks](/api/backlinks#partial-history) documents successful snapshots with
-unavailable history and [failed summary evidence](/api/backlinks#unconfirmed-history-cost).
-The latter remains an error response with unknown total cost, rather than a
-successful reusable snapshot. Consult [client compatibility](/compatibility)
-for the support verified for your installed package version.
+## Common tool flows
+
+- **Rank tracking**: Call `add_keywords`, then `run_rank_check`. If the check
+  is queued, poll `get_rank_history` for the keyword until the entry matching
+  the returned `run_id` reaches a final status. Pass the `check_` ID to
+  `get_rank_check_result`. A null position can mean the result was outside the
+  checked depth; see [rank coverage](/guides/rank-measurements#coverage-in-the-api).
+- **AI Visibility**: Start with `get_project_context` and
+  `get_ai_research_catalog`. History, trends, and evidence export read stored
+  results without buying new ones. See [Prompt Tracker](/guides/prompt-tracker).
+- **Reports**: `create_agent_report` saves an analysis with its sources. A
+  read-only connection cannot save reports. See [Reports](/guides/agent-reports).
 
 ## Next steps
 
-The [SDK method reference](/sdks/methods) maps common workflows to MCP tool
-names.
-
-The [MCP server source](https://github.com/CorgiCorner/bisibility-mcp) lists the
-complete tool surface.
+- Find any tool name in the [SDK method reference](/sdks/methods).
+- Browse the full tool list in the [MCP server source](https://github.com/CorgiCorner/bisibility-mcp).

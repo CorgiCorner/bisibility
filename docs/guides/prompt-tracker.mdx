@@ -1,78 +1,72 @@
 ---
 title: "Prompt Tracker"
-description: "Review prompt hypotheses, configure recurring observations and inspect retained evidence."
+description: "Track how AI engines answer your own questions over time, with the answers and citations kept as evidence."
 ---
 
-Prompt Tracker retains repeated observations of selected prompts. Each result records its
-exact prompt revision, source, model, market, observation time and available cost receipt.
-Brand Visibility reads provider datasets; Prompt Playground tests one-shot model responses.
-Prompt Research finds dataset questions by keyword. Selected questions become Prompt Tracker prompts.
-Keep these sources separate when interpreting a result.
+**Prompt Tracker** asks AI engines your questions, on demand or on a schedule, and
+keeps every answer with its exact prompt text, engine, model, market, time, and
+cost. These answers feed the [AI Visibility](/guides/ai-visibility) tabs.
 
-## Set up topics and prompts
+## Before you begin
 
-Open **Prompt Tracker** in your project. Add a topic, then enter the exact prompts you want
-to observe. Editing a prompt creates a new immutable revision; earlier answers keep
-their original text and revision. Archiving configuration retains its evidence.
+- Connect a provider and turn on engines, as described in
+  [AI Visibility](/guides/ai-visibility).
+- You need the Editor role or higher to add prompts and start runs.
 
-Choose a supported source and market explicitly. Consumer scraping, model API responses
-and Google AI Overview have different locale and model capabilities. Unsupported settings
-are refused before provider work.
+## Add prompts
 
-## Research questions by keyword
+1. Open **AI Visibility** and select the **Prompts** tab.
+2. Choose **Add prompts**. Enter **One prompt** or use **Bulk (one per line)**.
+3. To group questions, pick a topic or choose **Add topic**. Select **Add**.
 
-Open **Prompt Research**, enter a keyword or choose a relevant keyword from your tracker
-topics and tracked keywords, then review the cost quote before confirming the lookup.
-Research covers **ChatGPT, United States, English**, with up to 100 dataset rows per lookup.
-Credits and your own provider account use the same reviewed payment flow.
+Write each prompt the way a customer would ask it. Leave your brand name out to
+measure real visibility; a prompt that names your brand counts as branded.
 
-Questions come from DataForSEO's LLM Mentions dataset, built mostly from Google
-“People also ask” questions. They are not logged ChatGPT prompts or measured AI demand.
-Dataset volume only orders results and is not displayed as AI usage volume.
-Similar questions are merged, with the highest-volume wording first.
+You can also add prompts from [Prompt Research](/guides/prompt-research)
+or save a manual preset from [Model Playground](/guides/model-playground).
 
-Expand a question to inspect brand mentions and deduplicated cited sources. “You” marks
-citations to your project domain. Select untracked questions, review the wording and
-choose an existing topic or type a new one, then confirm. Acceptance retains the provider
-report reference and does not start a tracking run or enable a schedule.
+Saving a prompt does not run it or spend money. Editing a prompt saves a new
+revision; earlier answers keep the text they measured. Archiving keeps all
+evidence.
 
-Normalized provider results follow the project’s data cache setting (Settings > Data cache),
-falling back to the instance default when unset. Results are shared per account and request,
-isolated by provider payer. Removing a shared result from Data cache clears it for that account. Cached reads cost nothing. Tracked, brand and own-domain flags are derived
-from the current project on every read. Provider failures and shortened evidence remain
-explicit. Keyword lookup is currently an app workflow; existing suggestion API operations
-are unchanged.
+## Run prompts
 
-## Preview a run or configure a schedule
+1. Choose **Run now** for all active prompts, regardless of which rows you
+   checked. For one prompt, open its details and use the engine button (for
+   example, **Run in Gemini**) or **Ask other engines** if it has an answer.
+2. Check the prompt count, choose the source and engine, then select
+   **Preview configuration and cost**.
+3. Review the estimated cost and choose **Run checks**.
 
-Select prompts and source configurations, then inspect the run preview before confirming
-paid work. Schedules start disabled. Enabling or changing a schedule requires a fresh
-review and explicit consent. Missed occurrences do not create a paid catch-up backlog.
+Canceling a run stops new requests. Work already paid for is still collected.
+A retry never buys a second attempt silently.
 
-Cancellation stops new submissions. Work already purchased can still be collected and
-settled. A retry keeps the original submission identity; it cannot silently buy another
-attempt after an ambiguous provider response.
+## Schedule runs
 
-## Read results and export evidence
+Open **Runs** and select the **Schedules** tab. Choose
+**New Prompt Tracker schedule**. It includes all active prompts. Check the count
+and set the timing and engine. Schedules start disabled
+unless you select **Enable this schedule after approval**. Choose
+**Preview configuration and cost**, review the budget, and select **Save schedule**.
+Missed runs are skipped.
 
-Open a retained run and page through its samples. Answer and citation details show the
-matching prompt revision, source, requested/effective locale and observation time. Unused
-search results remain separate from cited sources. Cached answers keep their original dates.
+## Read results
 
-History and trends show eligible-answer denominators and coverage. Pending, failed,
-partial, absent AI Overview and unknown values remain explicit. Period comparisons require
-compatible revisions, sources, models, markets and brand configuration, with at least 90%
-coverage in each period.
+Open a run from **Run history** to see each answer with its cited sources.
+Missing values stay marked as unknown, never as zero.
 
-CSV and JSON downloads include their selected scope and completeness. A bounded partial
-download supplies continuation metadata; resume it rather than treating it as a complete
-project export. CSV values are protected against spreadsheet formulas.
+Use **Compare** to compare two runs. Trends compare periods only when the
+prompts, engines, markets, and brand settings match and each period has at least
+90% coverage.
+
+**Export CSV** and **Export JSON** download the selected scope. A large export
+may arrive in parts. Keep requesting the next part until the export is complete.
 
 ## Read through the API
 
-Set `BISIBILITY_BASE_URL` to your instance API root, `BISIBILITY_API_KEY` to a read-scoped
-credential and `BISIBILITY_PROJECT_ID` to the project public ID. This example only reads
-saved context, the free catalog and retained runs.
+Set `BISIBILITY_BASE_URL` to your instance API root, `BISIBILITY_API_KEY` to a
+project API key with read permission, and `BISIBILITY_PROJECT_ID` to the project public ID.
+This example reads saved context, the engine catalog, and recent runs.
 
 {/* docs-example:start ai-tracking-read-evidence */}
 {/* Generated from examples/ai-tracking/read-evidence.sh. Do not edit. */}
@@ -94,6 +88,6 @@ printf '\nOK ai-tracking-read-evidence\n'
 ```
 {/* docs-example:end ai-tracking-read-evidence */}
 
-Use the [API contract](/api/ai-tracking) and [SDK/MCP method reference](/sdks/methods)
-for launch, generation, evidence pagination and retry fields. To save an interpretation
-of the retained evidence, use [Agent Reports](/guides/agent-reports).
+For run, schedule, and export fields, see the [Prompt Tracker](/api/ai-tracking) API
+and the [SDK method reference](/sdks/methods) for SDK and MCP methods. To save your
+own analysis of the results, use [Reports](/guides/agent-reports).

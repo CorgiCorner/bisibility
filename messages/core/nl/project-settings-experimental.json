@@ -5,6 +5,7 @@
     "module": {
       "competitors": "Concurrenten"
     },
-    "saveError": "Experimentele modules konden niet worden opgeslagen."
+    "saveError": "Experimentele modules konden niet worden opgeslagen.",
+    "empty": "Momenteel zijn er geen experimentele modules beschikbaar."
   }
 }

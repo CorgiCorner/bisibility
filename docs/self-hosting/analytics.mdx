@@ -1,99 +1,76 @@
 ---
 title: "Product analytics"
-description: "Configure optional operator-owned Plausible analytics and understand the neutral event contract."
+description: "Connect your own Plausible analytics and see which product events exist."
 ---
 
 [Production checklist](/self-hosting#production-checklist)
 
-Self-host builds do not include the hosted product analytics SDK or session
-recorder. No hosted project key is configured or read by the self-host runtime.
+A self-hosted instance sends no product analytics by default. It includes no
+hosted analytics code, session recorder, or consent banner.
 
-Operators can optionally connect their own [Plausible](https://plausible.io)
-instance with `NEXT_PUBLIC_PLAUSIBLE_URL` and `NEXT_PUBLIC_PLAUSIBLE_DOMAIN`.
-Both values are required. This integration is disabled by default and does not
-show the hosted product analytics consent banner.
+## Connect Plausible
 
-For published Compose images, set both values in `.env` and recreate the app
-container with `docker compose -f compose.yaml up -d --force-recreate app`.
-Request-rendered login and app pages read these values at runtime; rebuilding
-the image is unnecessary. Clearing either value and recreating the app disables
-the integration. Custom prerendered pages retain their build-time configuration
-until rebuilt.
+To count visits with your own [Plausible](https://plausible.io) instance:
 
-The shared UI retains neutral event contracts for operator-owned integrations.
-The events below describe those contracts; their presence does not load a
-tracker or send data to the hosted service. Hosted consent and replay controls
-are maintained with the hosted implementation.
+1. Set both values in `.env`:
 
-## Event contract
+   ```bash
+   NEXT_PUBLIC_PLAUSIBLE_URL=https://analytics.example.com
+   NEXT_PUBLIC_PLAUSIBLE_DOMAIN=rank.example.com
+   ```
 
-Event names use `snake_case`, and each event accepts only the properties listed
-below. Domain names, websites, hostnames, keyword text, email addresses, login
-details, passwords, API keys, and credentials are never event properties.
+2. Recreate the app container:
 
-| Event | Side | Emitted when | Properties |
-| - | - | - | - |
-| `$pageview` | Client | The SDK records a page view. | Redacted `$current_url` |
-| `module_navigation_clicked` | Client | A product module is selected. | `module`, `source` |
-| `product_action_clicked` | Client | An add, import or export action is selected. | `module`, `action`, `source` |
-| `onboarding_entered` | Client | The authenticated onboarding page renders with analytics consent. | None |
-| `landing_cta_submitted` | Client | The landing-page call to action is submitted. | `has_website: boolean` |
-| `landing_cost_estimate_opened` | Client | The landing-page cost estimate is opened. | None |
-| `seo_challenge_joined` | Client | A project member explicitly starts the 30-day SEO challenge. | None |
-| `seo_challenge_card_ready` | Client | The Day 1 card first loads after starting the challenge. | `elapsed_ms` |
-| `seo_challenge_card_download_clicked` | Client | A participant selects Download Day 1 card. | None |
-| `seo_cost_calculator_changed` | Client | A marketing SEO workload change settles; never on initial render or shared-state restoration. | `surface: "home" \| "pricing"`, `selection`, `frequency`, `funding_mode`, bucketed `rank_volume`, `research_volume`, `domain_volume`, `backlink_volume`; no exact volumes |
-| `language_switched` | Client | The marketing language switcher changes the locale. | `from`, `to`, `surface: "marketing_header" \| "marketing_mobile_menu"` |
-| `marketing_cta_clicked` | Client | A call to action on a hosted marketing page is selected. | `page`, `cta`, `slot`, optional `page_version: "legacy" \| "outcomes_v2"` |
-| `user_signed_up` | Server | A user account is created. | `method: "otp" \| "github" \| "google"` |
-| `onboarding_project_created` | Server | The onboarding project is created. | `frequency` |
-| `provider_connection_tested` | Server | A provider connection test finishes. | `provider`, `ok`, `error_category` |
-| `provider_connected` | Server | A provider is connected. | `provider`, `surface: "onboarding" \| "getting_started" \| "settings"` |
-| `free_request_used` | Server | A successful free provider request is made. | `provider`, `feature`, `trigger` |
-| `paid_request_used` | Server | A successful provider request has measured paid usage. | `provider`, `feature`, `trigger`, `payment` |
-| `analytics_data_synced` | Server | A connection first successfully stores analytics data. | `provider`, `trigger` |
-| `keywords_added` | Server | Keywords are added manually or imported. | `keyword_count`, `market_count`, `source: "manual" \| "search_console"`, `surface` |
-| `rank_check_preview_completed` | Server | A first-check preview is queued, completes, or fails. | `provider`, `status: "queued" \| "completed" \| "failed"`, `duration_ms`, `surface: "onboarding" \| "getting_started"` |
-| `onboarding_step_skipped` | Client | An onboarding step is skipped. | `step`, optional `reason` |
-| `onboarding_completed` | Server | Project onboarding is completed. | `has_provider`, `keyword_count`, `first_check_ran` |
-| `getting_started_cta_clicked` | Client | A getting-started action is selected. | `step`, `cta: "primary" \| "accelerate" \| "go_further"`, optional `card` |
-| `setup_video_opened` | Client | A getting-started setup video is opened. | `step` |
-| `ui_option_selected` | Client | An opted-in design-system control changes. | `module`, `control`, `value` |
-| `consent_updated` | Server, anonymous | Analytics choices are saved. This event carries no identity. | `analytics`, `replay`, `version` |
+   ```bash
+   docker compose -f compose.yaml up -d --force-recreate app
+   ```
 
-The `surface` property is derived on the server from the active product flow. It
-is not accepted from client input.
+Pages rendered on request pick up changes when you recreate the app. Rebuild
+prerendered pages whenever you change either value. To turn analytics off,
+clear either value and recreate the app.
 
-Server events also have validated `client` and `auth_kind` metadata, with an
-optional semantic `client_version`. Project events carry the project's public
-identifier. Raw client headers and user text are never forwarded.
+## Events
 
-## Account analytics consent
+The table shows examples of product events and their properties.
+Event properties never include domains, keywords, email addresses, or credentials.
+Server events also include the client type, the authentication method, and,
+for project events, the project's public ID.
 
-Personal credentials can read `GET /api/v1/me/analytics-consent` and set
-`PUT /api/v1/me/analytics-consent` with `{ "analytics": true }` or
-`{ "analytics": false }`. No stored decision means analytics is off. Project
-keys cannot change account consent. Third-party OAuth grants cannot change it. An API retry preserves its original time and source while it is current.
-An explicit browser save records a new decision time. Acceptance expires after six months and
-refusal after seven days; an expired choice is pending until an explicit new
-decision. Account synchronization retains the original decision time.
+| Event | When | Properties |
+| - | - | - |
+| `$pageview` | A page is viewed. | `$current_url` (redacted) |
+| `module_navigation_clicked` | A product module is opened. | `module`, `source` |
+| `product_action_clicked` | An add, import, or export action is chosen. | `module`, `action`, `source` |
+| `onboarding_entered` | Onboarding opens with analytics consent. | None |
+| `landing_cta_submitted` | The landing page call to action is submitted. | `has_website` |
+| `landing_cost_estimate_opened` | The landing page cost estimate is opened. | None |
+| `seo_challenge_joined` | A member starts the 30-day SEO challenge. | None |
+| `seo_challenge_card_ready` | The Day 1 challenge card loads. | `elapsed_ms` |
+| `seo_challenge_card_download_clicked` | The Day 1 card is downloaded. | None |
+| `seo_cost_calculator_changed` | A user pauses after changing the cost calculator settings. | `surface`, `selection`, `frequency`, `funding_mode`, bucketed volumes |
+| `language_switched` | The site language changes. | `from`, `to`, `surface` |
+| `marketing_cta_clicked` | A marketing page call to action is chosen. | `page`, `cta`, `slot`, `page_version` |
+| `user_signed_up` | An account is created. | `method` |
+| `onboarding_project_created` | The onboarding project is created. | `frequency` |
+| `provider_connection_tested` | A provider connection test finishes. | `provider`, `ok`, `error_category` |
+| `provider_connected` | A provider is connected. | `provider`, `surface` |
+| `free_request_used` | A free provider request succeeds. | `provider`, `feature`, `trigger` |
+| `paid_request_used` | A paid provider request succeeds. | `provider`, `feature`, `trigger`, `payment` |
+| `analytics_data_synced` | A connection stores analytics data for the first time. | `provider`, `trigger` |
+| `keywords_added` | Keywords are added or imported. | `keyword_count`, `market_count`, `source`, `surface` |
+| `rank_check_preview_completed` | A first rank check preview is queued, completes, or fails. | `provider`, `status`, `duration_ms`, `surface` |
+| `onboarding_step_skipped` | An onboarding step is skipped. | `step`, `reason` |
+| `onboarding_completed` | Onboarding finishes. | `has_provider`, `keyword_count`, `first_check_ran` |
+| `getting_started_cta_clicked` | A getting-started action is chosen. | `step`, `cta`, `card` |
+| `setup_video_opened` | A setup video is opened. | `step` |
+| `ui_option_selected` | A tracked control changes. | `module`, `control`, `value` |
+| `consent_updated` | Saving analytics preferences triggers an anonymous event. | `analytics`, `replay`, `version` |
 
-The existing browser controls save the same account choice after sign-in.
-A valid browser choice can initialize an account without a stored decision;
-an existing account decision takes precedence. Session replay stays a separate
-browser choice and cannot be enabled through this API. Consent storage by
-itself does not enable a tracker in self-hosted builds.
+## Analytics consent
 
-## Disable analytics
-
-Leave `NEXT_PUBLIC_POSTHOG_KEY` unset and do not configure the complete
-Plausible pair:
-
-```bash
-# NEXT_PUBLIC_POSTHOG_KEY=
-# NEXT_PUBLIC_PLAUSIBLE_DOMAIN=
-# NEXT_PUBLIC_PLAUSIBLE_URL=
-```
-
-With both providers disabled, bisibility loads no analytics provider, installs
-no analytics sink, sends no analytics events, and shows no consent banner.
+Analytics is off for each user until they opt in. Browser controls save the
+user's choice. A personal access token can read or set it with `GET /api/v1/me/analytics-consent`
+and `PUT /api/v1/me/analytics-consent` (`{ "analytics": true }`). Project API
+keys and third-party OAuth apps cannot change it. An opt-in expires after six
+months, and an opt-out expires after seven days. Storing consent alone does
+not load any tracker on a self-hosted instance.

@@ -231,7 +231,7 @@ export function backlinksTableColumns(
     {
       accessorKey: "domainAuthority",
       cell: ({ row }) => <MetricCell value={row.original.domainAuthority} />,
-      header: "DA",
+      header: t("domainRatingAbbr"),
       id: "authority",
       meta: { align: "end", title: t("domainAuthority") },
       minSize: 64,

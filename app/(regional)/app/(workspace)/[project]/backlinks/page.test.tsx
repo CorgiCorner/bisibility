@@ -49,6 +49,7 @@ vi.mock("@/components/shell/PageContent", () => ({
 vi.mock("@/lib/actions/backlinks", () => ({
   analyzeBacklinksAction: mocks.analyze,
   loadMoreBacklinkRowsAction: vi.fn(),
+  loadReferringDomainsAction: vi.fn(),
 }));
 vi.mock("@/lib/actions/demo-research", () => ({
   listDemoBacklinksAction: mocks.listStored,

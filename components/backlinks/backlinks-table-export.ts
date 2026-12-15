@@ -1,4 +1,5 @@
 import type { BacklinksRow } from "@/lib/backlinks/types";
+import type { ReferringDomainRow } from "@/lib/providers/types";
 import { csvRowWithNumberFormat } from "@/lib/ui/csv";
 import {
   aggregateBacklinksView,
@@ -88,12 +89,37 @@ function linksCsv(rows: readonly BacklinksRow[], now: Date) {
   );
 }
 
+function referringDomainsCsv(rows: readonly ReferringDomainRow[]) {
+  const lines = rows.map((row) =>
+    csvRowWithNumberFormat(
+      [
+        row.domain,
+        row.rank,
+        row.backlinks,
+        row.dofollowBacklinks,
+        row.referringPages,
+        row.spamScore,
+        row.firstSeen ?? "",
+      ],
+      String,
+    ),
+  );
+  return [
+    "referring_domain,rank,backlinks,dofollow_backlinks,referring_pages,spam_score,first_seen",
+    ...lines,
+  ].join("\n");
+}
+
 export function backlinksExportContent(input: {
   now: Date;
+  referringDomains?: readonly ReferringDomainRow[];
   rows: readonly BacklinksRow[];
   slice: BacklinksSlice;
   view: BacklinksView;
 }) {
+  if (input.view === "referring_domains" && input.referringDomains) {
+    return referringDomainsCsv(input.referringDomains);
+  }
   if (input.view !== "backlinks") return aggregateCsv(input.view, input.rows, input.now);
   return input.slice === "one_per_domain"
     ? domainCsv(input.rows, input.now)

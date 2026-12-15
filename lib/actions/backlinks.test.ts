@@ -2,16 +2,24 @@ import { UnsupportedBacklinksTargetError } from "@/lib/backlinks/target";
 import { APP_REQUEST_ORIGIN } from "@/lib/provider-usage/surface";
 import { DeploymentAdmissionExhaustedError } from "@/lib/providers/execution-extension-errors";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { analyzeBacklinksAction, loadMoreBacklinkRowsAction } from "./backlinks";
+import {
+  analyzeBacklinksAction,
+  loadMoreBacklinkRowsAction,
+  loadReferringDomainsAction,
+} from "./backlinks";
 
 const mocks = vi.hoisted(() => ({
   actor: { id: "user_1" },
   analyze: vi.fn(),
   loadMore: vi.fn(),
+  loadReferringDomains: vi.fn(),
   project: { id: "project_1", publicId: "prj_1" },
   requireScope: vi.fn(),
 }));
 
+vi.mock("@/lib/backlinks/referring-domains", () => ({
+  loadReferringDomains: mocks.loadReferringDomains,
+}));
 vi.mock("@/lib/backlinks/service", () => ({
   analyzeBacklinks: mocks.analyze,
   loadMoreBacklinkRows: mocks.loadMore,
@@ -230,4 +238,65 @@ describe("backlinks action target failures", () => {
       ).rejects.toBe(failure);
     },
   );
+});
+
+describe("loadReferringDomainsAction payment enforcement", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mocks.requireScope.mockResolvedValue(mocks.project);
+  });
+
+  it("rejects non-estimate calls without cost cap or accepted payment before authorization", async () => {
+    await expect(
+      loadReferringDomainsAction({
+        includeSubdomains: true,
+        limit: 100,
+        offset: 0,
+        projectId: "prj_1",
+        target: "example.com",
+        targetScope: "site",
+      }),
+    ).rejects.toThrow();
+    expect(mocks.requireScope).not.toHaveBeenCalled();
+    expect(mocks.loadReferringDomains).not.toHaveBeenCalled();
+  });
+
+  it("forces requirePayment=true server-side on paid calls even if client sends requirePayment=false", async () => {
+    mocks.loadReferringDomains.mockResolvedValue({ ok: true, rows: [] });
+    await loadReferringDomainsAction({
+      acceptedPayment: { quoteToken: "signed_token" },
+      includeSubdomains: true,
+      limit: 100,
+      offset: 0,
+      projectId: "prj_1",
+      requirePayment: false,
+      target: "example.com",
+      targetScope: "site",
+    });
+    expect(mocks.loadReferringDomains).toHaveBeenCalledWith(
+      expect.objectContaining({ projectId: "project_1" }),
+      expect.objectContaining({
+        acceptedPayment: { quoteToken: "signed_token" },
+        requirePayment: true,
+      }),
+    );
+  });
+
+  it("allows estimateOnly calls with client requirePayment for quote discovery", async () => {
+    mocks.loadReferringDomains.mockResolvedValue({ ok: true, estimate: true });
+    await loadReferringDomainsAction({
+      estimateOnly: true,
+      includeSubdomains: true,
+      limit: 100,
+      offset: 0,
+      projectId: "prj_1",
+      requirePayment: true,
+      target: "example.com",
+      targetScope: "site",
+    });
+    expect(mocks.loadReferringDomains).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({ estimateOnly: true, requirePayment: true }),
+    );
+  });
 });

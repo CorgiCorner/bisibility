@@ -31,17 +31,28 @@ export { BacklinksHistoryEvidenceError } from "./history-evidence";
 
 import { BacklinksHistoryEvidenceError } from "./history-evidence";
 
+export function requiredBacklinksRate(input: {
+  context?: typeof LIST_PROVIDER_RATE_CONTEXT;
+  itemCount: number;
+  rate:
+    | ReturnType<typeof backlinksRates>["rows"]
+    | ReturnType<typeof backlinksRates>["referringDomains"];
+  source: BacklinksSource;
+}) {
+  return requiredEstimatedCostCents({
+    context: input.context ?? LIST_PROVIDER_RATE_CONTEXT,
+    itemCount: input.itemCount,
+    providerId: input.source.provider.id,
+    rate: input.rate,
+  });
+}
+
 function rateEstimate(input: {
   itemCount: number;
   rate: ReturnType<typeof backlinksRates>["rows"];
   source: BacklinksSource;
 }) {
-  return requiredEstimatedCostCents({
-    context: LIST_PROVIDER_RATE_CONTEXT,
-    itemCount: input.itemCount,
-    providerId: input.source.provider.id,
-    rate: input.rate,
-  });
+  return requiredBacklinksRate(input);
 }
 
 export function backlinksEstimate(input: {
@@ -67,7 +78,7 @@ export function backlinksEstimate(input: {
   return { history, rows, summary, total: history + rows + summary };
 }
 
-function providerTarget(input: {
+export function providerBacklinksTarget(input: {
   includeSubdomains: boolean;
   scope: BacklinkTargetScope;
   target: string;
@@ -79,7 +90,9 @@ function providerTarget(input: {
   };
 }
 
-function paidCallInput(input: {
+const providerTarget = providerBacklinksTarget;
+
+export function paidBacklinksCallInput(input: {
   costLimit?: RequestCostLimit;
   origin: ProviderRequestOrigin;
   projectId: string;
@@ -96,6 +109,8 @@ function paidCallInput(input: {
     trigger: "manual" as const,
   };
 }
+
+const paidCallInput = paidBacklinksCallInput;
 
 export async function fetchBacklinksAnalysis(input: {
   payment?: BacklinksPayment;

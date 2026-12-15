@@ -2342,6 +2342,21 @@
         "promptSchedules": "Prompt-checks pr. uge"
       },
       "previewFailed": "Ændringen kunne ikke forhåndsvises. Prøv igen."
+    },
+    "domainContext": {
+      "aria": "Domænemoduler",
+      "domainOverview": "Domain Overview",
+      "backlinks": "Backlinks",
+      "competitors": "Konkurrenter",
+      "quickPickAria": "Hurtigt domænevalg",
+      "quickPickLabel": "Hurtigt skift:",
+      "yourSite": "Dit website",
+      "moreCompetitors": "+{count, number} flere",
+      "lessCompetitors": "Vis færre",
+      "tracked": "Overvåget",
+      "trackCompetitor": "Overvåg konkurrent",
+      "tracking": "Tilføjer...",
+      "trackError": "Kunne ikke tilføje konkurrent. Opdater og prøv igen."
     }
   }
 }

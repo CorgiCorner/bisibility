@@ -88,7 +88,7 @@ export const featureStatus = {
     docs: "/docs/integrations",
   },
   competitorBenchmarking: {
-    label: "competitor benchmarking and Share of Voice",
+    label: "competitor discovery, Share of Voice and keyword gap benchmarking",
     status: "shipped",
     docs: "/docs/guides/competitors",
   },

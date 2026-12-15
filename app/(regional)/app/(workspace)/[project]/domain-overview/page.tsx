@@ -115,6 +115,7 @@ export default async function DomainOverviewPage({
       saveSelectedKeywordsAction,
     },
     { resolveProjectAccess },
+    { addManagedCompetitor },
     { getDomainOverviewPageContext },
     { researchScopeKey },
   ] = await Promise.all([
@@ -122,6 +123,7 @@ export default async function DomainOverviewPage({
     import("@/components/domain-overview/domain-overview-workspace-model"),
     import("@/lib/actions/domain-overview"),
     import("@/lib/queries/_auth"),
+    import("@/lib/actions/competitors"),
     import("@/lib/queries/domain-overview"),
     import("@/lib/research/scope"),
   ]);
@@ -224,6 +226,7 @@ export default async function DomainOverviewPage({
         ) : null}
         <DomainOverviewMessagesBoundary ttlSeconds={context.cacheTtlSeconds}>
           <DomainOverviewWorkspace
+            addCompetitorAction={context.canTrackCompetitor ? addManagedCompetitor : undefined}
             analyzeAction={analyzeDomainOverviewAction}
             context={context}
             initialEstimate={estimateView(estimate)}

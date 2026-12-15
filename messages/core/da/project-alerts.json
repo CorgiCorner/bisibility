@@ -126,7 +126,8 @@
         "rule": "Regel",
         "project": "Projekt",
         "condition": "Betingelse"
-      }
+      },
+      "anyTrackedCompetitor": "Enhver overvåget konkurrent"
     },
     "delivery": {
       "deadLetter": "Mislykket / opgivet",
@@ -175,7 +176,8 @@
       "statusLearning": "Indlæring",
       "statusSetup": "Kræver opsætning",
       "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · Klik faldt · {percent, number}%} rise {AI Search · Klik steg · {percent, number}%} other {Ændring i AI Search-måling · {percent, number}%}}} impressions {{direction, select, drop {AI Search · Visninger faldt · {percent, number}%} rise {AI Search · Visninger steg · {percent, number}%} other {Ændring i AI Search-måling · {percent, number}%}}} ctr {{direction, select, drop {AI Search · CTR faldt · {percent, number}%} rise {AI Search · CTR steg · {percent, number}%} other {Ændring i AI Search-måling · {percent, number}%}}} other {Ændring i AI Search-måling · {percent, number}%}}",
-      "aiSearchPeriod": "{days, number} dage"
+      "aiSearchPeriod": "{days, number} dage",
+      "anyTrackedCompetitor": "Enhver overvåget konkurrent"
     },
     "drawer": {
       "savePaused": "Gem på pause",
@@ -296,7 +298,13 @@
         "target": "Vælg mindst ét mål.",
         "thresholdPosition": "Vælg en grænseplacering.",
         "topN": "Vælg top-N-grænsen."
-      }
+      },
+      "anyTrackedCompetitor": "Enhver overvåget konkurrent",
+      "chooseCompetitor": "Vælg en konkurrent",
+      "customCompetitorDomain": "Brugerdefineret domæne...",
+      "customCompetitorLabel": "Brugerdefineret konkurrentdomæne",
+      "useAnyTrackedCompetitor": "Eller overvåg enhver sporet konkurrent",
+      "customCompetitorPlaceholder": "competitor.com"
     },
     "webhook": {
       "description": "Hændelser: alert.fired, alert.digest og alert.daily_cap_reached. Hvert aktiveret endpoint i dette projekt modtager alle alerts fra webhook-kanalen. Den hemmelige HMAC-nøgle lagres krypteret, kan kun gemmes og kan ikke vises igen.",

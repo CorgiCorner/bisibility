@@ -162,17 +162,17 @@ export function OssAccountsTable({
           }}
           sortingMode={server ? "server" : "client"}
           layout="auto"
-          emptyState={
-            <p role="status" className="p-4 text-sm text-fg-muted">
-              {state === "loading"
-                ? t("loading")
-                : state === "unavailable"
-                  ? t("unavailable")
-                  : t("empty")}
-            </p>
-          }
         />
       </div>
+      {(state === "loading" || state === "unavailable" || filtered.length === 0) && (
+        <p role="status" className="p-4 text-sm text-fg-muted">
+          {state === "loading"
+            ? t("loading")
+            : state === "unavailable"
+              ? t("unavailable")
+              : t("empty")}
+        </p>
+      )}
     </Card>
   );
 }

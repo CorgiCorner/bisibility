@@ -1,94 +1,69 @@
 ---
 title: "Self-hosting"
-description: "Choose and prepare a bisibility self-hosting deployment."
+description: "What a self-hosted instance runs, how to install it, and what to check before real users arrive."
 ---
 
-bisibility is a Next.js app backed by PostgreSQL and Valkey (or any
-Redis-compatible endpoint). This page is the operator landing: choose a
-deployment, understand the required services, and see what you own. Detailed
-procedures live on the linked pages.
+A self-hosted instance runs bisibility on your own servers. You own the data,
+manage upgrades and backups, and pay providers directly.
 
-The database requires **PostgreSQL 16 or newer**. PostgreSQL 16 is the tested
-major version and is included in Compose. For an external or managed database,
-check its server version before installation; validate newer major versions in
-your environment before upgrading. The migration command refuses PostgreSQL 15
-and older before applying any migration.
+## Install options
 
-## Choose your deployment
+| Goal | Use | Learn more |
+| - | - | - |
+| Try it on your computer | Local demo with synthetic data | [Local demo](/self-hosting/docker#local-demo) |
+| Production, manual rank checks only | `compose.yaml` | [Production Compose](/self-hosting/docker#production-compose) |
+| Production with schedules | `compose.yaml` plus the worker overlays | [Compose topology commands](/self-hosting/docker#compose-topology-commands) |
+| Managed platform in one click | Railway template | [Railway self-hosting](/self-hosting/railway) |
 
-| Goal | Use | Temporal | Learn more |
-| - | - | :-: | - |
-| Evaluate locally | Local seeded demo | No | [Local demo](/self-hosting/docker#local-demo) |
-| Production, manual checks only | `compose.yaml` | No | [Production Compose](/self-hosting/docker#production-compose) |
-| Production, scheduled checks | `compose.yaml` + `compose.worker.yaml` (+ optional `compose.temporal.yaml`) | Yes | [Temporal](/self-hosting/temporal) |
-| Split or custom deployment | Individual images | Depends | [Docker self-hosting](/self-hosting/docker) |
-
-The local demo is a throwaway evaluation with seeded synthetic data and a fixed
-sign-in code. It is insecure by design: anyone who can reach the app can sign
-in. Do not convert a demo install to production. For production, start with a
-fresh environment and database; the empty database redirects the first visit to
-`/setup`.
+The local demo accepts a fixed sign-in code from anyone who can reach it. Never
+turn a demo into a production installation. Start production with a fresh
+environment and an empty database.
 
 ## Production topology
 
-Web/API, the migration job, PostgreSQL, and Valkey or a compatible Redis
-endpoint are always required. The worker and Temporal are required only for
-scheduled checks; manual checks work without them.
+Every instance needs the app, a one-shot migration job, PostgreSQL, and Valkey
+(or another Redis-compatible endpoint). Add the worker and Temporal only when
+you want schedules; manual rank checks work without them.
 
 | Service | Process or image | Always required |
 | - | - | :-: |
 | Web/API | Repository `Dockerfile` | Yes |
-| Migration job | Prisma and data migration runner using the web image | Yes |
-| PostgreSQL | Managed database | Yes |
-| Valkey | Managed service or compatible Redis endpoint | Yes |
-| Temporal worker | Repository `Dockerfile.worker` | For scheduled checks |
-| Temporal Server | Self-hosted Temporal services or Temporal Cloud | For scheduled checks |
+| Migration job | Runs database migrations with the web image | Yes |
+| PostgreSQL | PostgreSQL 16 or newer | Yes |
+| Valkey | Valkey or a compatible Redis endpoint | Yes |
+| Worker | Repository `Dockerfile.worker` | For schedules |
+| Temporal | Bundled Temporal Server or Temporal Cloud | For schedules |
 
-The canonical Compose family is:
-
-- `compose.yaml` is the core production topology: web/API, migrations,
-  PostgreSQL, and Valkey or a compatible Redis endpoint. Manual checks only.
-- `compose.worker.yaml` adds the worker and uses an external Temporal endpoint
-  from your environment.
-- `compose.temporal.yaml` adds the bundled Temporal Server and is combined with
-  the worker overlay.
-- Web and worker remain on the same immutable release.
-
-For the commands, see
-[Compose topology commands](/self-hosting/docker#compose-topology-commands).
-
-bisibility ships without a rank data source. The operator connects a SERP
-provider, stores its credentials, and pays the provider directly. See
-[Integrations](/integrations).
-
-## What the operator owns
-
-| Responsibility | Where to learn more |
-| - | - |
-| Security guidance and production preflight | [Security](/self-hosting/security) |
-| Environment variables and public-origin values | [Configuration](/self-hosting/configuration) |
-| Provider credentials and provider charges | [Integrations](/integrations) |
-| PostgreSQL backups and tested restores | [Backup and restore](/self-hosting/backup-restore) |
-| Upgrades | [Upgrades](/self-hosting/upgrades) |
-| Operator closeout of incomplete historical BYOK imports | [Historical financial closeout](/self-hosting/historical-financial-closeout) |
-| Monitoring | [Operator observability](/self-hosting/operations#operator-observability-optional) |
-| Startup troubleshooting | [Troubleshooting](/self-hosting/troubleshooting) |
-| Worker and Temporal operations (when scheduling is enabled) | [Temporal](/self-hosting/temporal) |
+Run the app and the worker from the same immutable release. bisibility ships
+with no rank data: you connect a SERP provider and pay it directly (see
+[Providers](/integrations)).
 
 ## Production checklist
 
-Complete this checklist before the instance serves anyone other than you.
+Complete this list before anyone other than you uses the instance.
 
-| Check | Why it matters | Details |
+| Check | Why | Details |
 | - | - | - |
-| `BETTER_AUTH_SECRET` and `BISIBILITY_SECRETS_KEY` generated and backed up | Replacing them later signs out every user and leaves stored provider credentials undecryptable | [Application secrets](/self-hosting/security#application-secrets) |
-| `SITE_URL` and `BETTER_AUTH_URL` point at the public origin | Both are blank and fail before Compose starts; incorrect origins break OAuth redirects and auth callbacks | [Required environment variables](/self-hosting/configuration#required-environment-variables) |
-| `DEPLOYMENT_ENV` set to `production` | The public template ships the production value and has no development fallback | [Operations](/guides/operations) |
-| `DEMO_FIXED_OTP` and `DEMO_INSTANCE_INSECURE_AUTH_ACK` unset | Together they accept a fixed sign-in code from anyone who reaches the app | [Fixed OTP](/self-hosting/security#fixed-otp) |
-| Email provider configured | Without one, nobody can receive a sign-in code | [Email delivery](/self-hosting/email) |
-| `BISIBILITY_CLIENT_IP_HEADER` set when a proxy or CDN is in front | Without it, anonymous API callers share one rate-limit bucket and audit entries record no source IP | [Trusted client IP](/self-hosting/security#trusted-client-ip) |
-| `SELF_HOSTED_ALLOW_INDEXING` reviewed | Fails closed to a restrictive policy; set `true` only if the instance should appear in search results | [Optional environment variables](/self-hosting/configuration#optional-environment-variables) |
-| SERP provider connected and its monthly budget capped | No provider means no real rank data, and no cap means no spend ceiling | [Integrations](/integrations) |
-| PostgreSQL backups running and a restore tested | Every upgrade and migration path assumes you can roll back | [Upgrade with a distribution manifest](/self-hosting/upgrades#upgrade-with-a-distribution-manifest) |
-| Web app and worker pinned to the same release | Version skew fails the worker schema guard and can corrupt a cutover | [Production topology](/self-hosting#production-topology) |
-| `LEGAL_TERMS_URL` and `LEGAL_PRIVACY_URL` set if you need a consent line | The sign-in consent line stays hidden until at least one of them points at your document | [Required environment variables](/self-hosting/configuration#required-environment-variables) |
+| `BETTER_AUTH_SECRET` and `BISIBILITY_SECRETS_KEY` generated and backed up | Losing them signs everyone out and makes stored provider credentials unreadable. | [Application secrets](/self-hosting/security#application-secrets) |
+| `SITE_URL` and `BETTER_AUTH_URL` set to the public origin | Wrong values break sign-in and OAuth callbacks. | [Required environment variables](/self-hosting/configuration#required-environment-variables) |
+| `DEPLOYMENT_ENV=production` | Keep the value set in the starter file. | [Configuration](/self-hosting/configuration) |
+| `DEMO_FIXED_OTP` and `DEMO_INSTANCE_INSECURE_AUTH_ACK` unset | Together they let anyone sign in with a fixed code. | [Fixed OTP](/self-hosting/security#fixed-otp) |
+| Email provider configured | Without it, nobody receives a sign-in code. | [Email delivery](/self-hosting/email) |
+| `BISIBILITY_CLIENT_IP_HEADER` set behind a proxy or CDN | Without it, anonymous callers share one rate limit, and audit entries have no source IP. | [Trusted client IP](/self-hosting/security#trusted-client-ip) |
+| `SELF_HOSTED_ALLOW_INDEXING` reviewed | Search engines are blocked unless you set it to `true`. | [Optional environment variables](/self-hosting/configuration#optional-environment-variables) |
+| SERP provider connected and monthly budgets checked | A missing project budget blocks paid requests. An unlimited project budget removes the default monthly cap. | [Providers](/integrations) |
+| PostgreSQL backups running and a restore tested | Every upgrade assumes you can roll back. | [Backup and restore](/self-hosting/backup-restore) |
+| App and worker on the same release | Different revisions make `/api/v1/health` report `degraded`. By default, the worker stops if the database schema is newer. | [Production topology](/self-hosting#production-topology) |
+| `LEGAL_TERMS_URL` or `LEGAL_PRIVACY_URL` set if you need a consent line | The sign-in consent line stays hidden until one is set. | [Required environment variables](/self-hosting/configuration#required-environment-variables) |
+
+## Run and maintain
+
+| Task | Page |
+| - | - |
+| Harden the instance | [Security](/self-hosting/security) |
+| Set environment variables | [Configuration](/self-hosting/configuration) |
+| Run the worker and Temporal | [Temporal and scheduled checks](/self-hosting/temporal) |
+| Monitor and administer | [Operations](/self-hosting/operations) |
+| Upgrade to a new release | [Upgrades](/self-hosting/upgrades) |
+| Back up and restore | [Backup and restore](/self-hosting/backup-restore) |
+| Fix startup problems | [Troubleshooting](/self-hosting/troubleshooting) |

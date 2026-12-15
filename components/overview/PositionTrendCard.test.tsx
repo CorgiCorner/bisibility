@@ -210,7 +210,9 @@ describe("PositionTrendCard", () => {
       takeawayLoading: true,
     });
 
-    expect(container.querySelector("div[aria-hidden].animate-pulse")).toBeInTheDocument();
+    expect(
+      container.querySelector("div[aria-hidden][class*='motion-safe:animate-pulse']"),
+    ).toBeInTheDocument();
   });
 
   it("plots the day's markers and hides them from the legend toggle", async () => {

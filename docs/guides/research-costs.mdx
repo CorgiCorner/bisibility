@@ -1,0 +1,49 @@
+---
+title: "Research costs"
+description: "How paid lookups are priced, reused, and capped across the research tools."
+---
+
+Check the payment method before you confirm a lookup. When you use your own
+provider credentials, the provider bills your account directly. See
+[Providers](/integrations).
+
+## See the price first
+
+Look for the estimate on the action button or in the review dialog. A button
+marked **free, cached** reuses a saved result. The final cost can differ from
+the estimate.
+
+You need the Editor role or higher to start paid lookups. Viewers can open saved results.
+
+## Reuse results for free
+
+In **Settings > Advanced > Result reuse**, set how long matching lookups can
+reuse saved results. This applies to **Keyword research**, **Keyword metrics**,
+**Ranked keywords**, **Backlinks**, **Domain overview**, **Brand visibility**,
+**Prompt research**, and eligible [Site Audit](/guides/site-audit#saved-reports)
+requests through the API or MCP.
+
+- A shorter window also applies to results you already have.
+- A longer window applies only to results fetched after the change.
+- In **Cached results**, **Remove** deletes an entry without running a search
+  or deleting reports or history. If you remove a shared **Prompt Research** result,
+  other projects on the same account may have to pay for the next lookup.
+
+**Refresh now** runs a new paid lookup.
+
+[Model Playground](/guides/model-playground) runs that use your own provider
+credentials bypass this window. So do in-app site audits.
+In [SERP Playground](/guides/serp-playground),
+choose **Open saved result** to reuse a complete match from the last 100 searches
+or **Run new search** to pay for a fresh one.
+
+## Stay within budget
+
+Set monthly provider limits on **Usage** (see [Budget cap](/integrations#budget-cap)).
+Reaching a provider limit stops paid requests only for the affected payment
+method and group (**App & schedules** or **API & agents**). A shared project
+limit can stop both groups. Cached results stay available.
+
+## Next step
+
+Start with [Keyword Research](/guides/keyword-research).

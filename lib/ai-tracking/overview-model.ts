@@ -1,7 +1,7 @@
 import { type AiVisibilityQuery, firstQueryValue } from "@/lib/ai-tracking/ai-visibility-paths";
 import { TRACKING_ENGINES, type TrackingEngine } from "@/lib/ai-tracking/contract";
 import { isPublicIdOfType } from "@/lib/db/public-id-resources";
-import { normalizeDomain } from "@/lib/domains/normalize";
+import { domainMatchesExactHost, normalizeDomain } from "@/lib/domains/normalize";
 import type { AiVisibilitySearchConsoleContext } from "./search-console-context";
 
 /**
@@ -245,9 +245,7 @@ export function citationHost(url: string): string | null {
 
 /** Own site and competitor domains match with or without a leading www, and not as a subdomain. */
 export function hostOnSite(host: string, domain: string | null): boolean {
-  if (!domain) return false;
-  const site = normalizeDomain(domain);
-  return Boolean(site && host === site);
+  return domainMatchesExactHost(host, domain);
 }
 
 export function overviewDayKey(iso: string, timeZone: string): string | null {

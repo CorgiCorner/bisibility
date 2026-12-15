@@ -126,7 +126,8 @@
         "rule": "ルール",
         "project": "プロジェクト",
         "condition": "条件"
-      }
+      },
+      "anyTrackedCompetitor": "追跡中のいずれかの競合"
     },
     "delivery": {
       "deadLetter": "失敗 / デッドレター",
@@ -175,7 +176,8 @@
       "statusLearning": "学習中",
       "statusSetup": "要設定",
       "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · クリック数が減少 · {percent, number}%} rise {AI Search · クリック数が増加 · {percent, number}%} other {AI Search 指標の変化 · {percent, number}%}}} impressions {{direction, select, drop {AI Search · 表示回数が減少 · {percent, number}%} rise {AI Search · 表示回数が増加 · {percent, number}%} other {AI Search 指標の変化 · {percent, number}%}}} ctr {{direction, select, drop {AI Search · CTRが減少 · {percent, number}%} rise {AI Search · CTRが増加 · {percent, number}%} other {AI Search 指標の変化 · {percent, number}%}}} other {AI Search 指標の変化 · {percent, number}%}}",
-      "aiSearchPeriod": "{days, number} 日間"
+      "aiSearchPeriod": "{days, number} 日間",
+      "anyTrackedCompetitor": "追跡中のいずれかの競合"
     },
     "drawer": {
       "savePaused": "一時停止で保存",
@@ -296,7 +298,13 @@
         "target": "対象を 1 つ以上選択してください。",
         "thresholdPosition": "しきい値となる順位を入力してください。",
         "topN": "Top N の境界を入力してください。"
-      }
+      },
+      "anyTrackedCompetitor": "追跡中のいずれかの競合",
+      "chooseCompetitor": "競合を選択",
+      "customCompetitorDomain": "カスタムドメイン...",
+      "customCompetitorLabel": "カスタム競合ドメイン",
+      "useAnyTrackedCompetitor": "または追跡中のすべての競合を監視",
+      "customCompetitorPlaceholder": "competitor.com"
     },
     "webhook": {
       "description": "イベント：alert.fired、alert.digest、alert.daily_cap_reached。このプロジェクトで有効なすべてのエンドポイントが、Webhookチャネルのすべてのアラートを受信します。HMACシークレットは保存時に暗号化され、書き込み専用のため、後から確認することはできません。",

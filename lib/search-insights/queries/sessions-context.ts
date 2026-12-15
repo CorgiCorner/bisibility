@@ -1,7 +1,11 @@
 import "server-only";
 
 import { prisma } from "@/lib/db/prisma";
-import { addDays, dateKey, type FinalizedWindow } from "@/lib/search-insights/dates";
+import {
+  dateKey,
+  type FinalizedWindow,
+  organicSessionsImportCoversWindow,
+} from "@/lib/search-insights/dates";
 import { resolveOrganicSessionsProperty } from "@/lib/search-insights/sync/sessions-credentials";
 import type { ImportObservabilityFacts } from "./import-observability";
 
@@ -113,22 +117,7 @@ export function importStateView(
   };
 }
 
-export function organicSessionsImportCoversWindow(
-  importState: SearchInsightsImportState | null,
-  window: FinalizedWindow,
-  comparesPrevious = true,
-) {
-  if (!importState?.finalizedThroughDate) return false;
-  if (importState.finalizedThroughDate < window.current.end) return false;
-  const oldestStoredDate =
-    importState.state === "completed"
-      ? importState.earliestTargetDate
-      : importState.cursorDate
-        ? addDays(importState.cursorDate, 1)
-        : null;
-  const earliestRequiredDate = comparesPrevious ? window.previous.start : window.current.start;
-  return Boolean(oldestStoredDate && oldestStoredDate <= earliestRequiredDate);
-}
+export { organicSessionsImportCoversWindow };
 
 export function organicSessionsPropertyForWindow(
   context: OrganicSessionsContext,

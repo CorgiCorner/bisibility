@@ -193,6 +193,20 @@
         "non_html": "이 URL이 웹 페이지를 제공해야 한다면 응답의 Content-Type을 확인하세요.",
         "robots_disallowed": "크롤러가 이 URL에 접근해야 한다면 robots.txt 규칙을 검토하세요.",
         "other": "이 URL에 기록된 점검 내용을 검토하세요."
+      },
+      "openInPages": "Open in Pages",
+      "searchPlaceholder": "Filter issues or URLs…",
+      "urlSearchPlaceholder": "Filter URLs…",
+      "noMatchingIssues": "No issues match the current filter.",
+      "noMatchingUrls": "No URLs match this search.",
+      "onlyWithIssues": "Only with issues ({count, number})",
+      "allPages": "All URLs ({count, number})",
+      "severityFilter": {
+        "ariaLabel": "Filter issues by severity",
+        "all": "All ({count, number})",
+        "error": "Errors ({count, number})",
+        "warning": "Warnings ({count, number})",
+        "info": "Info ({count, number})"
       }
     },
     "allowance": {
@@ -236,7 +250,18 @@
       "healthScore": "Health Score",
       "crawledPages": "Crawled pages",
       "errors": "Errors",
-      "warnings": "Warnings"
+      "warnings": "Warnings",
+      "partial": "부분"
+    },
+    "config": {
+      "pageLimit": "{count, plural, other {제한: #페이지}}",
+      "schedule": "일정: {cadence}",
+      "cadences": {
+        "off": "Off",
+        "daily": "Daily",
+        "weekly": "Weekly",
+        "monthly": "Monthly"
+      }
     }
   }
 }

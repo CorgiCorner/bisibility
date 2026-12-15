@@ -1,401 +1,75 @@
 ---
-title: "App session API: runs and schedules"
-description: "Use the signed-in app API to inspect rank-check runs and manage schedules."
+title: "Runs"
+description: "Read rank-check runs, their counts and costs, and why checks were deferred."
 ---
 
-This page documents the app routes under `/api/rank-check-runs` and
-`/api/check-schedules`, plus `/api/operations`. These routes require a signed-in
-session and project access. They are separate from the versioned REST API
-described in [API overview](/api/overview).
+A run is a batch of rank checks, started manually, by the API, by a retry, or by
+a [schedule](/api/schedules). Read runs through the REST API to follow progress
+and cost. For statuses as the app shows them, see [Run rank checks](/guides/runs).
 
-Unless noted otherwise, successful responses use this envelope:
-
-```json
-{ "data": {} }
-```
-
-List responses also include `meta.next_cursor`. Validation failures return a
-problem response with status `400`; authentication, project access, missing
-resources, and conflicting commands return `401`, `403`, `404`, and `409`
-respectively.
-
-## REST check correlation
-
-The versioned REST check request, `POST /api/v1/keywords/{keyword_id}/checks`, returns
-`202` with `{ "id": "rcr_...", "status": "queued" }` when it queues work. Its
-`id` is the run ID, not a rank-check ID. Poll
-`GET /api/v1/keywords/{keyword_id}/rank-checks?status=completed` and select the history
-row whose `run_id` equals that ID. The matching row includes the final position
-and rank-check ID. `run_id` is `null` only for legacy history rows that predate
-runs.
-
-Versioned REST run reads and the corresponding MCP tools include `deferral_reasons`, a list of distinct typed reasons. `provider_account_blocked` identifies account refusals before sending; `usage_unconfirmed` identifies an accounting hold. Retry is a new paid attempt subject to current admission.
-
-## Selection payload
-
-`POST /api/rank-check-runs/preview` and `POST /api/rank-check-runs` both take a
-`spec`. It is one of these strict objects:
-
-```json
-{ "kind": "single", "keywordId": "kw_a00000000000000000000000", "v": 1 }
-```
-
-```json
-{
-  "kind": "selected",
-  "keywordIds": ["kw_a00000000000000000000000"],
-  "v": 1
-}
-```
-
-```json
-{ "kind": "filter", "query": { "...": "rank tracker query" }, "v": 1 }
-```
-
-```json
-{ "kind": "all", "v": 1 }
-```
-
-The `selected` form accepts 1 to 1,000 unique keyword public IDs. The `filter`
-form carries the full rank-tracker query state: `filters`, `grouped: false`,
-`lens`, `page`, `pageSize`, `savedViewId`, `search`, and `sort`.
-
-`depth`, when supplied, is one of `10`, `20`, `50`, or `100`. `providerId` is
-optional.
-
-## Runs
-
-### Preview a run
+## List runs
 
 ```http
-POST /api/rank-check-runs/preview
-Content-Type: application/json
+GET /api/v1/projects/{project_id}/rank-check-runs?segment=history&limit=50
+Authorization: Bearer <api_key>
 ```
 
-```json
-{
-  "projectId": "prj_a00000000000000000000000",
-  "spec": { "kind": "all", "v": 1 },
-  "depth": 100
-}
-```
+| Query | Description |
+| - | - |
+| `segment` | `history` (default) lists runs by creation time, newest first, including runs that have not started. `planned` lists only scheduled runs that have not started, including blocked ones. |
+| `status` | Comma-separated statuses: `planned`, `blocked`, `queued`, `running`, `cancelling`, `completed`, `cancelled`. |
+| `limit` | 1 to 200, default 50. |
+| `cursor` | The `next_cursor` from the previous page, unchanged. |
 
-The response contains a short-lived `previewToken`, counts, exclusions, a cost
-estimate, and budget state. Send that token unchanged when launching the run.
-`estimate.costCents` is the most the run can cost. When `estimate.maxReadsPerCheck`
-is above `1`, a check may read a keyword once more (it ranked in the previous
-check and is missing now, or the first read returned no results), the estimate
-covers every such read, and most checks cost less.
-
-```json
-{
-  "data": {
-    "budget": {
-      "blocked": false,
-      "capCents": null,
-      "mode": "allocation",
-      "reason": null,
-      "remainingAfterCents": null,
-      "spentCents": null
-    },
-    "estimate": {
-      "costCents": 120,
-      "maxReadsPerCheck": 1,
-      "perTargetCents": 12,
-      "unknownCostTargets": 0
-    },
-    "excluded": [],
-    "executable": 10,
-    "expiresAt": "2026-09-03T10:05:00.000Z",
-    "keywordCount": 10,
-    "matched": 10,
-    "previewToken": "signed-token",
-    "selectionHash": "hash",
-    "targetCount": 10
-  }
-}
-```
-
-`excluded[].reason` is one of `paused`, `manual`, `in_progress`, `no_provider`,
-or `other_project`. Budget `reason` is `budget_missing`, `budget_exhausted`,
-`duplicate`, `no_provider`, or `null`. A `budget_missing` reason requires the project
-owner to configure a monthly budget in Settings > Usage before retrying.
-
-### Launch a run
+## Read one run
 
 ```http
-POST /api/rank-check-runs
-Content-Type: application/json
-Idempotency-Key: run-20260903-001
+GET /api/v1/projects/{project_id}/rank-check-runs/{run_id}
+Authorization: Bearer <api_key>
 ```
 
-```json
-{
-  "projectId": "prj_a00000000000000000000000",
-  "previewToken": "signed-token",
-  "spec": { "kind": "all", "v": 1 }
-}
-```
+Run IDs start with `rcr_`. A run includes:
 
-`idempotencyKey` may be sent in the body instead of the header. It must contain
-8 to 128 characters. A normal success returns `data` containing the run object
-described below. When all selected keywords already have checks in progress,
-the successful response is:
+- `counts`: `requested`, `total`, `completed`, `failed`, `deferred`, `skipped`,
+  and `cancelled` checks.
+- `outcome`: `succeeded`, `partial`, `failed`, `deferred`, or `null` while running.
+- `cost_cents`, `keyword_count`, `launched_at`, `finished_at`, and
+  `parent_run_id` for a retry.
+- `deferral_reasons`: the distinct reasons checks were deferred.
 
-```json
-{
-  "data": {
-    "message": "All selected keywords already have rank checks in progress.",
-    "outcome": "nothing_to_run",
-    "reason": "already_in_progress"
-  }
-}
-```
+The REST check request `POST /api/v1/keywords/{keyword_id}/checks` can return
+`202` with a run ID. To find its result, see
+[Checks](/api/checks#read-the-result).
 
-### List and retrieve runs
+## Deferred checks
 
-```http
-GET /api/rank-check-runs?project=prj_a00000000000000000000000&segment=history
-GET /api/rank-check-runs/rcr_a00000000000000000000000?project=prj_a00000000000000000000000
-```
+A deferred check was not sent, or its cost was not confirmed. Common reasons:
 
-List parameters are `project` (required), `segment` (`history` by default or
-`planned`), `status` (a comma-separated list), `limit` (1 to 200, default 50),
-and `cursor`. The allowed status values are `planned`, `blocked`, `queued`,
-`running`, `cancelling`, `completed`, and `cancelled`. The planned segment
-returns unlaunched planned and blocked runs. History returns launched runs,
-including ones later blocked during launch, and skipped scheduled occurrences.
-A skipped occurrence is retained as an audit trace but does not count as a
-launched run.
+| Reason | Meaning |
+| - | - |
+| `budget_exhausted`, `budget_missing` | A spending limit was reached or the project budget is missing. Set the project budget on the **Usage** page. |
+| `credits_exhausted` | The available credits do not cover the check. |
+| `no_provider`, `credentials_unavailable` | No SERP provider connection is available for this check. |
+| `provider_account_blocked` | The provider account refused the request before sending. |
+| `usage_unconfirmed` | Provider accounting is unresolved. |
+| `rate_limited` | A provider rate limit or cooldown prevented the check. |
 
-Run lists use keyset pagination. History is ordered by its launch instant
-(`launchedAt`, or `finishedAt` for a skipped occurrence) then public ID
-descending; planned runs are ordered by `plannedFor` then public ID ascending.
-The opaque cursor is base64url JSON with version `3`, timestamp `t`, and
-`public_id`; pass it back unchanged as `cursor`.
+Retrying deferred checks is a new paid attempt that is checked against your
+budget again. Fixing the provider account does not requeue them by itself.
 
-The list response is `{ "data": [run], "meta": { "next_cursor": string | null } }`.
-The detail response adds `selectionSpec` to the same run object.
+## Start, retry, and cancel runs
 
-```json
-{
-  "data": {
-    "kind": "rank_check",
-    "id": "rcr_a00000000000000000000000",
-    "status": "completed",
-    "outcome": "succeeded",
-    "trigger": "scheduled",
-    "selectionKind": "scheduled_due",
-    "counts": {
-      "requested": 10,
-      "total": 10,
-      "skipped": 0,
-      "completed": 10,
-      "failed": 0,
-      "deferred": 0,
-      "cancelled": 0
-    },
-    "keywordCount": 10,
-    "targetCount": 10,
-    "estimatedCostCents": 120,
-    "costCents": 120,
-    "blockedReason": null,
-    "plannedFor": "2026-09-03T10:00:00.000Z",
-    "startedAt": "2026-09-03T10:00:02.000Z",
-    "finishedAt": "2026-09-03T10:00:30.000Z",
-    "parentRunId": null,
-    "checkSchedulePublicId": "sch_a00000000000000000000000",
-    "launchedAt": "2026-09-03T10:00:00.000Z",
-    "parentRelation": null,
-    "parentRunPublicId": null,
-    "requestedBy": {
-      "avatarUrl": "https://example.com/avatar.png",
-      "initials": "EU",
-      "name": "Example User"
-    }
-  }
-}
-```
+Start checks in **Rank Tracker** and manage them in **Runs**, or launch checks
+through the REST API with [Checks](/api/checks) and recurring runs with
+[Schedules](/api/schedules). The app uses signed-in session routes under
+`/api/rank-check-runs` for preview, launch, retry, skip, and cancel. Those routes
+need a browser session, not a project API key, and are not part of the
+versioned REST API.
 
-`outcome` is `succeeded`, `partial`, `failed`, `deferred`, or `null`. `trigger`
-is `manual`, `scheduled`, `api`, or `retry`. `selectionKind` is `single`,
-`selected`, `filter`, `all`, `scheduled_due`, `retry_failed`, `rerun`, or
-`legacy_schedule`.
+## Related operations
 
-### List run items
+- [`GET /projects/{project_id}/rank-check-runs`](/api-reference/rank-checks/list-rank-check-runs) (`listRankCheckRuns`)
+- [`GET /projects/{project_id}/rank-check-runs/{run_id}`](/api-reference/rank-checks/get-a-rank-check-run) (`getRankCheckRun`)
+- [`POST /keywords/{keyword_id}/checks`](/api-reference/rank-checks/queue-a-rank-check) (`runRankCheck`)
 
-```http
-GET /api/rank-check-runs/rcr_a00000000000000000000000/items?project=prj_a00000000000000000000000
-```
-
-This list accepts `status`, `limit`, and `cursor` in addition to required
-`project`. Its allowed item statuses are `queued`, `running`, `completed`,
-`failed`, `deferred`, `cancelled`, `skipped`, and `blocked`. Items are keyset
-ordered by creation time and a private database tie-breaker. The cursor is opaque;
-pass it back unchanged.
-
-Each item includes an opaque stable `id`, `status`, `estimatedCostCents`, `actualCostCents`,
-`blockedReason`, `notBefore`, `startedAt`, `finishedAt`, `keyword` (`publicId`,
-`text`, `location`, `device`), and `rankCheck` when one exists. `rankCheck`
-contains `publicId`, `position`, `rankingUrl`, and `errorCode`. `deferralCode` is the
-typed reason for a deferred result. `accountBlocks` lists the connection public ID, provider
-label and typed account reason for each pre-send refusal, including attempts followed by a
-completed fallback or a later provider failure.
-
-### Change a run
-
-All commands below take `{ "projectId": "prj_..." }` and return the updated
-run in `data`.
-
-| Request | Body additions | Behavior |
-| - | - | - |
-| `POST /api/rank-check-runs/{id}/cancel` | None | Requests cancellation for a queued or running run. |
-| `POST /api/rank-check-runs/{id}/run-now` | None | Starts a planned or blocked run now. |
-| `POST /api/rank-check-runs/{id}/skip` | None | Skips one planned occurrence and retains it in History. |
-| `POST /api/rank-check-runs/{id}/retry` | `relation`: `retry_failed` or `retry_deferred` | Creates a retry run for matching targets. |
-
-A `provider_account_blocked` deferral means the provider account prevented sending.
-`usage_unconfirmed` indicates unresolved accounting. Retrying deferred checks is an explicit
-paid action that checks current admission again; account verification does not requeue them.
-
-As with launch, a retry can return the `nothing_to_run` response instead of a
-run object.
-
-## Schedules
-
-### List, create, and retrieve schedules
-
-```http
-GET /api/check-schedules?project=prj_a00000000000000000000000
-POST /api/check-schedules
-GET /api/check-schedules/sch_a00000000000000000000000?project=prj_a00000000000000000000000
-```
-
-Create with a strict JSON object containing `projectId`, `name`, and
-`frequency`. `name` is 1 to 80 characters. The frequency is `paused`, `manual`,
-`daily`, `weekly`, `monthly`, or `custom_cron`. `custom_cron` requires
-`cronExpression`; accepted expressions run no more often than hourly.
-
-Optional fields are `cronExpression`, `jitterMinutes` (0 to 120, default 60),
-`timezone` (an IANA time zone or `null` for the project time zone),
-`providerPolicy`, `serpDepth`, and `timeOfDay` (`HH:mm` or `null`).
-
-```json
-{
-  "projectId": "prj_a00000000000000000000000",
-  "name": "Weekdays",
-  "frequency": "custom_cron",
-  "cronExpression": "0 6 * * 1-5",
-  "jitterMinutes": 15,
-  "timezone": "Europe/Warsaw",
-  "timeOfDay": null
-}
-```
-
-Creation returns `{ "data": { "publicId": "sch_..." } }`. A schedule
-resource contains `publicId`, `name`, `enabled`, `isDefault`, `keywordCount`,
-`frequency`, `cronExpression`, `jitterMinutes`, `timezone`, `timeOfDay`,
-`providerPolicy`, and `serpDepth`.
-
-### Update, delete, and set the default
-
-```http
-PATCH /api/check-schedules/sch_a00000000000000000000000
-DELETE /api/check-schedules/sch_a00000000000000000000000
-POST /api/check-schedules/sch_a00000000000000000000000/set-default
-Content-Type: application/json
-```
-
-`PATCH` accepts `projectId` plus any create field and `enabled`. `DELETE` and
-`set-default` require only `projectId`. Create, update, and set-default return
-`{ "data": { "publicId": "sch_..." } }`; delete returns
-`{ "data": { "deleted": true } }`.
-
-### Manage members
-
-```http
-POST /api/check-schedules/sch_a00000000000000000000000/keywords
-DELETE /api/check-schedules/sch_a00000000000000000000000/keywords
-Content-Type: application/json
-```
-
-Both requests take this strict body:
-
-```json
-{
-  "projectId": "prj_a00000000000000000000000",
-  "keywordIds": ["kw_a00000000000000000000000"]
-}
-```
-
-Provide 1 to 500 keyword public IDs. Each response is
-`{ "data": { "updated": number } }`. Adding a keyword moves it to this
-schedule; deleting it from this membership returns it to manual checking.
-
-## Operations snapshot
-
-```http
-GET /api/operations?project=prj_a00000000000000000000000
-```
-
-This session-authenticated endpoint returns active rank-check runs and active
-Search Console imports for the app header. A rank-check operation includes
-`provider`, a nullable SERP provider catalogue ID, and `providerLabel`, its
-nullable catalogue label. The label is present only when the run's recorded
-launch policy names a known provider; otherwise both fields are `null`.
-`nextCheckAt` is the earliest queued check for a queued or running run, or `null`
-while a target is in flight or no queued check has a start time.
-`firstNotBefore` exposes that time before the first target starts, otherwise `null`.
-`startedTargets` counts targets with execution evidence, excluding unstarted
-queued, skipped, and cancelled targets. `hasRunningTargets` reports whether a
-target is currently in flight. `scheduleTiming` explains the schedule's spread
-or start window, or is `null` for a run without a schedule.
-`launchedAt` records materialization; `startedAt` is `null` until the first target
-is claimed or started, and is not reset by subsequent checks. A run completed
-without materializing targets has equal `startedAt` and `finishedAt`.
-`etaSeconds` is a nullable server-side throughput estimate: it is available only
-after at least three completed targets and 30 seconds of elapsed execution.
-`snapshotAt` is the server time used for relative operation copy.
-
-The response is an unwrapped snapshot:
-
-```json
-{
-  "operations": [
-    {
-      "kind": "rank_check",
-      "id": "rcr_a00000000000000000000000",
-      "provider": "serpapi",
-      "providerLabel": "SerpApi",
-      "status": "running",
-      "outcome": null,
-      "trigger": "scheduled",
-      "selectionKind": "scheduled_due",
-      "counts": {
-        "requested": 10,
-        "total": 10,
-        "skipped": 0,
-        "completed": 4,
-        "failed": 0,
-        "deferred": 0,
-        "cancelled": 0
-      },
-      "keywordCount": 10,
-      "targetCount": 10,
-      "estimatedCostCents": 120,
-      "costCents": 48,
-      "blockedReason": null,
-      "etaSeconds": 90,
-      "plannedFor": null,
-      "nextCheckAt": null,
-      "snapshotAt": "2026-09-03T10:00:30.000Z",
-      "startedAt": "2026-09-03T10:00:00.000Z",
-      "finishedAt": null,
-      "parentRunId": null
-    }
-  ]
-}
-```
-
-An operations entry can also have `kind: "gsc_import"`, with `id`, `state`,
-and `progress: { "done": number, "total": number }`.
+Exact request and response schemas live in the generated API Reference.

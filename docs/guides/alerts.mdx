@@ -1,190 +1,119 @@
 ---
-title: "Configure alerts"
-description: "Create rank-change and AI Search metric-change rules with in-app, email, and signed webhook delivery."
+title: "Alerts"
+description: "Get notified in the app, by email, or by webhook about changes in rankings or AI Search traffic."
 ---
 
-Rank alerts are evaluated after a completed rank check. Creating a rank rule does
-not immediately query a SERP provider or evaluate historical checks. AI Search
-metric-change alerts are evaluated after AI Search sync.
+An alert rule watches your tracked keywords or Search Console pages and notifies you when
+a condition is met. Rank rules are checked after each completed rank check. AI Search
+rules are checked after each Search Console sync.
 
-## Check summaries
+## Before you begin
 
-Check summaries are separate from alert rules and their email or webhook
-digests. Manual runs have grouped summaries; scheduled app checks are grouped
-into hourly windows. A scheduled summary is prepared after its window closes,
-so completing one check does not mean its summary is ready yet.
+- You need the Editor role or higher to create rules. Adding, editing, or testing a
+  webhook endpoint needs the Admin or Owner role.
+- Email delivery needs a configured email provider on a self-hosted instance.
+  See [Email delivery](/self-hosting/email).
 
-[Check summary preferences](/api/notification-preferences#check-summaries)
-control which summaries you receive. They do not change alert-rule matching
-or the `alert.digest` webhook contract below.
+## Create a rank rule
 
-## Create a rule
+<Steps>
+  <Step title="Open the rule drawer">
+    Open **Alerts** and select **New rule**.
+  </Step>
+  <Step title="Choose a scope">
+    Pick **All keywords**, one **Keyword**, or one **Tag**.
+  </Step>
+  <Step title="Choose a condition">
+    Select a condition from the table below and enter its threshold.
+  </Step>
+  <Step title="Choose delivery">
+    The in-app feed is always on. Add **Email**, **Webhook**, or **Mobile push** if you need them.
+  </Step>
+  <Step title="Save">
+    Save the rule and leave it enabled.
+  </Step>
+</Steps>
 
-1. Open **Alerts** and select **New rule**.
-2. Choose all keywords, one keyword, or one tag as the scope.
-3. Select a condition and enter its threshold when required.
-4. Keep the always-on in-app feed and optionally select email or webhook delivery.
-5. Save the rule and leave it enabled.
-
-Start here even if you will add a webhook later. The webhook signing contract
-is documented once under [Webhook endpoints](/api/webhooks).
+Creating a rule does not run a rank check. It applies to checks that finish after you save it.
 
 | Condition | Fires when |
 | - | - |
-| Threshold | Position crosses the configured rank. |
-| Change percent | The relative position change reaches the configured percentage. |
-| CTR drop | Search Console CTR falls by the configured percentage while average position stays stable. |
-| Position drop | A keyword loses at least the configured number of positions. |
-| Downtrend | Five complete checks with known positions form a sustained downward trend. |
-| Enters or exits top N | Position crosses a configured top-N boundary. |
-| Competitor overtake | The configured competitor moves ahead. |
-| SERP feature | The requested feature appears in the provider payload. |
-| URL mismatch | The ranking URL differs from the keyword target URL. |
+| **Position drop** | A keyword loses at least the set number of positions between checks. |
+| **Crosses threshold** | The position crosses below the rank you set. |
+| **Percent change** | The position changes by at least the set percentage. |
+| **Enters top N** / **Exits top N** | The position crosses into or out of the top N. |
+| **Sustained downtrend** | The last 5 completed checks all have known positions. The rank worsens at least 3 times and ends worse than it started. |
+| **CTR drop (GSC)** | Search Console CTR falls by the set percentage against the 28-day baseline while position stays stable. |
+| **Competitor overtakes** | The chosen competitor ranks above you. |
+| **SERP feature appears** | The chosen SERP feature appears in the results. |
+| **Ranking URL mismatch** | The ranking URL differs from the keyword's target URL. |
 
-An incomplete downtrend window or an unranked check with no known position is
-treated as unknown, not as recovery. An existing downtrend alert remains open
-until five complete checks show that the condition cleared. It can be manually
-muted while the state is unknown.
+For a sustained downtrend, a missing position leaves the trend unknown and keeps an
+open alert active.
 
-## AI Search metric change
+## Create an AI Search rule
 
-In **Alerts** > **New rule**, select **AI Search metric change**. Configure the
-rule, choose your delivery channels, and save it.
+An AI Search rule tracks clicks, impressions, or CTR that Search Console reports for AI
+Overviews and AI Mode. Connect an active [Search Console](/guides/search-console) website
+property. If you self-host, make sure the app and workers run the same release, then set
+`AI_SEARCH_ALERT_RULES_ENABLED=true` on the app.
 
-| Setting | What it controls |
-| - | - |
-| Property | One active Search Console website property. Switching the connected property does not change the stored rule. Archived properties and creator profiles are ineligible. |
-| Metric | Clicks, impressions, or CTR (clicks divided by impressions for the entire period). Defaults to clicks. |
-| Direction | A drop or a rise. Defaults to a drop. |
-| Threshold | The minimum relative change that triggers an alert, expressed as a whole percent. Defaults to 25%. A drop accepts 1–100%, and a rise accepts 1–1,000%. |
-| Comparison window | Two adjacent periods of 7 or 28 days each. Defaults to 7 days. |
-| Minimum traffic | Earlier-period clicks for a clicks rule, or earlier-period impressions for an impressions or CTR rule. Accepts 0 to 1,000,000 and defaults to 200. |
+1. Open **Alerts**, select **New rule**, then **AI Search metric change**.
+2. Choose the **Property**, the **Metric** (clicks, impressions, or CTR), and the direction
+   (drop or rise).
+3. Set the threshold in percent (default 25%), the comparison window (7 or 28 days), and
+   the minimum traffic in the earlier period (default 200).
+4. Choose delivery and save.
 
-The rule evaluates each page and search type separately. It chooses the newest
-pair of fully covered, finalized and settled periods within seven days of the
-sync cutoff. Missing or truncated data does not qualify. A page missing from
-the later period contributes zero clicks and impressions if that period is
-fully covered. The earlier metric must be greater than zero, and CTR requires
-impressions in both periods. CTR changes are relative, not percentage points:
-a move from 10% to 13% CTR is a 30% rise.
-
-Once a page has fired for a rule, property and search type, it cannot fire again
-for that combination until one comparison window has elapsed. Other pages can
-still trigger the same rule during that time. The rule does not alert on
-property-wide totals.
-
-The alert feed shows the dates and metric values for affected pages. Delivery
-uses the existing digest schedule and channels, including the
-[AI Search webhook payload](/api/webhooks#ai-search-metric-changes). Manage this
-rule in **Alerts**. Project backup and export packages omit AI Search rules.
-Recreate them on the destination project after a transfer.
+The rule compares two adjacent periods for each page and search type, not the whole
+property. CTR changes are relative: a move from 10% to 13% is a 30% rise. After a rule
+fires for a page, it cannot fire again for that page until one comparison window has passed.
+Project backups do not include AI Search rules, so recreate them after a transfer.
 
 ## Delivery channels
 
-- **In-app:** successful external delivery creates an in-app notification and
-  the triggered alert remains visible in the alert feed.
-- **Email:** requires a configured [email provider](/self-hosting/email) with a
-  verified sender (`EMAIL_FROM`). A user's alert-email preference can disable
-  delivery.
-- **Slack:** Slack tenant delivery is available as an API-only preview.
-  Workspace installation and channel management are not yet exposed in the
-  dashboard. Create rules with `channels: ["slack"]` through the [alert rules
-  API](/api/alert-rules).
-- **Push** delivers to registered devices when mobile push is configured.
-- **Webhook:** sends signed JSON to every enabled project endpoint when the rule
-  includes the webhook channel.
+- **In-app** delivery shows every triggered alert in the **Alerts** feed.
+- For **Email**, choose project members under **Recipients**. The rule creator is the
+  default. Only current members who allow alert email receive it.
+- **Webhook** sends a signed JSON request to every enabled webhook endpoint in the project.
+- **Mobile push** sends alerts to registered devices when push is configured.
+- For AI Search rules, select **Slack** under **Delivery** if the project has
+  an enabled Slack connection. For rank rules, Slack tenant delivery is available as an
+  API-only preview. Workspace installation and channel management are not yet exposed in
+  the dashboard.
 
-For app-only AI Search rules, the Alerts drawer offers Slack delivery only
-when the project already has an enabled Slack connection.
-
-Webhook targets resolving to loopback, link-local, or private networks are
-blocked by default. `WEBHOOK_ALLOW_PRIVATE_NETWORK=1` is limited to trusted
-self-hosted networks.
+Alerts from manual checks are sent at once as `alert.fired`. Alerts from scheduled checks
+are grouped into one digest per rule every few minutes. Each rule sends at most 20 delivery
+batches per UTC day. One immediate alert or digest counts as one batch across all
+recipients and endpoints. After 20 batches, alerts stay in the app and delivery resumes
+at 00:00 UTC.
 
 ## Add a webhook endpoint
 
-1. Open **Alerts**, select **New rule**, and choose **Webhook** under Delivery,
-   or add an endpoint from the webhook list.
-2. Enter an HTTP or HTTPS endpoint URL.
-3. Select **Generate** to create a strong HMAC secret, then copy and store it.
-   The encrypted secret cannot be read back after the endpoint is saved.
-4. Save the enabled endpoint and select **Send test event**.
-5. Confirm the receiver's HTTP status, then verify
-   `X-Bisibility-Signature` with the
-   [copy-pasteable verifier](/api/webhooks#verify-signatures).
+1. In **Alerts**, select **New rule** or edit a rule, then choose **Webhook** under **Delivery**.
+2. Enter the endpoint URL.
+3. Select **Generate** to create a signing secret. Copy it now: you cannot read it again
+   after saving.
+4. Select **Save enabled endpoint**, then **Send test event**.
 
-The test sends a real signed `webhook.test` envelope to the selected endpoint.
-Every enabled project endpoint receives every webhook-channel alert; endpoints
-are not filtered by rule or event name. Field-level event shapes live under
-[Event envelopes](/api/webhooks#event-envelopes).
+Use the signature verifier in [Webhook endpoints](/api/webhooks#verify-signatures)
+to check the `X-Bisibility-Signature` header on your receiver. The
+[Webhook endpoints](/api/webhooks) reference also covers event shapes, retries, and limits.
 
-Delivery attempts are recorded for every channel. A failed channel does not
-prevent the remaining selected channels from being attempted.
+Endpoints on private or loopback networks are blocked. On a trusted self-hosted network,
+set `WEBHOOK_ALLOW_PRIVATE_NETWORK=1` to allow them.
 
-## Webhook events
+## Verify
 
-Every outbound webhook is an HTTP `POST` with `Content-Type: application/json`,
-`X-Bisibility-Timestamp` (Unix seconds), and
-`X-Bisibility-Signature: sha256=<hex digest>`. The signature is an HMAC-SHA256
-of `<timestamp>.<raw request body>` using the endpoint secret. Verify the
-signature against the raw body before parsing JSON.
+After the next completed rank check, open **Alerts**. A matching alert appears in the feed
+with its delivery attempts per channel. A failed channel does not stop the others.
 
-An immediate alert uses `alert.fired`. Manual checks and other non-scheduled
-checks stay immediate. All current envelopes use `schemaVersion: 3`, snake_case
-field names, and strict public resource IDs: `al_`, `kw_`, `prj_`, and
-`alr_`. The authoritative example and field contract are under
-[Webhook endpoints](/api/webhooks#event-envelopes).
+## Manage the feed
 
-### Digest event
+- **Acknowledge all** marks the project's firing alerts as read for the whole team.
+- **Snooze for 24 h** hides one alert. The rule keeps running.
+- Pause or delete a rule to stop it.
 
-Scheduled checks queue matching alerts until the digest flush runs. The default
-flush interval is five minutes and can be changed with
-`ALERT_DIGEST_FLUSH_INTERVAL`. Alerts are grouped by rule, then one digest is
-delivered to each configured channel and enabled webhook endpoint. This means a
-consumer can receive one `alert.digest` containing multiple alerts for a
-rule-and-endpoint pair during a flush.
+## Next step
 
-`alert.digest` uses the same schemaVersion 3, snake_case contract. `data.alerts`
-contains the complete batch, and every item has the same shape as
-`alert.fired.data`. Its aggregate fields are `alert_count`, `project_id`,
-`rule_id`, and `suppressed_today_count`.
-
-Digest jobs contain at most 200 alerts. Any remaining pending alerts wait for a
-later flush. Email summaries display the first 20 entries and a `+N more` line,
-but webhook `data.alerts` is not shortened. `alert_count` always matches the
-length of `data.alerts`.
-
-Each rule has a daily budget of 20 delivery batches. An immediate alert or one
-digest consumes one batch regardless of the number of recipients and channels.
-One batch can fan out to every email recipient and enabled webhook endpoint.
-When the budget is exhausted, pending alerts are suppressed until 00:00 UTC and
-remain visible in the app. A webhook endpoint receives one
-`alert.daily_cap_reached` notice for that rule and day; its data contains
-`project_id`, `rule_id`, `rule_name`, and `suppressed_count`.
-`suppressed_today_count` on a later digest reports alerts already suppressed for
-that rule on the current UTC day.
-
-### Migration for webhook consumers
-
-Keep handling `alert.fired` as one alert per request. Add an `alert.digest`
-branch that verifies the same signature and iterates `data.alerts`; do not treat
-the digest object itself as a single alert. Consumers that only support
-`alert.fired` should ignore unknown event types until they are updated. Handle
-`alert.daily_cap_reached` separately if the integration needs to surface
-delivery suppression.
-
-## Operate the feed
-
-Use the feed filters for unread and urgent alerts. **Mark all read** acknowledges
-the current project feed. Snoozing hides a triggered alert until its snooze
-expires; it does not disable the underlying rule. Pause or delete the rule to
-stop future evaluation.
-
-The live feed reconnects after a temporary session, project-access, snapshot, or
-date-format read failure. No notification data is sent until access can be confirmed.
-A confirmed expired session or revoked project membership still stops delivery.
-The next successful connection reloads notifications and active operations.
-
-API automation is documented under
-[Alert rules](/api/alert-rules). The complete endpoint, event, signing,
-timeout, and retry contract is under [Webhook endpoints](/api/webhooks).
+Automate rules with the [Alert rules](/api/alert-rules) API.

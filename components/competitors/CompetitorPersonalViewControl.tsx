@@ -8,6 +8,7 @@ import {
 import { createSavedViewV2, deleteSavedViewV2, updateSavedViewV2 } from "@/lib/actions/saved-views";
 import type { CompetitorSavedViewConfig } from "@/lib/competitors/saved-view-model";
 import type { CompetitorSavedViewV2Config } from "@/lib/competitors/saved-view-v2-model";
+import type { CompetitorWorkspaceTab } from "@/lib/competitors/workspace-navigation";
 import { setPersonalDefault } from "@/lib/project-surface-preferences/actions";
 import type { KeywordPersonalViewContext } from "@/lib/saved-views/keyword-personal-context";
 import { canonicalSavedViewHref } from "@/lib/saved-views/navigation";
@@ -15,7 +16,19 @@ import { emptyTablePresentation } from "@/lib/saved-views/presentation-model";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 
+function personalCompetitorViewHref(
+  projectId: string,
+  viewId: string | null,
+  activeTab?: CompetitorWorkspaceTab,
+) {
+  const base = canonicalSavedViewHref(projectId, "competitors", viewId);
+  return activeTab && activeTab !== "overview"
+    ? `${base}&tab=${encodeURIComponent(activeTab)}`
+    : base;
+}
+
 export function CompetitorPersonalViewControl({
+  activeTab,
   context,
   config,
   activeViewId,
@@ -25,6 +38,7 @@ export function CompetitorPersonalViewControl({
   onDiscard,
   onClearDraft,
 }: Readonly<{
+  activeTab?: CompetitorWorkspaceTab;
   context: KeywordPersonalViewContext;
   config: CompetitorSavedViewConfig;
   activeViewId: string | null;
@@ -72,11 +86,11 @@ export function CompetitorPersonalViewControl({
       onRefresh={() => router.refresh()}
       onClearDraft={onClearDraft}
       onSelect={(view) =>
-        router.push(canonicalSavedViewHref(projectId, "competitors", view?.id ?? null))
+        router.push(personalCompetitorViewHref(projectId, view?.id ?? null, activeTab))
       }
       onDiscard={() => {
         onDiscard();
-        router.push(canonicalSavedViewHref(projectId, "competitors", active?.id ?? activeViewId));
+        router.push(personalCompetitorViewHref(projectId, active?.id ?? activeViewId, activeTab));
       }}
     />
   );

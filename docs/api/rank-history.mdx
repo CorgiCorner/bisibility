@@ -1,267 +1,136 @@
 ---
 title: "Rank history"
-description: "Read historical rank-check results for charts, exports, and reports."
+description: "Read rank checks, runs, and exports for charts, reports, and monitoring."
 ---
 
-Rank history is stored as rank-check rows. Each row belongs to one keyword.
+Every rank check is stored as one row of a keyword's history. Read a keyword's
+rows, one row by ID, the runs that produced them, or a whole-project export.
 
-## Rank check resource
+## Read a rank check
+
+Excerpt of a rank check:
 
 ```json
 {
   "id": "check_a00000000000000000000000",
   "keyword_id": "kw_a00000000000000000000000",
-  "attempts": null,
+  "status": "completed",
   "checked_at": "2026-06-28T10:00:00.000Z",
-  "observation_completeness": "truncated_by_stop_on_match",
   "position": 4,
   "previous_position": 7,
-  "provider": "dataforseo",
   "ranking_url": "https://example.com/rank-tracker",
+  "observation_completeness": "truncated_by_stop_on_match",
+  "provider": "dataforseo",
+  "attempts": null,
   "run_id": "rcr_a00000000000000000000000",
-  "run": {
-    "id": "rcr_a00000000000000000000000",
-    "status": "completed",
-    "trigger": "manual",
-    "started_at": "2026-06-28T09:59:58.000Z",
-    "finished_at": "2026-06-28T10:00:00.000Z"
-  },
   "cost_cents": 0.06,
-  "usage": { "quantity": 0.06, "status": "confirmed", "unit": "cents" },
-  "error": null,
-  "error_code": null,
-  "status": "completed"
+  "error": null
 }
 ```
 
-`status` can be `running`, `completed`, or `failed`. `run_id` identifies the
-rank-check run that produced the row. It is `null` for legacy rows that predate
-runs. A queued request creates its history row when execution begins; workers
-or inline execution later update that row to `completed`, or persist a `failed`
-row with an `error` message when the provider run fails.
+| Field | Meaning |
+| - | - |
+| `status` | `running`, `completed`, or `failed`. A failed row carries `error`. |
+| `position` | Rank of the best matching organic result within the requested depth. Ads, local packs, and other SERP features do not count. |
+| `ranking_url` | The matching URL as the provider reported it. |
+| `observation_completeness` | How much of the results page was read: `complete`, `truncated_by_stop_on_match`, `unknown`, or `null` when not recorded. |
+| `attempts` | Providers that failed before the final one, as `{ "provider", "message" }`. `null` when the first provider answered. |
+| `run_id`, `run` | The run that produced the row. |
+| `cost_cents`, `usage` | What the check cost. |
 
-`attempts` records provider fallback attempts (`{ "provider", "message" }`)
-before the final status; it is `null` when no fallback attempts were recorded.
+`completed` describes the check, not how much was read. A `null` position means
+the site is absent only when `observation_completeness` is `complete`. With
+`unknown`, `truncated_by_stop_on_match`, or `null`, the site may still rank. A
+positive position is valid whatever the completeness. Some rows add
+`result_completeness`, `returned_depth`, and `comparison_allowed: false` when the
+provider returned fewer results than requested. See
+[Coverage in the API](/guides/rank-measurements#coverage-in-the-api).
 
-`observation_completeness` is `complete`, `truncated_by_stop_on_match`, `unknown`,
-or `null` when recognized metadata is absent, including legacy checks. Execution
-`status` is independent of coverage. A completed check with `position: null`
-supports absence within the requested scope and depth only with `complete`
-coverage. Unknown or truncated coverage does not establish absence. A valid
-positive position within the tracked depth remains valid with incomplete
-coverage, as in the example above. Legacy `null` metadata is not backfilled or
-evidence of complete coverage. See [SERP positions and observations](/serp-observations)
-for row labels and interpretation.
-
-## List rank checks for a keyword
+## List a keyword's history
 
 ```http
-GET /api/v1/keywords/{keyword_id}/rank-checks
-Authorization: Bearer <api_key>
+GET /api/v1/keywords/{keyword_id}/rank-checks?since=2026-06-01T00:00:00Z&status=completed
 ```
-
-Query parameters:
 
 | Query | Description |
 | - | - |
-| `limit` | Page size. Defaults to `50`, maximum `200`. |
-| `cursor` | Pagination cursor. |
-| `since` | Inclusive ISO-8601 lower bound for `checked_at`. |
-| `until` | Inclusive ISO-8601 upper bound for `checked_at`. |
-| `status` | Optional status filter: `running`, `completed`, or `failed`. |
+| `since`, `until` | Inclusive ISO 8601 bounds on `checked_at`. |
+| `status` | `running`, `completed`, or `failed`. |
+| `limit`, `cursor` | [Pagination](/api/overview#pagination). |
 
-Response:
+`GET /rank-checks/{check_id}` returns one row. The MCP tools `get_rank_history`
+and `get_rank_check_result` return the same fields.
 
-```json
-{
-  "data": [
-    {
-      "id": "check_a00000000000000000000000",
-      "keyword_id": "kw_a00000000000000000000000",
-      "attempts": null,
-      "checked_at": "2026-06-28T10:00:00.000Z",
-      "observation_completeness": "truncated_by_stop_on_match",
-      "position": 4,
-      "previous_position": 7,
-      "provider": "dataforseo",
-      "ranking_url": "https://example.com/rank-tracker",
-      "run_id": "rcr_a00000000000000000000000",
-      "run": {
-        "id": "rcr_a00000000000000000000000",
-        "status": "completed",
-        "trigger": "manual",
-        "started_at": "2026-06-28T09:59:58.000Z",
-        "finished_at": "2026-06-28T10:00:00.000Z"
-      },
-      "cost_cents": 0.06,
-      "usage": { "quantity": 0.06, "status": "confirmed", "unit": "cents" },
-      "error": null,
-      "error_code": null,
-      "status": "completed"
-    }
-  ],
-  "meta": { "next_cursor": null }
-}
-```
+## Read runs
 
-## Get one rank check
+A run is a batch of rank checks, manual or scheduled. Read one run with
+`GET /projects/{project_id}/rank-check-runs/{run_id}`. It reports `status`,
+`outcome`, counts, timestamps, and `terminal`. Stop polling when `terminal` is
+`true` (completed or canceled). If `polling_state` is `"blocked"`, pause polling
+and check `blocked_reason`. A blocked run has `terminal: false` and can have
+`outcome: null`.
+
+`GET /projects/{project_id}/rank-check-runs` lists runs, with an optional
+comma-separated `status` filter. Add `segment=planned` to list upcoming
+scheduled runs. Run reads make no provider requests.
+
+## Export project history
 
 ```http
-GET /api/v1/rank-checks/{check_id}
-Authorization: Bearer <api_key>
+GET /api/v1/projects/{project_id}/exports/rank-history?range=90&format=csv
 ```
-
-Returns one rank-check resource or `404`. Use this endpoint after a history row
-has provided the rank-check `id`. A queued request returns a run ID, not a
-rank-check ID, so correlate it through the keyword history first.
-
-The MCP tools `get_rank_history` and `get_rank_check_result` return these same
-rank-check fields, including `observation_completeness`, in their JSON results.
-
-## Export project rank history
-
-```http
-GET /api/v1/projects/{project_id}/exports/rank-history
-Authorization: Bearer <api_key>
-Accept: application/json
-```
-
-The project export supports the same history filters as the app:
 
 | Query | Description |
 | - | - |
-| `keyword_id` | Optional keyword id, repeat for multiple keywords, maximum 500. |
-| `range` | `30`, `90`, or `all`. Defaults to `30`. |
-| `granularity` | `daily` or `weekly`. Defaults to `daily`. |
-| `limit` | JSON page size. Defaults to `50`, maximum `200`. |
-| `cursor` | Opaque continuation token: legacy offset CursorV3 in v1, signed snapshot cursor in v2. Do not decode or construct it in a client. |
-| `format` | Optional `json` or `csv` override. |
-| `version` | `1` (default, compatible legacy rows) or `2` (explicit qualified report). |
-| `stream` | V2: `observations` (default) or `attempts`. |
-| `basis` | V2: `recorded_at` (default), or `observed_at` for observations. |
-| `from`, `to` | V2: explicit ordered ISO time window; provide both. |
-| `aggregation` | V2: `none`; v2 does not reinterpret legacy weekly buckets. |
+| `keyword_id` | Repeat for up to 500 keywords. Defaults to all. |
+| `range` | `30` (default), `90`, or `all` days. |
+| `granularity` | `daily` (every check, default) or `weekly` (latest check per 7-day bucket, counted from 1 January UTC). |
+| `format` | `json` (default) or `csv`. `Accept: text/csv` also works. |
+| `version` | `1` (default) or `2`. |
 
-Default v1 JSON uses the standard `data` and `meta.next_cursor` envelope. Every row includes
-`id`, `keyword_id`, `keyword`, `checked_at`, `position`, `previous_position`, and
-`ranking_url`. Optional additive fields `provider`, `requested_depth`, and
-`normalization_version` preserve the same provenance as CSV; unavailable values
-are `null`. `ranking_url` is the URL saved for that check, even after the current
-keyword URL changes. Only completed rank checks are included.
+Version 1 returns completed checks with `keyword`, `checked_at`, `position`,
+`previous_position`, `ranking_url`, `provider`, and `requested_depth`. JSON pages
+with `cursor`; CSV streams the whole file. Pages are read fresh, so rows can
+shift if data changes while you page. Version 1 does not include
+`observation_completeness`, so a `null` position there does not prove absence.
 
-The existing `daily` policy returns each selected observation, rather than one
-daily average. `weekly` selects the latest check in seven-day buckets anchored
-at January 1 in UTC. It is not ISO-week grouping or a weekly average. These
-legacy names retain their existing behavior for compatibility.
+Use `version=2` for reports that must not shift. Send `from` and `to` together,
+and choose `stream=observations` (default) or `stream=attempts`. Version 2 keeps
+`null` values, statuses, completeness, and normalized SERP items, and puts a
+whole-report summary in `meta.report`. Its cursor is tied to the original
+request: if the data changes it returns `409`, and a cursor from another request
+returns `400 invalid_cursor`. Restart the export after either. CSV is one complete
+download with a manifest.
 
-V1 retains the existing offset CursorV3 transport and fresh authorized selection
-on each request. Pages are not a frozen cross-request snapshot: concurrent changes
-can move rows between pages. Every page remains project- and credential-scoped,
-with bounded database reads. Use explicit `version=2` for snapshot-bound reporting.
-No cursor itself grants access; revocation is rechecked before returning rows.
+Both versions return `413` instead of a cut-off file when the export is too large.
+Narrow `range` or `keyword_id` and try again.
 
-V2 returns qualified observation or logical-attempt records, preserving nulls,
-status, observed/recorded time, effective/configured scope and quality provenance.
-`meta.report` carries the whole-scope summary, versions, membership policy and
-watermark. Signed v2 cursors bind the original time, source, project, credential
-and selection. A changed source returns `409`; an invalid or foreign token returns
-`400 invalid_cursor`. Restart an export explicitly after those errors. Legacy v3
-offset tokens are accepted only by v1 and are never silently rebound into v2.
+## Read Local monitor history
 
-Both versions reject an oversized source with `413`, rather than returning an
-apparently complete truncated export. Capacity is enforced before CSV or JSON
-bytes become observable. V2 CSV is a complete bounded download with a manifest;
-CSV continuation tokens are unsupported.
+Local monitors check a map grid of points. These read-only routes use the
+monitor's `lmn_`, run's `lmr_`, and point's `lmt_` IDs:
 
-V2 `attempts` also includes `rank_check_run` and `rank_check_run_item` records
-for actual retained runs/items without an attached RankCheck. Their IDs are the
-existing `rcr_...` and opaque run-item IDs. These records carry saved status,
-outcome, reasons and actual nullable execution timestamps; they have no check,
-rank or provider observation time. Run counts refer to the saved run, not the
-current keyword population. `scope_membership` distinguishes persisted items from
-project-only runs. Full-project exports retain project-only runs. Selected or
-filtered exports omit runs whose original keyword membership cannot be proved,
-and report `unresolved_membership_count`; current assignments are never substituted.
+| Route under `/projects/{project_id}/local-monitors/{monitor_id}` | Returns |
+| - | - |
+| `GET /runs` | Past runs. |
+| `GET /runs/{run_id}/results` | Each point's result, freshness, and grid quality. |
+| `GET /runs/{run_id}/points/{target_id}/listings` | The listings found at one point. |
+| `GET /runs/{run_id}/points/{target_id}/history` | One point's history. |
+| `GET /runs/{run_id}/export?version=1&format=json` | The run report as JSON, or CSV with `format=csv`. |
 
-V2 observations include `normalized_items` and `normalized_item_count`, preserving
-retained source ordinal, block, promotion, rank scale and opaque string CID.
-Raw fragments and current identity matches are excluded. `meta.report.normalized_items`
-describes retained-only completeness, total count, capacity and the absence of
-truncation. Nested items paginate with their parent observation; there is no
-independent item cursor. If the full retained source exceeds capacity, no partial
-success is returned. V2 CSV stores deterministic normalized-item JSON in its
-sanitized cell, alongside the report manifest.
+Times (`as_of`, `from`, `to`) are UTC with milliseconds. Keep the same options
+when you pass a cursor; if the stored data changes, restart. These routes start
+no provider work.
 
-Every page rechecks current access and credential revocation. A validated v2
-signed continuation does not create another export audit entry. A first request
-without a continuation starts a new export, including a retry of that initial
-request; it is not an idempotency proof. V1 retains its per-response audit behavior.
+## Related operations
 
-Send `Accept: text/csv` or `format=csv` for a streamed CSV download. CSV exports
-include `keyword_id`, `keyword`, `checked_at`, `position`, `previous_position`,
-`ranking_url`, `provider`, `requested_depth`, and `normalization_version`, and
-are not cursor-paginated.
-
-Default v1 project exports, including legacy MCP `export_rank_history`, do not include
-`observation_completeness` in JSON or CSV. A null position in an export therefore
-cannot establish complete no-match coverage. Use the keyword rank-check history
-or individual rank-check resource when you need the persisted coverage field.
-`requested_depth` is the intended depth, not proof that the provider returned a
-complete prefix. Provider and parser versions alone do not prove comparable
-location, device or target identity.
-
-## Async polling flow
-
-Read the run itself to handle outcomes that produce no rank-check row:
-
-```http
-GET /api/v1/projects/{project_id}/rank-check-runs/{run_id}
-Authorization: Bearer <api_key>
-```
-
-The response includes execution `status`, nullable `outcome`, counts, actual
-timestamps, `terminal`, and `polling_state`. A cancelled run or a completed run
-with a deferred outcome can finish without a completed check. Stop ordinary
-completion polling when `terminal` is true. A blocked run reports its bounded
-machine reason; display that state instead of waiting for a positive ranking.
-Unknown future statuses remain readable and use `polling_state: unknown`.
-
-`GET /projects/{project_id}/rank-check-runs` lists runs with `limit` (50 by
-default, maximum 200), `cursor`, and an optional comma-separated `status` filter.
-Its default history segment includes unlaunched cancelled, deferred and blocked
-runs. Use `segment=planned` for planned schedule rows. Pages have live statuses;
-they are not a historical SEO metric snapshot. Unlaunched counts are labelled
-`planned_or_unlaunched`, while launched counts use `run_snapshot`.
-
-Run reads require project read access and execute no provider requests. Native
-estimates remain separate from actual usage. Unknown actual cost and unknown
-estimate quantities remain `null`. The resource excludes actor details,
-selection payloads, internal workflow/task identifiers and credentials.
-
-```http
-POST /api/v1/keywords/{keyword_id}/checks
-Authorization: Bearer <api_key>
-Content-Type: application/json
-```
-
-The API returns `202` with `{ "id": "rcr_...", "status": "queued" }` when the
-workflow is queued. Read the project run for its outcome. When a completed check
-exists, read `GET /keywords/{keyword_id}/rank-checks?status=completed` and select the row
-whose `run_id` equals the queued run ID. That row holds the position and rank-check
-ID. If the queue worker is unavailable, the request returns `503` and no run is kept.
-
-## Retained Local monitoring reads
-
-Five read-only operations use original Local monitor (`lmn`), run (`lmr`) and point (`lmt`) public IDs:
-
-- `GET /projects/{project_id}/local-monitors/{monitor_id}/runs` lists retained occurrences.
-- `GET /projects/{project_id}/local-monitors/{monitor_id}/runs/{run_id}/results` returns original sampled points, current policy freshness, grid quality and accounting state.
-- `GET /projects/{project_id}/local-monitors/{monitor_id}/runs/{run_id}/points/{target_id}/listings` returns bounded normalized listings and retained string CID/source metadata.
-- `GET /projects/{project_id}/local-monitors/{monitor_id}/runs/{run_id}/points/{target_id}/history` keeps the exact captured target.
-- `GET /projects/{project_id}/local-monitors/{monitor_id}/runs/{run_id}/export?version=1&format=json` exports the existing `local-point-report-v1` report; `format=csv` returns CSV.
-
-`as_of`, `from` and `to` require canonical UTC timestamps with milliseconds. Histories use inclusive `occurrence_created_at` windows and opaque signed cursors of 1 through 8000 characters. Keep every selection option on continuation. Fresh credential, user and membership authorization applies on every page. Changed retained source or freshness policy refuses continuation; restart the selection.
-
-The JSON API uses snake_case fields; the existing Local download JSON retains camelCase fields. Neither transport exposes provider task IDs, credentials or raw fragments. Unknown, absent, stale and unsupported states remain distinct; a coordinate seed does not prove an exact provider search centre. These reads never launch provider work, initialize accounting or change schedules. Local exports audit each successful download response; rank-history version 2 alone deduplicates audit across signed continuation pages.
-
-Compatible SDK 0.17.0 candidates and CLI/MCP consumers are validated locally against the same handler fixture. Registry publication and final published-package acceptance follow a separate release stage.
+- [`GET /keywords/{keyword_id}/rank-checks`](/api-reference/rank-checks/list-rank-checks-for-a-keyword) (`listRankChecks`)
+- [`GET /rank-checks/{check_id}`](/api-reference/rank-checks/get-one-rank-check) (`getRankCheckResult`)
+- [`GET /projects/{project_id}/rank-check-runs`](/api-reference/rank-checks/list-rank-check-runs) (`listRankCheckRuns`)
+- [`GET /projects/{project_id}/rank-check-runs/{run_id}`](/api-reference/rank-checks/get-a-rank-check-run) (`getRankCheckRun`)
+- [`GET /projects/{project_id}/exports/rank-history`](/api-reference/rank-checks/export-rank-history) (`exportRankHistory`)
+- [`GET .../local-monitors/{monitor_id}/runs`](/api-reference/rank-checks/read-local-monitor-run-history) (`listLocalMonitorRuns`)
+- [`GET .../runs/{run_id}/results`](/api-reference/rank-checks/read-local-run-points-and-quality) (`getLocalMonitorRunResults`)
+- [`GET .../points/{target_id}/listings`](/api-reference/rank-checks/read-retained-local-point-listings) (`listLocalMonitorPointListings`)
+- [`GET .../points/{target_id}/history`](/api-reference/rank-checks/read-exact-local-point-history) (`listLocalMonitorPointHistory`)
+- [`GET .../runs/{run_id}/export`](/api-reference/rank-checks/export-retained-local-run-points) (`exportLocalMonitorRun`)

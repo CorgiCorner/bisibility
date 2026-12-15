@@ -4,6 +4,7 @@ import {
   settingsContentColumnClassName,
   settingsShellGridClassName,
 } from "@/components/settings/shell/settings-layout";
+import { LoadingStatus } from "@/components/ui/LoadingStatus";
 import { cn } from "@/lib/ui/cn";
 import type { ReactNode } from "react";
 import { useAccountSections } from "./AccountNavigationProvider";
@@ -30,9 +31,7 @@ function AccountLoadingMobileMenu() {
 function AccountLoadingSubnav({ activeSection }: Readonly<{ activeSection: AccountSectionId }>) {
   const accountSections = useAccountSections();
   return (
-    <nav
-      aria-hidden
-      aria-busy="true"
+    <div
       className="sticky top-6 hidden w-[200px] self-start flex-col gap-0.5 pl-3.5 lg:flex"
       data-account-loading-active-section={activeSection}
       data-account-loading-subnav=""
@@ -65,7 +64,7 @@ function AccountLoadingSubnav({ activeSection }: Readonly<{ activeSection: Accou
           );
         })}
       </ul>
-    </nav>
+    </div>
   );
 }
 
@@ -80,16 +79,18 @@ export function AccountShellLoading({
 }: Readonly<AccountShellLoadingProps>) {
   return (
     <div
-      aria-hidden
       className="mx-auto w-full max-w-[1040px]"
       data-account-loading-boundary={activeSection}
       data-account-shell-loading=""
     >
-      <div className={settingsShellGridClassName} data-account-loading-grid="">
-        <AccountLoadingSubnav activeSection={activeSection} />
-        <div className={settingsContentColumnClassName}>
-          <AccountLoadingMobileMenu />
-          {children}
+      <LoadingStatus />
+      <div aria-busy="true">
+        <div aria-hidden="true" className={settingsShellGridClassName} data-account-loading-grid="">
+          <AccountLoadingSubnav activeSection={activeSection} />
+          <div className={settingsContentColumnClassName}>
+            <AccountLoadingMobileMenu />
+            {children}
+          </div>
         </div>
       </div>
     </div>

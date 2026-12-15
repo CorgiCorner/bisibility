@@ -5,6 +5,7 @@
     "module": {
       "competitors": "Konkurenti"
     },
-    "saveError": "Eksperimentalnih modulov ni bilo mogoče shraniti."
+    "saveError": "Eksperimentalnih modulov ni bilo mogoče shraniti.",
+    "empty": "Trenutno ni na voljo nobenih poskusnih modulov."
   }
 }

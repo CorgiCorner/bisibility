@@ -1,114 +1,89 @@
 ---
 title: "Analytics"
-description: "Read complete search-performance totals, stored traffic snapshots, live query statistics, and synchronize analytics."
+description: "Read Search Console totals, AI Search performance, query statistics, and stored page traffic."
 ---
 
-All paths are relative to `/api/v1` and require a bearer key scoped to the
-project. Live query reads and synchronization use the project's own connected
-analytics accounts. Provider rate limits and reauthorization rules still
-apply.
+The analytics endpoints read data from the Search Console and analytics accounts
+connected to your project. Paths start with `/api/v1/projects/{project_id}`.
+Live reads use your connected accounts, so their rate limits and reauthorization
+rules apply. For setup, see [Search Console](/guides/search-console) and
+[Traffic analytics](/guides/analytics).
 
-## List page traffic snapshots
-
-```http
-GET /projects/{project_id}/analytics/traffic-snapshots?start_date=2026-06-01&end_date=2026-06-30&path=/pricing&limit=50&offset=0
-```
-
-`start_date` and `end_date` are required inclusive ISO dates. Repeat `path` to
-filter up to 50 page paths. `limit` defaults to 50 and has a maximum of 200.
-The response contains `rows`, `total_count`, and `offset`; each row includes
-the stored provider, path, date, window, sessions, visitor, engagement, event,
-duration, and scroll metrics.
-
-## Get complete search-performance totals
+## Get search-performance totals
 
 ```http
-GET /projects/{project_id}/analytics/totals?start_date=2026-06-01&end_date=2026-06-28&compare_previous=true
+GET /api/v1/projects/{project_id}/analytics/totals?start_date=2026-06-01&end_date=2026-06-28&compare_previous=true
+Authorization: Bearer <api_key>
 ```
 
-`start_date` and `end_date` are required inclusive Pacific calendar dates. A
-window contains at most 366 days. `compare_previous` defaults to `false`; set
-it to `true` to include the immediately preceding equal-length window.
+Dates are inclusive Pacific calendar dates, up to 366 days.
+`compare_previous=true` adds the previous window of the same length. The result
+has `current` and optional `previous` web-search totals across all queries,
+pages, countries, and devices. CTR is clicks divided by impressions; position is
+impression-weighted. Use these totals instead of summing a query list, which
+misses queries that Search Console withholds for privacy.
 
-The response contains `current` and optional `previous` totals for web search
-across all queries, pages, countries and devices. CTR is clicks divided by
-impressions; position is impression-weighted. Summing a capped query list can
-undercount totals, including queries withheld by the provider's privacy rules.
-
-`source` is `stored` only when successful finalized aggregate import coverage
-proves the entire requested span. Otherwise both periods use one live date-only
-request. This read never starts an import or shifts the requested dates.
-`data_start_date` and `data_end_date` identify returned days with impressions,
-or are null when none were returned. Each period includes `freshness` with
-`data_state`, `fetched_at`, `finalized_through` and `first_incomplete_date`.
-A null finalized-through date means unknown finalization; absence of an
-incomplete date alone does not prove finality. Stored `fetched_at` is a
-conservative persistence timestamp for the covering aggregate requests.
-A current, connected Search Console property is required for either source.
+`source` is `stored` when imported data covers the whole range, and `live`
+otherwise. Each period has `freshness` with `data_state`, `fetched_at`,
+`finalized_through`, and `first_incomplete_date`. A `null`
+`finalized_through` means finality is unknown. The read never starts an import.
 
 ## Get AI Search performance
 
 ```http
-GET /projects/{project_id}/analytics/ai-search?search_type=web&dimension=page&period=28&limit=50
+GET /api/v1/projects/{project_id}/analytics/ai-search?search_type=web&dimension=page&period=28&limit=50
+Authorization: Bearer <api_key>
 ```
 
-Choose `period` of `7`, `28`, or `90` days, or supply both `start_date` and
-`end_date` as inclusive Pacific calendar dates. The default is 28 days ending
-on the latest finalized AI Search day. Explicit windows can contain up to 366
-days, cannot start before 2026-05-18, and cannot end after the latest finalized
-AI Search day for the property and search type.
+| Query | Values |
+| - | - |
+| `period` | `7`, `28` (default), or `90` days, ending on the latest finalized day. Or send `start_date` and `end_date` (up to 366 days, not before 2026-05-18). |
+| `search_type` | `web` (default), `webMultimodal`, or `discover`. |
+| `dimension` | `date` (default) and `page` read stored data. `country` and `device` make a cached live read. |
+| `limit`, `offset` | `limit` defaults to 50, maximum 200. Follow `result.next_offset` until it is `null`. |
 
-`search_type` accepts `web` (default), `webMultimodal`, and `discover`.
-`dimension` accepts `date` (default), `page`, `country`, and `device`. Date
-and page use stored data. Country and device make a cached, quota-accounted
-live read. The optional `property` defaults to the current Search Console
-property. Archived properties support stored dimensions only.
+Rows have a `key`, clicks, impressions, and CTR. `totals` covers the whole
+window regardless of paging. AI Search numbers are part of the totals for
+the same `search_type`. For `web`, do not add them to web-search totals.
 
-Rows contain a dimension `key`, clicks, impressions, and CTR. `totals`
-uses stored site-wide date aggregates across the requested window regardless of
-row pagination. CTR is null when impressions are zero. Coverage reports the
-history floor, the latest data date for the selected source, and whether the
-window has finalized coverage for both the breakdown and the totals.
-`limit` defaults to 50 and has a maximum of 200. `offset` has a maximum of
-10,000. Follow `result.next_offset` until it is null.
+AI agents using the MCP server call `get_ai_search_performance`.
 
-For Web Search, AI Search metrics are a subset of Web Search totals and must
-not be added to them. The same rule applies within other search surfaces.
-Requests for query or position return a validation error. The hosted MCP tool
-`get_ai_search_performance` accepts the same inputs.
-
-## List live search-performance query statistics
+## List query statistics
 
 ```http
-GET /projects/{project_id}/analytics/query-stats?start_date=2026-06-01&end_date=2026-06-30&connection_id=conn_a00000000000000000000000&query=rank%20tracker&limit=100
+GET /api/v1/projects/{project_id}/analytics/query-stats?start_date=2026-06-01&end_date=2026-06-30&query=rank%20tracker&limit=100
+Authorization: Bearer <api_key>
 ```
 
-`connection_id` and `query` are optional. bisibility prefers the primary
-eligible connection when no connection is selected. `limit` defaults to 100
-and has a maximum of 1000. The response returns the selected connection and
-rows with query, optional page, clicks, impressions, CTR, and average position.
-This is a live provider read, not a stored snapshot query.
+This live read returns rows with query, optional page, clicks, impressions, CTR,
+and average position. `connection_id` is optional; the primary connection is
+used by default. `limit` defaults to 100, maximum 1,000.
 
-## Synchronize analytics now
+## List page traffic snapshots
 
 ```http
-POST /projects/{project_id}/analytics/sync
-Idempotency-Key: analytics-sync-001
+GET /api/v1/projects/{project_id}/analytics/traffic-snapshots?start_date=2026-06-01&end_date=2026-06-30&path=/pricing
+Authorization: Bearer <api_key>
 ```
 
-This runs the same audited project synchronization used by the app and returns
-per-connection run status plus fetched, matched, and upserted row counts. A
-project in read-only migration mode cannot start a sync.
+This reads stored page traffic (sessions, visitors, engagement, events,
+duration, and scroll). Dates are required. Repeat `path` for up to 50 pages.
+`limit` defaults to 50, maximum 200.
+
+## Sync now
+
+`POST /api/v1/projects/{project_id}/analytics/sync` with an `Idempotency-Key`
+runs the same sync as the app and returns the status and row counts for each
+connection. A project in read-only mode cannot sync.
 
 ## Related operations
 
 - [`GET /projects/{project_id}/overview`](/api-reference/analytics/get-a-numeric-project-overview) (`getProjectOverview`)
-- [`GET /projects/{project_id}/analytics/query-stats`](/api-reference/analytics/list-search-query-statistics) (`listSearchPerformanceQueryStats`)
 - [`GET /projects/{project_id}/analytics/totals`](/api-reference/analytics/get-search-performance-totals) (`getSearchPerformanceTotals`)
 - [`GET /projects/{project_id}/analytics/ai-search`](/api-reference/analytics/get-ai-search-performance) (`getAiSearchPerformance`)
-- [`POST /projects/{project_id}/analytics/sync`](/api-reference/analytics/sync-analytics-traffic) (`syncProjectTraffic`)
+- [`GET /projects/{project_id}/analytics/query-stats`](/api-reference/analytics/list-search-query-statistics) (`listSearchPerformanceQueryStats`)
 - [`GET /projects/{project_id}/analytics/traffic-snapshots`](/api-reference/analytics/list-stored-page-traffic-snapshots) (`listTrafficSnapshots`)
+- [`POST /projects/{project_id}/analytics/sync`](/api-reference/analytics/sync-analytics-traffic) (`syncProjectTraffic`)
 
 Exact request and response schemas live in the generated API Reference.
-
-For sitemap reads and explicit URL inspections, see [Page indexing](/api/search-index).
+For sitemaps and URL inspections, see [Page indexing](/api/search-index).

@@ -2342,6 +2342,21 @@
         "promptSchedules": "Kontroly promptov za týždeň"
       },
       "previewFailed": "Náhľad tejto zmeny sa nepodaril. Skús to znova."
+    },
+    "domainContext": {
+      "aria": "Moduly domény",
+      "domainOverview": "Domain Overview",
+      "backlinks": "Backlinks",
+      "competitors": "Konkurenti",
+      "quickPickAria": "Rýchly výber domény",
+      "quickPickLabel": "Rýchle prepnutie:",
+      "yourSite": "Váš web",
+      "moreCompetitors": "+{count, number} ďalších",
+      "lessCompetitors": "Zobraziť menej",
+      "tracked": "Sledovaný",
+      "trackCompetitor": "Sledovať konkurenta",
+      "tracking": "Pridávanie...",
+      "trackError": "Konkurenta sa nepodarilo pridať. Obnovte stránku a skúste to znova."
     }
   }
 }

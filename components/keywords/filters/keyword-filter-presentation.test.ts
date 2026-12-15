@@ -33,5 +33,21 @@ describe("getLocalizedKeywordFilterChips", () => {
       { key: "position", label: "Pozycja: Pierwsza trójka" },
       { key: "volume", label: "Wolumen: 1000k do 12k" },
     ]);
+
+    expect(
+      getLocalizedKeywordFilterChips(
+        {
+          ...emptyKeywordFilters,
+          position: ["top3", "4-10", "11-20", "21-50", "51-100"],
+        },
+        t,
+        controls,
+      ),
+    ).toEqual([
+      {
+        key: "position",
+        label: expect.stringMatching(/#4-10.*#11-20.*#21-50.*51-100/),
+      },
+    ]);
   });
 });

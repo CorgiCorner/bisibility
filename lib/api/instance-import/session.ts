@@ -61,8 +61,14 @@ function progress(received: number, chunkCount: number, base: number) {
   return base + Math.floor(49 * (received / chunkCount));
 }
 
-function chunkPayload(chunk: ImportSessionChunk) {
-  return chunk.kind === "keywords" ? { keywords: chunk.keywords } : { sections: chunk.sections };
+/**
+ * Returns the chunk payload as the client sent it, not as the schema transformed it.
+ * Finalize parses the stored chunk with the same schema and verifies its checksum
+ * again. Both steps accept only the raw request body.
+ */
+function chunkPayload(chunk: ImportSessionChunk, body: unknown) {
+  const wire = body as { keywords?: unknown; sections?: unknown };
+  return chunk.kind === "keywords" ? { keywords: wire.keywords } : { sections: wire.sections };
 }
 
 export function deleteChunksForJobs(jobIds: string[]) {
@@ -135,6 +141,8 @@ export async function receiveImportSessionChunk(
   sessionId: string,
   index: number,
   chunk: ImportSessionChunk,
+  // Raw request body that `chunk` was parsed from.
+  body: unknown,
   bytes: number,
   onCommitted?: () => void,
 ) {
@@ -192,7 +200,7 @@ export async function receiveImportSessionChunk(
             index,
             jobId: job.id,
             kind: chunk.kind,
-            payload: jsonValue(chunkPayload(chunk)),
+            payload: jsonValue(chunkPayload(chunk, body)),
           },
         });
         const count = await receivedCount(tx, job.id);

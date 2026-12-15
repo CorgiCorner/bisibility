@@ -22,7 +22,7 @@ const help = `Historical BYOK accounting recovery (operator database access requ
   --manifest <file.json>                         Read-only preview
   --manifest <file.json> --apply --confirm <hash> Apply the exact reviewed preview
 Set DATABASE_URL using your normal protected environment. Never paste it into arguments.
-See docs/self-hosting/historical-accounting.mdx for evidence requirements.`;
+See docs/self-hosting/upgrades.mdx (Historical accounting) for evidence requirements.`;
 
 export async function historicalAccountingCli(args: string[]) {
   const { values } = parseArgs({

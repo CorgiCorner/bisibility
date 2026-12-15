@@ -49,10 +49,13 @@ export type RenameManagedCompetitorInput = z.input<typeof renameManagedCompetito
 export type CompetitorKind = "You" | "Managed";
 
 export type ManagedCompetitor = {
+  aliases?: string[];
   domain: string;
+  excludedNames?: string[];
   id: string;
   initials: string;
   label: string;
+  source?: "manual" | "suggested";
 };
 
 export type CompetitorColumn = {
@@ -71,13 +74,54 @@ export type CompetitorShare = {
   label: string;
   shareOfVoice: number | null;
   sharedKeywords: number;
+  avgPosition?: number | null;
+  rankedKeywords?: number;
+  sharedWithYouCount?: number;
+  top3Count?: number;
+  top10Count?: number;
+  aheadOfYouCount?: number;
+  behindYouCount?: number;
 };
+
+export type HeadToHeadOutcome =
+  | "winning"
+  | "tying"
+  | "losing"
+  | "missing"
+  | "only_you"
+  | "unranked";
 
 export type HeadToHeadRow = {
   gap: number | null;
   id: string;
   keyword: string;
+  ownConfirmedAbsent?: boolean;
   ranks: Record<string, number | null>;
+  rivalConfirmedAbsent?: Record<string, boolean>;
+  volume?: number | null;
+  tags?: string[];
+  checkedAt?: string | null;
+  ownRank?: number | null;
+  bestCompetitorRank?: number | null;
+  bestCompetitorDomain?: string | null;
+  outcome?: HeadToHeadOutcome;
+  isQuickWin?: boolean;
+};
+
+export type CompetitorMarketSummary = {
+  yourShareOfVoice: number | null;
+  yourRankInSet: number | null;
+  topRival: { domain: string; id?: string; label: string; shareOfVoice: number | null } | null;
+  yourAvgPosition: number | null;
+  yourRankedCount: number;
+  bestRivalAvgPosition: number | null;
+  sharedWithYouCount: number;
+  winningCount: number;
+  tyingCount: number;
+  losingCount: number;
+  missingCount: number;
+  quickWinCount: number;
+  onlyYouCount: number;
 };
 
 export type CompetitorPositionBucket = "all" | "top3" | "top10";
@@ -155,6 +199,7 @@ export type CompetitorMarket = CompetitorMarketData & {
   rows: HeadToHeadRow[];
   shares: CompetitorShare[];
   sharedKeywordCount: number;
+  summary?: CompetitorMarketSummary;
 };
 
 export type SuggestedCompetitor = {
@@ -163,7 +208,22 @@ export type SuggestedCompetitor = {
   overlap: number;
 };
 
+export type CompetitorDiscoveryEvidenceItem = {
+  bestPosition: number;
+  domain: string;
+  kind: "competitor" | "platform" | "other";
+  nonBrandSeenOn: number;
+  of: number;
+  seenOn: number;
+};
+
 export type CompetitorsViewModel = {
+  discoveredCompetitors?: {
+    fetchedAt: string;
+    languageCode?: string;
+    locationCode?: number;
+    rows: import("@/lib/providers/types").OrganicCompetitorRow[];
+  } | null;
   managedCompetitors: ManagedCompetitor[];
   market: CompetitorMarket | null;
   markets: CompetitorMarketOption[];
@@ -173,5 +233,6 @@ export type CompetitorsViewModel = {
     engine: "google";
     locationId: string;
   } | null;
+  suggestionEvidence?: CompetitorDiscoveryEvidenceItem[];
   suggestions: SuggestedCompetitor[];
 };

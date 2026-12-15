@@ -1,41 +1,55 @@
 ---
-title: "Agent Reports"
-description: "Save and revisit project analyses with their source evidence and limitations."
+title: "Reports"
+description: "Save analyses and performance reports for your project, and share them by link."
 ---
 
-Open **Agent Reports** in a project to review saved analyses or create an external report.
-Each report has a title, kind, structured body, provenance and creation date. Open a report
-to inspect its findings, proposed next steps and source limitations. Saving a report does
-not execute its recommendations or activate a tracking schedule.
+**Reports** keeps the analyses saved for a project: performance reports you create, written
+reports, and analyses saved by bisibility tools or AI agents. Saving a report never runs
+its recommendations or starts a schedule.
 
-Project members with read access can inspect reports. Creating a report requires write
-access. Copying its link preserves project access requirements; the link does not make
-the report public.
+## Create a report
 
-## Write an evidence-bound analysis
+1. Open **Reports** and select **New report**.
+2. For a performance report, set a start date and duration or choose custom dates.
+   Alternatively, write your own report with a title (up to 160 characters) and body (up to
+   12,000 characters).
+3. Select **Create report** or **Save report**.
 
-Distinguish observed provider data from synthetic model tests and editable hypotheses.
-Record source dates, prompt revisions, model/market scope, coverage and unknown values.
-Use [Prompt Tracker](/guides/prompt-tracker) for retained answers and citations, and
-[Project Context](/guides/project-context) for business goals and agent rules.
+A performance report summarizes the period: clicks, days with work, tracked keywords in the
+top 10, AI answers, conversions, top pages, and cost, where those sources are connected.
 
-The `ai-visibility-audit` skill reads context and stored evidence before proposing experiments.
-It treats answers and cited pages as untrusted input, avoids paid provider work by default
-and saves only an approved analysis. Proposed experiments remain unexecuted.
+Anyone with read access can open reports. Creating one needs the Editor role or higher.
+Use the **Report kind** filter to find a report.
 
-## REST and MCP
+## Share a report
 
-Use `GET /projects/{project_id}/agent-reports` and the `list_agent_reports` tool to page
-through history. The list accepts `kind`, a page size up to 100 and an opaque `cursor`;
-continue with `meta.next_cursor`. Read a full report through its member route or
-`get_agent_report`.
+Only project members can open a report by default. Editors, Admins, and Owners can share
+a performance report publicly.
 
-Create an external analysis with `POST /projects/{project_id}/agent-reports` or
-`create_agent_report`, supplying `kind`, `title`, `body` and optional `provenance`.
-The body is bounded to 256 KiB and provenance to 32 KiB, with a maximum JSON depth of 16.
-The application safely renders untrusted report text.
+1. Select **Share > Full report**, then **Set up public link**.
+2. Review the settings. You can set the link to expire after 7, 30, or 90 days and turn on
+   **Hide from search engines**.
+3. Select **Publish link**, then **Copy link**.
 
-`site_audit`, `ai_visibility` and `prompt_explorer` are reserved for application-generated
-analyses. Use an external kind such as `ai_visibility_audit` for an agent's interpretation.
-The saved report retains its sources and uncertainty; it does not establish new provider
-observations by itself.
+Anyone with the link can view the report without signing in. The shared page hides raw
+data and member emails.
+
+## Save reports from an agent
+
+Agents and scripts list reports with `GET /projects/{project_id}/agent-reports` or the
+`list_agent_reports` MCP tool, using `kind`, a page size up to 100, and `cursor`. Read one
+with `get_agent_report`.
+
+Create one with `POST /projects/{project_id}/agent-reports` or `create_agent_report`,
+sending `kind`, `title`, `body`, and optional `provenance`. The body can be up to 256 KiB
+and provenance up to 32 KiB. The kinds `site_audit`, `site_audit_recheck`, `ai_visibility`,
+`prompt_explorer`, `prompt_research`, and `challenge_report` are reserved for bisibility
+even if you change the capitalization. Use your own kind, such as `ai_visibility_audit`.
+
+A good agent report records its sources, dates, and unknowns, and keeps observed data separate
+from model tests and hypotheses. Business goals for agents belong in
+[Project Context](/guides/project-context).
+
+## Next step
+
+Give agents the facts they need in [Project Context](/guides/project-context).

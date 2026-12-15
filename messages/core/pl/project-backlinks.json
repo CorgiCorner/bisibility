@@ -20,7 +20,9 @@
         "subdomainsHelp": "Wlicza do profilu linki do blog.acme-store.com i innych subdomen. Nie zmienia ceny.",
         "pricing": "Jak liczona jest cena?",
         "needTarget": "Najpierw podaj domenę – cena pojawi się tutaj",
-        "provider": "Źródło linków zwrotnych"
+        "provider": "Źródło linków zwrotnych",
+        "changeTarget": "Zmień cel",
+        "collapseForm": "Zwiń"
       },
       "demo": {
         "title": "Backlinks",
@@ -74,7 +76,7 @@
         "freeFilters": "Sortowanie i filtrowanie pobranych wierszy jest bezpłatne",
         "fetched": "Pobrano {fetched, plural, one {#} few {#} many {#} other {#}} z {total, plural, one {# linku} few {# linków} many {# linków} other {# linku}}",
         "coverage": "Pokrycie",
-        "domainAuthority": "Autorytet domeny",
+        "domainAuthority": "Domain Rating",
         "spam": "Spam",
         "links": "Linki",
         "firstSeen": "Pierwsze wykrycie",
@@ -97,7 +99,8 @@
         "aggregateWithin": "Widok „{label}” w pobranych wierszach ({fetched, number} z {total, number})",
         "anchor": "Anchor",
         "referringDomain": "Domena odsyłająca",
-        "topPage": "Strona"
+        "topPage": "Strona",
+        "domainRatingAbbr": "DR"
       },
       "filters": {
         "anyTime": "Dowolny okres",
@@ -111,7 +114,7 @@
         "title": "Filtry",
         "linkType": "Typ linku",
         "metrics": "Metryki",
-        "domainAuthority": "Autorytet domeny",
+        "domainAuthority": "Domain Rating",
         "spamScore": "Wskaźnik spamu",
         "firstSeen": "Pierwsze wykrycie",
         "textMatch": "Dopasowanie tekstu",
@@ -151,7 +154,11 @@
         "removeRecent": "Usuń cel {target} z listy ostatnich",
         "historyUnavailable": "Historia jest niedostępna dla tego wyniku. Podsumowanie i linki są nadal dostępne.",
         "source": "Źródło: {provider}",
-        "unknownSource": "Nieznane źródło"
+        "unknownSource": "Nieznane źródło",
+        "costDetails": "Szczegóły kosztów",
+        "hideSummary": "Ukryj podsumowanie",
+        "showSummary": "Pokaż podsumowanie",
+        "cacheExpiredHint": "Zapisana pamięć podręczna wygasła. Sprawdź wycenę powyżej i uruchom nową analizę."
       },
       "summary": {
         "per30Days": "/ 30 dni",
@@ -173,12 +180,13 @@
         "totalsAria": "Podsumowanie linków zwrotnych",
         "backlinks": "Linki zwrotne",
         "referringDomains": "Domeny odsyłające",
-        "domainRank": "Ranking domeny",
+        "domainRank": "Domain Rating",
         "targetSpam": "Wskaźnik spamu celu",
         "dofollowLinks": "Linki dofollow",
         "referringPages": "Strony odsyłające",
         "brokenBacklinks": "Niedziałające linki zwrotne",
-        "brokenPages": "Niedziałające strony"
+        "brokenPages": "Niedziałające strony",
+        "lossSummaryMonths": "w ciągu {months, plural, one {# mies.} few {# mies.} many {# mies.} other {# mies.}} – największa strata: {loss, number} ({month})"
       },
       "export": {
         "button": "Eksportuj",
@@ -205,6 +213,27 @@
         "costUnknown": "Całkowity koszt jest nieznany.",
         "knownSummaryCost": "Znany koszt podsumowania: {cost}",
         "previousResult": "Poprzedni poprawny wynik. Nieudana analiza go nie zastąpiła."
+      },
+      "referringDomainsPanel": {
+        "promptDescription": "Wyświetlamy domeny odsyłające pogrupowane z pobranych wierszy linków. Pobierz pełną listę domen bezpośrednio z indeksu (szacunkowo łącznie {count, number}).",
+        "loadButton": "Pobierz domeny odsyłające",
+        "loading": "Pobieranie domen odsyłających…",
+        "loadNext": "Wczytaj kolejne 100 domen",
+        "loadingNext": "Wczytywanie kolejnych 100 domen…",
+        "refresh": "Odśwież",
+        "loadFailed": "Nie udało się wczytać domen odsyłających. Spróbuj ponownie.",
+        "loadedSummary": "Załadowano {loaded, number} z {total, number} domen odsyłających",
+        "searchAria": "Filtruj domeny odsyłające",
+        "searchPlaceholder": "Filtruj domenę…",
+        "columns": {
+          "domain": "Domena odsyłająca",
+          "rank": "DR",
+          "backlinks": "Linki",
+          "dofollow": "Dofollow",
+          "pages": "Strony ods.",
+          "spam": "Spam",
+          "firstSeen": "Pierwsze wykrycie"
+        }
       }
     }
   }

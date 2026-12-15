@@ -20,7 +20,9 @@
         "subdomainsHelp": "Saites uz blog.acme-store.com un citiem apakšdomēniem tiek ieskaitītas profilā. Cena nemainās.",
         "pricing": "Kā tiek aprēķināta cena?",
         "needTarget": "Vispirms ievadiet domēnu, un cena parādīsies šeit",
-        "provider": "Atpakaļsaišu avots"
+        "provider": "Atpakaļsaišu avots",
+        "changeTarget": "Mainīt mērķi",
+        "collapseForm": "Paslēpt"
       },
       "demo": {
         "title": "Backlinks",
@@ -74,7 +76,7 @@
         "freeFilters": "Iegūto rindu kārtošana un filtrēšana ir bez maksas",
         "fetched": "{fetched, plural, zero {Iegūtas #} one {Iegūta #} other {Iegūtas #}} no {total, plural, zero {# saitēm} one {# saites} other {# saitēm}}",
         "coverage": "Pārklājums",
-        "domainAuthority": "Domēna autoritāte",
+        "domainAuthority": "Domain Rating",
         "spam": "Spams",
         "links": "Saites",
         "firstSeen": "Pirmo reizi manīts",
@@ -97,7 +99,8 @@
         "aggregateWithin": "{label} skats iegūtajās rindās ({fetched, number} no {total, number})",
         "anchor": "Enkurs",
         "referringDomain": "Atsaucošais domēns",
-        "topPage": "Populārākā lapa"
+        "topPage": "Populārākā lapa",
+        "domainRatingAbbr": "DR"
       },
       "filters": {
         "anyTime": "Jebkurš laiks",
@@ -111,7 +114,7 @@
         "title": "Filtri",
         "linkType": "Saites veids",
         "metrics": "Rādītāji",
-        "domainAuthority": "Domēna autoritāte",
+        "domainAuthority": "Domain Rating",
         "spamScore": "Spama rādītājs",
         "firstSeen": "Pirmo reizi manīts",
         "textMatch": "Teksta atbilstība",
@@ -151,7 +154,11 @@
         "removeRecent": "Noņemt {target} no nesenajiem mērķiem",
         "historyUnavailable": "Šim rezultātam vēsture nav pieejama. Kopsavilkums un saites joprojām ir pieejamas.",
         "source": "Avots: {provider}",
-        "unknownSource": "Nezināms avots"
+        "unknownSource": "Nezināms avots",
+        "costDetails": "Izmaksu informācija",
+        "hideSummary": "Paslēpt kopsavilkumu",
+        "showSummary": "Rādīt kopsavilkumu",
+        "cacheExpiredHint": "Saglabātā kešatmiņa ir beigusies. Pārbaudiet paredzamo cenu augstāk un palaidiet jaunu analīzi."
       },
       "summary": {
         "per30Days": "/ 30d",
@@ -173,12 +180,13 @@
         "totalsAria": "Atpakaļsaišu kopsummas",
         "backlinks": "Atpakaļsaites",
         "referringDomains": "Atsaucošie domēni",
-        "domainRank": "Domēna rangs",
+        "domainRank": "Domain Rating",
         "targetSpam": "Mērķa spama rādītājs",
         "dofollowLinks": "Dofollow saites",
         "referringPages": "Atsaucošās lapas",
         "brokenBacklinks": "Bojātas atpakaļsaites",
-        "brokenPages": "Bojātas lapas"
+        "brokenPages": "Bojātas lapas",
+        "lossSummaryMonths": "saites {months, plural, zero {# mēnešos} one {# mēnesī} other {# mēnešos}} – lielākais zudums: {loss, number} ({month})"
       },
       "export": {
         "button": "Eksportēt",
@@ -205,6 +213,27 @@
         "costUnknown": "Kopējās izmaksas nav zināmas.",
         "knownSummaryCost": "Zināmās kopsavilkuma izmaksas: {cost}",
         "previousResult": "Iepriekšējais veiksmīgais rezultāts. Neveiksmīgā analīze to neaizstāja."
+      },
+      "referringDomainsPanel": {
+        "promptDescription": "Showing referring domains grouped from fetched link rows. Load the full referring domains list directly from the index (estimated {count, number} total).",
+        "loadButton": "Load referring domains",
+        "loading": "Loading referring domains...",
+        "loadNext": "Load next 100 domains",
+        "loadingNext": "Loading next 100 domains...",
+        "refresh": "Refresh",
+        "loadFailed": "Referring domains could not be loaded. Try again.",
+        "loadedSummary": "Showing {loaded, number} of {total, number} referring domains",
+        "searchAria": "Filter referring domains",
+        "searchPlaceholder": "Filter domain...",
+        "columns": {
+          "domain": "Referring domain",
+          "rank": "DR",
+          "backlinks": "Backlinks",
+          "dofollow": "Dofollow",
+          "pages": "Ref. pages",
+          "spam": "Spam",
+          "firstSeen": "First seen"
+        }
       }
     }
   }

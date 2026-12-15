@@ -21,7 +21,9 @@
         "wholeDomain": "teljes domain",
         "change": "Módosítás",
         "scopeHelp": "A hatókör a beírt értékből következik - ha aldomaint adsz meg, csak azt az aldomaint elemezzük.",
-        "previousResult": "A lenti eredmények még a(z) {target} domainhez tartoznak."
+        "previousResult": "A lenti eredmények még a(z) {target} domainhez tartoznak.",
+        "changeTarget": "Cél módosítása",
+        "collapseForm": "Elrejtés"
       },
       "demo": {
         "title": "Domain Overview",
@@ -196,7 +198,12 @@
           "rate_limited": "A kérés lekérdezési korlátba ütközött. Próbáld újra hamarosan.",
           "provider_error": "A szolgáltató nem tudta visszaadni ezeket a sorokat.",
           "unexpected": "Váratlan hiba akadályozta meg az adatgyűjtést."
-        }
+        },
+        "costDetails": "Költségrészletek",
+        "pageBacklinks": "Visszamutató linkek",
+        "openPageBacklinks": "{path} visszamutató linkjeinek megtekintése",
+        "pagePages": "Pages",
+        "openPageInPages": "Open {path} in Pages"
       }
     }
   }

@@ -1,4 +1,3 @@
-import { ProjectRunsLoadingTabs } from "@/components/project-runs/ProjectRunsLoading";
 import { ScheduleEditorLoadingContent } from "@/components/schedules/ScheduleEditorLoadingContent";
 import { ScheduleObjectFrame } from "@/components/schedules/ScheduleObjectFrame";
 import { cn } from "@/lib/ui/cn";
@@ -26,11 +25,10 @@ export function SchedulePageLoading({
         href: "../",
         label: <Bar className="h-[1lh] w-28" />,
       }}
-      navigation={<ProjectRunsLoadingTabs active="schedules" />}
       subtitle={<Bar className="h-[1lh] w-64 max-w-full" />}
       title={<Bar className="h-[1lh] w-56 max-w-full" />}
     >
-      <ScheduleEditorLoadingContent />
+      <ScheduleEditorLoadingContent nested />
     </ScheduleObjectFrame>
   );
 }

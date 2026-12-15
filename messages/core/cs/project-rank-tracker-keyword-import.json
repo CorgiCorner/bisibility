@@ -393,7 +393,10 @@
             "bestRetainedShort": "Nejlepší uchovaná #{position}",
             "retainedUrlShort": "Poslední známá",
             "freshnessUnknownHelp": "Nelze potvrdit, jak aktuální tento výsledek je."
-          }
+          },
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "runChecks": {
           "top": "Top {depth, number}",
@@ -715,7 +718,10 @@
           "aiOverviewShown": "Uložený AI Overview",
           "aiOverviewShownDescription": "Poslední dokončená kontrola uložila výsledek s AI Overview.",
           "volumeMinimumAria": "Minimální měsíční hledanost",
-          "volumeMaximumAria": "Maximální měsíční hledanost"
+          "volumeMaximumAria": "Maximální měsíční hledanost",
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "savedViews": {
           "allKeywords": "Všechna klíčová slova",

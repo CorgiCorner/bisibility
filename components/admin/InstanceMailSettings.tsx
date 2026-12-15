@@ -253,7 +253,7 @@ export function InstanceMailSettings({
             />
           </>
         ) : null}
-        <div className="flex flex-wrap items-center gap-2">
+        <div aria-busy={busy || undefined} className="flex flex-wrap items-center gap-2">
           <Button
             disabled={busy || clearing}
             loading={saving}

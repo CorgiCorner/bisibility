@@ -1,3 +1,4 @@
+import { isPublicIdOfType } from "@/lib/db/public-id";
 import type { MarketGridGroupRow } from "@/lib/keywords/market-grid-model";
 import type { NextSearchParams, RankTrackerQueryState } from "@/lib/keywords/rank-tracker-query";
 import type {
@@ -18,6 +19,35 @@ import type { RankTrackerLocalPresentation } from "@/lib/queries/rank-tracker-lo
 import { loadRankTrackerPersonalContext } from "@/lib/queries/rank-tracker-personal-context";
 import type { RankTrackerReportOptions } from "@/lib/queries/rank-tracker-report-model";
 import { createSessionRankTrackerReportOptions } from "@/lib/queries/rank-tracker-session-report";
+import { projectRunRankCheckPath, projectRunsPath } from "@/lib/routing/project-runs-path";
+
+export function rankTrackerParamValue(value: string | string[] | undefined) {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+export function rankTrackerUrlSearchParams(params: Record<string, string | string[] | undefined>) {
+  const result = new URLSearchParams();
+  for (const [key, raw] of Object.entries(params)) {
+    for (const value of Array.isArray(raw) ? raw : raw === undefined ? [] : [raw]) {
+      result.append(key, value);
+    }
+  }
+  return result;
+}
+
+export function rankTrackerLegacyRunsDestination(
+  projectRef: string,
+  params: Record<string, string | string[] | undefined>,
+): string {
+  const runId = rankTrackerParamValue(params.run);
+  if (runId && isPublicIdOfType(runId, "rcr")) {
+    return projectRunRankCheckPath(projectRef, runId);
+  }
+  return projectRunsPath(projectRef, {
+    source: "rank_checks",
+    view: rankTrackerParamValue(params.segment) === "planned" ? "planned" : undefined,
+  });
+}
 
 export type RankTrackerPageList =
   | (RankTrackerListResult & {

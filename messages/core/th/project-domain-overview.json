@@ -21,7 +21,9 @@
         "wholeDomain": "ทั้งโดเมน",
         "change": "เปลี่ยน",
         "scopeHelp": "ขอบเขตอ่านจากสิ่งที่คุณพิมพ์ หากพิมพ์ซับโดเมนจะวิเคราะห์เฉพาะซับโดเมนนั้น",
-        "previousResult": "ผลลัพธ์ด้านล่างยังเป็นของ {target}"
+        "previousResult": "ผลลัพธ์ด้านล่างยังเป็นของ {target}",
+        "changeTarget": "เปลี่ยนเป้าหมาย",
+        "collapseForm": "ซ่อน"
       },
       "demo": {
         "title": "Domain Overview",
@@ -196,7 +198,12 @@
           "rate_limited": "มีการจำกัดจำนวนคำขอชั่วคราว รอสักครู่แล้วลองอีกครั้ง",
           "provider_error": "ผู้ให้บริการไม่สามารถส่งแถวเหล่านี้กลับมาได้",
           "unexpected": "ข้อผิดพลาดที่ไม่คาดคิดทำให้เก็บข้อมูลไม่สำเร็จ"
-        }
+        },
+        "costDetails": "รายละเอียดค่าใช้จ่าย",
+        "pageBacklinks": "ลิงก์ย้อนกลับ",
+        "openPageBacklinks": "ตรวจสอบลิงก์ย้อนกลับของ {path}",
+        "pagePages": "Pages",
+        "openPageInPages": "Open {path} in Pages"
       }
     }
   }

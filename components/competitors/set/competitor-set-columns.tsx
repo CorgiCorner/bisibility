@@ -1,6 +1,7 @@
 "use client";
 
 import { CompetitorDomainLink } from "@/components/competitors/CompetitorDomainLink";
+import type { DataTableSizeInput } from "@/components/ui/data-table/data-table-sizing";
 import type { DataTableColumn } from "@/components/ui/data-table/data-table-types";
 import { RowActionsMenu } from "@/components/ui/RowActionsMenu";
 import { TagChip } from "@/components/ui/TagChip";
@@ -8,10 +9,40 @@ import { Tooltip } from "@/components/ui/Tooltip";
 import type { DateDisplayContext } from "@/lib/dates/format";
 import { formatDisplayDate } from "@/lib/dates/format";
 import type { CompetitorSetSettingsModel } from "@/lib/queries/competitor-set-settings";
+import { appPath, type ProjectRef } from "@/lib/routing/app-path";
 import type { useTranslations } from "next-intl";
 import { OverrideCell, type ReplaceMarketsAction } from "./OverrideCell";
 
 export type CompetitorSetRow = CompetitorSetSettingsModel["competitors"][number] & { id: string };
+
+export const COMPETITOR_SET_BASE_COLUMN_SPECS = [
+  { flex: 1, id: "domain", minSize: 192, size: 192 },
+  { flex: 1.3, id: "aliases", minSize: 216, size: 216 },
+  { flex: 1.2, id: "markets", minSize: 208, size: 240 },
+  { id: "source", minSize: 112, size: 128 },
+  { id: "added", minSize: 112, size: 112 },
+] as const satisfies readonly DataTableSizeInput[];
+
+type CompetitorSetColumnSpec = DataTableSizeInput & {
+  align?: "start" | "end";
+  hideHeader?: boolean;
+  pin?: "left" | "right";
+};
+
+export const COMPETITOR_SET_ACTIONS_COLUMN_SPEC = {
+  align: "end",
+  hideHeader: true,
+  id: "actions",
+  maxSize: 60,
+  minSize: 60,
+  pin: "right",
+  size: 60,
+} as const satisfies CompetitorSetColumnSpec;
+
+export const COMPETITOR_SET_WORKSPACE_COLUMN_SPECS = [
+  ...COMPETITOR_SET_BASE_COLUMN_SPECS,
+  COMPETITOR_SET_ACTIONS_COLUMN_SPEC,
+] as const satisfies readonly CompetitorSetColumnSpec[];
 
 type CompetitorSetTranslations = ReturnType<typeof useTranslations<"projectCompetitors.ui">>;
 
@@ -37,21 +68,27 @@ function addedDate(createdAt: Date, dateDisplay: DateDisplayContext) {
 }
 
 export function competitorSetColumns({
+  canCreateAlert = false,
   canEdit,
   canDelete,
   markets,
+  onNavigate,
   projectId,
+  projectRef,
   replaceMarkets,
   onEdit,
   onRemove,
   dateDisplay,
   t,
 }: {
+  canCreateAlert?: boolean;
   canEdit: boolean;
   canDelete: boolean;
   markets: CompetitorSetSettingsModel["markets"];
+  onNavigate?: (href: string) => void;
   projectId: string;
-  replaceMarkets: ReplaceMarketsAction;
+  projectRef?: ProjectRef;
+  replaceMarkets?: ReplaceMarketsAction;
   onEdit: (competitor: CompetitorSetRow) => void;
   onRemove: (competitor: CompetitorSetRow) => void;
   dateDisplay: DateDisplayContext;
@@ -95,7 +132,7 @@ export function competitorSetColumns({
       cell: ({ row }) => (
         <OverrideCell
           availableMarkets={markets}
-          canEdit={canEdit}
+          canEdit={Boolean(canEdit && replaceMarkets)}
           competitorId={row.original.publicId}
           overrides={row.original.overrides}
           projectId={projectId}
@@ -149,7 +186,7 @@ export function competitorSetColumns({
       size: 112,
     },
   ];
-  if (canEdit || canDelete)
+  if (canEdit || canDelete || (projectRef && onNavigate))
     columns.push({
       id: "actions",
       header: "",
@@ -164,17 +201,62 @@ export function competitorSetColumns({
         sortable: false,
         title: t("actions"),
       },
-      cell: ({ row }) => (
-        <RowActionsMenu
-          ariaLabel={t("actionsFor", { domain: row.original.domain })}
-          items={[
-            ...(canEdit ? [{ label: t("edit"), onSelect: () => onEdit(row.original) }] : []),
-            ...(canDelete
-              ? [{ label: t("remove"), danger: true, onSelect: () => onRemove(row.original) }]
-              : []),
-          ]}
-        />
-      ),
+      cell: ({ row }) => {
+        const domain = row.original.domain;
+        const navItems =
+          projectRef && onNavigate
+            ? [
+                {
+                  label: t("jumpKeywordGap"),
+                  onSelect: () =>
+                    onNavigate(
+                      `${appPath(projectRef, "competitors")}?tab=gap&view=&rival=${encodeURIComponent(domain)}`,
+                    ),
+                },
+                {
+                  label: t("jumpDomainOverview"),
+                  onSelect: () =>
+                    onNavigate(
+                      `${appPath(projectRef, "domain-overview")}?domain=${encodeURIComponent(domain)}`,
+                    ),
+                },
+                {
+                  label: t("jumpBacklinks"),
+                  onSelect: () =>
+                    onNavigate(
+                      `${appPath(projectRef, "backlinks")}?target=${encodeURIComponent(domain)}&scope=site`,
+                    ),
+                },
+                {
+                  label: t("jumpAiVisibility"),
+                  onSelect: () => onNavigate(appPath(projectRef, "ai-visibility")),
+                },
+                ...(canCreateAlert
+                  ? [
+                      {
+                        label: t("jumpSetAlert"),
+                        onSelect: () =>
+                          onNavigate(
+                            `${appPath(projectRef, "alerts")}?newRule=competitor_overtake&competitor=${encodeURIComponent(domain)}`,
+                          ),
+                      },
+                    ]
+                  : []),
+              ]
+            : [];
+        return (
+          <RowActionsMenu
+            ariaLabel={t("actionsFor", { domain })}
+            items={[
+              ...navItems,
+              ...(canEdit ? [{ label: t("edit"), onSelect: () => onEdit(row.original) }] : []),
+              ...(canDelete
+                ? [{ label: t("remove"), danger: true, onSelect: () => onRemove(row.original) }]
+                : []),
+            ]}
+          />
+        );
+      },
     });
   return columns;
 }

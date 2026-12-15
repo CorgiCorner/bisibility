@@ -20,6 +20,7 @@ import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import {
   activeBacklinksFilterCount,
+  BACKLINKS_SPAM_SCORE_MAX,
   type BacklinksFilters,
   type BacklinksLinkType,
   backlinksLinkTypeOptions,
@@ -214,7 +215,7 @@ export function BacklinksFiltersDrawer({
         />
         <RangeFilter
           ariaLabel={t("spamScore")}
-          max={10}
+          max={BACKLINKS_SPAM_SCORE_MAX}
           onChange={(spamScore) => patch({ spamScore })}
           title={t("spamScore")}
           value={draft.spamScore}

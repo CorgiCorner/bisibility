@@ -6,6 +6,7 @@ import {
   HealthScoreRing,
   MetricCell,
   MetricTrendCell,
+  PartialAuditBadge,
   PositionDeltaBadge,
   QUIET_VALUE_CLASS,
   TrackedDistributionBar,
@@ -57,9 +58,15 @@ export function OverviewColumns({ project }: Readonly<{ project: ProjectOverview
       <MetricCell href={auditHref} label={t("columns.healthScore")}>
         {project.siteAudit ? (
           <>
-            <div className="flex items-center gap-2.5">
-              <HealthScoreRing score={project.siteAudit.healthScore} />
+            <div className="flex flex-wrap items-center gap-2">
+              <HealthScoreRing
+                partial={project.siteAudit.partial}
+                score={project.siteAudit.healthScore}
+              />
               <span className={HERO_VALUE_CLASS}>{project.siteAudit.healthScore}</span>
+              {project.siteAudit.partial ? (
+                <PartialAuditBadge label={t("meta.partialBadge")} />
+              ) : null}
             </div>
             <span className="truncate text-[11px] text-fg-muted">
               {t("meta.crawled", { count: project.siteAudit.pages })} ·{" "}
@@ -156,6 +163,7 @@ export function OverviewColumns({ project }: Readonly<{ project: ProjectOverview
             top11_20={project.tracked.top11_20}
             top3={project.tracked.top3}
             top4_10={project.tracked.top4_10}
+            total={project.tracked.total}
           />
         ) : (
           <span className="text-[11px] font-medium text-accent-text">
@@ -207,6 +215,7 @@ export function RankTrackerPanel({ project }: Readonly<{ project: ProjectOvervie
           top11_20={tracked.top11_20}
           top3={tracked.top3}
           top4_10={tracked.top4_10}
+          total={tracked.total}
         />
       </MetricCell>
     </div>

@@ -573,7 +573,13 @@
         "impressions": "Impressions (28d)",
         "ctr": "CTR",
         "avgPosition": "Avg. position",
-        "noData": "No data"
+        "noData": "No data",
+        "partialAudit": "audit parțial",
+        "checkedOfTotal": "din {total, number} urmărite ({checked, number} clasate)",
+        "filtered": "Filtered",
+        "filterImproved": "Filter improved keywords ({count, number})",
+        "filterDeclined": "Filter declined keywords ({count, number})",
+        "partialBadge": "Parțial"
       },
       "frozenPrompt": "Acest proiect este înghețat. <verify>Verifică proprietatea site-ului tău</verify> pentru a-l activa.",
       "quickCheck": {

@@ -1,41 +1,41 @@
 ---
 title: "Domain Overview"
-description: "Estimate and load public organic-search visibility for a domain from the app."
+description: "See the estimated organic search traffic, keywords, and pages of any domain."
 ---
 
-Domain Overview can spend the project's connected DataForSEO account. The page
-is project-level; it does not follow the header market switcher. Start from
-the in-app estimate, then accept the paid report.
+**Domain Overview** estimates how visible a domain is in organic search, for your
+site or a competitor's. It uses your DataForSEO connection.
 
-## What you need
+## Before you begin
 
-- A connected DataForSEO account on [Integrations](/integrations).
-- Remaining monthly provider budget for a cache miss.
+- Connect DataForSEO in [Providers](/integrations).
+- Read [Research costs](/guides/research-costs) to see how lookups are priced
+  and reused.
 
-## Run Domain Overview
+## Analyze a domain
 
 1. Open **Domain Overview**.
-2. Enter a domain or subdomain. A registrable domain uses root scope; a
-   subdomain uses subdomain scope unless you override it.
-3. Confirm **Country and language** in the module. This is not the header
-   market switcher.
-4. Review the estimate. Select **Analyze domain**. The button shows `~$X`
-   before a paid report, or **Analyze domain free, cached** when the same
-   snapshot is already stored.
-5. Read the overview metrics, then the keywords and pages tables.
+2. Enter a domain or subdomain. A subdomain is analyzed on its own unless you
+   change the scope.
+3. Choose a country. **Domain Overview** uses the language of your tracked market
+   or the country's default. Country and language are independent of the market
+   switcher in the header.
+4. Select **Analyze domain**. The button shows the price, or
+   **Analyze domain free, cached** when a saved result is reused.
 
-Typical KPIs include Est. traffic, Organic keywords, Top 10, Est. value,
-Position #1, and New keywords. Reopening the same snapshot within twelve hours
-is free. **Refresh now** pays again. Loading extra table pages or history can
-cost more than the first report.
+## Read the results
 
-History covers the previous six full UTC calendar months and excludes the
-current partial month. Its recorded cost comes from the provider response.
+The overview shows **Est. traffic**, **Organic keywords**, **Top 10**, **Position #1**,
+and other metrics, followed by keyword and page tables. History covers the previous six
+full calendar months.
 
-Individual keyword or page modules can fail while the rest of the report
-remains usable. If the provider index does not cover the selected country and
-language, rank tracking is unaffected.
+Loading more table rows or history can cost extra. **Refresh now** buys a new
+report.
 
-Published client entry points for this module are listed under
-[Domain Overview client support](/compatibility). API request shapes stay on
-[Domain Overview](/api/domain-overview).
+If the provider has no data for that market, try another country. Rank tracking
+is not affected.
+
+## Next step
+
+See who links to the domain in [Backlinks](/guides/backlinks). For request
+fields, see the [Domain Overview](/api/domain-overview) API.

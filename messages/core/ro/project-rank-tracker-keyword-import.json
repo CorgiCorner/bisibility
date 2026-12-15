@@ -393,7 +393,10 @@
             "bestRetainedShort": "Cea mai bună poziție păstrată #{position}",
             "retainedUrlShort": "Ultimul cunoscut",
             "freshnessUnknownHelp": "Nu putem confirma cât de actual este acest rezultat."
-          }
+          },
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "runChecks": {
           "top": "Top {depth, number}",
@@ -715,7 +718,10 @@
           "aiOverviewShown": "AI Overview salvat",
           "aiOverviewShownDescription": "Ultima verificare finalizată a salvat un rezultat AI Overview.",
           "volumeMinimumAria": "Volum lunar minim de căutare",
-          "volumeMaximumAria": "Volum lunar maxim de căutare"
+          "volumeMaximumAria": "Volum lunar maxim de căutare",
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "savedViews": {
           "allKeywords": "Toate cuvintele-cheie",

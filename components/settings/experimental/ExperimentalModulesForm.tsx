@@ -95,28 +95,37 @@ export function ExperimentalModulesForm({
   }
 
   const enabled = form.watch("enabledExperimentalModules");
-  const moduleLabel = (key: ExperimentalModuleKey) => t(`module.${key}`);
+  const moduleLabel = (key: ExperimentalModuleKey): string => {
+    switch (key) {
+      default:
+        return String(key);
+    }
+  };
 
   return (
     <SettingsCard description={t("description")} showSave={false} title={t("title")}>
-      <form onSubmit={(event) => event.preventDefault()}>
-        <fieldset className="contents" disabled={!canEdit}>
-          <input type="hidden" {...form.register("projectId")} />
-          <div className="flex flex-col gap-2">
-            {experimentalModuleKeys.map((key) => (
-              <Switch
-                aria-label={moduleLabel(key)}
-                checked={enabled.includes(key)}
-                disabled={!canEdit}
-                key={key}
-                label={moduleLabel(key)}
-                onChange={(event) => toggleModule(key, event.currentTarget.checked)}
-              />
-            ))}
-          </div>
-          {saveError ? <p className="m-0 mt-3 text-[12px] text-red-text">{saveError}</p> : null}
-        </fieldset>
-      </form>
+      {experimentalModuleKeys.length === 0 ? (
+        <p className="m-0 text-[13px] text-fg-muted">{t("empty")}</p>
+      ) : (
+        <form onSubmit={(event) => event.preventDefault()}>
+          <fieldset className="contents" disabled={!canEdit}>
+            <input type="hidden" {...form.register("projectId")} />
+            <div className="flex flex-col gap-2">
+              {experimentalModuleKeys.map((key) => (
+                <Switch
+                  aria-label={moduleLabel(key)}
+                  checked={enabled.includes(key)}
+                  disabled={!canEdit}
+                  key={key}
+                  label={moduleLabel(key)}
+                  onChange={(event) => toggleModule(key, event.currentTarget.checked)}
+                />
+              ))}
+            </div>
+            {saveError ? <p className="m-0 mt-3 text-[12px] text-red-text">{saveError}</p> : null}
+          </fieldset>
+        </form>
+      )}
     </SettingsCard>
   );
 }

@@ -2342,6 +2342,21 @@
         "promptSchedules": "Verificações de prompts por semana"
       },
       "previewFailed": "Não foi possível pré-visualizar esta alteração. Tenta novamente."
+    },
+    "domainContext": {
+      "aria": "Módulos do domínio",
+      "domainOverview": "Domain Overview",
+      "backlinks": "Backlinks",
+      "competitors": "Concorrentes",
+      "quickPickAria": "Seletor rápido de domínio",
+      "quickPickLabel": "Mudança rápida:",
+      "yourSite": "O seu site",
+      "moreCompetitors": "+{count, number} mais",
+      "lessCompetitors": "Mostrar menos",
+      "tracked": "Monitorizado",
+      "trackCompetitor": "Monitorizar concorrente",
+      "tracking": "A adicionar...",
+      "trackError": "Não foi possível adicionar o concorrente. Atualize e tente novamente."
     }
   }
 }

@@ -63,84 +63,88 @@ export function ProjectRunsLoading({
   const layout = layouts[active];
   const label = active === "runs" ? t("loadingRuns") : t("loadingSchedules");
   return (
-    <PageContent aria-busy="true" aria-label={label}>
+    <PageContent>
       <span className="sr-only" role="status">
         {label}
       </span>
-      <div aria-hidden className="grid min-w-0 gap-4">
-        <Card className="min-w-0 overflow-hidden p-0" size="sm">
-          <TableCardHeader
-            title={<Bar className="h-4 w-20" />}
-            titleId={`${active}-loading-title`}
-            actions={
-              <>
-                <Bar className="h-8 w-32" />
+      <section aria-busy="true" aria-label={label} className="grid min-w-0 gap-4">
+        <div aria-hidden="true" className="grid min-w-0 gap-4" inert>
+          <Card className="min-w-0 overflow-hidden p-0" size="sm">
+            <TableCardHeader
+              title={<Bar className="h-4 w-20" />}
+              titleId={`${active}-loading-title`}
+              actions={
+                <>
+                  <Bar className="h-8 w-32" />
+                  <Bar className="h-8 w-28" />
+                </>
+              }
+            />
+            {active === "runs" ? (
+              <div className="flex flex-wrap gap-2 px-3 pb-3">
+                <Bar className="h-8 w-16" />
+                <Bar className="h-8 w-24" />
                 <Bar className="h-8 w-28" />
-              </>
-            }
-          />
-          {active === "runs" ? (
-            <div className="flex flex-wrap gap-2 px-3 pb-3">
-              <Bar className="h-8 w-16" />
-              <Bar className="h-8 w-24" />
-              <Bar className="h-8 w-28" />
-              <Bar className="h-8 w-20" />
-              <Bar className="h-8 w-28" />
-            </div>
-          ) : null}
-          <div className="min-w-0 overflow-x-auto">
-            <div
-              className={cn(tableHeaderClassName, "grid items-center", layout.grid)}
-              style={{ height: dataTableHeaderHeight }}
-              data-loading-table-header
-            >
-              {layout.columns.map((column) => (
-                <span
-                  key={column}
-                  className={cn(
-                    "px-3",
-                    active === "runs" && ["When", "Status"].includes(column) && "hidden xl:block",
-                  )}
-                >
-                  {column === "Actions"
-                    ? null
-                    : column === "Task"
-                      ? tableT("operation")
-                      : column === "When"
-                        ? timelineT("when")
-                        : column === "Status"
-                          ? tableT("status")
-                          : column}
-                </span>
-              ))}
-            </div>
-            {rowKeys.map((row) => (
+                <Bar className="h-8 w-20" />
+                <Bar className="h-8 w-28" />
+              </div>
+            ) : null}
+            <div className="min-w-0 overflow-x-auto">
               <div
-                key={row}
-                className={cn(
-                  "grid items-center border-b border-border-soft last:border-b-0",
-                  active === "runs" && "xl:!min-h-[68px]",
-                  layout.grid,
-                )}
-                style={{ minHeight: active === "runs" ? 112 : dataTableRowHeight("standard") }}
-                data-loading-table-row
+                className={cn(tableHeaderClassName, "grid items-center", layout.grid)}
+                style={{ height: dataTableHeaderHeight }}
+                data-loading-table-header
               >
                 {layout.columns.map((column) => (
-                  <div
+                  <span
                     key={column}
                     className={cn(
-                      "min-w-0 px-3",
+                      "px-3",
                       active === "runs" && ["When", "Status"].includes(column) && "hidden xl:block",
                     )}
                   >
-                    <Bar className={column === "Actions" ? "h-4 w-4" : "h-3 w-3/4"} />
-                  </div>
+                    {column === "Actions"
+                      ? null
+                      : column === "Task"
+                        ? tableT("operation")
+                        : column === "When"
+                          ? timelineT("when")
+                          : column === "Status"
+                            ? tableT("status")
+                            : column}
+                  </span>
                 ))}
               </div>
-            ))}
-          </div>
-        </Card>
-      </div>
+              {rowKeys.map((row) => (
+                <div
+                  key={row}
+                  className={cn(
+                    "grid items-center border-b border-border-soft last:border-b-0",
+                    active === "runs" && "xl:!min-h-[68px]",
+                    layout.grid,
+                  )}
+                  style={{ minHeight: active === "runs" ? 112 : dataTableRowHeight("standard") }}
+                  data-loading-table-row
+                >
+                  {layout.columns.map((column) => (
+                    <div
+                      key={column}
+                      className={cn(
+                        "min-w-0 px-3",
+                        active === "runs" &&
+                          ["When", "Status"].includes(column) &&
+                          "hidden xl:block",
+                      )}
+                    >
+                      <Bar className={column === "Actions" ? "h-4 w-4" : "h-3 w-3/4"} />
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </Card>
+        </div>
+      </section>
     </PageContent>
   );
 }

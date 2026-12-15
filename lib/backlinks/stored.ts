@@ -3,7 +3,11 @@ import { prisma } from "@/lib/db/prisma";
 import { demoResearchFreshUntil, demoResearchStorageState } from "@/lib/demo/research-storage";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import { instanceLookupTtl, projectCacheTtl } from "@/lib/provider-lookups/project-cache-policy";
-import type { BacklinkRowMode, BacklinkTargetScope } from "@/lib/providers/types";
+import type {
+  BacklinkRowMode,
+  BacklinkTargetScope,
+  ReferringDomainRow,
+} from "@/lib/providers/types";
 import { backlinksPaymentHistory } from "./payment-history";
 import { backlinksSnapshotReference } from "./snapshot-reference";
 import { unknownBacklinksSnapshotId } from "./source-filter";
@@ -13,12 +17,16 @@ import type {
   BacklinksRow,
   BacklinksSnapshot,
   BacklinksSummary,
+  ReferringDomainsPageData,
 } from "./types";
 
 const MODE_KEY = "_mode";
 const PROVIDER_KEY = "_provider";
 
-type SnapshotWithRows = Prisma.BacklinkSnapshotGetPayload<{ include: { rows: true } }>;
+type SnapshotWithRows = Omit<
+  Prisma.BacklinkSnapshotGetPayload<{ include: { rows: true } }>,
+  "referringDomains"
+> & { referringDomains?: unknown };
 
 function record(value: unknown): Record<string, unknown> {
   return value && typeof value === "object" && !Array.isArray(value)
@@ -54,6 +62,42 @@ function publicSummary(value: unknown): BacklinksSummary {
     referringDomainsTotal: numeric(source.referringDomainsTotal),
     referringPages: numeric(source.referringPages),
     spamScore: numeric(source.spamScore),
+  };
+}
+
+export function publicReferringDomains(value: unknown): ReferringDomainsPageData | null {
+  const source = record(value);
+  if (!Array.isArray(source.rows) || typeof source.fetchedAt !== "string") return null;
+  const rows: ReferringDomainRow[] = source.rows.flatMap((item) => {
+    const row = record(item);
+    if (typeof row.domain !== "string" || !row.domain) return [];
+    return [
+      {
+        backlinks: numeric(row.backlinks),
+        dofollowBacklinks: numeric(row.dofollowBacklinks),
+        domain: row.domain,
+        firstSeen: typeof row.firstSeen === "string" && row.firstSeen ? row.firstSeen : null,
+        lostAt: typeof row.lostAt === "string" && row.lostAt ? row.lostAt : null,
+        rank: numeric(row.rank),
+        referringPages: numeric(row.referringPages),
+        spamScore: numeric(row.spamScore),
+      },
+    ];
+  });
+  const hasMore = typeof source.hasMore === "boolean" ? source.hasMore : undefined;
+  const nextOffset =
+    typeof source.nextOffset === "number" &&
+    Number.isFinite(source.nextOffset) &&
+    source.nextOffset >= 0
+      ? Math.trunc(source.nextOffset)
+      : undefined;
+  return {
+    fetchedAt: source.fetchedAt,
+    fetchedCount: Math.max(rows.length, Math.trunc(numeric(source.fetchedCount))),
+    ...(hasMore !== undefined ? { hasMore } : {}),
+    ...(nextOffset !== undefined ? { nextOffset } : {}),
+    rows,
+    totalCount: Math.max(rows.length, Math.trunc(numeric(source.totalCount))),
   };
 }
 
@@ -114,6 +158,9 @@ export function snapshotEnvelope(
   input: { cached: boolean; costCents: number; now: Date; rows?: BacklinksRow[] },
 ): BacklinksSnapshot {
   const rows = input.rows ?? snapshot.rows.map(publicRow);
+  const referringDomains = publicReferringDomains(
+    (snapshot as { referringDomains?: unknown }).referringDomains,
+  );
   return {
     ...backlinksPaymentHistory(snapshot.summary),
     snapshotRef: backlinksSnapshotReference(snapshot),
@@ -132,6 +179,7 @@ export function snapshotEnvelope(
     includeSubdomains: snapshot.includeSubdomains,
     ok: true,
     provider: snapshotProvider(snapshot.summary),
+    ...(referringDomains ? { referringDomains } : {}),
     rows: visibleBacklinksRows(rows, input.now),
     summary: publicSummary(snapshot.summary),
     target: snapshot.target,

@@ -81,7 +81,6 @@ async function analyzeBacklinksImpl(
       project.lookupCacheTtlSeconds,
       async (): Promise<BacklinksOutcome> => {
         if (options.provider === "unknown") {
-          await prepareBacklinksPayment(context, options, project, null, null, []);
           if (options.fresh) return { ok: false, reason: "no_source" };
           const cached = await findBacklinksSnapshot({
             ...input,
@@ -90,7 +89,10 @@ async function analyzeBacklinksImpl(
             projectId: project.id,
             provider: "unknown",
           });
-          if (!cached) return { ok: false, reason: "no_source" };
+          if (!cached) {
+            await prepareBacklinksPayment(context, options, project, null, null, []);
+            return { ok: false, reason: "no_source" };
+          }
           return options.estimateOnly
             ? backlinksEstimateEnvelope({
                 cachedSnapshot: cached,

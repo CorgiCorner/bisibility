@@ -573,7 +573,13 @@
         "impressions": "Impressions (28d)",
         "ctr": "CTR",
         "avgPosition": "Avg. position",
-        "noData": "No data"
+        "noData": "No data",
+        "partialAudit": "részleges audit",
+        "checkedOfTotal": "a követett {total, number} kulcsszóból ({checked, number} rangsorolt)",
+        "filtered": "Filtered",
+        "filterImproved": "Filter improved keywords ({count, number})",
+        "filterDeclined": "Filter declined keywords ({count, number})",
+        "partialBadge": "Részleges"
       },
       "frozenPrompt": "Ez a projekt fagyasztva van. <verify>Igazolja webhelye tulajdonjogát</verify> az aktiváláshoz.",
       "quickCheck": {

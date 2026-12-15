@@ -1,75 +1,58 @@
 ---
-title: "Monitor sitemap changes"
-description: "Track added, removed, and updated URLs from a project's XML sitemap."
+title: "Sitemap monitoring"
+description: "Track URLs added to, removed from, or updated in your XML sitemap."
 ---
 
-Sitemap monitoring records changes to the URLs published by a project domain.
-It fetches the sitemap directly and does not use a connected account or provider.
+Sitemap monitoring reads your sitemap once a day and records which URLs were added,
+removed, or updated. It needs no provider and no Search Console connection.
 
-## How monitoring works
+## How it works
 
-bisibility requests `https://<project-domain>/sitemap.xml` over HTTPS. Redirects
-are followed, so the default path can redirect to a sitemap index such as
-`sitemap_index.xml`.
+bisibility reads `https://<project-domain>/sitemap.xml` and follows redirects, so the path
+can redirect to a sitemap index. It does not look in `robots.txt` or try other paths. A
+project without a domain is skipped.
 
-The path is fixed. bisibility does not discover sitemaps through `robots.txt` or
-probe alternate paths. A project without a domain is skipped, and a project
-whose default sitemap path does not return a valid sitemap fails for that run.
+The first successful read stores a baseline. Each later read compares URLs with the
+previous one and detects:
 
-Sitemap monitoring is separate from Google Search Console. It does not require
-a GSC connection and does not submit sitemaps to search engines.
+- added URLs
+- removed URLs
+- URLs whose `<lastmod>` value changed
 
-## Configure the schedule
+Changes appear in [Annotations](/guides/annotations) as **Sitemap** entries, and the
+**Sitemap** column on [Pages](/guides/pages) shows whether each URL is listed. Sitemap
+changes do not trigger alert rules. Snapshots are kept for 90 days.
 
-Run the Temporal worker and configure:
+## Turn on the daily read (self-hosted)
+
+Run the worker and set these variables:
 
 | Variable | Behavior |
 | - | - |
-| `SITEMAP_SYNC_ENABLED` | Set to `true` to opt in to the worker-owned schedule. |
-| `SITEMAP_SYNC_CRON` | Optional cron override. The default is daily at 04:45 UTC. |
+| `SITEMAP_SYNC_ENABLED` | Set to `true` to turn on the daily read. |
+| `SITEMAP_SYNC_CRON` | Optional schedule. Default: daily at 04:45 UTC. |
 
-The Temporal worker schedule is the only scheduled sitemap-sync path. There is
-no HTTP cron fallback. See [Self-hosting](/self-hosting) for worker setup.
+See [Self-hosting](/self-hosting) for worker setup.
 
-## Fetch and sitemap limits
+## Limits
 
-Each sitemap file, including the parent and every child, uses these limits:
-
-| Limit | Value |
+| Limit or setting | Value |
 | - | - |
+| URLs stored | 5,000 per project |
+| Child sitemaps read from an index | First 5, one level deep |
+| File size | 10 MB per file |
+| Timeout | 10 seconds per file |
 | User agent | `bisibility Sitemap Sync/1.0` |
-| Timeout | 10 seconds |
-| Response size | 10 MB per file |
 
-A standard URL set stores at most 5,000 URLs. For a sitemap index, bisibility
-fetches the first 5 child sitemaps in file order and stores at most 5,000 URLs
-in total across those children. It stops fetching remaining children once the
-URL budget is reached.
+Changes beyond these limits are not detected. Large sites that split their sitemap into
+many files can exceed them.
 
-Sitemap indexes are followed one level deep. If a child is another sitemap
-index, bisibility does not descend into it. When the child or URL cap trims a
-snapshot, change detection covers only the stored subset. Changes beyond the
-first 5 children or 5,000 URLs do not produce timeline signals. Large sites,
-including WordPress sites that split sitemaps into files of about 1,000 URLs,
-can exceed these caps.
+## Troubleshoot
 
-## Change detection and retention
+If a read fails, the previous snapshot stays and no changes are recorded. Common causes:
+the sitemap is not at `/sitemap.xml`, the XML is malformed, or the file declares a document
+type or an unrelated namespace.
 
-If the root or any fetched child contains malformed XML or is not a sitemap,
-the sync fails without replacing the previous snapshot or emitting URL changes.
-Sitemap XML containing a document type declaration is also rejected. The standard
-`http://www.sitemaps.org/schemas/sitemap/0.9` namespace and legacy documents without
-a namespace are supported; unrelated namespaces are rejected.
+## Next step
 
-The first successful sync stores a baseline and emits no signal. Later syncs
-compare each URL with the previous snapshot and detect:
-
-- added URLs;
-- removed URLs;
-- URLs whose `<lastmod>` value changed.
-
-When a change is detected, bisibility emits one `sitemap.changed` signal to the
-project timeline with the source label **Sitemap**. Sitemap changes do not
-trigger alert rules; alert conditions cover ranking and CTR changes.
-
-Sitemap snapshots are retained for 90 days.
+Read sitemap changes next to rank moves in [Annotations](/guides/annotations).

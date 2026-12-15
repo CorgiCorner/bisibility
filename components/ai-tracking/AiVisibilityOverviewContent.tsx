@@ -37,7 +37,7 @@ export async function AiVisibilityOverviewContent({
           enabledEngines={enabledEngines}
           hrefs={{
             addPrompt: aiVisibilityComposeHref(project, "prompt"),
-            competitors: appPath(asProjectRef(project), "settings", "competitors"),
+            competitors: `${appPath(asProjectRef(project), "competitors")}?tab=tracked`,
             engines: aiVisibilityRegisteredHref(project, "engines"),
             run: aiVisibilityComposeHref(project, "run"),
             schedules: projectSchedulesPath(asProjectRef(project)),

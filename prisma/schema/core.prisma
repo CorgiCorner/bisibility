@@ -1622,6 +1622,7 @@ model BacklinkSnapshot {
   includeSubdomains  Boolean       @default(true)
   summary            Json
   history            Json
+  referringDomains   Json?
   fetchedRowCount    Int
   totalRowsAvailable Int
   costCents          Int

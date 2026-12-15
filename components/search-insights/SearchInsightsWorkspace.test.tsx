@@ -489,4 +489,131 @@ describe("SearchInsightsWorkspace", () => {
     expect(googleMark.querySelector("svg")).toHaveAttribute("data-icon-weight", "regular");
     expect(screen.queryByText("GSC KPI and tables")).not.toBeInTheDocument();
   });
+
+  it("evaluates GA4 coverage against the destination window in both 7->28 and 28->7 transitions", async () => {
+    const user = userEvent.setup();
+    const sevenDayCoveredImport = {
+      availableEarliestDate: null,
+      capHitDays: 0,
+      createdAt: null,
+      cursorDate: null,
+      daysDone: 14,
+      daysTotal: 14,
+      earliestTargetDate: "2026-06-25",
+      facts: null,
+      finalizedThroughDate: "2026-07-08",
+      firstDataDate: null,
+      lastProbeAt: null,
+      lastSyncStartedAt: null,
+      newestFinalizedDate: "2026-07-08",
+      pausedReason: null,
+      pauseStartedAt: null,
+      pausedById: null,
+      plannedRetentionMonths: 6,
+      safeError: null,
+      state: "completed" as const,
+      updatedAt: null,
+    };
+    const ga4Connected = {
+      importState: sevenDayCoveredImport,
+      keyEventsConfigured: true,
+      property: "properties/1",
+      status: "connected" as const,
+    };
+
+    let finish7To28 = () => {};
+    routerMock.replace.mockReturnValueOnce(
+      new Promise<void>((resolve) => {
+        finish7To28 = resolve;
+      }),
+    );
+    const from7 = renderWorkspace(
+      {
+        context: {
+          ...context,
+          organicSessions: ga4Connected,
+          period: { comparison: "previous_period", days: 7, id: "7", label: "7 finalized days" },
+          window: {
+            current: { end: "2026-07-08", start: "2026-07-02" },
+            previous: { end: "2026-07-01", start: "2026-06-25" },
+          },
+        },
+      },
+      { period: "7" },
+    );
+    await user.click(screen.getByRole("button", { name: /^Comparison window:/ }));
+    await user.click(await screen.findByRole("option", { name: /28 finalized days/ }));
+    await screen.findByRole("region", { name: "Search Console data loading" });
+    const tables7To28 = from7.container.querySelectorAll('[data-density="compact"]');
+    expect(
+      (tables7To28[1]?.querySelector("[data-skeleton-scroll]")?.firstElementChild as HTMLElement)
+        ?.style.minWidth,
+    ).toBe("600px");
+    await act(async () => finish7To28());
+    from7.unmount();
+
+    let finish28To7 = () => {};
+    routerMock.replace.mockReturnValueOnce(
+      new Promise<void>((resolve) => {
+        finish28To7 = resolve;
+      }),
+    );
+    const from28 = renderWorkspace(
+      {
+        context: {
+          ...context,
+          organicSessions: ga4Connected,
+        },
+      },
+      { period: "28" },
+    );
+    await user.click(screen.getByRole("button", { name: /^Comparison window:/ }));
+    await user.click(await screen.findByRole("option", { name: /7 finalized days/ }));
+    await screen.findByRole("region", { name: "Search Console data loading" });
+    const tables28To7 = from28.container.querySelectorAll('[data-density="compact"]');
+    expect(
+      (tables28To7[1]?.querySelector("[data-skeleton-scroll]")?.firstElementChild as HTMLElement)
+        ?.style.minWidth,
+    ).toBe("708px");
+    await act(async () => finish28To7());
+    from28.unmount();
+
+    const dismissKey = "bisibility:search-insights:ga4-connect:v1:prj_1";
+    localStorage.setItem(dismissKey, "dismissed");
+    let finishOauthTransition = () => {};
+    routerMock.replace.mockReturnValueOnce(
+      new Promise<void>((resolve) => {
+        finishOauthTransition = resolve;
+      }),
+    );
+    const oauthView = renderWorkspace(
+      {
+        context: {
+          ...context,
+          counts: { queries: 1 },
+          organicSessions: {
+            importState: null,
+            keyEventsConfigured: null,
+            property: null,
+            status: "not_connected",
+          },
+        },
+        oauth: { error: "OAuth denied", provider: "ga4", setup: null },
+      },
+      { period: "28" },
+    );
+    await user.click(screen.getByRole("button", { name: /^Comparison window:/ }));
+    await user.click(await screen.findByRole("option", { name: /7 finalized days/ }));
+    await screen.findByRole("region", { name: "Search Console data loading" });
+    const oauthErrCard = oauthView.container.querySelector(
+      '[data-search-insights-ga4-card-skeleton="oauth-error"]',
+    );
+    expect(oauthErrCard).not.toBeNull();
+    expect(oauthErrCard?.textContent).toContain("OAuth denied");
+    const oauthTables = oauthView.container.querySelectorAll('[data-density="compact"]');
+    expect(oauthTables[0]?.querySelectorAll("[data-skeleton-rows] > div")).toHaveLength(10);
+    await act(async () => finishOauthTransition());
+    localStorage.removeItem(dismissKey);
+    oauthView.unmount();
+  });
 });

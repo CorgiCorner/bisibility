@@ -1,3 +1,4 @@
+import { FeatureMessagesProvider } from "@/components/i18n/FeatureMessagesProvider";
 import {
   AdvancedSettingsContentLoading,
   AdvancedSettingsLoading,
@@ -6,7 +7,9 @@ import {
   advancedCardGeometryClassNames,
   advancedLoadingCardGeometryClassNames,
 } from "@/components/settings/advanced/advanced-settings-layout";
+import { SettingsLoadingUsageProvider } from "@/components/settings/shell/SettingsLoadingUsageContext";
 import { settingsSections } from "@/components/settings/shell/settings-sections";
+import sharedEn from "@/messages/core/en/shared.json";
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
@@ -44,13 +47,33 @@ describe("Advanced settings loading geometry", () => {
   });
 
   it("includes the shell geometry used by the route loading boundary", () => {
-    const { container } = render(<AdvancedSettingsLoading />);
+    const { container, getByRole, rerender } = render(
+      <FeatureMessagesProvider locale="en" messages={sharedEn} timeZone="UTC">
+        <AdvancedSettingsLoading />
+      </FeatureMessagesProvider>,
+    );
+    expect(getByRole("status").closest("[aria-busy='true']")).toBeNull();
     expect(
       container.querySelector('[data-settings-loading-boundary="advanced"]'),
     ).toBeInTheDocument();
     expect(container.querySelectorAll("[data-settings-loading-subnav-row]")).toHaveLength(
-      settingsSections.length,
+      settingsSections.length - 2,
     );
+    expect(container.querySelector('[data-settings-loading-subnav-row="usage"]')).toBeNull();
     expect(container.querySelectorAll("[data-settings-loading-frame]")).toHaveLength(3);
+
+    rerender(
+      <FeatureMessagesProvider locale="en" messages={sharedEn} timeZone="UTC">
+        <SettingsLoadingUsageProvider showUsage>
+          <AdvancedSettingsLoading />
+        </SettingsLoadingUsageProvider>
+      </FeatureMessagesProvider>,
+    );
+    expect(container.querySelectorAll("[data-settings-loading-subnav-row]")).toHaveLength(
+      settingsSections.length - 1,
+    );
+    expect(
+      container.querySelector('[data-settings-loading-subnav-row="usage"]'),
+    ).toBeInTheDocument();
   });
 });

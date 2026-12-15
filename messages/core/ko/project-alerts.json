@@ -126,7 +126,8 @@
         "rule": "규칙",
         "project": "프로젝트",
         "condition": "조건"
-      }
+      },
+      "anyTrackedCompetitor": "추적 중인 모든 경쟁사"
     },
     "delivery": {
       "deadLetter": "실패 / 데드 레터",
@@ -175,7 +176,8 @@
       "statusLearning": "학습 중",
       "statusSetup": "설정 필요",
       "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · 클릭 수 하락 · {percent, number}%} rise {AI Search · 클릭 수 상승 · {percent, number}%} other {AI Search 지표 변화 · {percent, number}%}}} impressions {{direction, select, drop {AI Search · 노출 수 하락 · {percent, number}%} rise {AI Search · 노출 수 상승 · {percent, number}%} other {AI Search 지표 변화 · {percent, number}%}}} ctr {{direction, select, drop {AI Search · CTR 하락 · {percent, number}%} rise {AI Search · CTR 상승 · {percent, number}%} other {AI Search 지표 변화 · {percent, number}%}}} other {AI Search 지표 변화 · {percent, number}%}}",
-      "aiSearchPeriod": "{days, number}일"
+      "aiSearchPeriod": "{days, number}일",
+      "anyTrackedCompetitor": "추적 중인 모든 경쟁사"
     },
     "drawer": {
       "savePaused": "일시중지 상태로 저장",
@@ -296,7 +298,13 @@
         "target": "대상을 하나 이상 선택하세요.",
         "thresholdPosition": "기준 순위를 선택하세요.",
         "topN": "Top N 경계를 선택하세요."
-      }
+      },
+      "anyTrackedCompetitor": "추적 중인 모든 경쟁사",
+      "chooseCompetitor": "경쟁사 선택",
+      "customCompetitorDomain": "직접 입력...",
+      "customCompetitorLabel": "사용자 지정 경쟁사 도메인",
+      "useAnyTrackedCompetitor": "또는 추적 중인 모든 경쟁사 감시",
+      "customCompetitorPlaceholder": "competitor.com"
     },
     "webhook": {
       "description": "이벤트: alert.fired, alert.digest, alert.daily_cap_reached. 이 프로젝트에서 활성화된 모든 엔드포인트가 웹훅 채널의 모든 알럿을 받아요. HMAC 시크릿은 암호화되어 저장되며, 쓰기 전용이라 다시 확인할 수 없어요.",

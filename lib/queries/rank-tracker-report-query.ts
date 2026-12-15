@@ -21,7 +21,9 @@ const schema = z
         intents: names,
         lastCheck: z.enum(["any", "completed", "failed", "not_checked", "running"]),
         measurementResult: z.enum(measurementResultFilters).default("any"),
-        position: z.array(z.enum(["top3", "top10", "11-50", "51-100"])).max(4),
+        position: z
+          .array(z.enum(["top3", "4-10", "top10", "11-20", "21-50", "11-50", "51-100"]))
+          .max(7),
         schedule: z.enum(scheduleFilters).default("any"),
         serp: z.array(z.enum(["featured", "paa", "sitelinks", "image", "video", "ai"])).max(6),
         tags: z.array(z.string().trim().max(40)).max(20),

@@ -21,7 +21,9 @@
         "wholeDomain": "toàn bộ tên miền",
         "change": "Thay đổi",
         "scopeHelp": "Phạm vi được xác định từ nội dung bạn nhập - nhập tên miền phụ thì chỉ phân tích tên miền phụ đó.",
-        "previousResult": "Kết quả bên dưới vẫn là của {target}."
+        "previousResult": "Kết quả bên dưới vẫn là của {target}.",
+        "changeTarget": "Đổi mục tiêu",
+        "collapseForm": "Thu gọn"
       },
       "demo": {
         "title": "Domain Overview",
@@ -196,7 +198,12 @@
           "rate_limited": "Yêu cầu bị giới hạn tốc độ. Hãy thử lại sau ít phút.",
           "provider_error": "Nhà cung cấp không trả về được các hàng này.",
           "unexpected": "Không thể thu thập dữ liệu do lỗi ngoài ý muốn."
-        }
+        },
+        "costDetails": "Chi tiết chi phí",
+        "pageBacklinks": "Backlink",
+        "openPageBacklinks": "Kiểm tra backlink cho {path}",
+        "pagePages": "Pages",
+        "openPageInPages": "Open {path} in Pages"
       }
     }
   }

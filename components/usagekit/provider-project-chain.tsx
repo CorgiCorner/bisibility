@@ -72,7 +72,7 @@ export function ProjectChainEditor(props: ProjectChainProps & { labels: Provider
                 ? labels.invalid
                 : null;
   return (
-    <Surface className="min-w-0" aria-busy={state.pending || undefined}>
+    <Surface className="min-w-0">
       <CardHeader>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <CardTitle>{labels.title}</CardTitle>
@@ -83,109 +83,111 @@ export function ProjectChainEditor(props: ProjectChainProps & { labels: Provider
         <CardDescription>{labels.description}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
-        <ol
-          aria-label={labels.title}
-          className="m-0 list-none divide-y divide-border rounded-control border border-border p-0"
-        >
-          {state.draft.map((row, i) => (
-            <li
-              key={row.id}
-              className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 px-3 py-3 sm:grid-cols-[1.5rem_minmax(0,1fr)_7rem_auto]"
-            >
-              <span
-                aria-hidden
-                className="hidden text-center text-xs tabular-nums text-fg-muted sm:block"
+        <div aria-busy={state.pending || undefined} className="flex flex-col gap-3">
+          <ol
+            aria-label={labels.title}
+            className="m-0 list-none divide-y divide-border rounded-control border border-border p-0"
+          >
+            {state.draft.map((row, i) => (
+              <li
+                key={row.id}
+                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 px-3 py-3 sm:grid-cols-[1.5rem_minmax(0,1fr)_7rem_auto]"
               >
-                {i + 1}
-              </span>
-              <span className="col-start-1 row-start-1 min-w-0 break-words text-sm font-medium sm:col-start-2">
-                {row.label}
-              </span>
-              <span className="col-start-1 row-start-2 text-xs text-fg-muted sm:col-start-3 sm:row-start-1 sm:text-end">
-                {row.enabled ? (i === 0 ? labels.first : labels.next) : labels.paused}
-                {props.formatPosition?.(row, i, state.draft.length)}
-              </span>
-              {showControls && (
-                <div className="col-start-2 row-span-2 row-start-1 flex items-center gap-1 sm:col-start-4 sm:row-span-1">
-                  <Tooltip content={labels.up}>
-                    <IconButton
-                      type="button"
-                      size="small"
-                      className="min-h-10 min-w-10 sm:min-h-7 sm:min-w-7"
-                      aria-label={`${labels.up}: ${row.label}`}
-                      disabled={
-                        !state.editable || i === 0 || state.draft[i - 1]?.enabled !== row.enabled
-                      }
-                      onClick={(event) => {
-                        move(i, -1);
-                        retainMovedRowFocus(event.currentTarget);
+                <span
+                  aria-hidden
+                  className="hidden text-center text-xs tabular-nums text-fg-muted sm:block"
+                >
+                  {i + 1}
+                </span>
+                <span className="col-start-1 row-start-1 min-w-0 break-words text-sm font-medium sm:col-start-2">
+                  {row.label}
+                </span>
+                <span className="col-start-1 row-start-2 text-xs text-fg-muted sm:col-start-3 sm:row-start-1 sm:text-end">
+                  {row.enabled ? (i === 0 ? labels.first : labels.next) : labels.paused}
+                  {props.formatPosition?.(row, i, state.draft.length)}
+                </span>
+                {showControls && (
+                  <div className="col-start-2 row-span-2 row-start-1 flex items-center gap-1 sm:col-start-4 sm:row-span-1">
+                    <Tooltip content={labels.up}>
+                      <IconButton
+                        type="button"
+                        size="small"
+                        className="min-h-10 min-w-10 sm:min-h-7 sm:min-w-7"
+                        aria-label={`${labels.up}: ${row.label}`}
+                        disabled={
+                          !state.editable || i === 0 || state.draft[i - 1]?.enabled !== row.enabled
+                        }
+                        onClick={(event) => {
+                          move(i, -1);
+                          retainMovedRowFocus(event.currentTarget);
+                        }}
+                      >
+                        <ArrowUpIcon aria-hidden size={16} weight="regular" />
+                      </IconButton>
+                    </Tooltip>
+                    <Tooltip content={labels.down}>
+                      <IconButton
+                        type="button"
+                        size="small"
+                        className="min-h-10 min-w-10 sm:min-h-7 sm:min-w-7"
+                        aria-label={`${labels.down}: ${row.label}`}
+                        disabled={
+                          !state.editable ||
+                          i === state.draft.length - 1 ||
+                          state.draft[i + 1]?.enabled !== row.enabled
+                        }
+                        onClick={(event) => {
+                          move(i, 1);
+                          retainMovedRowFocus(event.currentTarget);
+                        }}
+                      >
+                        <ArrowDownIcon aria-hidden size={16} weight="regular" />
+                      </IconButton>
+                    </Tooltip>
+                    <Switch
+                      aria-label={labels.rankCheckSwitchName(row.label)}
+                      checked={row.enabled}
+                      className="min-h-10 min-w-10 justify-center border-0 bg-transparent p-0"
+                      disabled={!state.editable}
+                      onChange={() => {
+                        const rows = state.draft.map((r) =>
+                          r.id === row.id ? { ...r, enabled: !r.enabled } : r,
+                        );
+                        state.change([
+                          ...rows.filter((r) => r.enabled),
+                          ...rows.filter((r) => !r.enabled),
+                        ]);
                       }}
-                    >
-                      <ArrowUpIcon aria-hidden size={16} weight="regular" />
-                    </IconButton>
-                  </Tooltip>
-                  <Tooltip content={labels.down}>
-                    <IconButton
-                      type="button"
-                      size="small"
-                      className="min-h-10 min-w-10 sm:min-h-7 sm:min-w-7"
-                      aria-label={`${labels.down}: ${row.label}`}
-                      disabled={
-                        !state.editable ||
-                        i === state.draft.length - 1 ||
-                        state.draft[i + 1]?.enabled !== row.enabled
-                      }
-                      onClick={(event) => {
-                        move(i, 1);
-                        retainMovedRowFocus(event.currentTarget);
-                      }}
-                    >
-                      <ArrowDownIcon aria-hidden size={16} weight="regular" />
-                    </IconButton>
-                  </Tooltip>
-                  <Switch
-                    aria-label={labels.rankCheckSwitchName(row.label)}
-                    checked={row.enabled}
-                    className="min-h-10 min-w-10 justify-center border-0 bg-transparent p-0"
-                    disabled={!state.editable}
-                    onChange={() => {
-                      const rows = state.draft.map((r) =>
-                        r.id === row.id ? { ...r, enabled: !r.enabled } : r,
-                      );
-                      state.change([
-                        ...rows.filter((r) => r.enabled),
-                        ...rows.filter((r) => !r.enabled),
-                      ]);
-                    }}
-                  />
-                </div>
-              )}
-            </li>
-          ))}
-        </ol>
-        {showControls && (
-          <div className="flex flex-wrap items-center gap-2">
-            <Button
-              type="button"
-              size="sm"
-              disabled={!state.editable || !changed}
-              onClick={() => void state.save()}
-            >
-              {labels.save}
-            </Button>
-            {props.onReload && (
+                    />
+                  </div>
+                )}
+              </li>
+            ))}
+          </ol>
+          {showControls && (
+            <div className="flex flex-wrap items-center gap-2">
               <Button
                 type="button"
                 size="sm"
-                variant="ghost"
-                disabled={state.pending || state.ambiguous}
-                onClick={() => void state.reload()}
+                disabled={!state.editable || !changed}
+                onClick={() => void state.save()}
               >
-                {labels.reload}
+                {labels.save}
               </Button>
-            )}
-          </div>
-        )}
+              {props.onReload && (
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="ghost"
+                  disabled={state.pending || state.ambiguous}
+                  onClick={() => void state.reload()}
+                >
+                  {labels.reload}
+                </Button>
+              )}
+            </div>
+          )}
+        </div>
         {state.pending ? (
           <p role="status">{feedback.pending}</p>
         ) : (

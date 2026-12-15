@@ -393,7 +393,10 @@
             "bestRetainedShort": "सहेजी गई सर्वश्रेष्ठ पोज़िशन #{position}",
             "retainedUrlShort": "अंतिम ज्ञात",
             "freshnessUnknownHelp": "हम पुष्टि नहीं कर सकते कि यह परिणाम कितना नया है।"
-          }
+          },
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "runChecks": {
           "top": "शीर्ष {depth, number}",
@@ -715,7 +718,10 @@
           "aiOverviewShown": "सहेजा गया AI Overview",
           "aiOverviewShownDescription": "नवीनतम पूर्ण चेक में AI Overview परिणाम सहेजा गया।",
           "volumeMinimumAria": "न्यूनतम मासिक सर्च वॉल्यूम",
-          "volumeMaximumAria": "अधिकतम मासिक सर्च वॉल्यूम"
+          "volumeMaximumAria": "अधिकतम मासिक सर्च वॉल्यूम",
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "savedViews": {
           "allKeywords": "सभी कीवर्ड",

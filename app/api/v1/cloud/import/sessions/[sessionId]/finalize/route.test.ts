@@ -1,4 +1,8 @@
-import { importChunkChecksum } from "@/lib/api/instance-import/session-schemas";
+import { receiveImportSessionChunk } from "@/lib/api/instance-import/session";
+import {
+  importChunkChecksum,
+  importSessionChunkSchema,
+} from "@/lib/api/instance-import/session-schemas";
 import type { NextRequest } from "next/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "./route";
@@ -13,9 +17,12 @@ const mocks = vi.hoisted(() => ({
     cloudImportJob: { findFirst: vi.fn(), update: vi.fn(), updateMany: vi.fn() },
     keyword: { findMany: vi.fn() },
     migrationImportChunk: {
+      aggregate: vi.fn(),
       count: vi.fn(),
+      create: vi.fn(),
       deleteMany: vi.fn(),
       findMany: vi.fn(),
+      findUnique: vi.fn(),
       findUniqueOrThrow: vi.fn(),
       update: vi.fn(),
     },
@@ -146,6 +153,27 @@ function sectionsChunk() {
     payload,
     receivedAt: new Date("2026-07-08T20:02:00.000Z"),
   };
+}
+
+// Sends a chunk through the real upload path and returns the stored row,
+// round-tripped through JSON to match a JSONB column.
+async function uploadedRow(fixture: ReturnType<typeof keywordChunk>) {
+  const { checksum, index, kind, payload } = fixture;
+  mocks.prisma.cloudImportJob.findFirst.mockResolvedValueOnce(job({ chunkCount: 2 }));
+  mocks.prisma.migrationImportChunk.findUnique.mockResolvedValueOnce(null);
+  mocks.prisma.migrationImportChunk.aggregate.mockResolvedValueOnce({ _sum: { bytes: 0 } });
+  mocks.prisma.migrationImportChunk.count.mockResolvedValueOnce(index + 1);
+  const body = { checksum, kind, ...payload };
+  await receiveImportSessionChunk(
+    await mocks.verifyMigrationToken(),
+    jobId,
+    index,
+    importSessionChunkSchema.parse(body),
+    body,
+    fixture.bytes,
+  );
+  const stored = mocks.prisma.migrationImportChunk.create.mock.calls.at(-1)?.[0].data;
+  return { ...fixture, ...JSON.parse(JSON.stringify(stored)) };
 }
 
 function request(body?: unknown) {
@@ -305,6 +333,27 @@ describe("POST /api/v1/cloud/import/sessions/{sessionId}/finalize", () => {
     );
     expect(mocks.prisma.migrationImportChunk.deleteMany).toHaveBeenCalledWith({
       where: { jobId: "job_1" },
+    });
+  });
+
+  // Other tests give finalize a hand-written row. These two take the row from
+  // the upload path, so a stored payload that finalize cannot parse fails here.
+  it.each([
+    ["keywords", () => keywordChunk(), { history: 1, keywords: 1 }],
+    ["sections", () => sectionsChunk(), { alert_rules: 1 }],
+  ])("finalizes a %s chunk as stored by the upload path", async (_kind, fixture, counts) => {
+    const row = await uploadedRow(fixture() as ReturnType<typeof keywordChunk>);
+    mocks.prisma.cloudImportJob.findFirst.mockResolvedValue(job({ chunkCount: 1 }));
+    mocks.prisma.migrationImportChunk.count.mockResolvedValueOnce(1).mockResolvedValueOnce(0);
+    mocks.prisma.migrationImportChunk.findMany.mockResolvedValue([row]);
+
+    const response = await post();
+
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toMatchObject({
+      counts,
+      job_id: jobId,
+      state: "done",
     });
   });
 

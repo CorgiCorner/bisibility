@@ -126,7 +126,8 @@
         "rule": "Pravilo",
         "project": "Projekt",
         "condition": "Pogoj"
-      }
+      },
+      "anyTrackedCompetitor": "Kateri koli sledeni konkurent"
     },
     "delivery": {
       "deadLetter": "Neuspešno / nedostavljeno",
@@ -175,7 +176,8 @@
       "statusLearning": "Učenje",
       "statusSetup": "Potrebuje nastavitev",
       "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · padec metrike Kliki · {percent, number}%} rise {AI Search · rast metrike Kliki · {percent, number}%} other {Sprememba metrike AI Search · {percent, number}%}}} impressions {{direction, select, drop {AI Search · padec metrike Prikazi · {percent, number}%} rise {AI Search · rast metrike Prikazi · {percent, number}%} other {Sprememba metrike AI Search · {percent, number}%}}} ctr {{direction, select, drop {AI Search · padec metrike CTR · {percent, number}%} rise {AI Search · rast metrike CTR · {percent, number}%} other {Sprememba metrike AI Search · {percent, number}%}}} other {Sprememba metrike AI Search · {percent, number}%}}",
-      "aiSearchPeriod": "{days, number} dni"
+      "aiSearchPeriod": "{days, number} dni",
+      "anyTrackedCompetitor": "Kateri koli sledeni konkurent"
     },
     "drawer": {
       "savePaused": "Shranite kot začasno ustavljeno",
@@ -296,7 +298,13 @@
         "target": "Izberite vsaj en cilj.",
         "thresholdPosition": "Izberite mejno mesto.",
         "topN": "Izberite mejo Top N."
-      }
+      },
+      "anyTrackedCompetitor": "Kateri koli sledeni konkurent",
+      "chooseCompetitor": "Izberite konkurenta",
+      "customCompetitorDomain": "Domena po meri...",
+      "customCompetitorLabel": "Domena konkurenta po meri",
+      "useAnyTrackedCompetitor": "Ali spremljaj katerega koli sledenega konkurenta",
+      "customCompetitorPlaceholder": "competitor.com"
     },
     "webhook": {
       "description": "Dogodki: alert.fired, alert.digest in alert.daily_cap_reached. Vsaka omogočena končna točka v tem projektu prejme vsako opozorilo prek kanala webhook. Skrivnost HMAC je šifrirana v mirovanju, namenjena le pisanju in je ni mogoče znova prebrati.",

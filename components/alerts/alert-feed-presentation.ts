@@ -1,5 +1,6 @@
 import type { TriggeredAlertFeedView } from "@/lib/alerts/alert-data";
 import type { DeliveryCounts } from "@/lib/alerts/delivery-counts";
+import { ANY_TRACKED_COMPETITOR } from "@/lib/alerts/schema";
 import type { FeedFacetOptions, FeedRowMetadata } from "@/lib/feeds/facets";
 import type { useTranslations } from "next-intl";
 
@@ -141,7 +142,13 @@ function headline(alert: TriggeredAlertFeedView, keyword: string, t: FeedTransla
   }
   if (alert.conditionType === "downtrend") return t("headlineDowntrend", { keyword });
   if (alert.conditionType === "competitor_overtake" && condition.competitorDomain) {
-    return t("headlineCompetitor", { domain: condition.competitorDomain, keyword });
+    return t("headlineCompetitor", {
+      domain:
+        condition.competitorDomain === ANY_TRACKED_COMPETITOR
+          ? t("anyTrackedCompetitor")
+          : condition.competitorDomain,
+      keyword,
+    });
   }
   if (alert.conditionType === "url_mismatch") return t("headlineUrlMismatch", { keyword });
   if (alert.conditionType === "serp_feature" && condition.serpFeature) {

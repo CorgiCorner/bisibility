@@ -45,6 +45,7 @@ export type { SearchInsightsImportState } from "./sessions-context";
 export type SearchInsightsContext = {
   connection: SearchInsightsConnection;
   counts: SearchInsightsCounts;
+  currentClicks?: number | null;
   importState: SearchInsightsImportState | null;
   organicSessions: OrganicSessionsContext;
   period: SearchInsightsPeriod;
@@ -209,16 +210,23 @@ export async function loadSearchInsightsScope(
  * production-shaped instance. A miss falls through to the live count, so the number is always
  * right and only sometimes slow.
  */
-async function countsForWindow(scope: SearchInsightsScope): Promise<SearchInsightsCounts> {
-  if (!scope.property || !scope.window) return { queries: 0 };
+async function windowContextFacts(
+  scope: SearchInsightsScope,
+): Promise<{ counts: SearchInsightsCounts; currentClicks: number | null }> {
+  if (!scope.property || !scope.window) return { counts: { queries: 0 }, currentClicks: null };
   const read = await readWindowFacts({
     finalizedThrough: scope.window.current.end,
     projectId: scope.projectId,
     property: scope.property,
     windowDays: scope.period.days,
   });
-  if (read.kind === "hit") return read.facts.counts;
-  return getWindowCounts(scope.projectId, scope.property, scope.window.current);
+  if (read.kind === "hit") {
+    return { counts: read.facts.counts, currentClicks: read.facts.totals.current.clicks };
+  }
+  return {
+    counts: await getWindowCounts(scope.projectId, scope.property, scope.window.current),
+    currentClicks: null,
+  };
 }
 
 export async function getSearchInsightsContext(
@@ -226,11 +234,15 @@ export async function getSearchInsightsContext(
   options: ScopedOptions = {},
 ): Promise<SearchInsightsContext> {
   const scope = options.scope ?? (await loadSearchInsightsScope(projectRef, options));
-  const counts = scope.property && scope.window ? await countsForWindow(scope) : { queries: 0 };
+  const { counts, currentClicks } =
+    scope.property && scope.window
+      ? await windowContextFacts(scope)
+      : { counts: { queries: 0 }, currentClicks: null };
 
   return {
     connection: scope.connection,
     counts,
+    currentClicks,
     importState: scope.importRow ? importStateView(scope.importRow, scope.importFacts) : null,
     organicSessions: scope.organicSessions,
     period: scope.period,

@@ -5,6 +5,7 @@
     "module": {
       "competitors": "Konkurentai"
     },
-    "saveError": "Eksperimentinių modulių įrašyti nepavyko."
+    "saveError": "Eksperimentinių modulių įrašyti nepavyko.",
+    "empty": "Šiuo metu nėra jokių eksperimentinių modulių."
   }
 }

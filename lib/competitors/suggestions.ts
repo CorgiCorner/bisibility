@@ -2,7 +2,7 @@ import "server-only";
 
 import { prisma } from "@/lib/db/prisma";
 import { normalizeDomain } from "@/lib/domains/normalize";
-import type { Prisma } from "@/lib/generated/prisma/client";
+import type { Device, Prisma } from "@/lib/generated/prisma/client";
 import type { CompetitorSuggestionEvidence } from "@/lib/getting-started/setup-steps";
 import { activeMarketLocationIds, runnableKeywordWhere } from "@/lib/rank-check/runnable";
 import { competitorSuggestionEvidence } from "./suggestion-evidence";
@@ -12,6 +12,12 @@ type CompetitorSuggestionsClient = Pick<
   "competitor" | "competitorSuggestionDismissal" | "keyword" | "project" | "projectMarket"
 >;
 
+export type CompetitorSuggestionsOptions = {
+  client?: CompetitorSuggestionsClient;
+  device?: Device;
+  locationId?: string;
+};
+
 function normalizedDomains(rows: Array<{ domain: string }>) {
   return new Set(rows.flatMap((row) => normalizeDomain(row.domain) ?? []));
 }
@@ -19,8 +25,13 @@ function normalizedDomains(rows: Array<{ domain: string }>) {
 /** Derives current, write-safe suggestion evidence from completed runnable keyword checks. */
 export async function getCompetitorSuggestions(
   projectId: string,
-  client: CompetitorSuggestionsClient = prisma,
+  clientOrOptions: CompetitorSuggestionsClient | CompetitorSuggestionsOptions = prisma,
 ): Promise<CompetitorSuggestionEvidence[]> {
+  const isClient = "project" in clientOrOptions;
+  const client = isClient ? clientOrOptions : (clientOrOptions.client ?? prisma);
+  const scopedLocationId = isClient ? undefined : clientOrOptions.locationId;
+  const scopedDevice = isClient ? undefined : clientOrOptions.device;
+
   const [project, competitors, dismissals, activeLocationIds] = await Promise.all([
     client.project.findUnique({ select: { domain: true }, where: { id: projectId } }),
     client.competitor.findMany({ select: { domain: true }, where: { projectId } }),
@@ -28,7 +39,9 @@ export async function getCompetitorSuggestions(
       select: { domain: true },
       where: { projectId },
     }),
-    activeMarketLocationIds(projectId, client),
+    scopedLocationId
+      ? Promise.resolve([scopedLocationId])
+      : activeMarketLocationIds(projectId, client),
   ]);
   const projectDomain = project?.domain ? normalizeDomain(project.domain) : null;
   if (!projectDomain) return [];
@@ -47,7 +60,11 @@ export async function getCompetitorSuggestions(
         where: { status: "completed" },
       },
     },
-    where: { projectId, ...runnableKeywordWhere(activeLocationIds) },
+    where: {
+      projectId,
+      ...runnableKeywordWhere(activeLocationIds),
+      ...(scopedDevice ? { device: scopedDevice } : {}),
+    },
   });
 
   return competitorSuggestionEvidence(projectDomain, keywords, excludedDomains);

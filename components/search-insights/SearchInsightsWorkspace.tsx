@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/Button";
 import { InlineCallout } from "@/components/ui/InlineCallout";
 import { track } from "@/lib/analytics/client";
 import { formatDisplayDate } from "@/lib/dates/format";
+import { WINDOW_PRESETS } from "@/lib/search-insights/constants";
+import { finalizedWindow } from "@/lib/search-insights/dates";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useRef, useState, useTransition } from "react";
@@ -22,6 +24,7 @@ import {
 import { SearchInsightsOauthReturn } from "./SearchInsightsOauthReturn";
 import { SearchInsightsPeriodMenu } from "./SearchInsightsPeriodMenu";
 import { SearchInsightsPropertyPicker } from "./SearchInsightsPropertyPicker";
+import { searchInsightsBodySkeletonLayout } from "./search-insights-skeleton-layout";
 import type { SearchInsightsWorkspaceProps } from "./search-insights-workspace-model";
 
 export function SearchInsightsWorkspace({
@@ -48,9 +51,17 @@ export function SearchInsightsWorkspace({
   const searchParams = useSearchParams();
   const t = useTranslations("projectSearchInsights");
   const [periodPending, startPeriodTransition] = useTransition();
+  const [pendingPeriodId, setPendingPeriodId] = useState<string | null>(null);
+  const targetPeriodId = periodPending && pendingPeriodId ? pendingPeriodId : context.period.id;
+  const targetPreset = WINDOW_PRESETS.find((item) => item.id === targetPeriodId);
+  const targetWindow =
+    context.window && targetPreset && targetPeriodId !== context.period.id
+      ? finalizedWindow(context.window.current.end, targetPreset.days, context.period.comparison)
+      : context.window;
 
   function changePeriod(id: string) {
     if (id === context.period.id || periodPending) return;
+    setPendingPeriodId(id);
     const next = new URLSearchParams(searchParams);
     next.set("period", id);
     track("search_insights_period_changed", { window: id });
@@ -158,7 +169,22 @@ export function SearchInsightsWorkspace({
       ) : null}
       {/* The consent screen came back here, so the property choice is finished here. */}
       {periodPending ? (
-        <SearchInsightsBodyLoading ariaLabel={t("copy.searchInsightsDataLoading")} />
+        <SearchInsightsBodyLoading
+          ariaLabel={t("copy.searchInsightsDataLoading")}
+          projectId={projectId}
+          showClicksChart={Boolean(targetWindow)}
+          {...searchInsightsBodySkeletonLayout({
+            currentClicks: null,
+            firstViewReady: context.importState?.facts?.readyThrough.d1.current === true,
+            ga4Oauth: oauth.provider === "ga4" ? oauth : undefined,
+            lens: searchParams.get("lens"),
+            organicSessions: context.organicSessions,
+            periodId: targetPeriodId,
+            property: context.selectedProperty?.value ?? context.connection.property?.value,
+            queryCount: null,
+            window: targetWindow,
+          })}
+        />
       ) : oauth.setup && oauth.provider !== "ga4" ? (
         <div className="flex min-h-[calc(100dvh-18rem)] items-center justify-center">
           <SearchInsightsOauthReturn

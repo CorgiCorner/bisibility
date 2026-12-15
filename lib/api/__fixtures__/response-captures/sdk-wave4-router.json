@@ -91,6 +91,21 @@
     },
     {
       "body": {
+        "aliases": [],
+        "domain": "competitor.example",
+        "excluded_names": [],
+        "id": "cmp_a00000000000000000000000",
+        "label": null,
+        "source": "manual"
+      },
+      "contentType": "application/json",
+      "method": "POST",
+      "operationId": "addCompetitor",
+      "path": "/projects/{project_id}/competitors",
+      "status": 201
+    },
+    {
+      "body": {
         "cached": false,
         "connections": [
           {
@@ -556,6 +571,21 @@
     },
     {
       "body": {
+        "detail": "Cannot add the project's own domain as a competitor.",
+        "docs_url": "https://bisibility.com/docs/api/errors#bad_request",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/competitors",
+        "status": 400,
+        "title": "Bad request",
+        "type": "https://bisibility.com/problems/bad_request"
+      },
+      "contentType": "application/problem+json",
+      "method": "POST",
+      "operationId": "addCompetitor",
+      "path": "/projects/{project_id}/competitors",
+      "status": 400
+    },
+    {
+      "body": {
         "detail": "Request input failed validation.",
         "docs_url": "https://bisibility.com/docs/api/errors#validation_failed",
         "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/notification-preferences",
@@ -618,18 +648,6 @@
       "operationId": "updateNotificationPreferences",
       "path": "/projects/{project_id}/notification-preferences",
       "status": 400
-    },
-    {
-      "body": {
-        "domain": "example.com",
-        "id": "cmp_a00000000000000000000000",
-        "label": null
-      },
-      "contentType": "application/json",
-      "method": "POST",
-      "operationId": "addCompetitor",
-      "path": "/projects/{project_id}/competitors",
-      "status": 201
     },
     {
       "body": {

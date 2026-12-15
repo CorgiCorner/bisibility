@@ -158,3 +158,13 @@ export async function readSiteAudit(projectId: string, reportId: string) {
 export async function listSiteAudits(projectId: string) {
   return listAgentReports({ projectId, kind: SITE_AUDIT_KIND, limit: 30 });
 }
+
+export async function readSiteAuditScheduleMeta(projectId: string) {
+  const row = await prisma.projectOverviewSchedule.findUnique({
+    where: { projectId },
+    select: { siteAuditCadence: true, siteAuditMaxPages: true },
+  });
+  return row
+    ? { cadence: row.siteAuditCadence, maxPages: row.siteAuditMaxPages }
+    : { cadence: "off", maxPages: null };
+}

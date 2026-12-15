@@ -132,6 +132,24 @@ export function identifyProjectCacheKey(key: string, projectId: string) {
       country: "",
       language: "",
     };
+  if (
+    p[0] === "comp" &&
+    p[1] === "v1" &&
+    p.length === 8 &&
+    p[4].length > 0 &&
+    /^\d+$/.test(p[5]) &&
+    /^[a-z]{2,3}(?:-[a-z0-9]+)*$/i.test(p[6]) &&
+    /^\d+$/.test(p[7])
+  ) {
+    return {
+      module: "domain_overview" as const,
+      keyword: p[4],
+      source: "overview" as const,
+      providerRef: p[3],
+      country: p[5],
+      language: p[6],
+    };
+  }
   return null;
 }
 

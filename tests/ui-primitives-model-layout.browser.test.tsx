@@ -12,6 +12,7 @@ import { ProjectContextLoading } from "@/components/project-context/ProjectConte
 import { PageContent } from "@/components/shell/PageContent";
 import { ShellSkeleton } from "@/components/shell/ShellSkeleton";
 import { Card } from "@/components/ui/Card";
+import { SkeletonTableFrame } from "@/components/ui/LoadingSkeleton";
 import { MenuSelect } from "@/components/ui/MenuSelect";
 import messages from "@/messages/core/en/agent-workspace.json";
 import shared from "@/messages/core/en/shared.json";
@@ -139,7 +140,7 @@ it.each(sizes.flatMap(([width, height]) => themes.map((theme) => ({ width, heigh
           <AgentReportsLayout>
             <Card role="alert">Reports could not be loaded</Card>
           </AgentReportsLayout>
-          <AgentReportsLoading description="All reports" addReportLabel="Save an analysis" />
+          <AgentReportsLoading description="All reports" />
           <AgentReportDetailLoading backLabel={messages.agentWorkspace.back} />
           <PageContent variant="form">
             <ProjectContextLoading />
@@ -222,3 +223,65 @@ it("lets keyboard users inspect disabled help without selecting the model", asyn
   expect(changed).not.toHaveBeenCalled();
   expect(document.activeElement).toBe(trigger);
 });
+
+it.each(themes)(
+  "keeps multi-pinned skeleton cells opaque, full-height, and sticky under narrow overflow (%s)",
+  async (theme) => {
+    await setup(375, 844, theme);
+    const specs = [
+      { id: "selection", size: 44, minSize: 44, maxSize: 44, pin: "left" as const },
+      { id: "title", size: 120, minSize: 120, maxSize: 120, pin: "left" as const },
+      { id: "middle", size: 300, minSize: 300, flex: 1 },
+      { id: "status", size: 80, minSize: 80, maxSize: 80, pin: "right" as const },
+      {
+        id: "actions",
+        size: 60,
+        minSize: 60,
+        maxSize: 60,
+        align: "end" as const,
+        hideHeader: true,
+        pin: "right" as const,
+      },
+    ];
+    render(
+      <div className="w-full p-2">
+        <SkeletonTableFrame columnSpecs={specs} density="compact" pagination rows={2} />
+      </div>,
+    );
+    const scrollEl = document.querySelector<HTMLElement>("[data-skeleton-scroll]");
+    if (!scrollEl) throw new Error("Missing skeleton scroll container");
+    expect(scrollEl.scrollWidth).toBeGreaterThan(scrollEl.clientWidth);
+    scrollEl.scrollLeft = 120;
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    const scrollRect = scrollEl.getBoundingClientRect();
+    const elevNode = document.querySelector<HTMLElement>(".bg-bg-elev");
+    if (!elevNode) throw new Error("Missing elevated background container");
+    const elevatedBg = getComputedStyle(elevNode).backgroundColor;
+    expect(elevatedBg).not.toBe("rgba(0, 0, 0, 0)");
+
+    const headerCells = [...document.querySelectorAll<HTMLElement>(".bg-table-header-bg > div")];
+    const bodyCells = [
+      ...(document.querySelector("[data-skeleton-rows]")?.firstElementChild?.children ?? []),
+    ] as HTMLElement[];
+    expect(headerCells[4]?.children).toHaveLength(0);
+    for (const cells of [headerCells, bodyCells]) {
+      const c0 = cells[0];
+      const c1 = cells[1];
+      const c3 = cells[3];
+      const c4 = cells[4];
+      if (!c0 || !c1 || !c3 || !c4) throw new Error("Missing pinned skeleton cells");
+      for (const cell of [c0, c1, c3, c4]) {
+        expect(getComputedStyle(cell).backgroundColor).toBe(elevatedBg);
+        expect(cell.getBoundingClientRect().height).toBeGreaterThanOrEqual(40);
+      }
+      expect(Math.abs(c0.getBoundingClientRect().left - scrollRect.left)).toBeLessThan(1.5);
+      expect(Math.abs(c1.getBoundingClientRect().left - (scrollRect.left + 44))).toBeLessThan(1.5);
+      expect(Math.abs(c4.getBoundingClientRect().right - scrollRect.right)).toBeLessThan(1.5);
+      expect(Math.abs(c3.getBoundingClientRect().right - (scrollRect.right - 60))).toBeLessThan(
+        1.5,
+      );
+    }
+    const footer = document.querySelector<HTMLElement>("[data-skeleton-pagination]");
+    expect(footer?.getBoundingClientRect().height).toBeGreaterThanOrEqual(54);
+  },
+);

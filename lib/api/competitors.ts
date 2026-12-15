@@ -17,8 +17,22 @@ import {
   snakeizeKeys,
 } from "./surface";
 
-function publicCompetitor({ domain, id, label }: ManagedCompetitor) {
-  return { domain, id, label };
+function publicCompetitor({
+  aliases,
+  domain,
+  excludedNames,
+  id,
+  label,
+  source,
+}: ManagedCompetitor) {
+  return {
+    aliases: aliases ?? [],
+    domain,
+    excludedNames: excludedNames ?? [],
+    id,
+    label,
+    source: source ?? "manual",
+  };
 }
 
 export async function listProjectCompetitors(ctx: ApiContext, projectId: string) {

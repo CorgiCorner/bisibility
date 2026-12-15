@@ -14,11 +14,17 @@ export function rankTrackerQualityPositionMatches(
   return buckets.some((bucket) =>
     bucket === "top3"
       ? position <= 3
-      : bucket === "top10"
-        ? position <= 10
-        : bucket === "11-50"
-          ? position > 10 && position <= 50
-          : position > 50 && position <= 100,
+      : bucket === "4-10"
+        ? position > 3 && position <= 10
+        : bucket === "top10"
+          ? position <= 10
+          : bucket === "11-20"
+            ? position > 10 && position <= 20
+            : bucket === "21-50"
+              ? position > 20 && position <= 50
+              : bucket === "11-50"
+                ? position > 10 && position <= 50
+                : position > 50 && position <= 100,
   );
 }
 

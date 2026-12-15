@@ -149,4 +149,160 @@ describe("getProjectOverviewSnapshot", () => {
     const missing = await getProjectOverviewSnapshot("prj_missing000000000000001" as never);
     expect(missing).toBeNull();
   });
+
+  it("ignores competitor domain snapshots when computing project KPIs", async () => {
+    domainOverviewFindManyMock.mockResolvedValueOnce([
+      {
+        projectId: "internal_1",
+        target: "competitor.example",
+        scope: "root",
+        overview: { etv: 9999, count: 888, pos1: 50, estimatedTrafficCostCents: 5000 },
+        previousOverview: null,
+        history: [],
+      },
+      {
+        projectId: "internal_1",
+        target: "linear.app",
+        scope: "root",
+        overview: { etv: 120, count: 15, pos1: 2, estimatedTrafficCostCents: 300 },
+        previousOverview: null,
+        history: [],
+      },
+    ]);
+    backlinkFindManyMock.mockResolvedValueOnce([
+      {
+        projectId: "internal_1",
+        target: "competitor.example",
+        targetScope: "site",
+        summary: { referringDomainsTotal: 5000, backlinksTotal: 9000, domainRank: 90 },
+        history: [],
+      },
+      {
+        projectId: "internal_1",
+        target: "linear.app",
+        targetScope: "site",
+        summary: { referringDomainsTotal: 42, backlinksTotal: 80, domainRank: 64 },
+        history: [],
+      },
+    ]);
+
+    const result = await getProjectOverviewSnapshot("prj_linear0000000000000001" as never);
+    expect(result?.domainOverview?.organicTraffic).toBe(120);
+    expect(result?.domainOverview?.organicKeywords).toBe(15);
+    expect(result?.backlinks?.referringDomains).toBe(42);
+  });
+
+  it("rejects sibling subdomains and hides competitor fallback sparklines when no project snapshot exists", async () => {
+    listWorkspacesMock.mockResolvedValueOnce([
+      {
+        publicId: "prj_linear0000000000000001",
+        name: "Shop",
+        domain: "shop.linear.app",
+        role: "owner",
+        isDefault: false,
+        isSample: false,
+      },
+    ]);
+    domainOverviewFindManyMock.mockResolvedValueOnce([
+      {
+        projectId: "internal_1",
+        target: "blog.linear.app",
+        scope: "subdomain",
+        overview: { etv: 500, count: 40 },
+        previousOverview: null,
+        history: [],
+      },
+    ]);
+    backlinkFindManyMock.mockResolvedValueOnce([
+      {
+        projectId: "internal_1",
+        target: "blog.linear.app",
+        targetScope: "site",
+        summary: { referringDomainsTotal: 99, backlinksTotal: 200, domainRank: 55 },
+        history: [],
+      },
+    ]);
+    metricPointsFindManyMock.mockResolvedValueOnce([
+      {
+        projectId: "internal_1",
+        source: "backlinks",
+        organicTraffic: null,
+        organicKeywords: null,
+        referringDomains: 80,
+      },
+      {
+        projectId: "internal_1",
+        source: "backlinks",
+        organicTraffic: null,
+        organicKeywords: null,
+        referringDomains: 99,
+      },
+      {
+        projectId: "internal_1",
+        source: "domain_overview",
+        organicTraffic: 300,
+        organicKeywords: 25,
+        referringDomains: null,
+      },
+      {
+        projectId: "internal_1",
+        source: "domain_overview",
+        organicTraffic: 500,
+        organicKeywords: 40,
+        referringDomains: null,
+      },
+    ]);
+
+    const result = await getProjectOverviewSnapshot("prj_linear0000000000000001" as never);
+    expect(result?.domainOverview).toBeNull();
+    expect(result?.backlinks).toBeNull();
+  });
+
+  it("ignores unattributed historical metric points even when a matching project snapshot has empty history", async () => {
+    domainOverviewFindManyMock.mockResolvedValueOnce([
+      {
+        projectId: "internal_1",
+        target: "linear.app",
+        scope: "root",
+        overview: { etv: 120, count: 15, pos1: 2, estimatedTrafficCostCents: 300 },
+        previousOverview: null,
+        history: [],
+      },
+    ]);
+    backlinkFindManyMock.mockResolvedValueOnce([
+      {
+        projectId: "internal_1",
+        target: "linear.app",
+        targetScope: "site",
+        summary: { referringDomainsTotal: 42, backlinksTotal: 80, domainRank: 64 },
+        history: [],
+      },
+    ]);
+    metricPointsFindManyMock.mockResolvedValueOnce([
+      {
+        projectId: "internal_1",
+        source: "backlinks",
+        organicTraffic: null,
+        organicKeywords: null,
+        referringDomains: 999,
+      },
+      {
+        projectId: "internal_1",
+        source: "domain_overview",
+        organicTraffic: 8888,
+        organicKeywords: 777,
+        referringDomains: null,
+      },
+    ]);
+
+    const result = await getProjectOverviewSnapshot("prj_linear0000000000000001" as never);
+    expect(result?.backlinks).toMatchObject({ referringDomains: 42, series: [] });
+    expect(result?.domainOverview).toMatchObject({
+      organicTraffic: 120,
+      organicKeywords: 15,
+      trafficSeries: [],
+      keywordsSeries: [],
+    });
+    expect(metricPointsFindManyMock).not.toHaveBeenCalled();
+  });
 });

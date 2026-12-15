@@ -5,6 +5,7 @@
     "module": {
       "competitors": "Concurrents"
     },
-    "saveError": "Les modules expérimentaux n’ont pas pu être enregistrés."
+    "saveError": "Les modules expérimentaux n’ont pas pu être enregistrés.",
+    "empty": "Aucun module expérimental n'est disponible pour le moment."
   }
 }

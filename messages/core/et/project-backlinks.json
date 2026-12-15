@@ -20,7 +20,9 @@
         "subdomainsHelp": "Arvestab lingid aadressile blog.acme-store.com ja teistele alamdomeenidele profiili osana. Hinda see ei muuda.",
         "pricing": "Kuidas seda hinnastatakse?",
         "needTarget": "Sisesta kõigepealt domeen – hind ilmub siia",
-        "provider": "Tagasilinkide allikas"
+        "provider": "Tagasilinkide allikas",
+        "changeTarget": "Muuda sihtmärki",
+        "collapseForm": "Peida"
       },
       "demo": {
         "title": "Backlinks",
@@ -74,7 +76,7 @@
         "freeFilters": "Laaditud ridade sortimine ja filtreerimine on tasuta",
         "fetched": "Laaditud {fetched, plural, one {#} other {#}} / {total, plural, one {# link} other {# linki}}",
         "coverage": "Kaetus",
-        "domainAuthority": "Domeeni autoriteet",
+        "domainAuthority": "Domain Rating",
         "spam": "Spämm",
         "links": "Lingid",
         "firstSeen": "Esmakordselt nähtud",
@@ -97,7 +99,8 @@
         "aggregateWithin": "Vaade {label} laaditud ridade piires ({fetched, number}/{total, number})",
         "anchor": "Ankur",
         "referringDomain": "Viitav domeen",
-        "topPage": "Populaarseim leht"
+        "topPage": "Populaarseim leht",
+        "domainRatingAbbr": "DR"
       },
       "filters": {
         "anyTime": "Kogu periood",
@@ -111,7 +114,7 @@
         "title": "Filtrid",
         "linkType": "Lingi tüüp",
         "metrics": "Mõõdikud",
-        "domainAuthority": "Domeeni autoriteet",
+        "domainAuthority": "Domain Rating",
         "spamScore": "Spämmiskoor",
         "firstSeen": "Esmakordselt nähtud",
         "textMatch": "Tekstivaste",
@@ -151,7 +154,11 @@
         "removeRecent": "Eemalda {target} viimaste sihtaadresside hulgast",
         "historyUnavailable": "Selle tulemuse ajalugu pole saadaval. Kokkuvõte ja lingid on endiselt saadaval.",
         "source": "Allikas: {provider}",
-        "unknownSource": "Teadmata allikas"
+        "unknownSource": "Teadmata allikas",
+        "costDetails": "Kulu üksikasjad",
+        "hideSummary": "Peida kokkuvõte",
+        "showSummary": "Kuva kokkuvõte",
+        "cacheExpiredHint": "Salvestatud vahemälu aegus. Vaata ülaltoodud hinnangulist hinda ja käivita uus analüüs."
       },
       "summary": {
         "per30Days": "/ 30 p",
@@ -173,12 +180,13 @@
         "totalsAria": "Tagasilinkide koondnäitajad",
         "backlinks": "Tagasilingid",
         "referringDomains": "Viitavad domeenid",
-        "domainRank": "Domeeni positsioon",
+        "domainRank": "Domain Rating",
         "targetSpam": "Sihtaadressi spämmiskoor",
         "dofollowLinks": "Dofollow-lingid",
         "referringPages": "Viitavad lehed",
         "brokenBacklinks": "Katkised tagasilingid",
-        "brokenPages": "Katkised lehed"
+        "brokenPages": "Katkised lehed",
+        "lossSummaryMonths": "linki {months, plural, one {# kuuga} other {# kuuga}} – suurim kadu: {loss, number} ({month})"
       },
       "export": {
         "button": "Ekspordi",
@@ -205,6 +213,27 @@
         "costUnknown": "Kogukulu on teadmata.",
         "knownSummaryCost": "Kokkuvõtte teadaolev kulu: {cost}",
         "previousResult": "Eelmine õnnestunud tulemus. Ebaõnnestunud analüüs seda ei asendanud."
+      },
+      "referringDomainsPanel": {
+        "promptDescription": "Showing referring domains grouped from fetched link rows. Load the full referring domains list directly from the index (estimated {count, number} total).",
+        "loadButton": "Load referring domains",
+        "loading": "Loading referring domains...",
+        "loadNext": "Load next 100 domains",
+        "loadingNext": "Loading next 100 domains...",
+        "refresh": "Refresh",
+        "loadFailed": "Referring domains could not be loaded. Try again.",
+        "loadedSummary": "Showing {loaded, number} of {total, number} referring domains",
+        "searchAria": "Filter referring domains",
+        "searchPlaceholder": "Filter domain...",
+        "columns": {
+          "domain": "Referring domain",
+          "rank": "DR",
+          "backlinks": "Backlinks",
+          "dofollow": "Dofollow",
+          "pages": "Ref. pages",
+          "spam": "Spam",
+          "firstSeen": "First seen"
+        }
       }
     }
   }

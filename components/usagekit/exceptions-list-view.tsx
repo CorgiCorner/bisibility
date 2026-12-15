@@ -112,11 +112,11 @@ export function ExceptionsList({
   });
   if (!view)
     return (
-      <div role="status" className="rounded-xl border px-4 py-3 min-w-0 border-border">
+      <div role="status" className="rounded-card border px-4 py-3 min-w-0 border-border">
         <span className="sr-only">{labels.loading}</span>
         <span
           aria-hidden
-          className="block h-4 w-full max-w-sm rounded bg-fg/[0.07] animate-pulse motion-reduce:animate-none"
+          className="block h-4 w-full max-w-sm rounded-control bg-bg-sunken motion-safe:animate-pulse"
         />
       </div>
     );
@@ -132,7 +132,7 @@ export function ExceptionsList({
   return (
     <div className="space-y-3">
       {metadata}
-      <div className="rounded-xl border min-w-0 overflow-hidden border-border">
+      <div className="rounded-card border min-w-0 overflow-hidden border-border">
         <Table
           tabIndex={0}
           aria-busy={busy || undefined}

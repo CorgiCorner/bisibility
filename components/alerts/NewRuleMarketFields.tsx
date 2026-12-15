@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { FormField } from "@/components/ui/FieldLabel";
 import type { AlertTargetOptions } from "@/lib/alerts/alert-data";
 import type { NewRuleForm } from "@/lib/alerts/new-rule-data";
+import { ANY_TRACKED_COMPETITOR } from "@/lib/alerts/schema";
 import { CheckIcon as Check } from "@phosphor-icons/react/dist/csr/Check";
 import { WarningCircleIcon as WarningCircle } from "@phosphor-icons/react/dist/csr/WarningCircle";
 import { XIcon as X } from "@phosphor-icons/react/dist/csr/X";
@@ -148,7 +149,10 @@ export function CurrentRulePreview({
         dropPositions: String(values.dropPositions || "?"),
         thresholdPosition: String(values.thresholdPosition || "?"),
         changePct: String(values.changePct || "?"),
-        competitorDomain: values.competitorDomain || "?",
+        competitorDomain:
+          values.competitorDomain === ANY_TRACKED_COMPETITOR
+            ? t("anyTrackedCompetitor")
+            : values.competitorDomain || "?",
         serpFeature: values.serpFeature || "?",
         targets: targetScope,
         markets,

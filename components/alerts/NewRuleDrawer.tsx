@@ -31,7 +31,7 @@ import { useZodForm } from "@/lib/forms/use-zod-form";
 import { actionErrorMessage } from "@/lib/ui/action-error";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NewRuleSubjectFields } from "./NewRuleSubjectFields";
 import {
   changeNewRuleCondition,
@@ -51,6 +51,7 @@ type NewRuleDrawerProps = {
     | "upsertWebhookEndpointAction"
   >;
   canManageEndpoints: boolean;
+  initialCompetitorDomain?: string | null;
   initialRule?: AlertRuleView;
   initialTemplate?: RuleTemplateId;
   onClose: () => void;
@@ -62,6 +63,7 @@ type NewRuleDrawerProps = {
 export function NewRuleDrawer({
   actions,
   canManageEndpoints,
+  initialCompetitorDomain,
   initialRule,
   initialTemplate = "slipped",
   onClose,
@@ -78,14 +80,17 @@ export function NewRuleDrawer({
   const [actionWarning, setActionWarning] = useState<string | null>(null);
   const [persistedRule, setPersistedRule] = useState<NewRuleForm | null>(null);
   const availableMarketIds = targets.markets.map((market) => market.id);
-  const form = useZodForm<NewRuleForm>(newRuleSchema, {
-    defaultValues: localizedNewRuleFormDefaults(
+  const initialDefaults = () =>
+    localizedNewRuleFormDefaults(
       projectId,
       initialTemplate,
       t("templateName", { template: initialTemplate }),
       initialRule,
       availableMarketIds,
-    ),
+      initialCompetitorDomain,
+    );
+  const form = useZodForm<NewRuleForm>(newRuleSchema, {
+    defaultValues: initialDefaults(),
   });
   const {
     formState: { errors, isSubmitting, isDirty },
@@ -106,6 +111,22 @@ export function NewRuleDrawer({
   const formRef = useRef<HTMLFormElement>(null);
   const requestId = useRef<string | null>(null);
   const nameEdited = useRef(Boolean(initialRule));
+  const wasOpen = useRef(open);
+
+  function resetDraft() {
+    setConfirmClose(false);
+    setActionError(null);
+    setActionWarning(null);
+    setPersistedRule(null);
+    requestId.current = null;
+    nameEdited.current = Boolean(initialRule);
+    reset(initialDefaults());
+  }
+
+  useEffect(() => {
+    if (open && !wasOpen.current) resetDraft();
+    wasOpen.current = open;
+  });
 
   function changeAiSearchChoices(metric: AiSearchMetric, direction: AiSearchDirection) {
     const validate = { shouldDirty: true, shouldValidate: true };
@@ -117,39 +138,21 @@ export function NewRuleDrawer({
   }
 
   function handleClose() {
-    setConfirmClose(false);
-    setActionError(null);
-    setActionWarning(null);
-    setPersistedRule(null);
-    requestId.current = null;
-    nameEdited.current = Boolean(initialRule);
-    reset(
-      localizedNewRuleFormDefaults(
-        projectId,
-        initialTemplate,
-        t("templateName", { template: initialTemplate }),
-        initialRule,
-        availableMarketIds,
-      ),
-    );
+    resetDraft();
     onClose();
   }
 
   function selectTemplate(templateId: RuleTemplateId) {
     const next = templates[templateId];
-    if (next.disabled) {
-      return;
-    }
+    if (next.disabled) return;
     if (isAiSearch) clearAiSearchFields(setValue);
     nameEdited.current = false;
+    const validate = { shouldDirty: true, shouldValidate: true };
     setValue("template", templateId, { shouldDirty: true });
-    setValue("name", t("templateName", { template: templateId }), {
-      shouldDirty: true,
-      shouldValidate: true,
-    });
-    setValue("severity", next.severity, { shouldDirty: true, shouldValidate: true });
+    setValue("name", t("templateName", { template: templateId }), validate);
+    setValue("severity", next.severity, validate);
     for (const [key, value] of Object.entries(next.defaults)) {
-      setValue(key as keyof NewRuleForm, value, { shouldDirty: true, shouldValidate: true });
+      setValue(key as keyof NewRuleForm, value, validate);
     }
   }
 
@@ -170,14 +173,10 @@ export function NewRuleDrawer({
       form.setError("targetKey", { type: "validate" });
       return;
     }
+    // biome-ignore format: compact submit dispatch keeps NewRuleDrawer under max-lines.
     try {
       if (!values.ruleId && !requestId.current) requestId.current = makePublicId("alr");
-      const result = await (values.ruleId
-        ? actions.updateAlertRuleAction(values)
-        : actions.createAlertRuleAction({
-            ...values,
-            requestId: requestId.current,
-          }));
+      const result = await (values.ruleId ? actions.updateAlertRuleAction(values) : actions.createAlertRuleAction({ ...values, requestId: requestId.current }));
       const outcome = readRuleSaveOutcome(result, projectId, t("alreadyCreated"));
       if (outcome.kind === "error") {
         setActionError(

@@ -573,7 +573,13 @@
         "impressions": "Impressions (28d)",
         "ctr": "CTR",
         "avgPosition": "Avg. position",
-        "noData": "No data"
+        "noData": "No data",
+        "partialAudit": "delni pregled",
+        "checkedOfTotal": "od {total, number} sledenih ({checked, number} uvrščenih)",
+        "filtered": "Filtered",
+        "filterImproved": "Filter improved keywords ({count, number})",
+        "filterDeclined": "Filter declined keywords ({count, number})",
+        "partialBadge": "Delni"
       },
       "frozenPrompt": "Ta projekt je zamrznjen. <verify>Potrdite lastništvo svojega spletnega mesta</verify>, da ga aktivirate.",
       "quickCheck": {

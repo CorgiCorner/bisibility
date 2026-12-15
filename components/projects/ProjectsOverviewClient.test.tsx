@@ -100,7 +100,7 @@ function makeProject(overrides: Partial<ProjectOverviewItem> = {}): ProjectOverv
     isDefault: true,
     isSample: false,
     hasAnyData: true,
-    siteAudit: { healthScore: 94, pages: 120, errors: 7, warnings: 14 },
+    siteAudit: { healthScore: 94, pages: 120, partial: false, errors: 7, warnings: 14 },
     domainRating: 48,
     drSeries: [42, 44, 46, 48],
     backlinks: {
@@ -533,5 +533,24 @@ describe("ProjectsOverviewClient", () => {
         siteAuditMaxPages: null,
       });
     });
+  });
+
+  it("renders a compact borderless Partial badge when site audit is partial", () => {
+    const partialProject = makeProject({
+      siteAudit: { healthScore: 100, pages: 5, partial: true, errors: 0, warnings: 0 },
+    });
+
+    renderWithMessages(
+      <ProjectsOverviewClient
+        canCreateProject={false}
+        isCloud
+        projectLimit={null}
+        projects={[partialProject]}
+      />,
+    );
+
+    const badge = screen.getByText("Partial");
+    expect(badge).toHaveClass("rounded", "bg-yellow/15", "text-yellow-text");
+    expect(badge).not.toHaveClass("uppercase", "rounded-full");
   });
 });

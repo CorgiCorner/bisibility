@@ -65,6 +65,32 @@
         "import": "Importar palabras clave",
         "moreActions": "Más acciones de la tabla",
         "viewName": "Vista: {name}"
+      },
+      "presets": {
+        "ariaLabel": "Column presets",
+        "all": "All columns",
+        "monitoring": "Monitoring",
+        "research": "Research",
+        "search_console": "Search Console"
+      },
+      "positionHistory": {
+        "title": "Position history",
+        "subtitle": "Daily keyword distribution across Google top 100 bands.",
+        "rangeAriaLabel": "History range",
+        "ranges": {
+          "7": "7d",
+          "30": "30d",
+          "90": "90d"
+        },
+        "legendAriaLabel": "Filter by position band",
+        "bands": {
+          "top3": "#1-3",
+          "top4_10": "#4-10",
+          "top11_20": "#11-20",
+          "top21_50": "#21-50",
+          "pos51Plus": "#51+"
+        },
+        "empty": "Run at least one rank check to build daily position history."
       }
     },
     "checks": {

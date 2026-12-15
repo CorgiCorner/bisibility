@@ -1,5 +1,6 @@
 import { appPath } from "@/lib/routing/app-path";
 import type { CompetitorMarketOption } from "./types";
+import type { CompetitorWorkspaceTab } from "./workspace-navigation";
 
 export const COMPETITOR_ENGINE = "google" as const;
 export type CompetitorDevice = "desktop" | "mobile";
@@ -49,12 +50,21 @@ export function competitorScopeHref(
   projectRef: string,
   scope: CompetitorScope,
   viewId?: string | null,
+  tab?: CompetitorWorkspaceTab | null,
+  gapFilters?: { outcome?: string | null; q?: string | null; rival?: string | null },
 ) {
   const params = new URLSearchParams({
     device: scope.device,
     engine: scope.engine,
     location: scope.locationId,
   });
-  if (viewId) params.set("view", viewId);
+  if (viewId !== undefined) {
+    if (viewId === "") params.set("view", "");
+    else if (viewId) params.set("view", viewId);
+  }
+  if (tab) params.set("tab", tab);
+  if (gapFilters?.rival) params.set("rival", gapFilters.rival);
+  if (gapFilters?.outcome) params.set("outcome", gapFilters.outcome);
+  if (gapFilters?.q) params.set("q", gapFilters.q);
   return `${appPath(projectRef, "competitors")}?${params.toString()}`;
 }

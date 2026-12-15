@@ -34,6 +34,7 @@ const emptyFacts: PageColumnFacts = {
   keywords: 0,
   listed: 0,
   monthsStored: 0,
+  pagespeedPages: 0,
   plausiblePages: 0,
   presenceTotal: 0,
   prompts: 0,
@@ -67,6 +68,9 @@ async function readColumnFacts(
         WHERE "projectId" = ${projectId} AND property = ${properties.ga4Property}) AS "ga4Pages",
       (SELECT COUNT(DISTINCT path)::int FROM "page_traffic_snapshots"
         WHERE "projectId" = ${projectId} AND provider = 'plausible') AS "plausiblePages",
+      (SELECT COUNT(DISTINCT pv."pageId")::int FROM "page_vitals" pv
+        JOIN "project_pages" page ON page.id = pv."pageId"
+        WHERE page."projectId" = ${projectId} AND pv.strategy = 'mobile') AS "pagespeedPages",
       (SELECT COUNT(*)::int FROM "project_page_sources" source
         JOIN "project_pages" page ON page.id = source."pageId"
         WHERE page."projectId" = ${projectId} AND source.source = 'rank_tracker') AS "rankPages",

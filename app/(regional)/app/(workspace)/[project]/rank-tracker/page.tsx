@@ -5,7 +5,6 @@ import { RankTrackerReportScopeControl } from "@/components/keywords/grid/RankTr
 import { loadRankTrackerCostContext } from "@/components/keywords/rank-tracker-cost-context";
 import { RankTrackerFeatureBoundary } from "@/components/rank-tracker/RankTrackerFeatureBoundary";
 import { renderRankTrackerFreeCheckExtension } from "@/components/rank-tracker/RankTrackerFreeCheckExtension";
-import { RankTrackerSummaryStrip } from "@/components/rank-tracker/RankTrackerSummaryStrip";
 import { PersonalViewScopeNotice } from "@/components/saved-views/PersonalViewScopeNotice";
 import { PageContent } from "@/components/shell/PageContent";
 import { resolveRegionalDocumentLocale } from "@/i18n/document-locale.server";
@@ -27,6 +26,8 @@ import { canProjectAction } from "@/lib/auth/capabilities";
 import { addKeywords } from "@/lib/capacity/client-actions";
 import { isPublicIdOfType } from "@/lib/db/public-id";
 import { readMonitoringAccountBlocks } from "@/lib/integrations/provider-recovery/monitoring";
+import { getFilterChips } from "@/lib/keywords/keyword-filter-model";
+import { DEFAULT_LENS_DEVICE } from "@/lib/keywords/lens-model";
 import { parseRankTrackerAction } from "@/lib/keywords/rank-tracker-command";
 import { rankTrackerNavigationHref } from "@/lib/keywords/rank-tracker-navigation";
 import { keywordSavedViewConfig } from "@/lib/keywords/saved-view-model";
@@ -38,12 +39,18 @@ import { isProviderConnected } from "@/lib/queries/integrations";
 import { getKeywordDefaultMarket, getKeywordTagSuggestions } from "@/lib/queries/keywords";
 import { getProjectMarkets } from "@/lib/queries/project-markets";
 import { getProjectOverviewSnapshot } from "@/lib/queries/projects-overview";
+import { getRankTrackerListPositionHistory } from "@/lib/queries/rank-tracker-position-history";
 import { savedKeywordCount } from "@/lib/queries/saved-keywords";
 import { appPath } from "@/lib/routing/app-path";
-import { projectRunRankCheckPath, projectRunsPath } from "@/lib/routing/project-runs-path";
 import { cookies } from "next/headers";
 import { permanentRedirect, redirect } from "next/navigation";
-import { loadRankTrackerPageList, resolveRankTrackerPageQuery } from "./rank-tracker-page-data";
+import {
+  rankTrackerLegacyRunsDestination as legacyRunsDestination,
+  loadRankTrackerPageList,
+  rankTrackerParamValue as paramValue,
+  resolveRankTrackerPageQuery,
+  rankTrackerUrlSearchParams as urlSearchParams,
+} from "./rank-tracker-page-data";
 import { SavedTab } from "./rank-tracker-saved-tab";
 
 type KeywordsPageProps = {
@@ -54,33 +61,6 @@ type KeywordsPageProps = {
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
   marketLocationKey?: string;
 };
-function paramValue(value: string | string[] | undefined) {
-  return Array.isArray(value) ? value[0] : value;
-}
-
-function urlSearchParams(params: Record<string, string | string[] | undefined>) {
-  const result = new URLSearchParams();
-  for (const [key, raw] of Object.entries(params)) {
-    for (const value of Array.isArray(raw) ? raw : raw === undefined ? [] : [raw]) {
-      result.append(key, value);
-    }
-  }
-  return result;
-}
-
-function legacyRunsDestination(
-  projectRef: string,
-  params: Record<string, string | string[] | undefined>,
-): string {
-  const runId = paramValue(params.run);
-  if (runId && isPublicIdOfType(runId, "rcr")) {
-    return projectRunRankCheckPath(projectRef, runId);
-  }
-  return projectRunsPath(projectRef, {
-    source: "rank_checks",
-    view: paramValue(params.segment) === "planned" ? "planned" : undefined,
-  });
-}
 
 export default async function KeywordsPage({
   marketLocationKey,
@@ -180,44 +160,44 @@ export default async function KeywordsPage({
     locale: runtime.locale,
     projectRef: publicId,
   });
-  const canonicalPage = list.page;
-  const staleLens =
+  if (
+    malformedDevice ||
+    staleView ||
     scopedQuery.lens.device !== list.query.lens.device ||
-    scopedQuery.lens.locationId !== list.query.lens.locationId;
-  if (malformedDevice || staleView || staleLens || scopedQuery.page !== canonicalPage) {
-    const canonicalQuery = {
-      ...list.query,
-      page: canonicalPage,
-      savedViewId: staleView ? null : list.query.savedViewId,
-    };
+    scopedQuery.lens.locationId !== list.query.lens.locationId ||
+    scopedQuery.page !== list.page
+  ) {
     redirect(
       rankTrackerNavigationHref({
         basePath: routeRankTrackerPath ?? appPath(publicId, "rank-tracker"),
         current: urlSearchParams(params ?? {}),
         present: ["page"],
-        query: canonicalQuery,
+        query: {
+          ...list.query,
+          page: list.page,
+          savedViewId: staleView ? null : list.query.savedViewId,
+        },
       }),
     );
   }
   const query = list.query;
+  const reportView = query.reportScope?.view ?? "general";
+  const isFiltered =
+    query.search.trim().length > 0 ||
+    getFilterChips(query.filters).length > 0 ||
+    query.lens.device !== DEFAULT_LENS_DEVICE ||
+    Boolean(!marketLocationKey && query.lens.locationId);
+  const positionHistory =
+    reportView === "general" ? await getRankTrackerListPositionHistory(projectId, list) : [];
   const { density } = parsePreferences({
     density: preferenceCookies.get(PREFERENCE_COOKIES.density)?.value,
   });
-  const scopeKey = JSON.stringify(query.reportScope);
-  const gridKey = `${scopeKey}:${personalPreferences.scopeKey}:${personalPreferences.preference.revision}:${list.mode}:${activeView?.id ?? "all-keywords"}:${query.page}:${query.pageSize}:${query.search}:${query.sort.field}:${query.sort.direction}:${JSON.stringify(query.filters)}:${query.lens.device}:${query.lens.locationId ?? "all"}`;
+  const gridKey = `${JSON.stringify(query.reportScope)}:${personalPreferences.scopeKey}:${personalPreferences.preference.revision}:${list.mode}:${activeView?.id ?? "all-keywords"}:${query.page}:${query.pageSize}:${query.search}:${query.sort.field}:${query.sort.direction}:${JSON.stringify(query.filters)}:${query.lens.device}:${query.lens.locationId ?? "all"}`;
   const role = getProjectRole(readable.actor, readable.project.id);
   const deletableSavedViewIds = savedViews.filter((view) => view.canDelete).map((view) => view.id);
-  const currentViewConfig = keywordSavedViewConfig({
-    filters: query.filters,
-    lens: query.lens,
-    search: query.search,
-  });
   return (
     <PageContent>
       <div className="grid min-w-0 gap-4">
-        {overviewSnapshot && overviewSnapshot.tracked.total > 0 ? (
-          <RankTrackerSummaryStrip tracked={overviewSnapshot.tracked} />
-        ) : null}
         <RankTrackerFeatureBoundary>
           <section className="grid min-w-0 gap-4">
             <KeywordPresentationDraftProvider
@@ -261,6 +241,13 @@ export default async function KeywordsPage({
                 }
                 costContext={costContext}
                 deepLinkRunId={deepLinkRunId}
+                filtered={isFiltered}
+                positionHistory={positionHistory}
+                summary={
+                  reportView === "general"
+                    ? (list.summary ?? overviewSnapshot?.tracked)
+                    : list.summary
+                }
                 deletableSavedViewIds={deletableSavedViewIds}
                 deleteSavedViewAction={
                   deletableSavedViewIds.length > 0 ? deleteSavedView : undefined
@@ -268,7 +255,7 @@ export default async function KeywordsPage({
                 getFirstCheckRunPlanAction={getFirstCheckRunPlan}
                 initialAction={requestedAction}
                 initialAddOpen={openAddDrawer}
-                initialViewConfig={currentViewConfig}
+                initialViewConfig={keywordSavedViewConfig(query)}
                 importTopQueriesAction={importTopQueries}
                 initialDensity={density}
                 key={gridKey}

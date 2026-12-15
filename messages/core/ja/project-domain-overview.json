@@ -21,7 +21,9 @@
         "wholeDomain": "ドメイン全体",
         "change": "変更",
         "scopeHelp": "スコープは入力内容から判定されます。サブドメインを入力すると、そのサブドメインのみを分析します。",
-        "previousResult": "以下の結果は引き続き{target}のものです。"
+        "previousResult": "以下の結果は引き続き{target}のものです。",
+        "changeTarget": "対象を変更",
+        "collapseForm": "閉じる"
       },
       "demo": {
         "title": "Domain Overview",
@@ -196,7 +198,12 @@
           "rate_limited": "リクエストの上限に達しました。しばらくしてから再試行してください。",
           "provider_error": "プロバイダーからこれらの行を取得できませんでした。",
           "unexpected": "予期しないエラーによりデータを取得できませんでした。"
-        }
+        },
+        "costDetails": "費用の詳細",
+        "pageBacklinks": "被リンク",
+        "openPageBacklinks": "{path} の被リンクを確認",
+        "pagePages": "Pages",
+        "openPageInPages": "Open {path} in Pages"
       }
     }
   }

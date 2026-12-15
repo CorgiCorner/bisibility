@@ -34,10 +34,25 @@ describe("SummaryCards", () => {
   });
 });
 
-it("does not manufacture zero history metrics when the history request failed", () => {
-  render(
+it("does not manufacture zero history metrics when the history request failed or history is empty", () => {
+  const { rerender } = render(
     <SummaryCards history={[]} historyUnavailable summary={backlinksSnapshotFixture.summary} />,
   );
   expect(screen.queryByRole("region", { name: "New vs lost" })).not.toBeInTheDocument();
   expect(screen.getByRole("region", { name: "Backlink totals" })).toBeInTheDocument();
+  expect(screen.queryByText(/\/ 30d/)).not.toBeInTheDocument();
+
+  rerender(<SummaryCards history={[]} summary={backlinksSnapshotFixture.summary} />);
+  expect(screen.queryByRole("region", { name: "New vs lost" })).not.toBeInTheDocument();
+  expect(screen.queryByText(/biggest loss/i)).not.toBeInTheDocument();
+  expect(screen.queryByText(/\/ 30d/)).not.toBeInTheDocument();
+
+  rerender(
+    <SummaryCards
+      history={[backlinksSnapshotFixture.history[0]]}
+      summary={backlinksSnapshotFixture.summary}
+    />,
+  );
+  expect(screen.getByText(/links in 1 month\b/)).toBeInTheDocument();
+  expect(screen.queryByText(/1 months/)).not.toBeInTheDocument();
 });

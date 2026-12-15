@@ -24,6 +24,7 @@ import { dataTableSelectionRecord } from "./data-table-selection";
 import {
   DATA_TABLE_DEFAULT_COLUMN_SIZE,
   DATA_TABLE_DEFAULT_MIN_SIZE,
+  DATA_TABLE_SELECTION_COLUMN_ID,
   distributeDataTableWidths,
   normalizeDataTableSize,
 } from "./data-table-sizing";
@@ -35,7 +36,7 @@ import type {
   DataTableRowBase,
 } from "./data-table-types";
 
-export const DATA_TABLE_SELECTION_COLUMN_ID = "selection";
+export { DATA_TABLE_SELECTION_COLUMN_ID };
 
 const EMPTY_SELECTION = new Set<string>();
 

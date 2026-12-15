@@ -5,6 +5,7 @@
     "module": {
       "competitors": "Kompetitor"
     },
-    "saveError": "Modul eksperimental tidak dapat disimpan."
+    "saveError": "Modul eksperimental tidak dapat disimpan.",
+    "empty": "Tidak ada modul eksperimental yang tersedia saat ini."
   }
 }

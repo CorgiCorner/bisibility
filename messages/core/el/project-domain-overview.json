@@ -21,7 +21,9 @@
         "wholeDomain": "όλο το domain",
         "change": "Αλλαγή",
         "scopeHelp": "Το εύρος προκύπτει από αυτό που πληκτρολογείς - ένα subdomain αναλύει μόνο το συγκεκριμένο subdomain.",
-        "previousResult": "Τα παρακάτω αποτελέσματα αφορούν ακόμα το {target}."
+        "previousResult": "Τα παρακάτω αποτελέσματα αφορούν ακόμα το {target}.",
+        "changeTarget": "Αλλαγή στόχου",
+        "collapseForm": "Απόκρυψη"
       },
       "demo": {
         "title": "Domain Overview",
@@ -196,7 +198,12 @@
           "rate_limited": "Το αίτημα περιορίστηκε λόγω ορίου αιτημάτων. Δοκίμασε ξανά σε λίγο.",
           "provider_error": "Ο πάροχος δεν μπόρεσε να επιστρέψει αυτές τις γραμμές.",
           "unexpected": "Ένα απροσδόκητο σφάλμα εμπόδισε τη συλλογή."
-        }
+        },
+        "costDetails": "Λεπτομέρειες κόστους",
+        "pageBacklinks": "Backlinks",
+        "openPageBacklinks": "Έλεγχος backlinks για {path}",
+        "pagePages": "Pages",
+        "openPageInPages": "Open {path} in Pages"
       }
     }
   }

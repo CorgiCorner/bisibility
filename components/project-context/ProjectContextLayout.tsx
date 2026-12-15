@@ -1,10 +1,8 @@
 "use client";
 
 import { useAgentWorkspaceAccess } from "@/components/agent-reports/AgentWorkspaceAccessProvider";
-import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { SectionTitle } from "@/components/ui/SectionTitle";
-import { Textarea } from "@/components/ui/Textarea";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
@@ -23,13 +21,18 @@ export function ProjectContextLayout({ children }: Readonly<{ children: ReactNod
 
 export function ProjectContextFields({
   children,
-}: Readonly<{ children: (field: (typeof fields)[number]) => ReactNode }>) {
+  decorative = false,
+}: Readonly<{ children: (field: (typeof fields)[number]) => ReactNode; decorative?: boolean }>) {
   const t = useTranslations("agentWorkspace");
   return fields.map((field) => (
     <div className="grid gap-2" key={field}>
-      <label className="text-[13px] font-semibold" htmlFor={`context-${field}`}>
-        {t(field)}
-      </label>
+      {decorative ? (
+        <span className="text-[13px] font-semibold">{t(field)}</span>
+      ) : (
+        <label className="text-[13px] font-semibold" htmlFor={`context-${field}`}>
+          {t(field)}
+        </label>
+      )}
       <p className="text-[12px] text-fg-muted" id={`context-${field}-hint`}>
         {t(`${field}Hint`)}
       </p>
@@ -51,26 +54,20 @@ export function ProjectContextLoading() {
     <div aria-hidden>
       <ProjectContextLayout>
         <div className="grid gap-5">
-          <ProjectContextFields>
+          <ProjectContextFields decorative>
             {(field) => (
-              <Textarea
-                aria-describedby={`context-${field}-hint`}
-                className="bg-bg-sunken motion-safe:animate-pulse"
-                disabled
-                id={`context-${field}`}
-              />
+              <div
+                className="min-h-[122px] w-full rounded-control border border-border bg-bg-elev p-3"
+                data-project-context-field={field}
+              >
+                <span className="block h-3.5 w-2/3 rounded-control bg-bg-sunken motion-safe:animate-pulse" />
+                <span className="mt-2 block h-3 w-1/2 rounded-control bg-bg-sunken motion-safe:animate-pulse" />
+              </div>
             )}
           </ProjectContextFields>
           <ProjectContextFooter>
             {canEdit ? (
-              <Button
-                size="input"
-                disabled
-                tabIndex={-1}
-                className="text-transparent bg-bg-sunken motion-safe:animate-pulse"
-              >
-                {t("save")}
-              </Button>
+              <span className="inline-block h-11 w-24 rounded-control bg-bg-sunken motion-safe:animate-pulse sm:h-10" />
             ) : (
               <p className="text-[13px] text-fg-muted">{t("readOnly")}</p>
             )}

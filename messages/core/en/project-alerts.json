@@ -126,7 +126,8 @@
         "rule": "Rule",
         "project": "Project",
         "condition": "Condition"
-      }
+      },
+      "anyTrackedCompetitor": "Any tracked competitor"
     },
     "delivery": {
       "deadLetter": "Failed / dead letter",
@@ -175,7 +176,8 @@
       "statusLearning": "Learning",
       "statusSetup": "Needs setup",
       "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search clicks dropped · {percent, number}%} rise {AI Search clicks rose · {percent, number}%} other {AI Search metric change · {percent, number}%}}} impressions {{direction, select, drop {AI Search impressions dropped · {percent, number}%} rise {AI Search impressions rose · {percent, number}%} other {AI Search metric change · {percent, number}%}}} ctr {{direction, select, drop {AI Search CTR dropped · {percent, number}%} rise {AI Search CTR rose · {percent, number}%} other {AI Search metric change · {percent, number}%}}} other {AI Search metric change · {percent, number}%}}",
-      "aiSearchPeriod": "{days, number} days"
+      "aiSearchPeriod": "{days, number} days",
+      "anyTrackedCompetitor": "Any tracked competitor"
     },
     "drawer": {
       "savePaused": "Save paused",
@@ -296,7 +298,13 @@
         "target": "Choose at least one target.",
         "thresholdPosition": "Choose a threshold position.",
         "topN": "Choose the top-N boundary."
-      }
+      },
+      "anyTrackedCompetitor": "Any tracked competitor",
+      "chooseCompetitor": "Choose a competitor",
+      "customCompetitorDomain": "Custom domain...",
+      "customCompetitorLabel": "Custom competitor domain",
+      "useAnyTrackedCompetitor": "Or watch any tracked competitor",
+      "customCompetitorPlaceholder": "competitor.com"
     },
     "webhook": {
       "description": "Events: alert.fired, alert.digest, and alert.daily_cap_reached. Every enabled endpoint in this project receives every webhook-channel alert. The HMAC secret is encrypted at rest, write-only, and cannot be read back.",

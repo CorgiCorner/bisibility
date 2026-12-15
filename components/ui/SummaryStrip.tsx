@@ -35,7 +35,7 @@ export function SummaryStrip({
       <div
         aria-hidden
         className={cn(
-          "h-8.5 w-full animate-pulse motion-reduce:animate-none rounded-control bg-bg-sunken",
+          "h-8.5 w-full motion-safe:animate-pulse rounded-control bg-bg-sunken",
           className,
         )}
       />

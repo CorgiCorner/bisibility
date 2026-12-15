@@ -114,7 +114,7 @@ function QuickDomainOverviewBody({
         <div className="grid min-w-0 gap-3">
           <DomainOverviewAnalyzeCard
             catalogScopes={context.catalogScopes}
-            disabled={run.unresolved}
+            disabled={run.draftUnresolved}
             estimate={estimate}
             onPaymentOptionChange={(option) => {
               paymentRef.current = option;
@@ -133,7 +133,6 @@ function QuickDomainOverviewBody({
             }}
             onScopeChange={(nextScope) => {
               setDomainScopeOverride(nextScope);
-              run.clearUnresolved();
               if (activeResearchScope) scheduleEstimate(target, nextScope, paymentOption?.id);
             }}
             onSubmit={(nextTarget, fresh) => void run.analyze(nextTarget, fresh)}
@@ -141,7 +140,6 @@ function QuickDomainOverviewBody({
               const nextScope =
                 detectedDomainScope(nextTarget) === "root" ? undefined : domainScopeOverride;
               setTarget(nextTarget);
-              run.clearUnresolved();
               if (nextScope !== domainScopeOverride) setDomainScopeOverride(nextScope);
               if (activeResearchScope) scheduleEstimate(nextTarget, nextScope, paymentOption?.id);
             }}

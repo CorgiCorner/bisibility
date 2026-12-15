@@ -201,11 +201,11 @@ describe("database seed", () => {
     ).toBe(true);
   });
 
-  it("opts both demo projects into Competitors", async () => {
+  it("does not enable experimental flags by default on demo projects", async () => {
     await seed();
     for (const [input] of mocks.prisma.projectDefaults.upsert.mock.calls) {
-      expect(input.create.enabledExperimentalModules).toContain("competitors");
-      expect(input.update.enabledExperimentalModules).toContain("competitors");
+      expect(input.create.enabledExperimentalModules).toEqual([]);
+      expect(input.update.enabledExperimentalModules).toEqual([]);
     }
   });
 

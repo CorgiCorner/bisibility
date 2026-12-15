@@ -26,7 +26,13 @@ export function ProjectPagesEmpty({
           </Button>
         ) : null
       }
-      bullets={sources.map((source) => t(`sourceKind.${source.kind}`))}
+      bullets={sources.map((source) => {
+        const status =
+          source.kind === "sitemap" && source.sitemapChecked === false
+            ? t("sitemapState.notChecked")
+            : t(`sourcesLine.state.${source.state}`);
+        return `${t(`sourceKind.${source.kind}`)} · ${status}`;
+      })}
       description={t("empty.description")}
       title={t("empty.title")}
     />

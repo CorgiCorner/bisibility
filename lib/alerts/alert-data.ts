@@ -109,6 +109,7 @@ export type AlertTemplate = {
 };
 
 export type AlertTargetOptions = {
+  competitors?: { domain: string; id: string; label: string }[];
   keywords: { id: string; label: string }[];
   markets: { canonicalKey: string; id: string; label: string }[];
   members: { id: string; label: string }[];

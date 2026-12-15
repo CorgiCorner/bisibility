@@ -1,3 +1,4 @@
+import { cn } from "@/lib/ui/cn";
 import type { CSSProperties } from "react";
 
 type SkeletonTone = "accent" | "code" | "surface";
@@ -27,7 +28,7 @@ export function SkeletonBlock({
   return (
     <span
       aria-hidden
-      className={`block animate-pulse rounded bg-bg-sunken ${className}`}
+      className={cn("block motion-safe:animate-pulse rounded-control bg-bg-sunken", className)}
       style={{ background: skeletonBackground(tone), ...style }}
     />
   );
@@ -150,7 +151,7 @@ export function DashboardPanelSkeleton() {
         <div className="mt-5 flex h-[170px] items-end gap-2">
           {chartBars.map((bar) => (
             <SkeletonBlock
-              className="w-full rounded-t-[7px]"
+              className="w-full rounded-t-control"
               key={bar.id}
               style={{ height: bar.height }}
               tone={bar.tone}
@@ -177,7 +178,7 @@ export function FeatureCardSkeleton({ image = false }: Readonly<{ image?: boolea
   return (
     <div className="flex min-w-0 flex-col rounded-card border border-border bg-bg-elev p-5.5">
       {image ? (
-        <SkeletonBlock className="-mx-5.5 -mt-5.5 mb-4.5 aspect-3/2 rounded-b-none rounded-t-[15px]" />
+        <SkeletonBlock className="-mx-5.5 -mt-5.5 mb-4.5 aspect-3/2 rounded-none rounded-t-card" />
       ) : null}
       <SkeletonBlock className="h-[42px] w-[42px] rounded-control" tone="accent" />
       <SkeletonBlock className="mt-4 h-[18px] w-[74%] rounded-control" />

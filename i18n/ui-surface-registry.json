@@ -185,14 +185,6 @@
       "text": "&middot;"
     },
     {
-      "anchor": "function:BacklinksAggregateTable",
-      "fingerprint": "5b269e659e3933e9bd100d692ec02fa6decc7678ffd6b7336a00ecf4bb5071f6",
-      "kind": "jsx-text",
-      "path": "components/backlinks/BacklinksAggregateTable.tsx",
-      "reason": "DA is the established domain-authority metric abbreviation. Current consumer: function:BacklinksAggregateTable; retained value: \"DA\".",
-      "text": "DA"
-    },
-    {
       "anchor": "function:submit",
       "fingerprint": "080a1f6215930e284c218cb3b680c2336ab718554274360b129aba0617666341",
       "kind": "validation-message",
@@ -1989,6 +1981,7 @@
       "components/admin/recovery/useRecoverySelection.ts",
       "components/admin/redesign/OssPreviewData.ts",
       "components/admin/redesign/PreviewNavigationContext.ts",
+      "components/admin/redesign/admin-table-specs.ts",
       "components/admin/redesign/require-fixture.ts",
       "components/agent-reports/challenge-report-layout.ts",
       "components/ai-research/ai-research-failure-copy.ts",
@@ -2040,6 +2033,7 @@
       "components/auth/useOAuthConsentCountdown.ts",
       "components/backlinks/backlinks-append-state.ts",
       "components/backlinks/backlinks-filters-model.ts",
+      "components/backlinks/backlinks-referring-domains-model.ts",
       "components/backlinks/backlinks-table-export.ts",
       "components/backlinks/backlinks-table-model.ts",
       "components/backlinks/backlinks-workspace-model.ts",
@@ -2067,6 +2061,8 @@
       "components/cloud/workspace-package-download.ts",
       "components/competitors/competitor-market-mapping.ts",
       "components/competitors/competitor-validation-presentation.ts",
+      "components/competitors/competitors-sov-layout.ts",
+      "components/competitors/useOrganicDiscovery.ts",
       "components/cost-estimate/cost-estimate-store.ts",
       "components/cost-estimate/header-budget-summary.ts",
       "components/cost-estimate/useCostEstimate.ts",
@@ -2138,6 +2134,7 @@
       "components/keywords/grid/bulk-form-chrome.ts",
       "components/keywords/grid/bulk-target-model.ts",
       "components/keywords/grid/grid-density.ts",
+      "components/keywords/grid/keyword-column-presets.ts",
       "components/keywords/grid/keyword-data-table-config.ts",
       "components/keywords/grid/keyword-empty-check-states.ts",
       "components/keywords/grid/keyword-grid-defaults.ts",
@@ -2295,6 +2292,7 @@
       "components/search-insights/search-insights-row-test-fixtures.ts",
       "components/search-insights/search-insights-rows-model.ts",
       "components/search-insights/search-insights-sessions-model.ts",
+      "components/search-insights/search-insights-skeleton-layout.ts",
       "components/search-insights/search-insights-story-fixtures.ts",
       "components/search-insights/search-insights-table-columns.ts",
       "components/search-insights/search-insights-workspace-model.ts",
@@ -2456,6 +2454,11 @@
     },
     {
       "kind": "render",
+      "path": "app/(regional)/app/(workspace)/[project]/~/[...page]/loading.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
       "path": "app/(regional)/app/(workspace)/[project]/~/[...page]/page.tsx",
       "status": "migrated"
     },
@@ -2467,6 +2470,11 @@
     {
       "kind": "render",
       "path": "app/(regional)/app/(workspace)/[project]/agent-reports/[reportId]/page.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "app/(regional)/app/(workspace)/[project]/agent-reports/example/loading.tsx",
       "status": "pending"
     },
     {
@@ -2586,6 +2594,11 @@
     },
     {
       "kind": "render",
+      "path": "app/(regional)/app/(workspace)/[project]/docs/loading.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
       "path": "app/(regional)/app/(workspace)/[project]/docs/page.tsx",
       "status": "migrated"
     },
@@ -2598,6 +2611,11 @@
       "kind": "render",
       "path": "app/(regional)/app/(workspace)/[project]/domain-overview/page.tsx",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "app/(regional)/app/(workspace)/[project]/gcs-insights/loading.tsx",
+      "status": "pending"
     },
     {
       "kind": "render",
@@ -2638,6 +2656,11 @@
       "kind": "render",
       "path": "app/(regional)/app/(workspace)/[project]/layout.tsx",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "app/(regional)/app/(workspace)/[project]/m/[market]/[...page]/loading.tsx",
+      "status": "pending"
     },
     {
       "kind": "render",
@@ -2766,8 +2789,18 @@
     },
     {
       "kind": "render",
+      "path": "app/(regional)/app/(workspace)/[project]/rank-tracker/runs/[id]/loading.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
       "path": "app/(regional)/app/(workspace)/[project]/rank-tracker/runs/[id]/page.tsx",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "app/(regional)/app/(workspace)/[project]/rank-tracker/schedules/[publicId]/loading.tsx",
+      "status": "pending"
     },
     {
       "kind": "render",
@@ -2776,8 +2809,18 @@
     },
     {
       "kind": "render",
+      "path": "app/(regional)/app/(workspace)/[project]/rank-tracker/schedules/loading.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
       "path": "app/(regional)/app/(workspace)/[project]/rank-tracker/schedules/page.tsx",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "app/(regional)/app/(workspace)/[project]/runs/ai/[runId]/loading.tsx",
+      "status": "pending"
     },
     {
       "kind": "render",
@@ -2823,6 +2866,11 @@
       "kind": "render",
       "path": "app/(regional)/app/(workspace)/[project]/runs/schedules/page.tsx",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "app/(regional)/app/(workspace)/[project]/runs/summaries/[notificationPublicId]/loading.tsx",
+      "status": "pending"
     },
     {
       "kind": "render",
@@ -3201,6 +3249,11 @@
     },
     {
       "kind": "render",
+      "path": "app/(regional)/app/(workspace)/projects/loading.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
       "path": "app/(regional)/app/(workspace)/projects/page.tsx",
       "status": "pending"
     },
@@ -3208,6 +3261,11 @@
       "kind": "render",
       "path": "app/(regional)/app/(workspace)/workspace-shell.tsx",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "app/(regional)/app/admin/administration/loading.tsx",
+      "status": "pending"
     },
     {
       "kind": "render",
@@ -3271,8 +3329,18 @@
     },
     {
       "kind": "render",
+      "path": "app/(regional)/app/admin/metering/loading.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
       "path": "app/(regional)/app/admin/metering/page.tsx",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "app/(regional)/app/admin/metering/recovery/loading.tsx",
+      "status": "pending"
     },
     {
       "kind": "render",
@@ -3428,6 +3496,11 @@
       "kind": "render",
       "path": "app/(regional)/app/not-found.tsx",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "app/(regional)/app/overview/loading.tsx",
+      "status": "pending"
     },
     {
       "kind": "render",
@@ -4248,6 +4321,21 @@
       "kind": "ui-data",
       "path": "components/admin/recovery/useRecoverySelection.ts",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/admin/redesign/admin-loading-layouts.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/admin/redesign/admin-loading-operational-panels.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "ui-data",
+      "path": "components/admin/redesign/admin-table-specs.ts",
+      "status": "pending"
     },
     {
       "kind": "render",
@@ -5665,6 +5753,11 @@
       "status": "migrated"
     },
     {
+      "kind": "ui-data",
+      "path": "components/backlinks/backlinks-referring-domains-model.ts",
+      "status": "pending"
+    },
+    {
       "kind": "render",
       "path": "components/backlinks/backlinks-table-columns.tsx",
       "status": "migrated"
@@ -5687,7 +5780,7 @@
     {
       "kind": "render",
       "path": "components/backlinks/BacklinksAggregateTable.tsx",
-      "status": "excluded"
+      "status": "migrated"
     },
     {
       "kind": "render",
@@ -5718,6 +5811,11 @@
       "kind": "render",
       "path": "components/backlinks/BacklinksMessagesBoundary.tsx",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/backlinks/BacklinksReferringDomainsPanel.tsx",
+      "status": "pending"
     },
     {
       "kind": "render",
@@ -5753,6 +5851,11 @@
       "kind": "render",
       "path": "components/backlinks/RecentTargets.tsx",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/backlinks/ReferringDomainsTable.tsx",
+      "status": "pending"
     },
     {
       "kind": "ui-data",
@@ -6215,6 +6318,11 @@
     },
     {
       "kind": "render",
+      "path": "components/competitors/AddCompetitorBulkForm.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
       "path": "components/competitors/AddCompetitorDrawer.tsx",
       "status": "migrated"
     },
@@ -6249,9 +6357,19 @@
       "status": "pending"
     },
     {
+      "kind": "ui-data",
+      "path": "components/competitors/competitors-sov-layout.ts",
+      "status": "pending"
+    },
+    {
       "kind": "render",
       "path": "components/competitors/CompetitorSavedViewsControl.tsx",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/competitors/CompetitorsComparisonToolbar.tsx",
+      "status": "pending"
     },
     {
       "kind": "render",
@@ -6260,8 +6378,33 @@
     },
     {
       "kind": "render",
+      "path": "components/competitors/CompetitorsDiscoverTab.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/competitors/CompetitorsKpiStrip.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/competitors/CompetitorsLoadingSections.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
       "path": "components/competitors/CompetitorsMessagesBoundary.tsx",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/competitors/CompetitorsOverviewTab.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/competitors/CompetitorsTabContent.tsx",
+      "status": "pending"
     },
     {
       "kind": "render",
@@ -6270,8 +6413,23 @@
     },
     {
       "kind": "render",
+      "path": "components/competitors/CompetitorsWorkspaceHeader.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/competitors/CompetitorsWorkspaceStates.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
       "path": "components/competitors/CompetitorTile.tsx",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/competitors/HeadToHeadRankPill.tsx",
+      "status": "pending"
     },
     {
       "kind": "render",
@@ -6280,13 +6438,43 @@
     },
     {
       "kind": "render",
+      "path": "components/competitors/HeadToHeadTableRow.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/competitors/HeadToHeadToolbar.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
       "path": "components/competitors/ManagedCompetitorControls.tsx",
       "status": "migrated"
     },
     {
       "kind": "render",
+      "path": "components/competitors/OrganicCompetitorDiscoveryCard.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/competitors/OrganicCompetitorDiscoveryTable.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
       "path": "components/competitors/SaveCompetitorViewModal.tsx",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/competitors/SerpDetectedCompetitorsCard.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/competitors/SerpDetectedRow.tsx",
+      "status": "pending"
     },
     {
       "kind": "render",
@@ -6317,6 +6505,16 @@
       "kind": "render",
       "path": "components/competitors/ShareOfVoiceCard.tsx",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/competitors/TopOpportunitiesCard.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "ui-data",
+      "path": "components/competitors/useOrganicDiscovery.ts",
+      "status": "pending"
     },
     {
       "kind": "render",
@@ -7565,6 +7763,11 @@
     },
     {
       "kind": "ui-data",
+      "path": "components/keywords/grid/keyword-column-presets.ts",
+      "status": "pending"
+    },
+    {
+      "kind": "ui-data",
       "path": "components/keywords/grid/keyword-data-table-config.ts",
       "status": "migrated"
     },
@@ -7762,6 +7965,11 @@
       "kind": "render",
       "path": "components/keywords/grid/KeywordsGridServerFilters.tsx",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/keywords/grid/KeywordsGridSummarySection.tsx",
+      "status": "pending"
     },
     {
       "kind": "render",
@@ -9708,6 +9916,11 @@
     },
     {
       "kind": "render",
+      "path": "components/project-runs/AiRunDetailLoading.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
       "path": "components/project-runs/AiRunResults.tsx",
       "status": "migrated"
     },
@@ -9798,6 +10011,11 @@
     },
     {
       "kind": "render",
+      "path": "components/project-runs/RunSummaryDetailLoading.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
       "path": "components/project-runs/RunTimelineSection.tsx",
       "status": "migrated"
     },
@@ -9854,6 +10072,11 @@
     {
       "kind": "render",
       "path": "components/projects/ProjectsOverviewClient.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/projects/ProjectsOverviewLoading.tsx",
       "status": "pending"
     },
     {
@@ -10088,6 +10311,11 @@
     },
     {
       "kind": "render",
+      "path": "components/rank-tracker/RankTrackerPositionHistory.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
       "path": "components/rank-tracker/RankTrackerSummaryStrip.tsx",
       "status": "pending"
     },
@@ -10200,6 +10428,16 @@
       "kind": "ui-data",
       "path": "components/research-history/toggle-history-pin.ts",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/research/CompetitorQuickPickStrip.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/research/DomainModuleSwitcher.tsx",
+      "status": "pending"
     },
     {
       "kind": "render",
@@ -10968,6 +11206,11 @@
     },
     {
       "kind": "ui-data",
+      "path": "components/search-insights/search-insights-skeleton-layout.ts",
+      "status": "pending"
+    },
+    {
+      "kind": "ui-data",
       "path": "components/search-insights/search-insights-story-fixtures.ts",
       "status": "excluded"
     },
@@ -10985,6 +11228,11 @@
       "kind": "ui-data",
       "path": "components/search-insights/search-sync-presentation.ts",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/search-insights/SearchConsoleDestinationSkeletons.tsx",
+      "status": "pending"
     },
     {
       "kind": "render",
@@ -11035,6 +11283,11 @@
       "kind": "render",
       "path": "components/search-insights/SearchInsightsGa4PropertyPicker.tsx",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/search-insights/SearchInsightsGa4Skeleton.tsx",
+      "status": "pending"
     },
     {
       "kind": "render",
@@ -11538,6 +11791,11 @@
     },
     {
       "kind": "render",
+      "path": "components/settings/shell/SettingsLoadingUsageContext.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
       "path": "components/settings/shell/SettingsMobileMenu.tsx",
       "status": "migrated"
     },
@@ -11790,6 +12048,11 @@
       "kind": "render",
       "path": "components/shell/ActivationLink.tsx",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/shell/AdminLoadingExtension.tsx",
+      "status": "pending"
     },
     {
       "kind": "render",
@@ -12158,6 +12421,11 @@
     },
     {
       "kind": "render",
+      "path": "components/site-audit/SiteAuditAffectedPagesDrawer.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
       "path": "components/site-audit/SiteAuditAllowancePanel.tsx",
       "status": "pending"
     },
@@ -12185,6 +12453,16 @@
       "kind": "render",
       "path": "components/site-audit/SiteAuditLoading.tsx",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/site-audit/SiteAuditMetaBar.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/site-audit/SiteAuditPageDetailsDrawer.tsx",
+      "status": "pending"
     },
     {
       "kind": "render",
@@ -12700,6 +12978,16 @@
       "kind": "render",
       "path": "components/ui/Kbd.tsx",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/ui/LoadingSkeleton.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/ui/LoadingStatus.tsx",
+      "status": "pending"
     },
     {
       "kind": "ui-data",

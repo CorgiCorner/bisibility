@@ -573,7 +573,13 @@
         "impressions": "Impressions (28d)",
         "ctr": "CTR",
         "avgPosition": "Avg. position",
-        "noData": "No data"
+        "noData": "No data",
+        "partialAudit": "частковий аудит",
+        "checkedOfTotal": "із {total, number} відстежуваних ({checked, number} у видачі)",
+        "filtered": "Filtered",
+        "filterImproved": "Filter improved keywords ({count, number})",
+        "filterDeclined": "Filter declined keywords ({count, number})",
+        "partialBadge": "Частковий"
       },
       "frozenPrompt": "Цей проєкт заморожено. <verify>Підтвердьте право власності на ваш вебсайт</verify>, щоб активувати його.",
       "quickCheck": {

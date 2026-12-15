@@ -8,19 +8,43 @@ import type { BacklinksFailedSummary as FailedSummary } from "@/lib/backlinks/ty
 import { useFormatter, useTranslations } from "next-intl";
 
 export function BacklinksRunNotice({
-  walletBudgetBlocked,
   budgetReason,
+  cacheMissNotice = false,
   failed,
-}: Readonly<{ walletBudgetBlocked: boolean; budgetReason?: string | null; failed: boolean }>) {
+  failedSummary,
+  walletBudgetBlocked,
+}: Readonly<{
+  budgetReason?: string | null;
+  cacheMissNotice?: boolean;
+  failed: boolean;
+  failedSummary?: FailedSummary | null;
+  walletBudgetBlocked: boolean;
+}>) {
   const t = useTranslations("projectBacklinks.workspace");
-  if (walletBudgetBlocked) return <WalletBudgetNotice />;
-  if (budgetReason === "usage_reconciliation_required") return <UsageReconciliationNotice />;
-  if (budgetReason === "budget_missing") return <MissingBudgetNotice />;
-  return failed ? (
-    <p className="m-0 text-center text-[13px] text-red-text" role="status">
-      {t("loadFailed")}
-    </p>
-  ) : null;
+  return (
+    <>
+      {cacheMissNotice ? (
+        <p
+          className="m-0 rounded-control border border-border bg-bg-elev px-3.5 py-2 text-[12.5px] text-fg-muted"
+          role="status"
+        >
+          {t("snapshot.cacheExpiredHint")}
+        </p>
+      ) : null}
+      {failedSummary ? <BacklinksFailedSummary evidence={failedSummary} /> : null}
+      {walletBudgetBlocked ? (
+        <WalletBudgetNotice />
+      ) : budgetReason === "usage_reconciliation_required" ? (
+        <UsageReconciliationNotice />
+      ) : budgetReason === "budget_missing" ? (
+        <MissingBudgetNotice />
+      ) : failed ? (
+        <p className="m-0 text-center text-[13px] text-red-text" role="status">
+          {t("loadFailed")}
+        </p>
+      ) : null}
+    </>
+  );
 }
 
 export function BacklinksFailedSummary({ evidence }: Readonly<{ evidence: FailedSummary }>) {

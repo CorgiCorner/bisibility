@@ -11,6 +11,9 @@ export const projectPageSourceKinds = [
   "search_console",
   "rank_tracker",
   "ai_citation",
+  "site_audit",
+  "domain_overview",
+  "backlinks",
   "manual",
 ] as const;
 

@@ -7,8 +7,8 @@ import {
 import { describe, expect, it } from "vitest";
 
 describe("experimental modules", () => {
-  it("keeps only current module keys and still parses retired stored keys", () => {
-    expect(experimentalModuleKeys).toEqual(["competitors"]);
+  it("retires competitors cleanly while still dropping retired stored keys", () => {
+    expect(experimentalModuleKeys).toEqual([]);
     expect(
       experimentalModulesSchema.safeParse({
         enabledExperimentalModules: ["timeline", "not-a-module"],
@@ -20,7 +20,7 @@ describe("experimental modules", () => {
         enabledExperimentalModules: ["timeline", "promptPlayground", "competitors"],
         projectId: "prj_abcdefghijklmnopqrstuvwx",
       }).enabledExperimentalModules,
-    ).toEqual(["competitors"]);
+    ).toEqual([]);
     expect(
       experimentalModulesSchema.parse({
         enabledExperimentalModules: ["timeline"],
@@ -34,7 +34,7 @@ describe("experimental modules", () => {
     expect(normalizeExperimentalModules(null)).toEqual([]);
   });
 
-  it("ignores unknown stored values and uses normalized membership", () => {
+  it("drops unknown and retired stored values when normalizing", () => {
     const enabled = normalizeExperimentalModules([
       "unknown",
       "competitors",
@@ -42,7 +42,7 @@ describe("experimental modules", () => {
       "promptPlayground",
     ]);
 
-    expect(enabled).toEqual(["competitors"]);
-    expect(hasExperimentalModule(enabled, "competitors")).toBe(true);
+    expect(enabled).toEqual([]);
+    expect(hasExperimentalModule(enabled, "competitors" as never)).toBe(false);
   });
 });

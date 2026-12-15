@@ -1,7 +1,7 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "name": "bisibility",
-  "description": "Self-hostable, open-source SEO research and search visibility application. Bring your own SERP and analytics providers, track rankings, research keywords and backlinks, and automate through REST, CLI, and MCP.",
+  "description": "Open-source SEO dashboard you can use as a hosted Cloud or a self-hosted instance. Track rankings, research keywords and backlinks, monitor AI answers, and automate through the REST API, SDKs, CLI, and MCP server.",
   "favicon": "/favicon.svg",
   "theme": "mint",
   "fonts": {
@@ -21,24 +21,24 @@
             "group": "Get started",
             "pages": [
               "index",
-              "hosted-quickstart",
               "quickstart",
+              "hosted-quickstart",
               "deployment-options",
               "api/quickstart"
             ]
           },
           {
-            "group": "Reference and support",
-            "pages": ["versioning"]
+            "group": "Reference and help",
+            "pages": ["glossary", "versioning", "project-support"]
           },
           {
             "group": "Contribute",
-            "pages": ["style-guide", "project-support"]
+            "pages": ["style-guide"]
           }
         ]
       },
       {
-        "tab": "Use Bisibility",
+        "tab": "Use bisibility",
         "groups": [
           {
             "group": "Set up your project",
@@ -46,21 +46,18 @@
               "integrations",
               "guides/project-domain",
               "guides/manage-markets",
-              "markets",
-              "guides/choose-first-keywords"
+              "guides/choose-first-keywords",
+              "markets"
             ]
           },
           {
             "group": "Track rankings",
             "pages": [
-              "guides/rank-measurements",
               "guides/runs",
               "guides/schedules",
+              "guides/rank-measurements",
               "guides/competitors",
-              "serp-observations",
-              "local-monitor-recurring",
-              "local-search-provider",
-              "local-monitor-retry"
+              "guides/local-rankings"
             ]
           },
           {
@@ -68,21 +65,34 @@
             "pages": [
               "guides/keyword-research",
               "guides/saved-keywords",
-              "guides/backlinks",
+              "guides/serp-playground",
               "guides/domain-overview",
-              "guides/prompt-tracker",
-              "guides/model-playground",
+              "guides/backlinks",
               "guides/site-audit",
-              "guides/research-workflows"
+              "guides/research-costs"
+            ]
+          },
+          {
+            "group": "AI Visibility",
+            "pages": [
+              "guides/ai-visibility",
+              "guides/prompt-tracker",
+              "guides/prompt-research",
+              "guides/brand-visibility",
+              "guides/model-playground"
             ]
           },
           {
             "group": "Analytics and monitoring",
             "pages": [
+              "guides/dashboard",
               "guides/search-console",
+              "guides/pages",
               "guides/analytics",
+              "guides/annotations",
               "guides/alerts",
-              "guides/sitemap-monitoring"
+              "guides/sitemap-monitoring",
+              "guides/usage"
             ]
           },
           {
@@ -167,12 +177,12 @@
             "group": "SDKs",
             "pages": [
               "sdks/overview",
-              "sdks/behavior",
-              "sdks/methods",
-              "compatibility",
               "sdks/python",
               "sdks/typescript",
-              "sdks/go"
+              "sdks/go",
+              "sdks/methods",
+              "sdks/behavior",
+              "compatibility"
             ]
           },
           {
@@ -181,7 +191,7 @@
           },
           {
             "group": "MCP and agents",
-            "pages": ["sdks/mcp", "agents", "agents/permissions", "agents/paid-tools"]
+            "pages": ["agents", "sdks/mcp", "agents/permissions", "agents/paid-tools"]
           }
         ]
       },
@@ -513,25 +523,15 @@
             "group": "Operate",
             "pages": [
               "self-hosting/temporal",
-              "self-hosting/scheduler-upgrade",
               "self-hosting/operations",
-              "self-hosting/historical-accounting",
               "self-hosting/upgrades",
-              "self-hosting/historical-financial-closeout",
-              "self-hosting/store-0-32",
               "self-hosting/backup-restore",
-              "guides/operations",
-              "guides/migration",
-              "self-hosting/evidence-replay"
+              "guides/migration"
             ]
           },
           {
             "group": "Reference and troubleshooting",
             "pages": ["architecture", "self-hosting/security", "self-hosting/troubleshooting"]
-          },
-          {
-            "group": "Legacy",
-            "pages": ["self-hosting/legacy-upgrades", "self-hosting/legacy-upgrades/v0-1-to-v0-2"]
           }
         ]
       }
@@ -584,6 +584,62 @@
     {
       "source": "/guides/ai-tracking",
       "destination": "/guides/prompt-tracker"
+    },
+    {
+      "source": "/serp-observations",
+      "destination": "/guides/rank-measurements"
+    },
+    {
+      "source": "/local-monitor-recurring",
+      "destination": "/guides/local-rankings"
+    },
+    {
+      "source": "/local-search-provider",
+      "destination": "/guides/local-rankings"
+    },
+    {
+      "source": "/local-monitor-retry",
+      "destination": "/guides/local-rankings"
+    },
+    {
+      "source": "/guides/research-workflows",
+      "destination": "/guides/ai-visibility"
+    },
+    {
+      "source": "/api/cloud-import-sessions",
+      "destination": "/api/cloud-import"
+    },
+    {
+      "source": "/self-hosting/scheduler-upgrade",
+      "destination": "/self-hosting/upgrades"
+    },
+    {
+      "source": "/self-hosting/historical-accounting",
+      "destination": "/self-hosting/upgrades"
+    },
+    {
+      "source": "/self-hosting/historical-financial-closeout",
+      "destination": "/self-hosting/upgrades"
+    },
+    {
+      "source": "/self-hosting/store-0-32",
+      "destination": "/self-hosting/upgrades"
+    },
+    {
+      "source": "/self-hosting/evidence-replay",
+      "destination": "/self-hosting/upgrades"
+    },
+    {
+      "source": "/self-hosting/legacy-upgrades",
+      "destination": "/self-hosting/upgrades"
+    },
+    {
+      "source": "/self-hosting/legacy-upgrades/v0-1-to-v0-2",
+      "destination": "/self-hosting/upgrades"
+    },
+    {
+      "source": "/guides/operations",
+      "destination": "/self-hosting/upgrades"
     }
   ],
   "seo": {

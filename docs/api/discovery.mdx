@@ -1,284 +1,82 @@
 ---
 title: "Discovery"
-description: "Public probe status, protected diagnostics, and agent discovery endpoints."
+description: "Health probes, the OpenAPI document, capabilities, and the public cost estimate."
 ---
 
-Discovery endpoints expose their public response without an API key and remain
-rate limited by client identity. Valid API credentials change only `/health`:
-they unlock its detailed operator response. Deployment automation can use an
-optional `INTERNAL_PROBE_TOKEN` instead of a database-backed credential.
+Discovery routes answer without a credential, so load balancers, agents, and
+setup scripts can use them. They are rate limited per client.
 
 ## Liveness and readiness
 
-Use liveness to decide whether to restart the web process:
+Use these two probes for restart and traffic decisions:
 
-```http
-GET /api/v1/liveness
-```
+| Route | Returns `200` when | Use it to |
+| - | - | - |
+| `GET /api/v1/liveness` | The web process can answer. It checks nothing else. | Decide whether to restart the app. |
+| `GET /api/v1/readiness` | The database is reachable, required schema and data migrations are complete, and the scheduler mode and driver are valid. Otherwise `503`. | Decide whether to send traffic. |
 
-Liveness performs no database, migration, worker, or Temporal checks. A response
-means the web process can execute the handler, so it returns `200` even when the
-database contract is not ready.
-
-```json
-{ "status": "ok" }
-```
-
-Use readiness to decide whether to send web traffic:
-
-```http
-GET /api/v1/readiness
-```
-
-Readiness returns `200` only when the database is reachable and blocking data
-migrations report `ready`; otherwise it returns `503`. Worker heartbeat,
-Temporal, and worker-schema parity do not decide web readiness because reads can
-still be served while those asynchronous subsystems are unavailable.
-
-Both the `200` and `503` responses contain aggregate status only:
-
-```json
-{ "status": "degraded" }
-```
+Both return only a status, `{ "status": "ok" }` or `{ "status": "degraded" }`.
+Readiness does not check whether the worker or Temporal is running.
 
 ## Composite health
 
-```http
-GET /api/v1/health
-```
+`GET /api/v1/health` returns `200` when every part is healthy and `503`
+otherwise. Unlike readiness, it also degrades when the worker or Temporal is
+down, or when the app and worker run different releases or settings.
 
-Anonymous response:
-
-```json
-{ "status": "ok" }
-```
-
-Send a valid API credential to inspect detailed diagnostics:
+Without a credential it returns only `{ "status": ... }`. With a valid API
+credential it adds operator diagnostics: the state of each part, the app and
+worker release and revision, the scheduling backend, and supported providers
+with their rate limits. Deployment tooling can send the instance's `INTERNAL_PROBE_TOKEN`
+(at least 32 random characters) as the bearer token instead. Never log it.
 
 ```bash
-curl -sS "$BISIBILITY_BASE/health" \
+curl -sS "$BISIBILITY_BASE_URL/health" \
   -H "Authorization: Bearer $BISIBILITY_API_KEY"
 ```
 
-Deployment automation can instead configure the same random value, at least 32
-characters long, as `INTERNAL_PROBE_TOKEN` on the application and send it as a
-Bearer token. Never expose or log that value.
+The detailed body is for operators and may change; SDKs read only `status`. To
+fix a degraded state, see [Troubleshooting](/self-hosting/troubleshooting).
 
-Detailed response:
+## OpenAPI and capabilities
 
-```json
-{
-  "checked_at": "2026-06-28T10:00:00.000Z",
-  "providers": {
-    "analytics": ["gsc", "ga4", "plausible"],
-    "serp": ["dataforseo", "serpapi"]
-  },
-  "rate_limits": {
-    "dataforseo": { "per_minute": 1800, "window_seconds": 60 },
-    "ga4": { "per_minute": 60, "window_seconds": 60 },
-    "gsc": { "per_minute": 600, "window_seconds": 60 },
-    "plausible": { "per_minute": 60, "window_seconds": 60 },
-    "serpapi": { "per_minute": 60, "window_seconds": 60 }
-  },
-  "serp": {
-    "default_depth": 100,
-    "default_device": "desktop",
-    "default_location_key": "US",
-    "default_market": "United States",
-    "depths": [10, 20, 50, 100],
-    "devices": ["desktop", "mobile"],
-    "engine": "google",
-    "markets": [
-      {
-        "gl": "us",
-        "language_code": "en",
-        "language_label": "English",
-        "location_key": "US",
-        "name": "United States"
-      }
-    ]
-  },
-  "liveness": "ok",
-  "rank_check_scheduler_mode": "legacy",
-  "readiness": "ok",
-  "scheduler_driver": "temporal",
-  "services": {
-    "app": "ok",
-    "appRelease": "0.2.1",
-    "appRevision": "0123456789abcdef0123456789abcdef01234567",
-    "appSchedulerDriver": "temporal",
-    "database": "ok",
-    "migrations": "ready",
-    "schedulerConfiguration": "ok",
-    "temporal": "ok",
-    "worker": "ok",
-    "workerRelease": "0.2.1",
-    "workerRevision": "0123456789abcdef0123456789abcdef01234567",
-    "workerSchedulerDriver": "temporal",
-    "workerSchema": "ok"
-  },
-  "status": "ok"
-}
-```
+- `GET /api/v1/openapi.json` returns the OpenAPI 3.1 document behind the
+  **API Reference** tab.
+- `GET /api/v1/capabilities` lists the supported API versions (`apiVersions`), the
+  scheduling backend (`scheduler_driver`, where `none` means the instance runs
+  without a worker), and every operation with its input schema. Operation names
+  are the REST operation IDs, such as `listKeywords`; the
+  [MCP server](/sdks/mcp) uses its own tool names, such as `list_keywords`.
+- `GET /api/v1/llms.txt` returns a plain-text summary of the API for AI agents.
 
-`/health` remains the composite diagnostics endpoint. Its aggregate
-`status` still degrades for a database or migration failure, a degraded or down
-worker or Temporal service, or worker-schema drift. Use the explicit probe
-endpoints for restart and traffic decisions.
-
-The detailed body is an operator surface, not part of the public SDK response
-schema. Anonymous clients and official SDK probe methods receive only
-`{ "status": ... }`.
-
-`services.appRevision` and `services.workerRevision` identify the public source
-revision baked into each artifact. They are `"unknown"` when the build did not
-provide `APP_REVISION`. Runtime environment overrides cannot change the reported
-revision after the artifact is built.
-
-`scheduler_driver` distinguishes a core deployment (`none`) from Temporal
-scheduling (`temporal`) and legacy compatibility (`legacy-auto`). In core mode,
-the detailed `worker` and `temporal` service states are `disabled`, not failed.
-Invalid scheduler configuration reports `invalid` and degrades the probes. A
-fresh worker heartbeat carrying a different driver reports
-`schedulerConfiguration: "driver-mismatch"` and also degrades health.
-A fresh worker heartbeat carrying a different known source revision reports
-`schedulerConfiguration: "release-mismatch"` and also degrades health. Deploy web and worker
-from the same immutable release before admitting traffic.
-
-`services.migrations` answers whether blocking data migrations have finished
-with their expected checksums and whether the public ID database contract is
-ready. It does not report whether the Prisma schema is current. Run
-`npx prisma migrate status` in the deployed application environment to check
-schema currency. This known limitation is unchanged from 0.1.0 and is scheduled
-to be addressed.
-
-Composite status is `200` when all reported health checks succeed and `503` when
-health is degraded.
-
-## OpenAPI
-
-```http
-GET /api/v1/openapi.json
-```
-
-Returns an OpenAPI 3.1 document generated by `lib/api/openapi.ts`.
-Every operation documents the optional `Bisibility-API-Version` request header
-and the `409` response returned for an unsupported declared version.
-
-## Capabilities
-
-```http
-GET /api/v1/capabilities
-```
-
-Response:
-
-```json
-{
-  "apiVersions": ["v1"],
-  "rank_check_scheduler_mode": "legacy",
-  "scheduler_driver": "temporal",
-  "data": [
-    {
-      "name": "listKeywords",
-      "operationId": "listKeywords",
-      "description": "List project keywords",
-      "input_schema": {
-        "type": "object"
-      }
-    }
-  ]
-}
-```
-
-`apiVersions` is the set of API contracts this server serves.
-`scheduler_driver` reports the execution backend available to API clients, and
-`rank_check_scheduler_mode` reports automatic scheduling ownership. They belong here
-because capabilities is the machine-readable contract discovery surface.
-`/health`, `/liveness`, and `/readiness` remain operational probes and do not
-duplicate API compatibility state.
-
-Capabilities are derived from the OpenAPI operation ids and the agent-facing
-tool input schemas in `lib/api/capabilities.ts`.
-
-These camelCase names are REST/OpenAPI operation identifiers. MCP clients use
-the separate unprefixed snake_case tool names advertised by `/api/mcp`, such as
-`list_keywords`.
-
-## API version declaration
-
-A client can opt into the advertised contract by sending:
-
-```http
-Bisibility-API-Version: v1
-```
-
-The product-namespaced header avoids collisions with unrelated API version
-headers and does not use the deprecated `X-` convention. A request with no
-header, or an empty header, is undeclared and follows the existing request path
-without version negotiation. This keeps clients deployed before version
-declarations were introduced working unchanged.
-
-If a client declares a version that is not in `apiVersions`, the server returns
-`409 Conflict` before authentication, rate limiting, or request parsing:
-
-```json
-{
-  "type": "https://bisibility.com/problems/unsupported_api_version",
-  "title": "Unsupported API version",
-  "status": 409,
-  "detail": "The declared API version v2 is not served by this server.",
-  "instance": "urn:bisibility:api:v1:/api/v1/projects",
-  "docs_url": "https://bisibility.com/docs/api/errors#unsupported_api_version",
-  "errors": {
-    "apiVersions": ["v1"],
-    "declaredApiVersion": "v2"
-  }
-}
-```
-
-## Provider rates
-
-```http
-GET /api/v1/provider-rates
-```
-
-Returns provider pricing inputs used by the public rank-tracking cost estimator.
+To pin an API version, see [API version declarations](/api/overview#api-version-declarations).
 
 ## Cost estimate
 
-```http
-GET /api/v1/cost-estimate
-```
+`GET /api/v1/cost-estimate` estimates rank-tracking usage and cost, the same
+way the onboarding calculator does. `GET /api/v1/provider-rates` returns the
+provider prices it uses.
 
-Returns the shared anonymous usage and cost estimate used by onboarding and the
-rank-tracking calculator. It accepts keyword count, market count (`locations` for
-API compatibility), device count, schedule, provider, and organic result depth.
-Pass `depth=10`, `20`, `50`, or `100`; omitted depth defaults to `100`.
-
-`checks_per_run` counts logical rank checks. `result_pages_per_run` includes depth,
-and `monthly_billing_units` estimates result pages for the full month. One keyword
-in one market on one device, checked daily at Top 20, returns 1 check, 2 pages per
-run, and 60 pages per month.
-
-`frequency` accepts `daily`, `weekly`, `monthly`, `manual`, `paused`, or
-`custom_cron`. Manual and paused schedules return zero scheduled runs and monthly
-usage. For custom schedules, send `cron_expression`; a missing or invalid cron
-returns `null` for `runs_per_month` and monthly usage/cost fields. Per-run usage
-remains available. Estimates assume full depth; actual usage can be lower.
+| Query | Description |
+| - | - |
+| `keywords` | Number of keywords. Required. |
+| `locations` | Number of markets. Defaults to `1`. |
+| `devices` | `1` or `2`. Defaults to `1`. |
+| `frequency` | `daily` (default), `weekly`, `monthly`, `manual`, `paused`, or `custom_cron`. |
+| `cron_expression` | Needed with `custom_cron`. |
+| `depth` | Results to check: `10`, `20`, `50`, or `100` (default). |
+| `provider` | SERP provider. Defaults to `dataforseo`. |
+| `option` | Optional rate option from `/provider-rates`. For `dataforseo`, choose `standard` (default), `priority`, or `live`. |
 
 ```http
-GET /api/v1/cost-estimate?keywords=1&locations=1&devices=1&frequency=daily&depth=20&provider=dataforseo&option=live
+GET /api/v1/cost-estimate?keywords=1&locations=1&devices=1&frequency=daily&depth=20
 ```
 
-## llms.txt
-
-```http
-GET /api/v1/llms.txt
-```
-
-Returns a plain-text summary with the API base URL, auth scheme, resources, and
-tool names.
+This returns 1 check and 2 result pages per run, and 60 result pages per month.
+`checks_per_run` counts rank checks; `result_pages_per_run` and
+`monthly_billing_units` count result pages, which grow with depth. Manual and
+paused schedules return zero monthly usage. If the cron expression is missing or
+invalid, the monthly fields are `null`. Estimates assume full depth, so real usage can be lower.
 
 ## Related operations
 
@@ -290,5 +88,3 @@ tool names.
 - [`GET /openapi.json`](/api-reference/discovery/get-the-openapi-document) (`getOpenApi`)
 - [`GET /provider-rates`](/api-reference/discovery/list-public-serp-provider-rate-cards) (`getProviderRates`)
 - [`GET /readiness`](/api-reference/discovery/check-web-traffic-readiness) (`getReadiness`)
-
-Exact request and response schemas live in the generated API Reference.

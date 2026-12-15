@@ -1,13 +1,16 @@
 import { z } from "zod";
 
-export const experimentalModuleKeys = ["competitors"] as const;
+export const experimentalModuleKeys = [] as const satisfies readonly string[];
 
 export type ExperimentalModuleKey = (typeof experimentalModuleKeys)[number];
 
-export const experimentalModuleKeySchema = z.enum(experimentalModuleKeys);
+const activeExperimentalModules: ReadonlySet<string> = new Set(experimentalModuleKeys);
+export const experimentalModuleKeySchema = z.custom<ExperimentalModuleKey>(
+  (value) => typeof value === "string" && activeExperimentalModules.has(value),
+);
 
-/** Stored rows may still contain retired keys. Drop those before the current enum. */
-const retiredExperimentalModules = new Set(["timeline", "promptPlayground"]);
+/** Stored rows may still contain retired keys. Drop those before the current schema. */
+const retiredExperimentalModules = new Set(["timeline", "promptPlayground", "competitors"]);
 const storedExperimentalModulesSchema = z.preprocess(
   (value) =>
     Array.isArray(value) ? value.filter((item) => !retiredExperimentalModules.has(item)) : value,

@@ -1,6 +1,7 @@
 import "server-only";
 
 import type { AlertRuleView, TriggeredAlertView } from "@/lib/alerts/alert-data";
+import { ANY_TRACKED_COMPETITOR } from "@/lib/alerts/schema";
 import { prisma } from "@/lib/db/prisma";
 import { isPublicIdOfType } from "@/lib/db/public-id-resources";
 import { requireApiPublicId } from "./public-id";
@@ -73,7 +74,7 @@ function legacyCondition(rule: AlertRuleView) {
     case "exits_top_n":
       return `rank exits top ${rule.topN}`;
     case "competitor_overtake":
-      return `${rule.competitorDomain} ranks above you`;
+      return `${rule.competitorDomain === ANY_TRACKED_COMPETITOR ? "Any tracked competitor" : rule.competitorDomain} ranks above you`;
     case "serp_feature":
       return `${rule.serpFeature} appears`;
     case "url_mismatch":

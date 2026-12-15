@@ -1,1 +1,3 @@
-export { TimelineLoading as default } from "@/components/timeline/TimelineLoading";
+export default function TimelineRedirectLoading() {
+  return null;
+}

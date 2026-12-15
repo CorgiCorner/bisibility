@@ -7,10 +7,6 @@ import type { ViewDatabase } from "@/lib/saved-views/access";
 import type { SavedViewContext } from "@/lib/saved-views/context";
 import { SavedViewUnavailableError } from "@/lib/saved-views/errors";
 import {
-  hasExperimentalModule,
-  normalizeExperimentalModules,
-} from "@/lib/settings/experimental-modules";
-import {
   dashboardPresentationSchema,
   saveDashboardComparisonSelectionSchema,
 } from "./dashboard-model";
@@ -43,17 +39,6 @@ export async function saveDashboardComparisonSelectionFor(
       ),
     );
     if (data.selection) {
-      const defaults = await tx.projectDefaults.findUnique({
-        where: { projectId: scope.project.id },
-        select: { enabledExperimentalModules: true },
-      });
-      if (
-        !hasExperimentalModule(
-          normalizeExperimentalModules(defaults?.enabledExperimentalModules),
-          "competitors",
-        )
-      )
-        throw new SavedViewUnavailableError();
       const view = await readDashboardComparisonView(
         tx,
         context,

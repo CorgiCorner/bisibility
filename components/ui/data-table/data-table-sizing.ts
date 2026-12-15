@@ -105,3 +105,72 @@ export function dataTableColumnBoxStyle(
   if (flex > 0) return { flexBasis: width, flexGrow: flex, flexShrink: 0, minWidth: width };
   return { flexBasis: width, maxWidth: width, minWidth: width };
 }
+
+export function uniformSkeletonColumns(count: number, size = 180) {
+  return Array.from({ length: count }, (_, index) => ({
+    flex: index === 0 ? 1 : undefined,
+    minSize: size,
+    size,
+  }));
+}
+
+export function fixedSkeletonColumns(count: number, size = 180) {
+  return Array.from({ length: count }, () => ({
+    minSize: size,
+    size,
+  }));
+}
+
+export const DATA_TABLE_SELECTION_COLUMN_ID = "selection";
+
+export function computeSkeletonTableLayout(
+  specs:
+    | readonly (Omit<DataTableSizeInput, "id"> & { id?: string; pin?: "left" | "right" })[]
+    | undefined,
+  containerWidth: number,
+  columnSizing: Record<string, number>,
+) {
+  if (!specs) return { totalBaseWidth: undefined, cellStyle: () => undefined };
+  const idOf = (index: number) => specs[index]?.id ?? String(index);
+  const resolved = distributeDataTableWidths(
+    specs.map((spec, index) => ({ ...spec, id: idOf(index) })),
+    containerWidth,
+    columnSizing,
+  );
+  const leftOffsets: number[] = [];
+  let leftOffset = 0;
+  for (let i = 0; i < specs.length; i += 1) {
+    leftOffsets[i] = leftOffset;
+    if (specs[i]?.pin === "left") leftOffset += resolved[idOf(i)] ?? 0;
+  }
+  const rightOffsets: number[] = [];
+  let rightOffset = 0;
+  for (let i = specs.length - 1; i >= 0; i -= 1) {
+    rightOffsets[i] = rightOffset;
+    if (specs[i]?.pin === "right") rightOffset += resolved[idOf(i)] ?? 0;
+  }
+  return {
+    totalBaseWidth: specs.reduce((sum, _, i) => sum + (resolved[idOf(i)] ?? 0), 0),
+    cellStyle: (i: number) => {
+      const baseStyle = dataTableColumnBoxStyle(`${resolved[idOf(i)]}px`, specs[i]?.flex ?? 0);
+      const pin = specs[i]?.pin;
+      if (pin === "left") {
+        return {
+          ...baseStyle,
+          left: `${leftOffsets[i]}px`,
+          position: "sticky" as const,
+          zIndex: 2,
+        };
+      }
+      if (pin === "right") {
+        return {
+          ...baseStyle,
+          position: "sticky" as const,
+          right: `${rightOffsets[i]}px`,
+          zIndex: 2,
+        };
+      }
+      return baseStyle;
+    },
+  };
+}

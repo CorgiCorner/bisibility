@@ -11,8 +11,11 @@ import type { UseFormReturn } from "react-hook-form";
 import { AiSearchRuleFields } from "./AiSearchRuleFields";
 import { ConditionFields, conditionOptions } from "./NewRuleDrawerControls";
 
+type CompetitorOption = { domain: string; id: string; label: string };
+
 type Props = {
   aiSearchRulesEnabled: boolean;
+  competitors?: readonly CompetitorOption[];
   conditionType: NewRuleForm["conditionType"];
   form: UseFormReturn<NewRuleForm>;
   isEdit: boolean;
@@ -24,6 +27,7 @@ type Props = {
 
 export function NewRuleConditionSection({
   aiSearchRulesEnabled,
+  competitors,
   conditionType,
   form,
   isEdit,
@@ -62,8 +66,13 @@ export function NewRuleConditionSection({
       ) : (
         <ConditionFields
           changePctValue={form.watch("changePct")}
+          competitorDomainValue={form.watch("competitorDomain")}
+          competitors={competitors}
           conditionType={conditionType}
           errors={errors}
+          onCompetitorDomainChange={(domain) =>
+            form.setValue("competitorDomain", domain, { shouldDirty: true, shouldValidate: true })
+          }
           register={register}
         />
       )}

@@ -23,6 +23,7 @@ describe("domain overview page context", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.readable.mockResolvedValue({
+      actor: { id: "user_1", role: "owner" },
       project: { domain: "example.com", id: "project_1", publicId: "prj_1" },
     });
     mocks.cost.mockResolvedValue({ capCents: 5000, spentCents: 125 });

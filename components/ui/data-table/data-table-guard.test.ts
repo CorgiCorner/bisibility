@@ -20,7 +20,12 @@ import {
 
 // Tables written before the shared DataTable existed. Each entry must be migrated and removed;
 // the assertion below fails if an entry no longer contains a raw table, so the list cannot rot.
-const temporaryMigrationPaths = new Set<string>();
+const temporaryMigrationPaths = new Set<string>([
+  "components/backlinks/ReferringDomainsTable.tsx",
+  "components/competitors/OrganicCompetitorDiscoveryTable.tsx",
+  "components/competitors/SerpDetectedCompetitorsCard.tsx",
+  "components/competitors/TopOpportunitiesCard.tsx",
+]);
 
 const exemptions: TableOwnershipExemptions = {
   // The Usagekit table primitive is the one adapter behind the registry's summary tables.

@@ -393,7 +393,10 @@
             "bestRetainedShort": "Najbolja zadržana #{position}",
             "retainedUrlShort": "Posljednji poznati",
             "freshnessUnknownHelp": "Ne možemo potvrditi koliko je ovaj rezultat ažuran."
-          }
+          },
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "runChecks": {
           "top": "Top {depth, number}",
@@ -715,7 +718,10 @@
           "aiOverviewShown": "Spremljen AI Overview",
           "aiOverviewShownDescription": "Najnovija dovršena provjera spremila je rezultat AI Overview.",
           "volumeMinimumAria": "Minimalni mjesečni volumen pretraživanja",
-          "volumeMaximumAria": "Maksimalni mjesečni volumen pretraživanja"
+          "volumeMaximumAria": "Maksimalni mjesečni volumen pretraživanja",
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "savedViews": {
           "allKeywords": "Sve ključne riječi",

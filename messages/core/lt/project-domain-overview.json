@@ -21,7 +21,9 @@
         "wholeDomain": "visas domenas",
         "change": "Keisti",
         "scopeHelp": "Apimtis nustatoma pagal įvestą adresą - įvedus subdomeną, analizuojamas tik tas subdomenas.",
-        "previousResult": "Žemiau pateikti rezultatai vis dar skirti {target}."
+        "previousResult": "Žemiau pateikti rezultatai vis dar skirti {target}.",
+        "changeTarget": "Keisti tikslą",
+        "collapseForm": "Slėpti"
       },
       "demo": {
         "title": "Domain Overview",
@@ -196,7 +198,12 @@
           "rate_limited": "Užklausai pritaikytas dažnio apribojimas. Netrukus bandykite dar kartą.",
           "provider_error": "Tiekėjas negalėjo grąžinti šių eilučių.",
           "unexpected": "Netikėta klaida sutrukdė surinkti duomenis."
-        }
+        },
+        "costDetails": "Išlaidų informacija",
+        "pageBacklinks": "Atgalinės nuorodos",
+        "openPageBacklinks": "Peržiūrėti {path} atgalines nuorodas",
+        "pagePages": "Pages",
+        "openPageInPages": "Open {path} in Pages"
       }
     }
   }

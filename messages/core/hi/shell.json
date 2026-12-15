@@ -573,7 +573,13 @@
         "impressions": "Impressions (28d)",
         "ctr": "CTR",
         "avgPosition": "Avg. position",
-        "noData": "No data"
+        "noData": "No data",
+        "partialAudit": "आंशिक ऑडिट",
+        "checkedOfTotal": "{total, number} ट्रैक किए गए में से ({checked, number} रैंक हुए)",
+        "filtered": "Filtered",
+        "filterImproved": "Filter improved keywords ({count, number})",
+        "filterDeclined": "Filter declined keywords ({count, number})",
+        "partialBadge": "आंशिक"
       },
       "frozenPrompt": "यह प्रोजेक्ट फ़्रीज़ है। इसे सक्रिय करने के लिए <verify>अपनी वेबसाइट का स्वामित्व सत्यापित करें</verify>।",
       "quickCheck": {

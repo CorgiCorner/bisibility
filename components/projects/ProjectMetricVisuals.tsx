@@ -113,13 +113,25 @@ export function PositionDeltaBadge({ value }: Readonly<{ value: number | null }>
   );
 }
 
-function healthStrokeColor(score: number): string {
+export function PartialAuditBadge({ label }: Readonly<{ label: string }>) {
+  return (
+    <span className="inline-flex items-center rounded bg-yellow/15 px-1.5 py-0.5 text-[11px] font-medium leading-none text-yellow-text">
+      {label}
+    </span>
+  );
+}
+
+function healthStrokeColor(score: number, partial = false): string {
+  if (partial) return "var(--yellow)";
   if (score >= 80) return "var(--green)";
   if (score >= 50) return "var(--yellow)";
   return "var(--red)";
 }
 
-export function HealthScoreRing({ score }: Readonly<{ score: number }>) {
+export function HealthScoreRing({
+  partial = false,
+  score,
+}: Readonly<{ partial?: boolean; score: number }>) {
   const clamped = Math.max(0, Math.min(100, score));
   const r = 10.5;
   const c = 2 * Math.PI * r;
@@ -141,7 +153,7 @@ export function HealthScoreRing({ score }: Readonly<{ score: number }>) {
         cy="14"
         fill="none"
         r={r}
-        stroke={healthStrokeColor(clamped)}
+        stroke={healthStrokeColor(clamped, partial)}
         strokeDasharray={c}
         strokeDashoffset={offset}
         strokeLinecap="round"
@@ -164,14 +176,18 @@ export function TrackedDistributionBar({
   top11_20,
   top3,
   top4_10,
+  total,
 }: Readonly<{
   labels: DistributionLabels;
   pos21Plus: number;
   top11_20: number;
   top3: number;
   top4_10: number;
+  total?: number;
 }>) {
-  const total = top3 + top4_10 + top11_20 + pos21Plus;
+  const ranked = top3 + top4_10 + top11_20 + pos21Plus;
+  const denominator = typeof total === "number" ? Math.max(ranked, total) : ranked;
+  const unranked = Math.max(0, denominator - ranked);
   const buckets = [
     { count: top3, dotClass: "bg-green-text", label: labels.top3 },
     { count: top4_10, dotClass: "bg-[var(--blue)]", label: labels.top10 },
@@ -181,7 +197,7 @@ export function TrackedDistributionBar({
 
   return (
     <div className="grid gap-1.5">
-      {total > 0 ? (
+      {denominator > 0 ? (
         <div
           aria-hidden
           className="flex h-[3px] w-full overflow-hidden rounded-full bg-bg-inset gap-px"
@@ -191,10 +207,16 @@ export function TrackedDistributionBar({
               <span
                 key={bucket.label}
                 className={`h-full ${bucket.dotClass}`}
-                style={{ width: `${(bucket.count / total) * 100}%` }}
+                style={{ width: `${(bucket.count / denominator) * 100}%` }}
               />
             ) : null,
           )}
+          {unranked > 0 ? (
+            <span
+              className="h-full bg-border-control"
+              style={{ width: `${(unranked / denominator) * 100}%` }}
+            />
+          ) : null}
         </div>
       ) : null}
       <div className="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[10.5px] tabular-nums text-fg-muted">

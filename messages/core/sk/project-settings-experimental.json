@@ -5,6 +5,7 @@
     "module": {
       "competitors": "Konkurenti"
     },
-    "saveError": "Experimentálne moduly sa nepodarilo uložiť."
+    "saveError": "Experimentálne moduly sa nepodarilo uložiť.",
+    "empty": "Momentálne nie sú dostupné žiadne experimentálne moduly."
   }
 }

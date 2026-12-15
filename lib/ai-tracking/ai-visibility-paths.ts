@@ -96,5 +96,15 @@ export function promptResearchRedirectPath(
   return `${aiVisibilityPath(projectRef)}?${params.toString()}`;
 }
 
-/** `brand-visibility` -> the Research tab, keeping the query. */
-export const brandVisibilityRedirectPath = promptResearchRedirectPath;
+/** `brand-visibility` -> the Research tab with `view=brand`, keeping other query parameters. */
+export function brandVisibilityRedirectPath(
+  projectRef: string,
+  query: AiVisibilityQuery = {},
+): string {
+  const params = new URLSearchParams();
+  params.set("tab", resolveAiVisibilityTab("research"));
+  params.set("view", "brand");
+  const rest = copyQuery(query, new Set(["tab", "view"]));
+  for (const [key, value] of rest) params.append(key, value);
+  return `${aiVisibilityPath(projectRef)}?${params.toString()}`;
+}

@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.54.0] - 2026-12-15
+
+### Added
+
+- Connected Competitors with Domain Overview, Backlinks, Alerts, and AI Visibility, added excluded-name controls, and added any-tracked-competitor overtake alerts.
+
+### Changed
+
+- Redesigned Competitors (Overview, Keyword gap, Discover, Tracked) with free SERP and organic discovery, and refined Backlinks, Domain Overview, and Site Audit.
+- Aligned workspace route and tab loading skeletons with their settled layouts and refined the partial site-audit badge.
+- Rewrote the documentation: shorter pages, one glossary, a guide for each app area, and upgrade instructions reduced to the commands to run.
+
+### Fixed
+
+- Fixed chunked instance imports failing to finalize when they included alert rules, competitors, saved views or keywords without optional fields.
+
 ## [0.53.2] - 2026-12-13
 
 ### Fixed

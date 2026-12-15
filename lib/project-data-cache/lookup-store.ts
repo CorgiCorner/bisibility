@@ -50,7 +50,13 @@ export async function listLookupDataCache(
     const entries: DataCacheEntry[] = [];
     for (const row of pageRows) {
       const info = identifyProjectCacheKey(row.key, projectId);
-      if (!info || info.module === "backlinks" || info.module === "domain_overview") continue;
+      if (
+        !info ||
+        info.module === "backlinks" ||
+        (info.module === "domain_overview" && !row.key.startsWith("comp:v1:"))
+      ) {
+        continue;
+      }
       const sharedKey = sharedPromptResearchKey(row.key);
       const sourceExpiresAtMs = sharedKey ? sharedExpiry.get(sharedKey) : row.expiresAt.getTime();
       if (!sourceExpiresAtMs || sourceExpiresAtMs <= nowMs) continue;

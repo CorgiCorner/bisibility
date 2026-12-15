@@ -2342,6 +2342,21 @@
         "promptSchedules": "Prompt-Checks pro Woche"
       },
       "previewFailed": "Diese Änderung konnte nicht in der Vorschau geladen werden. Versuche es erneut."
+    },
+    "domainContext": {
+      "aria": "Domain-Module",
+      "domainOverview": "Domain Overview",
+      "backlinks": "Backlinks",
+      "competitors": "Wettbewerber",
+      "quickPickAria": "Domain schnell auswählen",
+      "quickPickLabel": "Schnellwechsel:",
+      "yourSite": "Ihre Website",
+      "moreCompetitors": "+{count, number} weitere",
+      "lessCompetitors": "Weniger anzeigen",
+      "tracked": "Überwacht",
+      "trackCompetitor": "Wettbewerber verfolgen",
+      "tracking": "Wird hinzugefügt...",
+      "trackError": "Mitbewerber konnte nicht hinzugefügt werden. Aktualisieren und erneut versuchen."
     }
   }
 }

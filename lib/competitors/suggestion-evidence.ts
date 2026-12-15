@@ -46,8 +46,12 @@ function containsBrand(value: string, brand: readonly string[]) {
   );
 }
 
-function platformDomain(domain: string) {
+export function isPlatformDomain(domain: string) {
   return platforms.some((platform) => domainMatches(domain, platform));
+}
+
+function platformDomain(domain: string) {
+  return isPlatformDomain(domain);
 }
 
 /** Only suppress a platform's evidence if every observed URL describes this project's brand. */

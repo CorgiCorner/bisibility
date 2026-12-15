@@ -573,7 +573,13 @@
         "impressions": "Impressions (28d)",
         "ctr": "CTR",
         "avgPosition": "Avg. position",
-        "noData": "No data"
+        "noData": "No data",
+        "partialAudit": "การตรวจสอบบางส่วน",
+        "checkedOfTotal": "จากทั้งหมด {total, number} ที่ติดตาม (ติดอันดับ {checked, number})",
+        "filtered": "Filtered",
+        "filterImproved": "Filter improved keywords ({count, number})",
+        "filterDeclined": "Filter declined keywords ({count, number})",
+        "partialBadge": "บางส่วน"
       },
       "frozenPrompt": "โปรเจกต์นี้ถูกระงับชั่วคราว <verify>ยืนยันความเป็นเจ้าของเว็บไซต์ของคุณ</verify> เพื่อเปิดใช้งาน",
       "quickCheck": {
