@@ -171,13 +171,25 @@ it("moves alias editing into a prefilled dialog and saves normalized details tog
   expect(within(dialog).getByRole("textbox", { name: "Competitor domain" })).toHaveValue(
     rows[0].domain,
   );
-  const aliases = within(dialog).getByRole("textbox", { name: "Competitor brand aliases" });
-  expect(aliases).toHaveValue("Contentful, Contentful CMS");
-  fireEvent.change(aliases, { target: { value: "Brand, brand" } });
+  expect(within(dialog).getByText("Contentful")).toBeVisible();
+  expect(within(dialog).getByText("Contentful CMS")).toBeVisible();
+  const aliasesInput = within(dialog).getByRole("textbox", { name: "Competitor brand aliases" });
+  expect(aliasesInput).toHaveValue("");
+
+  fireEvent.click(within(dialog).getByRole("button", { name: "Remove Contentful" }));
+  fireEvent.click(within(dialog).getByRole("button", { name: "Remove Contentful CMS" }));
+  const aliasAddButton = within(dialog).getAllByRole("button", { name: "Add" })[0];
+  fireEvent.change(aliasesInput, { target: { value: "Brand" } });
+  fireEvent.click(aliasAddButton);
+  fireEvent.change(aliasesInput, { target: { value: "brand" } });
   fireEvent.click(within(dialog).getByRole("button", { name: "Save changes" }));
   expect(await screen.findByRole("alert")).toHaveTextContent("Aliases must be unique.");
   expect(updateCompetitor).not.toHaveBeenCalled();
-  fireEvent.change(aliases, { target: { value: "SerpBear, Serp Bear" } });
+
+  fireEvent.click(within(dialog).getByRole("button", { name: "Remove Brand" }));
+  fireEvent.change(aliasesInput, { target: { value: "SerpBear" } });
+  fireEvent.click(aliasAddButton);
+  fireEvent.change(aliasesInput, { target: { value: "Serp Bear" } });
   fireEvent.change(within(dialog).getByRole("textbox", { name: "Competitor domain" }), {
     target: { value: "https://docs.serpbear.com/start" },
   });
@@ -202,6 +214,7 @@ it("does not save a cancelled edit and resets its draft on reopen", async () => 
     fireEvent.click(screen.getByRole("menuitem", { name: "Edit" }));
   };
   open();
+  fireEvent.click(screen.getByRole("button", { name: "Remove Contentful" }));
   fireEvent.change(screen.getByRole("textbox", { name: "Competitor brand aliases" }), {
     target: { value: "Discard me" },
   });
@@ -209,7 +222,129 @@ it("does not save a cancelled edit and resets its draft on reopen", async () => 
   await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
   expect(updateCompetitor).not.toHaveBeenCalled();
   open();
-  expect(screen.getByRole("textbox", { name: "Competitor brand aliases" })).toHaveValue(
-    "Contentful, Contentful CMS",
+  const reopened = screen.getByRole("dialog", { name: "Edit competitor" });
+  expect(within(reopened).getByText("Contentful")).toBeVisible();
+  expect(within(reopened).getByText("Contentful CMS")).toBeVisible();
+  expect(within(reopened).getByRole("textbox", { name: "Competitor brand aliases" })).toHaveValue(
+    "",
+  );
+});
+
+it("keeps the manual add dialog open and renders the message on a capacity failure", async () => {
+  const addCompetitor = vi.fn().mockResolvedValue({
+    ok: false,
+    capacityFailure: { code: "plan_limit_reached", message: "Plan competitor limit reached." },
+  });
+  renderTable({ addCompetitor });
+
+  fireEvent.click(screen.getByRole("button", { name: "Add competitor" }));
+  fireEvent.change(screen.getByRole("textbox", { name: "Competitor domain" }), {
+    target: { value: "limit-test.example" },
+  });
+  fireEvent.click(
+    within(screen.getByRole("dialog")).getByRole("button", { name: "Add competitor" }),
+  );
+
+  expect(await screen.findByRole("alert")).toHaveTextContent("Competitor could not be saved.");
+  expect(screen.getByRole("dialog", { name: "Add competitor" })).toBeVisible();
+});
+
+it("allows editing excluded names and enforces alias/excluded overlap rules", async () => {
+  const updateCompetitor = vi.fn().mockResolvedValue({});
+  renderTable({ updateCompetitor });
+
+  fireEvent.click(screen.getByRole("button", { name: `Actions for ${rows[0].domain}` }));
+  fireEvent.click(screen.getByRole("menuitem", { name: "Edit" }));
+
+  const dialog = await screen.findByRole("dialog", { name: "Edit competitor" });
+  const excludedInput = within(dialog).getByRole("textbox", { name: "Excluded competitor names" });
+  fireEvent.change(excludedInput, { target: { value: "Contentful" } });
+  fireEvent.click(within(dialog).getByRole("button", { name: "Save changes" }));
+
+  expect(await screen.findByRole("alert")).toHaveTextContent(
+    "A name cannot be both an alias and an excluded name.",
+  );
+  expect(updateCompetitor).not.toHaveBeenCalled();
+
+  fireEvent.change(excludedInput, { target: { value: "Old Brand, LLC" } });
+  const addButtons = within(dialog).getAllByRole("button", { name: "Add" });
+  fireEvent.click(addButtons[1]);
+  fireEvent.change(excludedInput, { target: { value: "Legacy Homonym" } });
+  fireEvent.click(within(dialog).getByRole("button", { name: "Save changes" }));
+
+  await waitFor(() =>
+    expect(updateCompetitor).toHaveBeenCalledWith({
+      aliases: ["Contentful", "Contentful CMS"],
+      competitorId: rows[0].publicId,
+      domain: rows[0].domain,
+      excludedNames: ["Old Brand, LLC", "Legacy Homonym"],
+      projectId,
+    }),
+  );
+});
+
+it("preserves comma-containing aliases and exclusions across unrelated domain edits", async () => {
+  const updateCompetitor = vi.fn().mockResolvedValue({});
+  renderTable({
+    competitors: [
+      {
+        ...rows[0],
+        aliases: ["Acme, Inc."],
+        excludedNames: ["Nova, LLC"],
+      },
+    ],
+    updateCompetitor,
+  });
+
+  fireEvent.click(screen.getByRole("button", { name: `Actions for ${rows[0].domain}` }));
+  fireEvent.click(screen.getByRole("menuitem", { name: "Edit" }));
+
+  const dialog = await screen.findByRole("dialog", { name: "Edit competitor" });
+  expect(within(dialog).getByText("Acme, Inc.")).toBeVisible();
+  expect(within(dialog).getByText("Nova, LLC")).toBeVisible();
+
+  const domainInput = within(dialog).getByRole("textbox", { name: "Competitor domain" });
+  fireEvent.change(domainInput, { target: { value: "renamed.example.com" } });
+  fireEvent.click(within(dialog).getByRole("button", { name: "Save changes" }));
+
+  await waitFor(() =>
+    expect(updateCompetitor).toHaveBeenCalledWith({
+      aliases: ["Acme, Inc."],
+      competitorId: rows[0].publicId,
+      domain: "renamed.example.com",
+      excludedNames: ["Nova, LLC"],
+      projectId,
+    }),
+  );
+});
+
+it("offers cross-module jump actions when rendered inside the workspace Tracked tab", () => {
+  renderTable({
+    canCreateAlert: false,
+    canDelete: false,
+    canEdit: false,
+    projectRef: "prj_demo" as never,
+  });
+
+  fireEvent.click(screen.getByRole("button", { name: `Actions for ${rows[0].domain}` }));
+  expect(screen.queryByRole("menuitem", { name: "Set overtake alert" })).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("menuitem", { name: "Open Keyword Gap" }));
+  expect(routerMock.push).toHaveBeenCalledWith(
+    "/app/prj_demo/competitors?tab=gap&view=&rival=competitor-1.example.com",
+  );
+});
+
+it("offers Set overtake alert jump action when canCreateAlert is true", () => {
+  renderTable({
+    canCreateAlert: true,
+    canDelete: false,
+    canEdit: false,
+    projectRef: "prj_demo" as never,
+  });
+
+  fireEvent.click(screen.getByRole("button", { name: `Actions for ${rows[0].domain}` }));
+  fireEvent.click(screen.getByRole("menuitem", { name: "Set overtake alert" }));
+  expect(routerMock.push).toHaveBeenCalledWith(
+    "/app/prj_demo/alerts?newRule=competitor_overtake&competitor=competitor-1.example.com",
   );
 });

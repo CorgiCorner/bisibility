@@ -1,103 +1,87 @@
 ---
 title: "Railway self-hosting"
-description: "Deploy and operate the complete bisibility stack from the certified Railway template."
+description: "Deploy the complete bisibility stack from the Railway template."
 ---
 
 [Production checklist](/self-hosting#production-checklist)
 
-## Railway
+The Railway template runs the app, worker, PostgreSQL, Valkey, and Temporal in one
+project over private networking. It pins a tested release and needs no Temporal
+Cloud account.
 
-[Deploy bisibility on Railway](https://bisibility.com/deploy/railway).
+## Before you begin
 
-The bundled template runs web, worker, PostgreSQL, Valkey, Temporal Server, and
-Temporal persistence in one project. It requires no Temporal Cloud account.
-The listing pins a tested bisibility release and uses private networking.
+- A Railway account with a [usage alert or hard limit](https://docs.railway.com/pricing/cost-control).
+  Six services run all the time, and the template screen shows no cost estimate.
+- A Resend sender address that is already verified, and a Resend API key allowed
+  to send from it. Sign-in codes come from this address.
 
-### Before you deploy
+Railway generates all other secrets and shares them across services. Do not
+replace these shared values with separate ones: the app and the worker must use
+the same `BISIBILITY_SECRETS_KEY`, Temporal namespace, and task queues.
 
-The template asks for two values:
+## Deploy
 
-| Variable | What to enter |
-| - | - |
-| `EMAIL_FROM` | A sender address that is already verified in Resend. Sign-in codes are sent from this address. |
-| `RESEND_API_KEY` | A Resend API key allowed to send from that verified sender. Treat it as a secret. |
-
-Railway generates database passwords, the auth secret, the credential encryption
-key, the internal probe token, and the deployment suffix. Reference variables
-share values across required services. Do not replace them with separate values.
-Web and worker must share `BISIBILITY_SECRETS_KEY`, the Temporal namespace, and
-both task queues.
-
-Connect a SERP provider from **Integrations** after startup. The template includes
-no provider subscription, usage, or credits.
-
-<Warning>
-Six services run continuously - set a Railway
-[usage alert or hard limit](https://docs.railway.com/pricing/cost-control) before
-deploying. The template review screen does not show a cost estimate.
-</Warning>
+1. Open the [Railway template](https://bisibility.com/deploy/railway) and review
+   the eight resources.
+2. Enter `EMAIL_FROM` and `RESEND_API_KEY`, then deploy.
+3. Wait until six services show `Running` and both one-shot jobs show `Completed`.
+4. Open the domain generated for `web`. An empty instance sends you to `/setup`,
+   where you verify the first instance admin by email.
+5. Connect a SERP provider from **Providers** and set its monthly budget in **Usage**.
+6. Create a schedule and [verify the worker heartbeat](#verify).
 
 ### What the template creates
 
-Eight resources are expected. Six persistent roles stay `Running`.
+Eight resources are expected. Six long-running services stay `Running`.
 The two one-shot jobs finish as `Completed`.
 A completed bootstrap job is not a crashed service.
 
-| Resource | Purpose | Expected steady state |
+| Resource | Purpose | Steady state |
 | - | - | - |
-| `web` | Public Next.js application and REST API. Its pre-deploy step applies application database migrations before traffic is admitted. | Running, with the only public domain in the project |
-| `worker` | Executes scheduled rank checks, alert delivery, and configured maintenance through Temporal. | Running, private only |
-| `app-postgres` | Stores accounts, projects, keywords, rank history, provider configuration, and application migration state. | Running with a persistent volume |
-| `redis` | Backs rate limits, idempotency, realtime notifications, and worker liveness. | Running, private only, with a persistent volume |
-| `temporal` | Coordinates scheduled workflows for this bisibility deployment. It is the Temporal Server, not the bisibility worker. | Running, private only |
-| `temporal-postgres` | Stores Temporal workflow history and Temporal persistence schemas independently from application data. | Running with a persistent volume |
-| `temporal-schema` | Creates or upgrades the Temporal persistence and visibility schemas before Temporal starts using them. It is safe to rerun. | Completed |
-| `temporal-namespace` | Creates the deployment-specific Temporal namespace, retention policy, and required search attributes after the server is reachable. It is safe to rerun. | Completed |
+| `web` | The app and REST API. Runs database migrations before it takes traffic. | Running, the only public domain |
+| `worker` | Runs schedules, alert delivery, and maintenance. | Running, private |
+| `app-postgres` | Application data. | Running, with a volume |
+| `redis` | Valkey for rate limits, real-time updates, and worker liveness. | Running, private, with a volume |
+| `temporal` | Temporal server that coordinates schedules. | Running, private |
+| `temporal-postgres` | Temporal workflow history. | Running, with a volume |
+| `temporal-schema` | Creates or updates the Temporal database schemas. Safe to rerun. | Completed |
+| `temporal-namespace` | Creates the Temporal namespace for this deployment. Safe to rerun. | Completed |
 
-Deleting or redeploying a completed job does not reduce the cost of the six
-persistent services. See [Railway pricing](https://docs.railway.com/pricing).
+Give a public domain only to `web`. Never add a public domain or TCP proxy to the
+databases, Valkey, Temporal, the worker, or the jobs.
 
-Only `web` should receive a public domain. Do not add public domains or TCP
-proxies to either PostgreSQL service, Redis, Temporal Server, the worker, or the
-bootstrap jobs. They communicate through Railway private networking.
+## Verify
 
-### First deployment
+For [health details](/self-hosting/security#health-endpoint-exposure), send
+`Authorization: Bearer <INTERNAL_PROBE_TOKEN>` with the token from `web` or
+use an API credential as the Bearer token. Anonymous requests show only status.
 
-1. Open the [public Railway template](https://bisibility.com/deploy/railway)
-   and review all eight resources. Check current Railway pricing and set the
-   workspace usage controls appropriate for this six-service deployment.
-2. Enter `EMAIL_FROM` and `RESEND_API_KEY`, then deploy the template.
-3. Wait for the six persistent services to report healthy and both one-shot
-   jobs to report `Completed`.
-4. Open the generated domain on `web`. An empty installation redirects to
-   `/setup`, where you verify the first administrator by email.
-5. Connect a SERP provider from **Integrations** and set its monthly budget before
-   running a real rank check.
-6. Check `/api/v1/readiness` for traffic admission and `/api/v1/health` for the
-   full database, Temporal, worker, migration, and release report.
-7. Create a scheduled check and confirm that the worker heartbeat becomes fresh.
+- `/api/v1/readiness` returns `200`.
+- `/api/v1/health` reports healthy services and a recent `services.lastHeartbeatAt`.
 
-Back up `app-postgres` and `temporal-postgres` independently. Application data
-and Temporal workflow history have different restore paths, and a backup of one
-does not protect the other. Work through the
-[production checklist](/self-hosting#production-checklist) before inviting users.
+Back up `app-postgres` and `temporal-postgres` separately: a backup of one does
+not protect the other (see [Backup and restore](/self-hosting/backup-restore)).
 
-### Upgrade a Railway template deployment
+## Upgrade
 
-Railway templates do not update existing projects. Subscribe to
-[Bisibility releases](https://github.com/CorgiCorner/bisibility/releases), read
-the release notes, and update pinned images manually. Keep Temporal Server at
-its existing version unless the notes specify a separately tested upgrade.
+Railway does not update existing projects. Watch
+[bisibility releases](https://github.com/CorgiCorner/bisibility/releases), read
+the release notes, then:
 
-1. Back up the `app-postgres` and `temporal-postgres` Railway databases independently.
-2. In the `web` service settings, change the image to
-   `corgicorner/bisibility:X.Y.Z`. Deploy it and wait for its pre-deploy migrations and
-   `/api/v1/readiness` check to succeed.
-3. Set `worker` to `corgicorner/bisibility-worker:X.Y.Z`, deploy it, then require
-   `/api/v1/health` to report a fresh worker heartbeat and matching exact app and worker source
-   revisions.
-4. Leave `temporal`, `temporal-schema`, and `temporal-namespace` pinned at 1.31.2 unless the release
-   notes explicitly say otherwise.
+1. Back up `app-postgres` and `temporal-postgres`.
+2. Set the `web` image to `corgicorner/bisibility:X.Y.Z` and deploy. Wait for its
+   migrations and `/api/v1/readiness` to succeed.
+3. Set the `worker` image to `corgicorner/bisibility-worker:X.Y.Z` and deploy.
+   [Verify](#verify) that `services.appRevision` and `services.workerRevision`
+   show the same commit.
+4. Keep `temporal`, `temporal-schema`, and `temporal-namespace` on Temporal 1.31.2
+   unless the release notes say otherwise.
 
-Stop on the first failed step. Do not advance another service or change Temporal
-as a fix. Restore both backups when the release requires database rollback.
+Stop at the first failed step and do not change another service to fix it.
+Restore both backups if the release notes call for a database rollback.
+
+## Next step
+
+Work through the [production checklist](/self-hosting#production-checklist)
+before you invite your team.

@@ -1,9 +1,11 @@
 import { moduleSupport } from "@/lib/providers/module-support";
 import "server-only";
 
+import { canProjectAction } from "@/lib/auth/capabilities";
 import { backlinksPaymentHistory } from "@/lib/backlinks/payment-history";
 import { snapshotProvider } from "@/lib/backlinks/stored";
 import { prisma } from "@/lib/db/prisma";
+import { normalizeDomain } from "@/lib/domains/normalize";
 import { effectiveProjectLookupTtl } from "@/lib/provider-lookups/effective-lookup-ttl";
 import { getSerpProvider, serpProviderCapabilities } from "@/lib/providers/registry";
 import { providerChainOrderBy } from "@/lib/rank-check/provider-chain-order";
@@ -19,33 +21,40 @@ function recentResultLimit(fetchedRowCount: number) {
 }
 
 export async function getBacklinksPageContext(projectId: string) {
-  const { project } = await requireReadableProject(projectId);
-  const [recentSnapshots, costContext, providerConnections, settings] = await Promise.all([
-    prisma.backlinkSnapshot.findMany({
-      orderBy: { fetchedAt: "desc" },
-      select: {
-        expiresAt: true,
-        fetchedAt: true,
-        fetchedRowCount: true,
-        includeSubdomains: true,
-        summary: true,
-        target: true,
-        targetScope: true,
-      },
-      take: 50,
-      where: { projectId: project.id },
-    }),
-    getProjectCostContext(project.publicId),
-    prisma.providerConnection.findMany({
-      orderBy: providerChainOrderBy(),
-      select: { provider: true, status: true },
-      where: { enabled: true, kind: "serp", projectId: project.id },
-    }),
-    prisma.project.findUniqueOrThrow({
-      select: { lookupCacheTtlSeconds: true },
-      where: { id: project.id },
-    }),
-  ]);
+  const { actor, project } = await requireReadableProject(projectId);
+  const role = actor.memberships?.find((m) => m.projectId === project.id)?.role;
+  const [recentSnapshots, costContext, providerConnections, settings, competitors] =
+    await Promise.all([
+      prisma.backlinkSnapshot.findMany({
+        orderBy: { fetchedAt: "desc" },
+        select: {
+          expiresAt: true,
+          fetchedAt: true,
+          fetchedRowCount: true,
+          includeSubdomains: true,
+          summary: true,
+          target: true,
+          targetScope: true,
+        },
+        take: 50,
+        where: { projectId: project.id },
+      }),
+      getProjectCostContext(project.publicId),
+      prisma.providerConnection.findMany({
+        orderBy: providerChainOrderBy(),
+        select: { provider: true, status: true },
+        where: { enabled: true, kind: "serp", projectId: project.id },
+      }),
+      prisma.project.findUniqueOrThrow({
+        select: { lookupCacheTtlSeconds: true },
+        where: { id: project.id },
+      }),
+      prisma.competitor.findMany({
+        orderBy: [{ label: "asc" }, { domain: "asc" }],
+        select: { domain: true },
+        where: { projectId: project.id },
+      }),
+    ]);
   const capableConnections = providerConnections.filter((connection) => {
     if (!serpProviderCapabilities(connection.provider)?.backlinks) return false;
     const provider = getSerpProvider(connection.provider);
@@ -106,6 +115,10 @@ export async function getBacklinksPageContext(projectId: string) {
   return {
     ...moduleSupport("backlinks"),
     cacheTtlSeconds,
+    canTrackCompetitor: Boolean(role && canProjectAction(role, "create", "competitor")),
+    competitorDomains: [
+      ...new Set(competitors.flatMap((competitor) => normalizeDomain(competitor.domain) ?? [])),
+    ],
     costContext,
     defaultTarget: trackedProjectDomain(project.domain) ?? "",
     providerStatus,

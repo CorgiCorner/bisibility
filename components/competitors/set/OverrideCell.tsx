@@ -15,7 +15,7 @@ type OverrideCellProps = {
   competitorId: string;
   overrides: Override[];
   projectId: string;
-  replaceMarkets: ReplaceMarketsAction;
+  replaceMarkets?: ReplaceMarketsAction;
   scopePolicy: MarketSelection["scopePolicy"];
 };
 
@@ -60,6 +60,7 @@ export function OverrideCell({
         : t("markets", { count: includedMarkets.length });
 
   function save(next: MarketSelection) {
+    if (!replaceMarkets) return;
     const snapshot = { ...next, marketIds: [...next.marketIds] };
     const revision = ++changeRevision.current;
     setSelection(snapshot);

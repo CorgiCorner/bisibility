@@ -15,6 +15,7 @@ import { getRequestAlertKeywordData } from "@/lib/alerts/alert-request-data";
 import { readAlertSubject } from "@/lib/alerts/alert-subject";
 import { storedDeliveryCounts, storedDeliverySummary } from "@/lib/alerts/delivery-counts";
 import { logSkippedAlertEvent, readKeyedAlertEvent } from "@/lib/alerts/keyed-alert-event";
+import { type AlertConditionTypeInput, alertConditionTypes } from "@/lib/alerts/schema";
 import {
   legacyPositionText,
   legacyRelativeTime,
@@ -61,6 +62,7 @@ function ruleView(
     rule.conditionType === AI_SEARCH_METRIC_CHANGE
       ? aiSearchRuleParamsSchema.safeParse({ ...rule, changePct })
       : null;
+
   return {
     ...(params?.success ? { aiSearchParams: params.data } : {}),
     changePct,
@@ -177,6 +179,14 @@ function alertFeedView(
   const visibleSeverity =
     storedSeverity === "info" || storedSeverity === "urgent" ? storedSeverity : "warning";
 
+  const rawPayloadCondition = payloadString(alert.payload, "conditionType");
+  const payloadConditionType =
+    rawPayloadCondition &&
+    ((alertConditionTypes as readonly string[]).includes(rawPayloadCondition) ||
+      rawPayloadCondition === AI_SEARCH_METRIC_CHANGE)
+      ? (rawPayloadCondition as AlertConditionTypeInput)
+      : null;
+
   return {
     ...(alert.deliverySummary
       ? { deliverySummary: storedDeliverySummary(alert.deliverySummary) }
@@ -193,13 +203,14 @@ function alertFeedView(
       changePct:
         subjectEvent?.evidence.thresholdPct ??
         (alert.rule.changePct === null ? null : Number(alert.rule.changePct)),
-      competitorDomain: alert.rule.competitorDomain,
+      competitorDomain:
+        payloadString(alert.payload, "competitorDomain") ?? alert.rule.competitorDomain,
       dropPositions: alert.rule.dropPositions,
       serpFeature: alert.rule.serpFeature,
       thresholdPosition: alert.rule.thresholdPosition,
       topN: alert.rule.topN,
     },
-    conditionType: subjectEvent?.conditionType ?? alert.rule.conditionType,
+    conditionType: subjectEvent?.conditionType ?? payloadConditionType ?? alert.rule.conditionType,
     deliveryAttempts: alert.deliveryAttempts.map((attempt) => ({
       attemptedAt: attempt.attemptedAt.toISOString(),
       ...(storedDeliveryCounts(attempt) ? { counts: storedDeliveryCounts(attempt) } : {}),

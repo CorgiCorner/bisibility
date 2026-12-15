@@ -1,1 +1,3 @@
-export { GeneralSettingsRouteLoading as default } from "@/components/settings/general/GeneralSettingsLoading";
+export default function SettingsRedirectLoading() {
+  return null;
+}

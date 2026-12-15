@@ -1,1 +1,3 @@
-export { AiTrackingLoading as default } from "@/components/tracking-loading/AiTrackingLoading";
+export default function PromptTrackerRedirectLoading() {
+  return null;
+}

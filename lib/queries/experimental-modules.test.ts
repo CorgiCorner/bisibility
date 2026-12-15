@@ -15,23 +15,9 @@ describe("getExperimentalModules", () => {
     mocks.requireReadableProject.mockResolvedValue({ project: { id: "project_1" } });
   });
 
-  it("returns no modules when the project has no defaults record", async () => {
-    mocks.prisma.projectDefaults.findUnique.mockResolvedValue(null);
-
+  it("returns no modules when the experimental registry is empty", async () => {
     await expect(getExperimentalModules("prj_abcdefghijklmnopqrstuvwx")).resolves.toEqual([]);
-    expect(mocks.prisma.projectDefaults.findUnique).toHaveBeenCalledWith({
-      select: { enabledExperimentalModules: true },
-      where: { projectId: "project_1" },
-    });
-  });
-
-  it("normalizes unknown stored module values", async () => {
-    mocks.prisma.projectDefaults.findUnique.mockResolvedValue({
-      enabledExperimentalModules: ["unknown", "competitors"],
-    });
-
-    await expect(getExperimentalModules("prj_abcdefghijklmnopqrstuvwx")).resolves.toEqual([
-      "competitors",
-    ]);
+    expect(mocks.requireReadableProject).toHaveBeenCalledWith("prj_abcdefghijklmnopqrstuvwx");
+    expect(mocks.prisma.projectDefaults.findUnique).not.toHaveBeenCalled();
   });
 });

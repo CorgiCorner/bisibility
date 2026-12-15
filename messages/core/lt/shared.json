@@ -2342,6 +2342,21 @@
         "promptSchedules": "Promptų patikros per savaitę"
       },
       "previewFailed": "Nepavyko peržiūrėti šio pakeitimo. Bandykite dar kartą."
+    },
+    "domainContext": {
+      "aria": "Domeno moduliai",
+      "domainOverview": "Domain Overview",
+      "backlinks": "Backlinks",
+      "competitors": "Konkurentai",
+      "quickPickAria": "Greitas domeno pasirinkimas",
+      "quickPickLabel": "Greitas perjungimas:",
+      "yourSite": "Jūsų svetainė",
+      "moreCompetitors": "+{count, number} daugiau",
+      "lessCompetitors": "Rodyti mažiau",
+      "tracked": "Stebimas",
+      "trackCompetitor": "Stebėti konkurentą",
+      "tracking": "Pridedama...",
+      "trackError": "Nepavyko pridėti konkurento. Atnaujinkite ir bandykite dar kartą."
     }
   }
 }

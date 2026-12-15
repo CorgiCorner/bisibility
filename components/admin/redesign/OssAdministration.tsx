@@ -147,7 +147,7 @@ export function OssAdministration({
           : listed;
   if (!isAdmin) return <p role="status">{t("adminRequired")}</p>;
   return (
-    <div className="grid min-w-0 gap-4" aria-busy={busy}>
+    <div className="grid min-w-0 gap-4">
       {error && <p role="alert">{error}</p>}
       {section !== "email" && (
         <OssAccountsTable

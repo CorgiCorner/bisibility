@@ -9,9 +9,11 @@ import type { ActionPaymentOption } from "@/lib/action-payment/contract";
 import type { DomainOverviewScope } from "@/lib/domain-overview/types";
 import { useZodForm } from "@/lib/forms/use-zod-form";
 import type { ResearchScope } from "@/lib/research/scope";
+import { cn } from "@/lib/ui/cn";
 import { GlobeIcon as Globe } from "@phosphor-icons/react/dist/csr/Globe";
 import { InfoIcon as Info } from "@phosphor-icons/react/dist/csr/Info";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 import { z } from "zod";
 import { domainOverviewControlHeight } from "./domain-overview-control-styles";
 import {
@@ -24,7 +26,10 @@ const formSchema = z.object({ target: z.string().trim().min(1).max(253) });
 type FormValues = z.infer<typeof formSchema>;
 
 type DomainOverviewAnalyzeCardProps = {
+  compact?: boolean;
   disabled?: boolean;
+  loadedScope?: DomainOverviewScope;
+  loadedTarget?: string;
   onPaymentOptionChange?: (option: ActionPaymentOption) => void;
   catalogScopes: readonly ResearchScope[];
   estimate: DomainOverviewEstimateView;
@@ -40,7 +45,10 @@ type DomainOverviewAnalyzeCardProps = {
 };
 
 export function DomainOverviewAnalyzeCard({
+  compact = false,
   disabled = false,
+  loadedScope,
+  loadedTarget,
   onPaymentOptionChange,
   catalogScopes,
   estimate,
@@ -66,6 +74,12 @@ export function DomainOverviewAnalyzeCard({
   const { handleSubmit, register } = useZodForm<FormValues>(formSchema, {
     values: { target },
   });
+  const [expanded, setExpanded] = useState(false);
+  const [prevCompact, setPrevCompact] = useState(compact);
+  if (compact !== prevCompact) {
+    setPrevCompact(compact);
+    if (compact) setExpanded(false);
+  }
   const targetField = register("target");
   const detected = detectedDomainScope(target);
   const resolvedScope = detected === "root" ? "root" : (scopeOverride ?? detected);
@@ -76,12 +90,47 @@ export function DomainOverviewAnalyzeCard({
       researchScope?.providerLocationCode != null,
   );
 
+  const compactTarget = loadedTarget || target;
+  const compactDetected = detectedDomainScope(compactTarget);
+  const compactScope = loadedScope ?? (compactDetected === "root" ? "root" : resolvedScope);
+
+  if (compact && !expanded) {
+    return (
+      <Card className="min-w-0 px-4 py-2.5" size="md">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex min-w-0 flex-wrap items-center gap-2 text-[13px]">
+            <Globe weight="regular" aria-hidden className="shrink-0 text-fg-muted" size={14} />
+            <span className="truncate font-semibold text-fg">
+              {compactTarget || t("targetPlaceholder")}
+            </span>
+            {compactDetected || loadedScope ? (
+              <span className="inline-flex items-center rounded-full border border-border bg-bg-sunken px-2 py-0.5 text-[11px] font-medium text-fg-muted">
+                {compactScope === "subdomain" ? t("subdomain") : t("wholeDomain")}
+              </span>
+            ) : null}
+            {researchScope ? (
+              <span className="text-[12px] text-fg-muted">
+                · {researchScope.countryName} ({researchScope.languageLabel})
+              </span>
+            ) : null}
+          </div>
+          <Button onClick={() => setExpanded(true)} size="xs" type="button" variant="secondary">
+            {t("changeTarget")}
+          </Button>
+        </div>
+      </Card>
+    );
+  }
+
   return (
-    <Card className="min-w-0 p-4.5 sm:p-5" size="md">
+    <Card className={cn("min-w-0", compact ? "p-3 sm:px-4 sm:py-2.5" : "p-4.5 sm:p-5")} size="md">
       <form
-        className="grid gap-3.5"
+        className={cn("grid", compact ? "gap-2" : "gap-3.5")}
         onSubmit={handleSubmit(({ target: next }) => {
-          if (valid) onSubmit(next, false);
+          if (valid) {
+            setExpanded(false);
+            onSubmit(next, false);
+          }
         })}
       >
         <div className="flex flex-col gap-2.5 md:flex-row md:items-start">
@@ -195,6 +244,11 @@ export function DomainOverviewAnalyzeCard({
             >
               {submitLabel(false)}
             </Button>
+            {compact ? (
+              <Button onClick={() => setExpanded(false)} size="input" type="button" variant="ghost">
+                {t("collapseForm")}
+              </Button>
+            ) : null}
           </div>
         </div>
       </form>

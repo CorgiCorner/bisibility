@@ -20,7 +20,9 @@
         "subdomainsHelp": "Telt links naar blog.acme-store.com en andere subdomeinen mee in het profiel. De prijs verandert niet.",
         "pricing": "Hoe wordt de prijs bepaald?",
         "needTarget": "Voer eerst een domein in - de prijs verschijnt hier",
-        "provider": "Backlinkbron"
+        "provider": "Backlinkbron",
+        "changeTarget": "Doel wijzigen",
+        "collapseForm": "Verbergen"
       },
       "demo": {
         "title": "Backlinks",
@@ -74,7 +76,7 @@
         "freeFilters": "Opgehaalde rijen sorteren en filteren is gratis",
         "fetched": "{fetched, plural, one {#} other {#}} van {total, plural, one {# link} other {# links}} opgehaald",
         "coverage": "Dekking",
-        "domainAuthority": "Domeinautoriteit",
+        "domainAuthority": "Domain Rating",
         "spam": "Spam",
         "links": "Links",
         "firstSeen": "Voor het eerst gezien",
@@ -97,7 +99,8 @@
         "aggregateWithin": "{label}-weergave binnen opgehaalde rijen ({fetched, number} van {total, number})",
         "anchor": "Ankertekst",
         "referringDomain": "Verwijzend domein",
-        "topPage": "Toppagina"
+        "topPage": "Toppagina",
+        "domainRatingAbbr": "DR"
       },
       "filters": {
         "anyTime": "Elke periode",
@@ -111,7 +114,7 @@
         "title": "Filters",
         "linkType": "Linktype",
         "metrics": "Statistieken",
-        "domainAuthority": "Domeinautoriteit",
+        "domainAuthority": "Domain Rating",
         "spamScore": "Spamscore",
         "firstSeen": "Voor het eerst gezien",
         "textMatch": "Tekstfilter",
@@ -151,7 +154,11 @@
         "removeRecent": "{target} uit recente doelen verwijderen",
         "historyUnavailable": "Geschiedenis is niet beschikbaar voor dit resultaat. De samenvatting en de links zijn nog wel beschikbaar.",
         "source": "Bron: {provider}",
-        "unknownSource": "Onbekende bron"
+        "unknownSource": "Onbekende bron",
+        "costDetails": "Kostendetails",
+        "hideSummary": "Samenvatting verbergen",
+        "showSummary": "Samenvatting tonen",
+        "cacheExpiredHint": "Opgeslagen cache is verlopen. Bekijk de geschatte prijs hierboven en start een nieuwe analyse."
       },
       "summary": {
         "per30Days": "/ 30d",
@@ -173,12 +180,13 @@
         "totalsAria": "Backlinktotalen",
         "backlinks": "Backlinks",
         "referringDomains": "Verwijzende domeinen",
-        "domainRank": "Domeinrank",
+        "domainRank": "Domain Rating",
         "targetSpam": "Spamscore van het doel",
         "dofollowLinks": "Dofollow-links",
         "referringPages": "Verwijzende pagina’s",
         "brokenBacklinks": "Gebroken backlinks",
-        "brokenPages": "Niet-werkende pagina’s"
+        "brokenPages": "Niet-werkende pagina’s",
+        "lossSummaryMonths": "links in {months, plural, one {# maand} other {# maanden}} - grootste verlies: {loss, number} in {month}"
       },
       "export": {
         "button": "Exporteren",
@@ -205,6 +213,27 @@
         "costUnknown": "De totale kosten zijn onbekend.",
         "knownSummaryCost": "Bekende kosten van de samenvatting: {cost}",
         "previousResult": "Vorig geslaagd resultaat. De mislukte analyse heeft het niet vervangen."
+      },
+      "referringDomainsPanel": {
+        "promptDescription": "Showing referring domains grouped from fetched link rows. Load the full referring domains list directly from the index (estimated {count, number} total).",
+        "loadButton": "Load referring domains",
+        "loading": "Loading referring domains...",
+        "loadNext": "Load next 100 domains",
+        "loadingNext": "Loading next 100 domains...",
+        "refresh": "Refresh",
+        "loadFailed": "Referring domains could not be loaded. Try again.",
+        "loadedSummary": "Showing {loaded, number} of {total, number} referring domains",
+        "searchAria": "Filter referring domains",
+        "searchPlaceholder": "Filter domain...",
+        "columns": {
+          "domain": "Referring domain",
+          "rank": "DR",
+          "backlinks": "Backlinks",
+          "dofollow": "Dofollow",
+          "pages": "Ref. pages",
+          "spam": "Spam",
+          "firstSeen": "First seen"
+        }
       }
     }
   }

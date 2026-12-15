@@ -29,6 +29,7 @@ export async function loadCompetitorPersonalContext(
   const activeView = selection.kind === "saved_view" ? selection.view : null;
   return {
     activeView: activeView?.surface === "competitors" ? activeView : null,
+    hasExplicitViewParam: Object.hasOwn(params, "view"),
     unavailable: selection.kind === "unavailable_explicit_view",
     requestedViewId: rawView ?? null,
     personal: {

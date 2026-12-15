@@ -5,6 +5,7 @@
     "module": {
       "competitors": "Konkurenti"
     },
-    "saveError": "Eksperimentālos moduļus neizdevās saglabāt."
+    "saveError": "Eksperimentālos moduļus neizdevās saglabāt.",
+    "empty": "Pašlaik nav pieejami eksperimentālie moduļi."
   }
 }

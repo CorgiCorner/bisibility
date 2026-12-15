@@ -1,15 +1,26 @@
 import { PageContent } from "@/components/shell/PageContent";
 import { BackLink } from "@/components/ui/BackLink";
 import { Card } from "@/components/ui/Card";
+import { LoadingStatus } from "@/components/ui/LoadingStatus";
 import type { ReactNode } from "react";
 
 export function AgentReportDetailFrame({
   children,
   busy = false,
 }: Readonly<{ children: ReactNode; busy?: boolean }>) {
+  if (!busy) {
+    return (
+      <PageContent variant="section" className="grid gap-4">
+        {children}
+      </PageContent>
+    );
+  }
   return (
-    <PageContent variant="section" className="grid gap-4" aria-busy={busy || undefined}>
-      {children}
+    <PageContent variant="section" className="min-w-0">
+      <LoadingStatus />
+      <div aria-busy="true" className="grid gap-4">
+        {children}
+      </div>
     </PageContent>
   );
 }

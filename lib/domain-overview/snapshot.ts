@@ -16,6 +16,7 @@ import type {
   RankedKeywordsPage,
   RelevantPagesResult,
 } from "@/lib/providers/types";
+import { snapshotMatchesProjectDomain } from "@/lib/queries/projects-overview-helpers";
 import { withDomainOverviewCache } from "./cache";
 import {
   domainOverviewCachedUntil,
@@ -176,13 +177,21 @@ export async function persistDomainOverviewSnapshot(
     });
   });
   if (input.overview) {
-    await recordOverviewMetricPoint({
-      projectId: input.projectId,
-      source: "domain_overview",
-      capturedAt: input.fetchedAt,
-      organicTraffic: input.overview.etv,
-      organicKeywords: input.overview.count,
-    });
+    const projectRow =
+      typeof prisma.project?.findUnique === "function"
+        ? await Promise.resolve(
+            prisma.project.findUnique({ where: { id: input.projectId }, select: { domain: true } }),
+          ).catch(() => null)
+        : null;
+    if (projectRow && snapshotMatchesProjectDomain(projectRow.domain, input.target, input.scope)) {
+      await recordOverviewMetricPoint({
+        projectId: input.projectId,
+        source: "domain_overview",
+        capturedAt: input.fetchedAt,
+        organicTraffic: input.overview.etv,
+        organicKeywords: input.overview.count,
+      });
+    }
   }
   return saved;
 }

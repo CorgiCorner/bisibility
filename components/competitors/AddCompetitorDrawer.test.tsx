@@ -101,4 +101,43 @@ describe("AddCompetitorDrawer", () => {
     await waitFor(() => expect(onClose).toHaveBeenCalledOnce());
     expect(routerMock.refresh).toHaveBeenCalledOnce();
   });
+
+  it("parses space-separated bulk input, skips self-domain, and prunes succeeded entries on partial failure", async () => {
+    mocks.addManagedCompetitor
+      .mockResolvedValueOnce({ domain: "alpha.example", id: "cmp_1", label: "alpha" })
+      .mockRejectedValueOnce(new Error("Plan limit reached."));
+
+    render(
+      <AddCompetitorDrawer
+        canCreate
+        onClose={vi.fn()}
+        open
+        projectDomain="www.acme.com"
+        projectId="project_1"
+        suggestions={[]}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole("radio", { name: "Bulk paste" }));
+    const textarea = screen.getByRole("textbox", { name: "Competitor domains" });
+    fireEvent.change(textarea, {
+      target: { value: "alpha.example acme.com, beta.example; gamma.example" },
+    });
+
+    expect(screen.getByText(/3 ready · 1 skipped/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Add 3 competitors/i }));
+
+    await waitFor(() => expect(mocks.addManagedCompetitor).toHaveBeenCalledTimes(2));
+    expect(mocks.addManagedCompetitor).toHaveBeenNthCalledWith(1, {
+      domain: "alpha.example",
+      projectId: "project_1",
+    });
+    expect(mocks.addManagedCompetitor).toHaveBeenNthCalledWith(2, {
+      domain: "beta.example",
+      projectId: "project_1",
+    });
+    expect(routerMock.refresh).toHaveBeenCalledTimes(1);
+    expect(textarea).toHaveValue("beta.example\ngamma.example");
+    expect(screen.getByText("Competitor could not be added.")).toBeInTheDocument();
+  });
 });

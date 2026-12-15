@@ -4,6 +4,7 @@ import {
   settingsSectionLabel,
 } from "@/components/settings/shell/settings-sections";
 import { appPath } from "@/lib/routing/app-path";
+import { experimentalModuleKeys } from "@/lib/settings/experimental-modules";
 
 type SearchEntryDefinition = {
   anchor?: string;
@@ -56,10 +57,14 @@ export const settingsSearchEntries = [
     }),
     { anchor: "tracking-stop-on-match" },
   ),
-  searchEntry("experimental", "settings/experimental", (t) => ({
-    label: t("search.entries.experimentalFeatures.label"),
-    keywords: t("search.entries.experimentalFeatures.keywords"),
-  })),
+  ...(experimentalModuleKeys.length > 0
+    ? [
+        searchEntry("experimental", "settings/experimental", (t) => ({
+          label: t("search.entries.experimentalFeatures.label"),
+          keywords: t("search.entries.experimentalFeatures.keywords"),
+        })),
+      ]
+    : []),
   searchEntry("advanced", "settings/advanced", (t) => ({
     label: t("search.entries.projectManagement.label"),
     keywords: t("search.entries.projectManagement.keywords"),

@@ -21,7 +21,9 @@
         "wholeDomain": "koko domain",
         "change": "Vaihda",
         "scopeHelp": "Laajuus tunnistetaan syöttämästäsi osoitteesta - alidomainin syöttäminen analysoi vain kyseisen alidomainin.",
-        "previousResult": "Alla olevat tulokset koskevat yhä kohdetta {target}."
+        "previousResult": "Alla olevat tulokset koskevat yhä kohdetta {target}.",
+        "changeTarget": "Vaihda kohde",
+        "collapseForm": "Piilota"
       },
       "demo": {
         "title": "Domain Overview",
@@ -196,7 +198,12 @@
           "rate_limited": "Pyyntöä rajoitettiin. Yritä pian uudelleen.",
           "provider_error": "Palveluntarjoaja ei voinut palauttaa näitä rivejä.",
           "unexpected": "Odottamaton virhe esti keräyksen."
-        }
+        },
+        "costDetails": "Kustannustiedot",
+        "pageBacklinks": "Takalinkit",
+        "openPageBacklinks": "Tutki polun {path} takalinkkejä",
+        "pagePages": "Pages",
+        "openPageInPages": "Open {path} in Pages"
       }
     }
   }

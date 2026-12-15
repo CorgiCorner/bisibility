@@ -115,10 +115,16 @@ export async function assertCapability(
       if (proof.value) expect(element).toHaveValue(proof.value);
       if (proof.busyContent)
         expect(result.container.querySelector('[aria-busy="true"]')).toBeInTheDocument();
-      if (proof.auditLoading)
-        expect(
-          result.container.querySelector('main [aria-busy="true"][aria-hidden="true"]'),
-        ).toBeInTheDocument();
+      if (proof.auditLoading) {
+        const busyRegion = result.container.querySelector('main [aria-busy="true"]');
+        expect(busyRegion).toBeInTheDocument();
+        expect(busyRegion?.closest('[aria-hidden="true"]')).toBeNull();
+        expect(busyRegion?.querySelector('[aria-hidden="true"]')).toBeInTheDocument();
+        const status = within(result.container.querySelector("main") as HTMLElement).getByRole(
+          "status",
+        );
+        expect(status.closest('[aria-hidden="true"]')).toBeNull();
+      }
     } else if (proof.text)
       expect(query.getAllByText(proof.text, { exact: proof.exact ?? true }).length).toBeGreaterThan(
         0,

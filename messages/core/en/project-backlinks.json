@@ -20,7 +20,9 @@
         "subdomainsHelp": "Counts links to blog.acme-store.com and other subdomains as part of the profile. Does not change the price.",
         "pricing": "How is this priced?",
         "needTarget": "Enter a domain first - the price appears here",
-        "provider": "Backlink source"
+        "provider": "Backlink source",
+        "changeTarget": "Change target",
+        "collapseForm": "Hide form"
       },
       "demo": {
         "title": "Backlinks",
@@ -74,7 +76,7 @@
         "freeFilters": "Sorting and filtering the fetched rows is free",
         "fetched": "Fetched {fetched, plural, one {#} other {#}} of {total, plural, one {# link} other {# links}}",
         "coverage": "Coverage",
-        "domainAuthority": "Domain authority",
+        "domainAuthority": "Domain Rating",
         "spam": "Spam",
         "links": "Links",
         "firstSeen": "First seen",
@@ -97,7 +99,8 @@
         "aggregateWithin": "{label} view within fetched rows ({fetched, number} of {total, number})",
         "anchor": "Anchor",
         "referringDomain": "Referring domain",
-        "topPage": "Top page"
+        "topPage": "Top page",
+        "domainRatingAbbr": "DR"
       },
       "filters": {
         "anyTime": "Any time",
@@ -111,7 +114,7 @@
         "title": "Filters",
         "linkType": "Link type",
         "metrics": "Metrics",
-        "domainAuthority": "Domain authority",
+        "domainAuthority": "Domain Rating",
         "spamScore": "Spam score",
         "firstSeen": "First seen",
         "textMatch": "Text match",
@@ -151,7 +154,11 @@
         "removeRecent": "Remove {target} from recent targets",
         "historyUnavailable": "History is unavailable for this result. The summary and links are still available.",
         "source": "Source: {provider}",
-        "unknownSource": "Unknown source"
+        "unknownSource": "Unknown source",
+        "costDetails": "Cost details",
+        "hideSummary": "Hide summary",
+        "showSummary": "Show summary",
+        "cacheExpiredHint": "Saved cache expired. Review the estimated price above and run a fresh analysis."
       },
       "summary": {
         "per30Days": "/ 30d",
@@ -173,12 +180,13 @@
         "totalsAria": "Backlink totals",
         "backlinks": "Backlinks",
         "referringDomains": "Referring domains",
-        "domainRank": "Domain rank",
+        "domainRank": "Domain Rating",
         "targetSpam": "Target spam score",
         "dofollowLinks": "Dofollow links",
         "referringPages": "Referring pages",
         "brokenBacklinks": "Broken backlinks",
-        "brokenPages": "Broken pages"
+        "brokenPages": "Broken pages",
+        "lossSummaryMonths": "links in {months, plural, one {# month} other {# months}} - biggest loss: {loss, number} in {month}"
       },
       "export": {
         "button": "Export",
@@ -205,6 +213,27 @@
         "costUnknown": "Total cost is unknown.",
         "knownSummaryCost": "Known summary cost: {cost}",
         "previousResult": "Previous successful result. The failed analysis did not replace it."
+      },
+      "referringDomainsPanel": {
+        "promptDescription": "Showing referring domains grouped from fetched link rows. Load the full referring domains list directly from the index (estimated {count, number} total).",
+        "loadButton": "Load referring domains",
+        "loading": "Loading referring domains...",
+        "loadNext": "Load next 100 domains",
+        "loadingNext": "Loading next 100 domains...",
+        "refresh": "Refresh",
+        "loadFailed": "Referring domains could not be loaded. Try again.",
+        "loadedSummary": "Showing {loaded, number} of {total, number} referring domains",
+        "searchAria": "Filter referring domains",
+        "searchPlaceholder": "Filter domain...",
+        "columns": {
+          "domain": "Referring domain",
+          "rank": "DR",
+          "backlinks": "Backlinks",
+          "dofollow": "Dofollow",
+          "pages": "Ref. pages",
+          "spam": "Spam",
+          "firstSeen": "First seen"
+        }
       }
     }
   }

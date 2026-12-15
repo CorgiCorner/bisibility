@@ -1,115 +1,23 @@
 ---
 title: "Docker self-hosting"
-description: "Run a local demo or production Compose stack, inspect its topology, and manage host access."
+description: "Run a local demo or a production instance with Docker Compose."
 ---
 
 [Production checklist](/self-hosting#production-checklist)
 
-Review the platform-neutral [production topology](/self-hosting#production-topology)
-before choosing a Compose path.
-
-## Docker
-
-Use a repository checkout for the local demo. Production Compose downloads
-immutable assets and published images, so the server needs no checkout.
-
-Compose includes PostgreSQL 16. An external database must run **PostgreSQL 16 or
-newer**; PostgreSQL 16 is the tested major version. Run `SHOW server_version;`
-on that database to check its version before installing.
+Docker Compose runs the full [production topology](/self-hosting#production-topology)
+on one server. Use a repository checkout for the local demo; production needs only
+the release files.
 
 | Path | Sign-in | Starting data | Use it for |
 | - | - | - | - |
-| [Local demo](#local-demo) | Fixed code `000000`, no email provider needed | Seeded sample projects and rank history | Evaluating the app on a throwaway install |
-| [Production Compose](#production-compose) | One-time codes delivered by email | Empty until you connect a SERP provider | A production instance installed from release assets |
+| [Local demo](#local-demo) | Fixed sign-in code `000000`, no email needed | Synthetic data for projects and rank history | Trying the app on a throwaway install |
+| [Production Compose](#production-compose) | One-time codes by email | Empty until you connect a SERP provider | A real instance |
 
-The Compose service name `redis` and the `REDIS_URL` variable keep the protocol
-name for compatibility.
+Compose includes PostgreSQL 16. If you use your own database, it must run
+PostgreSQL 16 or newer; check with `SHOW server_version;`.
 
-<Warning>
-Start production with a fresh `.env.example` and database. Editing a demo
-`.env` leaves its public fixed sign-in code and sample data in place.
-</Warning>
-
-### Compose topology commands
-
-Topology is selected by files, not by an environment switch:
-
-```bash
-# Core: web, migrations, PostgreSQL, and Valkey. Manual checks only.
-docker compose -f compose.yaml up -d
-
-# Worker with an external Temporal endpoint from .env.
-docker compose -f compose.yaml -f compose.worker.yaml up -d
-
-# Worker with the bundled Temporal Server 1.31.2.
-docker compose -f compose.yaml -f compose.worker.yaml -f compose.temporal.yaml up -d
-```
-
-The core file sets `SCHEDULER_DRIVER=none`; both worker topologies set
-`SCHEDULER_DRIVER=temporal`. An environment value never adds or removes a
-service. The bundled topology owns its namespace retention. The external
-topology validates its namespace but never creates it or changes its policy.
-
-### How the stack starts
-
-The deployment overlays contain no `build:` entries. Add `compose.build.yaml`
-to build web and worker from source. The migration job uses the same web image.
-
-The default stack starts PostgreSQL, Valkey, `db-migrations`, and the web app.
-The one-shot migration service runs `npm run db:migrate`. It applies the Prisma
-schema migrations before guarded contracts, active deploy-blocking data migrations,
-then the remaining schema contracts. No operator migration job is
-required. The server, worker, and `/api/v1/health` require finished rows with
-exact manifest checksums. With `DEMO_FIXED_OTP=1`, migrations also seed local
-demo data.
-
-Compose uses the version-pinned Docker Hub web image for migrations and the app.
-For source testing, override complete references with `BISIBILITY_IMAGE` and
-`BISIBILITY_WORKER_IMAGE`.
-
-If a data migration fails partway, run `npm run db:migrate` again to resume its
-completed batches; an unresolved failed schema migration blocks this with P3009
-before data work.
-Any failure of `20261011050000_drop_project_spending_cap`, including its guard,
-a lock timeout, conflicting provenance or an inconsistent Store budget, rolls back
-the transaction but leaves a failed `_prisma_migrations` row; every later
-`npm run db:migrate` stops with P3009 before data migrations.
-Direct `prisma migrate deploy` reports only `current transaction is aborted`
-without a P-code; inspect the PostgreSQL log for the real cause.
-
-Fix the cause first, then run
-`npx prisma migrate resolve --rolled-back 20261011050000_drop_project_spending_cap`
-and `npm run db:migrate`, in that order; resolving without fixing the cause fails
-again (see [cap-drop recovery](/self-hosting/upgrades#accounting-migration)).
-Exception: if the history guard failed only because direct `prisma migrate deploy`
-skipped the data migrations, resolving the failed row and then running
-`npm run db:migrate` is itself the fix, importing and verifying history before
-the cap drop.
-Docker Compose keeps the app and
-worker stopped until the one-shot migration service exits successfully.
-
-`services.migrations: "ready"` requires all bundled Prisma migrations, finished
-active data migrations with expected checksums, and the public ID database
-contract. Run `npx prisma migrate status` in the deployed environment for
-detailed Prisma status.
-
-This default mode supports manual rank checks. For scheduled checks, choose a
-worker topology from [Compose topology commands](#compose-topology-commands).
-
-The bundled topology adds Temporal Server 1.31.2 and the pinned Docker Hub
-worker image. Add `--profile temporal-ui` to expose Temporal Web UI at
-`http://localhost:8233`. An idempotent Admin Tools job creates or upgrades both schemas and
-the namespace before worker startup. For source testing, add
-`-f compose.build.yaml --build`; it builds both images and runs migrations from
-the web image.
-
-Use `/api/v1/liveness` for restarts and `/api/v1/readiness` for traffic; see
-[Health endpoint exposure](/self-hosting/security#health-endpoint-exposure).
-Worker or Temporal failures can return `503` while web reads continue. The
-`APP_REVISION` build argument identifies the public commit; omitting it
-reports `"unknown"`.
-
-### Local demo
+## Local demo
 
 ```bash
 git clone https://github.com/CorgiCorner/bisibility.git bisibility
@@ -118,90 +26,111 @@ cd bisibility
 docker compose up -d
 ```
 
-`bootstrap-local.sh` writes generated secrets to a new `.env`. It sets
-`DEMO_FIXED_OTP=1` and `DEMO_INSTANCE_INSECURE_AUTH_ACK=1`. Sign-in then accepts
-and displays a fixed code. Migrations seed demo data.
-
-Open `http://localhost:3000` and sign in with `demo@acme.dev` and code `000000`,
-also described under [demo login](/quickstart#demo-login).
-
-The script refuses to run when `.env` already exists, so it cannot overwrite a
-configured install.
+The script writes a new `.env` with generated secrets and turns on demo sign-in.
+It refuses to run if `.env` already exists. Open `http://localhost:3000` and sign
+in with `demo@acme.dev` and code `000000` (see [demo sign-in](/quickstart#demo-login)).
+The rank history is synthetic: connect a SERP provider from **Providers** before
+you run a live rank check.
 
 <Warning>
-Demo mode is insecure by design: anyone who can reach the app can sign in. Keep
-it on a throwaway local install and never expose it on a public address.
+Anyone who can reach a demo instance can sign in. Keep it on your computer and never
+expose it on a public address.
 </Warning>
 
-Seeded rank history is synthetic. Connect a SERP provider from **Integrations**
-before running a live check.
+## Production Compose
 
-### Production Compose
+### Before you begin
 
-Download the immutable assets for one exact release into an empty directory.
-Do not run `bootstrap-local.sh` - it exists to enable demo mode in a repository
-checkout.
+- A server with Docker Compose and Node.js.
+- A public HTTPS origin, such as `https://rank.example.com`, with a reverse proxy
+  that forwards to `127.0.0.1:3000`.
+- An email provider for sign-in codes (see [Email delivery](/self-hosting/email)).
+
+### Install
+
+<Steps>
+  <Step title="Download one release">
+    Download the files for one exact release into an empty directory:
+
+    ```bash
+    mkdir bisibility && cd bisibility
+    VERSION=vX.Y.Z
+    BASE_URL="https://github.com/CorgiCorner/bisibility/releases/download/${VERSION}"
+    for f in compose.yaml compose.worker.yaml compose.temporal.yaml \
+      bisibility.env.example generate-self-host-env.mjs distribution-manifest.json; do
+      curl -fLO "${BASE_URL}/${f}"
+    done
+    ```
+  </Step>
+  <Step title="Generate the environment file">
+    ```bash
+    node generate-self-host-env.mjs --site-url https://rank.example.com
+    chmod 600 .env
+    ```
+
+    The generator creates independent secrets, sets both public origins, and
+    sets `DEPLOYMENT_ENV=production`. It never overwrites an existing `.env`.
+  </Step>
+  <Step title="Review .env">
+    1. Back up `BETTER_AUTH_SECRET` and `BISIBILITY_SECRETS_KEY`
+       ([Application secrets](/self-hosting/security#application-secrets)).
+    2. Confirm `SITE_URL` and `BETTER_AUTH_URL` are the final public origin.
+    3. Set `EMAIL_PROVIDER`, `EMAIL_FROM`, and the provider's credentials.
+    4. Leave the demo variables unset ([Fixed OTP](/self-hosting/security#fixed-otp)).
+    5. Behind a proxy, set the client IP header
+       ([Trusted client IP](/self-hosting/security#trusted-client-ip)).
+
+    Every variable is listed in [Configuration](/self-hosting/configuration).
+  </Step>
+  <Step title="Start the stack">
+    ```bash
+    docker compose --env-file .env -f compose.yaml up -d
+    ```
+
+    For schedules, choose a command with a worker under [Compose topology commands](#compose-topology-commands).
+  </Step>
+  <Step title="Create the instance admin">
+    Open your public origin. An empty instance sends the first visit to `/setup`,
+    where you create the [instance admin](/self-hosting/operations#instance-admin).
+    Then connect a SERP provider from **Providers** and work through the
+    [production checklist](/self-hosting#production-checklist).
+  </Step>
+</Steps>
+
+### Compose topology commands
+
+The files you pass choose the topology:
 
 ```bash
-mkdir bisibility && cd bisibility
-VERSION=vX.Y.Z
-BASE_URL="https://github.com/CorgiCorner/bisibility/releases/download/${VERSION}"
-curl -fLO "${BASE_URL}/compose.yaml"
-curl -fLO "${BASE_URL}/compose.worker.yaml"
-curl -fLO "${BASE_URL}/compose.temporal.yaml"
-curl -fLO "${BASE_URL}/docker-compose.self-host.yml"
-curl -fLO "${BASE_URL}/bisibility.env.example"
-curl -fLO "${BASE_URL}/generate-self-host-env.mjs"
-curl -fLO "${BASE_URL}/distribution-manifest.json"
-node generate-self-host-env.mjs --site-url https://rank.example.com
-chmod 600 .env
+# Core: app, migrations, PostgreSQL and Valkey. Manual rank checks only.
+docker compose -f compose.yaml up -d
+
+# Add the worker, using the Temporal endpoint from .env.
+docker compose -f compose.yaml -f compose.worker.yaml up -d
+
+# Add the worker and the bundled Temporal Server.
+docker compose -f compose.yaml -f compose.worker.yaml -f compose.temporal.yaml up -d
 ```
 
-The generator refuses to overwrite `.env`. It creates independent secrets, sets
-both public origins, and sets `DEPLOYMENT_ENV=production`. Replace
-`https://rank.example.com` with the final origin, then review `.env`:
+Add `--env-file .env` in a production directory. With the bundled Temporal
+server, add `--profile temporal-ui` to open the Temporal UI on
+`127.0.0.1:8233`. An external Temporal namespace must already exist; bisibility
+checks it but never creates or changes it. See
+[Temporal and scheduled checks](/self-hosting/temporal).
 
-1. **Secrets.** Back up `BETTER_AUTH_SECRET` and `BISIBILITY_SECRETS_KEY`; see
-   [Application secrets](/self-hosting/security#application-secrets).
-2. **Public URL.** Confirm `SITE_URL` and `BETTER_AUTH_URL` are the final public
-   origin. The template leaves both blank and Compose fails before starting if
-   the generator has not filled them.
-3. **Deployment stage.** Keep `DEPLOYMENT_ENV=production`; see
-   [Operations](/guides/operations).
-4. **Email.** Set `EMAIL_PROVIDER` and `EMAIL_FROM` so sign-in
-   codes can be delivered. See [Email delivery](/self-hosting/email).
-5. **Demo variables stay unset.** See [Fixed OTP](/self-hosting/security#fixed-otp).
-6. **Client IP.** See [Trusted client IP](/self-hosting/security#trusted-client-ip).
+### How the stack starts
 
-Start the stack:
+The one-shot `db-migrations` service runs `npm run db:migrate` with the app image.
+The app and the worker stay stopped until it exits successfully. If it fails, read
+its logs and follow [Troubleshooting](/self-hosting/troubleshooting).
 
-```bash
-docker compose --env-file .env -f compose.yaml up -d
-```
-
-The empty database redirects the first visit to `/setup`. Create the
-[instance admin](/self-hosting/operations#instance-admin), then connect a SERP
-provider from **Integrations**.
-
-Work through the [production checklist](/self-hosting#production-checklist) before pointing
-real users at the instance.
-
-For scheduled checks with the bundled server, add both scheduling overlays:
-
-```bash
-docker compose --env-file .env \
-  -f compose.yaml -f compose.worker.yaml -f compose.temporal.yaml up -d
-```
-
-The release manifest records SHA-256 hashes for every overlay, the environment
-template, and the generator. Publication verifies those bytes.
-`docker-compose.self-host.yml` remains a one-minor compatibility asset for the
-former `--profile scheduled` command.
+Each release pins its published images. To test a local build from a source
+checkout, use a command above that includes `compose.worker.yaml` and replace
+`up -d` with `-f compose.build.yaml up -d --build`.
 
 ### Verify and troubleshoot startup
 
-Check every service, the one-shot migration result, and the anonymous traffic
-probe before configuring a reverse proxy:
+Check every service, the migration result, and the health probes:
 
 ```bash
 docker compose --env-file .env -f compose.yaml ps --all
@@ -210,108 +139,59 @@ curl -fsS http://127.0.0.1:3000/api/v1/liveness
 curl -fsS http://127.0.0.1:3000/api/v1/readiness
 ```
 
-Add the worker and Temporal overlays to the first two commands when
-scheduled checks are enabled. See [Health endpoint exposure](/self-hosting/security#health-endpoint-exposure)
-for authenticated `/api/v1/health` diagnostics.
+Include the worker and Temporal Compose files in the first two commands if
+you run those services.
+`/api/v1/liveness` tells your platform when to restart the app; `/api/v1/readiness`
+tells it when to send traffic. A Temporal or worker outage can make
+`/api/v1/health` return `503` while `/api/v1/readiness` still returns `200`. See
+[Health endpoint exposure](/self-hosting/security#health-endpoint-exposure) and
+[Troubleshooting](/self-hosting/troubleshooting).
 
-For symptom-first diagnosis of startup failures, readiness, auth redirects,
-worker loops, schedules, client IP, and email delivery, see the canonical
-[Troubleshooting](/self-hosting/troubleshooting) runbook.
+## Use the CLI with this instance
 
-### Use the CLI with this instance
-
-Install the CLI on the workstation where you use bisibility:
+Install the [CLI](/cli) on a workstation with a browser and point it at your
+instance before you sign in:
 
 ```bash
 npm install -g @bisibility/cli
-```
-
-Configure both URLs before browser sign-in. `baseUrl` is the REST API root.
-`cloudUrl` is the app origin for OAuth discovery and consent.
-
-```bash
 bisibility config set baseUrl https://rank.example.com/api/v1
 bisibility config set cloudUrl https://rank.example.com
 bisibility auth login --name "workstation-cli" --scope admin --expires 90
-```
-
-The CLI opens and prints the instance consent URL. Approval returns to a
-temporary workstation loopback listener. The CLI stores the reveal-once
-personal access token.
-
-Verify the instance, identity, and available projects:
-
-```bash
-bisibility auth status
-bisibility projects list
-bisibility projects use example.com
-```
-
-The public origin must match `SITE_URL` and `BETTER_AUTH_URL`. Route
-`/api/auth/*` and `/api/v1/*` through the proxy. Run login on a workstation with
-a browser. On a headless host, provide a project API key or personal access
-token through the environment:
-
-```bash
-export BISIBILITY_BASE_URL=https://rank.example.com/api/v1
-export BISIBILITY_CLOUD_URL=https://rank.example.com
-export BISIBILITY_API_KEY=bsb_key_live_...
 bisibility auth status
 ```
 
-Environment variables take precedence over the CLI config file. See
-[Authentication](/authentication) for choosing between project API keys and personal access tokens.
+`baseUrl` is the REST API root and `cloudUrl` is the app origin. Your proxy must
+route `/api/auth/*` and `/api/v1/*`. On a host without a browser, set
+`BISIBILITY_BASE_URL`, `BISIBILITY_CLOUD_URL`, and `BISIBILITY_API_KEY` (a project
+API key or personal access token) instead. Environment variables take
+precedence over the config file. See [Authentication](/authentication).
 
-### Access services from the host
+## Access services from the host
 
-The default stack publishes only the app on `127.0.0.1:3000`; PostgreSQL and
-Valkey are internal to the Compose network. See
-[Public port exposure](/self-hosting/security#public-port-exposure). Core does
-not start the Temporal or worker overlays; the optional `temporal-ui` profile
-exposes the Web UI at `127.0.0.1:8233`.
-
-For deliberate PostgreSQL or Valkey access from the Docker host, apply the
-opt-in debug override:
+Only the app is published, on `127.0.0.1:3000`; PostgreSQL and Valkey stay inside
+the Compose network (see [Public port exposure](/self-hosting/security#public-port-exposure)).
+To reach them from the host, add the debug override:
 
 ```bash
 docker compose -f compose.yaml -f docker-compose.debug.yml up -d
 ```
 
-The override binds PostgreSQL to `127.0.0.1:5432` and Valkey to
-`127.0.0.1:6379`. Change those loopback ports, or the app port, in `.env` when a
-port is already taken:
+It binds PostgreSQL to `127.0.0.1:5432` and Valkey to `127.0.0.1:6379`. If a port
+is taken, set `APP_HOST_PORT`, `POSTGRES_HOST_PORT`, or `REDIS_HOST_PORT` in `.env`.
+When you change the app port, update `SITE_URL`, `BETTER_AUTH_URL`, and any Google
+redirect URI to match. To run several instances on one host, give each its own
+ports and Compose project name (`docker compose -p bisibility-staging ...`).
+
+## Stop or reset
 
 ```bash
-APP_HOST_PORT=3100
-POSTGRES_HOST_PORT=5433
-REDIS_HOST_PORT=6381
+docker compose down      # stop containers, keep data
+docker compose down -v   # stop and delete all data, including the database
 ```
 
-For permanent mappings, add the same loopback-bound ports to
-`docker-compose.override.yml`.
+`down -v` cannot be undone.
 
-Set a new app port in `SITE_URL` and `BETTER_AUTH_URL`, such as
-`http://localhost:3100`. A mismatch breaks auth callbacks and absolute links;
-Google sign-in and Search Console redirect URIs must use the same port.
+## Next step
 
-Give each local instance unique ports and a Compose project name, such as
-`docker compose -p bisibility-staging up --build`. Project names namespace
-volumes and keep databases separate.
-
-### Stop or reset the stack
-
-```bash
-docker compose down      # stop the containers, keep the data
-docker compose down -v   # stop and delete the volumes, including the database
-```
-
-`down` preserves the PostgreSQL volume, so the next `up` continues with the same
-data and applies only new migrations. `down -v` cannot be undone; use it when
-you want a clean install.
-
-## Examples
-
-Runnable API, SDK, CLI, and MCP examples live in
-[examples/README.md](https://github.com/CorgiCorner/bisibility/blob/main/examples/README.md).
-Deploy webhook examples live in
-[examples/deploy-webhooks](https://github.com/CorgiCorner/bisibility/tree/main/examples/deploy-webhooks).
+Configure [email delivery](/self-hosting/email), then set up
+[backups](/self-hosting/backup-restore).

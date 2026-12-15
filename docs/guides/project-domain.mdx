@@ -1,29 +1,37 @@
 ---
-title: "Project domain and history"
-description: "Understand when to change a project's domain versus creating a new project, and how past and future checks behave."
+title: "Set the project domain"
+description: "Set or change the domain a project tracks, and see what happens to past and future checks."
 ---
 
-A project uses its configured domain (and its subdomains) to identify matching results in rank checks and to anchor competitor comparisons.
+A rank check counts a result as yours when it is on the project domain or one
+of its subdomains. Competitor comparisons are measured against the same domain.
 
-```mermaid
-flowchart LR
-  A["Checks before change<br/>Match old-domain.com<br/>Competitors vs old-domain.com"] --> B["Domain changed to<br/>new-domain.com"]
-  B --> C["Checks after change<br/>Match new-domain.com (+ subdomains)<br/>Competitors vs new-domain.com"]
-```
+## Before you begin
 
-## When to create a new project instead
+Change the domain only while the project has no ranking history, for example to
+fix a typo. To track a different website in a project that already has data,
+create a new project instead, so two sites never mix in one history.
 
-Change the domain only when setting up a project before it has collected ranking history or reports—for example, to fix a typo or move a brand to its new primary domain.
+## Set or change the domain
 
-If the project already has collected data and you want to track a different website, **create a new project** instead. Keeping each website in its own project prevents historical charts, tracked keywords, and competitor comparisons from mixing two unrelated domains.
+1. Open **Settings > General**.
+2. Under **Project details**, select **Change domain**.
+3. Enter the **New domain**, such as `example.com`.
+4. To replace an existing domain, type the current domain to confirm. Leave the
+   confirmation blank when you set the first domain.
+5. Select **Confirm domain change**.
 
-## What stays the same
+## What changes
 
-- **Existing checks and saved reports**: Checks that already ran keep their original matched results and ranks as recorded at the time.
-- **Competitor history**: Historical competitor comparisons stay tied to the domain that was configured when those checks ran—past snapshots are not recalculated retroactively.
+| | Past checks | New checks |
+| - | - | - |
+| Your results | Keep the ranks recorded at the time. | Match the new domain and its subdomains. |
+| Competitor comparisons | Stay tied to the old domain. | Compare against the new domain. |
+| Domain Rating history | Stays with the old domain. | Starts a new history. |
 
-## What changes for future checks
+If your instance uses domain verification, verify the new domain too.
+Verification belongs to one domain.
 
-- **New domain matching**: All checks triggered after you confirm match the new domain and its subdomains as your project's own results.
-- **New competitor comparisons**: Future checks compare configured competitors against the new project domain.
-- **Verification**: Domain ownership verification applies to the active domain, so you will need to verify the new domain if you switch to a different one.
+## Next step
+
+[Manage markets](/guides/manage-markets).

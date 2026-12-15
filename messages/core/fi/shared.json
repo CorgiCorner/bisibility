@@ -2342,6 +2342,21 @@
         "promptSchedules": "Promptitarkistukset viikossa"
       },
       "previewFailed": "Tätä muutosta ei voitu esikatsella. Yritä uudelleen."
+    },
+    "domainContext": {
+      "aria": "Verkkotunnusmoduulit",
+      "domainOverview": "Domain Overview",
+      "backlinks": "Backlinks",
+      "competitors": "Kilpailijat",
+      "quickPickAria": "Nopea verkkotunnusvalitsin",
+      "quickPickLabel": "Pikavalinta:",
+      "yourSite": "Oma sivustosi",
+      "moreCompetitors": "+{count, number} lisää",
+      "lessCompetitors": "Näytä vähemmän",
+      "tracked": "Seurattu",
+      "trackCompetitor": "Seuraa kilpailijaa",
+      "tracking": "Lisätään...",
+      "trackError": "Kilpailijan lisääminen epäonnistui. Päivitä ja yritä uudelleen."
     }
   }
 }

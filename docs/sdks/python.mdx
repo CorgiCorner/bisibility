@@ -9,25 +9,21 @@ description: "Install and authenticate the Python SDK, then list projects."
 pip install bisibility
 ```
 
-The current docs-tested package is `bisibility==0.11.1`. See
-[Versioning and support](/versioning).
+These examples are tested with `bisibility==0.11.1`.
 
 ## Authenticate
 
-Keep the API root and credential in environment variables:
+Set your [project API key or personal access token](/sdks/overview#authenticate)
+and the API root:
 
 ```bash
 export BISIBILITY_API_KEY="your-api-key"
 export BISIBILITY_BASE_URL="https://your-host.example/api/v1"
 ```
 
-The client accepts project API keys and
-[personal access tokens](/api/personal-access-tokens).
-
 ## List projects
 
-This copyable quickstart constructs the client and lists projects. Paste it
-into a fresh file after the install and environment steps above:
+Paste this into a new file and run it:
 
 {/* docs-example:start python-client-usage */}
 {/* Generated from examples/python/list_projects.py. Do not edit. */}
@@ -49,48 +45,40 @@ print("OK python-list-projects")
 ```
 {/* docs-example:end python-client-usage */}
 
-A successful run prints each project id and name, then `OK python-list-projects`.
-
-See [`GET /projects`](/api-reference/projects/list-projects-visible-to-this-api-key)
-for the request and response contract.
-
-The [complete Python example](https://github.com/CorgiCorner/bisibility/blob/main/examples/python/quickstart.py)
-also creates a keyword, runs a rank check, and cleans up.
+It prints each project ID and name, then `OK python-list-projects`. The
+[full Python example](https://github.com/CorgiCorner/bisibility/blob/main/examples/python/quickstart.py)
+also adds a keyword, runs a rank check, and cleans up.
 
 ## Use the async client
 
-`AsyncBisibilityClient` exposes the same API operations with non-blocking HTTP,
-retry delays, and cursor iteration. Use `async with` when the client owns its
-HTTP transport:
+`AsyncBisibilityClient` has the same operations with non-blocking requests:
 
 ```python
+import asyncio
 import os
 
 from bisibility import AsyncBisibilityClient
 
-api_key = os.environ["BISIBILITY_API_KEY"]
-base_url = os.environ["BISIBILITY_BASE_URL"]
 
-async with AsyncBisibilityClient(api_key=api_key, base_url=base_url) as client:
-    projects = await client.list_projects()
-    async for keyword in client.iter_keywords(projects.data[0].id):
-        print(keyword.text)
+async def main():
+    api_key = os.environ["BISIBILITY_API_KEY"]
+    base_url = os.environ["BISIBILITY_BASE_URL"]
+    async with AsyncBisibilityClient(api_key=api_key, base_url=base_url) as client:
+        projects = await client.list_projects()
+        if projects.data:
+            async for keyword in client.iter_keywords(projects.data[0].id):
+                print(keyword.text)
+
+
+asyncio.run(main())
 ```
 
-Call `await client.aclose()` when lifecycle management cannot use a context
-manager.
-
-In `0.11.1`, `run_rank_check_and_wait` is an exception to async parity: it can return a queued
-run before completion. Use `await client.run_rank_check(...)` and explicitly poll rank history
-until the matching run is terminal. See [released-package exceptions](/sdks/behavior#released-package-exceptions).
+Without a context manager, call `await client.aclose()` when you are done.
+The async `run_rank_check_and_wait` method has a
+[known limit](/sdks/behavior#known-limits-in-current-packages).
 
 ## Next steps
 
-The [SDK method reference](/sdks/methods) maps common workflows to Python
-method names.
-
-The [canonical SDK behavior contract](/sdks/behavior) defines retries, timeouts,
-cancellation, errors, headers, cursor iteration, and sync/async parity.
-
-The [Python SDK source](https://github.com/CorgiCorner/bisibility-sdk-python)
-contains the complete client surface and typed models.
+- Find method names in the [SDK method reference](/sdks/methods).
+- Read how retries, timeouts, and errors work in [SDK behavior](/sdks/behavior).
+- Browse every method and model in the [Python SDK source](https://github.com/CorgiCorner/bisibility-sdk-python).

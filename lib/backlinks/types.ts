@@ -12,8 +12,11 @@ import type {
   BacklinkRowMode,
   BacklinkSummary,
   BacklinkTargetScope,
+  ReferringDomainRow,
 } from "@/lib/providers/backlink-types";
 import type { ProviderUsageFailurePhase } from "@/lib/providers/usage";
+
+export const REFERRING_DOMAINS_MAX_OFFSET = 10_000;
 
 export type BacklinksServiceContext = {
   actorId?: string | null;
@@ -44,6 +47,28 @@ export type LoadMoreBacklinkRowsOptions = ActionPaymentInput & {
   targetScope: BacklinkTargetScope;
 };
 
+export type ReferringDomainsPageData = {
+  fetchedAt: string;
+  fetchedCount: number;
+  hasMore?: boolean;
+  nextOffset?: number;
+  rows: ReferringDomainRow[];
+  totalCount: number;
+};
+
+export type LoadReferringDomainsOptions = ActionPaymentInput & {
+  estimateOnly?: boolean;
+  forceRefresh?: boolean;
+  includeSubdomains: boolean;
+  limit?: number;
+  maxCostCents?: number;
+  offset?: number;
+  provider?: string;
+  snapshotRef?: string;
+  target: string;
+  targetScope: BacklinkTargetScope;
+};
+
 export type BacklinksSummary = BacklinkSummary;
 
 export type BacklinksHistoryMonth = BacklinkHistoryResult["rows"][number];
@@ -66,6 +91,7 @@ export type BacklinksSnapshot = {
   includeSubdomains: boolean;
   ok: true;
   provider: string;
+  referringDomains?: ReferringDomainsPageData | null;
   rows: BacklinksRow[];
   summary: BacklinksSummary;
   target: string;
@@ -136,3 +162,16 @@ export function isBacklinksEstimate(
 }
 /** A dry run prices the next page without extending its stored snapshot. */
 export type BacklinksRowsOutcome = BacklinksSnapshot | BacklinksEstimate | ProviderLookupFailure;
+
+export type ReferringDomainsOutcome =
+  | (ReferringDomainsPageData & {
+      cached: boolean;
+      costCents: number;
+      ok: true;
+      payment?: ActionPaymentReceipt;
+      provider: string;
+      target: string;
+      targetScope: BacklinkTargetScope;
+    })
+  | BacklinksEstimate
+  | ProviderLookupFailure;

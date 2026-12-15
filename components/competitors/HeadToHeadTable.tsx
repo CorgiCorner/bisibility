@@ -1,72 +1,129 @@
 "use client";
 
 import { Card } from "@/components/ui/Card";
+import type { DataTableSort } from "@/components/ui/data-table/data-table-types";
 import { SectionTitle } from "@/components/ui/SectionTitle";
+import { TableSortButton } from "@/components/ui/TableSortButton";
 import { tableHeaderBorderClassName } from "@/components/ui/table-header-styles";
-import type { CompetitorMarket } from "@/lib/competitors/types";
+import {
+  buildGapUrlWithFilters,
+  type GapPreset,
+  type GapSortDir,
+  type GapSortKey,
+  headToHeadGridTemplate,
+  parseGapPreset,
+  projectHeadToHeadRows,
+} from "@/lib/competitors/head-to-head-view";
+import type { CompetitorMarket, CompetitorPositionBucket } from "@/lib/competitors/types";
+import { appPath, type ProjectRef } from "@/lib/routing/app-path";
 import { cn } from "@/lib/ui/cn";
+import { ArrowUpRightIcon as ArrowUpRight } from "@phosphor-icons/react/dist/csr/ArrowUpRight";
 import { UploadSimpleIcon as UploadSimple } from "@phosphor-icons/react/dist/csr/UploadSimple";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { HeadToHeadTableRow } from "./HeadToHeadTableRow";
+import { HeadToHeadToolbar } from "./HeadToHeadToolbar";
 
 type HeadToHeadTableProps = {
+  initialOutcome?: string | null;
+  initialQuery?: string | null;
+  initialRival?: string | null;
   market: CompetitorMarket;
-  onExport: () => void;
+  onExport: (rows?: CompetitorMarket["rows"]) => void;
+  onResetPositionFilter?: () => void;
+  positionFilter?: CompetitorPositionBucket;
+  projectRef?: ProjectRef;
 };
 
 const ROW_PAGE_SIZE = 100;
-type CompetitorTranslations = ReturnType<typeof useTranslations<"projectCompetitors.ui">>;
 
-function formatRank(rank: number | null, t: CompetitorTranslations) {
-  return rank ? t("rank", { rank }) : t("notAvailable");
-}
-
-function formatGap(gap: number | null, t: CompetitorTranslations) {
-  if (gap === null) {
-    return t("notAvailable");
-  }
-  return gap > 0 ? t("positiveNumber", { value: gap }) : t("number", { value: gap });
-}
-
-function gapColor(gap: number | null) {
-  if (gap === null) {
-    return "var(--fg-muted)";
-  }
-  if (gap > 0) {
-    return "var(--green)";
-  }
-  if (gap < 0) {
-    return "var(--red)";
-  }
-  return "var(--fg-muted)";
-}
-
-function rankColor(columnIndex: number, gap: number | null) {
-  if (columnIndex !== 0) {
-    return "var(--fg-muted)";
-  }
-  if (gap === null) {
-    return "var(--fg)";
-  }
-  return gap >= 0 ? "var(--green)" : "var(--accent)";
-}
-
-export function HeadToHeadTable({ market, onExport }: Readonly<HeadToHeadTableProps>) {
+export function HeadToHeadTable({
+  initialOutcome,
+  initialQuery,
+  initialRival,
+  market,
+  onExport,
+  onResetPositionFilter,
+  positionFilter = "all",
+  projectRef,
+}: Readonly<HeadToHeadTableProps>) {
   const t = useTranslations("projectCompetitors.ui");
+  const gapT = useTranslations("projectCompetitors.ui.gapToolbar");
+
+  const initialRivalDomain = useMemo(() => {
+    if (!initialRival) return "";
+    const matched = market.columns
+      .slice(1)
+      .find((col) => col.id === initialRival || col.domain === initialRival);
+    return matched?.domain ?? "";
+  }, [initialRival, market.columns]);
+
   const [expanded, setExpanded] = useState(false);
+  const [preset, setPreset] = useState<GapPreset>(() => parseGapPreset(initialOutcome));
+  const [rivalDomain, setRivalDomain] = useState<string>(initialRivalDomain);
+  const [search, setSearch] = useState<string>(initialQuery ?? "");
+  const [sortKey, setSortKey] = useState<GapSortKey>("volume");
+  const [sortDir, setSortDir] = useState<GapSortDir>("desc");
   const [visibleRows, setVisibleRows] = useState(ROW_PAGE_SIZE);
-  const hiddenCount = Math.max(0, market.columns.length - 4);
-  const columns = expanded ? market.columns : market.columns.slice(0, 4);
-  const gridTemplateColumns = `minmax(150px,2fr) repeat(${columns.length}, minmax(88px,1fr)) 72px`;
+
   const hasCompetitors = market.columns.length > 1;
-  const rows = market.rows.slice(0, visibleRows);
-  const hiddenRowCount = market.rows.length - rows.length;
+  const hiddenCount = Math.max(0, market.columns.length - 4);
+  const columns = useMemo(() => {
+    const base = expanded ? market.columns : market.columns.slice(0, 4);
+    if (!rivalDomain || base.some((column) => column.domain === rivalDomain)) return base;
+    const focused = market.columns.find((column) => column.domain === rivalDomain);
+    return focused ? [base[0], focused, ...base.slice(1)] : base;
+  }, [expanded, market.columns, rivalDomain]);
+
+  const projection = useMemo(
+    () =>
+      projectHeadToHeadRows(market.rows, market.columns, {
+        preset,
+        rivalDomain: rivalDomain || null,
+        search,
+        sortDir,
+        sortKey,
+      }),
+    [market.columns, market.rows, preset, rivalDomain, search, sortDir, sortKey],
+  );
+
+  const showBestRivalCol = hasCompetitors && !rivalDomain && hiddenCount > 0;
+  const gridTemplateColumns = headToHeadGridTemplate(columns.length, {
+    showActions: Boolean(projectRef),
+    showBestRivalCol,
+  });
+
+  const rows = projection.rows.slice(0, visibleRows);
+  const hiddenRowCount = projection.rows.length - rows.length;
+  const sorting: DataTableSort = { direction: sortDir, field: sortKey };
+  function syncUrl(next: { outcome: GapPreset; q: string; rival: string }) {
+    if (!projectRef || typeof window === "undefined") return;
+    window.history.replaceState(
+      null,
+      "",
+      buildGapUrlWithFilters(window.location.pathname, window.location.search, next),
+    );
+  }
+
+  function handleSortChange(next: DataTableSort | null) {
+    if (!next) {
+      setSortKey("volume");
+      setSortDir("desc");
+      return;
+    }
+    setSortKey(next.field as GapSortKey);
+    setSortDir(next.direction);
+  }
+
   const emptyCopy =
-    market.dataState === "filter_excludes_all"
+    (preset !== "all" || search.trim() || rivalDomain) && market.rows.length > 0
       ? t("headToHeadFilteredEmpty")
-      : market.dataState === "no_completed_checks"
-        ? t("headToHeadNoChecks")
-        : t("headToHeadEmpty");
+      : market.dataState === "filter_excludes_all"
+        ? t("headToHeadFilteredEmpty")
+        : market.dataState === "no_completed_checks"
+          ? t("headToHeadNoChecks")
+          : t("headToHeadEmpty");
 
   return (
     <Card className="overflow-hidden p-0" size="md">
@@ -100,7 +157,7 @@ export function HeadToHeadTable({ market, onExport }: Readonly<HeadToHeadTablePr
           ) : null}
           <button
             className="inline-flex min-h-8 items-center gap-1.5 rounded-control border border-border-control bg-bg-elev px-3 text-xs font-semibold text-fg-muted outline-none transition-colors hover:border-border-control-hover hover:text-accent-text focus-visible:border-accent focus-visible:text-accent-text"
-            onClick={onExport}
+            onClick={() => onExport(projection.rows)}
             type="button"
           >
             <UploadSimple weight="regular" aria-hidden size={13} />
@@ -113,58 +170,134 @@ export function HeadToHeadTable({ market, onExport }: Readonly<HeadToHeadTablePr
         <div className="bg-bg-sunken px-4.5 py-3 font-sans tabular-nums text-[10.5px] text-fg-muted">
           {t("addCompetitorHeadToHead")}
         </div>
+      ) : market.rows.length > 0 ? (
+        <HeadToHeadToolbar
+          counts={projection.counts}
+          hasCompetitors={hasCompetitors}
+          onPresetChange={(next) => {
+            setPreset(next);
+            setVisibleRows(ROW_PAGE_SIZE);
+            syncUrl({ outcome: next, q: search, rival: rivalDomain });
+          }}
+          onResetPositionFilter={onResetPositionFilter}
+          onRivalChange={(domain) => {
+            setRivalDomain(domain);
+            setVisibleRows(ROW_PAGE_SIZE);
+            syncUrl({ outcome: preset, q: search, rival: domain });
+          }}
+          onSearchChange={(next) => {
+            setSearch(next);
+            setVisibleRows(ROW_PAGE_SIZE);
+            syncUrl({ outcome: preset, q: next, rival: rivalDomain });
+          }}
+          positionFilter={positionFilter}
+          preset={preset}
+          rivalColumns={market.columns.slice(1)}
+          rivalDomain={rivalDomain}
+          search={search}
+        />
       ) : null}
 
       <div className="overflow-x-auto">
-        <div className="min-w-[720px]">
+        <div className="min-w-[780px]">
           <div
             className={cn(
               tableHeaderBorderClassName,
-              "grid gap-x-2.5 bg-bg-sunken px-4.5 py-2.5 font-sans tabular-nums text-[10px] uppercase text-fg-muted",
+              "grid items-center gap-x-2.5 bg-bg-sunken px-4.5 py-2.5 font-sans tabular-nums text-[10px] uppercase text-fg-muted",
             )}
             data-table-header-border="header"
             style={{ gridTemplateColumns }}
           >
-            <span>{t("keyword")}</span>
-            {columns.map((column, index) => (
-              <span className={index === 0 ? "text-accent-text" : undefined} key={column.domain}>
-                {column.label}
-              </span>
-            ))}
-            <span className="text-right">{t("gap")}</span>
-          </div>
-          {rows.map((row, index) => (
-            <div
-              className={`grid items-center gap-x-2.5 border-border px-4.5 py-2.5 ${
-                index === rows.length - 1 ? "" : "border-b"
-              }`}
-              key={row.id}
-              style={{ gridTemplateColumns }}
-            >
-              <span className="truncate text-[13px] font-medium">{row.keyword}</span>
-              {columns.map((column, index) => (
-                <span
-                  className="font-sans tabular-nums text-[13px] font-semibold"
+            <TableSortButton
+              field="keyword"
+              label={t("keyword")}
+              onSortingChange={handleSortChange}
+              sorting={sorting}
+            />
+            <TableSortButton
+              align="end"
+              descendingFirst
+              field="volume"
+              label={gapT("volume")}
+              onSortingChange={handleSortChange}
+              sorting={sorting}
+            />
+            {columns.map((column, index) => {
+              const focused = Boolean(rivalDomain && column.domain === rivalDomain);
+              if (index === 0) {
+                return (
+                  <TableSortButton
+                    field="own"
+                    key={column.domain}
+                    label={column.label}
+                    onSortingChange={handleSortChange}
+                    sorting={sorting}
+                  />
+                );
+              }
+              return projectRef ? (
+                <Link
+                  className={cn(
+                    "inline-flex min-w-0 items-center gap-1 text-inherit hover:text-accent-text hover:underline",
+                    focused && "rounded-control bg-bg-subtle px-1.5 py-0.5 text-fg",
+                  )}
+                  href={`${appPath(projectRef, "domain-overview")}?domain=${encodeURIComponent(column.domain)}`}
                   key={column.domain}
-                  style={{ color: rankColor(index, row.gap) }}
+                  title={t("inspectDomainOverview", { domain: column.domain })}
                 >
-                  {formatRank(row.ranks[column.domain] ?? null, t)}
+                  <span className="truncate">{column.label}</span>
+                  <ArrowUpRight aria-hidden className="shrink-0" size={10} weight="regular" />
+                </Link>
+              ) : (
+                <span
+                  className={cn(
+                    "truncate",
+                    focused && "rounded-control bg-bg-subtle px-1.5 py-0.5 text-fg",
+                  )}
+                  key={column.domain}
+                >
+                  {column.label}
                 </span>
-              ))}
-              <span
-                className="text-right font-sans tabular-nums text-xs font-semibold"
-                style={{ color: gapColor(row.gap) }}
-              >
-                {formatGap(row.gap, t)}
-              </span>
-            </div>
+              );
+            })}
+            {showBestRivalCol ? (
+              <TableSortButton
+                field="bestRival"
+                label={gapT("bestRival")}
+                onSortingChange={handleSortChange}
+                sorting={sorting}
+              />
+            ) : null}
+            <TableSortButton
+              align="end"
+              field="gap"
+              label={t("gap")}
+              onSortingChange={handleSortChange}
+              sorting={sorting}
+            />
+            {projectRef ? <span className="sr-only">{t("actions")}</span> : null}
+          </div>
+
+          {rows.map((row, index) => (
+            <HeadToHeadTableRow
+              columns={columns}
+              gridTemplateColumns={gridTemplateColumns}
+              isLast={index === rows.length - 1}
+              key={row.id}
+              projectRef={projectRef}
+              rivalDomain={rivalDomain}
+              row={row}
+              showBestRivalCol={showBestRivalCol}
+            />
           ))}
-          {market.rows.length === 0 ? (
+          {projection.rows.length === 0 ? (
             <div className="px-4.5 py-5 text-[13px] text-fg-muted">{emptyCopy}</div>
           ) : null}
           {hiddenRowCount > 0 ? (
             <div className="flex items-center justify-between gap-3 px-4.5 py-3 text-xs text-fg-muted">
-              <span>{t("showingKeywords", { count: rows.length, total: market.rows.length })}</span>
+              <span>
+                {t("showingKeywords", { count: rows.length, total: projection.rows.length })}
+              </span>
               <button
                 className="inline-flex min-h-8 items-center rounded-control border border-border-control bg-bg-elev px-3 font-semibold text-fg-muted hover:border-border-control-hover hover:text-accent-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-solid"
                 onClick={() => setVisibleRows((count) => count + ROW_PAGE_SIZE)}

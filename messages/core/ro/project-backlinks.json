@@ -20,7 +20,9 @@
         "subdomainsHelp": "Numără link-urile către blog.acme-store.com și alte subdomenii ca parte a profilului. Nu schimbă prețul.",
         "pricing": "Cum se calculează prețul?",
         "needTarget": "Introdu mai întâi un domeniu - prețul apare aici",
-        "provider": "Sursa de backlink-uri"
+        "provider": "Sursa de backlink-uri",
+        "changeTarget": "Schimbă ținta",
+        "collapseForm": "Ascunde"
       },
       "demo": {
         "title": "Backlinks",
@@ -74,7 +76,7 @@
         "freeFilters": "Sortarea și filtrarea rândurilor preluate sunt gratuite",
         "fetched": "{fetched, plural, one {Preluat #} few {Preluate #} other {Preluate #}} din {total, plural, one {# link} few {# link-uri} other {# de link-uri}}",
         "coverage": "Acoperire",
-        "domainAuthority": "Autoritate domeniu",
+        "domainAuthority": "Domain Rating",
         "spam": "Spam",
         "links": "Link-uri",
         "firstSeen": "Prima apariție",
@@ -97,7 +99,8 @@
         "aggregateWithin": "Vizualizarea {label} pentru rândurile preluate ({fetched, number} din {total, number})",
         "anchor": "Ancoră",
         "referringDomain": "Domeniu de referință",
-        "topPage": "Pagină de top"
+        "topPage": "Pagină de top",
+        "domainRatingAbbr": "DR"
       },
       "filters": {
         "anyTime": "Oricând",
@@ -111,7 +114,7 @@
         "title": "Filtre",
         "linkType": "Tip de link",
         "metrics": "Metrici",
-        "domainAuthority": "Autoritate domeniu",
+        "domainAuthority": "Domain Rating",
         "spamScore": "Scor spam",
         "firstSeen": "Prima apariție",
         "textMatch": "Potrivire text",
@@ -151,7 +154,11 @@
         "removeRecent": "Elimină {target} din țintele recente",
         "historyUnavailable": "Istoricul nu este disponibil pentru acest rezultat. Rezumatul și link-urile rămân disponibile.",
         "source": "Sursă: {provider}",
-        "unknownSource": "Sursă necunoscută"
+        "unknownSource": "Sursă necunoscută",
+        "costDetails": "Detalii cost",
+        "hideSummary": "Ascunde rezumatul",
+        "showSummary": "Afișează rezumatul",
+        "cacheExpiredHint": "Memoria cache salvată a expirat. Verifică prețul estimat de mai sus și rulează o analiză nouă."
       },
       "summary": {
         "per30Days": "/ 30z",
@@ -173,12 +180,13 @@
         "totalsAria": "Totaluri backlink-uri",
         "backlinks": "Backlink-uri",
         "referringDomains": "Domenii de referință",
-        "domainRank": "Rank domeniu",
+        "domainRank": "Domain Rating",
         "targetSpam": "Scor spam al țintei",
         "dofollowLinks": "Link-uri dofollow",
         "referringPages": "Pagini de referință",
         "brokenBacklinks": "Backlink-uri nefuncționale",
-        "brokenPages": "Pagini nefuncționale"
+        "brokenPages": "Pagini nefuncționale",
+        "lossSummaryMonths": "linkuri în {months, plural, one {# lună} few {# luni} other {# de luni}} - cea mai mare pierdere: {loss, number} în {month}"
       },
       "export": {
         "button": "Exportă",
@@ -205,6 +213,27 @@
         "costUnknown": "Costul total este necunoscut.",
         "knownSummaryCost": "Cost cunoscut pentru rezumat: {cost}",
         "previousResult": "Ultimul rezultat reușit. Analiza eșuată nu l-a înlocuit."
+      },
+      "referringDomainsPanel": {
+        "promptDescription": "Showing referring domains grouped from fetched link rows. Load the full referring domains list directly from the index (estimated {count, number} total).",
+        "loadButton": "Load referring domains",
+        "loading": "Loading referring domains...",
+        "loadNext": "Load next 100 domains",
+        "loadingNext": "Loading next 100 domains...",
+        "refresh": "Refresh",
+        "loadFailed": "Referring domains could not be loaded. Try again.",
+        "loadedSummary": "Showing {loaded, number} of {total, number} referring domains",
+        "searchAria": "Filter referring domains",
+        "searchPlaceholder": "Filter domain...",
+        "columns": {
+          "domain": "Referring domain",
+          "rank": "DR",
+          "backlinks": "Backlinks",
+          "dofollow": "Dofollow",
+          "pages": "Ref. pages",
+          "spam": "Spam",
+          "firstSeen": "First seen"
+        }
       }
     }
   }

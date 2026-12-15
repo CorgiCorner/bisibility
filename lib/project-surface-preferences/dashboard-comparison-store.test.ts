@@ -43,7 +43,7 @@ beforeEach(() => {
     project: comparisonProject,
   });
   tx.userProjectSurfacePreference.findUnique.mockResolvedValue(preference());
-  tx.projectDefaults.findUnique.mockResolvedValue({ enabledExperimentalModules: ["competitors"] });
+  tx.projectDefaults.findUnique.mockResolvedValue({ enabledExperimentalModules: [] });
   tx.projectMarket.findFirst.mockResolvedValue({ id: "market" });
   mocks.view.mockResolvedValue({ config: { scope: { locationId: "loc" } } });
 });
@@ -74,13 +74,11 @@ it("clears a remembered reference even when the feature is no longer enabled, wi
   expect(tx.projectDefaults.findUnique).not.toHaveBeenCalled();
   expect(mocks.write.mock.calls[0][4].presentation.competitorSelection).toBeNull();
 });
-it.each(["revoked", "unavailable", "disabled", "unsupported", "removed_market"])(
+it.each(["revoked", "unavailable", "unsupported", "removed_market"])(
   "refuses %s before personal write",
   async (kind) => {
     if (kind === "revoked") mocks.scope.mockRejectedValue(new AuthorizationError("forbidden"));
     if (kind === "unavailable") mocks.view.mockResolvedValue(null);
-    if (kind === "disabled")
-      tx.projectDefaults.findUnique.mockResolvedValue({ enabledExperimentalModules: [] });
     if (kind === "unsupported")
       tx.userProjectSurfacePreference.findUnique.mockResolvedValue({
         ...preference(),

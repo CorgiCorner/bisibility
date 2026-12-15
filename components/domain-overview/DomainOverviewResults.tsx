@@ -1,9 +1,9 @@
 "use client";
 
 import { ActionPaymentPrice } from "@/components/action-payment/ActionPaymentPrice";
-import { PaymentChargeLine } from "@/components/action-payment/PaymentChargeLine";
 import { useDateFormat } from "@/components/dates/DateFormatProvider";
 import type { StoredResultFreshness } from "@/components/demo-research/StoredResultFreshness";
+import { DomainModuleSwitcher } from "@/components/research/DomainModuleSwitcher";
 import type { ActionPaymentReceipt } from "@/lib/action-payment/contract";
 import type { SaveSelectedKeywordsAction } from "@/lib/actions/domain-overview";
 import type { DomainModuleOutcome, DomainOverviewReport } from "@/lib/domain-overview/types";
@@ -26,7 +26,10 @@ import { DomainOverviewPerformanceChart } from "./DomainOverviewPerformanceChart
 import { DomainOverviewNoDataCard, DomainOverviewStatePanel } from "./DomainOverviewStatePanel";
 import { DomainOverviewWhatChanged } from "./DomainOverviewWhatChanged";
 import { saveDomainKeywords } from "./domain-overview-keyword-tracking";
-import { DomainOverviewRefreshPrice } from "./domain-overview-refresh-price";
+import {
+  DomainOverviewChargeDetails,
+  DomainOverviewRefreshPrice,
+} from "./domain-overview-refresh-price";
 
 type DomainOverviewResultsProps = {
   historyPrice?: ReactNode;
@@ -48,6 +51,10 @@ type DomainOverviewResultsProps = {
   onLoadHistory?: () => void;
   onLoadMoreKeywords?: () => void;
   onLoadMorePages?: () => void;
+  addCompetitorAction?: (input: { domain: string; projectId: string }) => Promise<unknown>;
+  canTrackCompetitor?: boolean;
+  competitorDomains?: readonly string[];
+  projectDomain?: string;
   projectRef: string;
   readOnly?: boolean;
   report: Omit<DomainOverviewReport, "cachedUntil" | "historyMode" | "keywords" | "pages"> & {
@@ -81,6 +88,10 @@ export function DomainOverviewResults({
   onRefresh,
   paymentActions,
   paymentInputs,
+  addCompetitorAction,
+  canTrackCompetitor = false,
+  competitorDomains,
+  projectDomain,
   projectRef,
   refreshing = false,
   refreshInput = null,
@@ -109,13 +120,33 @@ export function DomainOverviewResults({
       ? report.pages.data
       : null;
   const showRefresh = !readOnly && Boolean(onRefresh);
+  const priceFor = (kind: "history" | "keywords" | "pages") =>
+    paymentActions?.[kind] && paymentInputs ? (
+      <ActionPaymentPrice action={paymentActions[kind]} input={paymentInputs[kind]} />
+    ) : null;
   function refreshPrice() {
     return showRefresh && paymentActions?.analyze ? (
       <DomainOverviewRefreshPrice action={paymentActions.analyze} input={refreshInput} />
     ) : null;
   }
+  const missingModuleBase = {
+    onRefresh: showRefresh ? onRefresh : undefined,
+    refreshPrice: refreshPrice(),
+    refreshing,
+  };
   return (
-    <div aria-live="polite" className="grid min-w-0 gap-4.5">
+    <div aria-live="polite" className="grid min-w-0 gap-3.5">
+      {projectRef ? (
+        <DomainModuleSwitcher
+          active="domain-overview"
+          addCompetitorAction={addCompetitorAction}
+          canTrackCompetitor={canTrackCompetitor}
+          competitorDomains={competitorDomains}
+          projectDomain={projectDomain}
+          projectRef={projectRef}
+          target={report.target}
+        />
+      ) : null}
       <DomainOverviewContextBar
         countryCode={researchScope?.countryCode}
         dateFormat={dateFormat}
@@ -128,19 +159,13 @@ export function DomainOverviewResults({
         report={report}
         storedFreshness={storedFreshness}
       />
-      {readOnly ? (
-        <PaymentChargeLine original payment={report.originalPayment ?? report.payment} />
-      ) : (
-        <PaymentChargeLine payment={report.payment} />
-      )}
-      {!readOnly &&
-      report.originalPayment &&
-      report.originalPayment.actionId !== report.payment?.actionId ? (
-        <PaymentChargeLine original payment={report.originalPayment} />
-      ) : null}
-      {historyPayment ? <PaymentChargeLine payment={historyPayment} /> : null}
-      {tablePayments?.keywords ? <PaymentChargeLine payment={tablePayments.keywords} /> : null}
-      {tablePayments?.pages ? <PaymentChargeLine payment={tablePayments.pages} /> : null}
+      <DomainOverviewChargeDetails
+        historyPayment={historyPayment}
+        originalPayment={report.originalPayment}
+        payment={report.payment}
+        readOnly={readOnly}
+        tablePayments={tablePayments}
+      />
       {report.state === "no_data" || !metrics ? (
         <>
           <DomainOverviewKpiRow
@@ -176,16 +201,7 @@ export function DomainOverviewResults({
           <div className="grid min-w-0 gap-3 xl:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)]">
             <DomainOverviewPerformanceChart
               estimateCents={null}
-              price={
-                paymentActions?.history && paymentInputs ? (
-                  <ActionPaymentPrice
-                    action={paymentActions.history}
-                    input={paymentInputs.history}
-                  />
-                ) : (
-                  historyPrice
-                )
-              }
+              price={priceFor("history") ?? historyPrice}
               blocked={historyBlocked}
               failed={historyError}
               history={history}
@@ -200,85 +216,78 @@ export function DomainOverviewResults({
             />
           </div>
           <DomainOverviewDistribution metrics={metrics} />
-          {keywords ? (
-            <DomainOverviewKeywordsTable
-              estimateCents={null}
-              price={
-                paymentActions?.keywords && paymentInputs ? (
-                  <ActionPaymentPrice
-                    action={paymentActions.keywords}
-                    input={paymentInputs.keywords}
-                  />
-                ) : undefined
-              }
-              loadMoreBlocked={tableBlocked?.includes("keywords")}
-              fetchedCount={tableFetchedCount.keywords}
-              hasMore={tableHasMore.keywords}
-              key={`${report.target}:${report.scope}:${report.fetchedAt}:keywords`}
-              loadMoreError={tableError === "keywords"}
-              loadingMore={tableLoading === "keywords"}
-              onLoadMore={readOnly ? undefined : onLoadMoreKeywords}
-              onSaveSelected={
-                !readOnly && saveSelectedKeywordsAction && researchScope
-                  ? (rows) =>
-                      saveDomainKeywords(saveSelectedKeywordsAction, {
-                        researchScope,
-                        projectId: projectRef,
-                        report: report as DomainOverviewReport,
-                        rows,
-                      })
-                  : undefined
-              }
-              page={keywords}
-              readOnly={readOnly}
-            />
-          ) : (
-            <DomainOverviewMissingModule
-              blocked={tableBlocked?.includes("keywords")}
-              failed={tableError === "keywords"}
-              kind="keywords"
-              loading={tableLoading === "keywords"}
-              module={report.keywords}
-              onLoad={readOnly ? undefined : onLoadMoreKeywords}
-              onRefresh={showRefresh ? onRefresh : undefined}
-              paymentAction={paymentActions?.keywords}
-              paymentInput={paymentInputs?.keywords}
-              refreshPrice={refreshPrice()}
-              refreshing={refreshing}
-            />
-          )}
-          {pages ? (
-            <DomainOverviewPagesTable
-              estimateCents={null}
-              price={
-                paymentActions?.pages && paymentInputs ? (
-                  <ActionPaymentPrice action={paymentActions.pages} input={paymentInputs.pages} />
-                ) : undefined
-              }
-              loadMoreBlocked={tableBlocked?.includes("pages")}
-              fetchedCount={tableFetchedCount.pages}
-              hasMore={tableHasMore.pages}
-              key={`${report.target}:${report.scope}:${report.fetchedAt}:pages`}
-              loadMoreError={tableError === "pages"}
-              loadingMore={tableLoading === "pages"}
-              onLoadMore={readOnly ? undefined : onLoadMorePages}
-              result={pages}
-            />
-          ) : (
-            <DomainOverviewMissingModule
-              blocked={tableBlocked?.includes("pages")}
-              failed={tableError === "pages"}
-              kind="pages"
-              loading={tableLoading === "pages"}
-              module={report.pages}
-              onLoad={readOnly ? undefined : onLoadMorePages}
-              onRefresh={showRefresh ? onRefresh : undefined}
-              paymentAction={paymentActions?.pages}
-              paymentInput={paymentInputs?.pages}
-              refreshPrice={refreshPrice()}
-              refreshing={refreshing}
-            />
-          )}
+          <div className="min-w-0" id="domain-overview-keywords">
+            {keywords ? (
+              <DomainOverviewKeywordsTable
+                estimateCents={null}
+                price={priceFor("keywords") ?? undefined}
+                loadMoreBlocked={tableBlocked?.includes("keywords")}
+                fetchedCount={tableFetchedCount.keywords}
+                hasMore={tableHasMore.keywords}
+                key={`${report.target}:${report.scope}:${report.fetchedAt}:keywords`}
+                loadMoreError={tableError === "keywords"}
+                loadingMore={tableLoading === "keywords"}
+                onLoadMore={readOnly ? undefined : onLoadMoreKeywords}
+                onSaveSelected={
+                  !readOnly && saveSelectedKeywordsAction && researchScope
+                    ? (rows) =>
+                        saveDomainKeywords(saveSelectedKeywordsAction, {
+                          researchScope,
+                          projectId: projectRef,
+                          report: report as DomainOverviewReport,
+                          rows,
+                        })
+                    : undefined
+                }
+                page={keywords}
+                readOnly={readOnly}
+              />
+            ) : (
+              <DomainOverviewMissingModule
+                {...missingModuleBase}
+                blocked={tableBlocked?.includes("keywords")}
+                failed={tableError === "keywords"}
+                kind="keywords"
+                loading={tableLoading === "keywords"}
+                module={report.keywords}
+                onLoad={readOnly ? undefined : onLoadMoreKeywords}
+                paymentAction={paymentActions?.keywords}
+                paymentInput={paymentInputs?.keywords}
+              />
+            )}
+          </div>
+          <div className="min-w-0" id="domain-overview-pages">
+            {pages ? (
+              <DomainOverviewPagesTable
+                estimateCents={null}
+                price={priceFor("pages") ?? undefined}
+                loadMoreBlocked={tableBlocked?.includes("pages")}
+                fetchedCount={tableFetchedCount.pages}
+                hasMore={tableHasMore.pages}
+                key={`${report.target}:${report.scope}:${report.fetchedAt}:pages`}
+                loadMoreError={tableError === "pages"}
+                loadingMore={tableLoading === "pages"}
+                onLoadMore={readOnly ? undefined : onLoadMorePages}
+                projectDomain={projectDomain}
+                projectRef={projectRef || undefined}
+                result={pages}
+                scope={report.scope}
+                target={report.target}
+              />
+            ) : (
+              <DomainOverviewMissingModule
+                {...missingModuleBase}
+                blocked={tableBlocked?.includes("pages")}
+                failed={tableError === "pages"}
+                kind="pages"
+                loading={tableLoading === "pages"}
+                module={report.pages}
+                onLoad={readOnly ? undefined : onLoadMorePages}
+                paymentAction={paymentActions?.pages}
+                paymentInput={paymentInputs?.pages}
+              />
+            )}
+          </div>
           {!readOnly ? (
             <DomainOverviewBacklinksTeaser projectRef={projectRef} target={report.target} />
           ) : null}

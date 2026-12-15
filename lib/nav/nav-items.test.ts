@@ -11,26 +11,26 @@ import {
 const allExperimentalModules = experimentalModuleKeys;
 
 describe("navItems", () => {
-  it("omits experimental modules until their keys are enabled", () => {
+  it("keeps Competitors always available while limiting new badges to two entries", () => {
     const disabled = navItems("prj_example");
-    const competitorsOnly = navItems("prj_example", undefined, ["competitors"]);
 
     expect(disabled.map((item) => item.label)).not.toContain("Timeline");
-    expect(disabled.map((item) => item.label)).not.toContain("Competitors");
+    expect(disabled.find((item) => item.label === "Competitors")).toMatchObject({
+      group: "seo",
+      href: "/app/prj_example/competitors",
+      scope: "market",
+    });
     expect(disabled.find((item) => item.label === "Model Playground")).toMatchObject({
-      badge: "new",
       href: "/app/prj_example/model-playground",
       keywords: ["prompt playground", "compare models", "llm"],
     });
+    expect(disabled.filter((item) => item.badge === "new").map((item) => item.label)).toEqual([
+      "AI Visibility",
+      "Pages",
+    ]);
     expect(
       navItems("prj_example", undefined, allExperimentalModules).map((item) => item.label),
     ).not.toContain("Timeline");
-    expect(competitorsOnly.find((item) => item.label === "Competitors")).toMatchObject({
-      badge: "experimental",
-      group: "seo",
-      scope: "market",
-    });
-    expect(competitorsOnly.map((item) => item.label)).not.toContain("Timeline");
   });
 
   it("keeps the grouped rail in its settled flat order", () => {
@@ -157,11 +157,11 @@ describe("navItems", () => {
   it("places Annotations in the rail and as a landing preference", () => {
     const annotations = navItems("prj_example").find((item) => item.label === "Annotations");
     expect(annotations).toMatchObject({
-      badge: "new",
       group: "reports",
       href: "/app/prj_example/annotations",
       scope: "own-axis",
     });
+    expect(annotations?.badge).toBeUndefined();
     expect(annotations?.icon.displayName).toBe("NotePencilIcon");
     expect(primaryNavEntries.find((item) => item.segment === "annotations")?.label).toBe(
       "Annotations",
@@ -203,15 +203,12 @@ describe("navItems", () => {
     ).toBe("ChartLineUpIcon");
   });
 
-  it("keeps module maturity labels out of navigation while retaining experimental access", () => {
+  it("keeps module maturity labels out of navigation while limiting new badges", () => {
     const items = navItems("prj_example", undefined, allExperimentalModules);
 
     expect(items.filter((item) => item.badge).map((item) => [item.label, item.badge])).toEqual([
-      ["Competitors", "experimental"],
       ["AI Visibility", "new"],
-      ["Model Playground", "new"],
       ["Pages", "new"],
-      ["Annotations", "new"],
     ]);
     expect(items.find((item) => item.label === "Search Console")?.badge).toBeUndefined();
     expect(items.find((item) => item.label === "Alerts")?.badge).toBeUndefined();

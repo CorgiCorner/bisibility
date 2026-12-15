@@ -124,15 +124,43 @@ describe("BacklinksTable", () => {
     expect(screen.getByText(label)).toBeInTheDocument();
   });
 
-  it("renders the binding positive empty state for broken backlinks", () => {
-    renderTable({ onLoadMore: vi.fn() });
+  it("does not expose an unverified broken-backlinks filter or false 200 claim", () => {
+    renderTable({ initialFilter: "broken", onLoadMore: vi.fn() });
 
-    fireEvent.click(screen.getByRole("button", { name: /^Broken 0$/ }));
-    expect(screen.getByText("No broken backlinks")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^Broken/ })).not.toBeInTheDocument();
+    expect(screen.queryByText("No broken backlinks")).not.toBeInTheDocument();
     expect(
-      screen.getByText(/Every URL that other sites link to currently returns a 200/),
-    ).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /Load 100 more/ })).not.toBeInTheDocument();
+      screen.queryByText(/Every URL that other sites link to currently returns a 200/),
+    ).not.toBeInTheDocument();
+  });
+
+  it("renders interactive Referring domains sorting, child row expansion, and hides slice toggle on aggregate tabs", async () => {
+    const user = userEvent.setup();
+    renderTable();
+
+    expect(screen.getByRole("radio", { name: "One per domain" })).toBeInTheDocument();
+    await user.click(screen.getByRole("tab", { name: "Referring domains" }));
+
+    expect(screen.queryByRole("radio", { name: "One per domain" })).not.toBeInTheDocument();
+    expect(window.location.search).toContain("view=referring_domains");
+
+    const drHeader = screen.getByRole("button", { name: /Sort Domain Rating descending/i });
+    await user.click(drHeader);
+    expect(drHeader).toHaveAttribute("aria-pressed", "true");
+    expect(drHeader).toHaveAccessibleName(/Sort Domain Rating ascending/i);
+    expect(drHeader.closest("[data-sort]")).toHaveAttribute("data-sort", "descending");
+
+    const expandDomainBtn = screen.getByRole("button", { name: /toolindex\.app/i });
+    await user.click(expandDomainBtn);
+    expect(expandDomainBtn).toHaveAttribute("aria-expanded", "true");
+    const showAllBtn = screen.getByRole("button", { name: /Show all/i });
+    expect(showAllBtn).toHaveTextContent("+16 more");
+    await user.click(showAllBtn);
+    expect(screen.getAllByText(/https:\/\/toolindex\.app/i)).toHaveLength(36);
+
+    await user.click(screen.getByRole("tab", { name: "Anchors" }));
+    expect(screen.queryByRole("button", { name: /Show all/i })).not.toBeInTheDocument();
+    window.history.replaceState(null, "", "/");
   });
 
   it("loads and appends 100 more backlink rows", async () => {
@@ -154,5 +182,75 @@ describe("BacklinksTable", () => {
     await waitFor(() => expect(onLoadMore).toHaveBeenCalledOnce());
     expect(await screen.findByText("loaded.example")).toBeInTheDocument();
     expect(screen.getByText("Fetched 200 of 1,685 links")).toBeInTheDocument();
+  });
+
+  it("hides backlink-row filters and exports the filtered referring-domain slice when loaded", async () => {
+    const user = userEvent.setup();
+    const createObjectUrl = vi.fn(() => "blob:mock-rd");
+    const revokeObjectUrl = vi.fn();
+    vi.stubGlobal("URL", {
+      ...URL,
+      createObjectURL: createObjectUrl,
+      revokeObjectURL: revokeObjectUrl,
+    });
+    const clickSpy = vi
+      .spyOn(HTMLAnchorElement.prototype, "click")
+      .mockImplementation(() => undefined);
+
+    try {
+      renderTable({
+        initialView: "referring_domains",
+        referringDomainsProps: {
+          includeSubdomains: true,
+          initialData: {
+            fetchedAt: "2026-07-24T12:00:00.000Z",
+            fetchedCount: 2,
+            hasMore: false,
+            nextOffset: 2,
+            rows: [
+              {
+                backlinks: 14,
+                dofollowBacklinks: 12,
+                domain: "alpha.example",
+                firstSeen: "2026-06-01",
+                lostAt: null,
+                rank: 82,
+                referringPages: 5,
+                spamScore: 3,
+              },
+              {
+                backlinks: 30,
+                dofollowBacklinks: 25,
+                domain: "zeta.example",
+                firstSeen: "2026-05-15",
+                lostAt: null,
+                rank: 64,
+                referringPages: 9,
+                spamScore: 1,
+              },
+            ],
+            totalCount: 2,
+          },
+          projectId: "prj_1",
+          targetScope: "site",
+        },
+      });
+
+      expect(screen.queryByRole("button", { name: /Filters/i })).not.toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: /All 48 domains/ })).not.toBeInTheDocument();
+
+      await user.type(screen.getByRole("searchbox", { name: "Filter referring domains" }), "zeta");
+      await waitFor(() => expect(screen.queryByText("alpha.example")).not.toBeInTheDocument());
+
+      await user.click(screen.getByRole("button", { name: /Export/i }));
+      await user.click(await screen.findByRole("menuitem", { name: /CSV/i }));
+      const blob = (createObjectUrl.mock.calls.at(-1) as unknown[] | undefined)?.[0] as Blob;
+      const csv = await blob.text();
+      expect(csv).toContain("zeta.example");
+      expect(csv).not.toContain("alpha.example");
+    } finally {
+      clickSpy.mockRestore();
+      vi.unstubAllGlobals();
+    }
   });
 });

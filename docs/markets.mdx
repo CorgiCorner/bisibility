@@ -1,46 +1,31 @@
 ---
 title: "Markets and languages"
-description: "Understand the location and language pairs used for rank tracking and research."
+description: "Countries, languages, and location keys you can use for rank tracking and research."
 ---
 
-A market is a location and language pair. A tracked target adds a device, so
-one keyword can have separate desktop and mobile targets for each market.
-Google is the current search engine. To create, pause, or archive markets in
-the app, see [Manage markets](/guides/manage-markets). This page is the
-country and language reference.
+A market is a location and language pair. This page lists every supported
+country and language. To create or pause markets in the app, see
+[Manage markets](/guides/manage-markets).
 
-Position tracking accepts every country and language listed below. The app
-suggests the languages commonly used in a selected country first, and searching the language menu exposes the complete language list. Suggestions are a convenience,
-not a validation limit.
-
-The same location catalog is used in onboarding, market creation, keyword entry,
-and the Locations API. Country and language choices come from the intersection
-of both providers' published support lists. City and region entries are matched
-by their shared Google location ID and retain both providers' targeting handles.
-Ambiguous matches are excluded. The bundled catalog is searched without provider
-credentials or a live provider request; rank checks still require a provider.
+When you pick a country, the app suggests its common languages first.
+Suggestions are a convenience, not a limit: any supported language works with
+any supported country, region, or city.
 
 ## Location key syntax
 
-Canonical location keys accept an optional `@language` qualifier:
+A location key names a country, region, or city, with an optional `@language`
+qualifier:
 
 ```text
 US
 ES/Andalusia/Malaga@en
 ```
 
-The language code comes from the supported-language list below. An unqualified
-key uses the country's default language. Supplying that same default explicitly
-resolves to the same canonical row, so `ES` and `ES@es` both normalize to `ES`.
-
-Pass a qualified `location_key` to create or update a keyword. The keyword
-resource returns `location_key`, `language_code`, and `language_label` so clients
-do not need to reconstruct the market from display text.
+Without a qualifier, the country's default language applies, so `ES` and `ES@es`
+are the same market. The API takes and returns `location_key`, and also returns
+`language_code` and `language_label`.
 
 ## Supported countries
-
-These countries can be used for position tracking. The default language is used
-when a location key has no `@language` qualifier.
 
 {/* supported-market-catalog:start */}
 | Country | ISO code | Default language |
@@ -258,9 +243,6 @@ when a location key has no `@language` qualifier.
 
 ## Supported languages
 
-These language codes can qualify any supported country, region, or city key for
-position tracking.
-
 {/* supported-language-catalog:start */}
 Luo (`ach`) · Afrikaans (`af`) · Akan (`ak`) · Amharic (`am`)
 
@@ -329,18 +311,15 @@ Zulu (`zu`)
 
 ## Research capability
 
-Rank checks and Research do not have the same availability boundary. Position
-tracking accepts every supported country-language pair above. Research runs on a
-country and a language. When a market uses a city or region, Research uses its
-country and keeps its language. The picker on Research screens offers countries
-only.
+Research uses a country and a language. For a city or region, research
+uses the corresponding country. If the research data provider does not cover a
+country-language pair, bisibility does not substitute another country's data:
+rank tracking still works, and the app shows Research metrics as `n/a`.
 
-If Labs does not support that country-language pair, bisibility does not
-substitute another country's data. The app keeps position tracking available and
-shows Research metrics as `n/a`.
+Keyword metrics are all-or-nothing. For an unsupported pair, volume, trend, CPC,
+competition, difficulty, and intent are all unavailable, and the API returns
+`unsupported_location`.
 
-Keyword metrics come from the provider's `keyword_overview` package. Capability
-is all-or-nothing for that request: an unsupported pair makes the entire metrics
-bundle unavailable, including volume, trend, CPC, competition, difficulty, and
-intent. The API reports `unsupported_location` instead of returning mixed or
-substituted metrics.
+## Next step
+
+[Add your first keywords](/guides/choose-first-keywords).

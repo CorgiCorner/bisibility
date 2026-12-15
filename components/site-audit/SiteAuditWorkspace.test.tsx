@@ -390,5 +390,181 @@ describe("site audit workspace", () => {
       await waitFor(() => expect(button).not.toHaveAttribute("aria-disabled"));
       expect(button).toHaveFocus();
     });
+
+    it("filters issues by severity/search and links audited URLs to Pages Registry", async () => {
+      wrap("en", { initial: auditFixture });
+      fireEvent.click(screen.getByRole("button", { name: "Errors (0)" }));
+      expect(screen.getByText("No issues match the current filter.")).toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole("button", { name: "Warnings (2)" }));
+      expect(screen.getByText("Missing meta descriptions")).toBeInTheDocument();
+      expect(screen.getByText("Unexpected H1 count")).toBeInTheDocument();
+
+      const searchInput = screen.getByRole("searchbox", { name: "Filter issues or URLs…" });
+      fireEvent.change(searchInput, { target: { value: "pricing" } });
+      expect(screen.getByText("Missing meta descriptions")).toBeInTheDocument();
+
+      fireEvent.click(screen.getAllByRole("button", { name: /Affected URLs/ })[0]);
+      const pagesLink = await screen.findByRole("link", { name: "Open in Pages" });
+      expect(pagesLink).toHaveAttribute("href", "/app/prj_demo/pages?q=%2Fpricing");
+      fireEvent.click(screen.getByRole("button", { name: "Close drawer" }));
+
+      openPages("en");
+      const pageSearch = screen.getByRole("searchbox", { name: "Filter URLs…" });
+      fireEvent.change(pageSearch, { target: { value: "pricing" } });
+      expect(screen.getAllByRole("button", { name: "Page details" })).toHaveLength(1);
+    });
+
+    it("shows the crawl page limit, clamps scheduled limit when active, and links to projects", () => {
+      wrap("en", {
+        initial: auditFixture,
+        maxPages: 15,
+        schedule: { cadence: "weekly", maxPages: 250 },
+      });
+      expect(screen.getByText("Limit: 10 pages")).toBeInTheDocument();
+      const scheduleLink = screen.getByRole("link", {
+        name: "Schedule: Weekly · Limit: 15 pages",
+      });
+      expect(scheduleLink).toHaveAttribute("href", "/app/projects");
+    });
+
+    it("omits scheduled limit when cadence is off", () => {
+      wrap("en", {
+        initial: auditFixture,
+        maxPages: 15,
+        schedule: { cadence: "off", maxPages: 250 },
+      });
+      expect(screen.getByText("Limit: 10 pages")).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: "Schedule: Off" })).toHaveAttribute(
+        "href",
+        "/app/projects",
+      );
+    });
+
+    it("forwards server-side urlQuery and onlyWithIssues filters to pagesAction", async () => {
+      const pagesAction = vi.fn(async () => ({
+        affectedPagesCount: 19,
+        pages: auditFixture.result.pages,
+        next: null,
+      }));
+      const withRun = {
+        ...auditFixture,
+        run: {
+          budgetPages: 15,
+          completedAt: auditFixture.result.completedAt,
+          pagesCrawled: 42,
+          requests: 42,
+          startedAt: auditFixture.result.startedAt,
+          state: "completed",
+          stopReason: "finished",
+        },
+      };
+      wrap("en", { initial: withRun, pagesAction });
+      openPages("en");
+      await waitFor(() =>
+        expect(pagesAction).toHaveBeenCalledWith({
+          after: 0,
+          projectId: "prj_demo",
+          reportId: auditFixture.id,
+        }),
+      );
+      expect(await screen.findByRole("button", { name: "All URLs (42)" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Only with issues (19)" })).toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole("button", { name: "Only with issues (19)" }));
+      await waitFor(() =>
+        expect(pagesAction).toHaveBeenCalledWith({
+          after: 0,
+          onlyWithIssues: true,
+          projectId: "prj_demo",
+          reportId: auditFixture.id,
+        }),
+      );
+
+      fireEvent.change(screen.getByRole("searchbox", { name: "Filter URLs…" }), {
+        target: { value: "pricing" },
+      });
+      await waitFor(() =>
+        expect(pagesAction).toHaveBeenCalledWith({
+          after: 0,
+          onlyWithIssues: true,
+          projectId: "prj_demo",
+          reportId: auditFixture.id,
+          urlQuery: "pricing",
+        }),
+      );
+    });
+
+    it("aligns All URLs and Only with issues counters to the active urlQuery scope", async () => {
+      const pagesAction = vi.fn(async (input: { urlQuery?: string }) =>
+        input.urlQuery === "pricing"
+          ? {
+              affectedPagesCount: 2,
+              matchingPagesCount: 5,
+              pages: auditFixture.result.pages,
+              next: null,
+            }
+          : {
+              affectedPagesCount: 19,
+              matchingPagesCount: 42,
+              pages: auditFixture.result.pages,
+              next: null,
+            },
+      );
+      const withRun = {
+        ...auditFixture,
+        run: {
+          budgetPages: 15,
+          completedAt: auditFixture.result.completedAt,
+          pagesCrawled: 42,
+          requests: 42,
+          startedAt: auditFixture.result.startedAt,
+          state: "completed",
+          stopReason: "finished",
+        },
+      };
+      wrap("en", { initial: withRun, pagesAction });
+      openPages("en");
+      expect(await screen.findByRole("button", { name: "All URLs (42)" })).toBeInTheDocument();
+
+      fireEvent.change(screen.getByRole("searchbox", { name: "Filter URLs…" }), {
+        target: { value: "pricing" },
+      });
+      expect(await screen.findByRole("button", { name: "All URLs (5)" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Only with issues (2)" })).toBeInTheDocument();
+    });
+
+    it("scopes All URLs and Only with issues counters to urlQuery for reports without a run", async () => {
+      const reportWithoutRun = {
+        ...auditFixture,
+        result: {
+          ...auditFixture.result,
+          summary: {
+            ...auditFixture.result.summary,
+            pages: 1000,
+          },
+        },
+        run: undefined,
+      };
+      wrap("en", { initial: reportWithoutRun });
+      openPages("en");
+
+      expect(screen.getByRole("button", { name: "All URLs (1,000)" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Only with issues (1)" })).toBeInTheDocument();
+
+      fireEvent.change(screen.getByRole("searchbox", { name: "Filter URLs…" }), {
+        target: { value: "pricing" },
+      });
+
+      expect(await screen.findByRole("button", { name: "All URLs (1)" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Only with issues (1)" })).toBeInTheDocument();
+
+      fireEvent.change(screen.getByRole("searchbox", { name: "Filter URLs…" }), {
+        target: { value: "missing-url" },
+      });
+
+      expect(await screen.findByRole("button", { name: "All URLs (0)" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Only with issues (0)" })).toBeInTheDocument();
+    });
   });
 });

@@ -5,9 +5,16 @@ import { openEnum, sdkName } from "./openapi-sdk-schema";
 export const competitorSchemas = {
   Competitor: {
     properties: {
+      aliases: { type: "array", items: { type: "string" } },
       domain: { type: "string" },
+      excluded_names: { type: "array", items: { type: "string" } },
       id: publicIdSchema("cmp"),
       label: { type: ["string", "null"] },
+      source: {
+        type: "string",
+        enum: ["manual", "suggested"],
+        ...openEnum("CompetitorSource"),
+      },
     },
     required: ["id", "domain"],
     type: "object",

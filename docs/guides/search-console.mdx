@@ -1,63 +1,53 @@
 ---
 title: "Search Console"
-description: "Connect Google Search Console, import history, watch sync progress, and know when to reconnect."
+description: "Connect Google Search Console, import 16 months of history, and keep it in sync."
 ---
 
-Search Console adds clicks, impressions, index status, and sitemap context. It
-never sets SERP rank positions. The page is project-level.
+**Search Console** adds clicks, impressions, CTR, and index status to your project. It never
+sets rank positions; those come from rank checks.
 
-Hosted users connect from **Search Console** in the app. Self-hosted instances
-also need a Google OAuth client configured by an administrator; see
-[Google OAuth and traffic sync](/self-hosting/google-oauth).
+## Before you begin
+
+- You need the Admin or Owner role and a Google account with access to the Search Console
+  property.
+- If you self-host, your instance administrator must first set up
+  [Google OAuth](/self-hosting/google-oauth) and traffic sync.
 
 ## Connect and choose a property
 
 1. Open **Search Console**.
-2. Select **Connect Search Console**. Google shows one read-only consent
-   screen, then returns you to this page (not to Integrations).
-3. Under **Pick the property to read**, choose the **Search Console
-   property**. Choosing it starts the history import.
+2. Select **Connect Search Console** and approve the read-only Google consent screen.
+   Google returns you to the same page.
+3. Under **Pick the property to read**, choose the property. This starts the history import.
 
-The property picker stays on the page after connect. Switching property keeps
-prior history stored. Use **Open in Search Console** when you need the Google
-UI.
-
-If the page shows **Reconnect required**, select **Reconnect Search Console**.
-Nothing already imported is affected; reconnecting resumes the import where it
-stopped.
+Switching to another property later keeps the history already stored. Use
+**Open in Search Console** to jump to the same view in Google.
 
 ## What is imported
 
-Google only keeps 16 months of Search Analytics history. The first connect
-copies that window: the first finalized day opens first, the 7-day view
-follows, and older months keep loading in the background. When the backfill
-finishes, the status is **16 months imported, growing daily**.
+Google keeps 16 months of Search Analytics history, and the first connection copies it.
+Recent days load first and older months continue in the background. Imported days stay in
+your project after Google drops them. To change how far back the import goes or pause it,
+open **Settings > Data sources** and use **Search data sync**.
 
-**Sync now** fetches anything Google has finalized since the last run. It is
-not another full 16-month pull. The button stays disabled during backfill,
-cooldown, pause, or when no property is connected. **Refresh** reloads stored
-rows and does not call Google.
+- **Sync now** fetches days Google has finalized since the last sync. It is disabled while
+  the first import runs.
+- **Refresh** reloads stored data without calling Google.
+- **Export CSV** downloads the stored query rows for the selected **Comparison window**.
 
-Export CSV downloads the stored query rows for the selected **Comparison
-window**.
+Google finalizes data about three days late, so the newest days appear after that delay.
 
-These numbers describe different stored sets:
+## Verify
 
-| Data | Source | How it refreshes | How long it is kept |
-| - | - | - | - |
-| Daily Search Console history | Search Analytics | 16 months imported on first connect, then daily incremental sync | Kept in the workspace as imported history |
-| Rolling traffic windows | The same Search Console sync | 28-day and 7-day aggregates, with a three-day lag for finalized days | Recomputed on each sync |
+Query and page tables fill in as days arrive. Wait for **Completed** even if
+**Importing** already shows all planned days.
 
-Scheduled sync on a self-hosted instance needs the Temporal worker. That setup
-is on [Google OAuth and traffic sync](/self-hosting/google-oauth), not on this
-page.
+## Troubleshoot
 
-## Watch progress and reconnect
+If the page shows **Reconnect required**, Google stopped accepting the stored authorization
+and new imports pause. Select **Reconnect Search Console**. Data already imported stays,
+and the import resumes where it stopped.
 
-Open **Search Console** to read freshness and coverage. Broken Google
-authorization changes the connection to **Reconnect required** and stops new
-imports until you reconnect. If a long stall needs a connection change, manage
-it from Integrations after the Search Console page says so.
+## Next step
 
-Quota and worker details for instance administrators stay on
-[Google OAuth and traffic sync](/self-hosting/google-oauth).
+Add GA4 or Plausible next to Search Console in [Traffic analytics](/guides/analytics).

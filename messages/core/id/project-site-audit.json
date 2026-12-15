@@ -193,6 +193,20 @@
         "non_html": "Periksa tipe konten respons jika URL ini seharusnya menampilkan halaman web.",
         "robots_disallowed": "Tinjau aturan robots.txt jika kamu ingin crawler bisa mengakses URL ini.",
         "other": "Tinjau hasil pengamatan yang tercatat untuk URL ini."
+      },
+      "openInPages": "Open in Pages",
+      "searchPlaceholder": "Filter issues or URLs…",
+      "urlSearchPlaceholder": "Filter URLs…",
+      "noMatchingIssues": "No issues match the current filter.",
+      "noMatchingUrls": "No URLs match this search.",
+      "onlyWithIssues": "Only with issues ({count, number})",
+      "allPages": "All URLs ({count, number})",
+      "severityFilter": {
+        "ariaLabel": "Filter issues by severity",
+        "all": "All ({count, number})",
+        "error": "Errors ({count, number})",
+        "warning": "Warnings ({count, number})",
+        "info": "Info ({count, number})"
       }
     },
     "allowance": {
@@ -236,7 +250,18 @@
       "healthScore": "Health Score",
       "crawledPages": "Crawled pages",
       "errors": "Errors",
-      "warnings": "Warnings"
+      "warnings": "Warnings",
+      "partial": "Sebagian"
+    },
+    "config": {
+      "pageLimit": "{count, plural, other {Batas: # halaman}}",
+      "schedule": "Jadwal: {cadence}",
+      "cadences": {
+        "off": "Off",
+        "daily": "Daily",
+        "weekly": "Weekly",
+        "monthly": "Monthly"
+      }
     }
   }
 }

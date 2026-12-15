@@ -573,7 +573,13 @@
         "impressions": "Impressions (28d)",
         "ctr": "CTR",
         "avgPosition": "Avg. position",
-        "noData": "No data"
+        "noData": "No data",
+        "partialAudit": "gedeeltelijke audit",
+        "checkedOfTotal": "van {total, number} gevolgd ({checked, number} gerankt)",
+        "filtered": "Filtered",
+        "filterImproved": "Filter improved keywords ({count, number})",
+        "filterDeclined": "Filter declined keywords ({count, number})",
+        "partialBadge": "Gedeeltelijk"
       },
       "frozenPrompt": "Dit project is bevroren. <verify>Verifieer het eigendom van je website</verify> om het te activeren.",
       "quickCheck": {

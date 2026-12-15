@@ -20,7 +20,9 @@
         "subdomainsHelp": "Menghitung link ke blog.acme-store.com dan subdomain lain sebagai bagian dari profil. Tidak mengubah harga.",
         "pricing": "Bagaimana harganya dihitung?",
         "needTarget": "Masukkan domain dulu - harganya muncul di sini",
-        "provider": "Sumber backlink"
+        "provider": "Sumber backlink",
+        "changeTarget": "Ubah target",
+        "collapseForm": "Sembunyikan"
       },
       "demo": {
         "title": "Backlinks",
@@ -74,7 +76,7 @@
         "freeFilters": "Mengurutkan dan memfilter baris yang sudah diambil tidak dikenai biaya",
         "fetched": "Diambil {fetched, plural, other {#}} dari {total, plural, other {# tautan}}",
         "coverage": "Cakupan",
-        "domainAuthority": "Domain authority",
+        "domainAuthority": "Domain Rating",
         "spam": "Spam",
         "links": "Tautan",
         "firstSeen": "Pertama terlihat",
@@ -97,7 +99,8 @@
         "aggregateWithin": "Tampilan {label} dalam baris yang sudah diambil ({fetched, number} dari {total, number})",
         "anchor": "Anchor",
         "referringDomain": "Referring domain",
-        "topPage": "Halaman teratas"
+        "topPage": "Halaman teratas",
+        "domainRatingAbbr": "DR"
       },
       "filters": {
         "anyTime": "Kapan saja",
@@ -111,7 +114,7 @@
         "title": "Filter",
         "linkType": "Tipe tautan",
         "metrics": "Metrik",
-        "domainAuthority": "Domain authority",
+        "domainAuthority": "Domain Rating",
         "spamScore": "Spam score",
         "firstSeen": "Pertama terlihat",
         "textMatch": "Pencocokan teks",
@@ -151,7 +154,11 @@
         "removeRecent": "Hapus {target} dari target terbaru",
         "historyUnavailable": "Riwayat tidak tersedia untuk hasil ini. Ringkasan dan link tetap tersedia.",
         "source": "Sumber: {provider}",
-        "unknownSource": "Sumber tidak diketahui"
+        "unknownSource": "Sumber tidak diketahui",
+        "costDetails": "Rincian biaya",
+        "hideSummary": "Sembunyikan ringkasan",
+        "showSummary": "Tampilkan ringkasan",
+        "cacheExpiredHint": "Cache tersimpan kedaluwarsa. Tinjau estimasi harga di atas lalu jalankan analisis baru."
       },
       "summary": {
         "per30Days": "/ 30 hr",
@@ -173,12 +180,13 @@
         "totalsAria": "Total backlink",
         "backlinks": "Backlink",
         "referringDomains": "Referring domain",
-        "domainRank": "Domain rank",
+        "domainRank": "Domain Rating",
         "targetSpam": "Spam score target",
         "dofollowLinks": "Link dofollow",
         "referringPages": "Referring page",
         "brokenBacklinks": "Backlink rusak",
-        "brokenPages": "Halaman rusak"
+        "brokenPages": "Halaman rusak",
+        "lossSummaryMonths": "tautan dalam {months, plural, other {# bulan}} - kehilangan terbesar: {loss, number} pada {month}"
       },
       "export": {
         "button": "Ekspor",
@@ -205,6 +213,27 @@
         "costUnknown": "Total biaya tidak diketahui.",
         "knownSummaryCost": "Biaya ringkasan yang diketahui: {cost}",
         "previousResult": "Hasil sukses sebelumnya. Analisis yang gagal tidak menggantikannya."
+      },
+      "referringDomainsPanel": {
+        "promptDescription": "Showing referring domains grouped from fetched link rows. Load the full referring domains list directly from the index (estimated {count, number} total).",
+        "loadButton": "Load referring domains",
+        "loading": "Loading referring domains...",
+        "loadNext": "Load next 100 domains",
+        "loadingNext": "Loading next 100 domains...",
+        "refresh": "Refresh",
+        "loadFailed": "Referring domains could not be loaded. Try again.",
+        "loadedSummary": "Showing {loaded, number} of {total, number} referring domains",
+        "searchAria": "Filter referring domains",
+        "searchPlaceholder": "Filter domain...",
+        "columns": {
+          "domain": "Referring domain",
+          "rank": "DR",
+          "backlinks": "Backlinks",
+          "dofollow": "Dofollow",
+          "pages": "Ref. pages",
+          "spam": "Spam",
+          "firstSeen": "First seen"
+        }
       }
     }
   }

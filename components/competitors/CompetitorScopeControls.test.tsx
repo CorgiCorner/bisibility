@@ -264,4 +264,31 @@ describe("competitorRegistryOptions", () => {
       tooltip: "Track desktop keywords in this market before using it for SOV.",
     });
   });
+
+  it("preserves explicit empty view= and gap filters across scope changes", async () => {
+    const user = userEvent.setup();
+    window.history.replaceState(
+      null,
+      "",
+      "/app/prj_1/competitors?tab=gap&view=&outcome=losing&q=crm&rival=rival.io",
+    );
+    render(
+      <CompetitorScopeControls
+        markets={mappingMarkets}
+        projectMarkets={mappingProjectMarkets}
+        projectRef="prj_1"
+        scope={{ device: "desktop", engine: "google", locationId: "loc_es_es" }}
+        tab="gap"
+        viewId=""
+      />,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Competitor market" }));
+    await user.click(screen.getByRole("menuitem", { name: /Belgium \/ Dutch/ }));
+
+    expect(routerMock.push).toHaveBeenCalledWith(
+      "/app/prj_1/competitors?device=desktop&engine=google&location=loc_be_nl&view=&tab=gap&rival=rival.io&outcome=losing&q=crm",
+    );
+    window.history.replaceState(null, "", "/");
+  });
 });

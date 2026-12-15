@@ -17,12 +17,16 @@ import type {
   BacklinkRowsResult,
   BacklinkSummaryResult,
   BacklinkTargetInput,
+  ReferringDomainsInput,
+  ReferringDomainsResult,
 } from "./backlink-types";
 import type {
   DomainOverviewInput,
   DomainOverviewResult,
   HistoricalOverviewResult,
   HistoricalRankOverviewInput,
+  OrganicCompetitorsInput,
+  OrganicCompetitorsResult,
   RelevantPagesInput,
   RelevantPagesResult,
 } from "./domain-overview-types";
@@ -38,6 +42,9 @@ export type {
   BacklinkSummaryResult,
   BacklinkTargetInput,
   BacklinkTargetScope,
+  ReferringDomainRow,
+  ReferringDomainsInput,
+  ReferringDomainsResult,
 } from "./backlink-types";
 
 import type { ProviderUsageObserver } from "./usage";
@@ -56,6 +63,9 @@ export type {
   HistoricalOverviewResult,
   HistoricalOverviewRow,
   HistoricalRankOverviewInput,
+  OrganicCompetitorRow,
+  OrganicCompetitorsInput,
+  OrganicCompetitorsResult,
   RelevantPageRow,
   RelevantPagesInput,
   RelevantPagesResult,
@@ -242,6 +252,10 @@ export type SerpProvider = {
       offset: number;
     },
   ): Promise<BacklinkRowsResult>;
+  fetchReferringDomains?(
+    credentials: ProviderCredentials,
+    input: ReferringDomainsInput,
+  ): Promise<ReferringDomainsResult>;
   fetchDomainRankOverview?(
     credentials: ProviderCredentials,
     input: DomainOverviewInput,
@@ -254,6 +268,10 @@ export type SerpProvider = {
     credentials: ProviderCredentials,
     input: RelevantPagesInput,
   ): Promise<RelevantPagesResult>;
+  fetchOrganicCompetitors?(
+    credentials: ProviderCredentials,
+    input: OrganicCompetitorsInput,
+  ): Promise<OrganicCompetitorsResult>;
 };
 
 export type AnalyticsProvider = {

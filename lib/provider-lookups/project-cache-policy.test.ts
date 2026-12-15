@@ -80,3 +80,18 @@ it("applies current project policy to shared keyword research evidence", () => {
     projectCacheEntryCurrent(key, { result: { fetchedAt: "2026-10-23T20:00:00Z" } }, now),
   ).toBe(false);
 });
+
+it("recognizes comp:v1 discovery cache keys under project policy", () => {
+  const key = "comp:v1:projectA:dataforseo:acme.com:2616:pl:25";
+  const now = Date.parse("2026-10-24T12:00:00Z");
+  expect(
+    withProjectCachePolicy(3600, () =>
+      projectCacheEntryCurrent(key, { fetchedAt: "2026-10-24T10:00:00Z" }, now),
+    ),
+  ).toBe(false);
+  expect(
+    withProjectCachePolicy(43200, () =>
+      projectCacheEntryCurrent(key, { fetchedAt: "2026-10-24T10:00:00Z" }, now),
+    ),
+  ).toBe(true);
+});

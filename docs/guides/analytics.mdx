@@ -1,48 +1,61 @@
 ---
 title: "Traffic analytics"
-description: "Read Search Console, GA4, and Plausible traffic next to rank data."
+description: "Read GA4 or Plausible sessions and conversions next to your rankings."
 ---
 
-Analytics sources add clicks, impressions, sessions, key events, and page
-context. They never determine SERP rank positions.
+Analytics sources add sessions, engagement, and conversions per landing page. They never
+change rank positions.
 
-Connect accounts from [Integrations](/integrations). Search Console setup and
-retention are on [Search Console](/guides/search-console). Self-hosted OAuth,
-worker, and `TRAFFIC_SYNC_ENABLED` belong on
-[Google OAuth and traffic sync](/self-hosting/google-oauth).
+## Before you begin
 
-## Read traffic next to ranks
+- Connecting a source needs the Admin or Owner role.
+- Connect [Search Console](/guides/search-console) first if you use it. bisibility
+  matches GA4 data to Search Console data by landing page.
+- On a self-hosted instance, scheduled syncs need the worker. For GA4, also
+  set up [Google OAuth](/self-hosting/google-oauth) and traffic sync.
 
-After a source is connected, open the analytics views for the project. Use the
-comparison window to read query and page traffic beside completed rank checks.
-**Sync now** starts the same audited project synchronization as the app API.
+## Connect GA4
 
-Analytics requests use a rolling 28-day window: query-level data ends three
-days before the run and page-level data ends one day before it to accommodate
-provider lag.
+1. Open **Providers** and choose **Google Analytics 4**.
+2. Approve the read-only Google consent screen.
+3. Choose a property from the list, or enter the digits-only Property ID. In Google
+   Analytics, find it under **Admin > Property settings > Property details**.
+   Do not use a `G-` Measurement ID or a `UA-` tracking ID.
 
-## Google Analytics 4
+## Connect Plausible
 
-1. Open **Integrations** and choose GA4.
-2. Complete Google consent and select a property before connecting.
-3. Confirm the digits-only **Property ID** from GA4 **Admin → Property
-   details**. Do not paste a `G-` Measurement ID or a legacy `UA-` ID.
+Open **Providers**, choose **Plausible**, and enter the site domain and a Stats API key.
+Enter the base URL only for a self-hosted Plausible instance. Leave it blank for
+Plausible's hosted service.
 
-If a traffic sync fails with `config_invalid`, manage the connection and
-re-select the property.
+## Read traffic and conversions
 
-## Plausible
+Sessions and conversions appear in **Search Console**, **Pages**, and the **Dashboard**.
+Search Console counts clicks and GA4 counts sessions, so the two never match exactly.
 
-Connect the site domain, Stats API token, and optional self-hosted Plausible
-base URL. The default base is `https://plausible.io`. Leave the base blank for
-Plausible Cloud.
+Traffic uses a rolling 28-day window. Query data ends three days before each sync and page
+data ends one day before it, because Google finalizes data late.
 
-## Snapshots and automation
+## Set up conversions
 
-The same surfaces are available through the REST API. Use the stored
-traffic-snapshot endpoint for page history, the live query statistics endpoint
-for a bounded provider lookup, and the sync endpoint to start the same audited
-project synchronization as the app. Live reads and sync use the project's own
-connected analytics accounts.
+Open **Settings > Conversions** to choose which goals count.
 
-Connection fields are documented in [Integrations](/integrations).
+- **Primary source**: pick the analytics source that charts show by default. Changing it
+  keeps every source's data and adds a note to the charts.
+- **Conversions**: rename a goal for this project, turn it off, or mark it as counting
+  revenue.
+- **All sources side by side**: compare the last 28 days per source.
+
+## Verify
+
+After the first sync, the source shows **Connected** on **Pages**, and
+**Settings > Conversions** lists its goals with a count for the last 28 days.
+
+## Troubleshoot
+
+If a sync fails with `config_invalid`, open the connection in **Providers** and choose the
+property again.
+
+## Next step
+
+Compare page groups before and after a change on [Pages](/guides/pages).

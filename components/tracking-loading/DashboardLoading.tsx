@@ -1,4 +1,5 @@
 import { PageContent } from "@/components/shell/PageContent";
+import { LoadingStatus } from "@/components/ui/LoadingStatus";
 import { presetDashboardLayout } from "@/lib/dashboard-layout/layout";
 import type { DashboardPreset, WidgetId } from "@/lib/dashboard-layout/types";
 import { LoadingBar as Bar, LoadingPanel as Panel } from "./LoadingPrimitives";
@@ -42,7 +43,12 @@ export function DashboardLoadingContent({ preset }: Readonly<{ preset?: Dashboar
     ? presetDashboardLayout(preset).widgets.filter((widget) => widget.visible)
     : null;
   return (
-    <div aria-hidden className="flex min-w-0 flex-col gap-4" data-tracking-loading="dashboard">
+    <div
+      aria-hidden
+      inert
+      className="flex min-w-0 flex-col gap-4"
+      data-tracking-loading="dashboard"
+    >
       <div
         className="flex flex-wrap items-center justify-between gap-3"
         data-loading-dashboard-toolbar
@@ -80,10 +86,21 @@ export function DashboardLoadingContent({ preset }: Readonly<{ preset?: Dashboar
   );
 }
 
+export function DashboardLoadingFallback({ preset }: Readonly<{ preset?: DashboardPreset }>) {
+  return (
+    <div className="min-w-0">
+      <LoadingStatus />
+      <div aria-busy="true" className="min-w-0">
+        <DashboardLoadingContent preset={preset} />
+      </div>
+    </div>
+  );
+}
+
 export function DashboardLoading() {
   return (
     <PageContent>
-      <DashboardLoadingContent />
+      <DashboardLoadingFallback />
     </PageContent>
   );
 }

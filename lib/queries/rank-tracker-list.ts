@@ -12,6 +12,7 @@ import {
   type RankTrackerReportOptions,
 } from "./rank-tracker-report-model";
 import { selectRankTrackerReportKeywords } from "./rank-tracker-selection-core";
+import { summarizeRankTrackerRows } from "./rank-tracker-summary";
 
 export async function getRankTrackerKeywordList(
   input: RankTrackerListQueryInput,
@@ -48,6 +49,7 @@ export async function getRankTrackerKeywordList(
     rows: selected.rows.slice((page - 1) * selected.query.pageSize, page * selected.query.pageSize),
     selectedKeywordIds: selected.selectedKeywordIds,
     selectionDigest: selected.selectionDigest,
+    summary: summarizeRankTrackerRows(selected.rows),
     totalCount: selected.totalCount,
   };
 }

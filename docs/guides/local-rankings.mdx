@@ -1,0 +1,97 @@
+---
+title: "Local rankings"
+description: "Track a business's Google Maps or Local Finder position from a grid of search points."
+---
+
+A local monitor checks where one of your business locations appears in Google
+Maps or Local Finder, searched from several points around a center. For the
+business results inside ordinary Google results, see
+[Read rank results](/guides/rank-measurements#choose-a-view).
+
+## Before you begin
+
+- Add the business in **Settings > Business locations**. See
+  [Business locations](/guides/business-locations).
+- Track the keywords you want to monitor.
+- In **Providers**, connect DataForSEO with your own provider credentials and enable the
+  connection. Both manual and recurring runs require it.
+- If you self-host, run the worker for both manual and recurring checks.
+  See [Docker self-hosting](/self-hosting/docker#compose-topology-commands).
+- You need the Editor role or higher to create, run, or schedule a monitor.
+
+## Create a monitor
+
+1. Open **Settings > Business locations**, select **Local monitors**, then
+   **Create monitor**.
+2. Name the monitor and choose the business location. Choose the device before
+   selecting up to 20 keywords tracked on that device.
+3. Choose the search surface, operating system, search language, and maximum
+   results per point. Set **Map zoom** to 3-21 for **Maps results** or 4-18
+   for **Local Finder results**.
+4. Choose a measurement center. Pick a saved location to copy its coordinates, or
+   use **Advanced: enter coordinates**.
+5. Choose the grid size (1 × 1, 3 × 3, or 5 × 5) and the point spacing in meters.
+   The preview shows the points with north at the top.
+6. Select **Save configuration**. Saving starts no check and costs nothing.
+
+Keywords multiplied by grid points can be at most 100: for example, 4 keywords on
+a 5 × 5 grid. The search language is separate from the app language. Changing any
+setting saves a new revision; earlier results keep their original settings.
+
+## Run a monitor
+
+1. Open the monitor and, under **Run this monitor**, choose a provider connection.
+2. Select **Review run** to see the task count and estimated provider charge. Maps
+   and Local Finder are priced separately. The quote expires after a short time.
+3. Select **Confirm and run**. This approves this run only.
+
+Project budgets still apply. The actual charge can differ from the estimate.
+**Refresh saved status** checks the saved run without resubmitting it. If you
+receive no response, wait for bisibility to collect the results or confirm the
+charges before starting another paid run.
+
+## Schedule recurring checks
+
+If you self-host, your instance administrator must also enable recurring local checks.
+The monitor shows a notice when they are off.
+
+1. Under **Recurring Local measurements**, use **Calendar** to choose when
+   checks run. Choose one of your own provider connections.
+2. Set the maximum cost per measurement, the total cost limit, the maximum number
+   of measurements, and the date the approval ends.
+3. Select **Review recurring approval**, check the current quote, then select
+   **Approve recurring measurements**.
+
+Each due measurement gets a fresh quote within your limits. Every issued quote
+counts toward the total limit, even if nothing was sent. Missed intervals are
+skipped, not bought later. Changing the keywords, connection, calendar, or prices
+needs a new approval. **Pause future measurements** stops new submissions; work
+already accepted still finishes.
+
+## Read results
+
+Choose the last 7, 28, or 90 days, or all saved history. Each point shows the
+business rank, whether the match to your business is confirmed, and the evidence
+behind it. Export a run as CSV or JSON.
+
+- Maps and Local Finder positions use separate scales and are never mixed.
+- Local Finder includes ad slots in the position numbers. An ad for your
+  business does not count as an organic match.
+- Coordinates are where the search was requested, not proof of the exact place
+  Google answered from.
+- A grid measures sampled points, not an area, population, or leads.
+- A missing listing proves absence only when the check read enough results.
+
+## Retry failed points
+
+On the original run, select eligible points under **Retry selected failed points**.
+Only rejected or unsent points with finalized billing qualify. Choose a
+connection, select **Review run**, then select **Confirm paid subset retry**.
+
+A retry is a new paid run with its own quote. Its coverage counts only the
+retried points; the original run stays unchanged.
+
+## Next step
+
+To read monitor runs and results from code, see the local monitor routes in the
+**API Reference** under Rank Checks.

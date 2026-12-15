@@ -1,5 +1,6 @@
 import { snapshotMetrics } from "@/lib/domain-overview/metrics";
 import { domainApex, domainHost, hasRecentVerification } from "@/lib/domain-verification/model";
+import { trackedProjectDomain } from "@/lib/schemas/project";
 
 type JsonRec = Record<string, unknown>;
 export const asRecord = (v: unknown): JsonRec =>
@@ -84,8 +85,61 @@ export function summarizeTrackedKeywords(
   return tracked;
 }
 
+function normalizedTargetDomain(value: string): { apex: string; host: string } | null {
+  const cleaned = trackedProjectDomain(value);
+  if (!cleaned) return null;
+  try {
+    return { apex: domainApex(cleaned), host: domainHost(cleaned) };
+  } catch {
+    const host = cleaned.toLowerCase();
+    return { apex: host, host };
+  }
+}
+
+function stripWwwHost(host: string) {
+  return host.startsWith("www.") ? host.slice(4) : host;
+}
+
+export function snapshotMatchesProjectDomain(
+  projectDomain: string | null | undefined,
+  target: unknown,
+  scope?: unknown,
+): boolean {
+  if (typeof scope === "string" && scope === "page") return false;
+  if (typeof projectDomain !== "string" || !projectDomain.trim()) return false;
+  if (typeof target !== "string" || !target.trim()) return false;
+  const project = normalizedTargetDomain(projectDomain);
+  if (!project) return false;
+  const candidate = normalizedTargetDomain(target);
+  if (!candidate) return false;
+  return (
+    candidate.host === project.host || stripWwwHost(candidate.host) === stripWwwHost(project.host)
+  );
+}
+
+export function pickProjectDomainSnapshot<T extends { projectId: string; target: unknown }>(
+  snapshots: readonly T[],
+  projectId: string,
+  projectDomain: string,
+  scopeOf: (item: T) => unknown,
+): T | undefined {
+  const project = normalizedTargetDomain(projectDomain);
+  if (!project) return undefined;
+  let wwwFallback: T | undefined;
+  for (const item of snapshots) {
+    if (item.projectId !== projectId) continue;
+    const scope = scopeOf(item);
+    if (!snapshotMatchesProjectDomain(projectDomain, item.target, scope)) continue;
+    const candidate = typeof item.target === "string" ? normalizedTargetDomain(item.target) : null;
+    if (candidate?.host === project.host) return item;
+    wwwFallback ??= item;
+  }
+  return wwwFallback;
+}
+
 export function parseSiteAuditSummary(body: unknown) {
-  const summary = asRecord(asRecord(body).summary);
+  const rec = asRecord(body);
+  const summary = asRecord(rec.summary);
   const pages = asNum(summary.pages);
   if (pages <= 0) return null;
   const errors = asNum(summary.errors);
@@ -94,7 +148,7 @@ export function parseSiteAuditSummary(body: unknown) {
     0,
     Math.min(100, Math.round(((pages - Math.min(pages, errors)) / pages) * 100)),
   );
-  return { healthScore, pages, errors, warnings };
+  return { healthScore, pages, partial: rec.state === "partial", errors, warnings };
 }
 
 export function parseBacklinkSummary(

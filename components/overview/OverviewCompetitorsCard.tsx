@@ -85,7 +85,11 @@ export function OverviewCompetitorsCard({
           <SectionTitle>{t("title")}</SectionTitle>
           <p className="m-0 mt-1 text-[12px] text-fg-muted">{t("description")}</p>
         </div>
-        <Button href={appPath(projectRef, "settings/competitors")} size="sm" variant="ghost">
+        <Button
+          href={`${appPath(projectRef, "competitors")}?tab=tracked`}
+          size="sm"
+          variant="ghost"
+        >
           {t("manage")}
         </Button>
       </div>

@@ -6,7 +6,10 @@ import { aiOverviewShownExistsSql } from "./rank-tracker-ai-overview-sql";
 const escapeLike = (value: string) => value.replace(/[\\%_]/g, "\\$&");
 const positionRanges = {
   top3: Prisma.sql`d.position <= 3`,
+  "4-10": Prisma.sql`d.position > 3 AND d.position <= 10`,
   top10: Prisma.sql`d.position <= 10`,
+  "11-20": Prisma.sql`d.position > 10 AND d.position <= 20`,
+  "21-50": Prisma.sql`d.position > 20 AND d.position <= 50`,
   "11-50": Prisma.sql`d.position > 10 AND d.position <= 50`,
   "51-100": Prisma.sql`d.position > 50 AND d.position <= 100`,
 } as const;

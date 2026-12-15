@@ -159,7 +159,7 @@ describe("provider rates", () => {
       providerId: "dataforseo",
     });
     expect(rankedKeywordPageRate("serpapi")).toBeNull();
-    expect(PROVIDER_FEATURE_RATES).toHaveLength(11);
+    expect(PROVIDER_FEATURE_RATES).toHaveLength(13);
   });
 
   it("prices research sources and metrics by task plus returned item", () => {

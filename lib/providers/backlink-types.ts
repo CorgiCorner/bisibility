@@ -52,6 +52,28 @@ export type BacklinkTargetInput = {
 
 export type BacklinkHistoryInput = BacklinkTargetInput & { historyWindow?: ProviderHistoryWindow };
 
+export type ReferringDomainRow = {
+  backlinks: number;
+  dofollowBacklinks: number;
+  domain: string;
+  firstSeen: string | null;
+  lostAt: string | null;
+  rank: number;
+  referringPages: number;
+  spamScore: number;
+};
+
+export type ReferringDomainsInput = BacklinkTargetInput & {
+  limit: number;
+  offset: number;
+};
+
+export type ReferringDomainsResult = {
+  costCents: number;
+  rows: ReferringDomainRow[];
+  totalCount: number;
+};
+
 export type BacklinkSummaryResult = { costCents: number; summary: BacklinkSummary };
 export type BacklinkHistoryResult = { costCents: number; rows: BacklinkHistoryRow[] };
 export type BacklinkRowsResult = {

@@ -59,7 +59,10 @@ describe("AI Visibility paths", () => {
       "/app/prj_1/ai-visibility?tab=research&q=tools&fresh=1",
     );
     expect(brandVisibilityRedirectPath("prj_1", { q: "example.com" })).toBe(
-      "/app/prj_1/ai-visibility?tab=research&q=example.com",
+      "/app/prj_1/ai-visibility?tab=research&view=brand&q=example.com",
+    );
+    expect(brandVisibilityRedirectPath("prj_1", { view: "runs", q: "example.com" })).toBe(
+      "/app/prj_1/ai-visibility?tab=research&view=brand&q=example.com",
     );
   });
 });

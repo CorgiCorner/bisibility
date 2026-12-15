@@ -136,7 +136,7 @@ export function checkTroubleshootingContent(source) {
   return failures;
 }
 
-export function checkTroubleshootingHandoffs(selfHostingPages, docsRoot) {
+export function checkTroubleshootingHandoffs(selfHostingPages) {
   const failures = [];
 
   const docker = selfHostingPages.get("self-hosting/docker.mdx") ?? "";
@@ -190,14 +190,6 @@ export function checkTroubleshootingHandoffs(selfHostingPages, docsRoot) {
     failures.push("self-hosting.mdx is missing.");
   } else if (!hub.includes("/self-hosting/troubleshooting")) {
     failures.push("self-hosting.mdx must link to the canonical troubleshooting page.");
-  }
-
-  const guidePath = join(docsRoot, "guides/operations.mdx");
-  if (existsSync(guidePath)) {
-    const guide = readFileSync(guidePath, "utf8");
-    if (!guide.includes("/self-hosting/troubleshooting")) {
-      failures.push("guides/operations.mdx must link to the canonical troubleshooting page.");
-    }
   }
 
   return failures;

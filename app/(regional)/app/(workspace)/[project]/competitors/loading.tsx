@@ -1,100 +1,99 @@
-// Skeleton for /app/competitors with toolbar, market selector, SOV bars, and table.
+"use client";
 
+import {
+  CompetitorsDiscoverLoadingBody,
+  CompetitorsGapLoadingBody,
+  CompetitorsOverviewBody,
+  CompetitorsTrackedLoadingBody,
+} from "@/components/competitors/CompetitorsLoadingSections";
 import { PageContent } from "@/components/shell/PageContent";
+import { uniformSkeletonColumns } from "@/components/ui/data-table/data-table-sizing";
+import { LoadingRegion, SkeletonBar, SkeletonTableFrame } from "@/components/ui/LoadingSkeleton";
+import { parseCompetitorTab } from "@/lib/competitors/workspace-navigation";
 import { cn } from "@/lib/ui/cn";
+import { useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 
-function Bar({ className }: Readonly<{ className?: string }>) {
-  return <div className={cn("animate-pulse rounded-control bg-bg-sunken", className)} />;
-}
-
-const sovRows = [
-  { key: "s1", width: "92%" },
-  { key: "s2", width: "74%" },
-  { key: "s3", width: "58%" },
-  { key: "s4", width: "41%" },
-  { key: "s5", width: "27%" },
+const workspaceTabs = [
+  { key: "overview", width: "w-16", badge: false },
+  { key: "gap", width: "w-24", badge: true },
+  { key: "discover", width: "w-16", badge: true },
+  { key: "tracked", width: "w-14", badge: true },
 ] as const;
-const headKeys = ["h1", "h2", "h3", "h4", "h5", "h6"] as const;
-const rowKeys = ["r1", "r2", "r3", "r4", "r5", "r6"] as const;
-const tableGrid =
-  "grid grid-cols-[minmax(150px,2fr)_repeat(4,minmax(88px,1fr))_72px] items-center gap-x-2.5";
 
 export default function CompetitorsLoading() {
-  return (
-    <PageContent aria-hidden className="flex flex-col gap-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <Bar className="h-8.5 w-36" />
-          <Bar className="h-8.5 w-36" />
-          <Bar className="h-8.5 w-24" />
-          <Bar className="h-8.5 w-36" />
-        </div>
-      </div>
+  const t = useTranslations("shared");
+  const activeTab = parseCompetitorTab(useSearchParams()?.get("tab"));
 
-      <div className="flex min-w-0 flex-col gap-5">
-        <div className="rounded-card border border-border bg-bg-elev px-5 py-4.5">
-          <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
-            <div className="flex min-w-0 flex-col gap-2">
-              <Bar className="h-4 w-[150px]" />
-              <Bar className="h-3 w-[260px]" />
-            </div>
+  return (
+    <PageContent>
+      <LoadingRegion
+        statusText={t("businessLocations.loading")}
+        contentClassName="flex flex-col gap-5"
+      >
+        <div
+          className="flex min-w-0 flex-wrap items-center justify-between gap-2 rounded-control border border-border bg-bg-elev px-3 py-1.5"
+          data-competitors-domain-switcher=""
+        >
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
+            <SkeletonBar className="h-3.5 w-3.5 shrink-0" />
+            <SkeletonBar className="h-[1lh] w-28 text-[12px]" />
           </div>
-          <Bar className="mt-3 h-4 w-full max-w-[420px]" />
-          <div className="mt-3.5 flex flex-wrap gap-2 rounded-control border border-border bg-bg-sunken px-3 py-2.5">
-            <Bar className="h-8 w-[128px]" />
-            <Bar className="h-8 w-[96px]" />
-            <Bar className="h-8 w-[84px]" />
-            <Bar className="ml-auto h-3 w-full max-w-[280px] self-center" />
+          <div className="flex flex-wrap items-center gap-1">
+            <SkeletonBar className="h-[26px] w-28" />
+            <SkeletonBar className="h-[26px] w-20" />
+            <SkeletonBar className="h-[26px] w-24" />
           </div>
-          <div className="mt-4.5 flex flex-col gap-[13px]">
-            {sovRows.map((row) => (
+        </div>
+        <div className="flex min-w-0 flex-wrap items-stretch justify-between gap-x-3 border-b border-border">
+          <div className="flex min-h-12 max-w-full flex-none gap-1 overflow-x-auto">
+            {workspaceTabs.map((tab) => (
               <div
-                className="flex flex-wrap items-center gap-x-3 gap-y-2 sm:flex-nowrap"
-                key={row.key}
+                key={tab.key}
+                className={cn(
+                  "-mb-px flex items-center gap-2 border-b-2 px-3.5 py-3",
+                  activeTab === tab.key ? "border-accent" : "border-transparent",
+                )}
+                data-active={activeTab === tab.key ? "true" : undefined}
               >
-                <Bar className="h-[30px] w-[30px] shrink-0 rounded-control" />
-                <Bar className="h-3.5 min-w-0 flex-1 sm:w-[150px] sm:flex-none" />
-                <span className="h-2.5 min-w-[120px] flex-1 overflow-hidden rounded-full bg-bg-sunken">
-                  <span
-                    className="block h-full animate-pulse rounded-full bg-border"
-                    style={{ width: row.width }}
-                  />
-                </span>
-                <Bar className="h-3 w-full sm:w-[110px] sm:shrink-0" />
+                <SkeletonBar className={cn("h-3.5", tab.width)} />
+                {tab.badge ? <SkeletonBar radius="full" className="h-5 w-6" /> : null}
               </div>
             ))}
           </div>
-          <div className="mt-4 border-t border-border pt-3.5">
-            <Bar className="h-3 w-full max-w-[420px]" />
+          <div className="my-2 ml-auto flex max-w-full flex-wrap items-center gap-2 self-center">
+            <SkeletonBar className="h-8 w-28" />
+            <SkeletonBar className="h-8 w-32" />
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-card border border-border bg-bg-elev">
-          <div className="flex items-center justify-between gap-3 border-b border-border px-4.5 py-[15px]">
-            <Bar className="h-3.5 w-[210px]" />
-            <Bar className="h-8 w-[88px]" />
-          </div>
-          <div className="overflow-x-auto">
-            <div className="min-w-[644px]">
-              <div className={cn(tableGrid, "border-b border-border bg-bg-sunken px-4.5 py-2.5")}>
-                {headKeys.map((key) => (
-                  <div className="h-2.5 w-12 rounded bg-border" key={key} />
-                ))}
+        <div
+          className="flex min-w-0 flex-col gap-5"
+          data-competitors-loading-tab={activeTab ?? "neutral"}
+        >
+          {activeTab === "overview" ? (
+            <CompetitorsOverviewBody />
+          ) : activeTab === "gap" ? (
+            <CompetitorsGapLoadingBody />
+          ) : activeTab === "discover" ? (
+            <CompetitorsDiscoverLoadingBody />
+          ) : activeTab === "tracked" ? (
+            <CompetitorsTrackedLoadingBody />
+          ) : (
+            <>
+              <div className="flex flex-wrap items-center gap-2">
+                <SkeletonBar className="h-8.5 w-40" />
+                <SkeletonBar className="h-8.5 w-28" />
               </div>
-              {rowKeys.map((key) => (
-                <div className={cn(tableGrid, "border-b border-border px-4.5 py-2.5")} key={key}>
-                  <Bar className="h-3.5 w-[70%]" />
-                  <Bar className="h-3.5 w-9" />
-                  <Bar className="h-3.5 w-9" />
-                  <Bar className="h-3.5 w-9" />
-                  <Bar className="h-3.5 w-9" />
-                  <Bar className="h-3.5 w-8 justify-self-end" />
-                </div>
-              ))}
-            </div>
-          </div>
+              <SkeletonTableFrame
+                columnSpecs={uniformSkeletonColumns(6, 130)}
+                density="compact"
+                rows={6}
+              />
+            </>
+          )}
         </div>
-      </div>
+      </LoadingRegion>
     </PageContent>
   );
 }

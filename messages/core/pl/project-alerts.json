@@ -126,7 +126,8 @@
         "rule": "Reguła",
         "project": "Projekt",
         "condition": "Warunek"
-      }
+      },
+      "anyTrackedCompetitor": "Dowolny śledzony konkurent"
     },
     "delivery": {
       "deadLetter": "Nie powiodło się / niedostarczone",
@@ -175,7 +176,8 @@
       "statusLearning": "Uczy się",
       "statusSetup": "Wymaga konfiguracji",
       "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · spadek wskaźnika „Kliknięcia” · {percent, number}%} rise {AI Search · wzrost wskaźnika „Kliknięcia” · {percent, number}%} other {Zmiana wskaźnika AI Search · {percent, number}%}}} impressions {{direction, select, drop {AI Search · spadek wskaźnika „Wyświetlenia” · {percent, number}%} rise {AI Search · wzrost wskaźnika „Wyświetlenia” · {percent, number}%} other {Zmiana wskaźnika AI Search · {percent, number}%}}} ctr {{direction, select, drop {AI Search · spadek wskaźnika „CTR” · {percent, number}%} rise {AI Search · wzrost wskaźnika „CTR” · {percent, number}%} other {Zmiana wskaźnika AI Search · {percent, number}%}}} other {Zmiana wskaźnika AI Search · {percent, number}%}}",
-      "aiSearchPeriod": "{days, number} dni"
+      "aiSearchPeriod": "{days, number} dni",
+      "anyTrackedCompetitor": "Dowolny śledzony konkurent"
     },
     "drawer": {
       "savePaused": "Zapisz i wstrzymaj",
@@ -296,7 +298,13 @@
         "target": "Wybierz co najmniej jeden cel.",
         "thresholdPosition": "Wybierz pozycję progową.",
         "topN": "Wybierz próg Top N."
-      }
+      },
+      "anyTrackedCompetitor": "Dowolny śledzony konkurent",
+      "chooseCompetitor": "Wybierz konkurenta",
+      "customCompetitorDomain": "Własna domena...",
+      "customCompetitorLabel": "Własna domena konkurenta",
+      "useAnyTrackedCompetitor": "Lub obserwuj dowolnego śledzonego konkurenta",
+      "customCompetitorPlaceholder": "competitor.com"
     },
     "webhook": {
       "description": "Zdarzenia: alert.fired, alert.digest i alert.daily_cap_reached. Każdy włączony punkt końcowy w tym projekcie otrzymuje wszystkie alerty z kanału webhook. Klucz tajny HMAC jest szyfrowany podczas przechowywania, dostępny tylko do zapisu i nie można go ponownie odczytać.",

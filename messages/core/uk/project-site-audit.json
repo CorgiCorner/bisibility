@@ -193,6 +193,20 @@
         "non_html": "Перевірте тип вмісту відповіді, якщо цей URL має віддавати вебсторінку.",
         "robots_disallowed": "Перевірте правило в robots.txt, якщо пошукові роботи повинні мати доступ до цього URL.",
         "other": "Перегляньте зафіксовані дані для цього URL."
+      },
+      "openInPages": "Open in Pages",
+      "searchPlaceholder": "Filter issues or URLs…",
+      "urlSearchPlaceholder": "Filter URLs…",
+      "noMatchingIssues": "No issues match the current filter.",
+      "noMatchingUrls": "No URLs match this search.",
+      "onlyWithIssues": "Only with issues ({count, number})",
+      "allPages": "All URLs ({count, number})",
+      "severityFilter": {
+        "ariaLabel": "Filter issues by severity",
+        "all": "All ({count, number})",
+        "error": "Errors ({count, number})",
+        "warning": "Warnings ({count, number})",
+        "info": "Info ({count, number})"
       }
     },
     "allowance": {
@@ -236,7 +250,18 @@
       "healthScore": "Health Score",
       "crawledPages": "Crawled pages",
       "errors": "Errors",
-      "warnings": "Warnings"
+      "warnings": "Warnings",
+      "partial": "Частковий"
+    },
+    "config": {
+      "pageLimit": "{count, plural, one {Ліміт: # стор.} few {Ліміт: # стор.} many {Ліміт: # стор.} other {Ліміт: # стор.}}",
+      "schedule": "Розклад: {cadence}",
+      "cadences": {
+        "off": "Off",
+        "daily": "Daily",
+        "weekly": "Weekly",
+        "monthly": "Monthly"
+      }
     }
   }
 }

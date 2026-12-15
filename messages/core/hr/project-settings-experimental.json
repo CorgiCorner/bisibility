@@ -5,6 +5,7 @@
     "module": {
       "competitors": "Konkurenti"
     },
-    "saveError": "Eksperimentalne module nije bilo moguće spremiti."
+    "saveError": "Eksperimentalne module nije bilo moguće spremiti.",
+    "empty": "Trenutno nema dostupnih eksperimentalnih modula."
   }
 }

@@ -393,7 +393,10 @@
             "bestRetainedShort": "Bedste gemte placering #{position}",
             "retainedUrlShort": "Sidst kendt",
             "freshnessUnknownHelp": "Vi kan ikke bekræfte, hvor aktuelt dette resultat er."
-          }
+          },
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "runChecks": {
           "top": "Top {depth, number}",
@@ -715,7 +718,10 @@
           "aiOverviewShown": "Gemt AI Overview",
           "aiOverviewShownDescription": "Det seneste fuldførte check gemte et AI Overview-resultat.",
           "volumeMinimumAria": "Mindste månedlige søgevolumen",
-          "volumeMaximumAria": "Højeste månedlige søgevolumen"
+          "volumeMaximumAria": "Højeste månedlige søgevolumen",
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "savedViews": {
           "allKeywords": "Alle keywords",

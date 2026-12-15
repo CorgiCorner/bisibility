@@ -2,6 +2,8 @@ import type {
   DomainOverviewResult,
   DomainRankMetrics,
   HistoricalOverviewResult,
+  OrganicCompetitorRow,
+  OrganicCompetitorsResult,
   RelevantPageRow,
   RelevantPagesResult,
 } from "@/lib/providers/types";
@@ -47,13 +49,17 @@ function sourceDate(value: unknown) {
   return `${value}T00:00:00.000Z`;
 }
 
-function pagePath(value: unknown) {
+function pageAddressInfo(value: unknown): { path: string; url?: string } | null {
   if (typeof value !== "string") return null;
   const trimmed = value.trim();
   if (!trimmed) return null;
-  if (trimmed.startsWith("/")) return trimmed;
+  if (trimmed.startsWith("/")) return { path: trimmed };
   try {
-    return new URL(trimmed).pathname || "/";
+    const parsed = new URL(trimmed);
+    const path = parsed.pathname || "/";
+    return parsed.protocol === "http:" || parsed.protocol === "https:"
+      ? { path, url: `${parsed.origin}${path}` }
+      : { path };
   } catch {
     return null;
   }
@@ -181,8 +187,8 @@ export function dataForSeoRelevantPages(data: unknown): RelevantPagesResult {
       ? []
       : items.flatMap((raw) => {
           const item = record(raw);
-          const path = pagePath(item.page_address);
-          if (!path) return [];
+          const address = pageAddressInfo(item.page_address);
+          if (!address) return [];
           const metrics = organicMetrics(item);
           if (metrics === null) return [];
           return [
@@ -191,7 +197,8 @@ export function dataForSeoRelevantPages(data: unknown): RelevantPagesResult {
               // Only aggregate page metrics are available; legacy keyword/delta fields stay null.
               etvDeltaPct: null,
               keywordCount: metrics.count,
-              path,
+              path: address.path,
+              ...(address.url ? { url: address.url } : {}),
               topKeyword: null,
               topKeywordPosition: null,
             } satisfies RelevantPageRow,
@@ -203,4 +210,57 @@ export function dataForSeoRelevantPages(data: unknown): RelevantPagesResult {
       ? totalCountRaw
       : 0;
   return { consumedCount: items.length, costCents: responseCostCents(data), rows, totalCount };
+}
+
+function normalizedCompetitorDomain(value: unknown) {
+  return string(value)
+    .trim()
+    .toLowerCase()
+    .replace(/^www\./, "");
+}
+
+export function dataForSeoOrganicCompetitors(
+  data: unknown,
+  targetDomain: string,
+  targetKeywordsCount?: number | null,
+): OrganicCompetitorsResult {
+  const status = assertSuccess(data);
+  const page = result(data);
+  const selfDomain = normalizedCompetitorDomain(targetDomain);
+  const items = status === "empty" || !Array.isArray(page.items) ? [] : page.items;
+  const rows: OrganicCompetitorRow[] = items.flatMap((raw) => {
+    const item = record(raw);
+    const domain = normalizedCompetitorDomain(item.domain);
+    if (!domain || domain === selfDomain) return [];
+    const fullOrg = record(record(item.full_domain_metrics).organic);
+    const overlapOrg = record(record(item.metrics).organic);
+    const metricSource = Object.keys(fullOrg).length > 0 ? fullOrg : overlapOrg;
+    const intersectionsRaw = finiteOrNull(item.intersections) ?? finiteOrNull(overlapOrg.count);
+    const intersections = intersectionsRaw !== null ? Math.max(0, Math.round(intersectionsRaw)) : 0;
+    const etv = finiteOrNull(metricSource.etv);
+    const organicKeywordsRaw = finiteOrNull(metricSource.count);
+    const denominator =
+      targetKeywordsCount && targetKeywordsCount > 0 ? targetKeywordsCount : organicKeywordsRaw;
+    const visibilityOverlapPct =
+      denominator && denominator > 0
+        ? Math.min(100, Math.round((intersections / denominator) * 1000) / 10)
+        : null;
+    return [
+      {
+        avgPosition: finiteOrNull(item.avg_position),
+        domain,
+        estimatedTraffic: etv,
+        etv,
+        intersections,
+        organicKeywords: organicKeywordsRaw !== null ? Math.round(organicKeywordsRaw) : null,
+        visibilityOverlapPct,
+      },
+    ];
+  });
+  const totalCountRaw = finiteOrNull(page.total_count);
+  const totalCount =
+    totalCountRaw !== null && Number.isInteger(totalCountRaw) && totalCountRaw >= 0
+      ? totalCountRaw
+      : rows.length;
+  return { costCents: responseCostCents(data), rows, totalCount };
 }

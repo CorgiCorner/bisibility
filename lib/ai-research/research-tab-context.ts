@@ -59,7 +59,7 @@ export async function loadResearchTabContext(projectRef: string): Promise<Resear
   ];
   return {
     competitors: competitors.map((item) => ({ label: item.label?.trim() || item.domain })),
-    competitorsHref: appPath(asProjectRef(projectRef), "settings", "competitors"),
+    competitorsHref: `${appPath(asProjectRef(projectRef), "competitors")}?tab=tracked`,
     dailyUsdPerPrompt: trackingSelectionEstimateUsd(engineIds),
     engines: engineIds,
     entities,

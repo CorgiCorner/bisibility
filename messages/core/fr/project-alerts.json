@@ -126,7 +126,8 @@
         "rule": "Règle",
         "project": "Projet",
         "condition": "Condition"
-      }
+      },
+      "anyTrackedCompetitor": "Tout concurrent suivi"
     },
     "delivery": {
       "deadLetter": "Échec définitif / non distribuable",
@@ -175,7 +176,8 @@
       "statusLearning": "En apprentissage",
       "statusSetup": "À configurer",
       "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · baisse de l’indicateur Clics · {percent, number}%} rise {AI Search · hausse de l’indicateur Clics · {percent, number}%} other {Variation d’un indicateur AI Search · {percent, number}%}}} impressions {{direction, select, drop {AI Search · baisse de l’indicateur Impressions · {percent, number}%} rise {AI Search · hausse de l’indicateur Impressions · {percent, number}%} other {Variation d’un indicateur AI Search · {percent, number}%}}} ctr {{direction, select, drop {AI Search · baisse de l’indicateur CTR · {percent, number}%} rise {AI Search · hausse de l’indicateur CTR · {percent, number}%} other {Variation d’un indicateur AI Search · {percent, number}%}}} other {Variation d’un indicateur AI Search · {percent, number}%}}",
-      "aiSearchPeriod": "{days, number} jours"
+      "aiSearchPeriod": "{days, number} jours",
+      "anyTrackedCompetitor": "Tout concurrent suivi"
     },
     "drawer": {
       "savePaused": "Enregistrer en pause",
@@ -296,7 +298,13 @@
         "target": "Choisissez au moins une cible.",
         "thresholdPosition": "Choisissez une position seuil.",
         "topN": "Choisissez la limite du Top N."
-      }
+      },
+      "anyTrackedCompetitor": "Tout concurrent suivi",
+      "chooseCompetitor": "Choisir un concurrent",
+      "customCompetitorDomain": "Domaine personnalisé...",
+      "customCompetitorLabel": "Domaine du concurrent",
+      "useAnyTrackedCompetitor": "Ou surveiller tout concurrent suivi",
+      "customCompetitorPlaceholder": "competitor.com"
     },
     "webhook": {
       "description": "Événements : alert.fired, alert.digest et alert.daily_cap_reached. Chaque point de terminaison activé de ce projet reçoit toutes les alertes du canal webhook. Le secret HMAC est chiffré au repos, en écriture seule, et ne peut pas être relu.",

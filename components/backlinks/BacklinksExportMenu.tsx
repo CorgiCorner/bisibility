@@ -5,6 +5,7 @@ import { Menu } from "@/components/ui/Menu";
 import { menuSelectPaperStyle } from "@/components/ui/MenuSelect";
 import { MenuSelectOptionItem } from "@/components/ui/MenuSelectOptionItem";
 import type { BacklinksRow } from "@/lib/backlinks/types";
+import type { ReferringDomainRow } from "@/lib/providers/types";
 import { CaretDownIcon as CaretDown } from "@phosphor-icons/react/dist/csr/CaretDown";
 import { DownloadSimpleIcon as DownloadSimple } from "@phosphor-icons/react/dist/csr/DownloadSimple";
 import { useTranslations } from "next-intl";
@@ -14,6 +15,7 @@ import type { BacklinksSlice, BacklinksView } from "./backlinks-table-model";
 
 function downloadBacklinksExport(input: {
   now: Date;
+  referringDomains?: readonly ReferringDomainRow[];
   rows: readonly BacklinksRow[];
   slice: BacklinksSlice;
   target: string;
@@ -37,6 +39,7 @@ function downloadBacklinksExport(input: {
 export function BacklinksExportMenu(
   props: Readonly<{
     now: Date;
+    referringDomains?: readonly ReferringDomainRow[];
     rows: readonly BacklinksRow[];
     slice: BacklinksSlice;
     target: string;

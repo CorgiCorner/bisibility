@@ -61,9 +61,14 @@ export function AiSearchLiveTable({
   const locale = useLocale();
   if (state.status === "loading") {
     return (
-      <p aria-busy className="m-0 px-1 py-6 text-ui-body text-fg-muted" role="status">
-        {t("liveLoading")}
-      </p>
+      <>
+        <span className="sr-only" role="status">
+          {t("liveLoading")}
+        </span>
+        <p aria-busy="true" className="m-0 px-1 py-6 text-ui-body text-fg-muted">
+          <span aria-hidden="true">{t("liveLoading")}</span>
+        </p>
+      </>
     );
   }
   if (state.status !== "ready") {

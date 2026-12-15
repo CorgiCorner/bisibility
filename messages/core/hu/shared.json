@@ -2342,6 +2342,21 @@
         "promptSchedules": "Heti prompt-ellenőrzések"
       },
       "previewFailed": "Nem sikerült betölteni a módosítás előnézetét. Próbáld újra."
+    },
+    "domainContext": {
+      "aria": "Domain modulok",
+      "domainOverview": "Domain Overview",
+      "backlinks": "Backlinks",
+      "competitors": "Versenytársak",
+      "quickPickAria": "Gyors domainválasztó",
+      "quickPickLabel": "Gyors váltás:",
+      "yourSite": "Saját oldal",
+      "moreCompetitors": "+{count, number} további",
+      "lessCompetitors": "Kevesebb",
+      "tracked": "Követett",
+      "trackCompetitor": "Versenytárs követése",
+      "tracking": "Hozzáadás...",
+      "trackError": "Nem sikerült hozzáadni a versenytársat. Frissítsen, és próbálja újra."
     }
   }
 }

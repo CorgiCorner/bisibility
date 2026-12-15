@@ -393,7 +393,10 @@
             "bestRetainedShort": "Geriausia išsaugota: #{position}",
             "retainedUrlShort": "Paskutinis žinomas",
             "freshnessUnknownHelp": "Negalime patvirtinti, kiek aktualus šis rezultatas."
-          }
+          },
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "runChecks": {
           "top": "Top {depth, number}",
@@ -715,7 +718,10 @@
           "aiOverviewShown": "Įrašyta AI Overview",
           "aiOverviewShownDescription": "Paskutinė atlikta patikra įrašė AI Overview rezultatą.",
           "volumeMinimumAria": "Minimali mėnesinė paieškos apimtis",
-          "volumeMaximumAria": "Maksimali mėnesinė paieškos apimtis"
+          "volumeMaximumAria": "Maksimali mėnesinė paieškos apimtis",
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "savedViews": {
           "allKeywords": "Visi raktiniai žodžiai",

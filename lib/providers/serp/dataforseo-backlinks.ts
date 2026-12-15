@@ -4,16 +4,18 @@ import {
   dataForSeoBacklinksHistory,
   dataForSeoBacklinksRows,
   dataForSeoBacklinksSummary,
+  dataForSeoReferringDomains,
 } from "./dataforseo-backlinks-payload";
 import type { DataForSeoResponse } from "./dataforseo-payload";
 
 const SUMMARY_URL = "https://api.dataforseo.com/v3/backlinks/summary/live";
 const HISTORY_URL = "https://api.dataforseo.com/v3/backlinks/history/live";
 const BACKLINKS_URL = "https://api.dataforseo.com/v3/backlinks/backlinks/live";
+const REFERRING_DOMAINS_URL = "https://api.dataforseo.com/v3/backlinks/referring_domains/live";
 
 type BacklinksMethods = Pick<
   Required<SerpProvider>,
-  "fetchBacklinksHistory" | "fetchBacklinksRows" | "fetchBacklinksSummary"
+  "fetchBacklinksHistory" | "fetchBacklinksRows" | "fetchBacklinksSummary" | "fetchReferringDomains"
 >;
 
 type Dependencies = {
@@ -68,6 +70,17 @@ export function createDataForSeoBacklinksMethods(deps: Dependencies): BacklinksM
         offset,
       });
       return dataForSeoBacklinksRows(data);
+    },
+    async fetchReferringDomains(credentials, input) {
+      const limit = Math.max(1, Math.min(1_000, Math.trunc(input.limit)));
+      const offset = Math.max(0, Math.trunc(input.offset));
+      const data = await deps.request(REFERRING_DOMAINS_URL, credentials, {
+        ...commonPayload(input),
+        limit,
+        offset,
+        order_by: ["rank,desc"],
+      });
+      return dataForSeoReferringDomains(data);
     },
   };
 }

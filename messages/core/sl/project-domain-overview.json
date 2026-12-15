@@ -21,7 +21,9 @@
         "wholeDomain": "cela domena",
         "change": "Spremeni",
         "scopeHelp": "Obseg se določi iz vašega vnosa - pri poddomeni se analizira samo ta poddomena.",
-        "previousResult": "Spodnji rezultati še vedno veljajo za {target}."
+        "previousResult": "Spodnji rezultati še vedno veljajo za {target}.",
+        "changeTarget": "Spremeni cilj",
+        "collapseForm": "Skrij"
       },
       "demo": {
         "title": "Domain Overview",
@@ -196,7 +198,12 @@
           "rate_limited": "Dosežena je bila omejitev števila zahtev. Poskusite znova čez nekaj trenutkov.",
           "provider_error": "Ponudnik teh vrstic ni mogel vrniti.",
           "unexpected": "Nepričakovana napaka je preprečila zbiranje."
-        }
+        },
+        "costDetails": "Podrobnosti o stroških",
+        "pageBacklinks": "Povratne povezave",
+        "openPageBacklinks": "Preglej povratne povezave za {path}",
+        "pagePages": "Pages",
+        "openPageInPages": "Open {path} in Pages"
       }
     }
   }

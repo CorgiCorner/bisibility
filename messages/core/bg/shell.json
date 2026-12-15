@@ -573,7 +573,13 @@
         "impressions": "Impressions (28d)",
         "ctr": "CTR",
         "avgPosition": "Avg. position",
-        "noData": "No data"
+        "noData": "No data",
+        "partialAudit": "частичен одит",
+        "checkedOfTotal": "от {total, number} следени ({checked, number} класирани)",
+        "filtered": "Filtered",
+        "filterImproved": "Filter improved keywords ({count, number})",
+        "filterDeclined": "Filter declined keywords ({count, number})",
+        "partialBadge": "Частичен"
       },
       "frozenPrompt": "Този проект е замразен. <verify>Потвърдете собствеността на уебсайта си</verify>, за да го активирате.",
       "quickCheck": {

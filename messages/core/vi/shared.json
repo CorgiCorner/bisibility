@@ -2342,6 +2342,21 @@
         "promptSchedules": "Lần kiểm tra prompt mỗi tuần"
       },
       "previewFailed": "Không thể xem trước thay đổi này. Hãy thử lại."
+    },
+    "domainContext": {
+      "aria": "Mô-đun tên miền",
+      "domainOverview": "Domain Overview",
+      "backlinks": "Backlinks",
+      "competitors": "Đối thủ cạnh tranh",
+      "quickPickAria": "Chuyển nhanh tên miền",
+      "quickPickLabel": "Chuyển nhanh:",
+      "yourSite": "Trang của bạn",
+      "moreCompetitors": "+{count, number} nữa",
+      "lessCompetitors": "Thu gọn",
+      "tracked": "Đang theo dõi",
+      "trackCompetitor": "Theo dõi đối thủ",
+      "tracking": "Đang thêm...",
+      "trackError": "Không thể thêm đối thủ. Hãy tải lại trang và thử lại."
     }
   }
 }

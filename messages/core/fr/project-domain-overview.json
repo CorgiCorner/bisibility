@@ -21,7 +21,9 @@
         "wholeDomain": "domaine entier",
         "change": "Changer",
         "scopeHelp": "Le périmètre dépend de ce que tu saisis. Si tu saisis un sous-domaine, l’analyse se limite à ce sous-domaine.",
-        "previousResult": "Les résultats ci-dessous concernent encore {target}."
+        "previousResult": "Les résultats ci-dessous concernent encore {target}.",
+        "changeTarget": "Changer de cible",
+        "collapseForm": "Masquer"
       },
       "demo": {
         "title": "Domain Overview",
@@ -196,7 +198,12 @@
           "rate_limited": "La requête est en limite de débit. Réessaie dans un instant.",
           "provider_error": "Le fournisseur n’a pas pu renvoyer ces lignes.",
           "unexpected": "Une erreur inattendue a empêché la collecte."
-        }
+        },
+        "costDetails": "Détails des coûts",
+        "pageBacklinks": "Backlinks",
+        "openPageBacklinks": "Analyser les backlinks pour {path}",
+        "pagePages": "Pages",
+        "openPageInPages": "Open {path} in Pages"
       }
     }
   }

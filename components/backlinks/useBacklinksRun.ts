@@ -11,17 +11,34 @@ import {
   isBacklinksFailedSummary,
 } from "@/lib/backlinks/types";
 import { budgetDenialReason } from "@/lib/metering/budget-denial";
-import { useState } from "react";
-import type {
-  BacklinksAnalyzeRequest,
-  BacklinksLimit,
-  RecentBacklinksTarget,
+import type { BacklinkTargetScope } from "@/lib/providers/types";
+import { useRef, useState } from "react";
+import {
+  type BacklinksAnalyzeRequest,
+  type BacklinksLimit,
+  effectiveBacklinksIdentity,
+  type RecentBacklinksTarget,
 } from "./backlinks-workspace-model";
+
+function addIdentity(current: ReadonlySet<string>, identity: string): ReadonlySet<string> {
+  if (current.has(identity)) return current;
+  const next = new Set(current);
+  next.add(identity);
+  return next;
+}
+
+function removeIdentity(current: ReadonlySet<string>, identity: string): ReadonlySet<string> {
+  if (!current.has(identity)) return current;
+  const next = new Set(current);
+  next.delete(identity);
+  return next;
+}
 
 export function useBacklinksRun({
   analyzeAction,
   initialSnapshot = null,
   requestInput,
+  scope,
   target,
   resultLimit,
   paymentReview,
@@ -34,6 +51,7 @@ export function useBacklinksRun({
     target: string,
     overrides?: Partial<AnalyzeBacklinksActionInput>,
   ) => AnalyzeBacklinksActionInput;
+  scope: BacklinkTargetScope;
   target: string;
   resultLimit: BacklinksLimit;
   paymentReview: ReturnType<typeof useActionPaymentReview>;
@@ -43,31 +61,51 @@ export function useBacklinksRun({
   const [submitting, setSubmitting] = useState(false);
   const [snapshot, setSnapshot] = useState<BacklinksSnapshot | null>(initialSnapshot);
   const [failure, setFailure] = useState(false);
-  const [unresolved, setUnresolved] = useState(false);
+  const [unresolvedIdentities, setUnresolvedIdentities] = useState<ReadonlySet<string>>(
+    () => new Set(),
+  );
+  const unresolvedRef = useRef<ReadonlySet<string>>(unresolvedIdentities);
   const [failurePayment, setFailurePayment] = useState<ActionPaymentReceipt>();
   const [walletBudgetBlocked, setWalletBudgetBlocked] = useState(false);
+  const [cacheMissNotice, setCacheMissNotice] = useState(false);
   const [budgetReason, setBudgetReason] = useState<ReturnType<typeof budgetDenialReason>>();
   const [failedSummary, setFailedSummary] = useState<BacklinksFailedSummary | null>(null);
-  function clearResult() {
-    setUnresolved(false);
+  function updateUnresolved(updater: (current: ReadonlySet<string>) => ReadonlySet<string>) {
+    const next = updater(unresolvedRef.current);
+    unresolvedRef.current = next;
+    setUnresolvedIdentities(next);
+  }
+  function clearReport() {
     setSnapshot(null);
     setFailure(false);
+    setCacheMissNotice(false);
     setFailurePayment(undefined);
     setBudgetReason(undefined);
     setWalletBudgetBlocked(false);
     setFailedSummary(null);
   }
+  function clearResult() {
+    updateUnresolved(() => new Set());
+    clearReport();
+  }
+  const draftUnresolved = unresolvedIdentities.has(effectiveBacklinksIdentity(target, scope));
+  const snapshotUnresolved =
+    snapshot !== null &&
+    unresolvedIdentities.has(effectiveBacklinksIdentity(snapshot.target, snapshot.targetScope));
   async function analyze(request: BacklinksAnalyzeRequest = {}) {
+    const overrides = request.overrides ?? {};
+    const nextTarget = request.target ?? target;
+    const input = requestInput(nextTarget, { ...overrides, fresh: request.fresh ?? false });
+    const nextIdentity = effectiveBacklinksIdentity(nextTarget, input.targetScope ?? "site");
+    if (unresolvedRef.current.has(nextIdentity)) return;
     setSubmitting(true);
     setFailure(false);
+    setCacheMissNotice(false);
     setFailurePayment(undefined);
     setBudgetReason(undefined);
     setWalletBudgetBlocked(false);
     setFailedSummary(null);
     try {
-      const overrides = request.overrides ?? {};
-      const nextTarget = request.target ?? target;
-      const input = requestInput(nextTarget, { ...overrides, fresh: request.fresh ?? false });
       const outcome =
         request.fallbackOnCostLimit && input.maxCostCents === 0 && !input.fresh
           ? await analyzeAction({ ...input, estimateOnly: false, requirePayment: true })
@@ -77,7 +115,11 @@ export function useBacklinksRun({
               paymentOptionId: option.id,
             }));
       if (!outcome) return;
-      setUnresolved(unresolvedPayment(outcome));
+      updateUnresolved((current) =>
+        unresolvedPayment(outcome)
+          ? addIdentity(current, nextIdentity)
+          : removeIdentity(current, nextIdentity),
+      );
       if (isBacklinksFailedSummary(outcome)) {
         setFailedSummary(outcome);
         setFailurePayment(outcome.payment);
@@ -90,8 +132,10 @@ export function useBacklinksRun({
         if (
           request.fallbackOnCostLimit &&
           (outcome.reason === "cost_limit_exceeded" || outcome.reason === "payment_quote_required")
-        )
+        ) {
+          setCacheMissNotice(true);
           return;
+        }
         setFailure(true);
         return;
       }
@@ -113,23 +157,27 @@ export function useBacklinksRun({
       });
       setSnapshot(outcome);
     } catch {
-      setUnresolved(true);
+      updateUnresolved((current) => addIdentity(current, nextIdentity));
       setFailure(true);
     } finally {
       setSubmitting(false);
     }
   }
   return {
-    unresolved,
+    draftUnresolved,
+    snapshotUnresolved,
     analyze,
     submitting,
     snapshot,
     setSnapshot,
+    cacheMissNotice,
+    setCacheMissNotice,
     failure,
     failurePayment,
     walletBudgetBlocked,
     budgetReason,
     failedSummary,
+    clearReport,
     clearResult,
   };
 }

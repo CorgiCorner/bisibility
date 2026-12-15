@@ -1,105 +1,96 @@
 ---
 title: "Paid MCP tools"
-description: "MCP tools that spend provider money, who pays, and how estimates and confirmation work."
+description: "Which MCP tools incur provider charges, who pays, and how to cap and approve costs."
 ---
 
-For every tool that accepts `max_cost_cents`, 0 = cached result only. Cache hits
-are free; misses return `cost_limit_exceeded` and `estimated_cost_cents` before
-provider calls, holds or attempts. Fresh rank checks have no cache and always
-refuse zero, including zero or unknown monetary estimates. AI options needing
-live pricing return `pricing_unavailable` without refreshing provider metadata.
-`estimate_only=true` remains a free estimate rather than a cache-only read.
-Tools without a per-request cap continue to require their documented consent.
-
-
-One registry lists REST operations that spend provider money. MCP exposes those
-operations as tools. Estimates and ordinary reads are absent from that registry.
-`run_site_audit` is not in it. A bounded crawl records a provider cost of 0.
-
-Write scope is required for an operation that can spend. The consent screen
-says write access can run paid operations such as rank checks and backlink
-analysis, charged to the project's payment source: credits, or the project's
-own provider keys.
+Some tools call a paid provider. They need `write` scope, and the consent
+screen warns that write access can run them. Everything else, including
+estimates, previews, stored reports, and **Site Audit** crawls, is free.
 
 ## Who pays
 
-Each provider connection has a provider source:
+Each provider connection has a billing source.
 
-| Source | Who is charged |
+| Billing source | Who is charged |
 | - | - |
-| Credits | The hosted credit balance. The usage page calls this balance out separately from a connection that uses your own keys. |
-| Your own keys | The provider account on that connection. Credits are not charged for that usage. |
+| **Credits** | Your hosted credit balance. **Usage** shows it separately. |
+| **Your own keys** | Your account at that provider. No credits are used. |
 
-Rank checks use the source selected on the connection. A hosted source is
-billed as credits. Your own keys are billed in the provider's own unit.
-Provider cost, the amount a customer is charged, and application credits are
-separate measures. See [Rank measurements](/guides/rank-measurements).
+Rank checks use the billing source set on the connection. **Keyword Research**,
+keyword metrics, **Backlinks**, **Domain Overview**, and ranked keyword
+suggestions always use your own DataForSEO connection. **Brand Visibility**
+can use credits or your own keys. Prompt comparisons at actual cost,
+**Prompt Tracker** runs, and prompt idea generation require your own keys.
 
-Keyword research, keyword metrics, backlinks, domain overview, and ranked
-keyword suggestions spend the project's own DataForSEO connection. They are
-bring-your-own-key lookups. See the API pages linked from each row.
+API, MCP, and SDK calls share the **API & agents** budget. Scheduled work uses
+**App & schedules**. If a call is blocked, check the [error code](/api/errors)
+before retrying.
 
-Brand Visibility can use either a bring-your-own-key connection or deployment
-credits, and it requires an explicit cost cap. Prompt comparison needs a
-guaranteed hard cap or explicit actual-cost consent. Other models, reasoning,
-and search cannot run on credits. They need explicit own-key actual-cost
-consent. Prompt Research generation uses the same own-key actual-cost consent.
-See [Research workspace](/api/research-workspace) and
-[Prompt Tracker](/guides/prompt-tracker).
+- `budget_exhausted` (429) - Check the monthly budget on **Usage**.
+- `credits_exhausted` (402) - Ask the owner to refill the empty credit balance.
+- `byok_required` (403) - Connect your own provider key.
 
-API, MCP, and SDK calls share the programmatic budget (API & agents). App
-schedules use the app budget. A monthly cap is separate from
-`credits_exhausted` and from `byok_required`. See [Errors](/api/errors).
+## Cap the cost
 
-## Tools that spend on the call
+Most tools check `max_cost_cents` against an estimate. Actual costs can exceed
+the estimate, and earlier steps can incur charges before a later step hits the limit.
 
-These tools are inline in the spend registry. `run_rank_check` still lets the
-deployment run the check immediately or queue it.
+- `max_cost_cents: 0` returns cached results only. Cache hits are free.
+- `estimate_only: true` skips paid work. An estimate can still fetch pricing
+  or model details from the provider.
+- Fresh rank checks are never cached, so setting `max_cost_cents` to `0`
+  always rejects them.
+- A cache-only request for AI options that need live pricing can return
+  `pricing_unavailable`.
 
-| Tool | What it spends | Estimate and confirmation |
+`run_rank_check` refuses to start if its estimate exceeds the cap. Ask the agent
+to show the estimate and wait for your approval before every paid call. The
+server cannot enforce your client's confirmation step.
+
+## Tools that spend when called
+
+| Tool | What it buys | Before you run it |
 | - | - | - |
-| `run_rank_check` | Rank check on the connection's provider source. | No `estimate_only` flag. Ask for approval immediately before the call. The server cannot enforce the client's confirmation UI. `max_cost_cents` makes the server refuse the check when the preflight estimate is higher (`cost_limit_exceeded`). See [Checks](/api/checks). |
-| `analyze_backlinks` | Backlinks on the project's own DataForSEO account. | `estimate_only` is a free dry run: no provider call, no budget use, no ledger write. Then set `max_cost_cents` as a best-effort guard. See [Backlinks](/api/backlinks). |
-| `load_more_backlink_rows` | More rows for that backlink snapshot. | Same `estimate_only` dry run, then the paid load. |
-| `analyze_domain_overview` | Domain overview on the project's own DataForSEO account. | Start with `estimate_only`. A paid repeat needs `max_cost_cents`. A cap of 0 allows cache hits only. See [Domain Overview](/api/domain-overview). |
-| `load_domain_overview_history` | Historical index series for an unexpired snapshot. | No `estimate_only` flag. Requires `max_cost_cents`. Use 0 for cache only. |
-| `load_domain_overview_keywords` | One ranked-keyword page for the current domain overview target. | No `estimate_only` flag. Requires `max_cost_cents` because a cache miss can spend. Use 0 for cache only. |
-| `load_domain_overview_pages` | One relevant-page result page for that target. | No `estimate_only` flag. Requires `max_cost_cents` because a cache miss can spend. Use 0 for cache only. |
-| `research_keywords` | Keyword research on the project's own DataForSEO account. | `estimate_only` first, then `max_cost_cents` as a best-effort guard. Clickstream-refined volumes double the provider price. See [Keyword research](/api/keyword-research). |
-| `get_keyword_metrics` | Keyword metrics on that same DataForSEO account. | Same estimate, then best-effort cap. Clickstream doubles the provider price. See [Keyword metrics](/api/keyword-metrics). |
-| `list_ranked_keyword_suggestions` | Ranked keywords on the project's own DataForSEO account. | No `estimate_only` flag in the spend registry. `max_cost_cents` is a best-effort gate and returns `cost_limit_exceeded` when the page estimate is higher. See [Ranked keyword suggestions](/api/ranked-keyword-suggestions). |
-| `analyze_brand_visibility` | Provider-observed brand mentions and citations. | `estimate_only` is available. Requires bring-your-own-key or deployment credits, an explicit cost cap, and write scope. |
-| `compare_ai_prompts` | Synthetic prompt comparison. | `estimate_only` is available. Requires a hard cap or explicit actual-cost consent, plus write scope. |
-| `prompt_research_suggestions_generate` | Prompt Research model work. | Inline spend. Generate only from the unchanged, unexpired preview, with explicit paid consent. The preview tool does not buy model work. Accepted drafts become Prompt Tracker prompts. |
+| `run_rank_check` | One rank check. It runs at once or is queued. | No estimate flag. Set `max_cost_cents`. See [Checks](/api/checks). |
+| `analyze_backlinks` | A backlink snapshot. | `estimate_only`, then `max_cost_cents`. See [Backlinks](/api/backlinks). |
+| `load_more_backlink_rows` | More rows for a snapshot. | Use `estimate_only`, then call again to load rows. |
+| `analyze_domain_overview` | A **Domain Overview** snapshot. | Use `estimate_only` first. If the next call costs money, include `max_cost_cents`. See [Domain Overview](/api/domain-overview). |
+| `load_domain_overview_history` | History for a current snapshot. | Requires `max_cost_cents`; 0 for cache only. |
+| `load_domain_overview_keywords` | One page of ranked keywords. | Requires `max_cost_cents`; 0 for cache only. |
+| `load_domain_overview_pages` | One page of top pages. | Requires `max_cost_cents`; 0 for cache only. |
+| `research_keywords` | Keyword ideas. | `estimate_only`, then `max_cost_cents`. Clickstream volumes double the price. See [Keyword Research](/api/keyword-research). |
+| `get_keyword_metrics` | Keyword metrics. | `estimate_only`, then `max_cost_cents`. Clickstream volumes double the price. See [Keyword metrics](/api/keyword-metrics). |
+| `list_ranked_keyword_suggestions` | Keywords a domain ranks for. | `max_cost_cents`. See [Ranked keyword suggestions](/api/ranked-keyword-suggestions). |
+| `analyze_brand_visibility` | Brand mentions and citations seen by AI providers. | Include `max_cost_cents` with `estimate_only: true` and again when you run it. |
+| `compare_ai_prompts` | A test run of a prompt across models. | For a hard cap, include `max_cost_cents` with `estimate_only: true` and again when you run it. For actual cost, see below. |
+| `prompt_research_suggestions_generate` | AI-generated prompt ideas. | Run `prompt_research_suggestions_preview` first, then generate from that unchanged preview with explicit consent. |
 
-The tool description carries the current per-source estimate from the
-maintained provider rates table. Actual provider cost can differ slightly from
-that table. An estimate is a forecast, not a guaranteed maximum, except where
-the API documents a hard cap.
+For an actual-cost comparison, send `estimate_only: true` with
+`cost_policy: "provider_actual_cost"`, `actual_cost_acknowledgement: "non_guaranteed_estimate_v1"`,
+and an advisory `estimated_cost_limit_cents` instead of `max_cost_cents`.
+After approval, set `estimate_only: false` and add the returned
+`estimate_credentials_ref` and a UUID as `idempotency_key`.
 
-Free estimate tools that are not in the spend registry include
-`estimate_backlinks_cost`, `estimate_keyword_research_cost`,
-`estimate_domain_overview_cost`, and `get_cost_estimate`.
-`preview_prompt_tracker_run` and `prompt_research_suggestions_preview` are previews,
-not purchases.
+You can get free estimates with `estimate_backlinks_cost`,
+`estimate_keyword_research_cost`, `estimate_domain_overview_cost`,
+`get_cost_estimate`, `preview_prompt_tracker_run`, and
+`prompt_research_suggestions_preview`.
 
-## Tools that queue spend
+## Tools that can spend later
 
-These tools do not have to call the provider during the request. The registry
-marks them as deferred spend because a schedule, frequency, or queued run can
-spend later.
+These tools spend nothing during the call, but they can start paid work on a
+schedule or in a queue. Check the schedule and estimate before you approve.
 
-| Tool | Later spend |
+| Tool | Paid work triggered later |
 | - | - |
-| `add_keywords` | A schedule on the new keywords can queue rank checks. |
-| `bulk_update_keywords` | Deferred rank-check spend. The tool can add or remove tags, set frequency, set a target URL, or delete. |
-| `set_keyword_target_url` | A schedule or frequency in the same change can enable recurring checks. |
-| `update_project_defaults` | The project default schedule applies to keywords that do not have their own. |
-| `create_prompt_tracker_run` | Deferred Prompt Tracker. Creating a run does not start an automatic paid baseline. Generation still needs the preview and explicit own-key actual-cost consent. |
-| `create_prompt_tracker_schedule` | Deferred Prompt Tracker when the schedule runs. |
-| `update_prompt_tracker_schedule` | Deferred Prompt Tracker when the updated schedule runs. |
-| `retry_prompt_tracker_run` | Deferred Prompt Tracker for the retry. |
+| `add_keywords` | Scheduled rank checks for the new keywords. |
+| `bulk_update_keywords` | Scheduled rank checks after a frequency change. This tool can also delete keywords if your role allows it. |
+| `update_keyword` | Recurring rank checks after a schedule or frequency change. |
+| `update_project_defaults` | Scheduled rank checks for keywords that inherit the new project depth. |
+| `set_keyword_schedule` | Rank checks for keywords assigned to a schedule. |
+| `create_schedule`, `update_schedule` | Rank checks or **Prompt Tracker** runs on that schedule. |
+| `create_prompt_tracker_run`, `retry_prompt_tracker_run` | The **Prompt Tracker** run. |
+| `create_prompt_tracker_schedule`, `update_prompt_tracker_schedule` | **Prompt Tracker** runs on that schedule. |
 
-Confirm the scope and the estimate before you approve queued work. Some
-provider caps are best effort. `run_rank_check` is the case where
-`max_cost_cents` is enforced against the preflight estimate.
+See [Prompt Tracker](/guides/prompt-tracker) and
+[Read rank results](/guides/rank-measurements) for how these runs are counted.

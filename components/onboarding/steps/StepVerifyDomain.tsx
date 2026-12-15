@@ -69,9 +69,9 @@ export function StepVerifyDomain({
             className="grid gap-3 rounded-card border border-border p-4"
             data-testid="onboarding-verify-domain-dns-loading"
           >
-            <div className="h-4 w-48 animate-pulse rounded bg-bg-inset" />
-            <div className="h-3 w-72 animate-pulse rounded bg-bg-inset" />
-            <div className="h-9 w-40 animate-pulse rounded-control bg-bg-inset" />
+            <div className="h-4 w-48 motion-safe:animate-pulse rounded-control bg-bg-inset" />
+            <div className="h-3 w-72 motion-safe:animate-pulse rounded-control bg-bg-inset" />
+            <div className="h-9 w-40 motion-safe:animate-pulse rounded-control bg-bg-inset" />
           </div>
         ) : null}
       </div>

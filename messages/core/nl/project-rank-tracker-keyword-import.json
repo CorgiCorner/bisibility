@@ -393,7 +393,10 @@
             "bestRetainedShort": "Beste behouden #{position}",
             "retainedUrlShort": "Laatst bekend",
             "freshnessUnknownHelp": "We kunnen niet bevestigen hoe actueel dit resultaat is."
-          }
+          },
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "runChecks": {
           "top": "Top {depth, number}",
@@ -715,7 +718,10 @@
           "aiOverviewShown": "Opgeslagen AI Overview",
           "aiOverviewShownDescription": "De laatste voltooide check heeft een AI Overview-resultaat opgeslagen.",
           "volumeMinimumAria": "Minimaal maandelijks zoekvolume",
-          "volumeMaximumAria": "Maximaal maandelijks zoekvolume"
+          "volumeMaximumAria": "Maximaal maandelijks zoekvolume",
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "savedViews": {
           "allKeywords": "Alle zoekwoorden",

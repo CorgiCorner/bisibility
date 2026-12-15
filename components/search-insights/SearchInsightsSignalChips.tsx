@@ -16,6 +16,7 @@ export type SearchInsightsSignalChipsProps = {
   conversionsCard?: ReactNode;
   /** Slot for the optional second-source card, which is not a peer of the two chips. */
   ga4Card?: ReactNode;
+  decorative?: boolean;
   namedQueryCount: number;
   onOpenBand?: () => void;
   onOpenOverlap?: () => void;
@@ -29,6 +30,7 @@ export type SearchInsightsSignalResult =
 
 function Chip({
   count,
+  decorative = false,
   icon: Glyph,
   onOpen,
   state,
@@ -37,6 +39,7 @@ function Chip({
   which,
 }: Readonly<{
   count?: number;
+  decorative?: boolean;
   icon: Icon;
   onOpen?: () => void;
   state: "error" | "pending" | "ready";
@@ -46,17 +49,8 @@ function Chip({
 }>) {
   const format = useFormatter();
   const t = useTranslations("projectSearchInsights.copy");
-  return (
-    <button
-      className="flex items-center gap-3 rounded-card border border-border bg-bg-elev px-4 py-3 text-left hover:border-border-control-hover"
-      onClick={() => {
-        track("search_insights_chip_opened", { which });
-        onOpen?.();
-      }}
-      aria-busy={state === "pending"}
-      disabled={state !== "ready"}
-      type="button"
-    >
+  const content = (
+    <>
       <span className="grid h-9.5 w-9.5 shrink-0 place-items-center rounded-control bg-bg-sunken text-fg-muted">
         <Glyph aria-hidden size={19} weight="regular" />
       </span>
@@ -69,7 +63,7 @@ function Chip({
             {state === "pending" ? (
               <span
                 aria-hidden
-                className="h-3.5 w-full animate-pulse rounded-control bg-bg-sunken"
+                className="h-3.5 w-full motion-safe:animate-pulse rounded-control bg-bg-sunken"
               />
             ) : null}
             {state === "ready" && count !== undefined ? format.number(count) : null}
@@ -81,12 +75,35 @@ function Chip({
         <span className="text-ui-caption text-fg-muted">{sub}</span>
       </span>
       <CaretRight aria-hidden className="shrink-0 text-fg-muted" size={13} weight="regular" />
+    </>
+  );
+  if (state !== "ready") {
+    return (
+      <div
+        aria-busy={!decorative && state === "pending" ? "true" : undefined}
+        className="flex items-center gap-3 rounded-card border border-border bg-bg-elev px-4 py-3 text-left"
+      >
+        {content}
+      </div>
+    );
+  }
+  return (
+    <button
+      className="flex items-center gap-3 rounded-card border border-border bg-bg-elev px-4 py-3 text-left hover:border-border-control-hover"
+      onClick={() => {
+        track("search_insights_chip_opened", { which });
+        onOpen?.();
+      }}
+      type="button"
+    >
+      {content}
     </button>
   );
 }
 
 export function SearchInsightsSignalChips({
   conversionsCard,
+  decorative = false,
   ga4Card,
   namedQueryCount,
   onOpenBand,
@@ -103,6 +120,7 @@ export function SearchInsightsSignalChips({
       {/* The band is named, not nicknamed: the number cannot mean two things, the jargon can. */}
       <Chip
         count={bandCount}
+        decorative={decorative}
         icon={Target}
         onOpen={
           onOpenBand ??
@@ -117,6 +135,7 @@ export function SearchInsightsSignalChips({
       />
       <Chip
         count={overlapCount}
+        decorative={decorative}
         icon={Intersect}
         onOpen={
           onOpenOverlap ??

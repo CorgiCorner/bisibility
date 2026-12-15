@@ -573,7 +573,13 @@
         "impressions": "Impressions (28d)",
         "ctr": "CTR",
         "avgPosition": "Avg. position",
-        "noData": "No data"
+        "noData": "No data",
+        "partialAudit": "částečný audit",
+        "checkedOfTotal": "z {total, number} sledovaných ({checked, number} ve výsledcích)",
+        "filtered": "Filtered",
+        "filterImproved": "Filter improved keywords ({count, number})",
+        "filterDeclined": "Filter declined keywords ({count, number})",
+        "partialBadge": "Částečný"
       },
       "frozenPrompt": "Tento projekt je zmrazený. <verify>Ověřte vlastnictví svého webu</verify>, abyste ho aktivovali.",
       "quickCheck": {

@@ -193,6 +193,20 @@
         "non_html": "Kontrollera svarets innehållstyp om den här URL:en ska leverera en webbsida.",
         "robots_disallowed": "Granska robots.txt-regeln om du förväntar dig att sökrobotar ska komma åt den här URL:en.",
         "other": "Granska den registrerade observationen för den här URL:en."
+      },
+      "openInPages": "Open in Pages",
+      "searchPlaceholder": "Filter issues or URLs…",
+      "urlSearchPlaceholder": "Filter URLs…",
+      "noMatchingIssues": "No issues match the current filter.",
+      "noMatchingUrls": "No URLs match this search.",
+      "onlyWithIssues": "Only with issues ({count, number})",
+      "allPages": "All URLs ({count, number})",
+      "severityFilter": {
+        "ariaLabel": "Filter issues by severity",
+        "all": "All ({count, number})",
+        "error": "Errors ({count, number})",
+        "warning": "Warnings ({count, number})",
+        "info": "Info ({count, number})"
       }
     },
     "allowance": {
@@ -236,7 +250,18 @@
       "healthScore": "Health Score",
       "crawledPages": "Crawled pages",
       "errors": "Errors",
-      "warnings": "Warnings"
+      "warnings": "Warnings",
+      "partial": "Delvis"
+    },
+    "config": {
+      "pageLimit": "{count, plural, one {Gräns: # sida} other {Gräns: # sidor}}",
+      "schedule": "Schema: {cadence}",
+      "cadences": {
+        "off": "Off",
+        "daily": "Daily",
+        "weekly": "Weekly",
+        "monthly": "Monthly"
+      }
     }
   }
 }

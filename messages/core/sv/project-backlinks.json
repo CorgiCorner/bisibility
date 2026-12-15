@@ -20,7 +20,9 @@
         "subdomainsHelp": "Räknar länkar till blog.acme-store.com och andra underdomäner som en del av profilen. Ändrar inte priset.",
         "pricing": "Hur prissätts det här?",
         "needTarget": "Ange en domän först – priset visas här",
-        "provider": "Backlinkkälla"
+        "provider": "Backlinkkälla",
+        "changeTarget": "Byt mål",
+        "collapseForm": "Dölj"
       },
       "demo": {
         "title": "Backlinks",
@@ -74,7 +76,7 @@
         "freeFilters": "Sortering och filtrering av hämtade rader är gratis",
         "fetched": "Hämtade {fetched, plural, one {#} other {#}} av {total, plural, one {# länk} other {# länkar}}",
         "coverage": "Täckning",
-        "domainAuthority": "Domänauktoritet",
+        "domainAuthority": "Domain Rating",
         "spam": "Spam",
         "links": "Länkar",
         "firstSeen": "Först upptäckt",
@@ -97,7 +99,8 @@
         "aggregateWithin": "{label}-vy inom hämtade rader ({fetched, number} av {total, number})",
         "anchor": "Ankartext",
         "referringDomain": "Refererande domän",
-        "topPage": "Toppsida"
+        "topPage": "Toppsida",
+        "domainRatingAbbr": "DR"
       },
       "filters": {
         "anyTime": "Hela perioden",
@@ -111,7 +114,7 @@
         "title": "Filter",
         "linkType": "Länktyp",
         "metrics": "Mätvärden",
-        "domainAuthority": "Domänauktoritet",
+        "domainAuthority": "Domain Rating",
         "spamScore": "Spampoäng",
         "firstSeen": "Först upptäckt",
         "textMatch": "Textmatchning",
@@ -151,7 +154,11 @@
         "removeRecent": "Ta bort {target} från senaste mål",
         "historyUnavailable": "Historiken är inte tillgänglig för det här resultatet. Sammanfattningen och länkarna är fortfarande tillgängliga.",
         "source": "Källa: {provider}",
-        "unknownSource": "Okänd källa"
+        "unknownSource": "Okänd källa",
+        "costDetails": "Kostnadsdetaljer",
+        "hideSummary": "Dölj sammanfattning",
+        "showSummary": "Visa sammanfattning",
+        "cacheExpiredHint": "Sparad cache har gått ut. Granska det uppskattade priset ovan och kör en ny analys."
       },
       "summary": {
         "per30Days": "/ 30d",
@@ -173,12 +180,13 @@
         "totalsAria": "Totalt antal backlinks",
         "backlinks": "Backlinks",
         "referringDomains": "Refererande domäner",
-        "domainRank": "Domänrankning",
+        "domainRank": "Domain Rating",
         "targetSpam": "Spampoäng för målet",
         "dofollowLinks": "Dofollowlänkar",
         "referringPages": "Refererande sidor",
         "brokenBacklinks": "Brutna backlinks",
-        "brokenPages": "Trasiga sidor"
+        "brokenPages": "Trasiga sidor",
+        "lossSummaryMonths": "länkar på {months, plural, one {# månad} other {# månader}} – största förlust: {loss, number} i {month}"
       },
       "export": {
         "button": "Exportera",
@@ -205,6 +213,27 @@
         "costUnknown": "Den totala kostnaden är okänd.",
         "knownSummaryCost": "Känd kostnad för sammanfattningen: {cost}",
         "previousResult": "Föregående lyckade resultat. Den misslyckade analysen ersatte det inte."
+      },
+      "referringDomainsPanel": {
+        "promptDescription": "Showing referring domains grouped from fetched link rows. Load the full referring domains list directly from the index (estimated {count, number} total).",
+        "loadButton": "Load referring domains",
+        "loading": "Loading referring domains...",
+        "loadNext": "Load next 100 domains",
+        "loadingNext": "Loading next 100 domains...",
+        "refresh": "Refresh",
+        "loadFailed": "Referring domains could not be loaded. Try again.",
+        "loadedSummary": "Showing {loaded, number} of {total, number} referring domains",
+        "searchAria": "Filter referring domains",
+        "searchPlaceholder": "Filter domain...",
+        "columns": {
+          "domain": "Referring domain",
+          "rank": "DR",
+          "backlinks": "Backlinks",
+          "dofollow": "Dofollow",
+          "pages": "Ref. pages",
+          "spam": "Spam",
+          "firstSeen": "First seen"
+        }
       }
     }
   }

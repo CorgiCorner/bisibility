@@ -71,9 +71,9 @@ export function TrackQueryDialogLoading({
       title={trackDialogTitle(query, t)}
     >
       <div aria-label={t("trackDialogLoading")} className="flex flex-col gap-3.5" role="status">
-        <div className="h-16 animate-pulse rounded-card bg-bg-sunken" />
-        <div className="h-20 animate-pulse rounded-card bg-bg-sunken" />
-        <div className="h-16 animate-pulse rounded-card bg-bg-sunken" />
+        <div className="h-16 motion-safe:animate-pulse rounded-card bg-bg-sunken" />
+        <div className="h-20 motion-safe:animate-pulse rounded-card bg-bg-sunken" />
+        <div className="h-16 motion-safe:animate-pulse rounded-card bg-bg-sunken" />
       </div>
     </Modal>
   );

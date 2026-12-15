@@ -21,7 +21,9 @@
         "wholeDomain": "전체 도메인",
         "change": "변경",
         "scopeHelp": "범위는 입력한 내용에서 판단해요. 서브도메인을 입력하면 해당 서브도메인만 분석해요.",
-        "previousResult": "아래 결과는 여전히 {target}의 결과예요."
+        "previousResult": "아래 결과는 여전히 {target}의 결과예요.",
+        "changeTarget": "대상 변경",
+        "collapseForm": "접기"
       },
       "demo": {
         "title": "Domain Overview",
@@ -196,7 +198,12 @@
           "rate_limited": "요청 한도에 걸렸어요. 잠시 후 다시 시도하세요.",
           "provider_error": "프로바이더가 이 행을 반환하지 못했어요.",
           "unexpected": "예기치 않은 오류로 수집하지 못했어요."
-        }
+        },
+        "costDetails": "비용 세부 정보",
+        "pageBacklinks": "백링크",
+        "openPageBacklinks": "{path} 백링크 확인",
+        "pagePages": "Pages",
+        "openPageInPages": "Open {path} in Pages"
       }
     }
   }

@@ -1,48 +1,51 @@
 ---
 title: "Provider connections"
-description: "Connect, test, configure, and disconnect project providers over the REST API."
+description: "Connect, test, order, and disconnect a project's providers over the REST API."
 ---
 
-Paths are relative to `/api/v1`. All routes use a project-scoped API key -
-`Authorization: Bearer <api_key>` - that must belong to the project in the
-path. See [Authentication](/authentication) for scopes.
+A provider is an outside data service, such as a SERP, analytics, or AI model
+service. These routes manage a project's provider connections, the same ones
+you see on the **Providers** page. Listing requires the `read` scope. Connecting,
+testing, changing, and disconnecting require the `write` scope and an admin or owner
+role.
 
-| Method | Path | Purpose |
-| - | - | - |
-| `GET` | `/projects/{project_id}/providers` | List the provider catalog and connection state. |
-| `POST` | `/projects/{project_id}/providers/{provider_id}/connect` | Encrypt and save provider credentials or settings. |
-| `POST` | `/projects/{project_id}/providers/{provider_id}/test` | Test credentials without saving a new connection. |
-| `PATCH` | `/projects/{project_id}/providers/{provider_id}` | Change enabled or priority settings. |
-| `DELETE` | `/projects/{project_id}/providers/{provider_id}` | Disconnect the provider and delete stored credentials. |
+## Connect a provider
 
-Model providers are OpenAI (`openai`), Anthropic (`anthropic`), OpenRouter
-(`openrouter`), and Vercel AI Gateway (`vercel_ai_gateway`). All four IDs are
-accepted by the connect, test, settings and disconnect routes above. Connect
-your own provider API key with `credentials.api_key`; credentials are stored
-encrypted and secret values are not returned. PATCH updates only `enabled` and `priority` for every provider;
-it does not update costs. Priority does not select or reorder Model Playground columns:
-each column explicitly selects its provider and model.
+```bash
+curl "$BISIBILITY_BASE_URL/projects/prj_a00000000000000000000000/providers/openai/connect" \
+  -X POST \
+  -H "Authorization: Bearer $BISIBILITY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{ "credentials": { "api_key": "'"$OPENAI_API_KEY"'" } }'
+```
 
-SERP and data providers can set `cost_per_check` on connect. Later manual cost
-and feature-rate changes are made in the app's provider settings; there is no
-separate REST cost or rates route. Model connections reject `cost_per_check` on connect
-and do not support those manual cost or feature-rate settings. Model requests
-are billed to your account by the selected provider.
-Column model, workspace and routing settings are configured in Model Playground,
-separately from these connection settings.
-See [Model Playground](/guides/model-playground) for the available comparison UI.
+Each provider's credential fields are listed in [Providers](/integrations).
+bisibility stores credentials encrypted and never returns them. Run
+`testProviderConnection` with the same body to check credentials without saving
+them. Check for `ok: true` on success. The `message` varies by provider.
 
-Provider-specific credential fields and fallback behavior are described in
-[Integrations](/integrations). Secret values are accepted on writes but are
-never returned by list responses.
+- **Model providers:** `openai`, `anthropic`, `openrouter`, and `vercel_ai_gateway`.
+  The provider bills your account directly.
+  Model connections reject `cost_per_check` on connect.
+  Priority does not select or reorder Model Playground columns: you choose
+  the provider and model per column in [Model Playground](/guides/model-playground).
+- **Cost per check:**
+  SERP and data providers can set `cost_per_check` on connect.
+  Change costs and rates later in the app.
+- **Plausible:** `credentials.login` is the site ID (such as `example.com`, the
+  project domain by default) and `credentials.api_key` is the Stats API token.
 
-New SERP connections append after existing providers and start switched off unless no other SERP connection is enabled. This initial placement and activation apply even when connect supplies `priority` or `enabled`. Use PATCH to activate or reorder the connection after saving it. Reconnecting with omitted `priority` preserves its place; `priority: 0` on reconnect or PATCH promotes the provider and renumbers the chain. Other explicit priority values reorder existing connections.
+PATCH updates only `enabled` and `priority` for every provider. It does not
+update costs.
 
-For Plausible, `credentials.login` is the site domain configured in Plausible (its `site_id`, such as `example.com`) and defaults to the project domain when omitted; `credentials.api_key` is the Stats API token. A successful test returns `message: "Connected."` for SERP providers and `"Connected · <detail>."` for analytics providers.
+## Order SERP providers
 
-The generated
-[OpenAPI JSON](https://bisibility.com/api/v1/openapi.json) remains the
-machine-readable source of truth for request and response schemas.
+SERP providers form a fallback chain, tried from top to bottom. A new SERP
+connection joins at the bottom and starts enabled only if no other SERP
+connection is enabled. For a new SERP connection, `connectProvider` ignores
+`enabled` and `priority`. Set them afterward with `updateProviderSettings`.
+`priority: 0` moves a provider to the top. Reconnecting without `priority`
+keeps its place.
 
 ## Related operations
 
@@ -51,5 +54,3 @@ machine-readable source of truth for request and response schemas.
 - [`POST /projects/{project_id}/providers/{provider_id}/test`](/api-reference/providers/test-a-provider-connection) (`testProviderConnection`)
 - [`PATCH /projects/{project_id}/providers/{provider_id}`](/api-reference/providers/update-provider-settings) (`updateProviderSettings`)
 - [`DELETE /projects/{project_id}/providers/{provider_id}`](/api-reference/providers/disconnect-a-provider) (`disconnectProvider`)
-
-Exact request and response schemas live in the generated API Reference.

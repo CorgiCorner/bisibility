@@ -10,7 +10,7 @@ import {
   renderDashboardFreeCheckExtension,
 } from "@/components/shell/DashboardActivationExtension";
 import { PageContent } from "@/components/shell/PageContent";
-import { DashboardLoadingContent } from "@/components/tracking-loading/DashboardLoading";
+import { DashboardLoadingFallback } from "@/components/tracking-loading/DashboardLoading";
 import { HashScrollAnchor } from "@/components/ui/HashScrollAnchor";
 import { loadCoreMessages } from "@/i18n/catalog-loader.server";
 import type { AppLocale } from "@/i18n/config";
@@ -248,7 +248,7 @@ export default async function DashboardPage({
             isSample ? (
               <OverviewSkeleton />
             ) : (
-              <DashboardLoadingContent
+              <DashboardLoadingFallback
                 preset={
                   search?.dashboardView === "general" ||
                   search?.dashboardView === "local" ||

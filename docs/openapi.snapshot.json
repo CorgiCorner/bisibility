@@ -6691,8 +6691,20 @@
       },
       "Competitor": {
         "properties": {
+          "aliases": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
           "domain": {
             "type": "string"
+          },
+          "excluded_names": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
           },
           "id": {
             "example": "cmp_a00000000000000000000000",
@@ -6702,6 +6714,12 @@
           },
           "label": {
             "type": ["string", "null"]
+          },
+          "source": {
+            "enum": ["manual", "suggested"],
+            "type": "string",
+            "x-bisibility-enum": "open",
+            "x-bisibility-name": "CompetitorSource"
           }
         },
         "required": ["id", "domain"],
@@ -37623,10 +37641,10 @@
                       "position": {
                         "default": [],
                         "items": {
-                          "enum": ["top3", "top10", "11-50", "51-100"],
+                          "enum": ["top3", "4-10", "top10", "11-20", "21-50", "11-50", "51-100"],
                           "type": "string"
                         },
-                        "maxItems": 4,
+                        "maxItems": 7,
                         "type": "array"
                       },
                       "schedule": {
@@ -37850,10 +37868,10 @@
                       "position": {
                         "default": [],
                         "items": {
-                          "enum": ["top3", "top10", "11-50", "51-100"],
+                          "enum": ["top3", "4-10", "top10", "11-20", "21-50", "11-50", "51-100"],
                           "type": "string"
                         },
-                        "maxItems": 4,
+                        "maxItems": 7,
                         "type": "array"
                       },
                       "schedule": {
@@ -84656,10 +84674,18 @@
                                       "position": {
                                         "default": [],
                                         "items": {
-                                          "enum": ["top3", "top10", "11-50", "51-100"],
+                                          "enum": [
+                                            "top3",
+                                            "4-10",
+                                            "top10",
+                                            "11-20",
+                                            "21-50",
+                                            "11-50",
+                                            "51-100"
+                                          ],
                                           "type": "string"
                                         },
-                                        "maxItems": 4,
+                                        "maxItems": 7,
                                         "type": "array"
                                       },
                                       "schedule": {
@@ -84896,10 +84922,18 @@
                                       "position": {
                                         "default": [],
                                         "items": {
-                                          "enum": ["top3", "top10", "11-50", "51-100"],
+                                          "enum": [
+                                            "top3",
+                                            "4-10",
+                                            "top10",
+                                            "11-20",
+                                            "21-50",
+                                            "11-50",
+                                            "51-100"
+                                          ],
                                           "type": "string"
                                         },
-                                        "maxItems": 4,
+                                        "maxItems": 7,
                                         "type": "array"
                                       },
                                       "schedule": {
@@ -85672,10 +85706,18 @@
                                 "position": {
                                   "default": [],
                                   "items": {
-                                    "enum": ["top3", "top10", "11-50", "51-100"],
+                                    "enum": [
+                                      "top3",
+                                      "4-10",
+                                      "top10",
+                                      "11-20",
+                                      "21-50",
+                                      "11-50",
+                                      "51-100"
+                                    ],
                                     "type": "string"
                                   },
-                                  "maxItems": 4,
+                                  "maxItems": 7,
                                   "type": "array"
                                 },
                                 "schedule": {
@@ -85906,10 +85948,18 @@
                                 "position": {
                                   "default": [],
                                   "items": {
-                                    "enum": ["top3", "top10", "11-50", "51-100"],
+                                    "enum": [
+                                      "top3",
+                                      "4-10",
+                                      "top10",
+                                      "11-20",
+                                      "21-50",
+                                      "11-50",
+                                      "51-100"
+                                    ],
                                     "type": "string"
                                   },
-                                  "maxItems": 4,
+                                  "maxItems": 7,
                                   "type": "array"
                                 },
                                 "schedule": {

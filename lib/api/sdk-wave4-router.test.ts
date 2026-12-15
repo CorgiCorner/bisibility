@@ -238,7 +238,7 @@ beforeEach(() => {
   const competitor = {
     id: "competitor-db",
     publicId: competitorId,
-    domain: "example.com",
+    domain: "competitor.example",
     label: null,
   };
   mocks.prisma.competitor.findFirst.mockResolvedValue(competitor);
@@ -337,10 +337,21 @@ beforeEach(() => {
 describe("SDK wave 4 core operations through the real router", () => {
   it("adds and removes a competitor using the domain service serializers", async () => {
     const added = await call("POST", `projects/${projectId}/competitors`, {
-      domain: "example.com",
+      domain: "competitor.example",
     });
     expect(added.status).toBe(201);
-    expect(await added.json()).toEqual({ id: competitorId, domain: "example.com", label: null });
+    expect(await added.json()).toEqual({
+      aliases: [],
+      id: competitorId,
+      domain: "competitor.example",
+      excluded_names: [],
+      label: null,
+      source: "manual",
+    });
+    const ownRejected = await call("POST", `projects/${projectId}/competitors`, {
+      domain: "example.com",
+    });
+    expect(ownRejected.status).toBe(400);
     const removed = await call("DELETE", `projects/${projectId}/competitors/${competitorId}`);
     expect(removed.status).toBe(200);
     expect(await removed.json()).toEqual({ removed: true });

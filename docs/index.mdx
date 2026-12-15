@@ -1,48 +1,26 @@
 ---
 title: "Documentation"
-description: "Choose how to run bisibility: evaluate locally, use the hosted Cloud, self-host in production, or build against the API."
+description: "Choose how to run bisibility and where to start."
 ---
 
-bisibility is a self-hostable SEO research and search visibility application
-with bring-your-own SERP and analytics providers and a REST API under `/api/v1`.
-Pick one of the four paths below, then follow its dedicated guide.
+bisibility is an open-source SEO dashboard for tracking rankings, researching
+keywords and backlinks, and monitoring AI answers. Use your own provider
+accounts on the hosted Cloud or a self-hosted instance.
 
 <CardGroup cols={2}>
-  <Card title="Evaluate locally" icon="rocket" href="/quickstart">
-    Run a throwaway local demo with synthetic seeded data. The demo uses a
-    fixed sign-in code that is intentionally insecure, and it is not a
-    production installation. Start here to try the product in minutes without
-    a provider account.
+  <Card title="Try the local demo" icon="rocket" href="/quickstart">
+    Run it on your computer with synthetic data. No provider account needed.
   </Card>
   <Card title="Use the hosted Cloud" icon="cloud" href="/hosted-quickstart">
-    Let the platform operate the runtime for you. You connect your own
-    provider credentials and pay the provider directly. Start with the
-    [Hosted quickstart](/hosted-quickstart), then read
-    [Deployment options](/deployment-options) to compare the hosted Cloud with
-    the local demo and production self-hosting.
+    Sign in, add your website, and run your first rank check.
   </Card>
-  <Card title="Self-host in production" icon="server" href="/self-hosting">
-    Operate the full stack yourself. You own PostgreSQL, Valkey, secrets,
-    backups, upgrades, and provider billing. Scheduled work requires the
-    worker and Temporal; manual checks do not require Temporal.
+  <Card title="Self-host an instance" icon="server" href="/self-hosting">
+    Run the app, worker, and database on your own infrastructure.
   </Card>
-  <Card title="Build with the API, SDK, CLI, or MCP" icon="code" href="/api/quickstart">
-    Authenticate and make your first REST request with the
-    [API quickstart](/api/quickstart). For typed clients and tooling, see the
-    [SDK overview](/sdks/overview), the [CLI](/cli), the
-    [MCP server](/sdks/mcp), and the [AI agents](/agents) guide.
+  <Card title="Build with the API" icon="code" href="/api/quickstart">
+    Automate with the REST API, SDKs, CLI, or MCP server.
   </Card>
 </CardGroup>
 
-## Where to go next
-
-- After you have a project, [Use Bisibility](/integrations) covers markets,
-  keywords, rank checks, research, and Search Console in the app.
-- The exact HTTP contract lives in the generated [API Reference][api-reference-index], not on this page.
-- To compare the hosted Cloud, the local demo, and production self-hosting in
-  one place, read [Deployment options](/deployment-options).
-- To authenticate API requests, read [Authentication](/authentication).
-- Instance administrators configure OAuth, workers, and upgrades under
-  [Self-hosting](/self-hosting).
-
-[api-reference-index]: /api-reference/discovery/get-api-capabilities
+Compare ways to run bisibility in [Deployment options](/deployment-options).
+Unfamiliar terms are defined in the [Glossary](/glossary).

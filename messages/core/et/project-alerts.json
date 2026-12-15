@@ -126,7 +126,8 @@
         "rule": "Reegel",
         "project": "Projekt",
         "condition": "Tingimus"
-      }
+      },
+      "anyTrackedCompetitor": "Ükskõik milline jälgitav konkurent"
     },
     "delivery": {
       "deadLetter": "Ebaõnnestus / kohaletoimetamatu",
@@ -175,7 +176,8 @@
       "statusLearning": "Õpib",
       "statusSetup": "Vajab seadistamist",
       "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · mõõdiku „Klikid” langus · {percent, number}%} rise {AI Search · mõõdiku „Klikid” tõus · {percent, number}%} other {AI Searchi mõõdiku muutus · {percent, number}%}}} impressions {{direction, select, drop {AI Search · mõõdiku „Näitamised” langus · {percent, number}%} rise {AI Search · mõõdiku „Näitamised” tõus · {percent, number}%} other {AI Searchi mõõdiku muutus · {percent, number}%}}} ctr {{direction, select, drop {AI Search · mõõdiku „CTR” langus · {percent, number}%} rise {AI Search · mõõdiku „CTR” tõus · {percent, number}%} other {AI Searchi mõõdiku muutus · {percent, number}%}}} other {AI Searchi mõõdiku muutus · {percent, number}%}}",
-      "aiSearchPeriod": "{days, number} päeva"
+      "aiSearchPeriod": "{days, number} päeva",
+      "anyTrackedCompetitor": "Ükskõik milline jälgitav konkurent"
     },
     "drawer": {
       "savePaused": "Salvesta peatatuna",
@@ -296,7 +298,13 @@
         "target": "Valige vähemalt üks sihtmärk.",
         "thresholdPosition": "Valige lävendpositsioon.",
         "topN": "Valige Top N piir."
-      }
+      },
+      "anyTrackedCompetitor": "Ükskõik milline jälgitav konkurent",
+      "chooseCompetitor": "Vali konkurent",
+      "customCompetitorDomain": "Kohandatud domeen...",
+      "customCompetitorLabel": "Kohandatud konkurendi domeen",
+      "useAnyTrackedCompetitor": "Või jälgi iga jälgitavat konkurenti",
+      "customCompetitorPlaceholder": "competitor.com"
     },
     "webhook": {
       "description": "Sündmused: alert.fired, alert.digest ja alert.daily_cap_reached. Iga selle projekti lubatud lõpp-punkt saab iga webhooki kanali märguande. HMAC-salavõti on salvestatult krüpteeritud, ainult kirjutatav ja seda ei saa hiljem lugeda.",

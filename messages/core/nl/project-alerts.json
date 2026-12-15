@@ -126,7 +126,8 @@
         "rule": "Regel",
         "project": "Project",
         "condition": "Voorwaarde"
-      }
+      },
+      "anyTrackedCompetitor": "Elke gevolgde concurrent"
     },
     "delivery": {
       "deadLetter": "Mislukt / onbestelbaar",
@@ -175,7 +176,8 @@
       "statusLearning": "In leerfase",
       "statusSetup": "Instellen nodig",
       "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · daling bij Klikken · {percent, number}%} rise {AI Search · stijging bij Klikken · {percent, number}%} other {Wijziging in AI Search-statistiek · {percent, number}%}}} impressions {{direction, select, drop {AI Search · daling bij Vertoningen · {percent, number}%} rise {AI Search · stijging bij Vertoningen · {percent, number}%} other {Wijziging in AI Search-statistiek · {percent, number}%}}} ctr {{direction, select, drop {AI Search · daling bij CTR · {percent, number}%} rise {AI Search · stijging bij CTR · {percent, number}%} other {Wijziging in AI Search-statistiek · {percent, number}%}}} other {Wijziging in AI Search-statistiek · {percent, number}%}}",
-      "aiSearchPeriod": "{days, number} dagen"
+      "aiSearchPeriod": "{days, number} dagen",
+      "anyTrackedCompetitor": "Elke gevolgde concurrent"
     },
     "drawer": {
       "savePaused": "Gepauzeerd opslaan",
@@ -296,7 +298,13 @@
         "target": "Kies ten minste één doel.",
         "thresholdPosition": "Kies een drempelpositie.",
         "topN": "Kies de Top-N-grens."
-      }
+      },
+      "anyTrackedCompetitor": "Elke gevolgde concurrent",
+      "chooseCompetitor": "Kies een concurrent",
+      "customCompetitorDomain": "Aangepast domein...",
+      "customCompetitorLabel": "Aangepast concurrentdomein",
+      "useAnyTrackedCompetitor": "Of volg elke gevolgde concurrent",
+      "customCompetitorPlaceholder": "competitor.com"
     },
     "webhook": {
       "description": "Gebeurtenissen: alert.fired, alert.digest en alert.daily_cap_reached. Elk ingeschakeld eindpunt in dit project ontvangt elke alert via het webhookkanaal. De geheime HMAC-sleutel wordt versleuteld opgeslagen, is alleen-schrijven en kan niet worden teruggelezen.",

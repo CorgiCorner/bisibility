@@ -22,7 +22,7 @@ export async function unknownBacklinksSnapshotId(input: {
       AND "targetScope" = ${input.scope} AND "includeSubdomains" = ${input.includeSubdomains}
       AND summary ->> '_mode' = ${input.mode}
       ${input.now ? Prisma.sql`AND "expiresAt" > ${input.now}` : Prisma.empty}
-      ${input.minRows === undefined ? Prisma.empty : Prisma.sql`AND "fetchedRowCount" >= ${input.minRows}`}
+      ${input.minRows === undefined ? Prisma.empty : Prisma.sql`AND ("fetchedRowCount" >= ${input.minRows} OR "fetchedRowCount" >= "totalRowsAvailable")`}
       AND (
         jsonb_typeof(summary -> '_provider') IS DISTINCT FROM 'string'
         OR btrim(summary ->> '_provider', ${whitespace}) = ''

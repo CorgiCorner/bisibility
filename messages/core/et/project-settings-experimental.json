@@ -5,6 +5,7 @@
     "module": {
       "competitors": "Konkurendid"
     },
-    "saveError": "Katselisi mooduleid ei õnnestunud salvestada."
+    "saveError": "Katselisi mooduleid ei õnnestunud salvestada.",
+    "empty": "Eksperimentaalsed moodulid pole praegu saadaval."
   }
 }

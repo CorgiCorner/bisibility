@@ -21,6 +21,10 @@ export type AlertsPageContentProps = {
   gscConnected: boolean;
   gscInstallHref: string;
   hasTrackedKeywords: boolean;
+  initialNewRule?: {
+    competitorDomain?: string | null;
+    conditionType: "competitor_overtake";
+  } | null;
   projectDomain?: string | null;
   projectId: string;
   projectName?: string;

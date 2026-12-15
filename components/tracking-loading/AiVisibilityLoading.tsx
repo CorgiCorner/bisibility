@@ -4,7 +4,7 @@ import { LoadingBar as Bar, LoadingPanel as Panel } from "./LoadingPrimitives";
 /** Matches the visibility form, rather than the unrelated keyword research search box. */
 export function AiVisibilityLoading() {
   return (
-    <PageContent variant="section" aria-hidden>
+    <PageContent variant="section" aria-hidden inert>
       <div className="grid min-w-0 grid-cols-1 gap-5" data-tracking-loading="ai-visibility">
         <div className="grid h-[4.875em] max-w-3xl content-between text-ui-body sm:h-[3.25em]">
           <Bar className="h-3 w-full" />

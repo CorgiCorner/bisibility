@@ -126,7 +126,8 @@
         "rule": "Pravidlo",
         "project": "Projekt",
         "condition": "Podmínka"
-      }
+      },
+      "anyTrackedCompetitor": "Jakýkoli sledovaný konkurent"
     },
     "delivery": {
       "deadLetter": "Selhalo / nedoručitelné",
@@ -175,7 +176,8 @@
       "statusLearning": "Učí se",
       "statusSetup": "Vyžaduje nastavení",
       "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · Kliknutí zaznamenaly pokles · {percent, number}%} rise {AI Search · Kliknutí zaznamenaly nárůst · {percent, number}%} other {Změna metriky AI Search · {percent, number}%}}} impressions {{direction, select, drop {AI Search · Zobrazení zaznamenaly pokles · {percent, number}%} rise {AI Search · Zobrazení zaznamenaly nárůst · {percent, number}%} other {Změna metriky AI Search · {percent, number}%}}} ctr {{direction, select, drop {AI Search · CTR poklesla · {percent, number}%} rise {AI Search · CTR vzrostla · {percent, number}%} other {Změna metriky AI Search · {percent, number}%}}} other {Změna metriky AI Search · {percent, number}%}}",
-      "aiSearchPeriod": "{days, number} dní"
+      "aiSearchPeriod": "{days, number} dní",
+      "anyTrackedCompetitor": "Jakýkoli sledovaný konkurent"
     },
     "drawer": {
       "savePaused": "Uložit pozastavené",
@@ -296,7 +298,13 @@
         "target": "Vyberte alespoň jeden cíl.",
         "thresholdPosition": "Vyberte prahovou pozici.",
         "topN": "Vyberte hranici Top N."
-      }
+      },
+      "anyTrackedCompetitor": "Jakýkoli sledovaný konkurent",
+      "chooseCompetitor": "Vyberte konkurenta",
+      "customCompetitorDomain": "Vlastní doména...",
+      "customCompetitorLabel": "Vlastní doména konkurenta",
+      "useAnyTrackedCompetitor": "Nebo sledovat kteréhokoli konkurenta",
+      "customCompetitorPlaceholder": "competitor.com"
     },
     "webhook": {
       "description": "Události: alert.fired, alert.digest a alert.daily_cap_reached. Každý zapnutý koncový bod v tomto projektu dostane každé upozornění z kanálu webhook. Tajný klíč HMAC je v úložišti šifrovaný, je jen pro zápis a po uložení ho nelze znovu přečíst.",

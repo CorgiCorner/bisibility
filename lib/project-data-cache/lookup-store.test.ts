@@ -287,4 +287,36 @@ describe("postgres lookup data cache store", () => {
       .mockResolvedValueOnce([]);
     expect((await listLookupDataCache("projectA", "0", 3600)).entries).toEqual([]);
   });
+
+  it("lists and removes organic competitor discovery comp:v1 cache entries", async () => {
+    const compKey = "comp:v1:projectA:dataforseo:acme.com:2616:pl:25";
+    const future = new Date(Date.now() + 3600 * 1000);
+    mocks.findMany.mockResolvedValueOnce([
+      {
+        expiresAt: future,
+        id: "r_comp",
+        key: compKey,
+        storedAt: new Date(),
+        value: { fetchedAt: new Date().toISOString(), rows: [] },
+      },
+    ]);
+
+    const page = await listLookupDataCache("projectA", "0", 3600);
+    expect(page.entries).toEqual([
+      expect.objectContaining({
+        country: "2616",
+        keyword: "acme.com",
+        language: "pl",
+        module: "domain_overview",
+        source: "overview",
+        token: "dbl:r_comp",
+      }),
+    ]);
+
+    mocks.findFirst.mockResolvedValueOnce({ id: "r_comp", key: compKey });
+    expect(await removeLookupDataCache("projectA", "dbl:r_comp")).toBe("removed");
+    expect(mocks.deleteMany).toHaveBeenCalledWith({
+      where: { id: "r_comp", projectId: "projectA" },
+    });
+  });
 });

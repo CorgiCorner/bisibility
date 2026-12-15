@@ -1,66 +1,52 @@
 ---
 title: "Signals"
-description: "List and ingest timeline signals."
+description: "Add deploys, content changes, and other events to the project timeline."
 ---
 
-Paths are relative to `/api/v1`. All routes use a project-scoped API key -
-`Authorization: Bearer <api_key>` - that must belong to the project in the
-path. See [Authentication](/authentication) for scopes.
+Signals are events on the project timeline, such as deploys, content updates,
+or notes. They help explain ranking and traffic changes. You can read every
+signal and push your own.
 
 | Method | Path | Purpose |
 | - | - | - |
-| `GET` | `/projects/{project_id}/signals` | List timeline signals for a project. |
-| `POST` | `/signals` | Ingest a generic signal for the API key's project. |
+| `GET` | `/api/v1/projects/{project_id}/signals` | List timeline signals. |
+| `POST` | `/api/v1/signals` | Push a signal to the project associated with your API key. |
 
-Signals annotate the project timeline with deploys, releases, notes, and other
-events that help explain ranking changes. Deployment-provider webhook payloads
-use the separate `POST /api/ingest/deploy` endpoint documented in
-[Deploy webhooks](/api/deploy-webhooks).
+## Push a content event
 
-## Sources
-
-Every signal carries a `source`. `POST /signals` accepts the push sources;
-the rest are emitted by bisibility itself and only appear in `GET` responses.
-
-| Source | Push | Meaning |
-| - | - | - |
-| `deploy` | Yes | Deployments. Provider webhooks use [deploy webhooks](/api/deploy-webhooks) instead. |
-| `cms` | Yes | Content events from your CMS: publishes, updates, deletions. |
-| `api` | Yes | Anything else you script against the API. |
-| `manual` | No | Notes added in the app timeline. |
-| `rank_tracker` | No | Rank check results and alerts. |
-| `search_analytics` | No | Search Console data. |
-| `url_inspection` | No | Google index status checks. |
-| `sitemap` | No | Sitemap sync events. |
-| `search_engine_status` | No | Search engine status changes. |
-
-## Push a CMS event
-
-Wire your CMS webhook (or a small handler behind it) to `POST /signals`
-whenever content ships. Ranking changes then line up with content activity
-on the timeline.
+Call `POST /signals` from your CMS webhook, or a small handler behind it, when
+you publish content:
 
 ```bash
-curl -X POST https://<your-instance>.example.com/api/v1/signals \
-  -H "Authorization: Bearer <api_key>" \
+curl -X POST "$BISIBILITY_BASE_URL/signals" \
+  -H "Authorization: Bearer $BISIBILITY_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "source": "cms",
     "type": "content.published",
-    "url": "https://acme.dev/blog/headless-cms",
+    "url": "https://example.com/blog/headless-cms",
     "payload": { "title": "Headless CMS guide" }
   }'
 ```
 
-`type` is free-form but must match `lowercase.lowercase`, for example
-`content.published` or `content.updated`. Optional fields: `keyword_id` ties
-the signal to one keyword, `severity` is `info` (default), `warning`, or
-`critical`, `happened_at` backdates the event (defaults to now), and `payload`
-is any JSON object up to 8KB serialized.
+| Field | Description |
+| - | - |
+| `source` | `cms`, `deploy`, or `api`. |
+| `type` | Free-form `group.event` name in lowercase letters and underscores, such as `content.updated`. |
+| `url` | Optional page the event is about. |
+| `keyword_id` | Optional. Ties the signal to one keyword. |
+| `severity` | `info` (default), `warning`, or `critical`. |
+| `happened_at` | Optional event time. Defaults to now. |
+| `payload` | Any JSON object, up to 8 KB. |
 
-The generated
-[OpenAPI JSON](https://bisibility.com/api/v1/openapi.json) remains the
-machine-readable source of truth for request and response schemas.
+For deploys from Vercel, Netlify, or AWS Amplify, use
+[Deploy webhooks](/api/deploy-webhooks) instead.
+
+## Sources you can read
+
+Besides the three push sources, `GET` returns signals that bisibility creates
+itself: `manual` (notes added in the app), `rank_tracker`, `search_analytics`,
+`url_inspection`, `sitemap`, and `search_engine_status`.
 
 ## Related operations
 

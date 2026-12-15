@@ -7,6 +7,7 @@ import { pageHref, type SearchInsightsPageRow } from "@/lib/search-insights/quer
 import { ArrowUpRightIcon as ArrowUpRight } from "@phosphor-icons/react/dist/csr/ArrowUpRight";
 import type { useTranslations } from "next-intl";
 import { searchInsightsMetricColumn } from "./search-insights-metric-column";
+import { SEARCH_INSIGHTS_DATA_TABLE_COLUMN_SPECS } from "./search-insights-table-columns";
 
 export type SearchInsightsPageDataTableRow = SearchInsightsPageRow & { id: string };
 
@@ -62,9 +63,14 @@ export function searchInsightsPageColumns({
       ),
       header: t("page"),
       id: "text",
-      meta: { flex: 1, sortField: "text", sortable, title: t("page") },
-      minSize: 160,
-      size: 200,
+      meta: {
+        flex: SEARCH_INSIGHTS_DATA_TABLE_COLUMN_SPECS.text.flex,
+        sortField: "text",
+        sortable,
+        title: t("page"),
+      },
+      minSize: SEARCH_INSIGHTS_DATA_TABLE_COLUMN_SPECS.text.minSize,
+      size: SEARCH_INSIGHTS_DATA_TABLE_COLUMN_SPECS.text.size,
     },
     searchInsightsMetricColumn("clicks", locale, sortable, t),
   ];
@@ -84,8 +90,8 @@ export function searchInsightsPageColumns({
         header: t("organicSessions"),
         id: "sessions",
         meta: { align: "end", title: t("sessionsJoinTip") },
-        minSize: 136,
-        size: 136,
+        minSize: SEARCH_INSIGHTS_DATA_TABLE_COLUMN_SPECS.sessions.minSize,
+        size: SEARCH_INSIGHTS_DATA_TABLE_COLUMN_SPECS.sessions.size,
       },
       {
         accessorKey: "engagementRate",
@@ -103,8 +109,8 @@ export function searchInsightsPageColumns({
         header: t("engagement"),
         id: "engagement",
         meta: { align: "end", title: t("engagementRateTip") },
-        minSize: 104,
-        size: 104,
+        minSize: SEARCH_INSIGHTS_DATA_TABLE_COLUMN_SPECS.engagement.minSize,
+        size: SEARCH_INSIGHTS_DATA_TABLE_COLUMN_SPECS.engagement.size,
       },
     );
     if (keyEventsConfigured === true) {
@@ -122,8 +128,8 @@ export function searchInsightsPageColumns({
         header: t("keyEvents"),
         id: "key-events",
         meta: { align: "end", title: t("keyEventsTip") },
-        minSize: 92,
-        size: 92,
+        minSize: SEARCH_INSIGHTS_DATA_TABLE_COLUMN_SPECS.keyEvents.minSize,
+        size: SEARCH_INSIGHTS_DATA_TABLE_COLUMN_SPECS.keyEvents.size,
       });
     } else {
       columns.push(searchInsightsMetricColumn("position", locale, sortable, t));
@@ -141,8 +147,8 @@ export function searchInsightsPageColumns({
     header: () => <span className="sr-only">{t("actions")}</span>,
     id: "actions",
     meta: { align: "end", lockResize: true, title: t("actions") },
-    minSize: 96,
-    size: 96,
+    minSize: SEARCH_INSIGHTS_DATA_TABLE_COLUMN_SPECS.actions.minSize,
+    size: SEARCH_INSIGHTS_DATA_TABLE_COLUMN_SPECS.actions.size,
   });
   return columns;
 }

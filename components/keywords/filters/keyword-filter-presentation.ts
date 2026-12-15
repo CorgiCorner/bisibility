@@ -1,4 +1,5 @@
 import {
+  ALL_POSITION_BUCKET_IDS,
   type ChangeFilter,
   changeOptions,
   getFilterChips,
@@ -31,7 +32,10 @@ type FilterLabelKey =
   | "filterLastCheckFailed"
   | "filterLastCheckNotChecked"
   | "filterLastCheckRunning"
+  | "filterPosition11To20"
   | "filterPosition11To50"
+  | "filterPosition21To50"
+  | "filterPosition4To10"
   | "filterPosition51To100"
   | "filterPositionTop10"
   | "filterPositionTop3"
@@ -49,8 +53,14 @@ function positionLabel(t: FilterLabelTranslations, position: PositionBucketId) {
   switch (position) {
     case "top3":
       return t("filterPositionTop3");
+    case "4-10":
+      return t("filterPosition4To10");
     case "top10":
       return t("filterPositionTop10");
+    case "11-20":
+      return t("filterPosition11To20");
+    case "21-50":
+      return t("filterPosition21To50");
     case "11-50":
       return t("filterPosition11To50");
     case "51-100":
@@ -141,9 +151,8 @@ export function getLocalizedKeywordFilterChips(
 ): LocalizedKeywordFilterChip[] {
   return getFilterChips(filters).map((chip) => {
     if (chip.key === "position") {
-      const positions = positionBuckets
-        .filter((bucket) => filters.position.includes(bucket.id))
-        .map((bucket) => positionLabel(t, bucket.id))
+      const positions = ALL_POSITION_BUCKET_IDS.filter((id) => filters.position.includes(id))
+        .map((id) => positionLabel(t, id))
         .join(", ");
       return { ...chip, label: t("filterChipPosition", { positions }) };
     }

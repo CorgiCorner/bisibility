@@ -8,7 +8,9 @@ describe("ResearchLoadingSkeletons", () => {
     const { container } = render(<ResearchPageLoading />);
 
     expect(container.querySelectorAll(".rounded-card")).toHaveLength(2);
-    expect(container.querySelectorAll(".animate-pulse").length).toBeGreaterThan(0);
+    expect(
+      container.querySelectorAll('[class~="motion-safe:animate-pulse"]').length,
+    ).toBeGreaterThan(0);
   });
 
   it("uses the standard border on the idle-state loading surface", () => {

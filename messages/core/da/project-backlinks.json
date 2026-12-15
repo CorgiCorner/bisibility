@@ -20,7 +20,9 @@
         "subdomainsHelp": "Tæller links til blog.acme-store.com og andre underdomæner med i profilen. Prisen ændres ikke.",
         "pricing": "Hvordan prissættes det?",
         "needTarget": "Indtast et domæne først - prisen vises her",
-        "provider": "Backlink-kilde"
+        "provider": "Backlink-kilde",
+        "changeTarget": "Skift mål",
+        "collapseForm": "Skjul"
       },
       "demo": {
         "title": "Backlinks",
@@ -74,7 +76,7 @@
         "freeFilters": "Sortering og filtrering af de hentede rækker er gratis",
         "fetched": "Hentet {fetched, plural, one {#} other {#}} af {total, plural, one {# link} other {# links}}",
         "coverage": "Dækning",
-        "domainAuthority": "Domæneautoritet",
+        "domainAuthority": "Domain Rating",
         "spam": "Spam",
         "links": "Links",
         "firstSeen": "Først set",
@@ -97,7 +99,8 @@
         "aggregateWithin": "{label}-visning i de hentede rækker ({fetched, number} af {total, number})",
         "anchor": "Ankertekst",
         "referringDomain": "Henvisende domæne",
-        "topPage": "Topside"
+        "topPage": "Topside",
+        "domainRatingAbbr": "DR"
       },
       "filters": {
         "anyTime": "Hele perioden",
@@ -111,7 +114,7 @@
         "title": "Filtre",
         "linkType": "Linktype",
         "metrics": "Nøgletal",
-        "domainAuthority": "Domæneautoritet",
+        "domainAuthority": "Domain Rating",
         "spamScore": "Spamscore",
         "firstSeen": "Først set",
         "textMatch": "Tekstmatch",
@@ -151,7 +154,11 @@
         "removeRecent": "Fjern {target} fra seneste mål",
         "historyUnavailable": "Historik er ikke tilgængelig for dette resultat. Oversigten og linkene er der stadig.",
         "source": "Kilde: {provider}",
-        "unknownSource": "Ukendt kilde"
+        "unknownSource": "Ukendt kilde",
+        "costDetails": "Omkostningsdetaljer",
+        "hideSummary": "Skjul oversigt",
+        "showSummary": "Vis oversigt",
+        "cacheExpiredHint": "Gemt cache er udløbet. Gennemse den anslåede pris ovenfor og kør en ny analyse."
       },
       "summary": {
         "per30Days": "/ 30 d.",
@@ -173,12 +180,13 @@
         "totalsAria": "Backlink-totaler",
         "backlinks": "Backlinks",
         "referringDomains": "Henvisende domæner",
-        "domainRank": "Domænerank",
+        "domainRank": "Domain Rating",
         "targetSpam": "Spamscore for målet",
         "dofollowLinks": "Dofollow-links",
         "referringPages": "Henvisende sider",
         "brokenBacklinks": "Ødelagte backlinks",
-        "brokenPages": "Ødelagte sider"
+        "brokenPages": "Ødelagte sider",
+        "lossSummaryMonths": "links på {months, plural, one {# måned} other {# måneder}} – største tab: {loss, number} i {month}"
       },
       "export": {
         "button": "Eksportér",
@@ -205,6 +213,27 @@
         "costUnknown": "Den samlede omkostning er ukendt.",
         "knownSummaryCost": "Kendt omkostning for oversigten: {cost}",
         "previousResult": "Forrige vellykkede resultat. Den mislykkede analyse erstattede det ikke."
+      },
+      "referringDomainsPanel": {
+        "promptDescription": "Showing referring domains grouped from fetched link rows. Load the full referring domains list directly from the index (estimated {count, number} total).",
+        "loadButton": "Load referring domains",
+        "loading": "Loading referring domains...",
+        "loadNext": "Load next 100 domains",
+        "loadingNext": "Loading next 100 domains...",
+        "refresh": "Refresh",
+        "loadFailed": "Referring domains could not be loaded. Try again.",
+        "loadedSummary": "Showing {loaded, number} of {total, number} referring domains",
+        "searchAria": "Filter referring domains",
+        "searchPlaceholder": "Filter domain...",
+        "columns": {
+          "domain": "Referring domain",
+          "rank": "DR",
+          "backlinks": "Backlinks",
+          "dofollow": "Dofollow",
+          "pages": "Ref. pages",
+          "spam": "Spam",
+          "firstSeen": "First seen"
+        }
       }
     }
   }

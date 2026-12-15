@@ -193,6 +193,20 @@
         "non_html": "Provjerite vrstu sadržaja odgovora ako ovaj URL treba prikazivati web-stranicu.",
         "robots_disallowed": "Pregledajte pravilo u robots.txt ako očekujete da crawlerima bude dopušten pristup ovom URL-u.",
         "other": "Pregledajte zabilježeno opažanje za ovaj URL."
+      },
+      "openInPages": "Open in Pages",
+      "searchPlaceholder": "Filter issues or URLs…",
+      "urlSearchPlaceholder": "Filter URLs…",
+      "noMatchingIssues": "No issues match the current filter.",
+      "noMatchingUrls": "No URLs match this search.",
+      "onlyWithIssues": "Only with issues ({count, number})",
+      "allPages": "All URLs ({count, number})",
+      "severityFilter": {
+        "ariaLabel": "Filter issues by severity",
+        "all": "All ({count, number})",
+        "error": "Errors ({count, number})",
+        "warning": "Warnings ({count, number})",
+        "info": "Info ({count, number})"
       }
     },
     "allowance": {
@@ -236,7 +250,18 @@
       "healthScore": "Health Score",
       "crawledPages": "Crawled pages",
       "errors": "Errors",
-      "warnings": "Warnings"
+      "warnings": "Warnings",
+      "partial": "Djelomično"
+    },
+    "config": {
+      "pageLimit": "{count, plural, one {Limit: # str.} few {Limit: # str.} other {Limit: # str.}}",
+      "schedule": "Raspored: {cadence}",
+      "cadences": {
+        "off": "Off",
+        "daily": "Daily",
+        "weekly": "Weekly",
+        "monthly": "Monthly"
+      }
     }
   }
 }

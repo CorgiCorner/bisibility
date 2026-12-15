@@ -1,28 +1,18 @@
 ---
 title: "Local demo quickstart"
-description: "Run a disposable bisibility demo locally and verify the app works."
+description: "Run a disposable bisibility demo on your computer with synthetic data."
 ---
 
-This page runs a throwaway local evaluation of bisibility with synthetic seeded
-data. It is not a production installation.
+Run bisibility on your computer with seeded synthetic data and no provider
+account.
+The local demo accepts a fixed sign-in code, so keep it on `localhost` and
+never use it as the base for a self-hosted instance.
 
-The demo uses a fixed sign-in code that is intentionally insecure, and the
-seeded data is synthetic. Do not expose this demo to a network or real users,
-and do not try to harden it into production. A production instance starts from
-a fresh environment on the [production self-hosting](/self-hosting) path, not
-from this demo. See [Deployment options](/deployment-options) to compare the
-hosted Cloud, this local demo, and production self-hosting.
+## Before you begin
 
-## Prerequisites
+Install Git, Docker with Compose, and OpenSSL.
 
-- **Git** to clone the repository.
-- **Docker with Compose** to run the stack.
-- **OpenSSL** to generate secrets during bootstrap.
-
-Compose supplies PostgreSQL 16. If you replace it with an external database,
-PostgreSQL 16 is the minimum supported major version.
-
-## 1. Bootstrap the local demo
+## 1. Bootstrap the demo
 
 ```bash
 git clone https://github.com/CorgiCorner/bisibility.git bisibility
@@ -30,146 +20,75 @@ cd bisibility
 ./scripts/dev/bootstrap-local.sh
 ```
 
-`bootstrap-local.sh` creates a `.env` with generated secrets, enables
-`DEMO_FIXED_OTP=1` and `DEMO_INSTANCE_INSECURE_AUTH_ACK=1`, and validates the
-Docker Compose configuration. It refuses to run when `.env` already exists, so
-it cannot overwrite a configured install.
-
-The script prints the startup commands used below.
+The script writes a `.env` file with generated secrets, turns on demo sign-in,
+and validates the Compose files. It stops if `.env` already exists, so it never
+overwrites a configured installation.
 
 ## 2. Start the stack
 
-Pick one of the two startup commands the bootstrap printed. The core stack is
-enough for this quickstart.
-
-Core stack - web app, PostgreSQL, Valkey, and migrations. Manual checks only:
+The core stack runs the app, PostgreSQL, Valkey, and migrations. It is enough
+for this quickstart and for manual rank checks:
 
 ```bash
 docker compose -f compose.yaml up -d
 ```
 
-Scheduled stack - adds the worker and Temporal for recurring schedules, plus the
-optional Temporal Web UI:
+To try schedules as well, start the scheduled stack instead. It adds the
+worker, Temporal, and the Temporal Web UI at `http://localhost:8233`:
 
 ```bash
 docker compose -f compose.yaml -f compose.worker.yaml -f compose.temporal.yaml --profile temporal-ui up -d
 ```
 
-The core stack sets `SCHEDULER_DRIVER=none` and supports manual checks. The
-scheduled stack sets `SCHEDULER_DRIVER=temporal`. Temporal and the worker are
-required for recurring schedules, not for manual checks, so you can finish this
-quickstart with the core stack alone.
-
-## 3. Verify the stack is live
+## Verify
 
 ```bash
 curl -fsS http://localhost:3000/api/v1/liveness
 ```
 
-Expected response:
-
-```json
-{ "status": "ok" }
-```
-
-This confirms the web process is serving requests. See
-[readiness and health](/api/discovery#liveness-and-readiness) for the readiness
-probe that also verifies the database contract.
+The app is serving requests when it returns `{ "status": "ok" }`.
 
 ### Demo login
 
-Open `http://localhost:3000`. With `DEMO_FIXED_OTP=1` active, sign in with:
+Open `http://localhost:3000` and sign in with this email and one-time code.
 
-- Email: `demo@acme.dev`
-- One-time code: `000000`
+- **Email**: `demo@acme.dev`
+- **Code**: `000000`
 
-The login screen displays both hints while demo mode is active. The fixed code
-is intentionally insecure: anyone who reaches the app can sign in. Keep the
-demo on `localhost` and never expose it on a public address.
+Open **Rank Tracker** to see the seeded project, keywords, and rank history.
 
-## 4. Confirm the seeded data
-
-After sign-in, open the tracking table. The seeded project, search terms,
-and synthetic rank history are ready to explore.
-
-**Your local demo is now working. You can stop here.**
-
-Connecting a SERP provider is optional and only required when you want to
-fetch live ranking data.
-
-## Success
-
-Your local evaluation is working when:
-
-1. The liveness endpoint returns `{ "status": "ok" }`.
-2. Demo sign-in succeeds.
-3. The seeded project and search terms are visible.
-
-A live provider check is optional and is not required to complete this
-quickstart.
+**Your local demo is working. You can stop here.**
 
 ## Optional: run a live rank check
 
-To fetch real ranking data, connect one of the supported SERP providers.
-Provider usage is billed by that provider.
+Live data needs your own SERP provider account, billed by the provider.
 
-bisibility ships without a data source, so a live rank check needs your own
-supported SERP provider credentials first.
+1. Open **Providers** and select **Manage key** for the demo's DataForSEO
+   connection or **Connect** for a new SERP provider.
+2. Enter your credentials and select **Test connection**. When the test passes,
+   select **Save changes** for an existing connection or **Connect provider**
+   for a new one.
+3. In **Rank Tracker**, open a keyword and select **Run check**. Review the cost
+   and select **Start run**.
 
-Open **Integrations**, choose a SERP provider, and select **Connect**. Enter
-the provider's credentials and select **Test connection** before saving;
-credential-based, non-OAuth providers must pass the test. Provider billing
-stays between you and the provider - see [Integrations](/integrations) for the
-supported providers, credential fields, cost estimates, and the monthly budget
-cap.
+[Providers](/integrations) lists the supported providers and explains the
+budget cap.
 
-With a provider connected, open **Overview** or **Rank Tracker** and select
-**Run first check**. To rerun one keyword later, open its detail page and
-select **Run check**.
+## Stop and clean up
 
-Manual checks run on the core stack. Scheduled checks require the worker and
-Temporal overlays from step 2.
-
-## 5. Stop and clean up
-
-Stop the core stack, keeping the data for a later restart:
-
-```bash
-docker compose -f compose.yaml down
-```
-
-Stop the scheduled stack, keeping the data:
-
-```bash
-docker compose -f compose.yaml -f compose.worker.yaml -f compose.temporal.yaml --profile temporal-ui down
-```
-
-Delete the data volumes for a clean slate. This is destructive and cannot be
-undone. It is a local cleanup step, not a production rollback.
+In the start command, replace `up -d` with `down`. Keep the same `-f` files and,
+for the scheduled stack, `--profile temporal-ui`. Add `-v` to delete the demo
+data as well. For example, to delete the core stack and its data:
 
 ```bash
 docker compose -f compose.yaml down -v
 ```
 
-For the scheduled stack:
+To bootstrap again from scratch, delete `.env`.
 
-```bash
-docker compose -f compose.yaml -f compose.worker.yaml -f compose.temporal.yaml --profile temporal-ui down -v
-```
+## Next step
 
-Remove the generated `.env` to re-run `bootstrap-local.sh` from scratch.
-
-## Next steps
-
-- [Deployment options](/deployment-options) to compare the hosted Cloud, this
-  local demo, and production self-hosting.
-- [Self-hosting](/self-hosting) for a production installation.
-- [Integrations](/integrations) for SERP provider details.
-- [API quickstart](/api/quickstart) to authenticate and make one REST request
-  with a **project API key** or **personal access token**; see
-  [Authentication](/authentication) for the choice and secret lifecycle.
-- [API Reference][api-reference-index] for every endpoint and schema.
-- [Official client libraries](/sdks/overview) for Python, TypeScript, Go, and
-  MCP.
-
-[api-reference-index]: /api-reference/discovery/get-api-capabilities
+- Compare ways to run bisibility in [Deployment options](/deployment-options),
+  then follow [Self-hosting](/self-hosting) to set up a production instance.
+- Make your first REST request in the [API quickstart](/api/quickstart),
+  using a project API key or a personal access token.

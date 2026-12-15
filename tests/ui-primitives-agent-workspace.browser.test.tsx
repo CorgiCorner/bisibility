@@ -45,9 +45,14 @@ function measure(view: ReactNode, writable: boolean, workspaceMessages = message
       { messages: { ...shared, ...settings, ...workspaceMessages } },
     ),
   );
-  const root = bounds(result.container.firstElementChild);
+  const root = bounds(
+    result.container.querySelector("[data-settings-shell], [data-settings-route-loading]") ??
+      result.container.firstElementChild,
+  );
   const card = bounds(result.container.querySelector('[data-slot="card"], [data-empty-state]'));
-  const fields = [...result.container.querySelectorAll("textarea")].map(bounds);
+  const fields = [
+    ...result.container.querySelectorAll("textarea, [data-project-context-field]"),
+  ].map(bounds);
   result.unmount();
   return { root, card, fields };
 }
@@ -133,10 +138,7 @@ describe.each([390, 768, 1440])("Agent workspace geometry at %ipx", (width) => {
       await page.viewport(width, 1000);
       applyTheme(theme);
       const loading = measure(
-        <AgentReportsLoading
-          description={copy.reportsDescription}
-          addReportLabel={copy.addReport}
-        />,
+        <AgentReportsLoading description={copy.reportsDescription} />,
         writable,
       );
       for (const content of [
@@ -160,6 +162,7 @@ describe.each([390, 768, 1440])("Agent workspace geometry at %ipx", (width) => {
           <AgentReportsLayout>
             <AgentReportsToolbar
               description={copy.reportsDescription}
+              filter={<div className="h-[34px] w-44" />}
               action={writable ? <Button size="sm">{copy.addReport}</Button> : undefined}
             />
             {content}

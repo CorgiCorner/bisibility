@@ -117,6 +117,13 @@ export type ExportNotIndexedAction = (input: { projectId: string }) => Promise<{
 }>;
 export type SearchConsoleTabId = "ai-search" | "page-indexing" | "performance" | "sitemaps";
 
+export const SEARCH_CONSOLE_TAB_ORDER = [
+  "performance",
+  "ai-search",
+  "page-indexing",
+  "sitemaps",
+] as const satisfies readonly SearchConsoleTabId[];
+
 // Whole percentages sum to 100; a non-zero group rounded to zero remains visible.
 export function groupPercentages(counts: readonly number[]) {
   const total = counts.reduce((sum, count) => sum + count, 0);

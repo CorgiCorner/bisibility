@@ -2342,6 +2342,21 @@
         "promptSchedules": "Sprawdzenia promptów tygodniowo"
       },
       "previewFailed": "Nie udało się wyświetlić podglądu zmiany. Spróbuj ponownie."
+    },
+    "domainContext": {
+      "aria": "Moduły domeny",
+      "domainOverview": "Domain Overview",
+      "backlinks": "Backlinks",
+      "competitors": "Konkurenci",
+      "quickPickAria": "Szybki wybór domeny",
+      "quickPickLabel": "Szybki wybór:",
+      "yourSite": "Twoja strona",
+      "moreCompetitors": "+{count, number} więcej",
+      "lessCompetitors": "Pokaż mniej",
+      "tracked": "Śledzony",
+      "trackCompetitor": "Śledź konkurenta",
+      "tracking": "Dodawanie...",
+      "trackError": "Nie udało się dodać konkurenta. Odśwież i spróbuj ponownie."
     }
   }
 }

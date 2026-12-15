@@ -184,4 +184,84 @@ describe("failed summary with real cache control flow", () => {
       });
     }
   });
+
+  it("reuses a complete snapshot smaller than minRows (81/81 for Top 100) without re-charging", async () => {
+    const completeSmallSnapshot = {
+      id: "snap-81",
+      projectId: "fixture_project",
+      target: "tickward.com",
+      targetScope: "site",
+      includeSubdomains: true,
+      summary: { _mode: "as_is", _provider: "dataforseo", ...summary },
+      history: [],
+      fetchedRowCount: 81,
+      totalRowsAvailable: 81,
+      costCents: 7,
+      fetchedAt: new Date("2026-12-13T16:55:00.000Z"),
+      expiresAt: new Date("2099-01-01T00:00:00.000Z"),
+      rows: [],
+    };
+    fixtures.prisma.backlinkSnapshot.findFirst.mockResolvedValueOnce(completeSmallSnapshot);
+
+    const outcome = await analyzeBacklinks(
+      { origin: APP_REQUEST_ORIGIN, projectId: "prj_fixture" },
+      { maxCostCents: 0, resultLimit: 100, target: "tickward.com" },
+    );
+    expect(outcome).toMatchObject({ ok: true, cached: true, costCents: 0, fetchedRowCount: 81 });
+    expect(fixtures.provider.fetchBacklinksSummary).not.toHaveBeenCalled();
+
+    fixtures.prisma.backlinkSnapshot.findFirst.mockResolvedValueOnce({
+      ...completeSmallSnapshot,
+      totalRowsAvailable: 500,
+    });
+    const incomplete = await analyzeBacklinks(
+      { origin: APP_REQUEST_ORIGIN, projectId: "prj_fixture" },
+      { maxCostCents: 0, resultLimit: 100, target: "tickward.com" },
+    );
+    expect(incomplete).toMatchObject({ ok: false, reason: "cost_limit_exceeded" });
+  });
+
+  it("preserves both project TTL freshness and completeness OR clauses under AND when Prisma fields exist", async () => {
+    const snapshotModel = fixtures.prisma.backlinkSnapshot as unknown as {
+      fields?: { totalRowsAvailable: unknown };
+      findFirst: typeof fixtures.prisma.backlinkSnapshot.findFirst;
+    };
+    const prevFields = snapshotModel.fields;
+    const totalRowsSymbol = Symbol("totalRowsAvailable");
+    snapshotModel.fields = { totalRowsAvailable: totalRowsSymbol };
+    try {
+      await analyzeBacklinks(
+        { origin: APP_REQUEST_ORIGIN, projectId: "prj_fixture" },
+        { estimateOnly: true, resultLimit: 100, target: "tickward.com" },
+      );
+      const call = snapshotModel.findFirst.mock.calls.at(-1)?.[0] as {
+        where?: { AND?: Array<Record<string, unknown>> };
+      };
+      const andClauses = call?.where?.AND ?? [];
+      expect(
+        andClauses.some(
+          (clause) =>
+            Array.isArray(clause.OR) &&
+            clause.OR.some(
+              (entry) => typeof entry === "object" && entry !== null && "project" in entry,
+            ),
+        ),
+      ).toBe(true);
+      expect(
+        andClauses.some(
+          (clause) =>
+            Array.isArray(clause.OR) &&
+            clause.OR.some(
+              (entry) =>
+                typeof entry === "object" &&
+                entry !== null &&
+                "fetchedRowCount" in entry &&
+                (entry.fetchedRowCount as { gte?: unknown })?.gte === totalRowsSymbol,
+            ),
+        ),
+      ).toBe(true);
+    } finally {
+      snapshotModel.fields = prevFields;
+    }
+  });
 });

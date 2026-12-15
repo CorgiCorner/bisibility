@@ -1,51 +1,51 @@
 ---
-title: "SDKs"
-description: "Choose an official client library for the bisibility API."
+title: "Choose a tool"
+description: "Pick the right tool to work with bisibility from code, a terminal, or an AI client."
 ---
 
-The Python, TypeScript, and Go clients implement the same REST API
-contract. The MCP server exposes REST API operations as tools for AI clients.
-Use them to work with projects, keywords, rank checks, ranking history, and
-other bisibility resources.
+Every tool below calls the same REST API (`/api/v1`) with the same
+credentials and permissions. Pick the one that fits how you work.
 
-## Where to look
+## Compare tools
 
-| Documentation | Owns |
-| - | - |
-| SDK pages | Installation, client configuration, language-level methods, tool names, and types. |
-| [SDK behavior](/sdks/behavior) | Retry, timeout, cancellation, headers, errors, pagination, and sync/async parity. |
-| [API overview](/api/overview) | Shared HTTP contract behavior and end-to-end integration flows. |
-| **API Reference** tab | Endpoint routes, payloads, status codes, and response schemas. |
-| [OpenAPI JSON](https://bisibility.com/api/v1/openapi.json) | The machine-readable REST contract used for SDK parity checks. |
+| Tool | Use it when | Start here |
+| - | - | - |
+| SDKs | You write an app, script, or service in Python, TypeScript, or Go. | [Python SDK](/sdks/python), [TypeScript SDK](/sdks/typescript), [Go SDK](/sdks/go) |
+| CLI | You work in a terminal or a shell script. | [CLI](/cli) |
+| MCP server | You want an AI client to call bisibility operations as tools. | [MCP server](/sdks/mcp) |
+| AI agents | You want an AI assistant or coding agent to run workflows, such as an SEO audit, for you. | [AI agents](/agents) |
+| REST API | No client fits your language or runtime. | [API overview](/api/overview) |
 
-Start with the [SDK method reference](/sdks/methods) when you need the method or
-tool name for a workflow. Follow an endpoint link only when you need its wire
-contract. SDK pages do not redirect to the API reference. See
-[Versioning and support](/versioning) for how client package versions relate to
-the app and REST API v1.
+## Authenticate
 
-## Choose a client
+All tools accept the same two credentials:
 
-| Client | Best fit |
-| - | - |
-| [Python](/sdks/python) | Scripts, data workflows, and Python services. |
-| [TypeScript](/sdks/typescript) | Node.js applications and TypeScript services. |
-| [Go](/sdks/go) | Go services, command-line tools, and background workers. |
-| [MCP server](/sdks/mcp) | AI clients that call bisibility operations as tools. |
+- A **project API key** for an integration that works in one project.
+- A **personal access token** for automation that acts as you across projects,
+  or that creates projects.
 
-## Authentication
-
-The SDK clients and MCP server use the same bearer credentials as the REST API.
-Use a project API key for a project-scoped integration. For user-level and
-cross-project automation, use a personal access token.
-
-The examples use these environment variables:
+The SDK examples read the credential and the API root from environment
+variables:
 
 ```bash
 export BISIBILITY_API_KEY="your-api-key"
 export BISIBILITY_BASE_URL="https://your-host.example/api/v1"
 ```
 
-`BISIBILITY_BASE_URL` points to the API root for the hosted service or your
-self-hosted instance. See [Authentication](/authentication) for credential
-selection, key creation, and a test request.
+Set `BISIBILITY_BASE_URL` to the API root of the hosted Cloud or your
+self-hosted instance. See [Authentication](/authentication) to create a
+credential and make a test request.
+
+## Where each fact lives
+
+| Page | Covers |
+| - | - |
+| SDK pages | Installation, client setup, and language-level methods. |
+| [SDK method reference](/sdks/methods) | The method or tool name for a workflow in each language and in MCP. |
+| [SDK behavior](/sdks/behavior) | Retries, timeouts, errors, and pagination shared by all SDKs. |
+| [API overview](/api/overview) | The shared HTTP contract and end-to-end flows. |
+| **API Reference** tab | Routes, payloads, status codes, and response schemas. |
+| [Client versions](/compatibility) | The released version of each client. |
+
+Client packages are versioned separately from the app. See
+[Versioning and support](/versioning).

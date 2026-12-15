@@ -30,6 +30,7 @@ import { KeywordsGridScopeChip } from "./KeywordsGridFilterOverlays";
 import { KeywordsGridNoticeBlock } from "./KeywordsGridNoticeBlock";
 import { KeywordsGridScopeView } from "./KeywordsGridScopeView";
 import { KeywordsGridServerFilters } from "./KeywordsGridServerFilters";
+import { KeywordsGridSummarySection } from "./KeywordsGridSummarySection";
 import { RankTrackerAddKeyword } from "./KeywordsToolbarActions";
 import { emptyCheckStates } from "./keyword-empty-check-states";
 import { keywordNoRowsState } from "./keyword-scope-summary";
@@ -210,6 +211,14 @@ export function KeywordsGrid(props: KeywordsGridProps) {
   return (
     <ReplaySurface kind="rank-tracker" className="grid w-full min-w-0 gap-4">
       {header}
+      <KeywordsGridSummarySection
+        filtered={props.filtered}
+        hideChart={Boolean(props.local || props.aiOverview)}
+        navigateQuery={navigateQuery}
+        positionHistory={props.positionHistory}
+        query={query}
+        summary={props.summary}
+      />
       {dialogs}
       <KeywordsGridNoticeBlock
         {...props}

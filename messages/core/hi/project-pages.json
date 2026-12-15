@@ -324,7 +324,10 @@
       "pagespeed": "PageSpeed",
       "rank_tracker": "Rank Tracker",
       "search_console": "Search Console",
-      "sitemap": "साइटमैप"
+      "sitemap": "साइटमैप",
+      "site_audit": "Site Audit",
+      "domain_overview": "Domain Overview",
+      "backlinks": "Backlinks"
     },
     "sourcesLine": {
       "add": "स्रोत जोड़ें",

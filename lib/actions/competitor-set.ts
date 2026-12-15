@@ -17,9 +17,11 @@ import { withCapacityFailure } from "@/lib/capacity/action";
 import { prepareResourceCapacity } from "@/lib/capacity/capacity-extension";
 import { lockProjectForSetup, recordSetupOutcome } from "@/lib/competitors/setup-outcome";
 import { getCompetitorSuggestions } from "@/lib/competitors/suggestions";
+import { normalizeCompetitorDomain } from "@/lib/competitors/types";
 import { prisma } from "@/lib/db/prisma";
-import { makePublicId } from "@/lib/db/public-id";
+import { isPublicIdOfType, makePublicId } from "@/lib/db/public-id";
 import { Prisma, ProjectMarketStatus } from "@/lib/generated/prisma/client";
+import { trackedProjectDomain } from "@/lib/schemas/project";
 import {
   getActionActor,
   parseActionInput,
@@ -49,6 +51,10 @@ export async function confirmSuggestedCompetitor(input: unknown) {
   return withCapacityFailure(async () => {
     const data = parseActionInput(confirmSuggestedCompetitorSchema, input);
     const { actor, project } = await competitorProjectScope("create", data.projectId);
+    const ownDomain = normalizeCompetitorDomain(trackedProjectDomain(project.domain) ?? "");
+    if (ownDomain && data.domain === ownDomain) {
+      throw new Error("Cannot add the project's own domain as a competitor.");
+    }
     const result = await prisma.$transaction(async (tx) => {
       const capacity = await prepareResourceCapacity(tx, {
         projectId: project.id,
@@ -93,6 +99,26 @@ export async function addManualCompetitor(input: unknown) {
   return withCapacityFailure(async () => {
     const data = parseActionInput(addManualCompetitorSchema, input);
     const { actor, project } = await competitorProjectScope("create", data.projectId);
+    const ownDomain = normalizeCompetitorDomain(trackedProjectDomain(project.domain) ?? "");
+    if (ownDomain && data.domain === ownDomain) {
+      throw new Error("Cannot add the project's own domain as a competitor.");
+    }
+    if (data.excludedNames.length > 0) {
+      const separated = brandNameDraftSchema.safeParse({
+        aliases: data.aliases,
+        excludedNames: data.excludedNames,
+      });
+      if (!separated.success) {
+        throw new Error(separated.error.issues[0].message);
+      }
+      const identityConflict = brandNameIdentityConflict(data.excludedNames, {
+        domain: data.domain,
+        label: data.label ?? null,
+      });
+      if (identityConflict) {
+        throw new Error(identityConflict);
+      }
+    }
     const result = await prisma.$transaction(async (tx) => {
       const capacity = await prepareResourceCapacity(tx, {
         projectId: project.id,
@@ -103,6 +129,7 @@ export async function addManualCompetitor(input: unknown) {
           aliases: data.aliases,
           domain: data.domain,
           evidence: Prisma.DbNull,
+          excludedNames: data.excludedNames,
           label: data.label ?? null,
           projectId: project.id,
           publicId: makePublicId("cmp"),
@@ -133,8 +160,12 @@ export async function addManualCompetitor(input: unknown) {
 
 export async function updateCompetitorAliases(input: unknown) {
   const data = parseActionInput(updateCompetitorAliasesSchema, input);
+  if (!isPublicIdOfType(data.competitorId, "cmp")) throw new Error("Competitor not found.");
   const { actor, project } = await competitorProjectScope("update", data.projectId);
   const result = await prisma.$transaction(async (tx) => {
+    await tx.$queryRaw(
+      Prisma.sql`SELECT "id" FROM "competitors" WHERE "projectId" = ${project.id} AND "publicId" = ${data.competitorId} FOR UPDATE`,
+    );
     const before = await findScopedCompetitor(tx, project.id, data.competitorId);
     const excludedNames = data.excludedNames ?? before.excludedNames ?? [];
     const separated = brandNameDraftSchema.safeParse({ aliases: data.aliases, excludedNames });

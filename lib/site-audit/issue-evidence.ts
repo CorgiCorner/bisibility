@@ -117,8 +117,9 @@ export async function readSiteAuditIssuePages(input: {
   after: number;
   expectedAt?: string;
   pageUrl?: string;
+  urlQuery?: string;
 }) {
-  const { projectId, publicId, issue, after, expectedAt, pageUrl } = input;
+  const { projectId, publicId, issue, after, expectedAt, pageUrl, urlQuery } = input;
   return prisma.$transaction(
     async (db) => {
       const report = await readAuditEvidenceReport(db, projectId, publicId);
@@ -129,10 +130,10 @@ export async function readSiteAuditIssuePages(input: {
       )
         return null;
       if (report.siteAuditRun)
-        return readIssuePageSlice(db, report.siteAuditRun.id, issue, after, pageUrl);
+        return readIssuePageSlice(db, report.siteAuditRun.id, issue, after, pageUrl, urlQuery);
       const body = siteAuditResultSchema.safeParse(report.body);
       if (!body.success) return null;
-      const slice = inlineAuditIssuePages(body.data.pages, issue, after);
+      const slice = inlineAuditIssuePages(body.data.pages, issue, after, urlQuery);
       if (!pageUrl) return slice;
       return { ...slice, pages: slice.pages.filter(({ page }) => page.url === pageUrl) };
     },
@@ -146,12 +147,21 @@ async function readIssuePageSlice(
   issue: SiteAuditRule,
   after: number,
   pageUrl?: string,
+  urlQuery?: string,
 ) {
   const match = pageUrl ? Prisma.sql`AND "urlHash" = ${urlHash(pageUrl)}` : Prisma.empty;
+  const queryLower = (urlQuery ?? "").trim().toLowerCase();
+  const queryMatch = queryLower
+    ? Prisma.sql`AND (
+        strpos(lower(COALESCE(facts->>'url', '')), ${queryLower}) > 0
+        OR strpos(lower(COALESCE(facts->>'finalUrl', '')), ${queryLower}) > 0
+      )`
+    : Prisma.empty;
   const rows = await db.$queryRaw<Array<{ facts: unknown; ordinal: number }>>`
     SELECT facts, ordinal FROM site_audit_pages
     WHERE "runId" = ${runId} AND ordinal > ${after}
       ${match}
+      ${queryMatch}
       AND EXISTS (SELECT 1 FROM jsonb_array_elements(facts->'issues') issue WHERE ${rule} = ${issue})
     ORDER BY ordinal LIMIT 16`;
   const page = rows.slice(0, 15);

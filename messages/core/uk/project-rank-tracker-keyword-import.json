@@ -393,7 +393,10 @@
             "bestRetainedShort": "Найкраща збережена №{position}",
             "retainedUrlShort": "Останній відомий",
             "freshnessUnknownHelp": "Ми не можемо підтвердити, наскільки актуальний цей результат."
-          }
+          },
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "runChecks": {
           "top": "Топ-{depth, number}",
@@ -715,7 +718,10 @@
           "aiOverviewShown": "Збережений блок AI Overview",
           "aiOverviewShownDescription": "Остання завершена перевірка зберегла результат AI Overview.",
           "volumeMinimumAria": "Мінімальна частотність пошуку на місяць",
-          "volumeMaximumAria": "Максимальна частотність пошуку на місяць"
+          "volumeMaximumAria": "Максимальна частотність пошуку на місяць",
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "savedViews": {
           "allKeywords": "Усі ключові слова",

@@ -21,7 +21,9 @@
         "wholeDomain": "domeniu complet",
         "change": "Schimbă",
         "scopeHelp": "Perimetrul de analiză se deduce din ce tastezi - dacă introduci un subdomeniu, se analizează doar acel subdomeniu.",
-        "previousResult": "Rezultatele de mai jos sunt încă pentru {target}."
+        "previousResult": "Rezultatele de mai jos sunt încă pentru {target}.",
+        "changeTarget": "Schimbă ținta",
+        "collapseForm": "Ascunde"
       },
       "demo": {
         "title": "Domain Overview",
@@ -196,7 +198,12 @@
           "rate_limited": "S-a atins limita de cereri. Încearcă din nou în curând.",
           "provider_error": "Furnizorul nu a putut returna aceste rânduri.",
           "unexpected": "O eroare neașteptată a împiedicat colectarea."
-        }
+        },
+        "costDetails": "Detalii cost",
+        "pageBacklinks": "Backlink-uri",
+        "openPageBacklinks": "Inspectează backlink-urile pentru {path}",
+        "pagePages": "Pages",
+        "openPageInPages": "Open {path} in Pages"
       }
     }
   }

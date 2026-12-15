@@ -20,7 +20,9 @@
         "subdomainsHelp": "Cuenta como parte del perfil los enlaces a blog.acme-store.com y a otros subdominios. No cambia el precio.",
         "pricing": "¿Cómo se calcula el precio?",
         "needTarget": "Escribe primero un dominio: aquí aparecerá el precio",
-        "provider": "Fuente de backlinks"
+        "provider": "Fuente de backlinks",
+        "changeTarget": "Cambiar objetivo",
+        "collapseForm": "Ocultar"
       },
       "demo": {
         "title": "Backlinks",
@@ -74,7 +76,7 @@
         "freeFilters": "Ordenar y filtrar las filas obtenidas es gratis",
         "fetched": "{fetched, plural, one {Se ha obtenido #} other {Se han obtenido #}} de {total, plural, one {# enlace} other {# enlaces}}",
         "coverage": "Cobertura",
-        "domainAuthority": "Autoridad del dominio",
+        "domainAuthority": "Domain Rating",
         "spam": "Spam",
         "links": "Enlaces",
         "firstSeen": "Primera detección",
@@ -97,7 +99,8 @@
         "aggregateWithin": "Vista de {label} dentro de las filas obtenidas ({fetched, number} de {total, number})",
         "anchor": "Texto de enlace",
         "referringDomain": "Dominio de referencia",
-        "topPage": "Página principal"
+        "topPage": "Página principal",
+        "domainRatingAbbr": "DR"
       },
       "filters": {
         "anyTime": "Cualquier fecha",
@@ -111,7 +114,7 @@
         "title": "Filtros",
         "linkType": "Tipo de enlace",
         "metrics": "Métricas",
-        "domainAuthority": "Autoridad del dominio",
+        "domainAuthority": "Domain Rating",
         "spamScore": "Puntuación de spam",
         "firstSeen": "Primera detección",
         "textMatch": "Coincidencia de texto",
@@ -151,7 +154,11 @@
         "removeRecent": "Quitar {target} de los objetivos recientes",
         "historyUnavailable": "El historial no está disponible para este resultado. El resumen y los enlaces siguen disponibles.",
         "source": "Fuente: {provider}",
-        "unknownSource": "Fuente desconocida"
+        "unknownSource": "Fuente desconocida",
+        "costDetails": "Detalles del coste",
+        "hideSummary": "Ocultar resumen",
+        "showSummary": "Mostrar resumen",
+        "cacheExpiredHint": "La caché guardada ha caducado. Revisa el precio estimado arriba y ejecuta un nuevo análisis."
       },
       "summary": {
         "per30Days": "/ 30 d",
@@ -173,12 +180,13 @@
         "totalsAria": "Totales de backlinks",
         "backlinks": "Backlinks",
         "referringDomains": "Dominios de referencia",
-        "domainRank": "Puntuación del dominio",
+        "domainRank": "Domain Rating",
         "targetSpam": "Puntuación de spam del objetivo",
         "dofollowLinks": "Enlaces dofollow",
         "referringPages": "Páginas de referencia",
         "brokenBacklinks": "Backlinks rotos",
-        "brokenPages": "Páginas rotas"
+        "brokenPages": "Páginas rotas",
+        "lossSummaryMonths": "enlaces en {months, plural, one {# mes} other {# meses}} - mayor pérdida: {loss, number} en {month}"
       },
       "export": {
         "button": "Exportar",
@@ -205,6 +213,27 @@
         "costUnknown": "Se desconoce el coste total.",
         "knownSummaryCost": "Coste conocido del resumen: {cost}",
         "previousResult": "Resultado anterior obtenido correctamente. El análisis fallido no lo ha sustituido."
+      },
+      "referringDomainsPanel": {
+        "promptDescription": "Showing referring domains grouped from fetched link rows. Load the full referring domains list directly from the index (estimated {count, number} total).",
+        "loadButton": "Load referring domains",
+        "loading": "Loading referring domains...",
+        "loadNext": "Load next 100 domains",
+        "loadingNext": "Loading next 100 domains...",
+        "refresh": "Refresh",
+        "loadFailed": "Referring domains could not be loaded. Try again.",
+        "loadedSummary": "Showing {loaded, number} of {total, number} referring domains",
+        "searchAria": "Filter referring domains",
+        "searchPlaceholder": "Filter domain...",
+        "columns": {
+          "domain": "Referring domain",
+          "rank": "DR",
+          "backlinks": "Backlinks",
+          "dofollow": "Dofollow",
+          "pages": "Ref. pages",
+          "spam": "Spam",
+          "firstSeen": "First seen"
+        }
       }
     }
   }

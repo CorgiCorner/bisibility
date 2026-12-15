@@ -193,6 +193,20 @@
         "non_html": "Bu URL’nin bir web sayfası sunması gerekiyorsa yanıtın içerik türünü kontrol edin.",
         "robots_disallowed": "Tarayıcıların bu URL’ye erişmesini bekliyorsanız robots.txt kuralını inceleyin.",
         "other": "Bu URL için kaydedilen gözlemi inceleyin."
+      },
+      "openInPages": "Open in Pages",
+      "searchPlaceholder": "Filter issues or URLs…",
+      "urlSearchPlaceholder": "Filter URLs…",
+      "noMatchingIssues": "No issues match the current filter.",
+      "noMatchingUrls": "No URLs match this search.",
+      "onlyWithIssues": "Only with issues ({count, number})",
+      "allPages": "All URLs ({count, number})",
+      "severityFilter": {
+        "ariaLabel": "Filter issues by severity",
+        "all": "All ({count, number})",
+        "error": "Errors ({count, number})",
+        "warning": "Warnings ({count, number})",
+        "info": "Info ({count, number})"
       }
     },
     "allowance": {
@@ -236,7 +250,18 @@
       "healthScore": "Health Score",
       "crawledPages": "Crawled pages",
       "errors": "Errors",
-      "warnings": "Warnings"
+      "warnings": "Warnings",
+      "partial": "Kısmi"
+    },
+    "config": {
+      "pageLimit": "{count, plural, one {Sınır: # sayfa} other {Sınır: # sayfa}}",
+      "schedule": "Zamanlama: {cadence}",
+      "cadences": {
+        "off": "Off",
+        "daily": "Daily",
+        "weekly": "Weekly",
+        "monthly": "Monthly"
+      }
     }
   }
 }

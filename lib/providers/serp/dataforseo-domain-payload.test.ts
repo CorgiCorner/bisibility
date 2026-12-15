@@ -165,6 +165,7 @@ describe("DataForSEO domain overview payload parsers", () => {
     expect(result.rows).toEqual([
       {
         path: "/",
+        url: "https://example.com/",
         etv: 8200.5,
         keywordCount: 520,
         topKeyword: null,
@@ -173,6 +174,7 @@ describe("DataForSEO domain overview payload parsers", () => {
       },
       {
         path: "/products/widget",
+        url: "https://example.com/products/widget",
         etv: 4200.0,
         keywordCount: 310,
         topKeyword: null,

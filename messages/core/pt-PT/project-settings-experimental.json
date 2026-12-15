@@ -5,6 +5,7 @@
     "module": {
       "competitors": "Concorrentes"
     },
-    "saveError": "Não foi possível guardar os módulos experimentais."
+    "saveError": "Não foi possível guardar os módulos experimentais.",
+    "empty": "Não existem módulos experimentais disponíveis neste momento."
   }
 }

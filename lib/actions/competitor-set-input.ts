@@ -2,6 +2,7 @@ import {
   aliasesSchema,
   BRAND_NAME_OVERLAP_MESSAGE,
   brandNameDraftSchema,
+  brandNameIdentityConflict,
   excludedNamesSchema,
 } from "@/lib/ai-tracking/brand-name-schema";
 import { addManagedCompetitorSchema } from "@/lib/competitors/types";
@@ -42,7 +43,11 @@ export const dismissCompetitorSuggestionSchema = confirmSuggestedCompetitorSchem
 
 export const addManualCompetitorSchema = addManagedCompetitorSchema
   .pick({ domain: true, label: true })
-  .extend({ aliases: aliasesSchema, projectId: projectIdSchema });
+  .extend({
+    aliases: aliasesSchema,
+    excludedNames: excludedNamesSchema.default([]),
+    projectId: projectIdSchema,
+  });
 
 export const updateCompetitorAliasesSchema = z
   .object({
@@ -81,23 +86,38 @@ export const replaceCompetitorMarketsSchema = z.object({
 
 export const skipCompetitorSetupSchema = z.object({ projectId: projectIdSchema });
 
-export const competitorDetailsSchema = addManualCompetitorSchema.pick({
-  aliases: true,
-  domain: true,
-});
-export const competitorDetailsFormSchema = competitorDetailsSchema.extend({
-  aliases: z.string().transform((value, context) => {
-    const aliases = value
-      .split(",")
-      .map((alias) => alias.trim())
-      .filter(Boolean);
-    const parsed = aliasesSchema.safeParse(aliases);
-    if (!parsed.success) {
-      context.addIssue({ code: "custom", message: parsed.error.issues[0].message });
-      return z.NEVER;
-    }
-    return parsed.data;
-  }),
+export const competitorDetailsSchema = addManagedCompetitorSchema
+  .pick({
+    domain: true,
+  })
+  .extend({
+    aliases: aliasesSchema,
+    excludedNames: excludedNamesSchema.optional(),
+  });
+export const competitorDetailsFormSchema = competitorDetailsSchema.superRefine((value, context) => {
+  const excludedNames = value.excludedNames ?? [];
+  if (excludedNames.length === 0) return;
+  const identityConflict = brandNameIdentityConflict(excludedNames, { domain: value.domain });
+  if (identityConflict) {
+    context.addIssue({
+      code: "custom",
+      message: identityConflict,
+      path: ["excludedNames"],
+    });
+  }
+  const parsed = brandNameDraftSchema.safeParse({
+    aliases: value.aliases,
+    excludedNames,
+  });
+  if (parsed.success) return;
+  for (const issue of parsed.error.issues) {
+    if (issue.message !== BRAND_NAME_OVERLAP_MESSAGE) continue;
+    context.addIssue({
+      code: "custom",
+      message: issue.message,
+      path: ["excludedNames"],
+    });
+  }
 });
 export const updateCompetitorDetailsSchema = competitorDetailsSchema.extend({
   competitorId: referenceSchema("cmp"),

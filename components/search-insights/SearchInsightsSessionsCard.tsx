@@ -25,7 +25,8 @@ function subscribe(listener: () => void) {
   };
 }
 
-function readDismissed(projectId: string) {
+function readDismissed(projectId?: string) {
+  if (!projectId) return false;
   try {
     return window.localStorage.getItem(ga4ConnectDismissalKey(projectId)) === "dismissed";
   } catch {
@@ -33,12 +34,16 @@ function readDismissed(projectId: string) {
   }
 }
 
+export function useGa4ConnectDismissed(projectId?: string): boolean {
+  const readStoredDismissal = useCallback(() => readDismissed(projectId), [projectId]);
+  return useSyncExternalStore(subscribe, readStoredDismissal, () => false);
+}
+
 export function SearchInsightsSessionsCard({ projectId }: Readonly<{ projectId: string }>) {
   const t = useTranslations("projectSearchInsights.copy");
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const readStoredDismissal = useCallback(() => readDismissed(projectId), [projectId]);
-  const storedDismissal = useSyncExternalStore(subscribe, readStoredDismissal, () => false);
+  const storedDismissal = useGa4ConnectDismissed(projectId);
   const [localDismissal, setLocalDismissal] = useState<{
     dismissed: boolean;
     projectId: string;

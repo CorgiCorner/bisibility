@@ -127,3 +127,94 @@ it("keeps a page sort when results rerender with the same fetch time", () => {
     "overflow-hidden",
   );
 });
+
+it("links matching project pages to /pages and suppresses the link on competitor domains", () => {
+  const verifiedRows: RelevantPageRow[] = [
+    {
+      etv: 100,
+      etvDeltaPct: null,
+      keywordCount: 12,
+      path: "/pricing/",
+      topKeyword: null,
+      topKeywordPosition: null,
+      url: "https://www.example.com/pricing/",
+    },
+    {
+      etv: 50,
+      etvDeltaPct: null,
+      keywordCount: 4,
+      path: "/post",
+      topKeyword: null,
+      topKeywordPosition: null,
+      url: "https://blog.example.com/post",
+    },
+  ];
+  const { rerender } = render(
+    <DomainOverviewPagesTable
+      projectDomain="example.com"
+      projectRef="prj_1"
+      result={{ ...pageResult, rows: verifiedRows }}
+      scope="root"
+      target="example.com"
+    />,
+  );
+  const pricingPagesLink = screen.getByRole("link", { name: "Open /pricing/ in Pages" });
+  expect(pricingPagesLink).toHaveAttribute("href", "/app/prj_1/pages?q=%2Fpricing");
+  expect(screen.queryByRole("link", { name: "Open /post in Pages" })).toBeNull();
+
+  rerender(
+    <DomainOverviewPagesTable
+      projectDomain="other-site.com"
+      projectRef="prj_1"
+      result={{ ...pageResult, rows: verifiedRows }}
+      scope="root"
+      target="example.com"
+    />,
+  );
+  expect(screen.queryByRole("link", { name: /Open .* in Pages/ })).toBeNull();
+});
+
+it("avoids fabricating host links for root-domain relative paths missing row.url and omits backlinks links with query or hash", () => {
+  const { rerender } = render(
+    <DomainOverviewPagesTable
+      projectDomain="example.com"
+      projectRef="prj_1"
+      result={pageResult}
+      scope="root"
+      target="example.com"
+    />,
+  );
+  expect(screen.queryByRole("link", { name: "Inspect backlinks for /page-a" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Open /page-a in Pages" })).toBeNull();
+
+  rerender(
+    <DomainOverviewPagesTable
+      projectDomain="example.com"
+      projectRef="prj_1"
+      result={{
+        ...pageResult,
+        rows: [
+          ...pageResult.rows,
+          {
+            etv: 15,
+            etvDeltaPct: null,
+            keywordCount: 5,
+            path: "/search?q=watch#top",
+            topKeyword: null,
+            topKeywordPosition: null,
+            url: "https://example.com/search?q=watch#top",
+          },
+        ],
+      }}
+      scope="subdomain"
+      target="blog.example.com"
+    />,
+  );
+  expect(screen.getByRole("link", { name: "Inspect backlinks for /page-a" })).toHaveAttribute(
+    "href",
+    "/app/prj_1/backlinks?target=https%3A%2F%2Fblog.example.com%2Fpage-a&scope=page",
+  );
+  expect(
+    screen.queryByRole("link", { name: "Inspect backlinks for /search?q=watch#top" }),
+  ).toBeNull();
+});

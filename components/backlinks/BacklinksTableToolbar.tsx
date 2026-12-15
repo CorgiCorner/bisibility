@@ -1,5 +1,4 @@
 import { SegmentedControl, type SegmentedControlOption } from "@/components/ui/SegmentedControl";
-import { cn } from "@/lib/ui/cn";
 import { FunnelSimpleIcon as FunnelSimple } from "@phosphor-icons/react/dist/csr/FunnelSimple";
 import { useTranslations } from "next-intl";
 import type { KeyboardEvent, ReactNode } from "react";
@@ -10,6 +9,7 @@ type BacklinksTableToolbarProps = {
   exportControl?: ReactNode;
   filter: BacklinksFilter;
   filterCount: number;
+  hideRowFilters?: boolean;
   onFilterChange: (filter: BacklinksFilter) => void;
   onOpenFilters: () => void;
   onSliceChange: (slice: BacklinksSlice) => void;
@@ -27,6 +27,7 @@ export function BacklinksTableToolbar({
   exportControl,
   filter,
   filterCount,
+  hideRowFilters = false,
   onFilterChange,
   onOpenFilters,
   onSliceChange,
@@ -42,11 +43,10 @@ export function BacklinksTableToolbar({
     { id: "top_pages", label: t("topPages"), title: t("topPagesHint") },
     { id: "anchors", label: t("anchors"), title: t("anchorsHint") },
   ];
-  const filters: { id: BacklinksFilter; label: string }[] = [
+  const filters: { id: Exclude<BacklinksFilter, "broken">; label: string }[] = [
     { id: "all", label: t("all") },
     { id: "new", label: t("new30Days") },
     { id: "lost", label: t("lost30Days") },
-    { id: "broken", label: t("broken") },
   ];
   const slices = [
     { label: t("onePerDomain"), value: "one_per_domain" },
@@ -95,70 +95,63 @@ export function BacklinksTableToolbar({
           ))}
         </div>
         <span className="flex-1" />
-        <SegmentedControl
-          ariaLabel={t("rowGroupingAria")}
-          className="my-1"
-          fitContent
-          onChange={onSliceChange}
-          options={slices}
-          size="xs"
-          value={slice}
-        />
+        {view === "backlinks" ? (
+          <SegmentedControl
+            ariaLabel={t("rowGroupingAria")}
+            className="my-1"
+            fitContent
+            onChange={onSliceChange}
+            options={slices}
+            size="xs"
+            value={slice}
+          />
+        ) : null}
         {exportControl}
       </div>
-      <div
-        className={cn(
-          "flex flex-wrap items-center gap-2.5 px-4 py-2.5",
-          filter === "broken" && "border-b border-border",
-        )}
-      >
-        <button
-          aria-label={t("filtersAria", { count: filterCount })}
-          className={`inline-flex h-[30px] cursor-pointer items-center gap-1.5 rounded-control border border-border-control bg-transparent px-3 text-[13px] font-medium text-fg hover:border-fg-muted ${focusClass}`}
-          onClick={onOpenFilters}
-          type="button"
-        >
-          <FunnelSimple aria-hidden size={13} weight="regular" />
-          {t("filters")}
-          <span className="grid h-[17px] min-w-[17px] place-items-center rounded-full bg-accent-soft px-1 font-sans tabular-nums text-[10px] font-semibold text-accent-text">
-            {filterCount}
-          </span>
-        </button>
-        {filters.map((item) => (
+      {hideRowFilters ? null : (
+        <div className="flex flex-wrap items-center gap-2.5 px-4 py-2.5">
           <button
-            aria-label={
-              item.id === "broken"
-                ? `${item.label} ${counts[item.id]}`
-                : t("filterAria", {
-                    count: counts[item.id],
-                    domains: t("domains", { count: counts[item.id] }),
-                    label: item.label,
-                  })
-            }
-            aria-pressed={filter === item.id}
-            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 text-[12.5px] hover:border-fg-muted ${focusClass} ${
-              filter === item.id
-                ? "border-border-control bg-transparent font-semibold text-fg"
-                : "border-border bg-transparent text-fg-muted"
-            }`}
-            key={item.id}
-            onClick={() => onFilterChange(item.id)}
+            aria-label={t("filtersAria", { count: filterCount })}
+            className={`inline-flex h-[30px] cursor-pointer items-center gap-1.5 rounded-control border border-border-control bg-transparent px-3 text-[13px] font-medium text-fg hover:border-fg-muted ${focusClass}`}
+            onClick={onOpenFilters}
             type="button"
           >
-            {item.label}
-            <span className="font-sans tabular-nums text-[11px] text-fg-muted">
-              {counts[item.id]}
+            <FunnelSimple aria-hidden size={13} weight="regular" />
+            {t("filters")}
+            <span className="grid h-[17px] min-w-[17px] place-items-center rounded-full bg-accent-soft px-1 font-sans tabular-nums text-[10px] font-semibold text-accent-text">
+              {filterCount}
             </span>
-            {item.id !== "broken" ? (
+          </button>
+          {filters.map((item) => (
+            <button
+              aria-label={t("filterAria", {
+                count: counts[item.id],
+                domains: t("domains", { count: counts[item.id] }),
+                label: item.label,
+              })}
+              aria-pressed={filter === item.id}
+              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 text-[12.5px] hover:border-fg-muted ${focusClass} ${
+                filter === item.id
+                  ? "border-border-control bg-transparent font-semibold text-fg"
+                  : "border-border bg-transparent text-fg-muted"
+              }`}
+              key={item.id}
+              onClick={() => onFilterChange(item.id)}
+              type="button"
+            >
+              {item.label}
+              <span className="font-sans tabular-nums text-[11px] text-fg-muted">
+                {counts[item.id]}
+              </span>
               <span className="text-[10px] text-fg-muted">
                 {t("domains", { count: counts[item.id] })}
               </span>
-            ) : null}
-          </button>
-        ))}
-        <span className="flex-1" />
-        {shownLabel ? <span className="text-[12.5px] text-fg-muted">{shownLabel}</span> : null}
-      </div>
+            </button>
+          ))}
+          <span className="flex-1" />
+          {shownLabel ? <span className="text-[12.5px] text-fg-muted">{shownLabel}</span> : null}
+        </div>
+      )}
     </>
   );
 }

@@ -75,3 +75,96 @@ export function reviewedBacklinksAppendAction(
       (value, option) => ({ ...value, provider: option.providerId, paymentOptionId: option.id }),
     );
 }
+
+export function workspaceBacklinksLoadMoreHandler(
+  readOnly: boolean,
+  paymentReview: ReturnType<typeof useActionPaymentReview>,
+  loadMoreAction: LoadMoreBacklinkRowsAction,
+  projectId: string,
+  snapshot: BacklinksSnapshot,
+  addSpend: (cost: number) => void,
+  setSnapshot: Dispatch<SetStateAction<BacklinksSnapshot | null>>,
+) {
+  if (readOnly) return undefined;
+  return () =>
+    loadMoreWorkspaceRows(
+      reviewedBacklinksAppendAction(paymentReview, loadMoreAction, snapshot.target),
+      projectId,
+      snapshot,
+      addSpend,
+      setSnapshot,
+    );
+}
+
+export function workspaceReferringDomainsUpdater(
+  setSnapshot: Dispatch<SetStateAction<BacklinksSnapshot | null>>,
+  expectedSnapshotRef?: string,
+) {
+  return (referringDomains: BacklinksSnapshot["referringDomains"]) =>
+    setSnapshot((current) => {
+      if (!current) return current;
+      if (expectedSnapshotRef !== undefined && current.snapshotRef !== expectedSnapshotRef) {
+        return current;
+      }
+      return { ...current, referringDomains };
+    });
+}
+
+export function workspaceBacklinksRefreshHandler(
+  readOnly: boolean,
+  analyze: (input?: {
+    fresh?: boolean;
+    overrides?: ReturnType<typeof backlinksRefreshInput>;
+    target?: string;
+  }) => Promise<unknown>,
+  snapshot: BacklinksSnapshot,
+  resultLimit: 100 | 300 | 500 | 1000,
+  projectId: string,
+) {
+  if (readOnly) return undefined;
+  return () =>
+    void analyze({
+      target: snapshot.target,
+      fresh: true,
+      overrides: backlinksRefreshInput(projectId, snapshot, resultLimit),
+    });
+}
+
+export function workspaceBacklinksActionHandlers(input: {
+  addSpend: (cost: number) => void;
+  analyze: (input?: {
+    fresh?: boolean;
+    overrides?: ReturnType<typeof backlinksRefreshInput>;
+    target?: string;
+  }) => Promise<unknown>;
+  loadMoreAction: LoadMoreBacklinkRowsAction;
+  paymentReview: ReturnType<typeof useActionPaymentReview>;
+  projectId: string;
+  readOnly: boolean;
+  resultLimit: 100 | 300 | 500 | 1000;
+  setSnapshot: Dispatch<SetStateAction<BacklinksSnapshot | null>>;
+  snapshot: BacklinksSnapshot;
+}) {
+  return {
+    onLoadMore: workspaceBacklinksLoadMoreHandler(
+      input.readOnly,
+      input.paymentReview,
+      input.loadMoreAction,
+      input.projectId,
+      input.snapshot,
+      input.addSpend,
+      input.setSnapshot,
+    ),
+    onReferringDomainsLoaded: workspaceReferringDomainsUpdater(
+      input.setSnapshot,
+      input.snapshot.snapshotRef,
+    ),
+    onRefresh: workspaceBacklinksRefreshHandler(
+      input.readOnly,
+      input.analyze,
+      input.snapshot,
+      input.resultLimit,
+      input.projectId,
+    ),
+  };
+}

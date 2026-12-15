@@ -18,6 +18,7 @@ import { type ResearchScope, researchScopeKey } from "@/lib/research/scope";
 import { getDomain } from "tldts";
 
 export type DomainOverviewPageContext = {
+  canTrackCompetitor?: boolean;
   catalogScopes: ResearchScope[];
   competitorDomains: string[];
   costContext: { capCents: number; spentCents: number; timezone?: string };
@@ -82,7 +83,13 @@ export function workspaceEstimateInput(
   };
 }
 
+export type AddDomainOverviewCompetitorAction = (input: {
+  domain: string;
+  projectId: string;
+}) => Promise<unknown>;
+
 export type DomainOverviewWorkspaceProps = {
+  addCompetitorAction?: AddDomainOverviewCompetitorAction;
   analyzeAction: AnalyzeDomainOverviewAction;
   context: DomainOverviewPageContext;
   initialEstimate: DomainOverviewEstimateView;
@@ -213,6 +220,70 @@ export function estimateInput(input: {
     scopeOverride: input.domainScope,
     target: input.target,
   };
+}
+
+export function effectiveDomainOverviewTarget(
+  value: string,
+  scopeOverride?: DomainOverviewScope,
+): { scope: DomainOverviewScope; target: string } | null {
+  const hostname = normalizeDomain(value);
+  const registrable = hostname ? getDomain(hostname, { allowPrivateDomains: false }) : null;
+  if (!hostname || !registrable) return null;
+  const detected: DomainOverviewScope = hostname === registrable ? "root" : "subdomain";
+  const scope = detected === "root" ? "root" : (scopeOverride ?? detected);
+  return { scope, target: scope === "root" ? registrable : hostname };
+}
+
+export function effectiveDomainOverviewIdentity(
+  value: string,
+  scopeOverride?: DomainOverviewScope,
+) {
+  const resolved = effectiveDomainOverviewTarget(value, scopeOverride);
+  return resolved ? `${resolved.scope}:${resolved.target}` : `raw:${value.trim().toLowerCase()}`;
+}
+
+export function domainOverviewScopeForTarget(
+  nextTarget: string,
+  currentScope?: DomainOverviewScope,
+) {
+  return detectedDomainScope(nextTarget) === "root" ? undefined : currentScope;
+}
+
+export function resolveDomainQuickPick(
+  currentTarget: string,
+  currentScope: DomainOverviewScope | undefined,
+  domain: string,
+) {
+  const nextScope: DomainOverviewScope | undefined = undefined;
+  const changed =
+    effectiveDomainOverviewIdentity(domain, nextScope) !==
+    effectiveDomainOverviewIdentity(currentTarget, currentScope);
+  return { changed, nextScope };
+}
+
+export function filterDomainRecentTargets(
+  recentTargets: readonly DomainRecentTarget[],
+  activeResearchScope: (ResearchScope & { providerLocationCode: number }) | null,
+) {
+  return recentTargets.filter(
+    (recent) =>
+      activeResearchScope &&
+      recent.locationCode === activeResearchScope.providerLocationCode &&
+      recent.languageCode === activeResearchScope.languageCode,
+  );
+}
+
+export function domainOverviewBlockedState(
+  providerStatus: DomainOverviewPageContext["providerStatus"],
+  researchScope: ResearchScope | null,
+  activeResearchScope: (ResearchScope & { providerLocationCode: number }) | null,
+  outcome: DomainOverviewUiOutcome | null,
+) {
+  if (providerStatus === "no_provider") return "no_provider" as const;
+  if (providerStatus === "needs_reauth") return "needs_reauth" as const;
+  if (!researchScope?.researchAvailable || !activeResearchScope)
+    return "unsupported_location" as const;
+  return failureState(outcome);
 }
 
 export function cacheHoursRemaining(cachedUntil: string, now = new Date()) {

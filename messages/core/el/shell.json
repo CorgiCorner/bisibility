@@ -573,7 +573,13 @@
         "impressions": "Impressions (28d)",
         "ctr": "CTR",
         "avgPosition": "Avg. position",
-        "noData": "No data"
+        "noData": "No data",
+        "partialAudit": "μερικός έλεγχος",
+        "checkedOfTotal": "από {total, number} παρακολουθούμενες ({checked, number} στην κατάταξη)",
+        "filtered": "Filtered",
+        "filterImproved": "Filter improved keywords ({count, number})",
+        "filterDeclined": "Filter declined keywords ({count, number})",
+        "partialBadge": "Μερικός"
       },
       "frozenPrompt": "Αυτό το έργο είναι παγωμένο. <verify>Επιβεβαιώστε την ιδιοκτησία του ιστοτόπου σας</verify> για να το ενεργοποιήσετε.",
       "quickCheck": {

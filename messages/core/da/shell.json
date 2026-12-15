@@ -573,7 +573,13 @@
         "impressions": "Impressions (28d)",
         "ctr": "CTR",
         "avgPosition": "Avg. position",
-        "noData": "No data"
+        "noData": "No data",
+        "partialAudit": "delvis audit",
+        "checkedOfTotal": "af {total, number} sporede ({checked, number} rangerede)",
+        "filtered": "Filtered",
+        "filterImproved": "Filter improved keywords ({count, number})",
+        "filterDeclined": "Filter declined keywords ({count, number})",
+        "partialBadge": "Delvis"
       },
       "frozenPrompt": "Dette projekt er frosset. <verify>Bekræft ejerskabet af dit website</verify> for at aktivere det.",
       "quickCheck": {

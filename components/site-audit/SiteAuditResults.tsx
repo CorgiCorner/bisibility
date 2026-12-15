@@ -1,17 +1,19 @@
 "use client";
 
-import { AppDrawer } from "@/components/ui/AppDrawer";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { DataTable } from "@/components/ui/data-table/DataTable";
 import type { DataTableColumn, DataTableSort } from "@/components/ui/data-table/data-table-types";
 import { PillBadge } from "@/components/ui/Pill";
 import { SummaryStrip } from "@/components/ui/SummaryStrip";
+import { ToolbarSearch } from "@/components/ui/ToolbarSearch";
 import { auditFailureReason } from "@/lib/site-audit/failure";
 import { auditCoverage, hasAuditContent } from "@/lib/site-audit/presentation";
 import type { SiteAuditIssue, SiteAuditPage, SiteAuditResult } from "@/lib/site-audit/schema";
+import { cn } from "@/lib/ui/cn";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { SiteAuditPageDetailsDrawer } from "./SiteAuditPageDetailsDrawer";
 import { siteAuditTableLayout } from "./site-audit-table-layout";
 
 const numericIssueKeys = {
@@ -31,15 +33,62 @@ const plainIssueKeys = {
 type AuditRow = SiteAuditPage & { id: string };
 
 export function SiteAuditResults({
+  affectedPagesCount,
+  busy = false,
+  domain,
+  onlyWithIssues: controlledOnlyWithIssues,
+  onOnlyWithIssuesChange,
+  onUrlQueryChange,
+  projectId,
   result,
   showPartial = true,
   showCoverage = true,
-}: Readonly<{ result: SiteAuditResult; showPartial?: boolean; showCoverage?: boolean }>) {
+  totalPagesCount,
+  urlQuery: controlledUrlQuery,
+}: Readonly<{
+  affectedPagesCount?: number;
+  busy?: boolean;
+  domain?: string;
+  onlyWithIssues?: boolean;
+  onOnlyWithIssuesChange?: (value: boolean) => void;
+  onUrlQueryChange?: (value: string) => void;
+  projectId?: string;
+  result: SiteAuditResult;
+  showPartial?: boolean;
+  showCoverage?: boolean;
+  totalPagesCount?: number;
+  urlQuery?: string;
+}>) {
   const t = useTranslations("projectSiteAudit");
   const [sorting, setSorting] = useState<DataTableSort | null>(null);
   const [selectedPage, setSelectedPage] = useState<SiteAuditPage | null>(null);
   const [detailsOpen, setDetailsOpen] = useState(false);
+  const [internalUrlQuery, setInternalUrlQuery] = useState("");
+  const [internalOnlyWithIssues, setInternalOnlyWithIssues] = useState(false);
+  const urlQuery = controlledUrlQuery ?? internalUrlQuery;
+  const setUrlQuery = onUrlQueryChange ?? setInternalUrlQuery;
+  const onlyWithIssues = controlledOnlyWithIssues ?? internalOnlyWithIssues;
+  const setOnlyWithIssues = onOnlyWithIssuesChange ?? setInternalOnlyWithIssues;
   const coverage = auditCoverage(result);
+  const normalizedUrlQuery = urlQuery.trim().toLowerCase();
+  const queryScopedPages = normalizedUrlQuery
+    ? result.pages.filter(
+        (page) =>
+          page.url.toLowerCase().includes(normalizedUrlQuery) ||
+          page.finalUrl.toLowerCase().includes(normalizedUrlQuery) ||
+          (page.title ?? "").toLowerCase().includes(normalizedUrlQuery),
+      )
+    : result.pages;
+  const allPagesCount =
+    totalPagesCount ??
+    (normalizedUrlQuery
+      ? queryScopedPages.length
+      : Math.max(result.summary.pages, result.pages.length));
+  const pagesWithIssuesCount = queryScopedPages.filter((page) => page.issues.length > 0).length;
+  const issueFilterCount = affectedPagesCount ?? pagesWithIssuesCount;
+  const visiblePages = onlyWithIssues
+    ? queryScopedPages.filter((page) => page.issues.length > 0)
+    : queryScopedPages;
   function issueMessage(issue: SiteAuditIssue) {
     if (issue.code === "fetch_failed")
       return t(`fetchReasons.${auditFailureReason(issue.message)}`);
@@ -169,7 +218,51 @@ export function SiteAuditResults({
         </p>
       ) : null}
       <Card className="overflow-hidden p-0">
-        <div className="px-4 py-3 text-[14px] font-semibold">{t("urlIssues")}</div>
+        <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+          <div className="text-[14px] font-semibold">{t("urlIssues")}</div>
+          <div className="flex flex-wrap items-center gap-2">
+            <fieldset
+              className="m-0 flex flex-wrap gap-1.5 border-0 p-0"
+              aria-label={t("urlIssues")}
+            >
+              <button
+                aria-pressed={!onlyWithIssues}
+                className={cn(
+                  "cursor-pointer rounded-full border px-2.5 py-1 text-[12px] font-medium transition-colors",
+                  !onlyWithIssues
+                    ? "border-border-control bg-bg-subtle text-fg"
+                    : "border-border bg-transparent text-fg-muted hover:text-fg",
+                )}
+                onClick={() => setOnlyWithIssues(false)}
+                type="button"
+              >
+                {t("findings.allPages", { count: allPagesCount })}
+              </button>
+              <button
+                aria-pressed={onlyWithIssues}
+                className={cn(
+                  "cursor-pointer rounded-full border px-2.5 py-1 text-[12px] font-medium transition-colors",
+                  onlyWithIssues
+                    ? "border-border-control bg-bg-subtle text-fg"
+                    : "border-border bg-transparent text-fg-muted hover:text-fg",
+                )}
+                onClick={() => setOnlyWithIssues(true)}
+                type="button"
+              >
+                {t("findings.onlyWithIssues", { count: issueFilterCount })}
+              </button>
+            </fieldset>
+            <ToolbarSearch
+              className="w-full sm:w-56"
+              id="site-audit-pages-search"
+              label={t("findings.urlSearchPlaceholder")}
+              onChange={setUrlQuery}
+              placeholder={t("findings.urlSearchPlaceholder")}
+              value={urlQuery}
+              variant="outlined"
+            />
+          </div>
+        </div>
         <DataTable<AuditRow>
           ariaLabel={t("urlIssues")}
           bordered={false}
@@ -179,77 +272,21 @@ export function SiteAuditResults({
           id="site-audit-results"
           layout="auto"
           onSortingChange={setSorting}
-          rows={result.pages.map((page) => ({ ...page, id: page.url }))}
+          pending={busy}
+          rows={visiblePages.map((page) => ({ ...page, id: page.url }))}
           sorting={sorting}
           sortingMode="client"
         />
       </Card>
-      <AppDrawer
-        open={detailsOpen}
+      <SiteAuditPageDetailsDrawer
+        domain={domain}
+        issueMessage={issueMessage}
         onClose={() => setDetailsOpen(false)}
         onExited={() => setSelectedPage(null)}
-        title={t("details")}
-        description={selectedPage?.url}
-        sheetOnMobile
-      >
-        {selectedPage ? (
-          <div className="grid min-w-0 gap-4 text-[13px]">
-            <dl className="m-0 grid gap-3">
-              <div>
-                <dt className="text-fg-muted">{t("columns.0")}</dt>
-                <dd className="m-0 break-all">
-                  {hasAuditContent(selectedPage)
-                    ? (selectedPage.title ?? t("noTitle"))
-                    : t("notAssessed")}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-fg-muted">{t("descriptionLabel")}</dt>
-                <dd className="m-0">
-                  {hasAuditContent(selectedPage)
-                    ? (selectedPage.description ?? t("missing"))
-                    : t("notAssessed")}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-fg-muted">{t("canonicalLabel")}</dt>
-                <dd className="m-0 break-all">
-                  {hasAuditContent(selectedPage)
-                    ? (selectedPage.canonical ?? t("missing"))
-                    : t("notAssessed")}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-fg-muted">{t("robotsLabel")}</dt>
-                <dd className="m-0">
-                  {hasAuditContent(selectedPage)
-                    ? (selectedPage.robots ?? t("noDirective"))
-                    : t("notAssessed")}
-                </dd>
-              </div>
-            </dl>
-            {selectedPage.headings.map((heading, index) => (
-              <p className="m-0" key={`${index}:${heading.text}`}>
-                H{heading.level}: {heading.text}
-              </p>
-            ))}
-            {selectedPage.issues.length ? (
-              <ul className="m-0 grid gap-2 pl-4">
-                {selectedPage.issues.map((issue) => (
-                  <li
-                    className={issue.severity === "error" ? "text-red-text" : "text-fg-muted"}
-                    key={issue.code}
-                  >
-                    {issueMessage(issue)}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <PillBadge>{t("passed")}</PillBadge>
-            )}
-          </div>
-        ) : null}
-      </AppDrawer>
+        open={detailsOpen}
+        projectId={projectId}
+        selectedPage={selectedPage}
+      />
       <p className="m-0 text-[11px] leading-relaxed text-fg-muted">{t("limitations")}</p>
     </div>
   );

@@ -1,107 +1,74 @@
 ---
-title: "Google OAuth and traffic sync"
-description: "Configure the instance Google OAuth client, callback, secrets, worker, and traffic-sync schedule."
+title: "Google OAuth"
+description: "Set up the Google client that powers Google sign-in, Search Console, and GA4 connections."
 ---
 
 [Production checklist](/self-hosting#production-checklist)
 
-Instance administrators configure a Google OAuth client so users can connect
-Google Search Console and GA4 from **Integrations**.
+One Google OAuth web client lets members sign in with Google and connect Search
+Console and GA4. Members then follow [Search Console](/guides/search-console) and
+[Providers](/integrations).
 
-Application users should follow [Connect integrations](/integrations) and
-[Search Console](/guides/search-console).
+## Before you begin
 
-## Google OAuth client setup
+- Instance admin access and a [Google Cloud console](https://console.cloud.google.com/) project.
+- Your public origin (`SITE_URL`).
 
-Google Search Console and GA4 share one Google OAuth 2.0 web client. It is the
-same client used for optional Google social sign-in, extended with analytics
-scopes.
+## Set up the client
 
-1. Create or select a project in the [Google Cloud console](https://console.cloud.google.com/).
-2. Enable these APIs on the project:
-   - **Google Search Console API** - Search Analytics, URL Inspection, and
-     sitemap calls.
-   - **Google Analytics Data API** - GA4 traffic reports.
-   - **Google Analytics Admin API** - lists the GA4 accounts and properties
-     shown in the property picker during connect.
-3. Configure the OAuth consent screen (Google Auth Platform) with these scopes:
+1. In the Google Cloud project, enable the **Google Search Console API**, the
+   **Google Analytics Data API**, and the **Google Analytics Admin API**.
+2. Configure the OAuth consent screen with these scopes:
    - `openid` and `email`
-   - `https://www.googleapis.com/auth/webmasters.readonly` for Search Console.
-     bisibility reads properties, search analytics, sitemap status, and URL
-     inspection results; it does not submit or re-submit sitemaps.
-   - `https://www.googleapis.com/auth/analytics.readonly` for GA4.
-4. Create an OAuth client with the **Web application** type and add the
-   authorized redirect URI built from your instance origin (`SITE_URL`):
+   - `https://www.googleapis.com/auth/webmasters.readonly` (Search Console, read only)
+   - `https://www.googleapis.com/auth/analytics.readonly` (GA4)
+3. Create an OAuth client of type **Web application** with both redirect URIs:
 
    ```text
+   https://<your-bisibility-host>/api/auth/callback/google
    https://<your-bisibility-host>/api/integrations/google/callback
    ```
 
-   For local development, `http://localhost:3000/api/integrations/google/callback`
-   works; Google allows plain `http` only for localhost.
-5. Set the client credentials in the environment and restart the app:
+   For local testing, register both paths with `http://localhost:3000` as the origin.
+4. Set the credentials and restart the app:
 
    ```text
    GOOGLE_CLIENT_ID=
    GOOGLE_CLIENT_SECRET=
    ```
 
-6. Ask project owners to connect Search Console from **Search Console**, and
-   GA4 from **Integrations**.
+5. Publish the consent screen to **Production**. In **Testing** status, Google
+   tokens expire after about seven days and connections show
+   **Reconnect required**. A personal instance can stay unverified; members then
+   accept Google's unverified-app warning.
 
-The connect flow requests offline access with a forced consent prompt, so
-Google returns a refresh token on every connect. bisibility stores only the
-encrypted refresh token and mints short-lived access tokens on demand; access
-tokens are never persisted.
+## Turn on traffic sync
 
-<Warning>
-  An external Google OAuth app left in the **Testing** publishing status
-  receives refresh tokens that expire after about seven days, after which
-  scheduled imports stop and the connection shows **Reconnect required**.
-  Publish the OAuth app to **Production** for persistent scheduled imports. A
-  personal self-hosted instance can stay unverified and accept Google's
-  unverified-app warning during consent.
-</Warning>
-
-If Google does not return a refresh token, remove the app's existing grant at
-[myaccount.google.com/permissions](https://myaccount.google.com/permissions)
-and reconnect.
-
-## Property discovery errors
-
-Reconnect the Google account when authorization expires (`invalid_grant`, `UNAUTHENTICATED`, or a `401` without a more specific configuration code). An `invalid_client` or `unauthorized_client` response means the instance administrator must repair the OAuth client configuration, even if Google returns `401`; reconnecting a user cannot repair the app credentials. A `403` does not by itself mean that authorization expired: check the account's property permissions, enable the required API in the instance's Google Cloud project, or retry later when Google reports a quota limit. When Google explicitly reports missing OAuth scopes, reconnect and approve the permissions requested by this app; changing property roles alone does not grant those scopes. The property picker and final connection check preserve the applicable action without displaying raw Google error details, including when completing the first connection. Failed checks keep the pending selection available and do not save the connection or start its import.
-
-## Worker and traffic-sync schedule
-
-Scheduled Search Console and traffic sync need the Temporal worker. Set:
+Scheduled Search Console and GA4 imports run on the worker (see
+[Temporal and scheduled checks](/self-hosting/temporal)). Give the worker the
+same `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` as the app. Apply these
+settings and restart the worker:
 
 ```dotenv
 TRAFFIC_SYNC_ENABLED=true
 # TRAFFIC_SYNC_CRON=45 5 * * *
 ```
 
-Without a custom cron, the worker creates a daily 05:45 UTC schedule. It skips
-overlapping runs. This worker-owned Temporal schedule is the only scheduled
-traffic-sync path; no external HTTP scheduler is required.
+The import runs daily at 05:45 UTC unless you set `TRAFFIC_SYNC_CRON`. Snapshots
+are kept for 180 days. Change that with `TRAFFIC_SNAPSHOT_RETENTION_DAYS`.
 
-Snapshots are retained for 180 days by default. Change this with
-`TRAFFIC_SNAPSHOT_RETENTION_DAYS`. Rate-limited connections are skipped and can
-be retried later; one failing project does not stop synchronization for others.
+## Verify
 
-See [Temporal](/self-hosting/temporal) for worker startup.
+Connect Search Console from the **Search Console** page, or GA4 from **Providers**,
+and pick a property. The connection appears and its first import starts.
 
-## Instance quota notes
+## Troubleshoot
 
-Inspect remaining Search Console quota in the Google Cloud Console quotas tab;
-an HTTP `429` response is the runtime backstop. Google documents these
-[Search Console API limits](https://developers.google.com/webmaster-tools/limits):
-
-| API | Google property limit | Google user limit |
-| - | - | - |
-| Search Analytics | 1,200 queries per minute | 1,200 queries per minute |
-| URL Inspection | 2,000 inspections per day and 600 per minute | No separate user limit documented. |
-
-Search Analytics has no daily per-property cap. The project **Daily inspection
-limit** accepts 0-2,000 URLs per Pacific day within the shared property counter.
-Available quota mode continues within the run time and retry limits until Google
-reports exhaustion. Other tools consume quota too.
+| Message or code | Fix |
+| - | - |
+| No refresh token returned | Remove the app at [myaccount.google.com/permissions](https://myaccount.google.com/permissions) and connect again. |
+| `invalid_grant`, `UNAUTHENTICATED`, or `401` without a more specific code | Reconnect the member's Google account. |
+| `invalid_client`, `unauthorized_client` | Check `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, even for a `401`. |
+| Missing scopes | Reconnect and approve every permission. |
+| `403` | Check that the member has property access and that the APIs above are enabled, or wait for your quota to reset. |
+| `429` | Google quota reached. See Google's [Search Console API limits](https://developers.google.com/webmaster-tools/limits). |

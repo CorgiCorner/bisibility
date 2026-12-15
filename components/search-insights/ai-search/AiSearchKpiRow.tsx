@@ -1,5 +1,6 @@
 "use client";
 
+import { aiSearchKpiGridClassName } from "@/components/search-insights/search-insights-skeleton-layout";
 import { StatTile, type StatTileDirection } from "@/components/ui/StatTile";
 import { type AiSearchTotals, percentChange } from "@/lib/search-insights/queries/ai-search-model";
 import { useFormatter, useTranslations } from "next-intl";
@@ -70,14 +71,7 @@ export function AiSearchKpiRow({ previous, share, shareImpressions, totals }: Ai
     value === null ? t("kpiNoPrevious") : t("kpiPrevious", { value });
   const hasShare = share !== null || shareImpressions !== null;
   return (
-    <div
-      className={
-        hasShare
-          ? "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
-          : "grid grid-cols-1 gap-3 sm:grid-cols-3"
-      }
-      data-ai-search-kpis=""
-    >
+    <div className={aiSearchKpiGridClassName(hasShare)} data-ai-search-kpis="">
       <StatTile
         caption={previousCaption(previous ? count(previous.clicks) : null)}
         delta={countDelta(t, format, totals.clicks, previous?.clicks ?? null)}

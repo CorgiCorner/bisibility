@@ -86,12 +86,9 @@ export function UsageSummaryCards({
   );
   if (!view)
     return (
-      <div role="status" className="rounded-xl border grid gap-px overflow-hidden border-border">
+      <div role="status" className="rounded-card border grid gap-px overflow-hidden border-border">
         <span className="sr-only">{labels.loading}</span>
-        <span
-          aria-hidden
-          className="block h-32 animate-pulse bg-fg/[0.04] motion-reduce:animate-none"
-        />
+        <span aria-hidden className="block h-32 motion-safe:animate-pulse bg-bg-sunken" />
       </div>
     );
   const funding = fundingSource
@@ -128,8 +125,8 @@ export function UsageSummaryCards({
     (fundingSource
       ? funding.reduce<Record<string, Figure>>((result, row) => {
           for (const [unit, value] of Object.entries(row.measurements)) {
-            if (!(unit in result)) result[unit] = value;
-            else result[unit] = addSummaryFigure(result[unit]!, value, unit);
+            const existing = result[unit];
+            result[unit] = existing ? addSummaryFigure(existing, value, unit) : value;
           }
           return result;
         }, {})

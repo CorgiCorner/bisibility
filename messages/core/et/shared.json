@@ -2342,6 +2342,21 @@
         "promptSchedules": "Promptikontrolle nädalas"
       },
       "previewFailed": "Selle muudatuse eelvaadet ei õnnestunud laadida. Proovi uuesti."
+    },
+    "domainContext": {
+      "aria": "Domeeni moodulid",
+      "domainOverview": "Domain Overview",
+      "backlinks": "Backlinks",
+      "competitors": "Konkurendid",
+      "quickPickAria": "Kiire domeenivalik",
+      "quickPickLabel": "Kiire valik:",
+      "yourSite": "Teie sait",
+      "moreCompetitors": "+{count, number} veel",
+      "lessCompetitors": "Näita vähem",
+      "tracked": "Jälgitud",
+      "trackCompetitor": "Jälgi konkurenti",
+      "tracking": "Lisamine...",
+      "trackError": "Konkurenti ei õnnestunud lisada. Värskendage ja proovige uuesti."
     }
   }
 }

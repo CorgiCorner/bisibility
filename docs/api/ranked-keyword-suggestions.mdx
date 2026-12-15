@@ -1,36 +1,32 @@
 ---
 title: "Ranked keyword suggestions"
-description: "Discover queries a project domain already ranks for through its DataForSEO account."
+description: "List search queries your project domain already ranks for."
 ---
 
-`max_cost_cents=0` returns the cached page for free. A missing page returns
-`cost_limit_exceeded` with `estimated_cost_cents` before provider calls, holds or
-attempts. `fresh=true` bypasses cache and is refused at zero.
+Ranked keyword suggestions list queries your project domain already ranks for,
+with position and estimated traffic. Use them to pick keywords to track. A cache
+miss incurs charges through your project's DataForSEO provider connection.
 
-
-## List ranked keyword suggestions
+## List suggestions
 
 ```http
-GET /api/v1/projects/{project_id}/ranked-keyword-suggestions
+GET /api/v1/projects/{project_id}/ranked-keyword-suggestions?limit=100&max_cost_cents=5
 Authorization: Bearer <api_key>
 ```
 
-The endpoint uses an eligible SERP connection owned by the project. A cache
-miss is a paid DataForSEO Labs lookup. The app shows the current estimate from
-its provider rates table before the request. Results, including empty pages,
-are cached for 12 hours and shared with onboarding and MCP. Set `fresh=true` to
-skip the cache read and replace the cached page. Because a miss can spend the
-project's provider budget, the bearer token must include write scope. The MCP
-tool is `list_ranked_keyword_suggestions`. See
-[Paid MCP tools](/agents/paid-tools).
-
 | Query | Description |
 | - | - |
-| `connection_id` | Optional eligible DataForSEO connection. The project primary connection is preferred when omitted. |
-| `offset` | Defaults to `0`. Must be a multiple of `100`, maximum `900`. |
+| `offset` | Defaults to `0`. A multiple of `100`, up to `900`. |
 | `limit` | Defaults to `100`, maximum `100`. |
-| `fresh` | Defaults to `false`. Fetch and cache a new provider result. |
-| `max_cost_cents` | Optional best-effort pre-estimate provider cost gate, in cents. On a cache miss, when the estimated cost of the page exceeds it, the endpoint returns `422 cost_limit_exceeded` instead of calling the provider. |
+| `connection_id` | Optional provider connection. The project's primary connection is used by default. |
+| `estimate_only` | Free estimate with no provider call. |
+| `max_cost_cents` | Spending guard. A higher estimate returns `cost_limit_exceeded`. `0` returns the cached page only. |
+| `fresh` | Skip the cache and pay for a new page. Refused with `max_cost_cents=0`. |
+
+Every request needs the `write` scope, including estimates and cache-only requests.
+Pages, including empty ones, are cached for 12 hours and shared with onboarding
+and MCP. AI agents using the MCP server call
+`list_ranked_keyword_suggestions` (see [Paid MCP tools](/agents/paid-tools)).
 
 ```json
 {
@@ -54,10 +50,9 @@ tool is `list_ranked_keyword_suggestions`. See
 }
 ```
 
-`already_tracked` is true when the normalized suggestion matches a keyword the
-project already tracks. Budget exhaustion, provider throttling, reauthorization,
-unsupported locations, missing sources, and missing domains use the standard
-problem response format.
+`already_tracked` is true when the project already tracks that keyword. You get
+the standard [problem response](/api/errors) if the project has no domain,
+you reach a budget limit, or the provider returns an error.
 
 ## Related operations
 

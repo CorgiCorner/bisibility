@@ -67,6 +67,7 @@ export async function PUT(req: NextRequest, context: RouteContext) {
       sessionId.data,
       index,
       body.data,
+      rawBody,
       bytes,
       () => {
         committed = true;

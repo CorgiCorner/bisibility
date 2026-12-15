@@ -193,6 +193,20 @@
         "non_html": "Ellenőrizd a válasz tartalomtípusát, ha ennek az URL-nek weboldalt kellene kiszolgálnia.",
         "robots_disallowed": "Nézd át a robots.txt szabályt, ha szeretnéd, hogy a keresőrobotok elérjék ezt az URL-t.",
         "other": "Nézd át az ehhez az URL-hez rögzített megállapítást."
+      },
+      "openInPages": "Open in Pages",
+      "searchPlaceholder": "Filter issues or URLs…",
+      "urlSearchPlaceholder": "Filter URLs…",
+      "noMatchingIssues": "No issues match the current filter.",
+      "noMatchingUrls": "No URLs match this search.",
+      "onlyWithIssues": "Only with issues ({count, number})",
+      "allPages": "All URLs ({count, number})",
+      "severityFilter": {
+        "ariaLabel": "Filter issues by severity",
+        "all": "All ({count, number})",
+        "error": "Errors ({count, number})",
+        "warning": "Warnings ({count, number})",
+        "info": "Info ({count, number})"
       }
     },
     "allowance": {
@@ -236,7 +250,18 @@
       "healthScore": "Health Score",
       "crawledPages": "Crawled pages",
       "errors": "Errors",
-      "warnings": "Warnings"
+      "warnings": "Warnings",
+      "partial": "Részleges"
+    },
+    "config": {
+      "pageLimit": "{count, plural, one {Limit: # oldal} other {Limit: # oldal}}",
+      "schedule": "Ütemezés: {cadence}",
+      "cadences": {
+        "off": "Off",
+        "daily": "Daily",
+        "weekly": "Weekly",
+        "monthly": "Monthly"
+      }
     }
   }
 }

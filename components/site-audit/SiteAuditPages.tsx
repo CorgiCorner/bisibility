@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import type { SavedSiteAudit, SiteAuditPage } from "@/lib/site-audit/schema";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SiteAuditResultsLoading } from "./SiteAuditLoading";
 import { SiteAuditResults } from "./SiteAuditResults";
 
@@ -12,21 +12,45 @@ export type SiteAuditPagesAction = (input: {
   projectId: string;
   reportId: string;
   after: number;
-}) => Promise<{ pages: SiteAuditPage[]; next: number | null } | null>;
+  onlyWithIssues?: boolean;
+  urlQuery?: string;
+}) => Promise<{
+  affectedPagesCount?: number;
+  matchingPagesCount?: number;
+  pages: SiteAuditPage[];
+  next: number | null;
+} | null>;
 
 export function SiteAuditPages({
   active,
+  domain,
   loadPages,
   projectId,
   report,
 }: Readonly<{
   active: boolean;
+  domain?: string;
   loadPages?: SiteAuditPagesAction;
   projectId: string;
   report: SavedSiteAudit;
 }>) {
   const t = useTranslations("projectSiteAudit");
   const [cursors, setCursors] = useState([0]);
+  const [urlQuery, setUrlQuery] = useState("");
+  const [debouncedUrlQuery, setDebouncedUrlQuery] = useState("");
+  const [onlyWithIssues, setOnlyWithIssues] = useState(false);
+
+  useEffect(() => {
+    const trimmed = urlQuery.trim();
+    const timer = setTimeout(() => {
+      setDebouncedUrlQuery((current) => {
+        if (current !== trimmed) setCursors([0]);
+        return trimmed;
+      });
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [urlQuery]);
+
   const after = cursors.at(-1) ?? 0;
   const readPages = Boolean(report.run && loadPages);
   const query = useQuery({
@@ -37,14 +61,23 @@ export function SiteAuditPages({
       report.run?.completedAt,
       report.run?.pagesCrawled,
       after,
+      onlyWithIssues,
+      debouncedUrlQuery,
     ],
-    queryFn: () => loadPages?.({ projectId, reportId: report.id, after }) ?? null,
+    queryFn: () =>
+      loadPages?.({
+        projectId,
+        reportId: report.id,
+        after,
+        ...(onlyWithIssues ? { onlyWithIssues: true } : {}),
+        ...(debouncedUrlQuery ? { urlQuery: debouncedUrlQuery } : {}),
+      }) ?? null,
     enabled: readPages,
     staleTime: Infinity,
     placeholderData: keepPreviousData,
   });
   if (readPages && query.isPending)
-    return <SiteAuditResultsLoading label={t("findings.loading")} />;
+    return <SiteAuditResultsLoading label={t("findings.loading")} variant="pages" />;
   if (readPages && (query.isError || !query.data)) {
     return (
       <p role="alert" className="m-0 text-ui-body text-red-text">
@@ -55,11 +88,34 @@ export function SiteAuditPages({
   const result = query.data ? { ...report.result, pages: query.data.pages } : report.result;
   const next = query.data?.next;
   return (
-    <div className="grid gap-3" aria-busy={readPages && query.isFetching}>
+    <div className="grid gap-3">
       <SiteAuditResults
+        affectedPagesCount={query.data?.affectedPagesCount}
+        busy={readPages && query.isFetching}
+        domain={domain}
+        onlyWithIssues={onlyWithIssues}
+        onOnlyWithIssuesChange={(nextOnlyWithIssues) => {
+          setOnlyWithIssues(nextOnlyWithIssues);
+          setCursors([0]);
+        }}
+        onUrlQueryChange={setUrlQuery}
+        projectId={projectId}
         result={result}
-        showPartial={!active && !report.run}
         showCoverage={!report.run}
+        showPartial={!active && !report.run}
+        totalPagesCount={
+          readPages
+            ? (query.data?.matchingPagesCount ??
+              (debouncedUrlQuery
+                ? undefined
+                : Math.max(
+                    report.run?.pagesCrawled ?? 0,
+                    report.result.summary.pages,
+                    report.result.pages.length,
+                  )))
+            : undefined
+        }
+        urlQuery={urlQuery}
       />
       {cursors.length > 1 || next != null ? (
         <div className="flex flex-wrap gap-2">

@@ -1,75 +1,58 @@
 ---
 title: "Manage markets"
-description: "Create, select, pause, and archive project markets before importing keywords."
+description: "Create, select, pause, and archive the markets a project tracks."
 ---
 
-A market is a location and language pair. Tracked keywords add a device, so one
-phrase can have separate desktop and mobile targets in the same market. Create
-markets before you import keywords; imports never create a missing market.
+A market is a location and language pair, such as Spain in Spanish. Each keyword
+is tracked per market and device. Create markets before you add keywords:
+imports never create a missing market.
 
-Country and language lists live in the
-[Markets and languages](/markets) reference.
+## Before you begin
+
+Connect a SERP provider in [Providers](/integrations). You can create markets
+without one, but rank checks need it.
 
 ## Create a market
 
-1. Open **Markets**.
-2. Select **New market**.
-3. Choose a **Country**, then a **Language**. Language stays disabled until the
-   country is set. Suggested languages appear first; the full list is searchable.
-4. Leave **Location** on the whole country, or search for a city or region.
-5. Optionally add a **Custom name**.
-6. Choose **Devices**: Desktop, Mobile, or Both.
-7. Choose how the market gets keywords: **Copy from market**, **Paste
-   keywords**, or **Start empty**. Copy and paste also need a **Schedule** (or
-   **Manual**).
-8. Select **Create market**. Creating the market spends nothing.
+1. Open **Markets** and select **New market**.
+2. Choose a **Country**, then a **Language**. Suggested languages appear first.
+3. Leave **Location** on the whole country, or search for a city or region.
+4. Use **Custom name (optional)** to give the market a name.
+5. Under **Devices**, choose **Desktop**, **Mobile**, or **Both**.
+6. Choose **Copy**, **Paste**, or **Empty**. Start empty to add keywords later.
+   If you copy or paste keywords, choose a schedule.
+7. Select **Create market**. Creating a market costs nothing.
 
-Empty projects show **Track your first market**. You can also open the same
-sheet from the header switcher with **Add market**.
+You can also open this form from the header market switcher with **Add market**.
 
 ## Select a market
 
-Use the header switcher next to the page title. The list includes **All
-markets**, then each market. Search **Find market...** appears when the project
-has more than six markets.
-
-Selecting a market scopes **Rank Tracker**. Other modules stay at the project
-level and do not follow this switcher. Opening a market name from the Markets
-table goes to that market's Rank Tracker.
-
-Opening **Import CSV** from a market preselects it as the **Market for rows
-without a location**.
+The market switcher next to the page title lists **All active markets** and each
+market. Selecting a market filters **Rank Tracker**; other pages stay at project
+level.
 
 ## Add keywords to a market
 
-From **Markets**, use the row menu **Add keywords**. The add drawer opens with
-that market selected. **Markets** and **Devices** are required there. A paused
-market still accepts keywords; the drawer says **Add paused keywords**, and
-rank checks wait until you resume the market.
+On **Markets**, open the row menu and select **Add keywords**. The form opens
+with that market selected. See [Add your first keywords](/guides/choose-first-keywords).
 
-Keywords attach by the market's location, not by a separate market field on
-each phrase.
+## Pause, resume and archive
 
-## Pause, resume, and archive
-
-The Markets page has **Active and paused** and **Archived** tabs. Active and
-paused markets appear in separate tables.
-
-- Use the status switch to **Pause** or **Resume** a market. Rank checks run
-  only while the market is active.
-- **Archive market** stops tracking for its keywords. Existing rank history
-  stays readable. It does not delete keywords.
-- **Restore** from **Archived** brings the market back as active and resumes
+- Open the status menu on the market row and select **Pause tracking** or
+  **Resume tracking**. Rank checks run only while the market is active.
+  A paused market still accepts keywords.
+- **Archive market** stops tracking its keywords. Rank history stays readable,
+  and keywords are not deleted.
+- On the **Archived** tab, **Restore** makes the market active again and resumes
   its keywords on their schedules.
 
-Paused and archived markets are not runnable. The app reports **Market not
-active** when a check is stopped for that reason.
+A check stopped because its market is paused or archived shows **Market not active**.
 
-## Import behavior
+## Verify
 
-Create the project's markets first, then select **Import CSV**. Continue stays
-disabled until at least one market exists. Choose the **Market for rows
-without a location** before uploading. To import into several existing
-markets, choose **Use markets from the file** and provide `country` with the
-matching `language`, or an exact `location_key`. Unknown locations are
-rejected. See [Add your first keywords](/guides/choose-first-keywords).
+The market appears on the **Active and paused** tab and in the market switcher.
+
+## Next step
+
+[Add your first keywords](/guides/choose-first-keywords). For the full list of
+countries and languages, see [Markets and languages](/markets).

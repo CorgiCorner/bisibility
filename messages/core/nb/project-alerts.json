@@ -126,7 +126,8 @@
         "rule": "Regel",
         "project": "Prosjekt",
         "condition": "Betingelse"
-      }
+      },
+      "anyTrackedCompetitor": "Enhver sporet konkurrent"
     },
     "delivery": {
       "deadLetter": "Mislyktes / kunne ikke leveres",
@@ -175,7 +176,8 @@
       "statusLearning": "Under læring",
       "statusSetup": "Trenger oppsett",
       "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · Klikk falt · {percent, number}%} rise {AI Search · Klikk økte · {percent, number}%} other {Endring i AI Search-måling · {percent, number}%}}} impressions {{direction, select, drop {AI Search · Eksponeringer falt · {percent, number}%} rise {AI Search · Eksponeringer økte · {percent, number}%} other {Endring i AI Search-måling · {percent, number}%}}} ctr {{direction, select, drop {AI Search · CTR falt · {percent, number}%} rise {AI Search · CTR økte · {percent, number}%} other {Endring i AI Search-måling · {percent, number}%}}} other {Endring i AI Search-måling · {percent, number}%}}",
-      "aiSearchPeriod": "{days, number} dager"
+      "aiSearchPeriod": "{days, number} dager",
+      "anyTrackedCompetitor": "Enhver sporet konkurrent"
     },
     "drawer": {
       "savePaused": "Lagre på pause",
@@ -296,7 +298,13 @@
         "target": "Velg minst ett mål.",
         "thresholdPosition": "Velg en terskelposisjon.",
         "topN": "Velg topp-N-grensen."
-      }
+      },
+      "anyTrackedCompetitor": "Enhver sporet konkurrent",
+      "chooseCompetitor": "Velg en konkurrent",
+      "customCompetitorDomain": "Egendefinert domene...",
+      "customCompetitorLabel": "Egendefinert konkurrentdomene",
+      "useAnyTrackedCompetitor": "Eller overvåk enhver sporet konkurrent",
+      "customCompetitorPlaceholder": "competitor.com"
     },
     "webhook": {
       "description": "Hendelser: alert.fired, alert.digest og alert.daily_cap_reached. Hvert aktivert endepunkt i dette prosjektet mottar alle varsler på webhook-kanalen. Den hemmelige HMAC-nøkkelen er kryptert ved lagring, kan bare skrives og kan ikke vises igjen.",

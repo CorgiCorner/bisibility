@@ -126,7 +126,8 @@
         "rule": "Quy tắc",
         "project": "Dự án",
         "condition": "Điều kiện"
-      }
+      },
+      "anyTrackedCompetitor": "Bất kỳ đối thủ nào đang theo dõi"
     },
     "delivery": {
       "deadLetter": "Thất bại / hàng đợi lỗi",
@@ -175,7 +176,8 @@
       "statusLearning": "Đang học",
       "statusSetup": "Cần thiết lập",
       "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · Lượt nhấp giảm · {percent, number}%} rise {AI Search · Lượt nhấp tăng · {percent, number}%} other {Thay đổi chỉ số AI Search · {percent, number}%}}} impressions {{direction, select, drop {AI Search · Lượt hiển thị giảm · {percent, number}%} rise {AI Search · Lượt hiển thị tăng · {percent, number}%} other {Thay đổi chỉ số AI Search · {percent, number}%}}} ctr {{direction, select, drop {AI Search · CTR giảm · {percent, number}%} rise {AI Search · CTR tăng · {percent, number}%} other {Thay đổi chỉ số AI Search · {percent, number}%}}} other {Thay đổi chỉ số AI Search · {percent, number}%}}",
-      "aiSearchPeriod": "{days, number} ngày"
+      "aiSearchPeriod": "{days, number} ngày",
+      "anyTrackedCompetitor": "Bất kỳ đối thủ nào đang theo dõi"
     },
     "drawer": {
       "savePaused": "Lưu ở trạng thái tạm dừng",
@@ -296,7 +298,13 @@
         "target": "Chọn ít nhất một mục tiêu.",
         "thresholdPosition": "Chọn vị trí ngưỡng.",
         "topN": "Chọn giới hạn Top N."
-      }
+      },
+      "anyTrackedCompetitor": "Bất kỳ đối thủ nào đang theo dõi",
+      "chooseCompetitor": "Chọn đối thủ",
+      "customCompetitorDomain": "Tên miền tùy chỉnh...",
+      "customCompetitorLabel": "Tên miền đối thủ tùy chỉnh",
+      "useAnyTrackedCompetitor": "Hoặc theo dõi mọi đối thủ đã lưu",
+      "customCompetitorPlaceholder": "competitor.com"
     },
     "webhook": {
       "description": "Sự kiện: alert.fired, alert.digest và alert.daily_cap_reached. Mọi endpoint đang bật trong dự án này đều nhận mọi cảnh báo qua kênh webhook. Khóa bí mật HMAC được mã hóa khi lưu trữ, chỉ cho phép ghi và không thể đọc lại.",

@@ -26,8 +26,9 @@ export function registerCompetitorAuditDeclarations(declare: Declare) {
   });
   declare(["competitor.rename"], { after: competitor, before: competitor });
   declare(["competitor.suggestion.confirm", "competitor.manual.add"], { after: competitor });
-  declare(["competitor.aliases.update", "competitor.details.update"], {
-    after: competitor,
+  declare(["competitor.aliases.update"], { after: competitor, before: competitor });
+  declare(["competitor.details.update"], {
+    after: { ...competitor, migratedAlertRuleIds: list("string") },
     before: competitor,
   });
   declare(["project.brand_names.update"], { after: brandNames, before: brandNames });

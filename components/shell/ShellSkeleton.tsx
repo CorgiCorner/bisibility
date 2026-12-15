@@ -32,7 +32,9 @@ const groupedRailRows = navItemGroups.map((group) => ({
 }));
 
 function Block({ className }: Readonly<{ className?: string }>) {
-  return <div className={`animate-pulse rounded-control bg-bg-sunken ${className ?? ""}`} />;
+  return (
+    <div className={`motion-safe:animate-pulse rounded-control bg-bg-sunken ${className ?? ""}`} />
+  );
 }
 
 function RailRow({ collapsed }: Readonly<{ collapsed: boolean }>) {
@@ -74,6 +76,7 @@ function SidebarSkeleton({
 }: Readonly<{ collapsed: boolean; tabletOnly?: boolean }>) {
   return (
     <div
+      aria-hidden="true"
       className={[
         workspaceRailFrame,
         tabletOnly ? "sm:max-lg:flex" : collapsed ? "sm:flex" : "lg:flex",
@@ -129,7 +132,6 @@ export type ShellSkeletonProps = {
 export function ShellSkeleton({ children, collapsed = false }: Readonly<ShellSkeletonProps>) {
   return (
     <div
-      aria-hidden
       className={`min-h-dvh bg-bg text-fg ${workspaceShellGrid}`}
       data-collapsed={collapsed}
       data-testid="shell-skeleton"

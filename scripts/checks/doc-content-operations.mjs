@@ -24,16 +24,14 @@ const REQUIRED_LINKS = [
 
 const REQUIRED_TERMS = [
   "OPS_SLACK_WEBHOOK_URL",
-  "no `SlackConnection`",
   "OPS_SLACK_INCLUDE_NAMES=1",
   "identifiers and counts only",
   "outbox",
   "The next heartbeat retries",
   "Records remain for 30 days",
-  "26 hours is stale and returns HTTP 503",
+  "15 minutes is stale and returns HTTP 503",
   "external dead-man monitor",
   "OPS_HEARTBEAT_TZ",
-  "Europe/Warsaw` to `Etc/UTC",
   "node --experimental-transform-types scripts/ops/send-test-notification.ts",
   "seed-instance-admin.ts",
   "--force",
@@ -129,17 +127,6 @@ export function runOperationsNegativeProof(docsRoot) {
   const original = readFileSync(pagePath, "utf8");
   const failures = [];
 
-  const missingMigrationNote = original.replace(
-    "> **Upgrade note:** The default `OPS_HEARTBEAT_TZ` for installations that do not set it explicitly\n> changed from `Europe/Warsaw` to `Etc/UTC`. Set `OPS_HEARTBEAT_TZ=Europe/Warsaw` before upgrading to\n> preserve the previous schedule.",
-    "",
-  );
-  const migrationFailures = checkOperationsContent(missingMigrationNote);
-  if (migrationFailures.length === 0) {
-    failures.push(
-      "operations negative proof failed: removing the Warsaw-to-UTC migration note did not produce a failure.",
-    );
-  }
-
   const weakenedBoundary = original.replace(
     "grants no tenant project access.",
     "provides cross-instance operations.",
@@ -152,8 +139,8 @@ export function runOperationsNegativeProof(docsRoot) {
   }
 
   const missingRehearsal = original.replace(
-    "- **Backup freshness and restore rehearsal:** Confirm recent backups exist and perform a restore\n  rehearsal through the canonical [Backup and restore](/self-hosting/backup-restore) owner. A backup\n  that has never been restored is unverified.",
-    "- **Backup freshness:** Confirm recent backups exist through the canonical\n  [Backup and restore](/self-hosting/backup-restore) owner.",
+    "- **Backup and restore rehearsal:** recent backups exist and a restore\n  rehearsal passed. See [Backup and restore](/self-hosting/backup-restore).",
+    "- **Backups:** recent backups exist. See [Backup and restore](/self-hosting/backup-restore).",
   );
   const rehearsalFailures = checkOperationsContent(missingRehearsal);
   if (rehearsalFailures.length === 0) {

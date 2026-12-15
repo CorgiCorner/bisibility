@@ -12,11 +12,13 @@ export type CatalogFeature =
   | "keyword_metrics"
   | "keyword_research"
   | "ranked_keywords"
+  | "competitors_domain"
   | "domain_rank_overview"
   | "historical_rank_overview"
   | "relevant_pages"
   | "backlinks_summary"
   | "backlinks_history"
+  | "backlinks_referring_domains"
   | "backlinks_rows";
 export type CatalogSelection = {
   feature: CatalogFeature;
@@ -30,6 +32,7 @@ const research = {
   suggestions: "keyword_suggestions",
 } as const;
 const labs = {
+  competitors_domain: "competitors_domain",
   keyword_metrics: "keyword_overview",
   ranked_keywords: "ranked_keywords",
   domain_rank_overview: "domain_rank_overview",
@@ -39,6 +42,7 @@ const labs = {
 const backlinks = {
   backlinks_summary: "summary",
   backlinks_history: "history",
+  backlinks_referring_domains: "referring_domains",
   backlinks_rows: "backlinks",
 } as const;
 /** Composite host features need an explicit request variant. Never guess one operation for a cascade. */

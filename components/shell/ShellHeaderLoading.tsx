@@ -15,6 +15,7 @@ export function ShellHeaderLoading() {
   const meta = headerMetaFor(pathname);
   return (
     <div
+      aria-hidden="true"
       className="relative z-40 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center justify-between gap-2.5 border-b border-border bg-bg-sidebar px-4 py-3 sm:flex sm:flex-nowrap sm:gap-4 sm:px-5 lg:px-7 lg:py-3.5"
       data-testid="shell-skeleton-header"
     >

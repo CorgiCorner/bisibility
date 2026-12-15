@@ -20,7 +20,9 @@
         "subdomainsHelp": "Tính các liên kết tới blog.acme-store.com và tên miền phụ khác vào hồ sơ. Không làm thay đổi giá.",
         "pricing": "Giá được tính thế nào?",
         "needTarget": "Hãy nhập tên miền trước - giá sẽ hiển thị ở đây",
-        "provider": "Nguồn backlink"
+        "provider": "Nguồn backlink",
+        "changeTarget": "Đổi mục tiêu",
+        "collapseForm": "Thu gọn"
       },
       "demo": {
         "title": "Backlinks",
@@ -74,7 +76,7 @@
         "freeFilters": "Sắp xếp và lọc các dòng đã lấy hoàn toàn miễn phí",
         "fetched": "Đã lấy {fetched, plural, other {#}} trên {total, plural, other {# liên kết}}",
         "coverage": "Độ phủ",
-        "domainAuthority": "Domain authority",
+        "domainAuthority": "Domain Rating",
         "spam": "Spam",
         "links": "Liên kết",
         "firstSeen": "Thấy lần đầu",
@@ -97,7 +99,8 @@
         "aggregateWithin": "Chế độ xem {label} trong các hàng đã lấy ({fetched, number} trên {total, number})",
         "anchor": "Anchor",
         "referringDomain": "Tên miền giới thiệu",
-        "topPage": "Trang hàng đầu"
+        "topPage": "Trang hàng đầu",
+        "domainRatingAbbr": "DR"
       },
       "filters": {
         "anyTime": "Mọi thời điểm",
@@ -111,7 +114,7 @@
         "title": "Bộ lọc",
         "linkType": "Loại liên kết",
         "metrics": "Số liệu",
-        "domainAuthority": "Domain authority",
+        "domainAuthority": "Domain Rating",
         "spamScore": "Điểm spam",
         "firstSeen": "Thấy lần đầu",
         "textMatch": "Khớp văn bản",
@@ -151,7 +154,11 @@
         "removeRecent": "Xóa {target} khỏi mục tiêu gần đây",
         "historyUnavailable": "Không có lịch sử cho kết quả này. Vẫn có thể xem phần tóm tắt và các liên kết.",
         "source": "Nguồn: {provider}",
-        "unknownSource": "Nguồn không xác định"
+        "unknownSource": "Nguồn không xác định",
+        "costDetails": "Chi tiết chi phí",
+        "hideSummary": "Ẩn tóm tắt",
+        "showSummary": "Hiện tóm tắt",
+        "cacheExpiredHint": "Bộ nhớ đệm đã hết hạn. Xem lại giá ước tính ở trên và chạy phân tích mới."
       },
       "summary": {
         "per30Days": "/ 30 ngày",
@@ -173,12 +180,13 @@
         "totalsAria": "Tổng số backlink",
         "backlinks": "Backlink",
         "referringDomains": "Tên miền giới thiệu",
-        "domainRank": "Domain rank",
+        "domainRank": "Domain Rating",
         "targetSpam": "Điểm spam của mục tiêu",
         "dofollowLinks": "Liên kết dofollow",
         "referringPages": "Trang giới thiệu",
         "brokenBacklinks": "Backlink lỗi",
-        "brokenPages": "Trang lỗi"
+        "brokenPages": "Trang lỗi",
+        "lossSummaryMonths": "liên kết trong {months, plural, other {# tháng}} - giảm mạnh nhất: {loss, number} ({month})"
       },
       "export": {
         "button": "Xuất",
@@ -205,6 +213,27 @@
         "costUnknown": "Chưa rõ tổng chi phí.",
         "knownSummaryCost": "Chi phí tóm tắt đã biết: {cost}",
         "previousResult": "Kết quả thành công trước đó. Phân tích thất bại không thay thế kết quả này."
+      },
+      "referringDomainsPanel": {
+        "promptDescription": "Showing referring domains grouped from fetched link rows. Load the full referring domains list directly from the index (estimated {count, number} total).",
+        "loadButton": "Load referring domains",
+        "loading": "Loading referring domains...",
+        "loadNext": "Load next 100 domains",
+        "loadingNext": "Loading next 100 domains...",
+        "refresh": "Refresh",
+        "loadFailed": "Referring domains could not be loaded. Try again.",
+        "loadedSummary": "Showing {loaded, number} of {total, number} referring domains",
+        "searchAria": "Filter referring domains",
+        "searchPlaceholder": "Filter domain...",
+        "columns": {
+          "domain": "Referring domain",
+          "rank": "DR",
+          "backlinks": "Backlinks",
+          "dofollow": "Dofollow",
+          "pages": "Ref. pages",
+          "spam": "Spam",
+          "firstSeen": "First seen"
+        }
       }
     }
   }

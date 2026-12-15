@@ -20,7 +20,9 @@
         "subdomainsHelp": "Laskee linkit osoitteeseen blog.acme-store.com ja muihin alidomaineihin osaksi profiilia. Ei muuta hintaa.",
         "pricing": "Miten tämä hinnoitellaan?",
         "needTarget": "Anna ensin domain, niin hinta näkyy tässä",
-        "provider": "Backlink-lähde"
+        "provider": "Backlink-lähde",
+        "changeTarget": "Vaihda kohde",
+        "collapseForm": "Piilota"
       },
       "demo": {
         "title": "Backlinks",
@@ -74,7 +76,7 @@
         "freeFilters": "Haettujen rivien lajittelu ja suodatus on maksutonta",
         "fetched": "Haettu {fetched, plural, one {#} other {#}}/{total, plural, one {# linkki} other {# linkkiä}}",
         "coverage": "Kattavuus",
-        "domainAuthority": "Domainin auktoriteetti",
+        "domainAuthority": "Domain Rating",
         "spam": "Spam",
         "links": "Linkit",
         "firstSeen": "Ensimmäinen havainto",
@@ -97,7 +99,8 @@
         "aggregateWithin": "Näkymä ”{label}” perustuu haettuihin riveihin ({fetched, number}/{total, number})",
         "anchor": "Ankkuri",
         "referringDomain": "Viittaava domain",
-        "topPage": "Kärkisivu"
+        "topPage": "Kärkisivu",
+        "domainRatingAbbr": "DR"
       },
       "filters": {
         "anyTime": "Milloin tahansa",
@@ -111,7 +114,7 @@
         "title": "Suodattimet",
         "linkType": "Linkin tyyppi",
         "metrics": "Mittarit",
-        "domainAuthority": "Domainin auktoriteetti",
+        "domainAuthority": "Domain Rating",
         "spamScore": "Spam-pisteet",
         "firstSeen": "Ensimmäinen havainto",
         "textMatch": "Tekstiosuma",
@@ -151,7 +154,11 @@
         "removeRecent": "Poista {target} viimeisimmistä kohteista",
         "historyUnavailable": "Historia ei ole saatavilla tälle tulokselle. Yhteenveto ja linkit ovat yhä käytettävissä.",
         "source": "Lähde: {provider}",
-        "unknownSource": "Tuntematon lähde"
+        "unknownSource": "Tuntematon lähde",
+        "costDetails": "Kustannustiedot",
+        "hideSummary": "Piilota yhteenveto",
+        "showSummary": "Näytä yhteenveto",
+        "cacheExpiredHint": "Tallennettu välimuisti vanhentui. Tarkista yllä oleva arvioitu hinta ja tee uusi analyysi."
       },
       "summary": {
         "per30Days": "/ 30 pv",
@@ -173,12 +180,13 @@
         "totalsAria": "Backlinkien kokonaismäärät",
         "backlinks": "Backlinkit",
         "referringDomains": "Viittaavat domainit",
-        "domainRank": "Domain rank",
+        "domainRank": "Domain Rating",
         "targetSpam": "Kohteen spam-pisteet",
         "dofollowLinks": "Dofollow-linkit",
         "referringPages": "Viittaavat sivut",
         "brokenBacklinks": "Rikkinäiset backlinkit",
-        "brokenPages": "Rikkinäiset sivut"
+        "brokenPages": "Rikkinäiset sivut",
+        "lossSummaryMonths": "linkkiä {months, plural, one {# kuukaudessa} other {# kuukaudessa}} – suurin pudotus: {loss, number} ({month})"
       },
       "export": {
         "button": "Vie",
@@ -205,6 +213,27 @@
         "costUnknown": "Kokonaiskustannus ei ole tiedossa.",
         "knownSummaryCost": "Yhteenvedon tiedossa oleva kustannus: {cost}",
         "previousResult": "Edellinen onnistunut tulos. Epäonnistunut analyysi ei korvannut sitä."
+      },
+      "referringDomainsPanel": {
+        "promptDescription": "Showing referring domains grouped from fetched link rows. Load the full referring domains list directly from the index (estimated {count, number} total).",
+        "loadButton": "Load referring domains",
+        "loading": "Loading referring domains...",
+        "loadNext": "Load next 100 domains",
+        "loadingNext": "Loading next 100 domains...",
+        "refresh": "Refresh",
+        "loadFailed": "Referring domains could not be loaded. Try again.",
+        "loadedSummary": "Showing {loaded, number} of {total, number} referring domains",
+        "searchAria": "Filter referring domains",
+        "searchPlaceholder": "Filter domain...",
+        "columns": {
+          "domain": "Referring domain",
+          "rank": "DR",
+          "backlinks": "Backlinks",
+          "dofollow": "Dofollow",
+          "pages": "Ref. pages",
+          "spam": "Spam",
+          "firstSeen": "First seen"
+        }
       }
     }
   }

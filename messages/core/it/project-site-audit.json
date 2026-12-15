@@ -193,6 +193,20 @@
         "non_html": "Controlla il tipo di contenuto della risposta se questo URL deve restituire una pagina web.",
         "robots_disallowed": "Verifica la regola in robots.txt se prevedi che i crawler accedano a questo URL.",
         "other": "Controlla l'osservazione registrata per questo URL."
+      },
+      "openInPages": "Open in Pages",
+      "searchPlaceholder": "Filter issues or URLs…",
+      "urlSearchPlaceholder": "Filter URLs…",
+      "noMatchingIssues": "No issues match the current filter.",
+      "noMatchingUrls": "No URLs match this search.",
+      "onlyWithIssues": "Only with issues ({count, number})",
+      "allPages": "All URLs ({count, number})",
+      "severityFilter": {
+        "ariaLabel": "Filter issues by severity",
+        "all": "All ({count, number})",
+        "error": "Errors ({count, number})",
+        "warning": "Warnings ({count, number})",
+        "info": "Info ({count, number})"
       }
     },
     "allowance": {
@@ -236,7 +250,18 @@
       "healthScore": "Health Score",
       "crawledPages": "Crawled pages",
       "errors": "Errors",
-      "warnings": "Warnings"
+      "warnings": "Warnings",
+      "partial": "Parziale"
+    },
+    "config": {
+      "pageLimit": "{count, plural, one {Limite: # pagina} other {Limite: # pagine}}",
+      "schedule": "Pianificazione: {cadence}",
+      "cadences": {
+        "off": "Off",
+        "daily": "Daily",
+        "weekly": "Weekly",
+        "monthly": "Monthly"
+      }
     }
   }
 }

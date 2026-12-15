@@ -20,7 +20,9 @@
         "subdomainsHelp": "blog.acme-store.comなどのサブドメインへのリンクもプロファイルに含めます。料金は変わりません。",
         "pricing": "料金の仕組み",
         "needTarget": "先にドメインを入力してください。料金はここに表示されます。",
-        "provider": "被リンクのデータソース"
+        "provider": "被リンクのデータソース",
+        "changeTarget": "対象を変更",
+        "collapseForm": "閉じる"
       },
       "demo": {
         "title": "Backlinks",
@@ -74,7 +76,7 @@
         "freeFilters": "取得済みの行の並べ替えとフィルターは無料",
         "fetched": "{total, plural, other {#件}}中{fetched, plural, other {#件}}のリンクを取得",
         "coverage": "取得率",
-        "domainAuthority": "ドメインオーソリティ",
+        "domainAuthority": "Domain Rating",
         "spam": "スパム",
         "links": "リンク",
         "firstSeen": "初回検出",
@@ -97,7 +99,8 @@
         "aggregateWithin": "取得済み行内の{label}表示（{total, number}件中{fetched, number}件）",
         "anchor": "アンカー",
         "referringDomain": "参照ドメイン",
-        "topPage": "上位ページ"
+        "topPage": "上位ページ",
+        "domainRatingAbbr": "DR"
       },
       "filters": {
         "anyTime": "期間指定なし",
@@ -111,7 +114,7 @@
         "title": "フィルター",
         "linkType": "リンクの種類",
         "metrics": "指標",
-        "domainAuthority": "ドメインオーソリティ",
+        "domainAuthority": "Domain Rating",
         "spamScore": "スパムスコア",
         "firstSeen": "初回検出",
         "textMatch": "テキスト一致",
@@ -151,7 +154,11 @@
         "removeRecent": "{target}を最近の分析対象から削除",
         "historyUnavailable": "この結果の履歴は利用できません。概要とリンクは引き続き確認できます。",
         "source": "ソース：{provider}",
-        "unknownSource": "不明なソース"
+        "unknownSource": "不明なソース",
+        "costDetails": "費用の詳細",
+        "hideSummary": "サマリーを隠す",
+        "showSummary": "サマリーを表示",
+        "cacheExpiredHint": "保存済みのキャッシュは期限切れです。上の推定価格を確認して新しい分析を実行してください。"
       },
       "summary": {
         "per30Days": "/ 30日",
@@ -173,12 +180,13 @@
         "totalsAria": "被リンクの合計",
         "backlinks": "被リンク",
         "referringDomains": "参照ドメイン",
-        "domainRank": "ドメインランク",
+        "domainRank": "Domain Rating",
         "targetSpam": "対象のスパムスコア",
         "dofollowLinks": "Dofollowリンク",
         "referringPages": "参照ページ",
         "brokenBacklinks": "リンク切れの被リンク",
-        "brokenPages": "リンク切れのページ"
+        "brokenPages": "リンク切れのページ",
+        "lossSummaryMonths": "{months, plural, other {# か月間}}のリンク（最大減少: {month} に {loss, number}）"
       },
       "export": {
         "button": "エクスポート",
@@ -205,6 +213,27 @@
         "costUnknown": "合計費用は不明です。",
         "knownSummaryCost": "確認済みの概要取得費用：{cost}",
         "previousResult": "前回成功した結果です。今回の分析失敗によって置き換えられていません。"
+      },
+      "referringDomainsPanel": {
+        "promptDescription": "Showing referring domains grouped from fetched link rows. Load the full referring domains list directly from the index (estimated {count, number} total).",
+        "loadButton": "Load referring domains",
+        "loading": "Loading referring domains...",
+        "loadNext": "Load next 100 domains",
+        "loadingNext": "Loading next 100 domains...",
+        "refresh": "Refresh",
+        "loadFailed": "Referring domains could not be loaded. Try again.",
+        "loadedSummary": "Showing {loaded, number} of {total, number} referring domains",
+        "searchAria": "Filter referring domains",
+        "searchPlaceholder": "Filter domain...",
+        "columns": {
+          "domain": "Referring domain",
+          "rank": "DR",
+          "backlinks": "Backlinks",
+          "dofollow": "Dofollow",
+          "pages": "Ref. pages",
+          "spam": "Spam",
+          "firstSeen": "First seen"
+        }
       }
     }
   }

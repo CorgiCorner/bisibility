@@ -111,6 +111,7 @@ async function loadTargets(projectId: string) {
     markets,
     aiSearchProperties,
     slackConnection,
+    competitors,
   ] = await Promise.all([
     getRequestAlertKeywordData(projectId),
     prisma.tag.findMany({
@@ -133,6 +134,11 @@ async function loadTargets(projectId: string) {
     }),
     listAiSearchAlertProperties(projectId),
     prisma.slackConnection.findUnique({ where: { projectId }, select: { enabled: true } }),
+    prisma.competitor.findMany({
+      orderBy: [{ label: "asc" }, { domain: "asc" }],
+      select: { domain: true, label: true, publicId: true },
+      where: { projectId },
+    }),
   ]);
 
   return {
@@ -150,6 +156,11 @@ async function loadTargets(projectId: string) {
       aiSearchProperties,
       aiSearchRulesEnabled: aiSearchAlertRulesEnabled(),
       aiSearchSlackAvailable: slackConnection?.enabled === true,
+      competitors: competitors.map((competitor) => ({
+        domain: competitor.domain,
+        id: requiredPublicId(competitor.publicId, "cmp", "Competitor"),
+        label: competitor.label?.trim() || competitor.domain,
+      })),
       keywords: keywordData.keywords.map((keyword) => ({
         id: requiredPublicId(keyword.publicId, "kw", "Keyword"),
         label: keyword.text,

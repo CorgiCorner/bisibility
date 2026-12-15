@@ -126,7 +126,8 @@
         "rule": "Regra",
         "project": "Projeto",
         "condition": "Condição"
-      }
+      },
+      "anyTrackedCompetitor": "Qualquer concorrente monitorizado"
     },
     "delivery": {
       "deadLetter": "Com falha / dead letter",
@@ -175,7 +176,8 @@
       "statusLearning": "Em aprendizagem",
       "statusSetup": "Por configurar",
       "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · descida em Cliques · {percent, number}%} rise {AI Search · subida em Cliques · {percent, number}%} other {Variação de métrica do AI Search · {percent, number}%}}} impressions {{direction, select, drop {AI Search · descida em Impressões · {percent, number}%} rise {AI Search · subida em Impressões · {percent, number}%} other {Variação de métrica do AI Search · {percent, number}%}}} ctr {{direction, select, drop {AI Search · descida em CTR · {percent, number}%} rise {AI Search · subida em CTR · {percent, number}%} other {Variação de métrica do AI Search · {percent, number}%}}} other {Variação de métrica do AI Search · {percent, number}%}}",
-      "aiSearchPeriod": "{days, number} dias"
+      "aiSearchPeriod": "{days, number} dias",
+      "anyTrackedCompetitor": "Qualquer concorrente monitorizado"
     },
     "drawer": {
       "savePaused": "Guardar pausada",
@@ -296,7 +298,13 @@
         "target": "Escolha pelo menos um destino.",
         "thresholdPosition": "Escolha uma posição limite.",
         "topN": "Escolha o limite Top N."
-      }
+      },
+      "anyTrackedCompetitor": "Qualquer concorrente monitorizado",
+      "chooseCompetitor": "Escolha um concorrente",
+      "customCompetitorDomain": "Domínio personalizado...",
+      "customCompetitorLabel": "Domínio personalizado do concorrente",
+      "useAnyTrackedCompetitor": "Ou vigiar qualquer concorrente monitorizado",
+      "customCompetitorPlaceholder": "competitor.com"
     },
     "webhook": {
       "description": "Eventos: alert.fired, alert.digest e alert.daily_cap_reached. Cada endpoint ativado neste projeto recebe todos os alertas do canal webhook. O segredo HMAC fica cifrado em repouso, é só de escrita e não pode voltar a ser lido.",

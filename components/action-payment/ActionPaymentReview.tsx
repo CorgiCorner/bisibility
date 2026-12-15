@@ -114,96 +114,100 @@ export function ActionPaymentReview({
         </>
       }
     >
-      <div className="grid gap-4" aria-busy={loading}>
+      <div className="grid gap-4">
         {children}
         {loading ? <ActionPaymentLoading label={loadingLabel ?? t("loading")} /> : null}
         {failed || expired ? (
           <p role="alert">{expired ? t("expired") : (failureMessage ?? t("unavailable"))}</p>
         ) : null}
-        {!loading &&
-          !failed &&
-          items.map(({ key, label, quote, options }) => (
-            <section key={key} className="grid gap-2 rounded-card border border-border p-3">
-              <strong className="break-words text-[13px]">{label}</strong>
-              {options.length > 1 ? (
-                <ActionPaymentOptionPicker
-                  options={options}
-                  value={quote.option.id}
-                  disabled={loading}
-                  onChange={(id) => onOptionChange(key, id)}
-                />
-              ) : (
-                <span className="text-[12px] text-fg-muted">
-                  {quote.option.fundingSource === "byok"
-                    ? t("byokRoute", { provider: quote.option.providerLabel })
-                    : `${t("platform")} · ${quote.option.providerLabel}`}
+        {!loading && !failed ? (
+          <div className="grid gap-4">
+            {items.map(({ key, label, quote, options }) => (
+              <section key={key} className="grid gap-2 rounded-card border border-border p-3">
+                <strong className="break-words text-[13px]">{label}</strong>
+                {options.length > 1 ? (
+                  <ActionPaymentOptionPicker
+                    options={options}
+                    value={quote.option.id}
+                    disabled={loading}
+                    onChange={(id) => onOptionChange(key, id)}
+                  />
+                ) : (
+                  <span className="text-[12px] text-fg-muted">
+                    {quote.option.fundingSource === "byok"
+                      ? t("byokRoute", { provider: quote.option.providerLabel })
+                      : `${t("platform")} · ${quote.option.providerLabel}`}
+                  </span>
+                )}
+                <span className="text-[14px] font-semibold tabular-nums">
+                  {formatPaymentAmount(quote.charge, locale)}
                 </span>
-              )}
-              <span className="text-[14px] font-semibold tabular-nums">
-                {formatPaymentAmount(quote.charge, locale)}
-              </span>
-              {quote.maximumCharge ? (
-                <span className="text-[12px] tabular-nums">
-                  {t("maximum", { amount: formatPaymentMaximum(quote.maximumCharge, locale) })}
-                </span>
-              ) : null}
-              {quote.cache.freeUntil ? (
-                <span className="text-[12px] text-fg-muted">
-                  {t("freeUntil", {
-                    date: format.dateTime(new Date(quote.cache.freeUntil), {
-                      dateStyle: "medium",
-                      timeStyle: "short",
-                    }),
-                  })}
-                </span>
-              ) : null}
-              <CacheWindowLine onRefresh={onRefresh} quote={quote} />
-              {!assessment && quote.option.fundingSource === "platform" && quote.wallet ? (
-                <span className="text-[12px] tabular-nums">
-                  <span title={formatPaymentWallet(quote.wallet.available, locale).exact}>
-                    {t("wallet", {
-                      amount: formatPaymentWallet(quote.wallet.available, locale).text,
+                {quote.maximumCharge ? (
+                  <span className="text-[12px] tabular-nums">
+                    {t("maximum", { amount: formatPaymentMaximum(quote.maximumCharge, locale) })}
+                  </span>
+                ) : null}
+                {quote.cache.freeUntil ? (
+                  <span className="text-[12px] text-fg-muted">
+                    {t("freeUntil", {
+                      date: format.dateTime(new Date(quote.cache.freeUntil), {
+                        dateStyle: "medium",
+                        timeStyle: "short",
+                      }),
                     })}
                   </span>
+                ) : null}
+                <CacheWindowLine onRefresh={onRefresh} quote={quote} />
+                {!assessment && quote.option.fundingSource === "platform" && quote.wallet ? (
+                  <span className="text-[12px] tabular-nums">
+                    <span title={formatPaymentWallet(quote.wallet.available, locale).exact}>
+                      {t("wallet", {
+                        amount: formatPaymentWallet(quote.wallet.available, locale).text,
+                      })}
+                    </span>
+                  </span>
+                ) : null}
+                {!quote.availability.allowed ? (
+                  <p role="alert" className="m-0 text-[12px] text-warning">
+                    {t(
+                      quote.availability.reason === "insufficient_credits"
+                        ? "insufficientCredits"
+                        : "blocked",
+                    )}
+                  </p>
+                ) : null}
+              </section>
+            ))}
+            {usesCredits ? <CreditsEstimateNote /> : null}
+            {assessment ? (
+              <div className="grid gap-2 border-t border-border pt-3">
+                <span className="text-[12px] tabular-nums">
+                  {t("total")}:{" "}
+                  {assessment.charges.map((amount, index) => (
+                    <span key={`${amount.unit.kind}:${index}`} className="mr-2 inline-block">
+                      {formatPaymentAmount(amount, locale)}
+                    </span>
+                  ))}
                 </span>
-              ) : null}
-              {!quote.availability.allowed ? (
-                <p role="alert" className="m-0 text-[12px] text-warning">
-                  {t(
-                    quote.availability.reason === "insufficient_credits"
-                      ? "insufficientCredits"
-                      : "blocked",
-                  )}
-                </p>
-              ) : null}
-            </section>
-          ))}
-        {!loading && !failed && usesCredits ? <CreditsEstimateNote /> : null}
-        {!loading && !failed && assessment ? (
-          <div className="grid gap-2 border-t border-border pt-3">
-            <span className="text-[12px] tabular-nums">
-              {t("total")}:{" "}
-              {assessment.charges.map((amount, index) => (
-                <span key={`${amount.unit.kind}:${index}`} className="mr-2 inline-block">
-                  {formatPaymentAmount(amount, locale)}
-                </span>
-              ))}
-            </span>
-            {usesCredits && assessment.wallet ? (
-              <span className="text-[12px] tabular-nums">
-                <span title={formatPaymentWallet(assessment.wallet.available, locale).exact}>
-                  {t("wallet", {
-                    amount: formatPaymentWallet(assessment.wallet.available, locale).text,
-                  })}
-                </span>
-              </span>
-            ) : null}
-            {!assessment.allowed ? (
-              <p role="alert" className="m-0 text-[12px] text-warning">
-                {t(
-                  assessment.reason === "insufficient_credits" ? "insufficientCredits" : "blocked",
-                )}
-              </p>
+                {usesCredits && assessment.wallet ? (
+                  <span className="text-[12px] tabular-nums">
+                    <span title={formatPaymentWallet(assessment.wallet.available, locale).exact}>
+                      {t("wallet", {
+                        amount: formatPaymentWallet(assessment.wallet.available, locale).text,
+                      })}
+                    </span>
+                  </span>
+                ) : null}
+                {!assessment.allowed ? (
+                  <p role="alert" className="m-0 text-[12px] text-warning">
+                    {t(
+                      assessment.reason === "insufficient_credits"
+                        ? "insufficientCredits"
+                        : "blocked",
+                    )}
+                  </p>
+                ) : null}
+              </div>
             ) : null}
           </div>
         ) : null}

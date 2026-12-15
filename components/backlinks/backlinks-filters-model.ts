@@ -24,13 +24,15 @@ export type BacklinksFilters = {
   targetUrlContains: string;
 };
 
+export const BACKLINKS_SPAM_SCORE_MAX = 100;
+
 export const emptyBacklinksFilters: BacklinksFilters = {
   anchorContains: "",
   domainAuthority: [0, 100],
   excludeDomain: "",
   firstSeen: "any",
   linkTypes: [],
-  spamScore: [0, 10],
+  spamScore: [0, BACKLINKS_SPAM_SCORE_MAX],
   targetUrlContains: "",
 };
 
@@ -72,7 +74,7 @@ export function activeBacklinksFilterCount(filters: BacklinksFilters) {
   return [
     filters.linkTypes.length > 0,
     filters.domainAuthority[0] !== 0 || filters.domainAuthority[1] !== 100,
-    filters.spamScore[0] !== 0 || filters.spamScore[1] !== 10,
+    filters.spamScore[0] !== 0 || filters.spamScore[1] !== BACKLINKS_SPAM_SCORE_MAX,
     filters.firstSeen !== "any",
     Boolean(
       filters.anchorContains.trim() ||
@@ -102,11 +104,12 @@ export function groupMatchesBacklinksFilters(
   ) {
     return false;
   }
+  const spamFiltered = filters.spamScore[0] > 0 || filters.spamScore[1] < BACKLINKS_SPAM_SCORE_MAX;
   if (
     group.domainAuthority < filters.domainAuthority[0] ||
     group.domainAuthority > filters.domainAuthority[1] ||
-    group.spamScore < filters.spamScore[0] ||
-    group.spamScore > filters.spamScore[1]
+    (spamFiltered &&
+      (group.spamScore < filters.spamScore[0] || group.spamScore > filters.spamScore[1]))
   ) {
     return false;
   }

@@ -172,6 +172,7 @@ describe("failed backlinks summary consumer", () => {
     expect(loadMoreAction).not.toHaveBeenCalled();
     expect(action).toHaveBeenCalledTimes(2);
 
+    fireEvent.click(screen.getByRole("button", { name: "Change target" }));
     expect(screen.getByRole("button", { name: /^Analyze/ })).toBeDisabled();
     expect(loadMoreAction).not.toHaveBeenCalled();
   });

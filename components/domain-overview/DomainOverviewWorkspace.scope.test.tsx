@@ -190,6 +190,7 @@ describe("DomainOverviewWorkspace research scope state", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /refresh now.*review price/i }));
     expect(await screen.findByRole("button", { name: /refresh now/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Change target" }));
     expect(await screen.findByRole("button", { name: /analyze domain/i })).toBeInTheDocument();
   });
 });

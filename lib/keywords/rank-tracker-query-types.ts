@@ -2,6 +2,7 @@ import type { KeywordFilters } from "@/lib/keywords/keyword-filter-model";
 import type { ActiveLens, LensLocationOption } from "@/lib/keywords/lens-model";
 import type { MarketGridGroupRow } from "@/lib/keywords/market-grid-model";
 import type { KeywordRow } from "@/lib/queries/keyword-row-types";
+import type { TrackedKeywordsBucketSummary } from "@/lib/queries/projects-overview-helpers";
 import type { ReportSummary } from "@/lib/rank-reports/model";
 import type { RankTrackerReportScope } from "./rank-tracker-report-scope-model";
 
@@ -96,6 +97,7 @@ export type RankTrackerListResult = {
   rows: KeywordRow[];
   selectedKeywordIds?: string[];
   selectionDigest?: string;
+  summary?: TrackedKeywordsBucketSummary;
   totalCount: number;
 };
 

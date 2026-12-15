@@ -11,10 +11,6 @@ import {
 import { RANK_REPORT_HOST_LIMITS } from "@/lib/rank-reports/host-policy";
 import type { ViewDatabase } from "@/lib/saved-views/access";
 import { personalSessionUserId, type SavedViewContext } from "@/lib/saved-views/context";
-import {
-  hasExperimentalModule,
-  normalizeExperimentalModules,
-} from "@/lib/settings/experimental-modules";
 import type { DashboardComparisonContext } from "./model";
 import { readDashboardComparison } from "./read";
 import { type ExplicitDashboardScope, resolveDashboardComparisonScope } from "./scope";
@@ -71,17 +67,6 @@ export async function loadDashboardComparisonContext(
         report: null,
       };
       try {
-        const defaults = await tx.projectDefaults.findUnique({
-          where: { projectId: project.id },
-          select: { enabledExperimentalModules: true },
-        });
-        if (
-          !hasExperimentalModule(
-            normalizeExperimentalModules(defaults?.enabledExperimentalModules),
-            "competitors",
-          )
-        )
-          return { ...result, state: "unavailable" };
         const rows = await tx.savedView.findMany({
           where: comparisonViewWhere(context, project.id),
           select: comparisonViewSelect,

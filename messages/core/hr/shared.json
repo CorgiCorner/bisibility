@@ -2342,6 +2342,21 @@
         "promptSchedules": "Provjere promptova tjedno"
       },
       "previewFailed": "Pregled ove promjene nije uspio. Pokušajte ponovno."
+    },
+    "domainContext": {
+      "aria": "Moduli domene",
+      "domainOverview": "Domain Overview",
+      "backlinks": "Backlinks",
+      "competitors": "Konkurenti",
+      "quickPickAria": "Brzi odabir domene",
+      "quickPickLabel": "Brzo prebacivanje:",
+      "yourSite": "Vaša stranica",
+      "moreCompetitors": "+{count, number} više",
+      "lessCompetitors": "Prikaži manje",
+      "tracked": "Praćeno",
+      "trackCompetitor": "Prati konkurenta",
+      "tracking": "Dodavanje...",
+      "trackError": "Nije moguće dodati konkurenta. Osvježite i pokušajte ponovno."
     }
   }
 }

@@ -21,7 +21,9 @@
         "wholeDomain": "volledig domein",
         "change": "Wijzigen",
         "scopeHelp": "Het bereik wordt afgeleid uit wat je typt. Een subdomein analyseert alleen dat subdomein.",
-        "previousResult": "De resultaten hieronder gelden nog voor {target}."
+        "previousResult": "De resultaten hieronder gelden nog voor {target}.",
+        "changeTarget": "Doel wijzigen",
+        "collapseForm": "Verbergen"
       },
       "demo": {
         "title": "Domain Overview",
@@ -196,7 +198,12 @@
           "rate_limited": "Het verzoek heeft de aanvraaglimiet bereikt. Probeer het zo opnieuw.",
           "provider_error": "De provider kon deze rijen niet opleveren.",
           "unexpected": "Een onverwachte fout heeft het verzamelen verhinderd."
-        }
+        },
+        "costDetails": "Kostendetails",
+        "pageBacklinks": "Backlinks",
+        "openPageBacklinks": "Backlinks voor {path} bekijken",
+        "pagePages": "Pages",
+        "openPageInPages": "Open {path} in Pages"
       }
     }
   }

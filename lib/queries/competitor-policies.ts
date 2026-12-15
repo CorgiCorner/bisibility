@@ -15,10 +15,13 @@ export function loadCompetitorPolicies(
   return db.competitor.findMany({
     orderBy: [{ label: "asc" }, { domain: "asc" }],
     select: {
+      aliases: true,
       domain: true,
+      excludedNames: true,
       label: true,
       publicId: true,
       scopePolicy: true,
+      source: true,
       marketOverrides: {
         select: { mode: true, projectMarket: { select: { locationId: true } } },
         where: { projectMarket: { projectId, status: { not: "removed" } } },

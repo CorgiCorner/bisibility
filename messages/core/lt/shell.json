@@ -573,7 +573,13 @@
         "impressions": "Impressions (28d)",
         "ctr": "CTR",
         "avgPosition": "Avg. position",
-        "noData": "No data"
+        "noData": "No data",
+        "partialAudit": "dalinis auditas",
+        "checkedOfTotal": "iš {total, number} stebimų ({checked, number} reitinguojama)",
+        "filtered": "Filtered",
+        "filterImproved": "Filter improved keywords ({count, number})",
+        "filterDeclined": "Filter declined keywords ({count, number})",
+        "partialBadge": "Dalinis"
       },
       "frozenPrompt": "Šis projektas yra įšaldytas. <verify>Patvirtinkite savo svetainės nuosavybę</verify>, kad jį suaktyvintumėte.",
       "quickCheck": {

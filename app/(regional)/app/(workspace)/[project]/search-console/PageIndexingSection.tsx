@@ -3,7 +3,7 @@ import { PageIndexingTab } from "@/components/search-insights/page-indexing/Page
 import { PlatformIndexingUnavailable } from "@/components/search-insights/page-indexing/PlatformIndexingUnavailable";
 import { SearchConsoleSitemapsTab } from "@/components/search-insights/page-indexing/SearchConsoleSitemapsTab";
 import { SearchConsoleTabs } from "@/components/search-insights/page-indexing/SearchConsoleTabs";
-import { SearchInsightsBodyLoading } from "@/components/search-insights/SearchInsightsLoadingSkeletons";
+import { SearchConsoleIndexingLoading } from "@/components/search-insights/SearchConsoleDestinationSkeletons";
 import { PageContent } from "@/components/shell/PageContent";
 import {
   exportNotIndexedUrls,
@@ -71,7 +71,7 @@ export function PageIndexingView({
     >
       <PageContent className="flex flex-col gap-4" variant="analytics">
         {navigation}
-        <Suspense fallback={<SearchInsightsBodyLoading ariaLabel={loadingLabel} />}>
+        <Suspense fallback={<SearchConsoleIndexingLoading ariaLabel={loadingLabel} tab={tab} />}>
           <WebsiteIndexingSection
             aiSearchHref={aiSearchHref}
             indexing={indexing}

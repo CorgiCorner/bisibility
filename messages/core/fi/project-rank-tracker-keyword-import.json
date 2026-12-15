@@ -393,7 +393,10 @@
             "bestRetainedShort": "Paras säilytetty #{position}",
             "retainedUrlShort": "Viimeisin tunnettu",
             "freshnessUnknownHelp": "Tuloksen tuoreutta ei voi vahvistaa."
-          }
+          },
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "runChecks": {
           "top": "Top {depth, number}",
@@ -715,7 +718,10 @@
           "aiOverviewShown": "Tallennettu AI Overview",
           "aiOverviewShownDescription": "Viimeisin valmistunut tarkistus tallensi AI Overview -tuloksen.",
           "volumeMinimumAria": "Kuukausittainen vähimmäishakuvolyymi",
-          "volumeMaximumAria": "Kuukausittainen enimmäishakuvolyymi"
+          "volumeMaximumAria": "Kuukausittainen enimmäishakuvolyymi",
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "savedViews": {
           "allKeywords": "Kaikki avainsanat",

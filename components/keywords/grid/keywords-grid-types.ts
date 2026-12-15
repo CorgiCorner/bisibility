@@ -17,8 +17,10 @@ import type {
 } from "@/lib/keywords/saved-view-model";
 import type { ProjectCostContext } from "@/lib/queries/cost-calculator";
 import type { ProjectMarketsView } from "@/lib/queries/project-markets";
+import type { ProjectOverviewItem } from "@/lib/queries/projects-overview";
 import type { RankTrackerAiOverviewPresentation } from "@/lib/queries/rank-tracker-ai-overview-model";
 import type { RankTrackerLocalPresentation } from "@/lib/queries/rank-tracker-local-model";
+import type { PositionHistoryDayPoint } from "@/lib/queries/rank-tracker-position-history";
 import type { KeywordPersonalViewContext } from "@/lib/saved-views/keyword-personal-context";
 import type { ProjectDefaultMarket } from "@/lib/serp/default-market";
 import type { ReactNode } from "react";
@@ -60,6 +62,9 @@ export type KeywordsGridProps = KeywordActions.KeywordWorkspaceActions & {
   aiOverview?: RankTrackerAiOverviewPresentation;
   rows: MarketGridViewRow[];
   viewDevices?: readonly import("@/lib/keywords/view-devices").KeywordViewDevice[];
+  filtered?: boolean;
+  positionHistory?: readonly PositionHistoryDayPoint[];
+  summary?: ProjectOverviewItem["tracked"];
   runCheckNowAction?: KeywordActions.KeywordDetailActions["runCheckNowAction"];
   savedCount?: number;
   reportControls?: ReactNode;

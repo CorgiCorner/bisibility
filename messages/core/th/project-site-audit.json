@@ -193,6 +193,20 @@
         "non_html": "ตรวจสอบ content type ของการตอบกลับหาก URL นี้ควรแสดงเป็นหน้าเว็บ",
         "robots_disallowed": "ตรวจสอบกฎใน robots.txt หากคุณต้องการให้โปรแกรม Crawl เข้าถึง URL นี้",
         "other": "ตรวจสอบผลการตรวจที่บันทึกไว้สำหรับ URL นี้"
+      },
+      "openInPages": "Open in Pages",
+      "searchPlaceholder": "Filter issues or URLs…",
+      "urlSearchPlaceholder": "Filter URLs…",
+      "noMatchingIssues": "No issues match the current filter.",
+      "noMatchingUrls": "No URLs match this search.",
+      "onlyWithIssues": "Only with issues ({count, number})",
+      "allPages": "All URLs ({count, number})",
+      "severityFilter": {
+        "ariaLabel": "Filter issues by severity",
+        "all": "All ({count, number})",
+        "error": "Errors ({count, number})",
+        "warning": "Warnings ({count, number})",
+        "info": "Info ({count, number})"
       }
     },
     "allowance": {
@@ -236,7 +250,18 @@
       "healthScore": "Health Score",
       "crawledPages": "Crawled pages",
       "errors": "Errors",
-      "warnings": "Warnings"
+      "warnings": "Warnings",
+      "partial": "บางส่วน"
+    },
+    "config": {
+      "pageLimit": "{count, plural, other {ขีดจำกัด: # หน้า}}",
+      "schedule": "ตารางเวลา: {cadence}",
+      "cadences": {
+        "off": "Off",
+        "daily": "Daily",
+        "weekly": "Weekly",
+        "monthly": "Monthly"
+      }
     }
   }
 }

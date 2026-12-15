@@ -81,14 +81,14 @@ export async function writePageObservations(
         "firstSeenAt" = LEAST("project_page_sources"."firstSeenAt", EXCLUDED."firstSeenAt"),
         "lastSeenAt" = GREATEST("project_page_sources"."lastSeenAt", EXCLUDED."lastSeenAt"),
         "detail" = CASE
-          WHEN EXCLUDED.source = 'sitemap'::"ProjectPageSourceKind" THEN EXCLUDED.detail
+          WHEN EXCLUDED.source IN ('sitemap'::"ProjectPageSourceKind", 'site_audit'::"ProjectPageSourceKind") THEN EXCLUDED.detail
           ELSE COALESCE("project_page_sources"."detail", EXCLUDED.detail)
         END,
         "updatedAt" = CASE
           WHEN "project_page_sources"."firstSeenAt" IS NOT DISTINCT FROM LEAST("project_page_sources"."firstSeenAt", EXCLUDED."firstSeenAt")
            AND "project_page_sources"."lastSeenAt" IS NOT DISTINCT FROM GREATEST("project_page_sources"."lastSeenAt", EXCLUDED."lastSeenAt")
            AND "project_page_sources"."detail" IS NOT DISTINCT FROM CASE
-             WHEN EXCLUDED.source = 'sitemap'::"ProjectPageSourceKind" THEN EXCLUDED.detail
+             WHEN EXCLUDED.source IN ('sitemap'::"ProjectPageSourceKind", 'site_audit'::"ProjectPageSourceKind") THEN EXCLUDED.detail
              ELSE COALESCE("project_page_sources"."detail", EXCLUDED.detail)
            END
           THEN "project_page_sources"."updatedAt"

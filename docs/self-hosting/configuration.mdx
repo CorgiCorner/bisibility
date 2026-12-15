@@ -1,185 +1,224 @@
 ---
-title: "Self-hosting configuration"
-description: "Configure required and optional environment variables and instance-wide settings."
+title: "Configuration"
+description: "Every environment variable a self-hosted instance reads, grouped by purpose."
 ---
 
 [Production checklist](/self-hosting#production-checklist)
+
+Set variables in `.env` (Docker Compose) or your platform's settings. The
+generator sets the required values in the starter `.env` file. Compose passes only
+the variables listed under each service's `environment`. For other variables,
+add a mapping such as `BISIBILITY_MAX_PROJECTS_PER_USER: ${BISIBILITY_MAX_PROJECTS_PER_USER}`
+under `environment` in a Compose override file and include it with `-f` after the other files.
+Recreate the app and worker after a change. Give both the same values unless a
+row says otherwise.
 
 ## Required environment variables
 
 | Variable | Required | Description |
 | - | :-: | - |
-| `POSTGRES_PASSWORD` | Yes | Password for the bundled PostgreSQL service. Referenced by `DATABASE_URL` and `DIRECT_URL`. Generate with `openssl rand -base64 32` or any secure random string. |
-| `DATABASE_URL` | Yes | Runtime PostgreSQL connection used by the app. |
-| `DIRECT_URL` | Yes | Direct PostgreSQL connection used by Prisma migrations. |
-| `REDIS_URL` | Yes | Valkey or another Redis-compatible connection URL for rate limiting, idempotency, and realtime notifications. |
-| `SITE_URL` | Yes | Primary public app URL used for metadata, generated images, OAuth redirects, and auth callbacks. |
-| `BETTER_AUTH_URL` | Yes | Public app URL used by authentication callbacks and cookies. |
-| `BETTER_AUTH_SECRET` | Yes | Secret used to sign auth state. |
-| `BISIBILITY_SECRETS_KEY` | Yes | Base64-encoded 32-byte key for encrypting provider credentials. |
-| `DEPLOYMENT_MODE` | No | Use `self-host` for self-hosted deployments. |
-| `DEPLOYMENT_ENV` | No | Deployment environment label (`development`, `production`). Defaults to `production` in the starter. |
-| `LEGAL_TERMS_URL` | No | Your terms URL, linked from the sign-in consent line. |
-| `LEGAL_PRIVACY_URL` | No | Your privacy policy URL, linked from the sign-in consent line. |
+| `POSTGRES_PASSWORD` | Yes | Password for the bundled PostgreSQL. Generate with `openssl rand -base64 32`. |
+| `DATABASE_URL` | Yes | PostgreSQL connection the app uses. |
+| `DIRECT_URL` | Yes | Direct PostgreSQL connection for migrations. |
+| `REDIS_URL` | Yes | Valkey or Redis-compatible URL. |
+| `SITE_URL` | Yes | Public origin of the app, such as `https://rank.example.com`. |
+| `BETTER_AUTH_URL` | Yes | Public origin used for sign-in callbacks and cookies. Same as `SITE_URL`. |
+| `BETTER_AUTH_SECRET` | Yes | Secret that signs sessions. |
+| `BISIBILITY_SECRETS_KEY` | Yes | Base64 32-byte key that encrypts stored provider credentials. |
+| `DEPLOYMENT_MODE` | No | `self-host`. The generator sets it. |
+| `DEPLOYMENT_ENV` | No | `production` (generator default) or `development`. |
+| `LEGAL_TERMS_URL` | No | Your terms page. Shows a consent line on sign-in. |
+| `LEGAL_PRIVACY_URL` | No | Your privacy policy. Shows a consent line on sign-in. |
 
-Both legal variables are optional and empty by default. Your instance runs under
-your own terms and privacy policy, so the sign-in screen shows no consent line
-while both are unset. Setting either one alone is enough to show the line, which
-then links only to the document you provided.
+The sign-in screen shows no consent line until you set at least one legal URL.
 
-Generate `BETTER_AUTH_SECRET`, `BISIBILITY_SECRETS_KEY`, and the optional
-`INTERNAL_PROBE_TOKEN` with separate invocations of:
-
-```bash
-openssl rand -base64 32
-```
+Generate each secret separately with `openssl rand -base64 32`.
 
 <Warning>
-Keep both values for the lifetime of the instance and back them up with your
-other secrets. Replacing `BETTER_AUTH_SECRET` signs every user out. Replacing
-`BISIBILITY_SECRETS_KEY` leaves the provider credentials already stored in the
-database undecryptable, and every connected provider has to be reconnected by
-hand.
+Back up `BETTER_AUTH_SECRET` and `BISIBILITY_SECRETS_KEY` for the life of the
+instance. A new `BETTER_AUTH_SECRET` signs everyone out. A new
+`BISIBILITY_SECRETS_KEY` makes stored provider credentials unreadable, so every
+provider must be reconnected.
 </Warning>
-
 
 ## Optional environment variables
 
-### Core and authentication
+### Core
 
 | Variable | Purpose |
 | - | - |
-| `ADMIN_REQUIRE_TWO_FACTOR` | Dangerous instance-admin actions require enabled two-factor authentication by default. Self-host operators can set `false` to opt out; this weakens protection for credentials, account access and data changes. No per-action authenticator code is requested. |
-| `DEMO_FIXED_OTP` | Set to `1` to enable the throwaway [demo login](/quickstart#demo-login) on local installs. |
-| `DEMO_INSTANCE_INSECURE_AUTH_ACK` | Required acknowledgement when `DEMO_FIXED_OTP=1` runs in the production Docker image. Never set it for real users or data. |
-| `READ_ONLY_DEMO` | Set to `1` only on a separate, sanitized demo installation. Enables one-click access to one existing viewer account, locks account changes, and disables email delivery. Never combine with fixed-OTP flags. |
-| `DEMO_MODE` | Set to `editable` only on an isolated demo installation with existing Owner and Viewer accounts. Owner uses ordinary email authentication; public code `000000` admits only Viewer. Never combine with `READ_ONLY_DEMO` or fixed-OTP flags. Saved research stays readable after its 30-day freshness window; only Owner can explicitly request new results. |
-| `DEMO_OWNER_ID` | Public ID of the verified Owner in editable mode, distinct from `DEMO_USER_ID`. Owner must own the configured project. Owner changes are visible to demo visitors; do not store private data in this project. |
-| `DEMO_USER_ID` | Public ID of the demo's verified, non-admin viewer. It must belong to exactly the configured demo project. Demo sessions expire after two hours. |
-| `DEMO_PROJECT_ID` | Public ID of the sole project accessible through the demo identity. Project writes and paid checks are denied by the existing viewer role. |
-| `INTERNAL_PROBE_TOKEN` | Optional Bearer token for detailed `/api/v1/health` diagnostics before database-backed credentials exist. Generate at least 32 random bytes and share it only with deployment health checks. |
-| `SELF_HOSTED_ALLOW_INDEXING` | Self-hosted instances serve restrictive `robots.txt` and no `sitemap.xml` or `llms.txt` by default. Set to `true` to serve `Allow: /` and omit `X-Robots-Tag: noindex`; `false` keeps the restrictive policy. Values are case-insensitive, and missing or malformed values fail closed to the restrictive policy. |
-| `NEXT_PUBLIC_DOCS_URL` | Public documentation origin compiled into navigation and footer links. Defaults to `https://bisibility.com/docs`. Override during a custom-domain cutover. |
-| `TRUST_REQUEST_ORIGIN` | Set to `true` behind a trusted proxy that strips client-supplied forwarded-host headers (preview deployments without `SITE_URL`). Defaults to `false`. See [OAuth and public origins](/self-hosting/security#oauth-and-public-origins). |
-| `BETTER_AUTH_SECRETS` | Versioned rotation keyring, newest entry first. Keep the singular secret only as the legacy fallback until all old encrypted values are migrated. |
-| `BISIBILITY_SECRETS_KEYS_RETIRED` | Optional comma-separated prior keys used only to decrypt and rotate existing provider, webhook, and Slack secrets after changing the primary key. |
-| `LEGAL_CONTACT_EMAIL` | Optional contact email shown in legal consent and privacy surfaces. |
-| `LEGAL_OPERATOR_NAME` | Optional operator name shown in legal consent and privacy surfaces. |
+| `SELF_HOSTED_ALLOW_INDEXING` | Self-hosted instances serve restrictive `robots.txt` and no `sitemap.xml` or `llms.txt` by default. Set `true` to let search engines index the instance; any other value keeps it hidden. |
+| `NEXT_PUBLIC_DOCS_URL` | Documentation origin used in app links. Default `https://bisibility.com/docs`. |
+| `INTERNAL_PROBE_TOKEN` | Bearer token for detailed `/api/v1/health` output. At least 32 random bytes; share it only with health checks. |
+| `LEGAL_CONTACT_EMAIL` | Contact email shown with the legal links. |
+| `LEGAL_OPERATOR_NAME` | Operator name shown with the legal links. |
+| `DATA_REGION` | Data-region label shown during sign-in and onboarding. |
+| `APP_VERSION` | Version label recorded in the audit log. |
+
+### Authentication
+
+| Variable | Purpose |
+| - | - |
+| `ADMIN_REQUIRE_TWO_FACTOR` | Default `true`: risky instance-admin actions need two-factor authentication. `false` weakens that protection. |
+| `TRUST_REQUEST_ORIGIN` | Default `false`. Set `true` only behind a proxy that overwrites forwarded host headers. The request origin is a fallback when `SITE_URL` is missing or invalid. See [OAuth and public origins](/self-hosting/security#oauth-and-public-origins). |
+| `BETTER_AUTH_SECRETS` | Versioned rotation keyring, newest first. Keep the original `BETTER_AUTH_SECRET` until you migrate all values encrypted with it. |
+| `BISIBILITY_SECRETS_KEYS_RETIRED` | Comma-separated old encryption keys, used only to read and re-encrypt stored secrets after a key change. |
+| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | GitHub sign-in. |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google sign-in and the Search Console and GA4 connections. See [Google OAuth](/self-hosting/google-oauth). |
+
+### Demo instances
+
+Never set these on an instance with real users or data. For read-only and
+editable demos, leave `DEMO_FIXED_OTP` and `ALLOW_INSECURE_FIXED_OTP` unset.
+
+| Variable | Purpose |
+| - | - |
+| `DEMO_FIXED_OTP` | `1` enables a fixed sign-in code for the [local demo](/quickstart#demo-login). |
+| `DEMO_INSTANCE_INSECURE_AUTH_ACK` | Required with `DEMO_FIXED_OTP=1` in the production image. |
+| `READ_ONLY_DEMO` | `1` on a separate demo with synthetic data. It allows one-click viewer access, prevents account changes, and sends no email. |
+| `DEMO_MODE` | `editable` on a separate demo where the owner signs in normally and visitors use code `000000` as viewer. Do not combine with `READ_ONLY_DEMO`. |
+| `DEMO_OWNER_ID` | Public ID of the demo owner in editable mode. Must differ from `DEMO_USER_ID`. |
+| `DEMO_USER_ID` | Public ID of the demo viewer. Demo sessions last two hours. |
+| `DEMO_PROJECT_ID` | Public ID of the one project the demo shows. |
+
+### Email
+
+Setup steps for each provider are in [Email delivery](/self-hosting/email).
+
+| Variable | Purpose |
+| - | - |
+| `EMAIL_PROVIDER` | `resend`, `ses`, or `smtp`. Without it no email is sent. |
+| `EMAIL_FROM` | Verified sender for all email. |
+| `EMAIL_ALERTS_FROM` | Sender for alert email. Default `EMAIL_FROM`. |
+| `EMAIL_FOUNDER_FROM` | Sender and reply-to for welcome and email-change notices. Default `EMAIL_FROM`. |
+| `EMAIL_FOUNDER_NAME` | Name used to sign welcome email. Defaults to the team name. |
+| `EMAIL_DAILY_BUDGET_TRANSACTIONAL` | Daily email budget for sign-in codes and invites. Default `1000` attempts per UTC day across the instance. |
+| `EMAIL_DAILY_BUDGET_BULK` | Daily email budget for alerts and weekly reports. Default `1000` attempts per UTC day across the instance. |
+| `RESEND_API_KEY` | Resend API key. |
+| `SES_REGION`, `SES_CONFIGURATION_SET` | Amazon SES region and optional configuration set. |
+| `AWS_REGION`, `AWS_DEFAULT_REGION` | SES region when `SES_REGION` is unset. |
+| `SMTP_URL` | `smtp://user:pass@host:port` or `smtps://...`. |
+
+### Providers and integrations
+
+| Variable | Purpose |
+| - | - |
+| `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`, `SERPAPI_API_KEY` | Fallback SERP provider credentials. Connecting providers in the app is preferred. See [Providers](/integrations). |
+| `SLACK_CLIENT_ID`, `SLACK_CLIENT_SECRET` | Slack app for alert delivery through the API. |
+| `GITHUB_API_TOKEN` | Token for GitHub repository details shown in the app. |
+| `ANALYTICS_READ_TIMEOUT_MS` | Time limit for live Search Console and GA4 reads, `1000` to `120000`. Default `25000`. |
+| `PROVIDER_AVAILABILITY_TTL_SECONDS` | Cache time for provider availability and balance. Default `900`. |
+| `KEYWORD_RESEARCH_CACHE_TTL_SECONDS` | Cache time for **Keyword Research** results. Default `43200`. |
+| `RANKED_KEYWORDS_CACHE_TTL_SECONDS` | Cache time for ranked-keyword results. Default `43200`. |
+| `BACKLINKS_CACHE_TTL_SECONDS` | Cache time for **Backlinks** results. Default `86400`. |
+| `DOMAIN_OVERVIEW_CACHE_TTL_SECONDS` | Cache time for **Domain Overview** results. Default `43200`. |
+| `NEXT_PUBLIC_DOMAIN_ICONS` | `off` stops loading site icons from a third-party service. |
+| `NEXT_PUBLIC_LOGODEV_TOKEN` | logo.dev token for provider logos. |
+| `ASSISTANT_ENABLED` | `1` turns on the AI Assistant. Default `0`. |
+| `ASSISTANT_MODELS_JSON` | JSON list of Assistant models. Each needs a unique `id`, `provider` (`openai`, `anthropic`, or `openrouter`), `providerModel`, `label`, `toolUse`, `maxOutputTokens`, `contextChars`, and `pricing`. The `pricing` object requires a nonempty `version` string and four nonnegative integer rates in micro-USD per million tokens (`inputMicroUsdPerMTok`, `cachedInputMicroUsdPerMTok`, `cacheWriteMicroUsdPerMTok`, and `outputMicroUsdPerMTok`). Add the model key in **Providers**. |
+
+### Analytics and monitoring
+
+| Variable | Purpose |
+| - | - |
+| `NEXT_PUBLIC_PLAUSIBLE_URL`, `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` | Your own Plausible analytics. Set both. See [Product analytics](/self-hosting/analytics). |
+| `SENTRY_DSN`, `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_ENVIRONMENT`, `NEXT_PUBLIC_SENTRY_ENVIRONMENT`, `SENTRY_RELEASE`, `NEXT_PUBLIC_SENTRY_RELEASE`, `SENTRY_TRACES_SAMPLE_RATE`, `NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE` | Sentry error monitoring. Set the release before you build so reports match source maps. |
+| `SENTRY_AUTH_TOKEN`, `SENTRY_ORG` | Build-time only: upload source maps to Sentry. |
+| `AUDIT_RETENTION_DAYS` | Days to keep audit log entries. Default `365`. |
+| `AUDIT_IP_HMAC_SECRET` | Hash source IPs in the audit log with this secret. |
 
 ### Database
 
 | Variable | Purpose |
 | - | - |
-| `DATABASE_POOL_MAX` | Maximum connections in the app database pool. Defaults to `3`. |
-| `DATABASE_CONNECT_TIMEOUT_MS` | Connection and pool-wait timeout in milliseconds. Defaults to `15000`. |
-| `DATABASE_IDLE_TIMEOUT_MS` | Idle connection timeout in milliseconds. Defaults to `10000`. |
-| `DATABASE_APPLICATION_NAME` | PostgreSQL application name for connection monitoring. Defaults to `bisibility-ssr`. |
-| `BISIBILITY_WORKER_DATABASE_POOL_MAX` | Separate pool budget for Temporal workers. Defaults to `4`. |
+| `DATABASE_POOL_MAX` | App connection pool size. Default `3`. |
+| `DATABASE_CONNECT_TIMEOUT_MS` | Connection timeout. Default `15000`. |
+| `DATABASE_IDLE_TIMEOUT_MS` | Idle connection timeout. Default `10000`. |
+| `DATABASE_APPLICATION_NAME` | Name shown in PostgreSQL monitoring. Default `bisibility-ssr`. |
+| `BISIBILITY_WORKER_DATABASE_POOL_MAX` | Worker connection pool size. Default `4`. |
 
-### Email
+### Temporal and the worker
 
-| Variable | Purpose |
-| - | - |
-| `EMAIL_PROVIDER` | Transactional email provider: `resend`, `ses`, or `smtp`. Required for any email delivery. Setup guide: [Email delivery](/self-hosting/email). |
-| `EMAIL_FROM` | Verified sender for account sign-in and notification email. |
-| `EMAIL_FOUNDER_FROM` | Optional sender and reply-to address for welcome and email-change notices. Falls back to `EMAIL_FROM`. |
-| `EMAIL_FOUNDER_NAME` | Optional founder name in welcome-email copy and signatures. When unset, the signature uses the team name. |
-| `EMAIL_ALERTS_FROM` | Optional dedicated sender for ranking alerts. Falls back to `EMAIL_FROM`. |
-| `EMAIL_DAILY_BUDGET_TRANSACTIONAL` | Per-recipient UTC-day budget for sign-in codes, team invites, and waitlist notifications. Defaults to `1000`. |
-| `EMAIL_DAILY_BUDGET_BULK` | Independent per-recipient UTC-day budget for alert email and weekly reports. Defaults to `1000`. |
-| `RESEND_API_KEY` | Resend API key; required when `EMAIL_PROVIDER=resend`. |
-| `SES_REGION`, `SES_CONFIGURATION_SET` | Amazon SES region (falls back to `AWS_REGION` or `AWS_DEFAULT_REGION`) and optional SESv2 configuration set; used when `EMAIL_PROVIDER=ses`. Credentials come from the standard AWS SDK chain. |
-| `AWS_REGION`, `AWS_DEFAULT_REGION` | Standard AWS SDK chain fallbacks for SES region when `SES_REGION` is unset. |
-| `SMTP_URL` | SMTP connection URL (`smtp://user:pass@host:port` or `smtps://...`); required when `EMAIL_PROVIDER=smtp`. |
-
-### AI Assistant
+See [Temporal and scheduled checks](/self-hosting/temporal) for setup.
 
 | Variable | Purpose |
 | - | - |
-| `ASSISTANT_ENABLED` | Set to `1` to enable the AI Assistant with a configured model catalog. Defaults to `0`. |
-| `ASSISTANT_MODELS_JSON` | JSON array of available models. Each entry requires a unique `id`, a `provider` (`openai`, `anthropic`, or `openrouter`), `providerModel`, `label`, `toolUse`, `maxOutputTokens`, `contextChars`, and `pricing`. |
+| `SCHEDULER_DRIVER` | Compose sets `none` without a worker. With `compose.worker.yaml`, it sets `temporal` on both app and worker. Use `worker` on an app that delegates all Temporal access to a separate worker. |
+| `BISIBILITY_DEPLOYMENT_SUFFIX` | Generated suffix that names this instance's Temporal namespace and task queues. |
+| `TEMPORAL_POSTGRES_PASSWORD` | Password for the bundled Temporal database. The generator creates it. |
+| `TEMPORAL_ADDRESS`, `TEMPORAL_NAMESPACE`, `TEMPORAL_TASK_QUEUE`, `TEMPORAL_ALERT_DELIVERY_TASK_QUEUE` | Temporal connection. Use a dedicated namespace or unique queue names per instance. |
+| `TEMPORAL_API_KEY` | Temporal Cloud API key. Turns on TLS. |
+| `TEMPORAL_TLS` | `auto` (default), `true`, or `false`. |
+| `TEMPORAL_CONNECT_TIMEOUT_MS` | Connection timeout, `100` to `30000`. Default `2000`. |
+| `TEMPORAL_CONNECT_FAILURE_COOLDOWN_MS` | Wait before retrying a failed connection, `100` to `30000`. Default `30000`. |
+| `TEMPORAL_NAMESPACE_RETENTION` | History retention for the bundled namespace. Default `24h`. |
+| `TEMPORAL_MAX_CONCURRENT_ACTIVITIES` | Parallel tasks per worker. Default `5`. |
+| `TEMPORAL_UI_URL` | Temporal UI address used in operator alerts on Slack. |
+| `WORKER_SCHEMA_GUARD` | `enforce` (default) stops a worker older than the database; `warn` or `off` relax it. |
+| `WORKER_INTENT_POLL_INTERVAL_MS` | Fallback check for queued user actions, `100` to `60000`. Default `2000`. |
+| `MODEL_PLAYGROUND_WORKER_ENABLED` | `true` runs **Model Playground** requests on the worker. Default `false`. |
 
-Set a pricing `version` for each model and use the provider's rates in integer micro-USD per million tokens. Supply `inputMicroUsdPerMTok`, `cachedInputMicroUsdPerMTok`, `cacheWriteMicroUsdPerMTok`, and `outputMicroUsdPerMTok`. Add a provider key under the project's Providers settings.
-
-### Temporal
-
-| Variable | Purpose |
-| - | - |
-| `SCHEDULER_DRIVER` | Selects how this process handles scheduled work. An absent value preserves legacy installs. This is independent from `RANK_CHECK_SCHEDULER_MODE`. |
-| `BISIBILITY_DEPLOYMENT_SUFFIX` | One generated suffix used to derive a dedicated namespace and both task queues for a new deployment. Existing installs without it retain their old defaults. |
-| `TEMPORAL_POSTGRES_PASSWORD` | Separate generated password used only by the bundled Temporal PostgreSQL service. The environment generator creates it automatically. Existing installations without it temporarily fall back to `POSTGRES_PASSWORD`. |
-| `TEMPORAL_ADDRESS`, `TEMPORAL_NAMESPACE`, `TEMPORAL_TASK_QUEUE`, `TEMPORAL_ALERT_DELIVERY_TASK_QUEUE` | Temporal connection and deployment-isolation settings shared by the web app and worker. External deployments must use a dedicated namespace or explicitly unique queue names. |
-| `TEMPORAL_API_KEY` | Temporal Cloud API key. When set, TLS is enabled automatically. |
-| `TEMPORAL_CONNECT_TIMEOUT_MS` | Temporal client connection timeout in milliseconds. Defaults to `2000`; valid values are integers from `100` through `30000`. |
-| `TEMPORAL_CONNECT_FAILURE_COOLDOWN_MS` | Delay in milliseconds before retrying a failed Temporal client connection. Defaults to `30000`; valid values are integers from `100` through `30000`. |
-| `WORKER_SCHEMA_GUARD` | Worker/database migration guard: `enforce` (default) blocks a worker whose bundled schema is older than the database, `warn` reports drift without blocking, and `off` skips the check. |
-| `TEMPORAL_TLS` | `auto` preserves compatibility: an API key enables TLS and an address alone does not. Set `true` or `false` to override it explicitly. Legacy boolean spellings remain accepted. |
-| `TEMPORAL_NAMESPACE_RETENTION` | Retention managed by the bundled namespace job, default `24h`. External Temporal namespaces are validated but never created or mutated by the app or worker. |
-| `TEMPORAL_MAX_CONCURRENT_ACTIVITIES` | Maximum concurrent activities for the Temporal worker. Defaults to `5`. |
-| `TEMPORAL_UI_URL` | Base URL of your Temporal Web UI. When set, ops Slack messages link workflows to it. |
-| `MODEL_PLAYGROUND_WORKER_ENABLED` | Runs Model Playground requests on the Temporal worker instead of inline in the web app. Defaults to `false`; accepts `true` or `1`. Deploy the worker from the same release before turning it on. |
-| `WORKER_INTENT_POLL_INTERVAL_MS` | Fallback interval for durable user-intent pickup when the realtime wake is unavailable. Defaults to `2000`; valid values are integers from `100` through `60000`. |
-
-### Scheduler driver values
-
-| Value | Meaning |
-|-|-|
-| `temporal` | this process owns the scheduling engine and may connect to it; the worker uses this |
-| `worker` | a separate worker process owns the engine; this process only records what it wants done |
-| `none` | no worker exists; scheduled execution is disabled and checks run inline |
-
-### Rank checks and maintenance
+### Schedules and maintenance
 
 | Variable | Purpose |
 | - | - |
-| `RANK_CHECK_SCHEDULER_MODE` | `dispatcher` is the default when unset or empty and runs the named-schedule planner and due-work dispatcher. `cutover` stops automatic starts while allowing state healing and already-paid collection. `legacy` is ignored and selects `dispatcher`; startup warns and continues. Any other value is rejected. Set the same value on the app and the worker. See [scheduler upgrade](/self-hosting/scheduler-upgrade). |
-| `RANK_CHECK_RECONCILER_ENABLED`, `RANK_CHECK_DISPATCHER_ENABLED` | Retired. A configured value is ignored. Startup warns and continues; it does not reject the process. Remove the values from the app and the worker. |
-| `RANK_CHECK_DISPATCHER_INTERVAL`, `RANK_CHECK_PLANNER_INTERVAL`, `STALE_CHECKS_INTERVAL` | Dispatcher polling, planner planning and stale-check intervals remain configurable. |
-| `RANK_CHECK_DISPATCHER_MAX_KEYWORDS_PER_PROJECT_PER_PASS` | Maximum due keywords one project may claim in one dispatcher pass. Defaults to `25`; valid values are integers from `1` through `100`. Invalid values fail the claim before database work. |
-| `DATAFORSEO_QUEUED_RANK_CHECKS_ENABLED` | DataForSEO Standard queue route for scheduled checks. It is ON by default, also when empty; only `0`, `false`, `off` or `no` turns it off. While it is off, scheduled runs are blocked with the reason "Scheduled checks off" instead of starting work that would be deferred. It submits only in `dispatcher` mode. In `cutover`, already-submitted work may finish result retrieval, but no new paid submission is allowed. Manual checks remain available in every mode. |
-| `DATAFORSEO_QUEUE_PRIORITY` | `high` (default) or `normal`. High uses provider priority `2`. An invalid value turns the queued route off and the worker logs one warning naming the setting. |
-| `DATAFORSEO_QUEUE_POLL_INTERVAL_SECONDS`, `DATAFORSEO_QUEUE_MAX_AGE_SECONDS` | Optional bounded queue polling and timeout overrides. High defaults to 15-second polling and a 15-minute maximum age. Normal defaults to 60-second polling and a 60-minute maximum age. Invalid or out-of-range values turn the queued route off and the worker logs one warning naming the setting. |
-| `DATAFORSEO_QUEUED_TASK_GET_FALLBACK_SECONDS` | Optional seconds a submitted queued task may stay missing from the ready list before the worker fetches its result directly. Defaults to 180; the allowed range is 1 to 7200. An invalid or out-of-range value turns the queued route off and the worker logs one warning naming the setting. |
-| `PROVIDER_RECOVERY` | Recovery mode (default `off`): `off`, `observe` (capture and free lookup), or `on` (all stages, including proofs, restore and incidents). Invalid values and demo use `off`. |
-| `PROVIDER_RECOVERY_DIGEST` | Recovery incident digests when recovery mode is `on`. Defaults to `on`; set `off` to disable these digests. |
-| `SCHEDULED_MAINTENANCE_ENABLED` | Explicit worker switch for audit/session purges, rank-check raw payload and queued-ledger retention, stale checks/import jobs, migration-hold release, and the weekly digest. Set it to `1` to enable these schedules or `0` to disable them. This switch does not control alert delivery. |
-| `RANK_CHECK_RAW_RETENTION_DAYS` | Retain `rank_checks.raw` for 1-3650 days, or set `unlimited`. The self-host default is `unlimited`; the hosted service defaults to 90 days. This never changes `organicRanks` or deletes rank history rows. |
-| `RANK_CHECK_RAW_PROGRESS_FENCE_RETENTION_DAYS` | Keep completed raw-purge retry fences for 2-3650 days. Defaults to 7 days. Set it longer than the Temporal namespace's closed-workflow retention so a reset or late retry cannot reopen completed work. |
-| `ALERT_DELIVERY_SWEEP_ENABLED` | Alert delivery sweep switch. Set to `0` to disable alert delivery sweeps. Enabled by default. |
-| `ALERT_DELIVERY_WINDOW_HOURS`, `ALERT_DELIVERY_MIN_ATTEMPTS`, `ALERT_DELIVERY_FAILURE_RATE_THRESHOLD` | Alert delivery health window, minimum sample size, and failure-rate threshold. Defaults are `24`, `10`, and `0.25`. |
-| `ALERT_FIRE_SPIKE_MIN`, `ALERT_FIRE_SPIKE_MULTIPLIER` | Minimum daily alert count and trailing-average multiplier used to detect alert-fire spikes. Defaults are `20` and `3`. |
-| `AI_SEARCH_ALERT_RULES_ENABLED` | Web-only. Defaults to off in production. Set to `true` after the app and all workers run a release that supports AI Search metric-change rules, then recreate the app. Before rolling a worker back to an older release, turn the switch off and disable all AI Search rules. |
-| `ALERT_DIGEST_FLUSH_ENABLED`, `ALERT_DIGEST_FLUSH_INTERVAL` | Alert digest delivery switch and interval. Digest flushing is enabled by default and is independent of scheduled maintenance. |
-| `AUDIT_PURGE_CRON`, `RANK_CHECK_RAW_PURGE_CRON`, `QUEUED_RANK_CHECK_RETENTION_CRON`, `SESSION_PURGE_CRON`, `WEEKLY_DIGEST_CRON` | Optional cron overrides for maintenance schedules controlled by `SCHEDULED_MAINTENANCE_ENABLED`. |
-| `SITEMAP_SYNC_ENABLED`, `SITEMAP_SYNC_CRON` | Opt in to worker-owned sitemap sync and optionally override its cron expression. See [Sitemap monitoring](/guides/sitemap-monitoring). |
-| `PRESENCE_SYNC_ENABLED`, `PRESENCE_SYNC_CRON` | Opt in to worker-owned presence sync and optionally override its cron expression. |
-| `TRAFFIC_SYNC_ENABLED`, `TRAFFIC_SYNC_CRON` | Worker-owned daily analytics traffic import. The worker process must be running because its Temporal schedule is the only scheduled traffic-sync path. See [Google OAuth and traffic sync](/self-hosting/google-oauth). |
-| `TRAFFIC_SNAPSHOT_RETENTION_DAYS` | Retain traffic snapshots for this many days. Defaults to `180`. |
+| `RANK_CHECK_SCHEDULER_MODE` | `dispatcher` (default) starts scheduled runs. `cutover` pauses new starts. Same value on app and worker. |
+| `RANK_CHECK_RECONCILER_ENABLED`, `RANK_CHECK_DISPATCHER_ENABLED` | Ignored. Remove them. |
+| `RANK_CHECK_DISPATCHER_INTERVAL`, `RANK_CHECK_PLANNER_INTERVAL`, `STALE_CHECKS_INTERVAL` | How often scheduled runs are planned, started, and checked for stalls. |
+| `RANK_CHECK_DISPATCHER_MAX_KEYWORDS_PER_PROJECT_PER_PASS` | Keywords one project may start per pass, `1` to `100`. Default `25`. |
+| `DATAFORSEO_QUEUED_RANK_CHECKS_ENABLED` | DataForSEO queue, on by default. Use `0`, `false`, `off`, or `no` to disable it. Disabling the queue or entering any invalid queue value blocks scheduled rank checks. |
+| `DATAFORSEO_QUEUE_PRIORITY` | `high` (default) or `normal`. |
+| `DATAFORSEO_QUEUE_POLL_INTERVAL_SECONDS`, `DATAFORSEO_QUEUE_MAX_AGE_SECONDS` | Poll interval and timeout in seconds. For `high`, use 5-60 and 60-1800 (defaults 15 and 900). For `normal`, use 30-300 and 900-7200 (defaults 60 and 3600). |
+| `DATAFORSEO_QUEUED_TASK_GET_FALLBACK_SECONDS` | Seconds before a missing queued result is fetched directly, `1` to `7200`. Default `180`. |
+| `PROVIDER_RECOVERY` | `off` (default), `observe`, or `on`: keep provider responses and restore results after failed runs. |
+| `PROVIDER_RECOVERY_DIGEST` | `on` (default) adds recovery incidents to weekly reports when recovery is `on`. |
+| `SCHEDULED_MAINTENANCE_ENABLED` | `1` runs cleanup, retention, stale-check, and weekly report schedules on the worker. |
+| `AUDIT_PURGE_CRON`, `RANK_CHECK_RAW_PURGE_CRON`, `QUEUED_RANK_CHECK_RETENTION_CRON`, `SESSION_PURGE_CRON`, `WEEKLY_DIGEST_CRON` | Cron overrides for maintenance schedules. |
+| `RANK_CHECK_RAW_RETENTION_DAYS` | Days to keep raw provider responses, `1` to `3650` or `unlimited` (default). Rank history is never deleted. |
+| `RANK_CHECK_RAW_PROGRESS_FENCE_RETENTION_DAYS` | Days to keep cleanup progress markers, `2` to `3650`. Default `7`. Keep it longer than Temporal history retention. |
+| `ALERT_DELIVERY_SWEEP_ENABLED` | `0` turns off the sweep that retries pending alert deliveries. On by default. |
+| `ALERT_DELIVERY_WINDOW_HOURS`, `ALERT_DELIVERY_MIN_ATTEMPTS`, `ALERT_DELIVERY_FAILURE_RATE_THRESHOLD` | Alert delivery health check. Defaults `24`, `10`, `0.25`. |
+| `ALERT_FIRE_SPIKE_MIN`, `ALERT_FIRE_SPIKE_MULTIPLIER` | Alert spike detection. Defaults `20` and `3`. |
+| `ALERT_DIGEST_FLUSH_ENABLED`, `ALERT_DIGEST_FLUSH_INTERVAL` | Alert digest delivery and its interval. On by default. |
+| `AI_SEARCH_ALERT_RULES_ENABLED` | App only, off by default. Set `true` to allow AI Search alert rules once app and worker run the same release. Before rolling back to a worker without support for these rules, turn this off and disable existing AI Search rules. |
+| `SITEMAP_SYNC_ENABLED`, `SITEMAP_SYNC_CRON` | Worker sitemap sync. See [Sitemap monitoring](/guides/sitemap-monitoring). |
+| `PRESENCE_SYNC_ENABLED`, `PRESENCE_SYNC_CRON` | Worker presence sync. |
+| `TRAFFIC_SYNC_ENABLED`, `TRAFFIC_SYNC_CRON` | Daily traffic import on the worker. See [Google OAuth](/self-hosting/google-oauth). |
+| `TRAFFIC_SNAPSHOT_RETENTION_DAYS` | Days to keep traffic snapshots. Default `180`. |
+
+### Search Console sync
+
+| Variable | Purpose |
+| - | - |
+| `SEARCH_SYNC_IMPORT_MONTHS` | History to import: `16` (default), `12`, `6`, or `3`. |
+| `SEARCH_SYNC_PACE` | `normal` (default) or `gentle` (half speed). Project settings override it. |
+| `SEARCH_INSIGHTS_OVERLAP_WORK_MEM_MB` | Query sort memory in MiB, `4` to `32`. Default `16`. |
+| `SEARCH_INSIGHTS_TIMING_RECORD_RATE` | Share of page loads that log timings, `0` to `1`. Default `0.05`. |
 
 ### Limits and networking
 
 | Variable | Purpose |
 | - | - |
-| `BISIBILITY_API_KEY_RATE_LIMIT_PER_MINUTE` | Per-key API limit. Defaults to `600`. |
-| `BISIBILITY_PAT_RATE_LIMIT_PER_MINUTE` | Per-personal-token API limit. Defaults to `120`. |
-| `BISIBILITY_API_ANON_RATE_LIMIT_PER_MINUTE` | Anonymous discovery limit. Defaults to `60`. |
-| `BISIBILITY_MAX_KEYWORDS_PER_PROJECT` | Optional per-project keyword cap. Unset or `0` means unlimited. |
-| `BISIBILITY_MAX_PROJECTS_PER_USER` | Optional cap on projects one user may own through the app or API. Unset or `0` means unlimited. |
-| `DSH_PLUGIN_MIN_VERSION` | Optional minimum version, as `X.Y.Z`, of the Bisibility plugin for DeepSeek Harness that the MCP endpoint accepts. Unset means no floor. An older plugin receives HTTP `426` with the minimum version and the plugin market link. Plugin `0.1.0` sends no version, so while a floor is set an OAuth client registered as `DeepSeek Harness` without a version counts as `0.1.0`. A value that is not `X.Y.Z` turns the floor off and logs a warning. |
-| `BISIBILITY_CLIENT_IP_HEADER` | Header your proxy sets with the real client address. Unset means no header is trusted and the anonymous API limit uses one shared bucket. See [Trusted client IP](/self-hosting/security#trusted-client-ip). |
-| `BISIBILITY_CLIENT_IP_XFF_DEPTH` | Only for `x-forwarded-for`: how many trailing entries your own proxies append. Defaults to `1`. |
-| `BISIBILITY_PROVIDER_RATE_LIMIT_*` | Advanced outbound request throttling. See [Provider rate limits](#provider-rate-limits). |
-| `WEBHOOK_ALLOW_PRIVATE_NETWORK` | Security-sensitive webhook SSRF override. Set to `1` only when a self-hosted instance must deliver webhooks to trusted private, LAN, or loopback services. See [Webhook SSRF and private-network delivery](/self-hosting/security#webhook-ssrf-and-private-network-delivery). |
-| `REDIS_TLS_CA_B64` | Base64-encoded PEM CA for TLS Redis endpoints using a private CA. |
-| `APP_HOST_PORT` | Host port for the app container in Compose. Defaults to `3000`. Set to map the app to a different host port. |
+| `BISIBILITY_API_KEY_RATE_LIMIT_PER_MINUTE` | Requests per minute per project API key. Default `600`. |
+| `BISIBILITY_PAT_RATE_LIMIT_PER_MINUTE` | Requests per minute per personal access token. Default `120`. |
+| `BISIBILITY_API_ANON_RATE_LIMIT_PER_MINUTE` | Anonymous requests per minute. Default `60`. |
+| `BISIBILITY_MAX_KEYWORDS_PER_PROJECT` | Keyword cap per project. Unset or `0` means no cap. In Compose, pass it to `app` in an override. |
+| `BISIBILITY_MAX_PROJECTS_PER_USER` | Project cap per user. Unset or `0` means no cap. In Compose, pass it to `app` in an override. |
+| `BISIBILITY_CLIENT_IP_HEADER` | Header your proxy sets with the real client IP. See [Trusted client IP](/self-hosting/security#trusted-client-ip). |
+| `BISIBILITY_CLIENT_IP_XFF_DEPTH` | For `x-forwarded-for` only: entries your own proxies add. Default `1`. |
+| `WEBHOOK_ALLOW_PRIVATE_NETWORK` | `1` allows webhooks to private and loopback addresses. See [Webhook SSRF and private-network delivery](/self-hosting/security#webhook-ssrf-and-private-network-delivery). |
+| `REDIS_TLS_CA_B64` | Base64 PEM certificate authority for a TLS Redis endpoint. |
+| `APP_HOST_PORT` | Host port for the app in Compose. Default `3000`. |
+| `DSH_PLUGIN_MIN_VERSION` | Oldest DeepSeek Harness plugin version, as `X.Y.Z`, that the MCP server accepts. |
+| `BISIBILITY_PROVIDER_RATE_LIMIT_*` | Outbound provider request limits. See [Provider rate limits](#provider-rate-limits). |
 
 ### Provider rate limits
 
-These settings throttle outbound provider requests. They do not change the
-provider's own quotas, project budgets, or spending approvals. Use a shared
-Redis/Valkey limiter backend when the app and worker run in separate processes.
+These limits slow outbound requests from the app and worker. They do not change
+provider quotas or project budgets. Each value is the request budget for its
+window. Invalid values use the default.
 
-| Request-budget variable | Default | Window variable | Default seconds |
+| Request budget | Default | Window | Default seconds |
 | - | - | - | - |
 | `BISIBILITY_PROVIDER_RATE_LIMIT_DATAFORSEO_PER_MINUTE` | `1800` | `BISIBILITY_PROVIDER_RATE_LIMIT_DATAFORSEO_WINDOW_SECONDS` | `60` |
 | `BISIBILITY_PROVIDER_RATE_LIMIT_GSC_PER_MINUTE` | `600` | `BISIBILITY_PROVIDER_RATE_LIMIT_GSC_WINDOW_SECONDS` | `60` |
@@ -187,97 +226,71 @@ Redis/Valkey limiter backend when the app and worker run in separate processes.
 | `BISIBILITY_PROVIDER_RATE_LIMIT_SERPAPI_PER_MINUTE` | `60` | `BISIBILITY_PROVIDER_RATE_LIMIT_SERPAPI_WINDOW_SECONDS` | `60` |
 | `BISIBILITY_PROVIDER_RATE_LIMIT_PLAUSIBLE_PER_MINUTE` | `10` | `BISIBILITY_PROVIDER_RATE_LIMIT_PLAUSIBLE_WINDOW_SECONDS` | `60` |
 
-Use positive integers. Missing, zero, negative, or invalid values fall back to
-the defaults. Despite the historical `_PER_MINUTE` name, the value is the request
-budget for the configured window: increasing the window does not multiply it.
+`BISIBILITY_PROVIDER_RATE_LIMIT_DISABLED=1` turns these limits off for local
+testing only.
 
-`BISIBILITY_PROVIDER_RATE_LIMIT_DISABLED=1` bypasses this application throttle for
-local testing. Leave it unset in production; bypassing it does not remove remote
-provider limits or financial checks.
+### Operator observability
 
-### Observability and integrations
+Send instance events to a Slack channel you own. See
+[Operations](/self-hosting/operations).
 
 | Variable | Purpose |
 | - | - |
-| `NEXT_PUBLIC_DOMAIN_ICONS` | Optional domain-icon opt-out. Domain favicons are on by default; set this to `off` to suppress third-party domain icon requests on request-rendered login and app pages, including project and competitor tiles. Recreate the app container after changing it; published self-host images require no rebuild. Custom prerendered pages retain their build-time setting until rebuilt. |
-| `NEXT_PUBLIC_LOGODEV_TOKEN` | Optional logo.dev token for provider and marketing brand logos only. Project and competitor tiles do not use it. |
-| `NEXT_PUBLIC_PLAUSIBLE_URL`, `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` | Optional privacy-first site analytics. Set both values to load the tracker; the Stats API token is server-side only. |
-| `SENTRY_DSN`, `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_ENVIRONMENT`, `NEXT_PUBLIC_SENTRY_ENVIRONMENT`, `SENTRY_RELEASE`, `NEXT_PUBLIC_SENTRY_RELEASE`, `SENTRY_TRACES_SAMPLE_RATE`, `NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE`, `SENTRY_AUTH_TOKEN`, `SENTRY_ORG` | Optional Sentry error monitoring. The auth token and org are build-time only and enable source map uploads to the configured project slug (`bisibility` by default; change `next.config.ts` if you use a different slug). |
-| `GITHUB_API_TOKEN` | Optional server-side token for authenticated GitHub repository metadata requests. The repository link remains visible when this is unset or GitHub is unavailable. |
-| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | GitHub social sign-in. |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google social sign-in and Google Search Console / GA4 connections. See [Google OAuth and traffic sync](/self-hosting/google-oauth). |
-| `ANALYTICS_READ_TIMEOUT_MS` | Live search-performance read deadline. Optional integer from `1000` through `120000` milliseconds. Defaults to `25000`; invalid values use the default. |
-| `SLACK_CLIENT_ID`, `SLACK_CLIENT_SECRET` | Slack alert delivery (API-only preview; workspace installation and channel management are not yet exposed in the dashboard). |
-| `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`, `SERPAPI_API_KEY` | Optional environment fallbacks for SERP provider credentials normally connected in the app. See [Integrations](/integrations). |
-| `PROVIDER_AVAILABILITY_TTL_SECONDS` | Cache TTL (seconds) for provider availability and balance checks. Defaults to `900` (15m). |
-| `KEYWORD_RESEARCH_CACHE_TTL_SECONDS` | Redis TTL (seconds) for cached keyword-research results. Defaults to `43200` (12h). |
-| `RANKED_KEYWORDS_CACHE_TTL_SECONDS` | Redis TTL (seconds) for cached ranked-keyword results. Defaults to `43200` (12h). |
-| `BACKLINKS_CACHE_TTL_SECONDS` | Redis TTL (seconds) for cached backlink results. Defaults to `86400` (24h). |
-| `DOMAIN_OVERVIEW_CACHE_TTL_SECONDS` | Cache TTL (seconds) for domain-overview results in Redis and stored snapshots. Defaults to `43200` (12h). With `READ_ONLY_DEMO=1`, results remain valid for 30 days from retrieval, including existing snapshots, regardless of this setting. |
-| `AUDIT_RETENTION_DAYS`, `AUDIT_IP_HMAC_SECRET`, `APP_VERSION` | Audit retention, optional source-IP HMAC hashing, and an audit version label. |
-| `DATA_REGION` | Optional data-residency label shown in auth and onboarding surfaces. |
+| `OPS_SLACK_WEBHOOK_URL` | Slack incoming webhook for instance events. |
+| `OPS_SLACK_INCLUDE_NAMES` | `1` includes keyword and project names. Default `0`. |
+| `OPS_EVENTS_ENABLED` | `0` turns events off. On when the webhook is set. |
+| `OPS_NOTIFY_MODE` | `failures` (default) or `all`. |
+| `OPS_HEARTBEAT_CRON` | Daily digest schedule. Default `0 8 * * *`. |
+| `OPS_HEARTBEAT_TZ` | Time zone for the daily digest. Default `Etc/UTC`. |
+| `OPS_THROTTLE_MINUTES` | Minutes to suppress duplicate events. Default `60`. |
 
-Sentry errors include `app.version` (the packaged application version), `app.revision`
-(the source commit when known), and `app.runtime` (`browser`, `server`, `edge`, or
-`worker`). Browser, server, and edge identity is fixed when the application is built,
-so an older open tab reports its own version. Set the Sentry release before building
-to keep error reports aligned with uploaded source maps. Standalone workers use their
-own packaged version and deployment revision; a reused Sentry client retains its release.
-For a custom Docker release, pass `--build-arg SENTRY_RELEASE=<release>` when building.
-The web bundle and native worker inherit that release from the image. Set
-`--build-arg APP_REVISION=<commit>` to identify the source. Changing only a running
-container's release cannot relabel the web bundle; retain the image defaults for
-the worker to keep both on the same release.
+### Instance migration
+
+Limits for moving projects between instances. See [Migrate an instance](/guides/migration).
+
+| Variable | Purpose |
+| - | - |
+| `BISIBILITY_CLOUD_URL` | Destination instance URL. |
+| `BISIBILITY_MIGRATION_TOKEN_TTL_MINUTES` | Migration token lifetime, `5` to `1440`. Default `60`. |
+| `BISIBILITY_MIGRATION_HOLD_TTL_HOURS` | Hours before a migration hold releases itself. Default `24`. |
+| `BISIBILITY_MIGRATION_IMPORT_MAX_BODY_BYTES` | Largest import upload. Default 8 MiB. |
+| `BISIBILITY_MIGRATION_EXPORT_MAX_KEYWORDS` | Keywords per downloadable package. Default `500`. |
+| `BISIBILITY_MIGRATION_MAX_KEYWORDS` | Keywords per direct transfer. Default `50000`. |
+| `BISIBILITY_MIGRATION_TARGET_ALLOWLIST` | Comma-separated allowed target hosts, `*.suffix` allowed. Empty allows any public host. |
 
 ### Usage accounting
 
 | Variable | Purpose |
 | - | - |
-| `METERING_NAMESPACE` | Accounting partition shared by the migration runner, app and worker, which must also use the same database and schema. Defaults to `default`; keep it stable after recording usage. |
+| `METERING_NAMESPACE` | Usage accounting partition. Default `default`. Compose passes it only to `worker`. For a custom value, pass the same value to `db-migrations` and `app` in an override. Never change it after usage is recorded. |
 
-Meter admits every paid call against project and connection budgets. Apply the schema
-and historical usage import before starting the upgraded app or worker. History with
-an unknown cost blocks new paid calls until reconciliation proves that cost.
-The `maintenance-metering-reservations` schedule expires unsent reservations when
-scheduled maintenance is enabled. Dispatched calls retain their original accounting
-identity and are never automatically retried or treated as free.
+bisibility ignores `RANK_CHECK_MONTHLY_COST_CAP_CENTS`. If you relied on it,
+set provider limits in **Usage > Edit budgets** before resuming paid requests.
 
-### Operator observability
+Unknown costs from earlier usage can block paid requests until you resolve
+them. See [Historical accounting](/self-hosting/upgrades#historical-accounting).
 
-| Variable | Purpose |
-| - | - |
-| `OPS_SLACK_WEBHOOK_URL` | Instance-level Slack incoming webhook. Separate from tenant Slack OAuth alerts. |
-| `OPS_SLACK_INCLUDE_NAMES` | Set to `1` to include keyword and project names in ops payloads. Defaults to `0` (identifiers and counts only). |
-| `OPS_EVENTS_ENABLED` | Defaults to enabled when `OPS_SLACK_WEBHOOK_URL` is set. Set to `0` to disable explicitly. |
-| `OPS_NOTIFY_MODE` | `failures` (default) posts failures, warnings, startup, and the daily digest; `all` adds successes. |
-| `OPS_HEARTBEAT_CRON` | Daily heartbeat cron expression. Defaults to `0 8 * * *`. |
-| `OPS_HEARTBEAT_TZ` | IANA timezone for the heartbeat schedule. Defaults to `Etc/UTC`. |
-| `OPS_THROTTLE_MINUTES` | Duplicate event suppression window in minutes. Defaults to `60`. |
+### Activity milestones
 
-### Instance migration
+**Account > Activity** shows personal visit and practice streaks with seven-day
+badges. This feature is off by default on self-hosted instances.
 
 | Variable | Purpose |
 | - | - |
-| `BISIBILITY_CLOUD_URL` | Destination instance URL used by migration handoff and transfer actions. |
-| `BISIBILITY_MIGRATION_TOKEN_TTL_MINUTES` | Migration token lifetime in minutes. Defaults to `60`; clamped to `5`-`1440`. |
-| `BISIBILITY_MIGRATION_HOLD_TTL_HOURS` | Migration hold auto-release TTL in hours. Defaults to `24`. |
-| `BISIBILITY_MIGRATION_IMPORT_MAX_BODY_BYTES` | Maximum inbound migration import payload size in bytes. Defaults to 8 MiB. |
-| `BISIBILITY_MIGRATION_EXPORT_MAX_KEYWORDS` | Maximum keywords in a downloadable migration package. Defaults to `500`. |
-| `BISIBILITY_MIGRATION_MAX_KEYWORDS` | Maximum keywords allowed for chunked direct migration push. Defaults to `50000`. |
-| `BISIBILITY_MIGRATION_TARGET_ALLOWLIST` | Comma-separated hostnames allowed as migration targets. Supports `*.suffix` wildcards. Empty allows any public host. |
+| `ACHIEVEMENTS_ENABLED` | `true` turns on streaks and badges. Same value on app and worker. |
+| `ACHIEVEMENTS_EMAIL_ENABLED` | `true` sends milestone email the next morning. Needs an email provider and a correct `SITE_URL`. |
 
 ## Instance settings
 
-The `instance_settings` database table holds small instance-wide limits that the
-app and worker share. Missing or invalid values use these code defaults:
+A few instance-wide limits live in the database instead of the environment:
 
 | Key | Default | Purpose |
 | - | -: | - |
-| `google_signup_cap` | `100` | Maximum number of accounts created through Google sign-in. |
-| `email_daily_send_cap` | `100` | UTC-day email send limit used by sign-in capacity. |
-| `email_monthly_send_cap` | `3000` | UTC-month email send limit used by sign-in capacity. |
+| `google_signup_cap` | `100` | Maximum number of accounts that Google sign-in may create. |
+| `email_daily_send_cap` | `100` | Emails per UTC day for sign-in. |
+| `email_monthly_send_cap` | `3000` | Emails per UTC month for sign-in. |
 
-Set a value from an operator environment with `DATABASE_URL` configured:
+Change one from a shell where `DATABASE_URL` is set:
 
 ```bash
 node --experimental-transform-types scripts/admin/set-instance-setting.ts \
@@ -285,63 +298,5 @@ node --experimental-transform-types scripts/admin/set-instance-setting.ts \
   --value 250
 ```
 
-The command validates the key and value and prints the previous and current
-values for the operator record. App reads refresh within about 60 seconds.
-
-> **Upgrade note:** The former `RANK_CHECK_MONTHLY_COST_CAP_CENTS` variable has
-> been removed. The monthly provider budget is now a per-project setting, and
-> the old variable is ignored after upgrade. Re-set your budget in
-> **Settings > Provider usage** after upgrading. See
-> [Budget cap](/integrations#budget-cap).
->
-> **Upgrade note:** After upgrading, move any `BISIBILITY_GSC_INSPECTION_DAILY_BUDGET` value to each project's **Settings > URL inspection** panel, up to its 2,000 fixed limit per Pacific day.
-
-## Search data sync
-
-| Variable | Purpose |
-| - | - |
-| `SEARCH_INSIGHTS_OVERLAP_WORK_MEM_MB` | Per-query overlap sort memory in MiB. Defaults to `16`; valid values are integers from `4` through `32`. |
-| `SEARCH_INSIGHTS_TIMING_RECORD_RATE` | Fraction from `0` through `1` of Search Insights renders that emit phase timing logs. Defaults to `0.05`. |
-| `SEARCH_SYNC_IMPORT_MONTHS` | Default historical import depth. Valid values are `16`, `12`, `6`, and `3`; invalid values fall back to `16`. |
-| `SEARCH_SYNC_PACE` | Default import pace. Use `normal` or `gentle`; gentle uses half the request throughput. Invalid values fall back to `normal`. Project settings override this default. |
-
-## Activity milestones
-
-| Variable | Default | Purpose |
-| --- | --- | --- |
-| `ACHIEVEMENTS_ENABLED` | Off in self-hosting | Set `true` to offer personal activity streaks and seven-day badges. |
-| `ACHIEVEMENTS_EMAIL_ENABLED` | Off in self-hosting | Set `true` to allow milestone emails through the configured mail transport. Set `SITE_URL` to this installation's public application origin. |
-
-Account > Activity shows separate visit and practice streaks. A signed-in visible
-app visit counts for presence. Successful explicit supported research, audit,
-report, keyword and personal API or MCP operations count for practice, including
-cached and empty results. Health checks, estimates, denied or failed operations,
-schedules, internal polling and shared project API keys do not count. Seven
-consecutive calendar days earn a permanent badge.
-
-Each person can stop tracking, hide the header counter and disable milestone
-email. Changing their calendar time zone starts a new current streak after
-confirmation, while preserving their longest streaks and earned badges. Facts,
-preferences, awards and delivery records are deleted with the account.
-
-Badges are private until the owner creates an opaque public link. Public pages
-and images contain the badge and award date without names, emails, project
-identities or SEO data. Revoke the link to stop live public access; previously
-downloaded or social-platform-cached copies cannot be recalled. A private PNG
-download does not publish the badge. No leaderboard is created.
-
-The existing worker sends one combined milestone email the next morning, at
-09:00 in the saved calendar zone. Both feature and email switches must be enabled
-when the award is processed. Delivery requires a verified active recipient,
-the personal email preference, no global marketing opt-out and a configured mail transport.
-The bulk daily mail limit applies. `SITE_URL` must identify this installation's
-application origin; mail never falls back to another installation. Messages
-delayed more than 72 hours past the original due time are skipped. Uncertain
-sends remain `unknown` and are not retried automatically. The unsubscribe link
-disables milestone mail only.
-
-Apply the additive migration before deploying the matching app and worker, using
-the same feature flags in both. No additional scheduler is needed and this
-feature never buys provider requests. Disabling it stops capture and delivery
-while retaining earned history. Demo instances never capture activity or send
-milestone mail.
+The command prints the old and new values. The app picks up the change within
+about a minute.

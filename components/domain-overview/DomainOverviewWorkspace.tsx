@@ -3,6 +3,7 @@ import { ActionPaymentModal } from "@/components/action-payment/ActionPaymentMod
 import { useActionPaymentReview } from "@/components/action-payment/useActionPaymentReview";
 import { useSessionSpend } from "@/components/cost-estimate/SessionSpendProvider";
 import { StoredDomainOverviewView } from "@/components/demo-research/StoredDomainOverviewView";
+import { CompetitorQuickPickStrip } from "@/components/research/CompetitorQuickPickStrip";
 import {
   StoredReportHistory,
   type StoredReportSelection,
@@ -20,13 +21,17 @@ import { DomainOverviewResultsLoading } from "./DomainOverviewLoadingSkeletons";
 import { DomainOverviewRecentTargets } from "./DomainOverviewRecentTargets";
 import { DomainOverviewResults } from "./DomainOverviewResults";
 import { DomainOverviewStatePanel } from "./DomainOverviewStatePanel";
+import { buildDomainOverviewResultActionProps } from "./domain-overview-refresh-price";
 import {
   type DomainOverviewWorkspaceProps,
-  detectedDomainScope,
+  domainOverviewBlockedState,
+  domainOverviewScopeForTarget,
+  effectiveDomainOverviewTarget,
   failureCharge,
   failureResetAt,
-  failureState,
+  filterDomainRecentTargets,
   reportFrom,
+  resolveDomainQuickPick,
   supportedResearchScope,
   workspaceEstimateInput,
 } from "./domain-overview-workspace-model";
@@ -37,6 +42,7 @@ import { useDomainOverviewRun } from "./useDomainOverviewRun";
 import { useDomainOverviewTablePages } from "./useDomainOverviewTablePages";
 
 export function DomainOverviewWorkspace({
+  addCompetitorAction,
   analyzeAction,
   context,
   initialEstimate,
@@ -59,11 +65,11 @@ export function DomainOverviewWorkspace({
   const [target, setTarget] = useState(initialTarget);
   const [storedReport, setStoredReport] = useState<StoredReportSelection | null>(null);
   const [domainScopeOverride, setDomainScopeOverride] = useState<DomainOverviewScope | undefined>(
-    detectedDomainScope(initialTarget) === "root" ? undefined : initialScope,
+    domainOverviewScopeForTarget(initialTarget, initialScope),
   );
   const [paymentOption, setPaymentOption] = useState<ActionPaymentOption>();
   const paymentReview = useActionPaymentReview();
-  const requestInput = (nextTarget: string, nextScope = domainScopeOverride) =>
+  const requestInput = (nextTarget: string, nextScope?: DomainOverviewScope) =>
     workspaceEstimateInput(projectId, nextTarget, activeResearchScope, nextScope, paymentOption);
   const { estimate, scheduleEstimate } = useDomainOverviewEstimate(
     analyzeAction,
@@ -92,79 +98,59 @@ export function DomainOverviewWorkspace({
   });
   const { outcome, setOutcome, submitting, analyze } = run;
   const report = reportFrom(outcome);
-  const {
-    loadMore,
-    loadingTable,
-    tableError,
-    tableFetchedCount,
-    tableHasMore,
-    tableBlocked,
-    tablePayments,
-    tableQuoteInputs,
-  } = useDomainOverviewTablePages({
+  const reviewAction =
+    <R,>(action: (input: unknown) => Promise<R>) =>
+    (input: unknown) =>
+      paymentReview.request(
+        action,
+        input as Record<string, unknown> & { projectId: string },
+        report?.target ?? target,
+      );
+  const tablePages = useDomainOverviewTablePages({
     activeResearchScope,
     addSpend,
     estimate,
-    loadKeywordsPageAction: (input) =>
-      paymentReview.request(
-        loadKeywordsPageAction,
-        input as Record<string, unknown> & { projectId: string },
-        report?.target ?? target,
-      ),
-    loadPagesPageAction: (input) =>
-      paymentReview.request(
-        loadPagesPageAction,
-        input as Record<string, unknown> & { projectId: string },
-        report?.target ?? target,
-      ),
+    loadKeywordsPageAction: reviewAction(loadKeywordsPageAction),
+    loadPagesPageAction: reviewAction(loadPagesPageAction),
     projectId,
     report,
     setOutcome,
   });
-  const {
-    history,
-    historyError,
-    historyLoading,
-    loadHistory,
-    historyBlocked,
-    historyPayment,
-    historyQuoteInput,
-  } = useDomainOverviewHistory({
+  const historyState = useDomainOverviewHistory({
     activeResearchScope,
     addSpend,
     estimate,
-    loadHistoryAction: (input) =>
-      paymentReview.request(
-        loadHistoryAction,
-        input as Record<string, unknown> & { projectId: string },
-        report?.target ?? target,
-      ),
+    loadHistoryAction: reviewAction(loadHistoryAction),
     projectId,
     report,
   });
-  const recentTargets = context.recentTargets.filter(
-    (recent) =>
-      activeResearchScope &&
-      recent.locationCode === activeResearchScope.providerLocationCode &&
-      recent.languageCode === activeResearchScope.languageCode,
-  );
+  const recentTargets = filterDomainRecentTargets(context.recentTargets, activeResearchScope);
 
-  function updateTarget(nextTarget: string) {
-    const nextScope = detectedDomainScope(nextTarget) === "root" ? undefined : domainScopeOverride;
+  function applyTarget(nextTarget: string, options?: { scopeOverride?: DomainOverviewScope }) {
+    const nextScope = options
+      ? options.scopeOverride
+      : domainOverviewScopeForTarget(nextTarget, domainScopeOverride);
     setTarget(nextTarget);
-    run.clearUnresolved();
     if (nextScope !== domainScopeOverride) setDomainScopeOverride(nextScope);
     if (activeResearchScope) scheduleEstimate(nextTarget, nextScope);
   }
+  function handleQuickPickSelect(domain: string) {
+    const pick = resolveDomainQuickPick(target, domainScopeOverride, domain);
+    if (submitting || !pick.changed) return;
+    setStoredReport(null);
+    run.clearReport();
+    applyTarget(domain, { scopeOverride: pick.nextScope });
+  }
 
-  const blockedState =
-    context.providerStatus === "no_provider"
-      ? "no_provider"
-      : context.providerStatus === "needs_reauth"
-        ? "needs_reauth"
-        : !researchScope?.researchAvailable || !activeResearchScope
-          ? "unsupported_location"
-          : failureState(outcome);
+  const blockedState = domainOverviewBlockedState(
+    context.providerStatus,
+    researchScope,
+    activeResearchScope,
+    outcome,
+  );
+
+  const displayedReport =
+    storedReport?.surface === "domain_overview" ? storedReport.report : report;
 
   return (
     <section aria-label={t("aria")} className="grid min-w-0 gap-4">
@@ -179,23 +165,23 @@ export function DomainOverviewWorkspace({
         href={appPath(projectRef, "providers")}
       >
         <DomainOverviewAnalyzeCard
+          compact={Boolean(report || storedReport)}
           catalogScopes={context.catalogScopes}
           estimate={estimate}
+          loadedScope={displayedReport?.scope}
+          loadedTarget={displayedReport?.target}
           onResearchScopeChange={navigation.changeResearchScope}
-          onScopeChange={(next) => {
-            setDomainScopeOverride(next);
-            if (activeResearchScope) scheduleEstimate(target, next);
-          }}
+          onScopeChange={(next) => applyTarget(target, { scopeOverride: next })}
           onSubmit={(next, fresh) => {
             setStoredReport(null);
             void analyze(next, fresh);
           }}
-          disabled={run.unresolved}
+          disabled={run.draftUnresolved}
           onPaymentOptionChange={(option) => {
             setPaymentOption(option);
             scheduleEstimate(target, domainScopeOverride, option.id);
           }}
-          onTargetChange={updateTarget}
+          onTargetChange={(nextTarget) => applyTarget(nextTarget)}
           researchScope={researchScope}
           scopeOverride={domainScopeOverride}
           submitting={submitting}
@@ -203,6 +189,13 @@ export function DomainOverviewWorkspace({
           trackedScopes={context.trackedScopes}
         />
       </ProviderAccessGate>
+      <CompetitorQuickPickStrip
+        activeTarget={effectiveDomainOverviewTarget(target, domainScopeOverride)?.target ?? target}
+        competitorDomains={context.competitorDomains}
+        disabled={submitting}
+        onSelectDomain={handleQuickPickSelect}
+        projectDomain={context.defaultTarget}
+      />
       <ActionPaymentModal review={paymentReview} />
       <StoredReportHistory
         onOpen={setStoredReport}
@@ -224,56 +217,54 @@ export function DomainOverviewWorkspace({
         targets={recentTargets}
       />
       {storedReport?.surface === "domain_overview" ? (
-        <StoredDomainOverviewView archive result={storedReport.report} />
+        <StoredDomainOverviewView
+          archive
+          projectDomain={context.defaultTarget || undefined}
+          projectRef={projectId}
+          result={storedReport.report}
+        />
       ) : submitting && !report ? (
         <DomainOverviewResultsLoading ariaLabel={uiT("loading")} />
       ) : report && activeResearchScope ? (
         <DomainOverviewResults
-          history={history?.data ?? null}
-          historyBlocked={historyBlocked}
-          historyPayment={historyPayment}
-          tableBlocked={tableBlocked}
-          tablePayments={tablePayments}
-          onRefresh={
-            providerReady && !run.unresolved
-              ? () => void analyze(report.target, true, report.scope)
-              : undefined
-          }
-          paymentActions={{
-            analyze: analyzeAction,
-            history: loadHistoryAction,
-            keywords: loadKeywordsPageAction,
-            pages: loadPagesPageAction,
-          }}
+          history={historyState.history?.data ?? null}
+          historyBlocked={historyState.historyBlocked}
+          historyPayment={historyState.historyPayment}
+          tableBlocked={tablePages.tableBlocked}
+          tablePayments={tablePages.tablePayments}
           refreshing={submitting}
           refreshInput={
             activeResearchScope
               ? { ...requestInput(report.target, report.scope), fresh: true }
               : null
           }
-          paymentInputs={{
-            history: historyQuoteInput,
-            keywords: tableQuoteInputs?.keywords ?? null,
-            pages: tableQuoteInputs?.pages ?? null,
-          }}
-          historyError={historyError}
+          {...buildDomainOverviewResultActionProps({
+            analyzeAction,
+            canRun: providerReady && !run.reportUnresolved,
+            historyQuoteInput: historyState.historyQuoteInput,
+            loadHistory: historyState.loadHistory,
+            loadHistoryAction,
+            loadKeywordsPageAction,
+            loadMore: tablePages.loadMore,
+            loadPagesPageAction,
+            onRefresh: () => void analyze(report.target, true, report.scope),
+            tableQuoteInputs: tablePages.tableQuoteInputs,
+          })}
+          historyError={historyState.historyError}
           historyEstimateCents={estimate.historyCostCents}
-          historyLoading={historyLoading}
-          onLoadHistory={providerReady && !run.unresolved ? () => void loadHistory() : undefined}
-          onLoadMoreKeywords={
-            providerReady && !run.unresolved ? () => void loadMore("keywords") : undefined
-          }
-          onLoadMorePages={
-            providerReady && !run.unresolved ? () => void loadMore("pages") : undefined
-          }
+          historyLoading={historyState.historyLoading}
+          addCompetitorAction={addCompetitorAction}
+          canTrackCompetitor={context.canTrackCompetitor}
+          competitorDomains={context.competitorDomains}
+          projectDomain={context.defaultTarget || undefined}
           projectRef={projectRef}
           report={report}
           researchScope={activeResearchScope}
           saveSelectedKeywordsAction={saveSelectedKeywordsAction}
-          tableError={tableError}
-          tableFetchedCount={tableFetchedCount}
-          tableHasMore={tableHasMore}
-          tableLoading={loadingTable}
+          tableError={tablePages.tableError}
+          tableFetchedCount={tablePages.tableFetchedCount}
+          tableHasMore={tablePages.tableHasMore}
+          tableLoading={tablePages.loadingTable}
         />
       ) : blockedState === "no_provider" || blockedState === "needs_reauth" ? (
         <ProviderAccessEmptyState
@@ -286,7 +277,7 @@ export function DomainOverviewWorkspace({
         <DomainOverviewStatePanel
           charged={failureCharge(outcome)}
           onRetry={
-            activeResearchScope && blockedState === "lookup_failed" && !run.unresolved
+            activeResearchScope && blockedState === "lookup_failed" && !run.draftUnresolved
               ? () => void analyze()
               : undefined
           }

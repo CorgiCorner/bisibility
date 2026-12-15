@@ -9,7 +9,10 @@ import type {
   CompetitorDetails,
   UpdateCompetitorDetailsInput,
 } from "@/lib/actions/competitor-set-input";
+import { capacityActionClient } from "@/lib/capacity/action";
 import type { CompetitorSetSettingsModel } from "@/lib/queries/competitor-set-settings";
+import type { ProjectRef } from "@/lib/routing/app-path";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { CompetitorDetailsDialog } from "./CompetitorDetailsDialog";
@@ -18,29 +21,34 @@ import type { ReplaceMarketsAction } from "./OverrideCell";
 import { type RemoveCompetitorAction, RemoveCompetitorDialog } from "./RemoveCompetitorDialog";
 
 type CompetitorSetTableProps = CompetitorSetSettingsModel & {
-  addCompetitor: (input: CompetitorDetails & { projectId: string }) => Promise<unknown>;
+  addCompetitor?: (input: CompetitorDetails & { projectId: string }) => Promise<unknown>;
+  canCreateAlert?: boolean;
   canDelete: boolean;
   canEdit: boolean;
   initiallyEditingCompetitorId?: string;
   projectId: string;
-  removeCompetitor: RemoveCompetitorAction;
-  replaceMarkets: ReplaceMarketsAction;
-  updateCompetitor: (input: UpdateCompetitorDetailsInput) => Promise<unknown>;
+  projectRef?: ProjectRef;
+  removeCompetitor?: RemoveCompetitorAction;
+  replaceMarkets?: ReplaceMarketsAction;
+  updateCompetitor?: (input: UpdateCompetitorDetailsInput) => Promise<unknown>;
 };
 type Competitor = CompetitorSetSettingsModel["competitors"][number];
 
 export function CompetitorSetTable({
   addCompetitor,
+  canCreateAlert = false,
   canDelete,
   canEdit,
   competitors,
   initiallyEditingCompetitorId,
   markets,
   projectId,
+  projectRef,
   removeCompetitor,
   replaceMarkets,
   updateCompetitor,
 }: Readonly<CompetitorSetTableProps>) {
+  const router = useRouter();
   const dateDisplay = useDateDisplay();
   const t = useTranslations("projectCompetitors.ui");
   const [filter, setFilter] = useState("");
@@ -49,20 +57,37 @@ export function CompetitorSetTable({
     () => competitors.find((row) => row.publicId === initiallyEditingCompetitorId) ?? null,
   );
   const [removing, setRemoving] = useState<Competitor | null>(null);
+  const effectiveCanEdit = canEdit && Boolean(updateCompetitor);
+  const effectiveCanDelete = canDelete && Boolean(removeCompetitor);
+  const canAdd = canEdit && Boolean(addCompetitor);
   const columns = useMemo(
     () =>
       competitorSetColumns({
-        canEdit,
-        canDelete,
+        canCreateAlert,
+        canEdit: effectiveCanEdit,
+        canDelete: effectiveCanDelete,
         dateDisplay,
         markets,
+        onNavigate: projectRef ? (href) => router.push(href) : undefined,
         projectId,
+        projectRef,
         replaceMarkets,
         t,
         onEdit: setEditing,
         onRemove: setRemoving,
       }),
-    [canEdit, canDelete, dateDisplay, markets, projectId, replaceMarkets, t],
+    [
+      canCreateAlert,
+      dateDisplay,
+      effectiveCanDelete,
+      effectiveCanEdit,
+      markets,
+      projectId,
+      projectRef,
+      replaceMarkets,
+      router,
+      t,
+    ],
   );
   const rows = useMemo(
     () => competitors.map((competitor) => ({ ...competitor, id: competitor.publicId })),
@@ -85,7 +110,7 @@ export function CompetitorSetTable({
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          {canEdit ? (
+          {canAdd ? (
             <Button onClick={() => setFinderOpen(true)} size="sm" type="button" variant="secondary">
               {t("addCompetitor")}
             </Button>
@@ -125,13 +150,15 @@ export function CompetitorSetTable({
           sorting={null}
         />
       )}
-      {canEdit && finderOpen ? (
+      {canAdd && finderOpen && addCompetitor ? (
         <CompetitorDetailsDialog
           onClose={() => setFinderOpen(false)}
-          onSave={(values) => addCompetitor({ ...values, projectId })}
+          onSave={(values) =>
+            capacityActionClient(addCompetitor as never)({ ...values, projectId })
+          }
         />
       ) : null}
-      {canEdit && editing ? (
+      {effectiveCanEdit && editing && updateCompetitor ? (
         <CompetitorDetailsDialog
           key={editing.publicId}
           competitor={editing}
@@ -141,7 +168,7 @@ export function CompetitorSetTable({
           }
         />
       ) : null}
-      {canDelete && removing ? (
+      {effectiveCanDelete && removing && removeCompetitor ? (
         <RemoveCompetitorDialog
           competitor={removing}
           onClose={() => setRemoving(null)}

@@ -14,7 +14,7 @@ export function appendSummary(summary: unknown): Prisma.JsonObject {
 /** A failed or uncertain paid append stays fenced until the user creates a fresh analysis. */
 export async function claimBacklinksAppend(snapshot: Snapshot) {
   const summary = appendSummary(snapshot.summary);
-  if (summary._appendPending) throw new BacklinksSnapshotExpiredError();
+  if (summary._appendPending || summary._rdPending) throw new BacklinksSnapshotExpiredError();
   const token = randomUUID();
   const pending = { ...summary, _appendPending: token };
   const result = await prisma.backlinkSnapshot.updateMany({

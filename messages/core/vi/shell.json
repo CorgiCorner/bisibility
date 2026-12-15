@@ -573,7 +573,13 @@
         "impressions": "Impressions (28d)",
         "ctr": "CTR",
         "avgPosition": "Avg. position",
-        "noData": "No data"
+        "noData": "No data",
+        "partialAudit": "kiểm tra một phần",
+        "checkedOfTotal": "trên {total, number} từ khóa theo dõi ({checked, number} có thứ hạng)",
+        "filtered": "Filtered",
+        "filterImproved": "Filter improved keywords ({count, number})",
+        "filterDeclined": "Filter declined keywords ({count, number})",
+        "partialBadge": "Một phần"
       },
       "frozenPrompt": "Dự án này đã bị đóng băng. <verify>Xác minh quyền sở hữu trang web của bạn</verify> để kích hoạt.",
       "quickCheck": {

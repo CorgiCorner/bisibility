@@ -5,12 +5,17 @@ import { unresolvedPayment } from "@/components/action-payment/unresolved-paymen
 import type { ActionPaymentReceipt } from "@/lib/action-payment/contract";
 import type { LoadMoreBacklinkRowsAction } from "@/lib/actions/backlinks";
 import type { BacklinksRow } from "@/lib/backlinks/types";
-import { CheckIcon as Check } from "@phosphor-icons/react/dist/csr/Check";
+import type { ReferringDomainRow } from "@/lib/providers/types";
+import { cn } from "@/lib/ui/cn";
 import { useTranslations } from "next-intl";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useCallback, useState } from "react";
 import { BacklinksAggregateTable } from "./BacklinksAggregateTable";
 import { BacklinksExportMenu } from "./BacklinksExportMenu";
 import { BacklinksFiltersDrawer } from "./BacklinksFiltersDrawer";
+import {
+  BacklinksReferringDomainsPanel,
+  type BacklinksReferringDomainsPanelProps,
+} from "./BacklinksReferringDomainsPanel";
 import { BacklinksColumnHeaders, BacklinksRows } from "./BacklinksTableRows";
 import { BacklinksTableToolbar } from "./BacklinksTableToolbar";
 import {
@@ -41,26 +46,16 @@ export type BacklinksTableProps = {
   loadMorePrice?: ReactNode;
   now?: Date;
   onLoadMore?: () => Promise<Awaited<ReturnType<LoadMoreBacklinkRowsAction>> | null>;
+  onViewChange?: (view: BacklinksView) => void;
+  referringDomainsProps?: Omit<
+    BacklinksReferringDomainsPanelProps,
+    "fallback" | "target" | "totalDomains"
+  >;
   rows: BacklinksRow[];
   target: string;
   totalDomains: number;
   totalRowsAvailable: number;
 };
-
-function BrokenEmptyState() {
-  const t = useTranslations("projectBacklinks.workspace.table");
-  return (
-    <div className="flex flex-col items-center gap-2.5 px-5 py-12 text-center">
-      <span className="grid h-11 w-11 place-items-center rounded-full bg-green/10 text-green-text">
-        <Check aria-hidden size={20} weight="regular" />
-      </span>
-      <strong className="text-[14.5px]">{t("noBrokenTitle")}</strong>
-      <p className="m-0 max-w-[360px] text-[12.5px] leading-5 text-fg-muted">
-        {t("noBrokenDescription")}
-      </p>
-    </div>
-  );
-}
 
 export function BacklinksTable({
   fetchedRowCount,
@@ -73,6 +68,8 @@ export function BacklinksTable({
   loadMorePrice,
   now,
   onLoadMore,
+  onViewChange,
+  referringDomainsProps,
   rows,
   target,
   totalDomains,
@@ -84,7 +81,9 @@ export function BacklinksTable({
   const [currentTotalAvailable, setCurrentTotalAvailable] = useState(totalRowsAvailable);
   const [view, setView] = useState<BacklinksView>(initialView);
   const [slice, setSlice] = useState<BacklinksSlice>(initialSlice);
-  const [filter, setFilter] = useState<BacklinksFilter>(initialFilter);
+  const [filter, setFilter] = useState<BacklinksFilter>(
+    initialFilter === "broken" ? "all" : initialFilter,
+  );
   const [appliedFilters, setAppliedFilters] = useState<BacklinksFilters>(initialAdvancedFilters);
   const [draftFilters, setDraftFilters] = useState<BacklinksFilters>(initialAdvancedFilters);
   const [filtersOpen, setFiltersOpen] = useState(initialDrawerOpen);
@@ -94,6 +93,19 @@ export function BacklinksTable({
   const [loadMoreError, setLoadMoreError] = useState(false);
   const [moreUnresolved, setMoreUnresolved] = useState(false);
   const [morePayment, setMorePayment] = useState<ActionPaymentReceipt>();
+  const [visibleReferringDomains, setVisibleReferringDomains] = useState<
+    ReferringDomainRow[] | null
+  >(() => referringDomainsProps?.initialData?.rows ?? null);
+  const handleVisibleReferringDomainsChange = useCallback(
+    (nextRows: ReferringDomainRow[] | null) => {
+      setVisibleReferringDomains(nextRows);
+    },
+    [],
+  );
+  const providerReferringDomainsActive =
+    view === "referring_domains" &&
+    Boolean(referringDomainsProps) &&
+    visibleReferringDomains !== null;
   const referenceNow = now ?? new Date();
   const groups = groupBacklinksByDomain(currentRows, referenceNow);
   const filteredGroups = filterBacklinksDomainGroups(groups, appliedFilters, filter, referenceNow);
@@ -111,6 +123,24 @@ export function BacklinksTable({
   const expandedRunMap = new Map(
     Object.entries(expandedRuns).map(([domain, signatures]) => [domain, new Set(signatures)]),
   );
+
+  function handleViewChange(next: BacklinksView) {
+    setView(next);
+    onViewChange?.(next);
+    if (typeof window === "undefined") return;
+    try {
+      const url = new URL(window.location.href);
+      if (next === "backlinks") url.searchParams.delete("view");
+      else url.searchParams.set("view", next);
+      window.history.replaceState(
+        window.history.state,
+        "",
+        `${url.pathname}${url.search}${url.hash}`,
+      );
+    } catch {
+      // Ignore synthetic JSDOM URL failures.
+    }
+  }
 
   function toggleDomain(domain: string) {
     setExpandedDomains((current) =>
@@ -173,16 +203,18 @@ export function BacklinksTable({
           counts={counts}
           filter={filter}
           filterCount={activeBacklinksFilterCount(appliedFilters)}
+          hideRowFilters={providerReferringDomainsActive}
           onFilterChange={setFilter}
           onOpenFilters={openFilters}
           onSliceChange={setSlice}
-          onViewChange={setView}
+          onViewChange={handleViewChange}
           shownLabel={shownLabel}
           slice={slice}
           view={view}
           exportControl={
             <BacklinksExportMenu
               now={referenceNow}
+              referringDomains={visibleReferringDomains ?? referringDomainsProps?.initialData?.rows}
               rows={filteredRows}
               slice={slice}
               target={target}
@@ -196,10 +228,8 @@ export function BacklinksTable({
           id="backlinks-view-panel"
           role="tabpanel"
         >
-          <div className="min-w-[1010px]">
-            {filter === "broken" ? (
-              <BrokenEmptyState />
-            ) : view === "backlinks" ? (
+          <div className={cn(view === "backlinks" ? "min-w-[1010px]" : "min-w-0")}>
+            {view === "backlinks" ? (
               <>
                 <BacklinksColumnHeaders />
                 <BacklinksRows
@@ -212,9 +242,26 @@ export function BacklinksTable({
                   slice={slice}
                 />
               </>
+            ) : view === "referring_domains" && referringDomainsProps ? (
+              <BacklinksReferringDomainsPanel
+                {...referringDomainsProps}
+                fallback={
+                  <BacklinksAggregateTable
+                    fetchedCount={currentFetchedCount}
+                    key={view}
+                    rows={aggregateRows}
+                    totalCount={currentTotalAvailable}
+                    view={view}
+                  />
+                }
+                onVisibleRowsChange={handleVisibleReferringDomainsChange}
+                target={target}
+                totalDomains={totalDomains}
+              />
             ) : (
               <BacklinksAggregateTable
                 fetchedCount={currentFetchedCount}
+                key={view}
                 rows={aggregateRows}
                 totalCount={currentTotalAvailable}
                 view={view}
@@ -222,29 +269,31 @@ export function BacklinksTable({
             )}
           </div>
         </div>
-        <footer className="flex flex-wrap items-center gap-3 border-t border-border px-4 py-2.5">
-          <span className="text-[12.5px] text-fg-muted">
-            {t("fetched", { fetched: currentFetchedCount, total: currentTotalAvailable })}
-          </span>
-          {hasLoadMore ? (
-            <button
-              className="cursor-pointer border-0 bg-transparent p-0 text-[12.5px] font-medium text-accent-text hover:text-accent-text focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-solid disabled:cursor-wait disabled:bg-bg-sunken disabled:text-fg-muted"
-              disabled={loadingMore || moreUnresolved}
-              onClick={() => void loadMore()}
-              type="button"
-            >
-              {loadingMore ? t("loadingMore") : t("loadMore")} {loadMorePrice}
-            </button>
-          ) : null}
-          {morePayment ? <PaymentChargeLine payment={morePayment} /> : null}
-          {loadMoreError ? (
-            <span className="text-[12px] text-red-text" role="status">
-              {t("loadFailed")}
+        {providerReferringDomainsActive ? null : (
+          <footer className="flex flex-wrap items-center gap-3 border-t border-border px-4 py-2.5">
+            <span className="text-[12.5px] text-fg-muted">
+              {t("fetched", { fetched: currentFetchedCount, total: currentTotalAvailable })}
             </span>
-          ) : null}
-          <span className="flex-1" />
-          <span className="text-[12px] text-fg-muted">{t("freeFilters")}</span>
-        </footer>
+            {hasLoadMore ? (
+              <button
+                className="cursor-pointer border-0 bg-transparent p-0 text-[12.5px] font-medium text-accent-text hover:text-accent-text focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-solid disabled:cursor-wait disabled:bg-bg-sunken disabled:text-fg-muted"
+                disabled={loadingMore || moreUnresolved}
+                onClick={() => void loadMore()}
+                type="button"
+              >
+                {loadingMore ? t("loadingMore") : t("loadMore")} {loadMorePrice}
+              </button>
+            ) : null}
+            {morePayment ? <PaymentChargeLine payment={morePayment} /> : null}
+            {loadMoreError ? (
+              <span className="text-[12px] text-red-text" role="status">
+                {t("loadFailed")}
+              </span>
+            ) : null}
+            <span className="flex-1" />
+            <span className="text-[12px] text-fg-muted">{t("freeFilters")}</span>
+          </footer>
+        )}
       </section>
       <BacklinksFiltersDrawer
         draft={draftFilters}

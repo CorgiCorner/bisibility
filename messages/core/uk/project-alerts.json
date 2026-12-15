@@ -126,7 +126,8 @@
         "rule": "Правило",
         "project": "Проєкт",
         "condition": "Умова"
-      }
+      },
+      "anyTrackedCompetitor": "Будь-який відстежуваний конкурент"
     },
     "delivery": {
       "deadLetter": "Помилка / черга недоставлених",
@@ -175,7 +176,8 @@
       "statusLearning": "Збір даних",
       "statusSetup": "Потребує налаштування",
       "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · падіння показника «Кліки» · {percent, number}%} rise {AI Search · зростання показника «Кліки» · {percent, number}%} other {Зміна показника AI Search · {percent, number}%}}} impressions {{direction, select, drop {AI Search · падіння показника «Покази» · {percent, number}%} rise {AI Search · зростання показника «Покази» · {percent, number}%} other {Зміна показника AI Search · {percent, number}%}}} ctr {{direction, select, drop {AI Search · падіння показника «CTR» · {percent, number}%} rise {AI Search · зростання показника «CTR» · {percent, number}%} other {Зміна показника AI Search · {percent, number}%}}} other {Зміна показника AI Search · {percent, number}%}}",
-      "aiSearchPeriod": "{days, number} днів"
+      "aiSearchPeriod": "{days, number} днів",
+      "anyTrackedCompetitor": "Будь-який відстежуваний конкурент"
     },
     "drawer": {
       "savePaused": "Зберегти призупиненим",
@@ -296,7 +298,13 @@
         "target": "Виберіть принаймні одну ціль.",
         "thresholdPosition": "Виберіть порогову позицію.",
         "topN": "Виберіть межу Топ N."
-      }
+      },
+      "anyTrackedCompetitor": "Будь-який відстежуваний конкурент",
+      "chooseCompetitor": "Оберіть конкурента",
+      "customCompetitorDomain": "Інший домен...",
+      "customCompetitorLabel": "Інший домен конкурента",
+      "useAnyTrackedCompetitor": "Або відстежувати будь-якого доданого конкурента",
+      "customCompetitorPlaceholder": "competitor.com"
     },
     "webhook": {
       "description": "Події: alert.fired, alert.digest і alert.daily_cap_reached. Кожна ввімкнена кінцева точка в цьому проєкті отримує всі алерти каналу вебхуків. Секрет HMAC зберігається в зашифрованому вигляді, доступний лише для запису і не може бути прочитаний.",

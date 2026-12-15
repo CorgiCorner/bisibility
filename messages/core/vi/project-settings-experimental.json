@@ -5,6 +5,7 @@
     "module": {
       "competitors": "Đối thủ cạnh tranh"
     },
-    "saveError": "Không thể lưu mô-đun thử nghiệm."
+    "saveError": "Không thể lưu mô-đun thử nghiệm.",
+    "empty": "Hiện không có mô-đun thử nghiệm nào khả dụng."
   }
 }

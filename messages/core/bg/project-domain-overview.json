@@ -21,7 +21,9 @@
         "wholeDomain": "целият домейн",
         "change": "Променете",
         "scopeHelp": "Обхватът се разпознава от въведеното - при въведен поддомейн се анализира само той.",
-        "previousResult": "Резултатите по-долу все още са за {target}."
+        "previousResult": "Резултатите по-долу все още са за {target}.",
+        "changeTarget": "Промени цел",
+        "collapseForm": "Скрий"
       },
       "demo": {
         "title": "Domain Overview",
@@ -196,7 +198,12 @@
           "rate_limited": "Заявката беше ограничена по честота. Опитайте отново след малко.",
           "provider_error": "Доставчикът не можа да върне тези редове.",
           "unexpected": "Неочаквана грешка попречи на събирането на данни."
-        }
+        },
+        "costDetails": "Подробности за разходите",
+        "pageBacklinks": "Обратни връзки",
+        "openPageBacklinks": "Преглед на обратните връзки за {path}",
+        "pagePages": "Pages",
+        "openPageInPages": "Open {path} in Pages"
       }
     }
   }

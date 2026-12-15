@@ -1,9 +1,9 @@
 import { isPublicIdOfType } from "@/lib/db/public-id";
 import {
+  ALL_POSITION_BUCKET_IDS,
   changeOptions,
   lastCheckOptions,
   measurementResultFilters,
-  positionBuckets,
   scheduleFilters,
   serpFeatures,
 } from "@/lib/keywords/keyword-filter-model";
@@ -20,7 +20,7 @@ import {
   rankTrackerReportScopeSchema,
 } from "./rank-tracker-report-scope";
 
-const positionIds = positionBuckets.map(({ id }) => id) as [
+const positionIds = ALL_POSITION_BUCKET_IDS as unknown as [
   RankTrackerQueryState["filters"]["position"][number],
   ...RankTrackerQueryState["filters"]["position"][number][],
 ];
@@ -50,7 +50,7 @@ export const rankTrackerExportQuerySchema: z.ZodType<RankTrackerQueryState> = z
         intents: z.array(text(80)).max(20),
         lastCheck: z.enum(lastCheckIds),
         measurementResult: z.enum(measurementResultFilters).default("any"),
-        position: z.array(z.enum(positionIds)).max(4),
+        position: z.array(z.enum(positionIds)).max(ALL_POSITION_BUCKET_IDS.length),
         schedule: z.enum(scheduleFilters).default("any"),
         serp: z.array(z.enum(serpIds)).max(6),
         tags: z.array(text(40)).max(20),

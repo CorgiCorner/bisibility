@@ -180,7 +180,7 @@ function SkeletonBlock({
   return (
     <span
       aria-hidden
-      className={`block animate-pulse rounded bg-bg-sunken ${className}`}
+      className={`block motion-safe:animate-pulse rounded-control bg-bg-sunken ${className}`}
       style={{ background }}
     />
   );

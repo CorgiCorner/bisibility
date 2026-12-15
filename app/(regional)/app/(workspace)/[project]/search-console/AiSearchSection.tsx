@@ -4,7 +4,7 @@ import {
   type AddKeywordsMatrixAction,
   SearchInsightsDrawerHost,
 } from "@/components/search-insights/drawers/SearchInsightsDrawerHost";
-import { SearchInsightsBodyLoading } from "@/components/search-insights/SearchInsightsLoadingSkeletons";
+import { SearchConsoleAiSearchLoading } from "@/components/search-insights/SearchConsoleDestinationSkeletons";
 import { SearchInsightsOauthReturn } from "@/components/search-insights/SearchInsightsOauthReturn";
 import { SearchInsightsPropertyPicker } from "@/components/search-insights/SearchInsightsPropertyPicker";
 import { PageContent } from "@/components/shell/PageContent";
@@ -71,7 +71,14 @@ export function AiSearchView({
     >
       <PageContent className="flex flex-col gap-4" variant="analytics">
         {navigation}
-        <Suspense fallback={<SearchInsightsBodyLoading ariaLabel={loadingLabel} />}>
+        <Suspense
+          fallback={
+            <SearchConsoleAiSearchLoading
+              ariaLabel={loadingLabel}
+              surface={aiSearchSurface(first(query.surface))}
+            />
+          }
+        >
           <AiSearchSection
             addKeywordsAction={addKeywordsAction}
             projectId={projectId}

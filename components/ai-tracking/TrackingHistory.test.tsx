@@ -95,4 +95,37 @@ describe("history pagination", () => {
     ).toBeNull();
     expect(screen.getByText("1 of 3 expected samples loaded")).toBeVisible();
   });
+  it("keeps TrackingTrends export status and alerts outside aria-busy while run pagination is pending", async () => {
+    const user = userEvent.setup();
+    let finishRuns!: () => void;
+    const pendingRuns = new Promise<{
+      items: typeof trackingWorkspaceFixture.runs;
+      nextCursor: null;
+    }>((resolve) => {
+      finishRuns = () => resolve({ items: [], nextCursor: null });
+    });
+    const { container } = workspace({
+      ...trackingFixtureActions,
+      runs: vi.fn().mockReturnValue(pendingRuns),
+      compare: vi.fn().mockRejectedValue(new Error("Compare failed")),
+      export: vi.fn().mockResolvedValue({ loaded: 1, complete: true, nextCursor: null }),
+    });
+    await user.click(screen.getByRole("button", { name: "Export JSON" }));
+    const exportStatus = await screen.findByRole("status");
+    expect(exportStatus).toHaveTextContent("Downloaded 1 sample");
+    await user.click(screen.getByRole("button", { name: "Compare" }));
+    await screen.findByRole("alert");
+    await user.click(screen.getByRole("button", { name: "Load more runs" }));
+    expect(container.querySelector('[aria-busy="true"]')).not.toBeNull();
+    const activeStatus = screen.getByRole("status");
+    const activeAlert = screen.getByRole("alert");
+    expect(activeStatus).toHaveTextContent("Downloaded 1 sample");
+    expect(activeStatus.closest('[aria-busy="true"]')).toBeNull();
+    expect(activeAlert).toBeInTheDocument();
+    expect(activeAlert.closest('[aria-busy="true"]')).toBeNull();
+    await act(async () => {
+      finishRuns();
+      await pendingRuns;
+    });
+  });
 });

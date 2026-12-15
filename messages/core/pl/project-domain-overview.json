@@ -21,7 +21,9 @@
         "wholeDomain": "cała domena",
         "change": "Zmień",
         "scopeHelp": "Zakres wynika z tego, co wpiszesz – podanie subdomeny ogranicza analizę tylko do niej.",
-        "previousResult": "Wyniki poniżej nadal dotyczą domeny {target}."
+        "previousResult": "Wyniki poniżej nadal dotyczą domeny {target}.",
+        "changeTarget": "Zmień cel",
+        "collapseForm": "Zwiń"
       },
       "demo": {
         "title": "Domain Overview",
@@ -196,7 +198,12 @@
           "rate_limited": "Osiągnięto limit zapytań. Spróbuj ponownie za chwilę.",
           "provider_error": "Dostawca nie mógł zwrócić tych wierszy.",
           "unexpected": "Nieoczekiwany błąd uniemożliwił pobranie danych."
-        }
+        },
+        "costDetails": "Szczegóły kosztów",
+        "pageBacklinks": "Linki",
+        "openPageBacklinks": "Analizuj linki dla {path}",
+        "pagePages": "Strony",
+        "openPageInPages": "Otwórz {path} w Stronach"
       }
     }
   }

@@ -136,7 +136,15 @@ function context(): ApiContext {
 function mockView(observations: CompetitorMarketData["observations"]) {
   mocks.getCompetitorsApiViewFor.mockResolvedValue({
     managedCompetitors: [
-      { domain: "competitor-1.dev", id: "cmp_1", initials: "C1", label: "Competitor 1" },
+      {
+        aliases: ["Comp 1"],
+        domain: "competitor-1.dev",
+        excludedNames: ["Comp One Legacy"],
+        id: "cmp_1",
+        initials: "C1",
+        label: "Competitor 1",
+        source: "manual",
+      },
     ],
     markets: [buildCompetitorMarket(marketData(observations), emptyCompetitorFilter)],
     suggestions: [{ domain: "rival.dev", initials: "RD", overlap: 2 }],
@@ -318,11 +326,20 @@ describe("competitors API projection", () => {
     expect(market.measured_at).toBe("2026-09-12T08:00:00.000Z");
   });
 
-  it("strips presentation-only keys from data items and suggestions", async () => {
+  it("strips presentation-only keys from data items and suggestions while keeping identity fields", async () => {
     const response = await listProjectCompetitors(context(), "prj_1");
     const body = await response.json();
 
-    expect(body.data).toEqual([{ domain: "competitor-1.dev", id: "cmp_1", label: "Competitor 1" }]);
+    expect(body.data).toEqual([
+      {
+        aliases: ["Comp 1"],
+        domain: "competitor-1.dev",
+        excluded_names: ["Comp One Legacy"],
+        id: "cmp_1",
+        label: "Competitor 1",
+        source: "manual",
+      },
+    ]);
     expect(body.meta.suggestions).toEqual([{ domain: "rival.dev", overlap: 2 }]);
   });
 });

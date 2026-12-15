@@ -30,13 +30,10 @@ import { useRouter } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { AcknowledgeAllButton } from "./AcknowledgeAllButton";
+import type { AlertsPageContentProps } from "./AlertsPageContent.types";
 import { useAlertSnoozes } from "./use-alert-snoozes";
 
-type AlertFilter = "all" | "unread" | "urgent";
-
-import type { AlertsPageContentProps } from "./AlertsPageContent.types";
-
-export type { AlertsPageContentProps } from "./AlertsPageContent.types";
+export type { AlertsPageContentProps };
 
 export function AlertsPageContent({
   actions,
@@ -52,6 +49,7 @@ export function AlertsPageContent({
   gscConnected,
   gscInstallHref,
   hasTrackedKeywords,
+  initialNewRule,
   projectDomain,
   projectId,
   projectRef,
@@ -65,7 +63,7 @@ export function AlertsPageContent({
 }: Readonly<AlertsPageContentProps>) {
   const t = useTranslations("projectAlerts.feed");
   const router = useRouter();
-  const [filter, setFilter] = useState<AlertFilter>("all");
+  const [filter, setFilter] = useState<"all" | "unread" | "urgent">("all");
   const [readIds, setReadIds] = useState<Set<string>>(() => new Set());
   const snoozes = useAlertSnoozes(projectId, snoozedInWindowCount, snoozedAlertIds);
   const format = useFormatter();
@@ -88,7 +86,7 @@ export function AlertsPageContent({
     { id: "all", label: t("all"), count: liveAlerts.length },
     { id: "unread", label: t("unread"), count: unreadCount },
     { id: "urgent", label: t("urgent"), count: urgentCount },
-  ] satisfies { count: number; id: AlertFilter; label: string }[];
+  ] as const;
   const localizedFacetOptions = facetOptions
     ? presentAlertFeedFacetOptions(facetOptions, t)
     : undefined;
@@ -115,10 +113,6 @@ export function AlertsPageContent({
     );
   }
 
-  function loadMore() {
-    setVisibleCount((count) => Math.min(count + 20, filteredAlerts.length));
-  }
-
   return (
     <div className="flex min-w-0 flex-col gap-4.5">
       <div className="flex min-w-0 flex-wrap items-center justify-end gap-3">
@@ -133,6 +127,9 @@ export function AlertsPageContent({
           actions={actions}
           canCreate={canCreate}
           canManage={canManage}
+          initialCompetitorDomain={initialNewRule?.competitorDomain}
+          initialOpen={Boolean(initialNewRule)}
+          initialTemplate={initialNewRule ? "competitor" : undefined}
           projectDomain={resolvedProjectDomain}
           projectId={projectId}
           targets={targets}
@@ -258,7 +255,7 @@ export function AlertsPageContent({
                 ) : null}
                 <Button
                   disabled={!hasMore}
-                  onClick={loadMore}
+                  onClick={() => setVisibleCount((c) => Math.min(c + 20, filteredAlerts.length))}
                   size="sm"
                   startIcon={
                     <ArrowRight weight="regular" aria-hidden className="rotate-90" size={12} />

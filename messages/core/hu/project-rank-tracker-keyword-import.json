@@ -393,7 +393,10 @@
             "bestRetainedShort": "Legjobb megőrzött #{position}",
             "retainedUrlShort": "Utolsó ismert",
             "freshnessUnknownHelp": "Nem tudjuk megerősíteni, mennyire naprakész ez az eredmény."
-          }
+          },
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "runChecks": {
           "top": "Top {depth, number}",
@@ -715,7 +718,10 @@
           "aiOverviewShown": "Mentett AI Overview",
           "aiOverviewShownDescription": "A legutóbbi befejezett ellenőrzés AI Overview-találatot mentett.",
           "volumeMinimumAria": "Minimális havi keresési volumen",
-          "volumeMaximumAria": "Maximális havi keresési volumen"
+          "volumeMaximumAria": "Maximális havi keresési volumen",
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "savedViews": {
           "allKeywords": "Összes kulcsszó",

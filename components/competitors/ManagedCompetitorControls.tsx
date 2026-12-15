@@ -15,6 +15,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { presentCompetitorValidationMessage } from "./competitor-validation-presentation";
+import { RemoveCompetitorDialog } from "./set/RemoveCompetitorDialog";
 
 type ManagedCompetitorControlsProps = {
   canDelete: boolean;
@@ -36,6 +37,7 @@ export function ManagedCompetitorControls({
   const sharedErrors = useSharedErrorMessages();
   const router = useRouter();
   const [isEditing, setIsEditing] = useState(false);
+  const [confirmRemove, setConfirmRemove] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const {
@@ -73,17 +75,8 @@ export function ManagedCompetitorControls({
   }
 
   function onRemove() {
-    if (!confirm(t("removeCompetitorConfirm", { name: competitor.label }))) {
-      return;
-    }
     setMessage(null);
-    startTransition(() => {
-      void removeManagedCompetitor({ competitorId: competitor.id, projectId })
-        .then(() => router.refresh())
-        .catch((error: unknown) =>
-          setMessage(presentSafeActionError(error, sharedErrors, t("updateError"))),
-        );
-    });
+    setConfirmRemove(true);
   }
 
   if (isEditing) {
@@ -154,6 +147,14 @@ export function ManagedCompetitorControls({
       ) : null}
       {message ? (
         <span className="font-sans tabular-nums text-[10px] text-red-text">{message}</span>
+      ) : null}
+      {confirmRemove ? (
+        <RemoveCompetitorDialog
+          competitor={{ domain: competitor.domain, publicId: competitor.id }}
+          onClose={() => setConfirmRemove(false)}
+          projectId={projectId}
+          removeCompetitor={removeManagedCompetitor}
+        />
       ) : null}
     </span>
   );

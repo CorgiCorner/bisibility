@@ -38,7 +38,7 @@ export const usageTableLabels = {
 };
 export type UsageTableLabels = typeof usageTableLabels;
 
-const frame = "rounded-xl border min-w-0 overflow-hidden border-border";
+const frame = "rounded-card border min-w-0 overflow-hidden border-border";
 const head = "h-10 px-4 text-xs font-medium text-fg-muted";
 const cell = "px-4 py-3";
 
@@ -129,7 +129,7 @@ export function UsageTable({
             aria-hidden
             className="px-4 py-3 block border-b border-border last:border-0"
           >
-            <span className="block h-4 w-full max-w-md rounded bg-fg/[0.07] animate-pulse motion-reduce:animate-none" />
+            <span className="block h-4 w-full max-w-md rounded-control bg-bg-sunken motion-safe:animate-pulse" />
           </span>
         ))}
       </div>

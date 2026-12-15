@@ -1,4 +1,5 @@
 import { jsonEntries } from "@/lib/sitemap/snapshot";
+import { addSecondaryPageObservations } from "./observation-sources";
 import { pagePathForProject } from "./page-path";
 import type { ProjectPageSourceKind } from "./types";
 
@@ -19,18 +20,28 @@ export type PageObservation = {
 };
 
 export type ObserveProjectPagesInput = {
+  backlinkTargets?: { firstSeenAt: Date; lastSeenAt: Date; url: string }[];
   citations: { firstSeenAt: Date; lastSeenAt: Date; url: string }[];
   domain: string;
+  domainOverviewSnapshots?: {
+    fetchedAt: Date;
+    relevantPages: unknown;
+    scope?: string;
+    target: string;
+  }[];
   keywords: {
     checkedAt: Date | null;
     createdAt: Date;
     expectedUrl: string | null;
+    rankingUrl?: string | null;
     targetUrl: string | null;
   }[];
   manual: { detail: unknown; firstSeenAt: Date; lastSeenAt: Date; path: string }[];
   now: Date;
   presences: { createdAt: Date; lastListedAt: Date | null; url: string }[];
   searchPages: { firstSeenAt: Date; lastSeenAt: Date; page: string }[];
+  siteAuditPages?: { createdAt: Date; facts: unknown }[];
+  siteAuditReports?: { body: unknown; createdAt: Date }[];
   snapshots: { entries: unknown; fetchedAt: Date; sitemapUrl: string }[];
   truncatedSources?: boolean;
 };
@@ -167,6 +178,9 @@ export function observeProjectPages(input: ObserveProjectPagesInput): ObservePro
     const expected = keyword.expectedUrl
       ? pagePathForProject(input.domain, keyword.expectedUrl)
       : null;
+    const ranking = keyword.rankingUrl
+      ? pagePathForProject(input.domain, keyword.rankingUrl)
+      : null;
     if (target && target === expected) {
       add(target, {
         detail: null,
@@ -176,18 +190,26 @@ export function observeProjectPages(input: ObserveProjectPagesInput): ObservePro
         lastSeenAt: input.now,
         source: "rank_tracker",
       });
-      continue;
+    } else {
+      if (target) {
+        add(target, {
+          detail: null,
+          firstSeenAt: keyword.createdAt,
+          lastSeenAt: input.now,
+          source: "rank_tracker",
+        });
+      }
+      if (expected && keyword.checkedAt) {
+        add(expected, {
+          detail: null,
+          firstSeenAt: keyword.checkedAt,
+          lastSeenAt: keyword.checkedAt,
+          source: "rank_tracker",
+        });
+      }
     }
-    if (target) {
-      add(target, {
-        detail: null,
-        firstSeenAt: keyword.createdAt,
-        lastSeenAt: input.now,
-        source: "rank_tracker",
-      });
-    }
-    if (expected && keyword.checkedAt) {
-      add(expected, {
+    if (ranking && keyword.checkedAt && ranking !== target && ranking !== expected) {
+      add(ranking, {
         detail: null,
         firstSeenAt: keyword.checkedAt,
         lastSeenAt: keyword.checkedAt,
@@ -195,6 +217,41 @@ export function observeProjectPages(input: ObserveProjectPagesInput): ObservePro
       });
     }
   }
+
+  const siteAuditEntries =
+    input.siteAuditPages && input.siteAuditPages.length > 0
+      ? input.siteAuditPages.map((entry) => ({ createdAt: entry.createdAt, page: entry.facts }))
+      : (input.siteAuditReports ?? []).flatMap((report) => {
+          const body = detailObject(report.body);
+          const pages = Array.isArray(body?.pages) ? body.pages : [];
+          return pages.map((page) => ({ createdAt: report.createdAt, page }));
+        });
+  for (const { createdAt, page: rawPage } of siteAuditEntries) {
+    const page = detailObject(rawPage);
+    if (!page) continue;
+    const rawUrl =
+      typeof page.finalUrl === "string" && page.finalUrl.trim()
+        ? page.finalUrl
+        : typeof page.url === "string"
+          ? page.url
+          : "";
+    if (!rawUrl) continue;
+    const path = pagePathForProject(input.domain, rawUrl);
+    if (!path) continue;
+    add(path, {
+      detail: typeof page.status === "number" ? { status: page.status } : null,
+      firstSeenAt: createdAt,
+      lastSeenAt: createdAt,
+      source: "site_audit",
+    });
+  }
+
+  addSecondaryPageObservations({
+    add,
+    backlinkTargets: input.backlinkTargets,
+    domain: input.domain,
+    domainOverviewSnapshots: input.domainOverviewSnapshots,
+  });
 
   for (const citation of input.citations) {
     add(pagePathForProject(input.domain, citation.url), {

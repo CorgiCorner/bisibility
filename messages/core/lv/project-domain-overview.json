@@ -21,7 +21,9 @@
         "wholeDomain": "viss domēns",
         "change": "Mainīt",
         "scopeHelp": "Apjoms tiek noteikts pēc ievadītā: ja ievadāt apakšdomēnu, tiks analizēts tikai šis apakšdomēns.",
-        "previousResult": "Zemāk esošie rezultāti joprojām attiecas uz {target}."
+        "previousResult": "Zemāk esošie rezultāti joprojām attiecas uz {target}.",
+        "changeTarget": "Mainīt mērķi",
+        "collapseForm": "Paslēpt"
       },
       "demo": {
         "title": "Domain Overview",
@@ -196,7 +198,12 @@
           "rate_limited": "Pieprasījums tika ierobežots. Drīz mēģiniet vēlreiz.",
           "provider_error": "Pakalpojumu sniedzējs nevarēja atgriezt šīs rindas.",
           "unexpected": "Negaidīta kļūda neļāva apkopot datus."
-        }
+        },
+        "costDetails": "Izmaksu informācija",
+        "pageBacklinks": "Atpakaļsaites",
+        "openPageBacklinks": "Pārbaudīt {path} atpakaļsaites",
+        "pagePages": "Pages",
+        "openPageInPages": "Open {path} in Pages"
       }
     }
   }

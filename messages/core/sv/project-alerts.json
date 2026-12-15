@@ -126,7 +126,8 @@
         "rule": "Regel",
         "project": "Projekt",
         "condition": "Villkor"
-      }
+      },
+      "anyTrackedCompetitor": "Valfri bevakad konkurrent"
     },
     "delivery": {
       "deadLetter": "Misslyckad / dead letter",
@@ -175,7 +176,8 @@
       "statusLearning": "Inlärning",
       "statusSetup": "Behöver konfigureras",
       "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · Klick minskade · {percent, number}%} rise {AI Search · Klick ökade · {percent, number}%} other {Förändring av AI Search-mått · {percent, number}%}}} impressions {{direction, select, drop {AI Search · Visningar minskade · {percent, number}%} rise {AI Search · Visningar ökade · {percent, number}%} other {Förändring av AI Search-mått · {percent, number}%}}} ctr {{direction, select, drop {AI Search · CTR minskade · {percent, number}%} rise {AI Search · CTR ökade · {percent, number}%} other {Förändring av AI Search-mått · {percent, number}%}}} other {Förändring av AI Search-mått · {percent, number}%}}",
-      "aiSearchPeriod": "{days, number} dagar"
+      "aiSearchPeriod": "{days, number} dagar",
+      "anyTrackedCompetitor": "Valfri bevakad konkurrent"
     },
     "drawer": {
       "savePaused": "Spara pausad",
@@ -296,7 +298,13 @@
         "target": "Välj minst ett mål.",
         "thresholdPosition": "Välj en tröskelplacering.",
         "topN": "Välj topp-N-gränsen."
-      }
+      },
+      "anyTrackedCompetitor": "Valfri bevakad konkurrent",
+      "chooseCompetitor": "Välj en konkurrent",
+      "customCompetitorDomain": "Anpassad domän...",
+      "customCompetitorLabel": "Anpassad konkurrentdomän",
+      "useAnyTrackedCompetitor": "Eller bevaka alla spårade konkurrenter",
+      "customCompetitorPlaceholder": "competitor.com"
     },
     "webhook": {
       "description": "Händelser: alert.fired, alert.digest och alert.daily_cap_reached. Varje aktiverad slutpunkt i det här projektet tar emot alla bevakningar via webhook-kanalen. HMAC-hemligheten lagras krypterad. Den kan anges men inte läsas ut.",

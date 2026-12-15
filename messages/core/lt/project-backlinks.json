@@ -20,7 +20,9 @@
         "subdomainsHelp": "Į profilį įtraukiamos nuorodos į blog.acme-store.com ir kitus subdomenus. Kainos tai nekeičia.",
         "pricing": "Kaip skaičiuojama kaina?",
         "needTarget": "Pirmiausia įveskite domeną - čia bus rodoma kaina",
-        "provider": "Backlinkų šaltinis"
+        "provider": "Backlinkų šaltinis",
+        "changeTarget": "Keisti tikslą",
+        "collapseForm": "Slėpti"
       },
       "demo": {
         "title": "Backlinks",
@@ -74,7 +76,7 @@
         "freeFilters": "Gautų eilučių rikiavimas ir filtravimas yra nemokamas",
         "fetched": "Gauta {fetched, plural, one {#} few {#} many {#} other {#}} iš {total, plural, one {# nuorodos} few {# nuorodų} many {# nuorodos} other {# nuorodų}}",
         "coverage": "Aprėptis",
-        "domainAuthority": "Domeno autoritetas",
+        "domainAuthority": "Domain Rating",
         "spam": "Šlamštas",
         "links": "Nuorodos",
         "firstSeen": "Pirmą kartą pastebėta",
@@ -97,7 +99,8 @@
         "aggregateWithin": "Rodinys „{label}“ gautose eilutėse ({fetched, number} iš {total, number})",
         "anchor": "Inkarinis tekstas",
         "referringDomain": "Nuorodą suteikiantis domenas",
-        "topPage": "Populiariausias puslapis"
+        "topPage": "Populiariausias puslapis",
+        "domainRatingAbbr": "DR"
       },
       "filters": {
         "anyTime": "Bet kada",
@@ -111,7 +114,7 @@
         "title": "Filtrai",
         "linkType": "Nuorodos tipas",
         "metrics": "Rodikliai",
-        "domainAuthority": "Domeno autoritetas",
+        "domainAuthority": "Domain Rating",
         "spamScore": "Šlamšto balas",
         "firstSeen": "Pirmą kartą pastebėta",
         "textMatch": "Teksto atitikmuo",
@@ -151,7 +154,11 @@
         "removeRecent": "Pašalinti {target} iš naujausių adresų",
         "historyUnavailable": "Šio rezultato istorija nepasiekiama. Suvestinė ir nuorodos vis tiek prieinamos.",
         "source": "Šaltinis: {provider}",
-        "unknownSource": "Nežinomas šaltinis"
+        "unknownSource": "Nežinomas šaltinis",
+        "costDetails": "Išlaidų informacija",
+        "hideSummary": "Slėpti suvestinę",
+        "showSummary": "Rodyti suvestinę",
+        "cacheExpiredHint": "Išsaugota talpykla baigė galioti. Peržiūrėkite numatomą kainą viršuje ir paleiskite naują analizę."
       },
       "summary": {
         "per30Days": "/ 30 d.",
@@ -173,12 +180,13 @@
         "totalsAria": "Bendri backlinkų rodikliai",
         "backlinks": "Backlinkai",
         "referringDomains": "Nuorodą suteikiantys domenai",
-        "domainRank": "Domeno reitingas",
+        "domainRank": "Domain Rating",
         "targetSpam": "Tikslinio adreso šlamšto balas",
         "dofollowLinks": "Dofollow nuorodos",
         "referringPages": "Nuorodą suteikiantys puslapiai",
         "brokenBacklinks": "Neveikiantys backlinkai",
-        "brokenPages": "Neveikiantys puslapiai"
+        "brokenPages": "Neveikiantys puslapiai",
+        "lossSummaryMonths": "nuorodos per {months, plural, one {# mėnesį} few {# mėnesius} many {# mėnesio} other {# mėnesių}} – didžiausias praradimas: {loss, number} ({month})"
       },
       "export": {
         "button": "Eksportuoti",
@@ -205,6 +213,27 @@
         "costUnknown": "Bendra kaina nežinoma.",
         "knownSummaryCost": "Žinoma suvestinės kaina: {cost}",
         "previousResult": "Ankstesnis sėkmingas rezultatas. Nepavykusi analizė jo nepakeitė."
+      },
+      "referringDomainsPanel": {
+        "promptDescription": "Showing referring domains grouped from fetched link rows. Load the full referring domains list directly from the index (estimated {count, number} total).",
+        "loadButton": "Load referring domains",
+        "loading": "Loading referring domains...",
+        "loadNext": "Load next 100 domains",
+        "loadingNext": "Loading next 100 domains...",
+        "refresh": "Refresh",
+        "loadFailed": "Referring domains could not be loaded. Try again.",
+        "loadedSummary": "Showing {loaded, number} of {total, number} referring domains",
+        "searchAria": "Filter referring domains",
+        "searchPlaceholder": "Filter domain...",
+        "columns": {
+          "domain": "Referring domain",
+          "rank": "DR",
+          "backlinks": "Backlinks",
+          "dofollow": "Dofollow",
+          "pages": "Ref. pages",
+          "spam": "Spam",
+          "firstSeen": "First seen"
+        }
       }
     }
   }

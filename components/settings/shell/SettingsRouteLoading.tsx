@@ -1,3 +1,6 @@
+"use client";
+
+import { useSettingsLoadingUsageVisible } from "@/components/settings/shell/SettingsLoadingUsageContext";
 import {
   settingsContentColumnClassName,
   settingsShellFrameClassName,
@@ -9,23 +12,24 @@ import {
   settingsSections,
 } from "@/components/settings/shell/settings-sections";
 import { cn } from "@/lib/ui/cn";
-import type { ReactNode } from "react";
+import { useTranslations } from "next-intl";
+import type { ComponentPropsWithoutRef, ReactNode } from "react";
 
-type SettingsLoadingBarProps = {
-  className?: string;
-};
+type SettingsLoadingBarProps = ComponentPropsWithoutRef<"div">;
 
 type SettingsRouteLoadingProps = {
   activeSection: SettingsSectionId;
   children: ReactNode;
   withSearch?: boolean;
+  showUsageSection?: boolean;
 };
 
-export function SettingsLoadingBar({ className }: Readonly<SettingsLoadingBarProps>) {
+export function SettingsLoadingBar({ className, ...props }: Readonly<SettingsLoadingBarProps>) {
   return (
     <div
       className={cn("max-w-full motion-safe:animate-pulse rounded-control bg-bg-sunken", className)}
       data-settings-loading-bar=""
+      {...props}
     />
   );
 }
@@ -42,10 +46,16 @@ function SettingsLoadingMobileMenu({ withSearch }: Readonly<{ withSearch: boolea
 function SettingsLoadingSubnav({
   activeSection,
   withSearch,
-}: Readonly<{ activeSection: SettingsSectionId; withSearch: boolean }>) {
+  showUsageSection,
+}: Readonly<{
+  activeSection: SettingsSectionId;
+  withSearch: boolean;
+  showUsageSection?: boolean;
+}>) {
+  const usageVisible = useSettingsLoadingUsageVisible(showUsageSection);
+
   return (
-    <nav
-      aria-hidden
+    <div
       className="sticky top-6 hidden w-[200px] self-start flex-col gap-0.5 pl-3.5 lg:flex"
       data-settings-loading-active-section={activeSection}
       data-settings-loading-subnav=""
@@ -60,7 +70,11 @@ function SettingsLoadingSubnav({
               </div>
               <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
                 {settingsSections
-                  .filter((section) => group.sections.some((id) => id === section.id))
+                  .filter(
+                    (section) =>
+                      group.sections.some((id) => id === section.id) &&
+                      (usageVisible || section.id !== "usage"),
+                  )
                   .map((section) => {
                     const current = section.id === activeSection;
 
@@ -93,7 +107,7 @@ function SettingsLoadingSubnav({
           ))}
         </div>
       </div>
-    </nav>
+    </div>
   );
 }
 
@@ -101,22 +115,36 @@ export function SettingsRouteLoading({
   activeSection,
   children,
   withSearch = true,
+  showUsageSection,
 }: Readonly<SettingsRouteLoadingProps>) {
+  const t = useTranslations("shared");
   return (
-    <div
-      aria-hidden
-      aria-busy="true"
-      className={settingsShellFrameClassName}
-      data-settings-loading-boundary={activeSection}
-      data-settings-route-loading=""
-    >
-      <div className={settingsShellGridClassName} data-settings-loading-grid="">
-        <SettingsLoadingSubnav activeSection={activeSection} withSearch={withSearch} />
-        <div className={settingsContentColumnClassName}>
-          <SettingsLoadingMobileMenu withSearch={withSearch} />
-          {children}
+    <>
+      <span role="status" className="sr-only">
+        {t("businessLocations.loading")}
+      </span>
+      <div
+        aria-busy="true"
+        className={settingsShellFrameClassName}
+        data-settings-loading-boundary={activeSection}
+        data-settings-route-loading=""
+      >
+        <div
+          aria-hidden="true"
+          className={settingsShellGridClassName}
+          data-settings-loading-grid=""
+        >
+          <SettingsLoadingSubnav
+            activeSection={activeSection}
+            withSearch={withSearch}
+            showUsageSection={showUsageSection}
+          />
+          <div className={settingsContentColumnClassName}>
+            <SettingsLoadingMobileMenu withSearch={withSearch} />
+            {children}
+          </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }

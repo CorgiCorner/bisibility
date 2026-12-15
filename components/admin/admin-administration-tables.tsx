@@ -28,7 +28,7 @@ function rateBasisLabel(rateBasis: ConsumptionRow["rateBasis"], t: ConsumptionTr
   }
 }
 
-function consumptionColumns(
+export function consumptionColumns(
   t: ConsumptionTranslations,
   format: NumberFormatter,
 ): readonly DataTableColumn<ConsumptionRow>[] {

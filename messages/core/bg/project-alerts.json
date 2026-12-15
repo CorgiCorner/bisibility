@@ -126,7 +126,8 @@
         "rule": "Правило",
         "project": "Проект",
         "condition": "Условие"
-      }
+      },
+      "anyTrackedCompetitor": "Всеки проследяван конкурент"
     },
     "delivery": {
       "deadLetter": "Неуспешно / недоставено",
@@ -175,7 +176,8 @@
       "statusLearning": "Обучава се",
       "statusSetup": "Изисква настройка",
       "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · спад на Кликвания · {percent, number}%} rise {AI Search · ръст на Кликвания · {percent, number}%} other {Промяна в показател на AI Search · {percent, number}%}}} impressions {{direction, select, drop {AI Search · спад на Импресии · {percent, number}%} rise {AI Search · ръст на Импресии · {percent, number}%} other {Промяна в показател на AI Search · {percent, number}%}}} ctr {{direction, select, drop {AI Search · спад на CTR · {percent, number}%} rise {AI Search · ръст на CTR · {percent, number}%} other {Промяна в показател на AI Search · {percent, number}%}}} other {Промяна в показател на AI Search · {percent, number}%}}",
-      "aiSearchPeriod": "{days, number} дни"
+      "aiSearchPeriod": "{days, number} дни",
+      "anyTrackedCompetitor": "Всеки проследяван конкурент"
     },
     "drawer": {
       "savePaused": "Запазете на пауза",
@@ -296,7 +298,13 @@
         "target": "Изберете поне една цел.",
         "thresholdPosition": "Изберете прагова позиция.",
         "topN": "Изберете граница Топ N."
-      }
+      },
+      "anyTrackedCompetitor": "Всеки проследяван конкурент",
+      "chooseCompetitor": "Избери конкурент",
+      "customCompetitorDomain": "Друг домейн...",
+      "customCompetitorLabel": "Домейн на друг конкурент",
+      "useAnyTrackedCompetitor": "Или следи всеки проследяван конкурент",
+      "customCompetitorPlaceholder": "competitor.com"
     },
     "webhook": {
       "description": "Събития: alert.fired, alert.digest и alert.daily_cap_reached. Всяка включена крайна точка в този проект получава всеки сигнал по канала за уебхук. Тайният HMAC ключ е шифрован при съхранение, достъпен само за запис и не може да бъде прегледан отново.",

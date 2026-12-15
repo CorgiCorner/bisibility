@@ -26,6 +26,7 @@ async function queryCompetitors(
   requested: CompetitorScope | null | undefined,
   includeAllMarkets: boolean,
   options?: RankTrackerReportOptions,
+  preferredRival?: string | null,
 ) {
   return prisma.$transaction(
     async (tx) => {
@@ -35,12 +36,18 @@ async function queryCompetitors(
         select: { id: true, publicId: true, domain: true },
       });
       const ownDomain = normalizeCompetitorDomain(trackedProjectDomain(project.domain) ?? "") ?? "";
-      const [competitorRows, current] = await Promise.all([
+      const [competitorRows, current, dismissals] = await Promise.all([
         loadCompetitorPolicies(project.id, tx),
         loadCompetitorCurrentData(tx, actor, project, options),
+        tx.competitorSuggestionDismissal.findMany({
+          where: { projectId: project.id },
+          select: { domain: true },
+        }),
       ]);
+      const dismissedDomains = new Set(
+        dismissals.flatMap((row) => normalizeCompetitorDomain(row.domain) ?? []),
+      );
       const managed = competitorRows.map(managedCompetitor);
-      const suggestions = competitorSuggestions([], current.suggestionRows, ownDomain, managed);
       const summaries = summarizeCompetitorMarkets(
         current.candidates.map((row) => ({
           ...row,
@@ -51,7 +58,11 @@ async function queryCompetitors(
       );
       const markets = summaries.map((option) => {
         const members = competitorRows
-          .filter((row) => competitorAppliesToMarket(row, option.locationId))
+          .filter(
+            (row) =>
+              competitorAppliesToMarket(row, option.locationId) &&
+              (!ownDomain || normalizeCompetitorDomain(row.domain) !== ownDomain),
+          )
           .map(managedCompetitor);
         const allColumns = [
           { domain: ownDomain, kind: "You" as const, label: ownDomain },
@@ -83,15 +94,47 @@ async function queryCompetitors(
             a.location.localeCompare(b.location) ||
             a.device.localeCompare(b.device),
         );
-      const selected = resolveCompetitorMarket(optionsWithCounts, requested);
+      const normalizedRival = preferredRival ? normalizeCompetitorDomain(preferredRival) : null;
+      const defaultSelected = resolveCompetitorMarket(optionsWithCounts, requested);
+      const hasRival = (key: string) =>
+        markets
+          .find((value) => value.key === key)
+          ?.allColumns.some((col) => col.kind === "Managed" && col.domain === normalizedRival);
+      const selected =
+        !requested && normalizedRival && defaultSelected && !hasRival(defaultSelected.key)
+          ? (optionsWithCounts.find((option) => hasRival(option.key)) ?? defaultSelected)
+          : defaultSelected;
       const market = markets.find((value) => value.key === selected?.key) ?? null;
+      const selectedKeywordIds = selected
+        ? new Set(
+            current.candidates
+              .filter(
+                (row) =>
+                  row.locationRef.id === selected.locationId && row.device === selected.device,
+              )
+              .map((row) => row.id),
+          )
+        : null;
+      const marketSuggestionRows =
+        selectedKeywordIds && selectedKeywordIds.size > 0
+          ? current.suggestionRows.filter((row) => selectedKeywordIds.has(row.keywordId))
+          : current.suggestionRows;
+      const suggestions = competitorSuggestions(
+        [],
+        marketSuggestionRows,
+        ownDomain,
+        managed,
+        dismissedDomains,
+      );
       return {
         allMarkets: includeAllMarkets ? markets : null,
+        internalProjectId: project.id,
         managedCompetitors: managed,
         market,
         marketOptions: optionsWithCounts.map(
           ({ observations: _observations, ...option }) => option,
         ),
+        ownDomain,
         projectId: project.publicId,
         scope:
           requested ??
@@ -104,9 +147,20 @@ async function queryCompetitors(
     { ...REPORT_READ_TRANSACTION },
   );
 }
-export async function getCompetitorsView(projectId: string, requested?: CompetitorScope | null) {
-  const result = await queryCompetitors(await requireReadableProject(projectId), requested, false);
+export async function getCompetitorsView(
+  projectId: string,
+  requested?: CompetitorScope | null,
+  preferredRival?: string | null,
+) {
+  const result = await queryCompetitors(
+    await requireReadableProject(projectId),
+    requested,
+    false,
+    undefined,
+    preferredRival,
+  );
   return {
+    discoveredCompetitors: null,
     managedCompetitors: result.managedCompetitors,
     market: result.market,
     markets: result.marketOptions,

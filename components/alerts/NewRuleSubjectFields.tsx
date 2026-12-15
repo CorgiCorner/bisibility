@@ -51,6 +51,7 @@ export function NewRuleSubjectFields({
       )}
       <NewRuleConditionSection
         aiSearchRulesEnabled={targets.aiSearchRulesEnabled === true}
+        competitors={targets.competitors}
         conditionType={conditionType}
         form={form}
         isEdit={isEdit}

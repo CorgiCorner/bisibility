@@ -1,112 +1,104 @@
 ---
 title: "Docs style guide"
-description: "Voice, page templates, and English conventions for bisibility documentation."
+description: "Voice, words, page templates, and code sample rules for bisibility documentation."
 ---
 
-Use this page when writing or reviewing documentation. Canonical English stays
-the source language. Do not add translations until there is evidence of demand.
+Follow this page when you write or review bisibility documentation. English is
+the only source language.
 
 ## Voice
 
-Write in second person (`you`). Use the imperative for steps: Create, Run,
-Copy, Verify. Keep one action or claim per sentence. Stay factual. Do not use marketing filler.
+- Write for a busy reader who is not a backend engineer.
+- Use second person and imperative steps: Create, Run, Copy, and Verify.
+- Keep one idea per sentence. Say what and why in one line, then how.
+- Describe how things work today. Leave out history, old versions, upgrade
+  notes for past releases, and workarounds.
+- Leave out internal details, such as table, class, or job names, unless the
+  reader types or sees them.
+- This is product and API documentation, not an FAQ. Do not quote prices, plan
+  terms, or offers. Link to our pricing page or the provider's.
+- Keep upgrade instructions to the minimum: the commands to run and what to
+  check before and after.
+- Avoid marketing words and idioms. Link with descriptive text, never "click
+  here".
+- Write dates as `2026-09-09` or `9 September 2026`.
+- Do not use the em dash character; use a hyphen or a new sentence.
 
-The product name in prose is lowercase **bisibility**. Keep protocol names
-literal: `Bisibility-API-Version`, `X-Bisibility-Signature`. Package names stay
-exactly as published (`@bisibility/sdk`, `bisibility.com/sdk-go`).
+## Words
 
-Call the managed service **hosted Cloud**. Keep literal CLI and API identifiers,
-such as `cloud import`, unchanged.
+Use the terms in the [Glossary](/glossary) exactly. The product name in prose is
+lowercase **bisibility**; literal identifiers such as `Bisibility-API-Version`
+and `@bisibility/sdk` stay as published. Name app features with the app's own
+navigation labels, such as **Rank Tracker** and **Providers**.
 
-## Dates and global English
+Write UI labels in bold, exactly as the app shows them, and join a path with
+`>`, as in **Settings > Advanced**. When a sentence points to a page, use that
+page's title as the link text.
 
-Use unambiguous dates (`9 September 2026` or `2026-09-09`). Avoid idioms,
-humor, and culture-specific examples. Link with descriptive labels such as
-[Authentication](/authentication). Do not use generic here-links.
+Call the managed service "the hosted Cloud". Use American spelling, "sign in"
+as a verb and "sign-in" as a noun or adjective. Put a comma before "and" or
+"or" in a list of three or more items.
 
-## How-to template
+Say each fact once, on its canonical page, and link to it from other pages.
+
+## Page templates
+
+Every page has a short frontmatter `title` and a one-sentence `description`,
+then an intro of one or two sentences. Keep most guides under 700 words.
+
+### How-to
 
 ```mdx
 ---
-title: "Run a scheduled rank check"
-description: "Schedule recurring rank checks for a project."
+title: "Schedule rank checks"
+description: "Run rank checks for a project automatically."
 ---
 
-One sentence explaining when to use this guide.
+One sentence on when to use this guide.
 
 ## Before you begin
 
-State only the required permissions, services, and credentials.
+Only the required role, services, and credentials.
 
-## Configure the schedule
+## 1. First step
 
-1. Do the first action.
-2. Do the second action.
+## 2. Second step
 
 ## Verify
 
-Explain exactly what successful completion looks like.
+What success looks like.
 
 ## Troubleshoot
 
-Cover the one or two failures specific to this task.
+Only failures specific to this task.
 
 ## Next step
 
-Link to the single most likely follow-up task.
+The most likely follow-up task.
 ```
 
-## Reference template
+### Reference
 
-Purpose, then syntax or schema, then fields, then constraints, then a minimal
-example, then related reference. Do not hide a tutorial inside reference.
+Purpose, then syntax or fields in a table, then constraints, then one minimal
+example. Do not hide a tutorial inside a reference page.
+
+### Hub
+
+One or two sentences, then a `<CardGroup>` with one short card per path. Use
+other components, such as `<Steps>` or `<Note>`, only when they help.
 
 ## Code samples
 
-Snippets come from runnable `examples/` source or generated schema. Show 10-30
-lines for one goal. Keep secrets in environment variables, especially
-`BISIBILITY_BASE_URL` and `BISIBILITY_API_KEY`. After a sample, say what
-success looks like.
+- Take samples from runnable `examples/` code or the generated API reference.
+- Show 10 to 30 lines for one goal, and say what success looks like after it.
+- Read secrets and addresses from environment variables, such as
+  `BISIBILITY_BASE_URL` and `BISIBILITY_API_KEY`.
+- A copyable quickstart sample has complete imports and runs as is after the
+  steps before it. Label a partial sample `Excerpt`.
+- Never edit generated blocks or pages by hand; regenerate them.
 
-Treat rendered samples as one of four classes:
+## README
 
-- **Copyable quickstart:** complete imports, setup, operation, and output. The
-  block must run from a fresh file after the immediately preceding setup
-  steps.
-- **Runnable repository example:** a longer program with helpers, cleanup, or
-  assertions. Link it as a complete example.
-- **Excerpt:** intentionally partial. Label it `Excerpt` and do not present it
-  as a standalone program.
-- **Generated API sample:** generated from OpenAPI and validated against the
-  contract.
-
-See [Versioning and support](/versioning) for app versus API versus client
-versions.
-
-## README presentation
-
-Put the brand banner in its own paragraph, with a clear gap before the separate
-badge rows. Keep navigation and capability badges
-near the top. Preserve the clear demo link, short benefits and separate demo,
-hosted and self-host paths. Place the application screenshot farther down as a
-dashboard reference, at 560 pixels wide on desktop and shrinking on narrow screens.
-Describe shipped capabilities and provider costs precisely; the demo link does
-not imply signup-free access or included provider data.
-
-The dynamic `CI gate` badge reads the `ci-ok` check run for the current public
-`main` commit through the GitHub branch check-runs endpoint. A release-candidate
-tag can run the check on that same commit. Link the badge to the public Actions
-workflow so readers can inspect individual jobs; its label describes `ci-ok`,
-whose dependencies define the gate. Status and status color come from the check
-result. A security-policy link is not a security certification, and release
-badges refer to published releases.
-
-The `public/brand/readme-banner.svg` banner uses the standard mark and outlined
-Geist lettering, with aligned product copy and a subtle decorative dashboard.
-Its 1200 by 400 canvas displays at 900 by 300 pixels on desktop and scales down
-on mobile. Preserve its aspect ratio, descriptive alt text and neutral palette.
-The opaque white canvas uses the same monochrome treatment in light and dark
-backgrounds: graphite lettering and subtle gray artwork. Every artwork color
-has equal red, green and blue channels; avoid warm tints, colored shadows or
-filters. The illustration communicates the interface without claiming
-customer results.
+The repository README is a short entry point: what bisibility is, the demo
+link, the ways to run it, and links into these docs. Keep its feature list
+accurate and its details on the docs pages.

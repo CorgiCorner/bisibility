@@ -10,6 +10,7 @@ export function newRuleFormDefaults(
   templateId: RuleTemplateId,
   rule?: AlertRuleView,
   availableMarketIds?: readonly string[],
+  initialCompetitorDomain?: string | null,
 ): NewRuleForm {
   const template = ruleTemplates[templateId];
   const availableMarkets = availableMarketIds ? new Set(availableMarketIds) : null;
@@ -24,7 +25,8 @@ export function newRuleFormDefaults(
       (rule?.conditionType === AI_SEARCH_METRIC_CHANGE
         ? AI_SEARCH_RULE_DEFAULTS.changePct
         : template.defaults.changePct),
-    competitorDomain: rule?.competitorDomain ?? template.defaults.competitorDomain,
+    competitorDomain:
+      rule?.competitorDomain ?? initialCompetitorDomain ?? template.defaults.competitorDomain,
     conditionType: rule?.conditionType ?? template.defaults.conditionType,
     dropPositions: rule?.dropPositions ?? template.defaults.dropPositions,
     enabled: rule?.enabled ?? true,
@@ -50,7 +52,14 @@ export function localizedNewRuleFormDefaults(
   templateName: string,
   rule?: AlertRuleView,
   availableMarketIds?: readonly string[],
+  initialCompetitorDomain?: string | null,
 ) {
-  const defaults = newRuleFormDefaults(projectId, templateId, rule, availableMarketIds);
+  const defaults = newRuleFormDefaults(
+    projectId,
+    templateId,
+    rule,
+    availableMarketIds,
+    initialCompetitorDomain,
+  );
   return rule ? defaults : { ...defaults, name: templateName };
 }

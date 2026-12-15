@@ -1,10 +1,11 @@
 import {
+  ALL_POSITION_BUCKET_IDS,
   changeOptions,
   emptyKeywordFilters,
   type KeywordFilters,
   lastCheckOptions,
   measurementResultFilters,
-  positionBuckets,
+  type PositionBucketId,
   scheduleFilters,
   serpFeatures,
 } from "@/lib/keywords/keyword-filter-model";
@@ -42,10 +43,7 @@ export type {
 import type { NextSearchParams } from "./rank-tracker-query-input";
 
 const devices = ["all", "desktop", "mobile"] as const satisfies readonly LensDevice[];
-const positionIds = positionBuckets.map(({ id }) => id) as [
-  (typeof positionBuckets)[number]["id"],
-  ...(typeof positionBuckets)[number]["id"][],
-];
+const positionIds = ALL_POSITION_BUCKET_IDS as unknown as [PositionBucketId, ...PositionBucketId[]];
 const changeIds = changeOptions.map(({ id }) => id) as [
   (typeof changeOptions)[number]["id"],
   ...(typeof changeOptions)[number]["id"][],
@@ -193,7 +191,13 @@ export function parseRankTrackerQuery(params: NextSearchParams): RankTrackerQuer
       "measurementResult",
       issues,
     ),
-    position: enumList(params, "position", positionIds, 4, issues) as KeywordFilters["position"],
+    position: enumList(
+      params,
+      "position",
+      positionIds,
+      positionIds.length,
+      issues,
+    ) as KeywordFilters["position"],
     schedule: safe(schemas.schedule, scalar(params, "schedule"), "any", "schedule", issues),
     serp: enumList(params, "serp", serpIds, 6, issues),
     tags: stringList(params, "tags", 40, issues),

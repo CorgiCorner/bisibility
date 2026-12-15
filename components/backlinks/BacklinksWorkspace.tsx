@@ -5,6 +5,7 @@ import { PaymentChargeLine } from "@/components/action-payment/PaymentChargeLine
 import { useActionPaymentReview } from "@/components/action-payment/useActionPaymentReview";
 import { useSessionSpend } from "@/components/cost-estimate/SessionSpendProvider";
 import { StoredBacklinksView } from "@/components/demo-research/StoredBacklinksView";
+import { CompetitorQuickPickStrip } from "@/components/research/CompetitorQuickPickStrip";
 import {
   StoredReportHistory,
   type StoredReportSelection,
@@ -18,46 +19,63 @@ import { appPath } from "@/lib/routing/app-path";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { AnalyzeCard } from "./AnalyzeCard";
-import { BacklinksFailedSummary, BacklinksRunNotice } from "./BacklinksFailedSummary";
+import { BacklinksRunNotice } from "./BacklinksFailedSummary";
 import { BacklinksIdleState } from "./BacklinksIdleState";
 import { BacklinksResultsLoading } from "./BacklinksLoadingSkeletons";
 import { BacklinksResults } from "./BacklinksResults";
 import {
   backlinksAppendInput,
   backlinksRefreshInput,
-  loadMoreWorkspaceRows,
-  reviewedBacklinksAppendAction,
+  workspaceBacklinksActionHandlers,
 } from "./backlinks-append-state";
+import type { BacklinksView } from "./backlinks-table-model";
 import {
+  activeBacklinksQuickPickTarget,
   type BacklinksLimit,
   type BacklinksWorkspaceProps,
+  buildBacklinksRequestInput,
   initialBacklinksLimit,
+  isSameSiteQuickPick,
   type RecentBacklinksTarget,
-  recentTargetKey,
+  recentTargetAnalysisRequest,
+  recentTargetOverrides,
+  removeRecentBacklinksTarget,
+  upsertRecentBacklinksTarget,
 } from "./backlinks-workspace-model";
 import { RecentTargets } from "./RecentTargets";
 import { useBacklinksEstimate } from "./useBacklinksEstimate";
 import { useBacklinksRun } from "./useBacklinksRun";
 
 export function BacklinksWorkspace({
+  addCompetitorAction,
   analyzeAction,
   context,
   initialEstimate,
+  initialScope = "site",
   initialSnapshot = null,
   initialTarget = "",
+  initialView = "backlinks",
   loadMoreAction,
+  loadReferringDomainsAction,
   projectId,
 }: Readonly<BacklinksWorkspaceProps>) {
   const t = useTranslations("projectBacklinks.workspace");
   const { addSpend } = useSessionSpend();
   const [target, setTarget] = useState(initialTarget);
   const [storedReport, setStoredReport] = useState<StoredReportSelection | null>(null);
-  const [scope, setScope] = useState<BacklinkTargetScope>("site");
+  const [scope, setScope] = useState<BacklinkTargetScope>(initialScope);
+  const [activeView, setActiveView] = useState<BacklinksView>(initialView);
   const [resultLimit, setResultLimit] = useState<BacklinksLimit>(
     initialBacklinksLimit(initialSnapshot),
   );
-  const [includeSubdomains, setIncludeSubdomains] = useState(true);
-  const [provider, setProvider] = useState(context.providers?.[0]?.value);
+  const [includeSubdomains, setIncludeSubdomains] = useState(
+    initialSnapshot ? initialSnapshot.includeSubdomains : initialScope === "site",
+  );
+  const [provider, setProvider] = useState(
+    initialSnapshot && initialSnapshot.provider !== "unknown"
+      ? initialSnapshot.provider
+      : context.providers?.[0]?.value,
+  );
   const [recentTargets, setRecentTargets] = useState(context.recentTargets);
   const [paymentOption, setPaymentOption] = useState<ActionPaymentOption>();
   const paymentReview = useActionPaymentReview();
@@ -66,41 +84,23 @@ export function BacklinksWorkspace({
   const requestInput = (
     nextTarget: string,
     overrides: Partial<AnalyzeBacklinksActionInput> = {},
-  ): AnalyzeBacklinksActionInput => ({
-    includeSubdomains,
-    mode: "as_is",
-    projectId,
-    ...(provider ? { provider } : {}),
-    ...(paymentOption
-      ? { paymentOptionId: paymentOption.id, provider: paymentOption.providerId }
-      : {}),
-    resultLimit,
-    target: nextTarget,
-    targetScope: scope,
-    ...overrides,
-  });
+  ): AnalyzeBacklinksActionInput =>
+    buildBacklinksRequestInput(
+      { includeSubdomains, paymentOption, projectId, provider, resultLimit, scope },
+      nextTarget,
+      overrides,
+    );
   const { estimate, scheduleEstimate } = useBacklinksEstimate(
     analyzeAction,
     requestInput,
     initialEstimate,
   );
 
-  const {
-    analyze,
-    unresolved,
-    submitting,
-    snapshot,
-    setSnapshot,
-    failure,
-    failurePayment,
-    walletBudgetBlocked,
-    budgetReason,
-    failedSummary,
-    clearResult,
-  } = useBacklinksRun({
+  const run = useBacklinksRun({
     analyzeAction,
     initialSnapshot,
     requestInput,
+    scope,
     target,
     resultLimit,
     paymentReview,
@@ -108,69 +108,55 @@ export function BacklinksWorkspace({
     rememberTarget,
   });
   const readOnly =
-    !providerReady || unresolved || Boolean(failedSummary) || snapshot?.provider === "unknown";
+    !providerReady ||
+    run.snapshotUnresolved ||
+    Boolean(run.failedSummary) ||
+    run.snapshot?.provider === "unknown";
 
-  function updateTarget(nextTarget: string) {
-    setTarget(nextTarget);
-    clearResult();
-    scheduleEstimate(nextTarget);
-  }
-
-  function selectTarget(
+  function resetAndEstimate(
     nextTarget: string,
-    nextScope: BacklinkTargetScope = "site",
-    nextIncludeSubdomains = true,
-    nextResultLimit: BacklinksLimit = resultLimit,
-    nextProvider = provider,
+    overrides: Partial<AnalyzeBacklinksActionInput> = {},
   ) {
+    run.clearResult();
+    scheduleEstimate(nextTarget, overrides);
+  }
+  function applyTarget(nextTarget: string, overrides: Partial<AnalyzeBacklinksActionInput> = {}) {
+    run.clearReport();
     setTarget(nextTarget);
-    setScope(nextScope);
-    setIncludeSubdomains(nextScope === "site" && nextIncludeSubdomains);
-    setResultLimit(nextResultLimit);
-    setProvider(nextProvider);
-    clearResult();
-    scheduleEstimate(nextTarget, {
-      includeSubdomains: nextScope === "site" && nextIncludeSubdomains,
-      resultLimit: nextResultLimit,
-      provider: nextProvider,
-      targetScope: nextScope,
-    });
+    scheduleEstimate(nextTarget, overrides);
+  }
+  function selectQuickPick(domain: string) {
+    if (run.submitting || isSameSiteQuickPick(target, scope, domain)) return;
+    setStoredReport(null);
+    if (scope !== "site") setScope("site");
+    applyTarget(domain, { targetScope: "site" });
+  }
+  function openRecentTarget(recent: RecentBacklinksTarget) {
+    const next = recentTargetOverrides(recent, provider);
+    setStoredReport(null);
+    setTarget(recent.target);
+    setScope(next.scope);
+    setIncludeSubdomains(next.includeSubdomains);
+    setResultLimit(recent.resultLimit);
+    setProvider(next.provider);
+    if (next.provider !== provider) run.clearResult();
+    else run.clearReport();
+    scheduleEstimate(recent.target, next.overrides);
+    if (!next.cachedFresh) run.setCacheMissNotice(true);
+    else void run.analyze(recentTargetAnalysisRequest(recent));
   }
 
   function rememberTarget(next: RecentBacklinksTarget) {
-    const key = recentTargetKey(next);
-    setRecentTargets((current) =>
-      [next, ...current.filter((item) => recentTargetKey(item) !== key)].slice(0, 5),
-    );
+    setRecentTargets((current) => upsertRecentBacklinksTarget(current, next));
   }
 
-  function openRecentTarget(recent: RecentBacklinksTarget) {
-    setStoredReport(null);
-    selectTarget(
-      recent.target,
-      recent.targetScope,
-      recent.includeSubdomains,
-      recent.resultLimit,
-      recent.provider ?? provider,
-    );
-    if (!(new Date(recent.cachedUntil).getTime() > Date.now())) return;
-    void analyze({
-      fallbackOnCostLimit: true,
-      overrides: {
-        includeSubdomains: recent.includeSubdomains,
-        maxCostCents: 0,
-        ...(recent.provider ? { provider: recent.provider } : {}),
-        resultLimit: recent.resultLimit,
-        targetScope: recent.targetScope,
-      },
-      target: recent.target,
-    });
-  }
+  const displayedSnapshot =
+    storedReport?.surface === "backlinks" ? storedReport.report : run.snapshot;
 
   return (
     <section aria-label={t("aria")} className="grid min-w-0 gap-4">
       <ProviderAccessGate
-        showNotice={Boolean(snapshot || failedSummary)}
+        showNotice={Boolean(run.snapshot || run.failedSummary)}
         surface="backlinks"
         blocked={
           context.providerStatus === "no_provider" || context.providerStatus === "needs_reauth"
@@ -180,8 +166,11 @@ export function BacklinksWorkspace({
         href={appPath(projectId, "providers")}
       >
         <AnalyzeCard
-          disabled={unresolved}
+          compact={Boolean(run.snapshot || storedReport)}
+          disabled={run.draftUnresolved}
           estimate={estimate}
+          loadedScope={displayedSnapshot?.targetScope}
+          loadedTarget={displayedSnapshot?.target}
           onPaymentOptionChange={(option) => {
             setPaymentOption(option);
             scheduleEstimate(target, { paymentOptionId: option.id, provider: option.providerId });
@@ -191,8 +180,7 @@ export function BacklinksWorkspace({
           onProviderChange={(next) => {
             setProvider(next);
             setPaymentOption(undefined);
-            clearResult();
-            scheduleEstimate(target, { provider: next });
+            resetAndEstimate(target, { provider: next });
           }}
           includeSubdomains={includeSubdomains}
           onIncludeSubdomainsChange={(value) => {
@@ -214,40 +202,48 @@ export function BacklinksWorkspace({
           }}
           onSubmit={() => {
             setStoredReport(null);
-            void analyze();
+            void run.analyze();
           }}
-          onTargetChange={updateTarget}
+          onTargetChange={(nextTarget) => {
+            if (nextTarget !== target) applyTarget(nextTarget);
+          }}
           resultLimit={resultLimit}
           scope={scope}
-          submitting={submitting}
+          submitting={run.submitting}
           target={target}
         />
       </ProviderAccessGate>
+      <CompetitorQuickPickStrip
+        activeTarget={activeBacklinksQuickPickTarget(target, scope)}
+        competitorDomains={context.competitorDomains ?? []}
+        disabled={run.submitting}
+        onSelectDomain={selectQuickPick}
+        projectDomain={context.defaultTarget}
+      />
       <ActionPaymentModal review={paymentReview} />
       <StoredReportHistory onOpen={setStoredReport} projectRef={projectId} surface="backlinks" />
-      {failurePayment && !failedSummary ? <PaymentChargeLine payment={failurePayment} /> : null}
+      {run.failurePayment && !run.failedSummary ? (
+        <PaymentChargeLine payment={run.failurePayment} />
+      ) : null}
       <RecentTargets
         onOpen={openRecentTarget}
-        onRemove={(recent) =>
-          setRecentTargets((current) =>
-            current.filter((item) => recentTargetKey(item) !== recentTargetKey(recent)),
-          )
-        }
+        onRemove={(r) => setRecentTargets((c) => removeRecentBacklinksTarget(c, r))}
         targets={recentTargets}
       />
-      {failedSummary ? <BacklinksFailedSummary evidence={failedSummary} /> : null}
       <BacklinksRunNotice
-        walletBudgetBlocked={walletBudgetBlocked}
-        budgetReason={budgetReason}
-        failed={Boolean(failure)}
+        budgetReason={run.budgetReason}
+        cacheMissNotice={run.cacheMissNotice}
+        failed={Boolean(run.failure)}
+        failedSummary={run.failedSummary}
+        walletBudgetBlocked={run.walletBudgetBlocked}
       />
       {storedReport?.surface === "backlinks" ? (
         <StoredBacklinksView archive result={storedReport.report} />
-      ) : submitting ? (
+      ) : run.submitting ? (
         <BacklinksResultsLoading />
-      ) : snapshot ? (
+      ) : run.snapshot ? (
         <div className="grid min-w-0 gap-3">
-          {failedSummary ? (
+          {run.failedSummary ? (
             <p className="m-0 text-[13px] font-semibold text-fg-muted">
               {t("failedSummary.previousResult")}
             </p>
@@ -257,43 +253,40 @@ export function BacklinksWorkspace({
             refreshPrice={
               <ActionPaymentPrice
                 action={analyzeAction}
-                input={backlinksRefreshInput(projectId, snapshot, resultLimit)}
+                input={backlinksRefreshInput(projectId, run.snapshot, resultLimit)}
               />
             }
             loadMorePrice={
               <ActionPaymentPrice
                 action={loadMoreAction}
-                input={backlinksAppendInput(projectId, snapshot)}
+                input={backlinksAppendInput(projectId, run.snapshot)}
               />
             }
-            onLoadMore={
-              readOnly
-                ? undefined
-                : () =>
-                    loadMoreWorkspaceRows(
-                      reviewedBacklinksAppendAction(paymentReview, loadMoreAction, snapshot.target),
-                      projectId,
-                      snapshot,
-                      addSpend,
-                      setSnapshot,
-                    )
-            }
-            onRefresh={
-              readOnly
-                ? undefined
-                : () =>
-                    void analyze({
-                      target: snapshot.target,
-                      fresh: true,
-                      overrides: backlinksRefreshInput(projectId, snapshot, resultLimit),
-                    })
-            }
+            loadReferringDomainsAction={loadReferringDomainsAction}
+            onSpend={addSpend}
+            addCompetitorAction={addCompetitorAction}
+            canTrackCompetitor={context.canTrackCompetitor}
+            competitorDomains={context.competitorDomains}
+            projectDomain={context.defaultTarget || undefined}
+            projectId={projectId}
+            {...workspaceBacklinksActionHandlers({
+              addSpend,
+              analyze: run.analyze,
+              loadMoreAction,
+              paymentReview,
+              projectId,
+              readOnly,
+              resultLimit,
+              setSnapshot: run.setSnapshot,
+              snapshot: run.snapshot,
+            })}
             readOnly={readOnly}
-            refreshing={submitting}
-            snapshot={snapshot}
+            refreshing={run.submitting}
+            snapshot={run.snapshot}
+            tableProps={{ initialView: activeView, onViewChange: setActiveView }}
           />
         </div>
-      ) : failedSummary ? null : context.providerStatus !== "connected" ? (
+      ) : run.failedSummary ? null : context.providerStatus !== "connected" ? (
         <ProviderAccessEmptyState
           surface="backlinks"
           href={appPath(projectId, "providers")}

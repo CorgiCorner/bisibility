@@ -49,8 +49,16 @@ const marketData = {
 } satisfies CompetitorMarketData;
 
 describe("CompetitorsWorkspace", () => {
-  it("uses the shared empty state without exposing internal managed terminology", () => {
-    render(
+  it("defaults to discovery when no competitors exist and keeps overview empty state accessible", () => {
+    const emptyView = {
+      managedCompetitors: [],
+      market: null,
+      markets: [],
+      projectId: "project_1",
+      scope: null,
+      suggestions: [],
+    };
+    const { rerender } = render(
       <CompetitorsWorkspace
         activeViewId={null}
         canCreate
@@ -60,14 +68,30 @@ describe("CompetitorsWorkspace", () => {
         initialFilter={{ excludedKeywordIds: [], position: "all", tag: null }}
         projectRef="prj_1"
         savedViews={[]}
-        view={{
-          managedCompetitors: [],
-          market: null,
-          markets: [],
-          projectId: "project_1",
-          scope: null,
-          suggestions: [],
-        }}
+        view={emptyView}
+      />,
+    );
+
+    expect(
+      screen.getByRole("heading", { level: 2, name: /discover your organic search competitors/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Overview" })).toHaveAttribute(
+      "href",
+      "/app/prj_1/competitors?tab=overview",
+    );
+
+    rerender(
+      <CompetitorsWorkspace
+        activeTab="overview"
+        activeViewId={null}
+        canCreate
+        canDelete
+        canUpdate
+        deletableSavedViewIds={[]}
+        initialFilter={{ excludedKeywordIds: [], position: "all", tag: null }}
+        projectRef="prj_1"
+        savedViews={[]}
+        view={emptyView}
       />,
     );
 
@@ -278,4 +302,133 @@ it("discards a changed personal scope with exactly one canonical navigation", ()
   fireEvent.click(screen.getByRole("menuitem", { name: "Discard changes" }));
   expect(routerMock.push).toHaveBeenCalledTimes(1);
   expect(routerMock.push).toHaveBeenCalledWith(expect.stringContaining(`?view=${personalView.id}`));
+});
+
+it("renders Tracked tab for members without delete permission and read-only for viewers", () => {
+  const competitorSet = {
+    competitors: [
+      {
+        aliases: ["Rival Brand"],
+        createdAt: new Date("2026-09-01T00:00:00.000Z"),
+        domain: "example.net",
+        evidence: null,
+        overrides: [],
+        publicId: "cmp_abcdefghijklmnopqrstuvwx",
+        scopePolicy: "all_markets" as const,
+        source: "manual" as const,
+      },
+    ],
+    markets: [],
+  };
+  const view: CompetitorsViewModel = {
+    managedCompetitors: [
+      {
+        domain: "example.net",
+        id: "cmp_abcdefghijklmnopqrstuvwx",
+        initials: "EN",
+        label: "Example",
+      },
+    ],
+    market: null,
+    markets: [],
+    projectId: "project_1",
+    scope: null,
+    suggestions: [],
+  };
+
+  const { rerender } = render(
+    <CompetitorsWorkspace
+      activeTab="tracked"
+      activeViewId={null}
+      addManualCompetitorAction={vi.fn()}
+      canCreate
+      canDelete={false}
+      canUpdate
+      competitorSet={competitorSet}
+      deletableSavedViewIds={[]}
+      initialFilter={{ excludedKeywordIds: [], position: "all", tag: null }}
+      projectRef="prj_1"
+      replaceMarketsAction={vi.fn()}
+      savedViews={[]}
+      updateCompetitorAction={vi.fn()}
+      view={view}
+    />,
+  );
+
+  expect(screen.getByRole("link", { name: "example.net" })).toBeVisible();
+  expect(screen.getByRole("button", { name: "Actions for example.net" })).toBeVisible();
+
+  rerender(
+    <CompetitorsWorkspace
+      activeTab="tracked"
+      activeViewId={null}
+      canCreate={false}
+      canDelete={false}
+      canUpdate={false}
+      competitorSet={competitorSet}
+      deletableSavedViewIds={[]}
+      initialFilter={{ excludedKeywordIds: [], position: "all", tag: null }}
+      projectRef="prj_1"
+      savedViews={[]}
+      view={view}
+    />,
+  );
+
+  expect(screen.getByRole("link", { name: "example.net" })).toBeVisible();
+  expect(screen.queryByRole("button", { name: "Add competitor" })).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Actions for example.net" }));
+  expect(screen.getByRole("menuitem", { name: "Inspect Domain Overview" })).toBeVisible();
+  expect(screen.queryByRole("menuitem", { name: "Edit" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("menuitem", { name: "Remove" })).not.toBeInTheDocument();
+});
+
+it("preserves explicit empty ?view= across tabs and does not force implicit defaults into tab URLs", () => {
+  const baseView: CompetitorsViewModel = {
+    managedCompetitors: [{ domain: "example.net", id: "cmp_1", initials: "EN", label: "Example" }],
+    market: null,
+    markets: [],
+    projectId: "project_1",
+    scope: null,
+    suggestions: [{ domain: "rival-a.com", initials: "RA", overlap: 4 }],
+  };
+
+  const { rerender } = render(
+    <CompetitorsWorkspace
+      activeTab="overview"
+      activeViewId={null}
+      canCreate
+      canDelete
+      canUpdate
+      deletableSavedViewIds={[]}
+      explicitViewParam=""
+      initialFilter={{ excludedKeywordIds: [], position: "all", tag: null }}
+      projectRef="prj_1"
+      savedViews={[]}
+      view={baseView}
+    />,
+  );
+  expect(screen.getByRole("link", { name: /Keyword gap/i })).toHaveAttribute(
+    "href",
+    "/app/prj_1/competitors?tab=gap&view=",
+  );
+
+  rerender(
+    <CompetitorsWorkspace
+      activeTab="overview"
+      activeViewId="sv_default"
+      canCreate
+      canDelete
+      canUpdate
+      deletableSavedViewIds={[]}
+      explicitViewParam={null}
+      initialFilter={{ excludedKeywordIds: [], position: "all", tag: null }}
+      projectRef="prj_1"
+      savedViews={[]}
+      view={baseView}
+    />,
+  );
+  expect(screen.getByRole("link", { name: /Keyword gap/i })).toHaveAttribute(
+    "href",
+    "/app/prj_1/competitors?tab=gap",
+  );
 });

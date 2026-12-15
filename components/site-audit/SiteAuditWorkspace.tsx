@@ -10,13 +10,14 @@ import type { SavedSiteAudit, SiteAuditInput } from "@/lib/site-audit/schema";
 import { MagnifyingGlassIcon } from "@phosphor-icons/react/dist/csr/MagnifyingGlass";
 import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { CoreWebVitalsCard } from "./CoreWebVitalsCard";
 import { SiteAuditForm } from "./SiteAuditForm";
 import { SiteAuditHealthStrip } from "./SiteAuditHealthStrip";
 import type { SiteAuditIssueActions } from "./SiteAuditIssues";
 import { SiteAuditResultsLoading } from "./SiteAuditLoading";
+import { SiteAuditMetaBar, type SiteAuditScheduleMeta } from "./SiteAuditMetaBar";
 import { SiteAuditPages, type SiteAuditPagesAction } from "./SiteAuditPages";
 import { SiteAuditReportPanel } from "./SiteAuditReportPanel";
 import { SiteAuditRunStatus } from "./SiteAuditRunStatus";
@@ -46,6 +47,7 @@ export type SiteAuditWorkspaceProps = {
   cancelAction?: (input: { projectId: string; reportId: string }) => Promise<unknown>;
   resumeAction?: (input: { projectId: string; reportId: string }) => Promise<unknown>;
   pagesAction?: SiteAuditPagesAction;
+  schedule?: SiteAuditScheduleMeta | null;
   vitals?: {
     checkAction: (input: { projectId: string }) => Promise<PageVitalsActionResult>;
     model: CoreWebVitalsCardModel;
@@ -78,12 +80,10 @@ function Workspace({
   cancelAction,
   resumeAction,
   pagesAction,
+  schedule,
   vitals,
 }: Readonly<SiteAuditWorkspaceProps>) {
   const t = useTranslations("projectSiteAudit");
-  const format = useFormatter();
-  const date = (value: string) =>
-    format.dateTime(new Date(value), { dateStyle: "medium", timeStyle: "short" });
   const router = useRouter();
   const allowanceQuery = useQuery({
     queryKey: ["site-audit-allowance", projectId, domain],
@@ -228,16 +228,23 @@ function Workspace({
         />
       ) : saved ? (
         <>
-          <p className="m-0 flex min-w-0 flex-wrap gap-x-2 gap-y-1 text-ui-caption text-fg-muted">
-            <span className="min-w-0 break-all font-mono">{saved.result.target}</span>
-            <span>
-              {t("saved", { time: date(saved.createdAt), stored: saved.cached ? t("stored") : "" })}
-            </span>
-          </p>
-          <SiteAuditHealthStrip summary={saved.result.summary} />
+          <SiteAuditMetaBar
+            allowanceMaxPages={allowance?.maxPages ?? maxPages}
+            cached={saved.cached}
+            createdAt={saved.createdAt}
+            maxPages={saved.result.limits.maxPages}
+            projectId={projectId}
+            schedule={schedule}
+            target={saved.result.target}
+          />
+          <SiteAuditHealthStrip
+            partial={saved.result.state === "partial"}
+            summary={saved.result.summary}
+          />
           <SiteAuditReportPanel
             active={active}
             busy={busy}
+            domain={domain}
             history={reportHistory}
             issueActions={issueActions}
             onOpen={(id) => void open(id)}
@@ -248,6 +255,7 @@ function Workspace({
                 <SiteAuditPages
                   key={saved.id}
                   active={active}
+                  domain={domain}
                   report={saved}
                   projectId={projectId}
                   loadPages={pagesAction}

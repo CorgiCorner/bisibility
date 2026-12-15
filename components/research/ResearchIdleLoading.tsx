@@ -9,7 +9,7 @@ export function ResearchIdleLoading({
   icon,
 }: Readonly<{ title: string; bullets: string[]; icon: Icon }>) {
   return (
-    <div className="min-w-0 opacity-40 motion-safe:animate-pulse">
+    <div className="min-w-0 opacity-60">
       <EmptyState title={title} bullets={bullets} mark={<ModuleMark bordered icon={icon} />} />
     </div>
   );

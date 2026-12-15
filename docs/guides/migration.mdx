@@ -1,81 +1,67 @@
 ---
 title: "Migrate an instance"
-description: "Transfer keywords and optional history between self-hosted and hosted projects."
+description: "Move a project with its keywords and history between a self-hosted instance and the hosted Cloud."
 ---
 
-Migration uses a JSON export package and a destination-issued `mig_...` token.
-Provider credentials, API keys, billing data, and user passwords are never part
-of the package.
+A transfer copies a project from one bisibility instance to another with a
+one-time `mig_...` token from the destination. Provider credentials, API keys,
+billing data, and passwords never leave the source.
 
-## Transfer from the app
+## Before you begin
 
-1. On the destination project, open **Settings → Import** and mint a migration
-   token with `full` or `keywords` scope.
-2. Copy the raw token immediately. It is shown once, is single-use, and expires.
-3. On the source project, open **Settings → Transfer project**, run the
-   compatibility check, and confirm read-only mode. The destination URL is
-   prefilled from the source instance configuration and can be changed before
-   the check. The checked URL is also used for the transfer. Then push directly
-   with the destination token, or export the package and upload it on the
-   destination import page. A self-hosted source shows a temporary public-URL
-   command only when that destination is a loopback host (`localhost`,
-   `127.0.0.1`, `0.0.0.0`, or `::1`). Private LAN addresses are left alone
-   unless the connection check fails.
-4. Review keyword and rank-check counts, start the transfer, and wait for the job
-   to reach `done`.
-5. Compare projects, keywords, schedules, and history on the destination before
-   decommissioning the source.
+- Back up the source database. A transfer package is not a full backup.
+- Make sure the destination is reachable from the source.
 
-Minting or regenerating a token consumes any previous active token. Revoke an
-unused token if it was exposed. The default expiry is constrained by
-`BISIBILITY_MIGRATION_TOKEN_TTL_MINUTES`.
+## Transfer a project
 
-Small exports use one request. Large exports use resumable sessions with
-zero-based chunks, checksums, and a finalize step. Re-sending an identical chunk
-is safe; sending different data for an uploaded index returns a conflict.
+<Steps>
+  <Step title="Create a token on the destination">
+    Open the destination project's import page (its address ends in
+    `/settings/import` on a self-hosted instance; on the hosted Cloud, the page is
+    **Instance import**) and choose **Create migration token** with `full` or
+    `keywords` scope. Copy it right away: it is shown
+    once, is single-use, and expires (`BISIBILITY_MIGRATION_TOKEN_TTL_MINUTES`).
+    A new token replaces the previous one.
+  </Step>
+  <Step title="Check compatibility on the source">
+    In the source project, open **Settings > Advanced > Transfer project**, check the
+    destination URL, and run the compatibility check.
+    Self-hosted instances show **Transfer project**. Projects on the hosted Cloud
+    show **Export project data** there instead. For a destination on
+    `localhost` or another loopback address, only a self-hosted source shows
+    the command to create a temporary public URL.
+  </Step>
+  <Step title="Transfer">
+    Confirm read-only mode, then push with the token, or download the package
+    and upload it on the destination's import page. Wait for the job to reach
+    `done`.
+  </Step>
+  <Step title="Mark the source as migrated">
+    Compare keywords, schedules, and history on the destination. Then choose
+    **Mark as migrated** on the source.
+  </Step>
+</Steps>
 
-Imports are idempotent per project: keywords are matched by text, device, and
-location, and rank-check history rows that already exist for the same keyword
-and timestamp are skipped (reported as `history_skipped` in the job counts).
-Re-running the same package against the same destination does not duplicate
-history.
+## What happens during a transfer
 
-Importing a package into the project it was exported from is rejected with a
-`self_import` problem (HTTP 409) - the destination compares the package's
-source project id with the token's project. Import the package into a
-different project or instance instead.
-
-## Migration hold (read-only mode)
-
-Starting a transfer asks you to confirm read-only mode on the source project so
-its data cannot diverge during the transfer. While the hold is active, writes
-and scheduled rank checks are paused for everyone and a banner is shown across
-the app. The hold is released only by cancelling the migration from the wizard
-(or the settings entry), or automatically after 24 hours of inactivity via
-worker maintenance. Back up the source database before migrating; export
-packages are application transfer artifacts, not full database backups.
-
-## After the transfer: mark the source as migrated
-
-Once you have verified the destination project, mark the source project as
-migrated from the wizard's final step. This puts it into the terminal
-`migrated` write mode: writes and rank checks stay off, the state never
-auto-releases, and a banner points users at the new location. A migrated
-project can be reactivated at any time from **Settings → Project migrated →
-Reactivate project** - for example if you decide to roll back.
+- **Read-only mode**: while the transfer runs, the source project accepts no
+  writes and runs no scheduled checks. Cancel the migration to release it, or it
+  releases itself after 24 hours without activity.
+- **Migrated**: a migrated source stays read-only and shows where the project
+  moved. **Reactivate project** in its settings turns it back on.
+- **Repeat imports**: keywords match by text, device, and location, and history
+  that already exists is skipped (`history_skipped`), so rerunning a package does
+  not create duplicates. Importing a package into its own source project fails
+  with `self_import` (HTTP 409).
 
 ## Compatibility error codes
 
-The compatibility check in the transfer wizard reports blockers with stable
-codes:
-
 | Code | Meaning | Fix |
 | - | - | - |
-| `MIG-101` | The destination instance could not be reached. | Check the URL and that the instance is online and reachable from the source. |
-| `MIG-102` | The destination is too old to accept a project of this size (chunked sessions unsupported). | Update the destination to the latest version. |
-| `MIG-103` | The destination did not declare supported import protocol versions. | Update the destination to the latest version. |
-| `MIG-104` | The destination does not support the required import protocol version. | Update the destination to the latest version. |
-| `MIG-105` | The destination address points at this same instance. The check shows the resolved address. | Pick a different destination. If this is meant to be a hosted deployment and the source reports self-host mode, it likely needs `DEPLOYMENT_MODE=cloud`. |
+| `MIG-101` | The destination could not be reached. | Check the URL and that the destination is online and reachable from the source. |
+| `MIG-102` | The destination cannot accept large projects in parts. | Update the destination. |
+| `MIG-103` | The destination did not report which import versions it supports. | Update the destination. |
+| `MIG-104` | The destination does not support the required import version. | Update the destination. |
+| `MIG-105` | The destination address points back to this instance. | Pick another destination. A hosted deployment that reports self-hosted mode needs `DEPLOYMENT_MODE=cloud`. |
 
-Protocol details, limits, compatibility checks, and status codes are documented
-in [Instance import](/api/cloud-import).
+Limits, upload sessions, and status codes are in [Instance import](/api/cloud-import).

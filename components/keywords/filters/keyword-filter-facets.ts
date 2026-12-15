@@ -5,7 +5,10 @@ type FacetValue = { count: number; label: string };
 
 function inPositionBucket(position: number, bucket: PositionBucketId) {
   if (bucket === "top3") return position <= 3;
+  if (bucket === "4-10") return position > 3 && position <= 10;
   if (bucket === "top10") return position <= 10;
+  if (bucket === "11-20") return position > 10 && position <= 20;
+  if (bucket === "21-50") return position > 20 && position <= 50;
   if (bucket === "11-50") return position > 10 && position <= 50;
   return position > 50 && position <= 100;
 }

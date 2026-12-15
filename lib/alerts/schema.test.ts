@@ -1,7 +1,7 @@
 import { alertCreateInput, alertUpdateInput } from "@/lib/api/alert-input";
 import { describe, expect, it } from "vitest";
 import { newRuleSchema, ruleTemplates } from "./new-rule-data";
-import { alertRuleUpdateFormSchema } from "./schema";
+import { ALERT_RULE_TEXT_MAX_LENGTH, alertRuleUpdateFormSchema } from "./schema";
 import { alertRuleFormServerSchema } from "./schema.server";
 
 const ctrRule = {
@@ -171,5 +171,51 @@ describe("app-only AI Search rule schema", () => {
     { targetIds: ["kw_a00000000000000000000000"] },
   ])("rejects mismatched AI Search input %j", (overrides) => {
     expect(alertRuleFormServerSchema.safeParse({ ...input, ...overrides }).success).toBe(false);
+  });
+});
+
+describe("competitor overtake domain schema", () => {
+  const base = {
+    ...ctrRule,
+    changePct: null,
+    conditionType: "competitor_overtake" as const,
+    template: "competitor" as const,
+  };
+
+  it("canonicalizes domains, preserves wildcard '*', respects length bounds, and rejects invalid text", () => {
+    expect(
+      alertRuleFormServerSchema.parse({
+        ...base,
+        competitorDomain: "https://www.RIVAL.com/pricing",
+      }).competitorDomain,
+    ).toBe("rival.com");
+    expect(
+      alertRuleFormServerSchema.parse({ ...base, competitorDomain: "rival.com." }).competitorDomain,
+    ).toBe("rival.com");
+    expect(
+      alertRuleFormServerSchema.parse({ ...base, competitorDomain: " * " }).competitorDomain,
+    ).toBe("*");
+
+    const maxValidDomain = `${"a".repeat(55)}.${"b".repeat(52)}.example.com`;
+    expect(maxValidDomain.length).toBe(120);
+    expect(
+      alertRuleFormServerSchema.parse({ ...base, competitorDomain: maxValidDomain })
+        .competitorDomain,
+    ).toBe(maxValidDomain);
+
+    const tooLongDomain = `${"a".repeat(60)}.${"b".repeat(60)}.example.com`;
+    expect(
+      alertRuleFormServerSchema.safeParse({ ...base, competitorDomain: tooLongDomain }).success,
+    ).toBe(false);
+
+    const expandingIdn = `${"ü".repeat(52)}.${"ä".repeat(52)}.example.com`;
+    expect(expandingIdn.length).toBeLessThan(ALERT_RULE_TEXT_MAX_LENGTH);
+    expect(
+      alertRuleFormServerSchema.safeParse({ ...base, competitorDomain: expandingIdn }).success,
+    ).toBe(false);
+
+    expect(
+      alertRuleFormServerSchema.safeParse({ ...base, competitorDomain: "bad domain" }).success,
+    ).toBe(false);
   });
 });

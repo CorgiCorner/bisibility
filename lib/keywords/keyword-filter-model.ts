@@ -1,7 +1,16 @@
 import { hasUrlMismatch } from "@/lib/alerts/url-mismatch";
 import type { KeywordRow } from "@/lib/queries/keywords";
 
-export type PositionBucketId = "top3" | "top10" | "11-50" | "51-100";
+export const ALL_POSITION_BUCKET_IDS = [
+  "top3",
+  "4-10",
+  "top10",
+  "11-20",
+  "21-50",
+  "11-50",
+  "51-100",
+] as const;
+export type PositionBucketId = (typeof ALL_POSITION_BUCKET_IDS)[number];
 export type ChangeFilter = "any" | "up" | "down" | "new" | "lost";
 export type LastCheckFilter = "any" | "completed" | "failed" | "not_checked" | "running";
 export const measurementResultFilters = ["any", "not_found", "unmeasured"] as const;
@@ -102,8 +111,17 @@ function inPositionBucket(position: number, bucket: PositionBucketId) {
   if (bucket === "top3") {
     return position <= 3;
   }
+  if (bucket === "4-10") {
+    return position > 3 && position <= 10;
+  }
   if (bucket === "top10") {
     return position <= 10;
+  }
+  if (bucket === "11-20") {
+    return position > 10 && position <= 20;
+  }
+  if (bucket === "21-50") {
+    return position > 20 && position <= 50;
   }
   if (bucket === "11-50") {
     return position > 10 && position <= 50;

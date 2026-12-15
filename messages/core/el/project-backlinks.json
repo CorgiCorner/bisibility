@@ -20,7 +20,9 @@
         "subdomainsHelp": "Μετρά τους συνδέσμους προς το blog.acme-store.com και άλλα subdomains ως μέρος του προφίλ. Δεν αλλάζει την τιμή.",
         "pricing": "Πώς τιμολογείται;",
         "needTarget": "Πληκτρολόγησε πρώτα ένα domain - η τιμή εμφανίζεται εδώ",
-        "provider": "Πηγή backlinks"
+        "provider": "Πηγή backlinks",
+        "changeTarget": "Αλλαγή στόχου",
+        "collapseForm": "Απόκρυψη"
       },
       "demo": {
         "title": "Backlinks",
@@ -74,7 +76,7 @@
         "freeFilters": "Η ταξινόμηση και το φιλτράρισμα των ανακτημένων γραμμών είναι δωρεάν",
         "fetched": "{fetched, plural, one {Ανακτήθηκε #} other {Ανακτήθηκαν #}} από {total, plural, one {# σύνδεσμο} other {# συνδέσμους}}",
         "coverage": "Κάλυψη",
-        "domainAuthority": "Domain authority",
+        "domainAuthority": "Domain Rating",
         "spam": "Spam",
         "links": "Σύνδεσμοι",
         "firstSeen": "Πρώτη εμφάνιση",
@@ -97,7 +99,8 @@
         "aggregateWithin": "Προβολή {label} στις ανακτημένες γραμμές ({fetched, number} από {total, number})",
         "anchor": "Anchor",
         "referringDomain": "Referring domain",
-        "topPage": "Κορυφαία σελίδα"
+        "topPage": "Κορυφαία σελίδα",
+        "domainRatingAbbr": "DR"
       },
       "filters": {
         "anyTime": "Οποτεδήποτε",
@@ -111,7 +114,7 @@
         "title": "Φίλτρα",
         "linkType": "Τύπος συνδέσμου",
         "metrics": "Μετρικές",
-        "domainAuthority": "Domain authority",
+        "domainAuthority": "Domain Rating",
         "spamScore": "Spam score",
         "firstSeen": "Πρώτη εμφάνιση",
         "textMatch": "Αντιστοίχιση κειμένου",
@@ -151,7 +154,11 @@
         "removeRecent": "Αφαίρεση {target} από τους πρόσφατους στόχους",
         "historyUnavailable": "Το ιστορικό δεν είναι διαθέσιμο για αυτό το αποτέλεσμα. Η σύνοψη και οι σύνδεσμοι εξακολουθούν να είναι διαθέσιμα.",
         "source": "Πηγή: {provider}",
-        "unknownSource": "Άγνωστη πηγή"
+        "unknownSource": "Άγνωστη πηγή",
+        "costDetails": "Λεπτομέρειες κόστους",
+        "hideSummary": "Απόκρυψη σύνοψης",
+        "showSummary": "Εμφάνιση σύνοψης",
+        "cacheExpiredHint": "Η αποθηκευμένη προσωρινή μνήμη έληξε. Ελέγξτε την εκτιμώμενη τιμή παραπάνω και εκτελέστε νέα ανάλυση."
       },
       "summary": {
         "per30Days": "/ 30 ημ.",
@@ -173,12 +180,13 @@
         "totalsAria": "Σύνολα backlinks",
         "backlinks": "Backlinks",
         "referringDomains": "Referring domains",
-        "domainRank": "Domain rank",
+        "domainRank": "Domain Rating",
         "targetSpam": "Spam score στόχου",
         "dofollowLinks": "Σύνδεσμοι dofollow",
         "referringPages": "Referring pages",
         "brokenBacklinks": "Νεκρά backlinks",
-        "brokenPages": "Νεκρές σελίδες"
+        "brokenPages": "Νεκρές σελίδες",
+        "lossSummaryMonths": "σύνδεσμοι σε {months, plural, one {# μήνα} other {# μήνες}} - μεγαλύτερη απώλεια: {loss, number} ({month})"
       },
       "export": {
         "button": "Εξαγωγή",
@@ -205,6 +213,27 @@
         "costUnknown": "Το συνολικό κόστος είναι άγνωστο.",
         "knownSummaryCost": "Γνωστό κόστος σύνοψης: {cost}",
         "previousResult": "Το προηγούμενο επιτυχές αποτέλεσμα διατηρήθηκε. Η αποτυχημένη ανάλυση δεν το αντικατέστησε."
+      },
+      "referringDomainsPanel": {
+        "promptDescription": "Showing referring domains grouped from fetched link rows. Load the full referring domains list directly from the index (estimated {count, number} total).",
+        "loadButton": "Load referring domains",
+        "loading": "Loading referring domains...",
+        "loadNext": "Load next 100 domains",
+        "loadingNext": "Loading next 100 domains...",
+        "refresh": "Refresh",
+        "loadFailed": "Referring domains could not be loaded. Try again.",
+        "loadedSummary": "Showing {loaded, number} of {total, number} referring domains",
+        "searchAria": "Filter referring domains",
+        "searchPlaceholder": "Filter domain...",
+        "columns": {
+          "domain": "Referring domain",
+          "rank": "DR",
+          "backlinks": "Backlinks",
+          "dofollow": "Dofollow",
+          "pages": "Ref. pages",
+          "spam": "Spam",
+          "firstSeen": "First seen"
+        }
       }
     }
   }

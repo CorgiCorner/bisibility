@@ -80,11 +80,9 @@ function marketsGroup(markets: readonly PaletteMarket[], push = vi.fn()) {
 }
 
 describe("commandGroups", () => {
-  it("omits disabled experimental navigation while preserving Markets rows", () => {
+  it("keeps Competitors available in Navigate alongside Markets rows", () => {
     const disabled = commandGroups("prj_1", vi.fn(), vi.fn(), [], [malaga]);
-    const enabled = commandGroups("prj_1", vi.fn(), vi.fn(), [], [malaga], undefined, [
-      "competitors",
-    ]);
+    const enabled = commandGroups("prj_1", vi.fn(), vi.fn(), [], [malaga], undefined, []);
     const disabledNavigate = disabled.find((group) => group.title === "Navigate");
     const enabledNavigate = enabled.find((group) => group.title === "Navigate");
     const disabledMarkets = disabled.find((group) => group.title === "Markets");
@@ -92,7 +90,7 @@ describe("commandGroups", () => {
 
     expect(disabledNavigate?.items.map((item) => item.label)).not.toContain("Timeline");
     expect(disabledNavigate?.items.map((item) => item.label)).toContain("Annotations");
-    expect(disabledNavigate?.items.map((item) => item.label)).not.toContain("Competitors");
+    expect(disabledNavigate?.items.map((item) => item.label)).toContain("Competitors");
     expect(enabledNavigate?.items.map((item) => item.label)).toContain("Competitors");
     expect(enabledNavigate?.items.map((item) => item.label)).toContain("Annotations");
     expect(enabledNavigate?.items.map((item) => item.label)).not.toContain("Timeline");
@@ -143,7 +141,7 @@ describe("commandGroups", () => {
       [],
       [],
       { marketSegments: ["m", "pmkt_current"] },
-      ["competitors"],
+      [],
     ).find((group) => group.title === "Navigate");
 
     navigate?.items.find((item) => item.label === "Rank Tracker")?.run();

@@ -113,9 +113,9 @@ export function SerpPlaygroundResults({
                 <div className="space-y-5 p-5" role="status" aria-label={t("loadingResults")}>
                   {Array.from({ length: 5 }, (_, index) => (
                     <div className="space-y-2" key={index}>
-                      <div className="h-3 w-1/3 animate-pulse rounded-control bg-bg-sunken" />
-                      <div className="h-4 w-4/5 animate-pulse rounded-control bg-bg-sunken" />
-                      <div className="h-3 w-3/5 animate-pulse rounded-control bg-bg-sunken" />
+                      <div className="h-3 w-1/3 motion-safe:animate-pulse rounded-control bg-bg-sunken" />
+                      <div className="h-4 w-4/5 motion-safe:animate-pulse rounded-control bg-bg-sunken" />
+                      <div className="h-3 w-3/5 motion-safe:animate-pulse rounded-control bg-bg-sunken" />
                     </div>
                   ))}
                 </div>

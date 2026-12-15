@@ -2342,6 +2342,21 @@
         "promptSchedules": "Prompt checks per week"
       },
       "previewFailed": "Could not preview this change. Try again."
+    },
+    "domainContext": {
+      "aria": "Domain modules",
+      "domainOverview": "Domain Overview",
+      "backlinks": "Backlinks",
+      "competitors": "Competitors",
+      "quickPickAria": "Quick domain switcher",
+      "quickPickLabel": "Quick switch:",
+      "yourSite": "Your site",
+      "moreCompetitors": "+{count, number} more",
+      "lessCompetitors": "Show less",
+      "tracked": "Tracked",
+      "trackCompetitor": "Track competitor",
+      "tracking": "Tracking...",
+      "trackError": "Could not add competitor. Refresh and try again."
     }
   }
 }

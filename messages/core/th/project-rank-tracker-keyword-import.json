@@ -393,7 +393,10 @@
             "bestRetainedShort": "ดีที่สุดที่เก็บไว้ #{position}",
             "retainedUrlShort": "ล่าสุดที่ทราบ",
             "freshnessUnknownHelp": "เราไม่สามารถยืนยันได้ว่าผลลัพธ์นี้เป็นปัจจุบันเพียงใด"
-          }
+          },
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "runChecks": {
           "top": "Top {depth, number}",
@@ -715,7 +718,10 @@
           "aiOverviewShown": "AI Overview ที่บันทึกไว้",
           "aiOverviewShownDescription": "การตรวจสอบล่าสุดที่เสร็จสิ้นได้บันทึกผลลัพธ์ AI Overview ไว้",
           "volumeMinimumAria": "ปริมาณการค้นหารายเดือนขั้นต่ำ",
-          "volumeMaximumAria": "ปริมาณการค้นหารายเดือนสูงสุด"
+          "volumeMaximumAria": "ปริมาณการค้นหารายเดือนสูงสุด",
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "savedViews": {
           "allKeywords": "คีย์เวิร์ดทั้งหมด",

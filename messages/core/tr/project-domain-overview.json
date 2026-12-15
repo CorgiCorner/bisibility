@@ -21,7 +21,9 @@
         "wholeDomain": "tüm domain",
         "change": "Değiştir",
         "scopeHelp": "Kapsam, yazdığınız adrese göre belirlenir - bir alt domain yalnızca o alt domain’i analiz eder.",
-        "previousResult": "Aşağıdaki sonuçlar hâlâ {target} için."
+        "previousResult": "Aşağıdaki sonuçlar hâlâ {target} için.",
+        "changeTarget": "Hedefi değiştir",
+        "collapseForm": "Gizle"
       },
       "demo": {
         "title": "Domain Overview",
@@ -196,7 +198,12 @@
           "rate_limited": "İstek hız sınırına takıldı. Kısa süre sonra yeniden deneyin.",
           "provider_error": "Sağlayıcı bu satırları döndüremedi.",
           "unexpected": "Beklenmeyen bir hata verilerin alınmasını engelledi."
-        }
+        },
+        "costDetails": "Maliyet ayrıntıları",
+        "pageBacklinks": "Backlinkler",
+        "openPageBacklinks": "{path} için backlinkleri incele",
+        "pagePages": "Pages",
+        "openPageInPages": "Open {path} in Pages"
       }
     }
   }

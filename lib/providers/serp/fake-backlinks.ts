@@ -3,6 +3,8 @@ import type {
   BacklinkRow,
   BacklinkRowsResult,
   BacklinkSummaryResult,
+  ReferringDomainRow,
+  ReferringDomainsResult,
 } from "@/lib/providers/types";
 
 const TOTAL_BACKLINKS = 220;
@@ -71,5 +73,30 @@ export function fakeBacklinksRows(input: { limit: number; offset: number }): Bac
     costCents: 0,
     rows: rows.slice(input.offset, input.offset + input.limit),
     totalCount: TOTAL_BACKLINKS,
+  };
+}
+
+const referringDomainRows: ReferringDomainRow[] = Array.from(
+  { length: TOTAL_DOMAINS },
+  (_, index) => ({
+    backlinks: index === 0 ? 4 : 1 + (index % 3),
+    dofollowBacklinks: index === 0 ? 3 : Math.max(0, 1 + (index % 3) - (index % 7 === 0 ? 1 : 0)),
+    domain: index === 0 ? "alpha.example" : `source-${String(index).padStart(3, "0")}.example`,
+    firstSeen: index % 20 === 0 ? "2026-07-20" : "2026-05-10",
+    lostAt: null,
+    rank: Math.max(10, 95 - Math.floor(index / 3)),
+    referringPages: 1 + (index % 2),
+    spamScore: index % 9,
+  }),
+);
+
+export function fakeReferringDomains(input: {
+  limit: number;
+  offset: number;
+}): ReferringDomainsResult {
+  return {
+    costCents: 0,
+    rows: referringDomainRows.slice(input.offset, input.offset + input.limit),
+    totalCount: TOTAL_DOMAINS,
   };
 }

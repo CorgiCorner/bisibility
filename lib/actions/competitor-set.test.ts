@@ -665,6 +665,39 @@ describe("competitor-set actions", () => {
     ).rejects.toThrow(/cannot be excluded/);
     expect(mocks.prisma.competitor.update).not.toHaveBeenCalled();
   });
+
+  it("acquires a FOR UPDATE row lock before reading the competitor and checks locked label conflicts", async () => {
+    const order: string[] = [];
+    mocks.prisma.$queryRaw.mockImplementation(async () => {
+      order.push("lock");
+      return [];
+    });
+    mocks.prisma.competitor.findFirst.mockImplementation(async () => {
+      order.push("read");
+      return competitor({ label: "Nova" });
+    });
+
+    await expect(
+      updateCompetitorAliases({
+        aliases: [],
+        competitorId: competitorPublicId,
+        excludedNames: ["Nova"],
+        projectId: projectPublicId,
+      }),
+    ).rejects.toThrow(/cannot be excluded/);
+    expect(order).toEqual(["lock", "read"]);
+    expect(mocks.prisma.competitor.update).not.toHaveBeenCalled();
+
+    await expect(
+      updateCompetitorAliases({
+        aliases: [],
+        competitorId: "cmp_raw_id",
+        excludedNames: [],
+        projectId: projectPublicId,
+      }),
+    ).rejects.toThrow(/Use a cmp_ reference/);
+    expect(mocks.prisma.$queryRaw).toHaveBeenCalledTimes(1);
+  });
 });
 
 it.each([addManualCompetitor, confirmSuggestedCompetitor])(
@@ -695,3 +728,57 @@ it.each([addManualCompetitor, confirmSuggestedCompetitor])(
     expect(mocks.prisma.competitor.create).not.toHaveBeenCalled();
   },
 );
+
+it("rejects confirming or adding the project's own normalized domain", async () => {
+  mocks.prisma.project.findFirst.mockResolvedValue({
+    domain: "https://www.acme-self.example/",
+    id: "project_1",
+    ownerId: "user_1",
+    publicId: projectPublicId,
+  });
+  await expect(
+    addManualCompetitor({ projectId: projectPublicId, domain: "acme-self.example", aliases: [] }),
+  ).rejects.toThrow(/own domain/i);
+  await expect(
+    confirmSuggestedCompetitor({ projectId: projectPublicId, domain: "acme-self.example" }),
+  ).rejects.toThrow(/own domain/i);
+  expect(mocks.prisma.competitor.create).not.toHaveBeenCalled();
+});
+
+it("persists excludedNames on manual creation and rejects alias overlaps or identity conflicts", async () => {
+  await addManualCompetitor({
+    aliases: ["Primary"],
+    domain: "https://www.rival.example/",
+    excludedNames: ["Legacy Rival"],
+    label: "Rival Corp",
+    projectId: projectPublicId,
+  });
+  expect(mocks.prisma.competitor.create).toHaveBeenCalledWith(
+    expect.objectContaining({
+      data: expect.objectContaining({
+        aliases: ["Primary"],
+        domain: "rival.example",
+        excludedNames: ["Legacy Rival"],
+      }),
+    }),
+  );
+
+  await expect(
+    addManualCompetitor({
+      aliases: ["Primary"],
+      domain: "rival.example",
+      excludedNames: ["primary"],
+      projectId: projectPublicId,
+    }),
+  ).rejects.toThrow(/both an alias and an excluded name/);
+
+  await expect(
+    addManualCompetitor({
+      aliases: [],
+      domain: "rival.example",
+      excludedNames: ["Rival Corp"],
+      label: "Rival Corp",
+      projectId: projectPublicId,
+    }),
+  ).rejects.toThrow(/cannot be excluded/);
+});

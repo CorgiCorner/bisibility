@@ -21,7 +21,9 @@
         "wholeDomain": "kogu domeen",
         "change": "Muuda",
         "scopeHelp": "Ulatus tuletatakse sisestatust – alamdomeeni puhul analüüsitakse ainult seda alamdomeeni.",
-        "previousResult": "Allolevad tulemused on endiselt domeeni {target} kohta."
+        "previousResult": "Allolevad tulemused on endiselt domeeni {target} kohta.",
+        "changeTarget": "Muuda sihtmärki",
+        "collapseForm": "Peida"
       },
       "demo": {
         "title": "Domain Overview",
@@ -196,7 +198,12 @@
           "rate_limited": "Päring jäi päringupiirangu taha. Proovi varsti uuesti.",
           "provider_error": "Teenusepakkuja ei suutnud neid ridu tagastada.",
           "unexpected": "Ootamatu viga takistas kogumist."
-        }
+        },
+        "costDetails": "Kulu üksikasjad",
+        "pageBacklinks": "Tagasilingid",
+        "openPageBacklinks": "Uuri tee {path} tagasilinke",
+        "pagePages": "Pages",
+        "openPageInPages": "Open {path} in Pages"
       }
     }
   }

@@ -1,48 +1,25 @@
 ---
 title: "Notification preferences"
-description: "Read and update notification preferences."
+description: "Read and update your notification preferences for a project."
 ---
 
-Paths are relative to `/api/v1`. All routes use a project-scoped API key -
-`Authorization: Bearer <api_key>` - that must belong to the project in the
-path. See [Authentication](/authentication) for scopes.
+Notification preferences control which notifications you receive for one
+project. They are personal: each member has their own. Project-wide Slack and
+webhook delivery is managed separately, through [alert rules](/api/alert-rules)
+and [webhook endpoints](/api/webhooks).
 
 | Method | Path | Purpose |
 | - | - | - |
-| `GET` | `/projects/{project_id}/notification-preferences` | Read channel and event preferences. |
-| `PATCH` | `/projects/{project_id}/notification-preferences` | Update notification preferences. |
+| `GET` | `/api/v1/projects/{project_id}/notification-preferences` | Read your preferences. |
+| `PATCH` | `/api/v1/projects/{project_id}/notification-preferences` | Update your preferences. |
 
-Preferences affect future notifications; they do not delete existing feed or
-delivery-attempt records. PATCH updates personal fields only. Managers control
-project Slack and webhook delivery through the individual channel commands.
-The deprecated `alert_slack` and `alert_webhook` fields are still accepted but
-ignored on PATCH; sending either returns a `Deprecation` header and a
-`warnings` entry naming the field. If a
-save cannot be confirmed, a 500 problem response includes the current persisted
-preferences in `details.current_preferences` when they can be read.
-
-The generated
-[OpenAPI JSON](https://bisibility.com/api/v1/openapi.json) remains the
-machine-readable source of truth for request and response schemas.
-
-## Related operations
-
-- [`GET /projects/{project_id}/notification-preferences`](/api-reference/alerts/get-notification-preferences) (`getNotificationPreferences`)
-- [`PATCH /projects/{project_id}/notification-preferences`](/api-reference/alerts/update-notification-preferences) (`updateNotificationPreferences`)
-
-Exact request and response schemas live in the generated API Reference.
+Changes apply to future notifications. Existing feed entries and delivery
+records stay. If a save cannot be confirmed, the `500` problem response includes
+the stored preferences in `details.current_preferences` when they can be read.
 
 ## Check summaries
 
-The response includes `check_notification_setting` (`all`, `important`, or `none`),
-`check_notification_top_n` (default `10`), and `check_notification_position_move`
-(default `5`). Both thresholds accept integers from `1` to `100`, inclusive.
-A missing preference row uses `important`, `10`, and `5`.
-
-- `all`: manual app run summaries and every nonempty scheduled app check window.
-- `important`: manual app run summaries and scheduled windows with significant changes,
-  failures, or under-review checks without a delivered incident.
-- `none`: no check summaries. Provider incidents have their own preference.
+Check summaries tell you how runs went. Three fields control them:
 
 ```json
 {
@@ -52,17 +29,26 @@ A missing preference row uses `important`, `10`, and `5`.
 }
 ```
 
-`check_in_app` is deprecated. Reads derive it from the setting: `false` only for
-`none`, otherwise `true`. Writes ignore it, including when an older client echoes
-`true` or `false`. Sending it cannot change the setting or thresholds. A write with
-the new fields applies those fields even when `check_in_app` is also present.
-Legacy writes return `Deprecation: @1792800000` and a `warnings` array entry with
-`code: "deprecated_field"`, `field: "check_in_app"`, and a migration message.
-MCP preference tools use the same rules and include the warning in their JSON result.
+- `all`: a summary for every manual run and every scheduled window with results.
+- `important` (default): manual run summaries, plus scheduled windows with
+  significant changes, failures, or deferred checks. A check under review
+  triggers a scheduled summary only if you have not already received its
+  incident notification.
+- `none`: no check summaries.
 
-Instance import maps legacy rows with `check_in_app: true`, `false`, or missing to
-`important`. New setting and threshold fields survive export and import unchanged.
-Grouped summary delivery requires the instance's separately enabled summary switch;
-adding or updating these preference fields does not activate it.
+`check_notification_top_n` (default `10`) and `check_notification_position_move`
+(default `5`) set what counts as significant. Both accept integers from `1` to
+`100`. Grouped summary delivery also needs the instance's summary switch turned
+on; saving these fields does not turn it on.
 
-Provider incidents use the separate `provider_incident_in_app` boolean, which defaults to `true`. Changing check summaries does not change this preference.
+## Provider incidents
+
+`provider_incident_in_app` (default `true`) controls in-app notices about
+provider problems. It is separate from check summaries.
+
+## Related operations
+
+- [`GET /projects/{project_id}/notification-preferences`](/api-reference/alerts/get-notification-preferences) (`getNotificationPreferences`)
+- [`PATCH /projects/{project_id}/notification-preferences`](/api-reference/alerts/update-notification-preferences) (`updateNotificationPreferences`)
+
+Exact request and response schemas live in the generated API Reference.

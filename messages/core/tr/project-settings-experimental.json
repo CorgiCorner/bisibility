@@ -5,6 +5,7 @@
     "module": {
       "competitors": "Rakipler"
     },
-    "saveError": "Deneysel modüller kaydedilemedi."
+    "saveError": "Deneysel modüller kaydedilemedi.",
+    "empty": "Şu anda kullanılabilir deneysel modül yok."
   }
 }

@@ -1,32 +1,29 @@
 ---
 title: "Competitors"
-description: "Manage the competitor domains tracked for a project."
+description: "Add, list, and remove the competitor domains tracked for a project."
 ---
 
-Paths are relative to `/api/v1`. All routes use a project-scoped API key -
-`Authorization: Bearer <api_key>` - that must belong to the project in the
-path. See [Authentication](/authentication) for scopes.
+Competitors are domains you compare your rankings against. Their metrics come
+from your existing rank checks, so adding one sends no provider request.
+Listing requires the `read` scope, adding requires the `write` scope, and
+removing requires an admin or owner role.
 
-| Method | Path | Purpose |
-| - | - | - |
-| `GET` | `/projects/{project_id}/competitors` | List managed competitors. |
-| `POST` | `/projects/{project_id}/competitors` | Add a competitor domain and label. |
-| `DELETE` | `/projects/{project_id}/competitors/{competitor_id}` | Remove a competitor through the project-scoped route. |
-| `DELETE` | `/competitors/{competitor_id}` | Remove the same resource through the short route. |
+```bash
+curl "$BISIBILITY_BASE_URL/projects/prj_a00000000000000000000000/competitors" \
+  -X POST \
+  -H "Authorization: Bearer $BISIBILITY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{ "domain": "competitor.example", "label": "Competitor" }'
+```
 
-Competitor metrics are derived from rank-check results. Adding a competitor does
-not trigger a provider request by itself.
+Remove a competitor through the project route or the short
+`/competitors/{competitor_id}` route; both do the same thing.
 
-Reports compare one market at a time. A market is a location and language pair,
-plus the selected device for the report. Language-qualified locations remain
-separate: results for `ES` (Spanish) are not combined with `ES@en` (English).
-Share of voice needs search-volume data, so a tracked market whose language is
-not supported by Research remains available for position checks but is disabled
-in the competitor market selector. See [Markets and languages](/markets).
-
-The generated
-[OpenAPI JSON](https://bisibility.com/api/v1/openapi.json) remains the
-machine-readable source of truth for request and response schemas.
+Competitor reports compare one market and device at a time. A market is a
+location and language pair, so `ES` (Spanish) and `ES@en` (English) stay
+separate. Share of voice requires search volume. If **Keyword Research** does
+not support a market's language, you can still track that market but cannot
+select it for competitor reports. See [Markets and languages](/markets).
 
 ## Related operations
 
@@ -34,5 +31,3 @@ machine-readable source of truth for request and response schemas.
 - [`POST /projects/{project_id}/competitors`](/api-reference/competitors/add-a-competitor) (`addCompetitor`)
 - [`DELETE /competitors/{competitor_id}`](/api-reference/competitors/remove-a-competitor-by-id) (`removeCompetitor`)
 - [`DELETE /projects/{project_id}/competitors/{competitor_id}`](/api-reference/competitors/remove-a-project-competitor) (`removeProjectCompetitor`)
-
-Exact request and response schemas live in the generated API Reference.

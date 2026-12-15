@@ -126,7 +126,8 @@
         "rule": "नियम",
         "project": "प्रोजेक्ट",
         "condition": "शर्त"
-      }
+      },
+      "anyTrackedCompetitor": "कोई भी ट्रैक किया गया प्रतिस्पर्धी"
     },
     "delivery": {
       "deadLetter": "विफल / डेड लेटर",
@@ -175,7 +176,8 @@
       "statusLearning": "सीख रहा है",
       "statusSetup": "सेटअप चाहिए",
       "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · क्लिक में गिरावट · {percent, number}%} rise {AI Search · क्लिक में बढ़ोतरी · {percent, number}%} other {AI Search मेट्रिक में बदलाव · {percent, number}%}}} impressions {{direction, select, drop {AI Search · इंप्रेशन में गिरावट · {percent, number}%} rise {AI Search · इंप्रेशन में बढ़ोतरी · {percent, number}%} other {AI Search मेट्रिक में बदलाव · {percent, number}%}}} ctr {{direction, select, drop {AI Search · CTR में गिरावट · {percent, number}%} rise {AI Search · CTR में बढ़ोतरी · {percent, number}%} other {AI Search मेट्रिक में बदलाव · {percent, number}%}}} other {AI Search मेट्रिक में बदलाव · {percent, number}%}}",
-      "aiSearchPeriod": "{days, number} दिन"
+      "aiSearchPeriod": "{days, number} दिन",
+      "anyTrackedCompetitor": "कोई भी ट्रैक किया गया प्रतिस्पर्धी"
     },
     "drawer": {
       "savePaused": "पॉज़ स्थिति में सहेजें",
@@ -296,7 +298,13 @@
         "target": "कम से कम एक लक्ष्य चुनें।",
         "thresholdPosition": "सीमा स्थिति चुनें।",
         "topN": "Top N सीमा चुनें।"
-      }
+      },
+      "anyTrackedCompetitor": "कोई भी ट्रैक किया गया प्रतिस्पर्धी",
+      "chooseCompetitor": "प्रतिस्पर्धी चुनें",
+      "customCompetitorDomain": "कस्टम डोमेन...",
+      "customCompetitorLabel": "कस्टम प्रतिस्पर्धी डोमेन",
+      "useAnyTrackedCompetitor": "या किसी भी ट्रैक किए गए प्रतिस्पर्धी को देखें",
+      "customCompetitorPlaceholder": "competitor.com"
     },
     "webhook": {
       "description": "इवेंट: alert.fired, alert.digest और alert.daily_cap_reached। इस प्रोजेक्ट का हर सक्रिय एंडपॉइंट वेबहुक चैनल के हर अलर्ट को प्राप्त करता है। HMAC सीक्रेट स्टोरेज में एन्क्रिप्टेड रहता है, केवल लिखा जा सकता है और वापस पढ़ा नहीं जा सकता।",

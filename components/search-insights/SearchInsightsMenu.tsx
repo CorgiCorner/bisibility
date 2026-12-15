@@ -97,9 +97,9 @@ export function SearchInsightsMenuSkeleton({ ariaLabel }: Readonly<{ ariaLabel: 
       role="status"
     >
       <span className="flex w-full items-center gap-2.5">
-        <span className="h-[15px] w-[15px] shrink-0 animate-pulse rounded-full bg-bg-inset" />
-        <span className="h-3 flex-1 animate-pulse rounded-full bg-bg-inset" />
-        <span className="h-[19px] w-14 shrink-0 animate-pulse rounded-full border border-border bg-bg-sunken" />
+        <span className="h-[15px] w-[15px] shrink-0 motion-safe:animate-pulse rounded-full bg-bg-inset" />
+        <span className="h-3 flex-1 motion-safe:animate-pulse rounded-full bg-bg-inset" />
+        <span className="h-[19px] w-14 shrink-0 motion-safe:animate-pulse rounded-full bg-bg-sunken" />
       </span>
     </li>
   );

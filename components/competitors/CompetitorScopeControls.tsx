@@ -4,6 +4,7 @@ import { MarketCombobox } from "@/components/markets/MarketCombobox";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { competitorScopeHref } from "@/lib/competitors/scope-model";
 import type { CompetitorMarketOption, CompetitorsViewModel } from "@/lib/competitors/types";
+import type { CompetitorWorkspaceTab } from "@/lib/competitors/workspace-navigation";
 import type { ProjectMarketsView } from "@/lib/queries/project-markets";
 import { DeviceMobileIcon as DeviceMobile } from "@phosphor-icons/react/dist/csr/DeviceMobile";
 import { InfoIcon as Info } from "@phosphor-icons/react/dist/csr/Info";
@@ -17,6 +18,7 @@ type CompetitorScopeControlsProps = {
   projectMarkets?: ProjectMarketsView;
   projectRef: string;
   scope: CompetitorsViewModel["scope"];
+  tab?: CompetitorWorkspaceTab | null;
   viewId?: string | null;
 };
 
@@ -25,6 +27,7 @@ export function CompetitorScopeControls({
   projectRef,
   projectMarkets,
   scope,
+  tab,
   viewId,
 }: Readonly<CompetitorScopeControlsProps>) {
   const t = useTranslations("projectCompetitors.ui");
@@ -37,8 +40,20 @@ export function CompetitorScopeControls({
       : null);
   if (!current) return null;
 
-  const navigate = (next: typeof current) =>
-    router.push(competitorScopeHref(projectRef, next, viewId));
+  const navigate = (next: typeof current) => {
+    const gapFilters =
+      tab === "gap" && typeof window !== "undefined"
+        ? (() => {
+            const params = new URLSearchParams(window.location.search);
+            return {
+              outcome: params.get("outcome"),
+              q: params.get("q"),
+              rival: params.get("rival"),
+            };
+          })()
+        : undefined;
+    router.push(competitorScopeHref(projectRef, next, viewId, tab, gapFilters));
+  };
   const deviceOptions = [
     { icon: Monitor, label: t("desktop"), value: "desktop" as const },
     { icon: DeviceMobile, label: t("mobile"), value: "mobile" as const },

@@ -2342,6 +2342,21 @@
         "promptSchedules": "Promptcontroles per week"
       },
       "previewFailed": "Het voorbeeld van deze wijziging kon niet worden geladen. Probeer het opnieuw."
+    },
+    "domainContext": {
+      "aria": "Domeinmodules",
+      "domainOverview": "Domain Overview",
+      "backlinks": "Backlinks",
+      "competitors": "Concurrenten",
+      "quickPickAria": "Snelle domeinkeuze",
+      "quickPickLabel": "Snel wisselen:",
+      "yourSite": "Jouw site",
+      "moreCompetitors": "+{count, number} meer",
+      "lessCompetitors": "Minder tonen",
+      "tracked": "Gevolgd",
+      "trackCompetitor": "Concurrent volgen",
+      "tracking": "Toevoegen...",
+      "trackError": "Kan concurrent niet toevoegen. Vernieuw en probeer opnieuw."
     }
   }
 }

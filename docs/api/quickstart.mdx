@@ -1,15 +1,14 @@
 ---
 title: "API quickstart"
-description: "Authenticate and make your first successful bisibility REST API request."
+description: "Authenticate and make your first bisibility REST API request."
 ---
 
-Use this path to verify a bearer credential against the REST API by listing the
-projects it can access.
+Check that a credential works by listing the projects it can access.
 
-## 1. Choose the API root
+## 1. Set the API root
 
-Use the regional API root shown by your hosted project, or your self-hosted app
-origin with `/api/v1` appended:
+Use your app address with `/api/v1` appended. For the hosted Cloud, use the
+regional host shown in the [API overview](/api/overview).
 
 ```bash
 export BISIBILITY_BASE_URL="https://rank.example.com/api/v1"
@@ -17,12 +16,13 @@ export BISIBILITY_BASE_URL="https://rank.example.com/api/v1"
 
 ## 2. Create a credential
 
-Create a project API key in **Project Settings -> API keys** for one-project
-automation, or a personal access token in **Account -> Security** for user or
-cross-project automation. [Authentication](/authentication) explains the
-choice, permissions, and secret lifecycle.
+- **Project API key** for automation in one project: **Settings > Developers >
+  API keys**.
+- **Personal access token** for automation across your projects:
+  **Account > Security**.
 
-Store the credential in your secret manager, then expose it to this shell:
+[Authentication](/authentication) explains the choice and permissions. Keep the
+secret in your secret manager and expose it to this shell:
 
 ```bash
 export BISIBILITY_TOKEN="bsb_key_live_..."
@@ -35,42 +35,30 @@ curl --fail-with-body "$BISIBILITY_BASE_URL/projects" \
   -H "Authorization: Bearer $BISIBILITY_TOKEN"
 ```
 
-The same first request in JavaScript:
+The same request in JavaScript:
 
 ```javascript
-const baseUrl = process.env.BISIBILITY_BASE_URL;
-const token = process.env.BISIBILITY_TOKEN;
-
-if (!baseUrl || !token) {
-  throw new Error(
-    "Set BISIBILITY_BASE_URL and BISIBILITY_TOKEN before running this example.",
-  );
-}
-
-const response = await fetch(`${baseUrl}/projects`, {
-  headers: {
-    Authorization: `Bearer ${token}`,
-  },
+const response = await fetch(`${process.env.BISIBILITY_BASE_URL}/projects`, {
+  headers: { Authorization: `Bearer ${process.env.BISIBILITY_TOKEN}` },
 });
-
-if (!response.ok) {
-  throw new Error(`${response.status} ${await response.text()}`);
-}
+if (!response.ok) throw new Error(`${response.status} ${await response.text()}`);
 
 const body = await response.json();
-
-for (const project of body.data) {
-  console.log(project.id, project.name);
-}
+for (const project of body.data) console.log(project.id, project.name);
 ```
 
-A successful request returns `200 OK` with a `data` array of projects and
-pagination metadata. A project API key returns its one project; a personal
-access token returns the projects available through the user's memberships.
-For the exact request and response contract, see the
-[GET projects API reference][api-reference-projects].
+## Verify
 
-For a rejected request, use the
-[authentication troubleshooting table](/authentication#troubleshoot-the-first-request).
+The request returns `200 OK` with a `data` array. A project API key returns its
+one project. A personal access token returns one page of your projects.
+To get the next page, pass `meta.next_cursor` as the `cursor` query parameter.
+Stop when `meta.next_cursor` is `null`.
+The full contract is in the [list projects reference][api-reference-projects].
+If the request fails, look up the error code in [API errors](/api/errors).
+
+## Next step
+
+See [Choose a tool](/sdks/overview) to pick a typed client, or connect an AI
+agent through the [MCP server](/sdks/mcp).
 
 [api-reference-projects]: /api-reference/projects/list-projects-visible-to-this-api-key

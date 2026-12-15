@@ -18,6 +18,29 @@ export const siteAuditRule = z.enum([
 ]);
 
 export type SiteAuditRule = z.infer<typeof siteAuditRule>;
+export type SiteAuditSeverity = "error" | "warning" | "info";
+
+export function siteAuditRuleSeverity(rule: SiteAuditRule): SiteAuditSeverity {
+  if (
+    rule === "http_5xx" ||
+    rule === "http_404" ||
+    rule === "http_error" ||
+    rule === "fetch_failed"
+  ) {
+    return "error";
+  }
+  if (
+    rule === "broken_internal_link" ||
+    rule === "missing_title" ||
+    rule === "missing_description" ||
+    rule === "h1_count" ||
+    rule === "missing_image_alt"
+  ) {
+    return "warning";
+  }
+  return "info";
+}
+
 export const siteAuditIssueOverview = z.object({
   groups: z.array(z.object({ rule: siteAuditRule, count: z.number().int().positive() })),
   fetched: z.number().int().nonnegative(),
@@ -76,10 +99,22 @@ export function auditIssuePageEvidence(
   }));
 }
 
-export function inlineAuditIssuePages(pages: SiteAuditPage[], rule: SiteAuditRule, after = 0) {
+export function inlineAuditIssuePages(
+  pages: SiteAuditPage[],
+  rule: SiteAuditRule,
+  after = 0,
+  urlQuery = "",
+) {
+  const needle = urlQuery.trim().toLowerCase();
   const affected = pages
-    .slice(after)
-    .filter((page) => page.issues.some((issue) => auditIssueRule(issue, page.status) === rule));
+    .filter((page) => {
+      if (!page.issues.some((issue) => auditIssueRule(issue, page.status) === rule)) return false;
+      if (!needle) return true;
+      return (
+        page.url.toLowerCase().includes(needle) || page.finalUrl.toLowerCase().includes(needle)
+      );
+    })
+    .slice(after);
   const observed =
     rule === "broken_internal_link" ? auditHttpStatuses(pages) : new Map<string, number>();
   return { pages: auditIssuePageEvidence(affected, observed), next: null };

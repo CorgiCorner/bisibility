@@ -9,11 +9,7 @@ import { useFormatDuration } from "@/lib/ui/use-format-duration";
 import { ClockCounterClockwiseIcon as Recent } from "@phosphor-icons/react/dist/csr/ClockCounterClockwise";
 import { XIcon as X } from "@phosphor-icons/react/dist/csr/X";
 import { useTranslations } from "next-intl";
-import {
-  type RecentBacklinksTarget,
-  recentTargetKey,
-  scopeLabel,
-} from "./backlinks-workspace-model";
+import { type RecentBacklinksTarget, recentTargetKey } from "./backlinks-workspace-model";
 
 type RecentTargetsProps = {
   onOpen: (target: RecentBacklinksTarget) => void;
@@ -36,6 +32,7 @@ function relativePastLabel(
 
 export function RecentTargets({ onOpen, onRemove, targets }: Readonly<RecentTargetsProps>) {
   const presentAmount = usePaymentAmountFormatter();
+  const tAnalyze = useTranslations("projectBacklinks.workspace.analyze");
   const tSnapshot = useTranslations("projectBacklinks.workspace.snapshot");
   const t = useTranslations("projectBacklinks.workspace.recent");
   const formatDuration = useFormatDuration();
@@ -70,7 +67,7 @@ export function RecentTargets({ onOpen, onRemove, targets }: Readonly<RecentTarg
                   {target.provider
                     ? `${target.provider === "unknown" ? tSnapshot("unknownSource") : (PROVIDER_CATALOG.find((entry) => entry.id === target.provider)?.label ?? target.provider)} · `
                     : null}
-                  {scopeLabel(target.targetScope)} -{" "}
+                  {tAnalyze(target.targetScope === "site" ? "wholeSite" : "exactPage")} -{" "}
                   {relativePastLabel(new Date(target.fetchedAt), now, tSnapshot)}
                 </span>
                 <PaymentChargeLine

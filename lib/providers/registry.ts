@@ -15,7 +15,9 @@ import {
   fakeBacklinksHistory,
   fakeBacklinksRows,
   fakeBacklinksSummary,
+  fakeReferringDomains,
 } from "./serp/fake-backlinks";
+import { fakeOrganicCompetitors } from "./serp/fake-competitors";
 import { localSequenceProvider } from "./serp/local-sequence";
 import { localSequenceProviderEnabled } from "./serp/synthetic-mode";
 import { syntheticSerpObservation } from "./serp/synthetic-observation";
@@ -115,6 +117,12 @@ function fakeSerpProvider(id: string, label: string): SerpProvider {
           },
           async fetchBacklinksRows(credentials, input) {
             return syntheticProviderResult(credentials, () => fakeBacklinksRows(input));
+          },
+          async fetchReferringDomains(credentials, input) {
+            return syntheticProviderResult(credentials, () => fakeReferringDomains(input));
+          },
+          async fetchOrganicCompetitors(credentials, input) {
+            return syntheticProviderResult(credentials, () => fakeOrganicCompetitors(input));
           },
         }
       : {}),

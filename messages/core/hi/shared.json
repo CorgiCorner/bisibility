@@ -2342,6 +2342,21 @@
         "promptSchedules": "प्रति सप्ताह प्रॉम्प्ट जांच"
       },
       "previewFailed": "इस बदलाव का प्रीव्यू नहीं हो सका। फिर कोशिश करें।"
+    },
+    "domainContext": {
+      "aria": "डोमेन मॉड्यूल",
+      "domainOverview": "Domain Overview",
+      "backlinks": "Backlinks",
+      "competitors": "प्रतिस्पर्धी",
+      "quickPickAria": "त्वरित डोमेन स्विचर",
+      "quickPickLabel": "त्वरित चयन:",
+      "yourSite": "आपकी साइट",
+      "moreCompetitors": "+{count, number} और",
+      "lessCompetitors": "कम दिखाएँ",
+      "tracked": "ट्रैक किया गया",
+      "trackCompetitor": "प्रतिस्पर्धी ट्रैक करें",
+      "tracking": "जोड़ा जा रहा है...",
+      "trackError": "प्रतिस्पर्धी जोड़ा नहीं जा सका। रीफ़्रेश करें और फिर प्रयास करें।"
     }
   }
 }

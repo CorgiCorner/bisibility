@@ -5,6 +5,7 @@
     "module": {
       "competitors": "Konkurrenter"
     },
-    "saveError": "Eksperimentelle moduler kunne ikke gemmes."
+    "saveError": "Eksperimentelle moduler kunne ikke gemmes.",
+    "empty": "Der er ingen eksperimentelle moduler tilgængelige lige nu."
   }
 }

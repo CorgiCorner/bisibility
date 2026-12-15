@@ -1,17 +1,21 @@
 "use client";
 
-import { AddCompetitorAction } from "@/components/competitors/AddCompetitorAction";
 import { ComparisonScopeDrawer } from "@/components/competitors/ComparisonScopeDrawer";
-import { CompetitorSavedViewsControl } from "@/components/competitors/CompetitorSavedViewsControl";
-import { CompetitorScopeControls } from "@/components/competitors/CompetitorScopeControls";
-import { HeadToHeadTable } from "@/components/competitors/HeadToHeadTable";
-import { ShareOfVoiceCard } from "@/components/competitors/ShareOfVoiceCard";
+import { CompetitorsComparisonToolbar } from "@/components/competitors/CompetitorsComparisonToolbar";
+import { CompetitorsTabContent } from "@/components/competitors/CompetitorsTabContent";
+import { CompetitorsWorkspaceHeader } from "@/components/competitors/CompetitorsWorkspaceHeader";
+import type { ReplaceMarketsAction } from "@/components/competitors/set/OverrideCell";
+import type { RemoveCompetitorAction } from "@/components/competitors/set/RemoveCompetitorDialog";
 import type { KeywordWorkspaceActions } from "@/components/keywords/action-utils";
-import { AddKeywordDrawer } from "@/components/keywords/add/AddKeywordDrawer";
-import { Button } from "@/components/ui/Button";
-import { EmptyState } from "@/components/ui/EmptyState";
-import { ModuleMark } from "@/components/ui/ModuleMark";
-import { downloadCompetitorMarketCsv } from "@/lib/competitors/competitor-csv";
+import { DomainModuleSwitcher } from "@/components/research/DomainModuleSwitcher";
+import type {
+  CompetitorDetails,
+  UpdateCompetitorDetailsInput,
+} from "@/lib/actions/competitor-set-input";
+import type {
+  DiscoverOrganicCompetitorsAction,
+  ReadCachedOrganicCompetitorsAction,
+} from "@/lib/actions/competitors";
 import { buildCompetitorMarket } from "@/lib/competitors/competitor-market-model";
 import { useCompetitorDraft } from "@/lib/competitors/draft-store";
 import {
@@ -20,62 +24,101 @@ import {
 } from "@/lib/competitors/saved-view-model";
 import { competitorViewLegacyScope } from "@/lib/competitors/saved-view-v2-model";
 import type { CompetitorFilter, CompetitorsViewModel } from "@/lib/competitors/types";
+import {
+  type CompetitorWorkspaceTab,
+  defaultCompetitorTab,
+} from "@/lib/competitors/workspace-navigation";
 import type { DeleteSavedViewInput } from "@/lib/keywords/saved-view-model";
+import type { CompetitorDiscoveryData } from "@/lib/queries/competitor-discovery";
+import type { CompetitorSetSettingsModel } from "@/lib/queries/competitor-set-settings";
 import type { ProjectMarketsView } from "@/lib/queries/project-markets";
-import { appPath, type ProjectRef } from "@/lib/routing/app-path";
+import type { ProjectRef } from "@/lib/routing/app-path";
 import type { KeywordPersonalViewContext } from "@/lib/saved-views/keyword-personal-context";
 import type {
   CompetitorSavedView,
   CreateProjectSavedViewInput,
   SavedViewResource,
 } from "@/lib/saved-views/model";
-import { CaretRightIcon as CaretRight } from "@phosphor-icons/react/dist/csr/CaretRight";
-import { FunnelSimpleIcon as FunnelSimple } from "@phosphor-icons/react/dist/csr/FunnelSimple";
-import { UploadSimpleIcon as UploadSimple } from "@phosphor-icons/react/dist/csr/UploadSimple";
-import { UsersThreeIcon as UsersThree } from "@phosphor-icons/react/dist/csr/UsersThree";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 
 type CompetitorsWorkspaceProps = Partial<Pick<KeywordWorkspaceActions, "addKeywordsAction">> & {
+  activeTab?: CompetitorWorkspaceTab;
   activeViewId: string | null;
+  addCompetitorAction?: (input: unknown) => Promise<unknown>;
+  addManualCompetitorAction?: (
+    input: CompetitorDetails & { projectId: string },
+  ) => Promise<unknown>;
   canCreate: boolean;
+  canCreateAlert?: boolean;
+  canCreateSharedView?: boolean;
   canDelete: boolean;
   canUpdate: boolean;
+  competitorSet?: CompetitorSetSettingsModel | null;
+  confirmSuggestedAction?: (input: unknown) => Promise<unknown>;
   createSavedViewAction?: (input: CreateProjectSavedViewInput) => Promise<SavedViewResource>;
   deletableSavedViewIds: readonly string[];
   deleteSavedViewAction?: (input: DeleteSavedViewInput) => Promise<unknown>;
+  discoverCompetitorsAction?: DiscoverOrganicCompetitorsAction;
+  discoveryData?: CompetitorDiscoveryData | null;
+  dismissSuggestionAction?: (input: unknown) => Promise<unknown>;
+  explicitViewParam?: string | null;
   initialFilter: CompetitorFilter;
-  projectRef: ProjectRef;
-  projectMarkets?: ProjectMarketsView;
-  savedViews: CompetitorSavedView[];
-  view: CompetitorsViewModel;
+  initialOutcome?: string | null;
+  initialQuery?: string | null;
+  initialRival?: string | null;
   personalViews?: KeywordPersonalViewContext;
-  canCreateSharedView?: boolean;
+  projectDomain?: string;
+  projectMarkets?: ProjectMarketsView;
+  projectRef: ProjectRef;
+  readCachedCompetitorsAction?: ReadCachedOrganicCompetitorsAction;
+  removeCompetitorAction?: RemoveCompetitorAction;
+  replaceMarketsAction?: ReplaceMarketsAction;
+  savedViews: CompetitorSavedView[];
+  updateCompetitorAction?: (input: UpdateCompetitorDetailsInput) => Promise<unknown>;
+  view: CompetitorsViewModel;
 };
 
 export function CompetitorsWorkspace({
+  activeTab: requestedTab,
   activeViewId,
+  addCompetitorAction,
   addKeywordsAction,
+  addManualCompetitorAction,
   canCreate,
+  canCreateAlert = false,
+  canCreateSharedView = false,
   canDelete,
   canUpdate,
+  competitorSet,
+  confirmSuggestedAction,
   createSavedViewAction,
   deletableSavedViewIds,
   deleteSavedViewAction,
+  discoverCompetitorsAction,
+  discoveryData,
+  dismissSuggestionAction,
+  explicitViewParam,
   initialFilter,
-  projectRef,
-  projectMarkets,
-  savedViews,
-  view,
+  initialOutcome,
+  initialQuery,
+  initialRival,
   personalViews,
-  canCreateSharedView = false,
+  projectDomain,
+  projectMarkets,
+  projectRef,
+  readCachedCompetitorsAction,
+  removeCompetitorAction,
+  replaceMarketsAction,
+  savedViews,
+  updateCompetitorAction,
+  view,
 }: Readonly<CompetitorsWorkspaceProps>) {
-  const t = useTranslations("projectCompetitors.workspace");
   const router = useRouter();
   const [scopeOpen, setScopeOpen] = useState(false);
   const [trackOpen, setTrackOpen] = useState(false);
+
+  const activeTab = requestedTab ?? defaultCompetitorTab(view.managedCompetitors.length);
   const rawMarket = view.market;
   const draftKey = `competitors:${personalViews?.scopeKey ?? view.projectId}:${rawMarket?.key ?? "invalid"}:${activeViewId ?? "base"}`;
   const draft = useCompetitorDraft(draftKey, initialFilter);
@@ -90,118 +133,29 @@ export function CompetitorsWorkspace({
       tag: activeTag,
     } satisfies CompetitorFilter;
   }, [draft.filter, initialFilter, rawMarket]);
+
   const market = useMemo(
     () => (rawMarket ? buildCompetitorMarket(rawMarket, activeFilter) : null),
     [activeFilter, rawMarket],
   );
-
-  if (view.managedCompetitors.length === 0) {
-    return (
-      <div className="flex w-full min-w-0 flex-col">
-        <EmptyState
-          action={
-            canCreate ? (
-              <AddCompetitorAction
-                canCreate
-                projectId={view.projectId}
-                suggestions={view.suggestions}
-              />
-            ) : undefined
-          }
-          description={t("noCompetitorsDescription")}
-          mark={<ModuleMark bordered icon={UsersThree} />}
-          title={t("noCompetitorsTitle")}
-        />
-      </div>
-    );
-  }
-
-  if (view.markets.length === 0) {
-    const competitorNames = view.managedCompetitors
-      .map((competitor) => competitor.label)
-      .join(", ");
-    return (
-      <EmptyState
-        action={
-          <Link
-            className="inline-flex min-h-10 items-center gap-2 rounded-control border border-border-control bg-bg-elev px-4.5 text-[13.5px] font-semibold text-fg hover:border-border-control-hover hover:text-accent-text"
-            href={appPath(projectRef, "rank-tracker")}
-          >
-            {t("addKeywords")}
-            <CaretRight aria-hidden size={14} weight="regular" />
-          </Link>
-        }
-        description={t("noKeywordsDescription", {
-          count: view.managedCompetitors.length,
-          names: competitorNames,
-        })}
-        title={t("noKeywordsTitle")}
-      />
-    );
-  }
-
+  const trackedDomains = view.managedCompetitors.map((c) => c.domain);
   const requestedLocation = view.scope
-    ? view.markets.find((market) => market.locationId === view.scope?.locationId)
+    ? view.markets.find((item) => item.locationId === view.scope?.locationId)
     : null;
   const requestedScope = view.scope;
-  if (!rawMarket || !requestedScope || !market) {
-    return (
-      <div className="grid gap-5">
-        <CompetitorScopeControls
-          markets={view.markets}
-          projectRef={projectRef}
-          projectMarkets={projectMarkets}
-          scope={view.scope}
-          viewId={activeViewId}
-        />
-        <EmptyState
-          action={
-            requestedLocation && addKeywordsAction ? (
-              <Button onClick={() => setTrackOpen(true)}>{t("trackMarket")}</Button>
-            ) : undefined
-          }
-          description={t("marketNotTrackedDescription")}
-          title={t("marketNotTrackedTitle")}
-        />
-        {trackOpen && requestedLocation && requestedScope && addKeywordsAction ? (
-          <AddKeywordDrawer
-            addKeywordsAction={addKeywordsAction}
-            defaultDevice={requestedScope.device}
-            defaultLocation={requestedLocation.location}
-            defaultLocationSelection={{
-              canonicalKey: requestedLocation.canonicalKey,
-              cityName: requestedLocation.cityName,
-              countryCode: requestedLocation.countryCode,
-              displayName: requestedLocation.location,
-              hl: requestedLocation.hl,
-              kind: requestedLocation.locationKind,
-              languageLabel: requestedLocation.languageLabel,
-              regionName: requestedLocation.regionName,
-            }}
-            onClose={() => setTrackOpen(false)}
-            open
-            projectId={view.projectId}
-            projectMarkets={projectMarkets}
-          />
-        ) : null}
-      </div>
-    );
-  }
 
-  const config: CompetitorSavedViewConfig = {
-    filters: activeFilter,
-    scope: requestedScope,
-    surface: "competitors",
-    version: 1,
-  };
   const activeSavedView =
     personalViews?.views
       .filter((savedView) => savedView.surface === "competitors")
       .find((savedView) => savedView.id === activeViewId) ??
     savedViews.find((savedView) => savedView.id === activeViewId) ??
     null;
+  const config: CompetitorSavedViewConfig | null = requestedScope
+    ? { filters: activeFilter, scope: requestedScope, surface: "competitors", version: 1 }
+    : null;
   const scopeModified = Boolean(
     activeSavedView &&
+      config &&
       (activeSavedView.config.scope.device !== config.scope.device ||
         activeSavedView.config.scope.engine !== config.scope.engine ||
         activeSavedView.config.scope.locationId !== config.scope.locationId),
@@ -215,86 +169,116 @@ export function CompetitorsWorkspace({
           projectRef,
           activeSavedView.id,
           competitorViewLegacyScope(activeSavedView.config),
+          activeTab,
         ),
       );
     }
   }
 
+  const linkViewId = explicitViewParam !== undefined ? explicitViewParam : activeViewId;
+  const evidence = discoveryData?.suggestionEvidence ?? view.suggestionEvidence ?? [];
+  const discoveredCount = view.suggestions.length;
+  const gapOpportunityCount =
+    (market?.summary?.losingCount ?? 0) + (market?.summary?.missingCount ?? 0);
+  const showComparisonChrome =
+    (activeTab === "overview" || activeTab === "gap") &&
+    view.managedCompetitors.length > 0 &&
+    Boolean(market && rawMarket && requestedScope && config);
+
   return (
     <div className="flex w-full min-w-0 flex-col gap-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <CompetitorSavedViewsControl
-            activeViewId={activeViewId}
-            config={config}
-            createSavedViewAction={createSavedViewAction}
-            deletableSavedViewIds={deletableSavedViewIds}
-            deleteSavedViewAction={deleteSavedViewAction}
-            modified={draft.modified || scopeModified}
-            onDiscard={discardChanges}
-            onSaved={draft.clear}
-            projectId={view.projectId}
-            projectRef={projectRef}
-            savedViews={savedViews}
-            personalViews={personalViews}
-            onClearDraft={draft.clear}
-            canCreateSharedView={canCreateSharedView}
-          />
-          <Button
-            onClick={() => setScopeOpen(true)}
-            size="sm"
-            startIcon={<FunnelSimple weight="regular" aria-hidden size={13} />}
-            variant="secondary"
-          >
-            {t("comparisonScope")}
-          </Button>
-          <Button
-            onClick={() => downloadCompetitorMarketCsv(market)}
-            size="sm"
-            startIcon={<UploadSimple weight="regular" aria-hidden size={13} />}
-            variant="secondary"
-          >
-            {t("export")}
-          </Button>
-          {canCreate ? (
-            <AddCompetitorAction
-              canCreate
-              projectId={view.projectId}
-              suggestions={view.suggestions}
-            />
-          ) : null}
-        </div>
-      </div>
+      {projectDomain ? (
+        <DomainModuleSwitcher active="competitors" projectRef={projectRef} target={projectDomain} />
+      ) : null}
 
-      <ShareOfVoiceCard
+      <CompetitorsWorkspaceHeader
+        activeTab={activeTab}
+        activeViewId={linkViewId}
+        canCreate={canCreate}
+        discoveredCount={discoveredCount}
+        gapOpportunityCount={gapOpportunityCount}
+        managedCount={view.managedCompetitors.length}
+        projectDomain={projectDomain}
+        projectId={view.projectId}
+        projectRef={projectRef}
+        scope={view.scope}
+        suggestions={view.suggestions}
+      />
+
+      {showComparisonChrome && market && config ? (
+        <CompetitorsComparisonToolbar
+          activeFilter={activeFilter}
+          activeTab={activeTab}
+          activeViewId={activeViewId}
+          canCreateSharedView={canCreateSharedView}
+          config={config}
+          createSavedViewAction={createSavedViewAction}
+          deletableSavedViewIds={deletableSavedViewIds}
+          deleteSavedViewAction={deleteSavedViewAction}
+          linkViewId={linkViewId}
+          market={market}
+          modified={draft.modified || scopeModified}
+          onClearDraft={draft.clear}
+          onDiscard={discardChanges}
+          onFilterChange={draft.setFilter}
+          onOpenScope={() => setScopeOpen(true)}
+          personalViews={personalViews}
+          projectId={view.projectId}
+          projectMarkets={projectMarkets}
+          projectRef={projectRef}
+          savedViews={savedViews}
+          view={view}
+        />
+      ) : null}
+
+      <CompetitorsTabContent
+        activeFilter={activeFilter}
+        activeTab={activeTab}
+        activeViewId={linkViewId}
+        addCompetitorAction={addCompetitorAction}
+        addKeywordsAction={addKeywordsAction}
+        addManualCompetitorAction={addManualCompetitorAction}
+        canCreate={canCreate}
+        canCreateAlert={canCreateAlert}
         canDelete={canDelete}
         canUpdate={canUpdate}
-        filter={activeFilter}
+        competitorSet={competitorSet}
+        confirmSuggestedAction={confirmSuggestedAction}
+        discoverCompetitorsAction={discoverCompetitorsAction}
+        discoveryData={discoveryData}
+        dismissSuggestionAction={dismissSuggestionAction}
+        evidence={evidence}
+        initialOutcome={initialOutcome}
+        initialQuery={initialQuery}
+        initialRival={initialRival}
         market={market}
         onFilterChange={draft.setFilter}
-        projectId={view.projectId}
-        scopeControls={
-          <CompetitorScopeControls
-            markets={view.markets}
-            projectRef={projectRef}
-            projectMarkets={projectMarkets}
-            scope={view.scope}
-            viewId={activeViewId}
-          />
-        }
+        onTrackClose={() => setTrackOpen(false)}
+        onTrackOpen={() => setTrackOpen(true)}
+        projectDomain={projectDomain}
+        projectMarkets={projectMarkets}
+        projectRef={projectRef}
+        rawMarket={rawMarket}
+        readCachedCompetitorsAction={readCachedCompetitorsAction}
+        removeCompetitorAction={removeCompetitorAction}
+        replaceMarketsAction={replaceMarketsAction}
+        requestedLocation={requestedLocation}
+        requestedScope={requestedScope}
+        trackOpen={trackOpen}
+        trackedDomains={trackedDomains}
+        updateCompetitorAction={updateCompetitorAction}
+        view={view}
       />
-      <HeadToHeadTable
-        key={`${market.key}:${activeFilter.position}:${activeFilter.tag ?? "all"}:${activeFilter.excludedKeywordIds.join(",")}`}
-        market={market}
-        onExport={() => downloadCompetitorMarketCsv(market)}
-      />
-      <ComparisonScopeDrawer
-        filter={activeFilter}
-        market={rawMarket}
-        onChange={draft.setFilter}
-        onClose={() => setScopeOpen(false)}
-        open={scopeOpen}
-      />
+
+      {rawMarket ? (
+        <ComparisonScopeDrawer
+          filter={activeFilter}
+          market={rawMarket}
+          onChange={draft.setFilter}
+          onClose={() => setScopeOpen(false)}
+          open={scopeOpen}
+        />
+      ) : null}
     </div>
   );
 }

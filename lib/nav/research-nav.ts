@@ -26,7 +26,6 @@ export const aiVisibilityNavEntry = {
 
 export const aiSearchNavEntries = [
   {
-    badge: "new",
     group: "ai",
     keywords: ["prompt playground", "compare models", "llm"],
     label: "Model Playground",

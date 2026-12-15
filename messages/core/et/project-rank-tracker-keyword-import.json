@@ -393,7 +393,10 @@
             "bestRetainedShort": "Parim säilitatud #{position}",
             "retainedUrlShort": "Viimati teada",
             "freshnessUnknownHelp": "Me ei saa kinnitada, kui värske see tulemus on."
-          }
+          },
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "runChecks": {
           "top": "Top {depth, number}",
@@ -715,7 +718,10 @@
           "aiOverviewShown": "Salvestatud AI Overview",
           "aiOverviewShownDescription": "Viimane lõpetatud kontroll salvestas AI Overview tulemuse.",
           "volumeMinimumAria": "Minimaalne igakuine otsingumaht",
-          "volumeMaximumAria": "Maksimaalne igakuine otsingumaht"
+          "volumeMaximumAria": "Maksimaalne igakuine otsingumaht",
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "savedViews": {
           "allKeywords": "Kõik märksõnad",

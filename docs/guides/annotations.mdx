@@ -1,0 +1,39 @@
+---
+title: "Annotations"
+description: "Mark site changes and see Google updates, deploys, and sitemap changes on your charts."
+---
+
+**Annotations** collects the moments that explain a change in your numbers: your own notes,
+Google updates, deploys, content changes, and sitemap changes. Each one appears as a marker
+on charts.
+
+## Add a note
+
+1. Open **Annotations**.
+2. Describe what you changed, for example "Added FAQ to 20 tool pages".
+3. Choose today or a day up to 90 days ago. Apply the note to the **Whole project** or
+   one page.
+4. Select **Add note**.
+
+Adding a note needs the Editor role or higher. Deleting one requires the Admin or Owner role.
+
+## Automatic sources
+
+| Source | Where it comes from |
+| - | - |
+| **Google updates** | Google Search Status Dashboard. A rollout with a start and end date appears as a band. This source is on by default. |
+| **Sitemap changes** | [Sitemap monitoring](/guides/sitemap-monitoring) records added and removed URLs. If you self-host, set `SITEMAP_SYNC_ENABLED=true` on the worker. |
+| **Deploys** | A webhook from your hosting service or CI. See [Deploy webhooks](/api/deploy-webhooks). |
+| **Content** | A CMS webhook or the [Signals](/api/signals) API. |
+
+Connect deploys and content from **Settings > Developers**.
+
+## Read annotations
+
+The ruler at the top shows the last 90 days. Filter the list by **Notes**, **Google
+updates**, **Deploys**, **Content**, or **Sitemap**, and use **Hide automatic** to see only
+notes. Select an entry for its details.
+
+## Next step
+
+Measure a change against unchanged pages with **Compare** on [Pages](/guides/pages).

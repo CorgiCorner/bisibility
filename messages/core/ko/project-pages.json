@@ -324,7 +324,10 @@
       "pagespeed": "PageSpeed",
       "rank_tracker": "Rank Tracker",
       "search_console": "Search Console",
-      "sitemap": "사이트맵"
+      "sitemap": "사이트맵",
+      "site_audit": "Site Audit",
+      "domain_overview": "Domain Overview",
+      "backlinks": "Backlinks"
     },
     "sourcesLine": {
       "add": "소스 추가",

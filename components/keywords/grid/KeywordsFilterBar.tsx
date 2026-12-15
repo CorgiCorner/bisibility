@@ -10,10 +10,16 @@ import { Pill } from "@/components/ui/Pill";
 import { ToolbarSearch } from "@/components/ui/ToolbarSearch";
 import { useScrollEdges } from "@/components/ui/use-scroll-edges";
 import type { KeywordRow } from "@/lib/queries/keywords";
+import { cn } from "@/lib/ui/cn";
 import { XIcon as X } from "@phosphor-icons/react/dist/csr/X";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { KeywordsToolbarActions } from "./KeywordsToolbarActions";
+import {
+  detectKeywordColumnPreset,
+  KEYWORD_COLUMN_PRESET_IDS,
+  visibilityForKeywordColumnPreset,
+} from "./keyword-column-presets";
 import "./KeywordsToolbarActions.module.css";
 
 type KeywordsFilterBarProps = {
@@ -25,6 +31,7 @@ type KeywordsFilterBarProps = {
   filterChips: LocalizedKeywordFilterChip[];
   filterCount: number;
   id: string;
+  isGeneralView?: boolean;
   onClearFilters: () => void;
   onColumnSizingChange: (next: Record<string, number>) => void;
   onColumnOrderChange?: (next: readonly string[]) => void;
@@ -52,6 +59,7 @@ export function KeywordsFilterBar({
   filterChips,
   filterCount,
   id,
+  isGeneralView = false,
   onClearFilters,
   onColumnSizingChange,
   onColumnOrderChange,
@@ -70,8 +78,10 @@ export function KeywordsFilterBar({
   scopeChip,
 }: Readonly<KeywordsFilterBarProps>) {
   const t = useTranslations("projectRankTracker.list.filterBar");
+  const presetT = useTranslations("projectRankTracker.list.presets");
   const { edges, setScroller: setChipsRow } = useScrollEdges();
   const hasFilters = filterCount > 0 || Boolean(searchValue.trim());
+  const activePreset = isGeneralView ? detectKeywordColumnPreset(columnVisibility) : null;
 
   return (
     <div className="@container px-4 py-3" data-keywords-toolbar="">
@@ -110,6 +120,29 @@ export function KeywordsFilterBar({
           refreshing={refreshing}
         />
       </div>
+      {isGeneralView ? (
+        <fieldset
+          aria-label={presetT("ariaLabel")}
+          className="m-0 mt-2.5 flex flex-wrap items-center gap-1.5 border-0 p-0"
+        >
+          {KEYWORD_COLUMN_PRESET_IDS.map((preset) => (
+            <button
+              aria-pressed={activePreset === preset}
+              className={cn(
+                "cursor-pointer rounded-full border px-2.5 py-0.5 text-[11.5px] font-medium transition-colors",
+                activePreset === preset
+                  ? "border-border-control bg-bg-subtle text-fg"
+                  : "border-border bg-transparent text-fg-muted hover:text-fg",
+              )}
+              key={preset}
+              onClick={() => onColumnVisibilityChange(visibilityForKeywordColumnPreset(preset))}
+              type="button"
+            >
+              {presetT(preset)}
+            </button>
+          ))}
+        </fieldset>
+      ) : null}
       {hasFilters || scopeChip ? (
         <div className="relative mt-3 min-w-0">
           <div

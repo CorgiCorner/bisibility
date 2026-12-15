@@ -38,6 +38,8 @@ export type RelevantPageRow = {
   etvDeltaPct: number | null;
   keywordCount: number | null;
   path: string;
+  /** Validated origin+path retained when the provider returned an absolute page address. */
+  url?: string | null;
   /** Legacy contract field; relevant_pages has no keyword identity, so current results return null. */
   topKeyword: string | null;
   /** Legacy contract field; position buckets do not identify a keyword, so current results return null. */
@@ -70,4 +72,25 @@ export type HistoricalRankOverviewInput = DomainOverviewInput & {
 export type RelevantPagesInput = DomainOverviewInput & {
   limit: number;
   offset: number;
+};
+
+export type OrganicCompetitorRow = {
+  avgPosition: number | null;
+  domain: string;
+  estimatedTraffic: number | null;
+  etv: number | null;
+  intersections: number;
+  organicKeywords: number | null;
+  visibilityOverlapPct: number | null;
+};
+
+export type OrganicCompetitorsInput = DomainOverviewInput & {
+  limit: number;
+  targetKeywordsCount?: number | null;
+};
+
+export type OrganicCompetitorsResult = {
+  costCents: number;
+  rows: OrganicCompetitorRow[];
+  totalCount: number;
 };

@@ -1,4 +1,6 @@
+import { FeatureMessagesProvider } from "@/components/i18n/FeatureMessagesProvider";
 import { AGENTS, SKILLS } from "@/components/install/install-catalog";
+import sharedEn from "@/messages/core/en/shared.json";
 import { render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -14,7 +16,11 @@ async function renderLoading() {
   vi.resetModules();
   const { default: InstallLoading } = await import("./loading");
 
-  return render(<InstallLoading />);
+  return render(
+    <FeatureMessagesProvider locale="en" messages={sharedEn} timeZone="UTC">
+      <InstallLoading />
+    </FeatureMessagesProvider>,
+  );
 }
 
 afterEach(() => {

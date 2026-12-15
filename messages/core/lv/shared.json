@@ -2342,6 +2342,21 @@
         "promptSchedules": "Promptu pārbaudes nedēļā"
       },
       "previewFailed": "Neizdevās priekšskatīt šīs izmaiņas. Mēģiniet vēlreiz."
+    },
+    "domainContext": {
+      "aria": "Domēna moduļi",
+      "domainOverview": "Domain Overview",
+      "backlinks": "Backlinks",
+      "competitors": "Konkurenti",
+      "quickPickAria": "Ātrā domēna izvēle",
+      "quickPickLabel": "Ātrā pārslēgšana:",
+      "yourSite": "Jūsu vietne",
+      "moreCompetitors": "+{count, number} vēl",
+      "lessCompetitors": "Rādīt mazāk",
+      "tracked": "Izsekots",
+      "trackCompetitor": "Sekot konkurentam",
+      "tracking": "Pievieno...",
+      "trackError": "Neizdevās pievienot konkurentu. Atjauniniet un mēģiniet vēlreiz."
     }
   }
 }

@@ -1,45 +1,47 @@
 ---
 title: "Alert rules"
-description: "List, create, update, and delete alert rules, and read triggered alerts."
+description: "Create and manage alert rules, and read, mute, or acknowledge triggered alerts."
 ---
 
-Paths are relative to `/api/v1`. All routes use a project-scoped API key -
-`Authorization: Bearer <api_key>` - that must belong to the project in the
-path. See [Authentication](/authentication) for scopes.
+Alert rules watch rank checks and notify you when a condition is met. Triggered
+alerts are the results. For the app workflow and delivery channels, see
+[Alerts](/guides/alerts).
 
 | Method | Path | Purpose |
 | - | - | - |
-| `GET` | `/projects/{project_id}/alert-rules` | List configured alert rules. |
-| `POST` | `/projects/{project_id}/alert-rules` | Create an alert rule. |
-| `PATCH` | `/alert-rules/{rule_id}` | Update condition, target, channels, metadata, or enabled state. |
-| `DELETE` | `/alert-rules/{rule_id}` | Delete an alert rule. |
-| `GET` | `/projects/{project_id}/triggered-alerts` | List alerts produced by completed rank checks. |
-| `POST` | `/projects/{project_id}/triggered-alerts/{alert_id}/mute` | Mute one alert for 24 hours. |
-| `POST` | `/projects/{project_id}/triggered-alerts/mark-read` | Acknowledge every firing alert in the project. |
+| `GET` | `/api/v1/projects/{project_id}/alert-rules` | List alert rules. |
+| `POST` | `/api/v1/projects/{project_id}/alert-rules` | Create an alert rule. |
+| `PATCH` | `/api/v1/alert-rules/{rule_id}` | Update a rule's condition, target, channels, or enabled state. |
+| `DELETE` | `/api/v1/alert-rules/{rule_id}` | Delete a rule. |
+| `GET` | `/api/v1/projects/{project_id}/triggered-alerts` | List triggered alerts. |
+| `POST` | `/api/v1/projects/{project_id}/triggered-alerts/{alert_id}/mute` | Mute one alert for 24 hours. |
+| `POST` | `/api/v1/projects/{project_id}/triggered-alerts/mark-read` | Acknowledge every firing alert in the project. |
 
-Alert conditions currently include thresholds, percentage changes, position
-drops, downtrends, top-N transitions, competitor overtakes, SERP features, and
-ranking URL mismatches. Rules can target the whole project, selected keywords,
-or tags. Delivery channels depend on the integrations configured in the app.
+## Create a rule
 
-Slack tenant delivery is available as an API-only preview. Workspace
-installation and channel management are not yet exposed in the dashboard. The
-`channels` array accepts `email`, `slack`, and `webhook`; a rule with
-`channels: ["slack"]` is accepted through this API. See
-[Configure alerts](/guides/alerts) for the delivery channel contract.
+A rule has a condition, a target, and delivery channels.
 
-Email rules created through the API without `recipient_ids` default to the
-project owner. On create, an explicit empty array creates a rule with no email
-recipients and does not use that fallback. On update, omitting `recipient_ids`
-preserves the current recipient set, while an explicit empty array clears it.
+- **Conditions:** thresholds, percentage changes, position drops, downtrends,
+  top-N transitions, competitor overtakes, SERP features, and ranking URL
+  mismatches.
+- **Targets:** the whole project, selected keywords, or tags.
+- **Channels:** `email`, `slack`, and `webhook`. Webhook rules deliver to every
+  enabled [webhook endpoint](/api/webhooks) in the project.
 
-Mutations require write scope and honor project read-only mode. Muting preserves
-the alert's firing status and sets `snoozed_until`. Mark-read matches the app's
-bulk action and returns `{ "updated": <count> }`.
+For rank rules, Slack tenant delivery is available as an API-only preview.
+Workspace installation and channel management are not yet exposed in the
+dashboard. A rule with `channels: ["slack"]` is accepted through this API.
 
-The generated
-[OpenAPI JSON](https://bisibility.com/api/v1/openapi.json) remains the
-machine-readable source of truth for request and response schemas.
+For email rules, omitting `recipient_ids` on create sends to the project owner,
+while an empty array creates a rule with no email recipients. On update,
+omitting `recipient_ids` keeps the current recipients, and an empty array clears
+them.
+
+## Handle triggered alerts
+
+Muting keeps the alert firing and sets `snoozed_until`. `POST .../mark-read`
+matches the app's bulk action and returns `{ "updated": <count> }`. Changes
+need the `write` scope and are refused while the project is read-only.
 
 ## Related operations
 

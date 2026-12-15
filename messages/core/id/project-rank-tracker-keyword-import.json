@@ -393,7 +393,10 @@
             "bestRetainedShort": "Terbaik yang dipertahankan #{position}",
             "retainedUrlShort": "Terakhir diketahui",
             "freshnessUnknownHelp": "Kami tidak bisa memastikan seberapa baru hasil ini."
-          }
+          },
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "runChecks": {
           "top": "Top {depth, number}",
@@ -715,7 +718,10 @@
           "aiOverviewShown": "AI Overview tersimpan",
           "aiOverviewShownDescription": "Hasil AI Overview tersimpan dalam pengecekan terakhir yang sudah selesai.",
           "volumeMinimumAria": "Volume pencarian bulanan minimum",
-          "volumeMaximumAria": "Volume pencarian bulanan maksimum"
+          "volumeMaximumAria": "Volume pencarian bulanan maksimum",
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "savedViews": {
           "allKeywords": "Semua keyword",

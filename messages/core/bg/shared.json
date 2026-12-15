@@ -2342,6 +2342,21 @@
         "promptSchedules": "Проверки на промптове на седмица"
       },
       "previewFailed": "Прегледът на тази промяна не бе успешен. Опитайте отново."
+    },
+    "domainContext": {
+      "aria": "Модули на домейна",
+      "domainOverview": "Domain Overview",
+      "backlinks": "Backlinks",
+      "competitors": "Конкуренти",
+      "quickPickAria": "Бърз избор на домейн",
+      "quickPickLabel": "Бърз превключвател:",
+      "yourSite": "Вашият сайт",
+      "moreCompetitors": "+{count, number} още",
+      "lessCompetitors": "Покажи по-малко",
+      "tracked": "Проследяван",
+      "trackCompetitor": "Проследи конкурент",
+      "tracking": "Добавяне...",
+      "trackError": "Неуспешно добавяне на конкурент. Обновете и опитайте отново."
     }
   }
 }

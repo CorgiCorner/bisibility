@@ -5,6 +5,7 @@
     "module": {
       "competitors": "Kilpailijat"
     },
-    "saveError": "Kokeellisia moduuleja ei voitu tallentaa."
+    "saveError": "Kokeellisia moduuleja ei voitu tallentaa.",
+    "empty": "Kokeellisia moduuleja ei ole tällä hetkellä saatavilla."
   }
 }

@@ -22,11 +22,6 @@ describe("ConclusionSubtitle", () => {
 
     rerender(<ConclusionSubtitle loading />);
     const skeleton = container.firstChild as HTMLElement;
-    expect(skeleton).toHaveClass(
-      "h-[13px]",
-      "w-3/5",
-      "animate-pulse",
-      "motion-reduce:animate-none",
-    );
+    expect(skeleton).toHaveClass("h-[13px]", "w-3/5", "motion-safe:animate-pulse");
   });
 });

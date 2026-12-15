@@ -393,7 +393,10 @@
             "bestRetainedShort": "보관된 최고 {position}위",
             "retainedUrlShort": "마지막으로 확인",
             "freshnessUnknownHelp": "이 결과가 얼마나 최신인지 확인할 수 없어요."
-          }
+          },
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "runChecks": {
           "top": "상위 {depth, number}위",
@@ -715,7 +718,10 @@
           "aiOverviewShown": "저장된 AI Overview",
           "aiOverviewShownDescription": "가장 최근에 완료된 조회에서 AI Overview 결과를 저장했어요.",
           "volumeMinimumAria": "월간 최소 검색량",
-          "volumeMaximumAria": "월간 최대 검색량"
+          "volumeMaximumAria": "월간 최대 검색량",
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "savedViews": {
           "allKeywords": "전체 키워드",

@@ -8,7 +8,8 @@ import { AgentReportsLoading } from "./AgentReportsLayout";
 
 export async function AgentWorkspaceLoading({
   view = "reports",
-}: Readonly<{ view?: "reports" | "context" }>) {
+  showUsageSection,
+}: Readonly<{ view?: "reports" | "context"; showUsageSection?: boolean }>) {
   const runtime = await resolveRegionalDocumentLocale();
   const messages = await loadCoreMessages(runtime.locale, ["shared", "agentWorkspace"]);
   const t = createIntlTranslator(runtime.locale, messages, runtime);
@@ -19,14 +20,15 @@ export async function AgentWorkspaceLoading({
       timeZone={runtime.timeZone}
     >
       {view === "context" ? (
-        <SettingsRouteLoading activeSection="context" withSearch>
+        <SettingsRouteLoading
+          activeSection="context"
+          withSearch
+          showUsageSection={showUsageSection}
+        >
           <ProjectContextLoading />
         </SettingsRouteLoading>
       ) : (
-        <AgentReportsLoading
-          description={t("agentWorkspace.reportsDescription")}
-          addReportLabel={t("agentWorkspace.addReport")}
-        />
+        <AgentReportsLoading description={t("agentWorkspace.reportsDescription")} />
       )}
     </FeatureMessagesProvider>
   );

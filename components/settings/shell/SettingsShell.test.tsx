@@ -8,6 +8,7 @@ import { GeneralSettingsRouteLoading } from "@/components/settings/general/Gener
 import { NotificationsRouteLoading } from "@/components/settings/notifications/NotificationsLoading";
 import { LegacySettingsHashRedirect } from "@/components/settings/shell/LegacySettingsHashRedirect";
 import { SettingsCard } from "@/components/settings/shell/SettingsCard";
+import { SettingsLoadingUsageProvider } from "@/components/settings/shell/SettingsLoadingUsageContext";
 import { SettingsShell, SettingsShellFrame } from "@/components/settings/shell/SettingsShell";
 import {
   FieldWidths as FieldWidthsStory,
@@ -171,12 +172,9 @@ describe("SettingsShell", () => {
       "page",
     );
     expect(subnav?.querySelectorAll("[data-settings-subnav-icon] svg")).toHaveLength(
-      settingsSections.length,
+      settingsSections.length - 1,
     );
-    expect(screen.getByRole("link", { name: "Experimental" })).toHaveAttribute(
-      "href",
-      `/app/${projectRef}/settings/experimental`,
-    );
+    expect(screen.queryByRole("link", { name: "Experimental" })).not.toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: "Competitors" })).toHaveLength(1);
     expect(screen.getByRole("link", { name: "Competitors" })).toHaveAttribute(
       "href",
@@ -226,7 +224,7 @@ describe("SettingsShell", () => {
     expect(within(measurement).getByRole("link", { name: "Data sources" })).toBeInTheDocument();
     expect(within(measurement).getByRole("link", { name: "Conversions" })).toBeInTheDocument();
     expect(within(measurement).queryByRole("link", { name: "General" })).toBeNull();
-    expect(within(nav).getAllByRole("link")).toHaveLength(settingsSections.length);
+    expect(within(nav).getAllByRole("link")).toHaveLength(settingsSections.length - 1);
     for (const label of ["Project", "Measurements", "Team and billing", "Administration"])
       expect(within(nav).getByRole("heading", { name: label })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Settings section" }));
@@ -286,9 +284,10 @@ describe("SettingsShell", () => {
 
     await user.click(screen.getByRole("button", { name: "Settings section" }));
     expect(screen.getAllByRole("menuitem", { name: "Competitors" })).toHaveLength(1);
-    await user.click(screen.getByRole("menuitem", { name: "Experimental" }));
+    expect(screen.queryByRole("menuitem", { name: "Experimental" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("menuitem", { name: "Developers" }));
 
-    expect(routerMock.push).toHaveBeenCalledWith("/app/prj_7Kd2Qf9m/settings/experimental");
+    expect(routerMock.push).toHaveBeenCalledWith("/app/prj_7Kd2Qf9m/settings/developers");
     expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
   });
 
@@ -390,7 +389,9 @@ describe("SettingsShell", () => {
   it.each(loadingBoundaries)(
     "$name uses the shared route frame without a stale pathname header",
     ({ activeSection, render: renderBoundary }) => {
-      const { container } = render(renderBoundary());
+      const { container } = render(
+        <SettingsLoadingUsageProvider showUsage>{renderBoundary()}</SettingsLoadingUsageProvider>,
+      );
       const boundary = container.querySelector("[data-settings-loading-boundary]");
       const subnav = boundary?.querySelector("[data-settings-loading-subnav]");
       const rows = subnav?.querySelectorAll("[data-settings-loading-subnav-row]");
@@ -423,9 +424,9 @@ describe("SettingsShell", () => {
         "pl-3.5",
         "lg:flex",
       );
-      expect(rows).toHaveLength(settingsSections.length);
+      expect(rows).toHaveLength(settingsSections.length - 1);
       expect(subnav?.querySelectorAll("[data-settings-loading-subnav-icon-slot]")).toHaveLength(
-        settingsSections.length,
+        settingsSections.length - 1,
       );
       expect(activeRows).toHaveLength(1);
       expect(activeRows?.[0]).toHaveAttribute("data-settings-loading-subnav-row", activeSection);

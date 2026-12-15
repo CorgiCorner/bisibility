@@ -21,7 +21,9 @@
         "wholeDomain": "पूरा डोमेन",
         "change": "बदलें",
         "scopeHelp": "दायरा आपके टाइप किए गए टेक्स्ट से तय होता है - सबडोमेन देने पर सिर्फ़ उसी सबडोमेन का विश्लेषण होता है।",
-        "previousResult": "नीचे के परिणाम अभी भी {target} के हैं।"
+        "previousResult": "नीचे के परिणाम अभी भी {target} के हैं।",
+        "changeTarget": "लक्ष्य बदलें",
+        "collapseForm": "छिपाएं"
       },
       "demo": {
         "title": "Domain Overview",
@@ -196,7 +198,12 @@
           "rate_limited": "अनुरोध पर रेट लिमिट लग गई। थोड़ी देर में फिर कोशिश करें।",
           "provider_error": "प्रोवाइडर ये पंक्तियां नहीं लौटा सका।",
           "unexpected": "किसी अनपेक्षित त्रुटि के कारण डेटा एकत्र नहीं हो सका।"
-        }
+        },
+        "costDetails": "लागत विवरण",
+        "pageBacklinks": "बैकलिंक्स",
+        "openPageBacklinks": "{path} के बैकलिंक्स देखें",
+        "pagePages": "Pages",
+        "openPageInPages": "Open {path} in Pages"
       }
     }
   }

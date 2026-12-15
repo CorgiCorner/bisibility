@@ -21,7 +21,9 @@
         "wholeDomain": "увесь домен",
         "change": "Змінити",
         "scopeHelp": "Охоплення визначається за введеним значенням – для субдомену аналізується лише цей субдомен.",
-        "previousResult": "Результати нижче все ще для {target}."
+        "previousResult": "Результати нижче все ще для {target}.",
+        "changeTarget": "Змінити ціль",
+        "collapseForm": "Згорнути"
       },
       "demo": {
         "title": "Domain Overview",
@@ -196,7 +198,12 @@
           "rate_limited": "Кількість запитів обмежено. Спробуйте ще раз незабаром.",
           "provider_error": "Провайдер не зміг повернути ці рядки.",
           "unexpected": "Неочікувана помилка завадила збору даних."
-        }
+        },
+        "costDetails": "Деталі витрат",
+        "pageBacklinks": "Зворотні посилання",
+        "openPageBacklinks": "Переглянути зворотні посилання для {path}",
+        "pagePages": "Pages",
+        "openPageInPages": "Open {path} in Pages"
       }
     }
   }

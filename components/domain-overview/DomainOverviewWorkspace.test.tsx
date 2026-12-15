@@ -242,6 +242,7 @@ describe("DomainOverviewWorkspace", () => {
     fireEvent.click(screen.getByRole("button", { name: /refresh now.*review price/i }));
     await waitFor(() => expect(analyzeAction).toHaveBeenCalledTimes(1));
     expect(screen.getByRole("button", { name: /refresh now/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Change target" }));
     expect(screen.getByRole("button", { name: /analyze domain/i })).toBeInTheDocument();
   });
 
@@ -311,6 +312,7 @@ describe("DomainOverviewWorkspace", () => {
       </SessionSpendProvider>,
     );
 
+    fireEvent.click(screen.getByRole("button", { name: "Change target" }));
     const targetInput = screen.getByRole("textbox", { name: "Domain or subdomain" });
     fireEvent.change(targetInput, {
       target: { value: "other.example.com" },
@@ -332,6 +334,401 @@ describe("DomainOverviewWorkspace", () => {
     expect(analyzeAction).toHaveBeenCalledWith(
       expect.objectContaining({ estimateOnly: true, target: "other.example.com" }),
     );
+  });
+
+  it("keeps submit disabled when clicking the active quick pick after an unresolved lookup and clears the previous report when picking a rival", async () => {
+    const analyzeAction = vi
+      .fn()
+      .mockRejectedValueOnce(new Error("network drop"))
+      .mockResolvedValue({ ...domainOverviewReportFixture, target: "competitor.example.com" });
+    const { rerender } = render(
+      <SessionSpendProvider>
+        <DomainOverviewWorkspace
+          analyzeAction={analyzeAction}
+          context={context}
+          initialEstimate={initialEstimate}
+          initialOutcome={null}
+          initialTarget="example.com"
+          loadHistoryAction={vi.fn()}
+          loadKeywordsPageAction={vi.fn()}
+          loadPagesPageAction={vi.fn()}
+          researchScope={domainOverviewScopeFixture}
+          projectId="prj_1"
+          projectRef="prj_1"
+        />
+      </SessionSpendProvider>,
+    );
+
+    const submit = screen.getByRole("button", { name: /analyze domain/i });
+    fireEvent.click(submit);
+    await waitFor(() => expect(submit).toBeDisabled());
+
+    fireEvent.click(screen.getByRole("button", { name: /Your site/i }));
+    expect(submit).toBeDisabled();
+
+    rerender(
+      <SessionSpendProvider>
+        <DomainOverviewWorkspace
+          key="with-report"
+          analyzeAction={analyzeAction}
+          context={context}
+          initialEstimate={initialEstimate}
+          initialOutcome={domainOverviewReportFixture}
+          initialTarget="example.com"
+          loadHistoryAction={vi.fn()}
+          loadKeywordsPageAction={vi.fn()}
+          loadPagesPageAction={vi.fn()}
+          researchScope={domainOverviewScopeFixture}
+          projectId="prj_1"
+          projectRef="prj_1"
+        />
+      </SessionSpendProvider>,
+    );
+
+    expect(screen.getByText("Top organic keywords")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "competitor.example.com" }));
+    expect(screen.queryByText("Top organic keywords")).not.toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "Domain or subdomain" })).toHaveValue(
+      "competitor.example.com",
+    );
+  });
+
+  it("preserves unresolved protection when switching from a root-overridden subdomain to its root chip", async () => {
+    const analyzeAction = vi.fn().mockRejectedValueOnce(new Error("network drop"));
+    render(
+      <SessionSpendProvider>
+        <DomainOverviewWorkspace
+          analyzeAction={analyzeAction}
+          context={{ ...context, competitorDomains: ["rival.com"] }}
+          initialEstimate={initialEstimate}
+          initialOutcome={null}
+          initialScope="root"
+          initialTarget="shop.rival.com"
+          loadHistoryAction={vi.fn()}
+          loadKeywordsPageAction={vi.fn()}
+          loadPagesPageAction={vi.fn()}
+          researchScope={domainOverviewScopeFixture}
+          projectId="prj_1"
+          projectRef="prj_1"
+        />
+      </SessionSpendProvider>,
+    );
+
+    const submit = screen.getByRole("button", { name: /analyze domain/i });
+    fireEvent.click(submit);
+    await waitFor(() => expect(submit).toBeDisabled());
+
+    const chip = screen.getByRole("button", { name: "rival.com" });
+    expect(chip).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(chip);
+    expect(submit).toBeDisabled();
+    expect(analyzeAction).toHaveBeenCalledTimes(1);
+  });
+
+  it("clears stale subdomain scope override when switching to a root competitor chip", async () => {
+    vi.useFakeTimers();
+    const analyzeAction = vi.fn().mockResolvedValue({
+      ...initialEstimate,
+      estimate: true,
+      ok: true,
+      target: "other-rival.com",
+    });
+    render(
+      <SessionSpendProvider>
+        <DomainOverviewWorkspace
+          analyzeAction={analyzeAction}
+          context={{ ...context, competitorDomains: ["other-rival.com"] }}
+          initialEstimate={initialEstimate}
+          initialOutcome={domainOverviewReportFixture}
+          initialScope="subdomain"
+          initialTarget="shop.example.com"
+          loadHistoryAction={vi.fn()}
+          loadKeywordsPageAction={vi.fn()}
+          loadPagesPageAction={vi.fn()}
+          researchScope={domainOverviewScopeFixture}
+          projectId="prj_1"
+          projectRef="prj_1"
+        />
+      </SessionSpendProvider>,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "other-rival.com" }));
+    await act(() => vi.advanceTimersByTimeAsync(320));
+    expect(analyzeAction).toHaveBeenCalledWith(
+      expect.objectContaining({
+        estimateOnly: true,
+        scopeOverride: undefined,
+        target: "other-rival.com",
+      }),
+    );
+    expect(screen.getByRole("button", { name: /analyze domain/i })).toBeEnabled();
+    vi.useRealTimers();
+  });
+
+  it("preserves unresolved protection on draft-vs-loaded-report quick pick back to the failed domain", async () => {
+    vi.useFakeTimers();
+    const analyzeAction = vi.fn(async (raw: unknown) => {
+      const input = raw as { estimateOnly?: boolean; target: string };
+      if (input.estimateOnly) {
+        return {
+          ...domainOverviewReportFixture,
+          ...initialEstimate,
+          cached: false,
+          estimate: true as const,
+          estimatedCostCents: 4,
+          freshEstimatedCostCents: 6,
+          historyEstimatedCostCents: 12,
+          keywordPageEstimatedCostCents: 2,
+          ok: true as const,
+          pagePageEstimatedCostCents: 3,
+          target: input.target,
+        };
+      }
+      throw new Error("network drop");
+    });
+    render(
+      <SessionSpendProvider>
+        <DomainOverviewWorkspace
+          analyzeAction={analyzeAction}
+          context={{ ...context, competitorDomains: ["other.com"] }}
+          initialEstimate={initialEstimate}
+          initialOutcome={domainOverviewReportFixture}
+          initialTarget="example.com"
+          loadHistoryAction={vi.fn()}
+          loadKeywordsPageAction={vi.fn()}
+          loadPagesPageAction={vi.fn()}
+          researchScope={domainOverviewScopeFixture}
+          projectId="prj_1"
+          projectRef="prj_1"
+        />
+      </SessionSpendProvider>,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Change target" }));
+    fireEvent.change(screen.getByRole("textbox", { name: "Domain or subdomain" }), {
+      target: { value: "other.com" },
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: /refresh/i }));
+    await act(async () => vi.advanceTimersByTimeAsync(0));
+    expect(screen.queryByRole("button", { name: /refresh/i })).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /Your site/i }));
+    await act(async () => vi.advanceTimersByTimeAsync(320));
+    expect(analyzeAction).toHaveBeenCalledWith(
+      expect.objectContaining({ estimateOnly: true, target: "example.com" }),
+    );
+    expect(screen.queryByText("Top organic keywords")).not.toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "Domain or subdomain" })).toHaveValue("example.com");
+    const submit = screen.getByRole("button", { name: /analyze domain/i });
+    expect(submit).toBeDisabled();
+    fireEvent.click(submit);
+    const nonEstimateCalls = analyzeAction.mock.calls.filter(
+      (call) => !(call[0] as { estimateOnly?: boolean } | undefined)?.estimateOnly,
+    );
+    expect(nonEstimateCalls).toHaveLength(1);
+    expect((nonEstimateCalls[0]?.[0] as { target?: string } | undefined)?.target).toBe(
+      "example.com",
+    );
+    vi.useRealTimers();
+  });
+
+  it("preserves unresolved protection on the retained report and across scope changes", async () => {
+    vi.useFakeTimers();
+    const analyzeAction = vi.fn(async (raw: unknown) => {
+      const input = raw as { estimateOnly?: boolean; target: string };
+      if (input.estimateOnly) {
+        return {
+          ...domainOverviewReportFixture,
+          ...initialEstimate,
+          cached: false,
+          estimate: true as const,
+          estimatedCostCents: 4,
+          freshEstimatedCostCents: 6,
+          historyEstimatedCostCents: 12,
+          keywordPageEstimatedCostCents: 2,
+          ok: true as const,
+          pagePageEstimatedCostCents: 3,
+          target: input.target,
+        };
+      }
+      throw new Error("network drop");
+    });
+    render(
+      <SessionSpendProvider>
+        <DomainOverviewWorkspace
+          analyzeAction={analyzeAction}
+          context={context}
+          initialEstimate={initialEstimate}
+          initialOutcome={{
+            ...domainOverviewReportFixture,
+            scope: "subdomain",
+            target: "shop.example.com",
+          }}
+          initialScope="subdomain"
+          initialTarget="shop.example.com"
+          loadHistoryAction={vi.fn()}
+          loadKeywordsPageAction={vi.fn()}
+          loadPagesPageAction={vi.fn()}
+          researchScope={domainOverviewScopeFixture}
+          projectId="prj_1"
+          projectRef="prj_1"
+        />
+      </SessionSpendProvider>,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: /refresh/i }));
+    await act(async () => vi.advanceTimersByTimeAsync(0));
+    expect(screen.queryByRole("button", { name: /refresh/i })).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Change target" }));
+    expect(screen.getByRole("button", { name: /analyze domain/i })).toBeDisabled();
+
+    fireEvent.click(screen.getByRole("button", { name: "Change" }));
+    await act(async () => vi.advanceTimersByTimeAsync(320));
+    expect(screen.getByRole("button", { name: /analyze domain/i })).toBeEnabled();
+    expect(screen.queryByRole("button", { name: /refresh/i })).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Change" }));
+    await act(async () => vi.advanceTimersByTimeAsync(320));
+    const submit = screen.getByRole("button", { name: /analyze domain/i });
+    expect(submit).toBeDisabled();
+    fireEvent.click(submit);
+
+    const nonEstimateCalls = analyzeAction.mock.calls.filter(
+      (call) => !(call[0] as { estimateOnly?: boolean } | undefined)?.estimateOnly,
+    );
+    expect(nonEstimateCalls).toHaveLength(1);
+    vi.useRealTimers();
+  });
+
+  it("does not inherit a root scope override when picking a sibling subdomain chip", async () => {
+    vi.useFakeTimers();
+    const analyzeAction = vi.fn(async (raw: unknown) => {
+      const input = raw as { estimateOnly?: boolean; target: string };
+      return {
+        ...domainOverviewReportFixture,
+        ...initialEstimate,
+        cached: false,
+        estimate: true as const,
+        estimatedCostCents: 4,
+        freshEstimatedCostCents: 6,
+        historyEstimatedCostCents: 12,
+        keywordPageEstimatedCostCents: 2,
+        ok: true as const,
+        pagePageEstimatedCostCents: 3,
+        target: input.target,
+      };
+    });
+    render(
+      <SessionSpendProvider>
+        <DomainOverviewWorkspace
+          analyzeAction={analyzeAction}
+          context={{ ...context, competitorDomains: ["news.example.com"] }}
+          initialEstimate={initialEstimate}
+          initialOutcome={null}
+          initialScope="root"
+          initialTarget="shop.example.com"
+          loadHistoryAction={vi.fn()}
+          loadKeywordsPageAction={vi.fn()}
+          loadPagesPageAction={vi.fn()}
+          researchScope={domainOverviewScopeFixture}
+          projectId="prj_1"
+          projectRef="prj_1"
+        />
+      </SessionSpendProvider>,
+    );
+
+    const chip = screen.getByRole("button", { name: "news.example.com" });
+    expect(chip).toHaveAttribute("aria-pressed", "false");
+    fireEvent.click(chip);
+    await act(async () => vi.advanceTimersByTimeAsync(320));
+
+    expect(screen.getByRole("textbox", { name: "Domain or subdomain" })).toHaveValue(
+      "news.example.com",
+    );
+    expect(analyzeAction).toHaveBeenCalledWith(
+      expect.objectContaining({
+        estimateOnly: true,
+        scopeOverride: undefined,
+        target: "news.example.com",
+      }),
+    );
+    expect(chip).toHaveAttribute("aria-pressed", "true");
+    vi.useRealTimers();
+  });
+
+  it("preserves unresolved protection across consecutive failures in different scopes", async () => {
+    vi.useFakeTimers();
+    const analyzeAction = vi.fn(async (raw: unknown) => {
+      const input = raw as { estimateOnly?: boolean; target: string };
+      if (input.estimateOnly) {
+        return {
+          ...domainOverviewReportFixture,
+          ...initialEstimate,
+          cached: false,
+          estimate: true as const,
+          estimatedCostCents: 4,
+          freshEstimatedCostCents: 6,
+          historyEstimatedCostCents: 12,
+          keywordPageEstimatedCostCents: 2,
+          ok: true as const,
+          pagePageEstimatedCostCents: 3,
+          target: input.target,
+        };
+      }
+      throw new Error("network drop");
+    });
+    render(
+      <SessionSpendProvider>
+        <DomainOverviewWorkspace
+          analyzeAction={analyzeAction}
+          context={context}
+          initialEstimate={initialEstimate}
+          initialOutcome={{
+            ...domainOverviewReportFixture,
+            scope: "subdomain",
+            target: "shop.example.com",
+          }}
+          initialScope="subdomain"
+          initialTarget="shop.example.com"
+          loadHistoryAction={vi.fn()}
+          loadKeywordsPageAction={vi.fn()}
+          loadPagesPageAction={vi.fn()}
+          researchScope={domainOverviewScopeFixture}
+          projectId="prj_1"
+          projectRef="prj_1"
+        />
+      </SessionSpendProvider>,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: /refresh/i }));
+    await act(async () => vi.advanceTimersByTimeAsync(0));
+
+    fireEvent.click(screen.getByRole("button", { name: "Change target" }));
+    fireEvent.click(screen.getByRole("button", { name: "Change" }));
+    await act(async () => vi.advanceTimersByTimeAsync(320));
+
+    const submit = screen.getByRole("button", { name: /analyze domain/i });
+    expect(submit).toBeEnabled();
+    fireEvent.click(submit);
+    await act(async () => vi.advanceTimersByTimeAsync(0));
+
+    expect(screen.queryByRole("button", { name: /refresh/i })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Change target" }));
+    expect(screen.getByRole("button", { name: /analyze domain/i })).toBeDisabled();
+
+    fireEvent.click(screen.getByRole("button", { name: "Change" }));
+    await act(async () => vi.advanceTimersByTimeAsync(320));
+    const subdomainSubmit = screen.getByRole("button", { name: /analyze domain/i });
+    expect(subdomainSubmit).toBeDisabled();
+    fireEvent.click(subdomainSubmit);
+
+    const nonEstimateCalls = analyzeAction.mock.calls.filter(
+      (call) => !(call[0] as { estimateOnly?: boolean } | undefined)?.estimateOnly,
+    );
+    expect(nonEstimateCalls).toHaveLength(2);
+    vi.useRealTimers();
   });
 });
 

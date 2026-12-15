@@ -193,6 +193,20 @@
         "non_html": "Sjekk innholdstypen i svaret hvis denne URL-en skal vise en nettside.",
         "robots_disallowed": "Gå gjennom regelen i robots.txt hvis du forventer at søkeroboter skal ha tilgang til denne URL-en.",
         "other": "Gå gjennom den registrerte observasjonen for denne URL-en."
+      },
+      "openInPages": "Open in Pages",
+      "searchPlaceholder": "Filter issues or URLs…",
+      "urlSearchPlaceholder": "Filter URLs…",
+      "noMatchingIssues": "No issues match the current filter.",
+      "noMatchingUrls": "No URLs match this search.",
+      "onlyWithIssues": "Only with issues ({count, number})",
+      "allPages": "All URLs ({count, number})",
+      "severityFilter": {
+        "ariaLabel": "Filter issues by severity",
+        "all": "All ({count, number})",
+        "error": "Errors ({count, number})",
+        "warning": "Warnings ({count, number})",
+        "info": "Info ({count, number})"
       }
     },
     "allowance": {
@@ -236,7 +250,18 @@
       "healthScore": "Health Score",
       "crawledPages": "Crawled pages",
       "errors": "Errors",
-      "warnings": "Warnings"
+      "warnings": "Warnings",
+      "partial": "Delvis"
+    },
+    "config": {
+      "pageLimit": "{count, plural, one {Grense: # side} other {Grense: # sider}}",
+      "schedule": "Tidsplan: {cadence}",
+      "cadences": {
+        "off": "Off",
+        "daily": "Daily",
+        "weekly": "Weekly",
+        "monthly": "Monthly"
+      }
     }
   }
 }

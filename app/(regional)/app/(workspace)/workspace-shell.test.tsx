@@ -279,7 +279,7 @@ describe("workspace layout", () => {
   });
 
   it("supplies the same enabled experimental modules to the rail and palette", async () => {
-    mocks.experimentalModules.mockResolvedValue(["competitors"]);
+    mocks.experimentalModules.mockResolvedValue([]);
 
     renderToStaticMarkup(
       await WorkspaceShell({
@@ -290,10 +290,10 @@ describe("workspace layout", () => {
     );
 
     expect(mocks.sidebarProps).toHaveBeenCalledWith(
-      expect.objectContaining({ enabledExperimentalModules: ["competitors"] }),
+      expect.objectContaining({ enabledExperimentalModules: [] }),
     );
     expect(mocks.paletteProps).toHaveBeenCalledWith(
-      expect.objectContaining({ enabledExperimentalModules: ["competitors"] }),
+      expect.objectContaining({ enabledExperimentalModules: [] }),
     );
   });
 

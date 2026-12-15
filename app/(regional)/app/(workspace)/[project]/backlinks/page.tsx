@@ -1,4 +1,5 @@
 import { BacklinksMessagesBoundary } from "@/components/backlinks/BacklinksMessagesBoundary";
+import type { BacklinksView } from "@/components/backlinks/backlinks-table-model";
 import { StoredBacklinksView } from "@/components/demo-research/StoredBacklinksView";
 import { StoredResultSelector } from "@/components/demo-research/StoredResultSelector";
 import { FeatureMessagesProvider } from "@/components/i18n/FeatureMessagesProvider";
@@ -7,6 +8,7 @@ import { loadCoreMessages } from "@/i18n/catalog-loader.server";
 import { resolveRegionalDocumentLocale } from "@/i18n/document-locale.server";
 import { createIntlTranslator } from "@/i18n/translator.server";
 import { listDemoBacklinksAction, readDemoBacklinksAction } from "@/lib/actions/demo-research";
+import { resolveBacklinksPageEntry } from "@/lib/backlinks/recent-target-match";
 import { isBacklinksEstimate } from "@/lib/backlinks/types";
 import { getDemoResearchAccess } from "@/lib/queries/demo-research";
 import Link from "next/link";
@@ -16,7 +18,9 @@ type BacklinksPageProps = {
   searchParams: Promise<{
     demoManage?: string | string[];
     saved?: string | string[];
+    scope?: string | string[];
     target?: string | string[];
+    view?: string | string[];
   }>;
 };
 
@@ -100,43 +104,51 @@ export default async function BacklinksPage({
 
   const [
     { BacklinksWorkspace },
-    { analyzeBacklinksAction, loadMoreBacklinkRowsAction },
+    { analyzeBacklinksAction, loadMoreBacklinkRowsAction, loadReferringDomainsAction },
     { resolveProjectAccess },
+    { addManagedCompetitor },
     { getBacklinksPageContext },
   ] = await Promise.all([
     import("@/components/backlinks/BacklinksWorkspace"),
     import("@/lib/actions/backlinks"),
     import("@/lib/queries/_auth"),
+    import("@/lib/actions/competitors"),
     import("@/lib/queries/backlinks"),
   ]);
   const { publicId } = await resolveProjectAccess(project);
   const context = await getBacklinksPageContext(publicId);
   const explicitTarget = first(query.target)?.trim() ?? "";
-  const autoCachedRecent =
-    !explicitTarget && context.defaultTarget
-      ? (context.recentTargets.find(
-          (item) =>
-            new Date(item.cachedUntil).getTime() > Date.now() &&
-            (item.target.toLowerCase() === context.defaultTarget.toLowerCase() ||
-              context.defaultTarget.toLowerCase().endsWith(`.${item.target.toLowerCase()}`)),
-        ) ?? null)
-      : null;
-  const initialTarget = explicitTarget || autoCachedRecent?.target || "";
-  const initialSnapshotOutcome =
-    !explicitTarget && autoCachedRecent
-      ? await analyzeBacklinksAction({
-          estimateOnly: false,
-          fresh: false,
-          includeSubdomains: autoCachedRecent.includeSubdomains,
-          maxCostCents: 0,
-          mode: "as_is",
-          projectId: publicId,
-          ...(autoCachedRecent.provider ? { provider: autoCachedRecent.provider } : {}),
-          resultLimit: autoCachedRecent.resultLimit,
-          target: autoCachedRecent.target,
-          targetScope: autoCachedRecent.targetScope,
-        }).catch(() => null)
-      : null;
+  const requestedView = first(query.view);
+  const initialView: BacklinksView =
+    requestedView === "referring_domains" ||
+    requestedView === "top_pages" ||
+    requestedView === "anchors"
+      ? requestedView
+      : "backlinks";
+  const {
+    initialScope,
+    initialTarget,
+    matchedRecent: autoCachedRecent,
+  } = resolveBacklinksPageEntry({
+    defaultTarget: context.defaultTarget,
+    explicitTarget,
+    recentTargets: context.recentTargets,
+    requestedScope: first(query.scope),
+  });
+  const initialSnapshotOutcome = autoCachedRecent
+    ? await analyzeBacklinksAction({
+        estimateOnly: false,
+        fresh: false,
+        includeSubdomains: autoCachedRecent.includeSubdomains,
+        maxCostCents: 0,
+        mode: "as_is",
+        projectId: publicId,
+        ...(autoCachedRecent.provider ? { provider: autoCachedRecent.provider } : {}),
+        resultLimit: autoCachedRecent.resultLimit,
+        target: autoCachedRecent.target,
+        targetScope: autoCachedRecent.targetScope,
+      }).catch(() => null)
+    : null;
   const initialSnapshot =
     initialSnapshotOutcome?.ok && "summary" in initialSnapshotOutcome
       ? initialSnapshotOutcome
@@ -144,13 +156,13 @@ export default async function BacklinksPage({
   const initialEstimateOutcome = initialTarget
     ? await analyzeBacklinksAction({
         estimateOnly: true,
-        includeSubdomains: autoCachedRecent?.includeSubdomains ?? true,
+        includeSubdomains: autoCachedRecent?.includeSubdomains ?? initialScope === "site",
         mode: "as_is",
         projectId: publicId,
         ...(autoCachedRecent?.provider ? { provider: autoCachedRecent.provider } : {}),
         resultLimit: autoCachedRecent?.resultLimit ?? 100,
         target: initialTarget,
-        targetScope: autoCachedRecent?.targetScope ?? "site",
+        targetScope: initialScope,
       }).catch(() => null)
     : null;
   const initialEstimateCents =
@@ -175,6 +187,7 @@ export default async function BacklinksPage({
         ) : null}
         <BacklinksMessagesBoundary>
           <BacklinksWorkspace
+            addCompetitorAction={context.canTrackCompetitor ? addManagedCompetitor : undefined}
             analyzeAction={analyzeBacklinksAction}
             context={context}
             initialEstimate={
@@ -187,9 +200,12 @@ export default async function BacklinksPage({
                   }
                 : undefined
             }
+            initialScope={initialScope}
             initialSnapshot={initialSnapshot}
             initialTarget={initialTarget}
+            initialView={initialView}
             loadMoreAction={loadMoreBacklinkRowsAction}
+            loadReferringDomainsAction={loadReferringDomainsAction}
             projectId={publicId}
           />
         </BacklinksMessagesBoundary>

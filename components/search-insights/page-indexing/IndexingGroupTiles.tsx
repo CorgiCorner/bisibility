@@ -1,5 +1,6 @@
 "use client";
 
+import { INDEXING_GROUP_TILES_GRID_CLASS } from "@/components/search-insights/search-insights-skeleton-layout";
 import { StatTile } from "@/components/ui/StatTile";
 import { defaultProjectPagesQuery, projectPagesHref } from "@/lib/pages/url-state";
 import { indexedShare, inspectionFailuresRetryNextDay } from "@/lib/search-index/progress-model";
@@ -23,7 +24,7 @@ export function IndexingGroupTiles({
   const href = (group: IndexingGroup) =>
     projectPagesHref(projectId, { ...defaultProjectPagesQuery, index: group });
   return (
-    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <div className={INDEXING_GROUP_TILES_GRID_CLASS}>
       {groups.map((group) => {
         const count = data.report.groups.find((item) => item.group === group)?.total ?? 0;
         const share = group === "indexed" ? indexedShare(count, data.report.checked) : null;

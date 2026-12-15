@@ -1,5 +1,6 @@
 "use client";
 import { PageContent } from "@/components/shell/PageContent";
+import { LoadingStatus } from "@/components/ui/LoadingStatus";
 import { cn } from "@/lib/ui/cn";
 import { useSearchParams } from "next/navigation";
 
@@ -42,44 +43,47 @@ export function IntegrationsPageLoading({
     (activeOverride === "byok" ? "usage" : activeOverride) ??
     (["usage", "byok"].includes(search.get("tab") ?? "") ? "usage" : "connections");
   return (
-    <PageContent aria-busy="true" className="flex flex-col gap-5">
-      <div
-        aria-hidden
-        className="flex min-w-0 flex-col gap-5"
-        data-integrations-loading-panel={active}
-      >
-        {active !== "connections" ? (
-          <div className="w-full max-w-[760px] space-y-4 rounded-card border border-border bg-bg-elev p-5">
-            <Bar className="h-5 w-40" />
-            <Bar className="h-10 w-32" />
-            <Bar className="h-2.5 w-full" />
-            <div className="grid grid-cols-2 gap-6 border-t border-border pt-5 sm:grid-cols-3">
-              {["one", "two", "three"].map((key) => (
-                <Bar key={key} className="h-12 w-full" />
-              ))}
+    <PageContent>
+      <LoadingStatus />
+      <div aria-busy="true" className="flex flex-col gap-5">
+        <div
+          aria-hidden
+          className="flex min-w-0 flex-col gap-5"
+          data-integrations-loading-panel={active}
+        >
+          {active !== "connections" ? (
+            <div className="w-full max-w-[760px] space-y-4 rounded-card border border-border bg-bg-elev p-5">
+              <Bar className="h-5 w-40" />
+              <Bar className="h-10 w-32" />
+              <Bar className="h-2.5 w-full" />
+              <div className="grid grid-cols-2 gap-6 border-t border-border pt-5 sm:grid-cols-3">
+                {["one", "two", "three"].map((key) => (
+                  <Bar key={key} className="h-12 w-full" />
+                ))}
+              </div>
+              <Bar className="h-16 w-full" />
             </div>
-            <Bar className="h-16 w-full" />
-          </div>
-        ) : (
-          (["serp", "analytics"] as const).map((group) => (
-            <section className="space-y-3" key={group}>
-              <div className="space-y-1">
-                <Bar className="h-[21px] w-40" />
-                <Bar className="h-5 w-full max-w-3xl" />
-              </div>
-              <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,19rem),1fr))] items-stretch gap-3">
-                <ProviderFrame />
-                <ProviderFrame />
-              </div>
-              {group === "serp" ? (
-                <div className="space-y-3 rounded-card border border-border bg-bg-elev p-4">
-                  <Bar className="h-5 w-40" />
-                  <Bar className="h-12 w-full" />
+          ) : (
+            (["serp", "analytics"] as const).map((group) => (
+              <section className="space-y-3" key={group}>
+                <div className="space-y-1">
+                  <Bar className="h-[21px] w-40" />
+                  <Bar className="h-5 w-full max-w-3xl" />
                 </div>
-              ) : null}
-            </section>
-          ))
-        )}
+                <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,19rem),1fr))] items-stretch gap-3">
+                  <ProviderFrame />
+                  <ProviderFrame />
+                </div>
+                {group === "serp" ? (
+                  <div className="space-y-3 rounded-card border border-border bg-bg-elev p-4">
+                    <Bar className="h-5 w-40" />
+                    <Bar className="h-12 w-full" />
+                  </div>
+                ) : null}
+              </section>
+            ))
+          )}
+        </div>
       </div>
     </PageContent>
   );

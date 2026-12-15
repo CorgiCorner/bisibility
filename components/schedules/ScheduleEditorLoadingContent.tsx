@@ -1,4 +1,5 @@
 import { Card } from "@/components/ui/Card";
+import { LoadingStatus } from "@/components/ui/LoadingStatus";
 import { cn } from "@/lib/ui/cn";
 
 function Bar({ className }: Readonly<{ className: string }>) {
@@ -19,9 +20,9 @@ function Field({ help = false }: Readonly<{ help?: boolean }>) {
   );
 }
 
-export function ScheduleEditorLoadingContent() {
-  return (
-    <div aria-busy="true" aria-hidden className="grid gap-[18px]">
+export function ScheduleEditorLoadingContent({ nested = false }: Readonly<{ nested?: boolean }>) {
+  const inner = (
+    <div aria-hidden="true" className="grid gap-[18px]">
       <div className="grid min-w-0 gap-3.5 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
         <Card className="min-w-0 overflow-hidden p-0">
           <div className="border-b border-border px-4 py-3.5">
@@ -69,6 +70,17 @@ export function ScheduleEditorLoadingContent() {
       <div className="flex flex-wrap items-center justify-end gap-2.5">
         <Bar className="h-9 w-20" />
         <Bar className="h-9 w-32" />
+      </div>
+    </div>
+  );
+
+  if (nested) return inner;
+
+  return (
+    <div className="min-w-0">
+      <LoadingStatus />
+      <div aria-busy="true" className="grid gap-[18px]">
+        {inner}
       </div>
     </div>
   );

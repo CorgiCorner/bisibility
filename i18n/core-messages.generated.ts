@@ -3895,7 +3895,9 @@ export type CoreMessages = {
       readonly allMarkets: "All markets";
       readonly alreadyCreated: "This rule was already created. Your edits are still here.";
       readonly alwaysOn: "always on";
+      readonly anyTrackedCompetitor: "Any tracked competitor";
       readonly changePct: "Change %";
+      readonly chooseCompetitor: "Choose a competitor";
       readonly chooseTarget: "Choose target";
       readonly competitorDomain: "Competitor domain";
       readonly condition: "Condition";
@@ -3914,6 +3916,9 @@ export type CoreMessages = {
       readonly createRule: "Create rule";
       readonly creatorDefault: "Creator (default)";
       readonly ctrDrop: "CTR drop %";
+      readonly customCompetitorDomain: "Custom domain...";
+      readonly customCompetitorLabel: "Custom competitor domain";
+      readonly customCompetitorPlaceholder: "competitor.com";
       readonly defaultProjectDomain: "your project domain";
       readonly delivery: "Delivery";
       readonly discard: "Discard changes";
@@ -3977,6 +3982,7 @@ export type CoreMessages = {
       readonly templateRequirement: "Requires GSC";
       readonly thresholdPosition: "Threshold position";
       readonly topN: "Top N";
+      readonly useAnyTrackedCompetitor: "Or watch any tracked competitor";
       readonly webhook: "Webhook";
     };
     readonly empty: {
@@ -4025,6 +4031,7 @@ export type CoreMessages = {
         readonly title: "{metric, select, clicks {{direction, select, drop {AI Search clicks dropped} rise {AI Search clicks rose} other {AI Search metric change}}} impressions {{direction, select, drop {AI Search impressions dropped} rise {AI Search impressions rose} other {AI Search metric change}}} ctr {{direction, select, drop {AI Search CTR dropped} rise {AI Search CTR rose} other {AI Search metric change}}} other {AI Search metric change}}";
       };
       readonly all: "All";
+      readonly anyTrackedCompetitor: "Any tracked competitor";
       readonly attempt: "{channel} {status}{endpoint, select, none {} other { ({endpoint})}}{error, select, none {} other {: {error}}} / {when}";
       readonly attemptStatusFailed: "Failed";
       readonly attemptStatusPartial: "Partial";
@@ -4111,6 +4118,7 @@ export type CoreMessages = {
       readonly aiSearchCondition: "{metric, select, clicks {{direction, select, drop {AI Search clicks dropped · {percent, number}%} rise {AI Search clicks rose · {percent, number}%} other {AI Search metric change · {percent, number}%}}} impressions {{direction, select, drop {AI Search impressions dropped · {percent, number}%} rise {AI Search impressions rose · {percent, number}%} other {AI Search metric change · {percent, number}%}}} ctr {{direction, select, drop {AI Search CTR dropped · {percent, number}%} rise {AI Search CTR rose · {percent, number}%} other {AI Search metric change · {percent, number}%}}} other {AI Search metric change · {percent, number}%}}";
       readonly aiSearchPeriod: "{days, number} days";
       readonly allMarkets: "All markets";
+      readonly anyTrackedCompetitor: "Any tracked competitor";
       readonly conditionChangePct: "Position changes by {percent, number}%";
       readonly conditionCompetitor: "{domain} ranks above you";
       readonly conditionCtrDrop: "CTR drops by {percent, number}% vs the 28-day baseline";
@@ -4567,6 +4575,8 @@ export type CoreMessages = {
         readonly analyze: "Analyze";
         readonly analyzing: "Analyzing";
         readonly cached: "{action} free, cached";
+        readonly changeTarget: "Change target";
+        readonly collapseForm: "Hide form";
         readonly exactPage: "Exact page";
         readonly includeSubdomains: "Include subdomains";
         readonly limitAria: "Backlinks limit";
@@ -4608,7 +4618,7 @@ export type CoreMessages = {
         readonly days30: "30 days";
         readonly days90: "90 days";
         readonly dofollow: "Dofollow";
-        readonly domainAuthority: "Domain authority";
+        readonly domainAuthority: "Domain Rating";
         readonly domains: "{count, plural, one {domain} other {domains}}";
         readonly excludeDomain: "Exclude domain";
         readonly excludePlaceholder: "e.g. toolindex.app";
@@ -4660,9 +4670,33 @@ export type CoreMessages = {
         readonly cached: "cached, free for {duration}";
         readonly expired: "cache expired";
       };
+      readonly referringDomainsPanel: {
+        readonly columns: {
+          readonly backlinks: "Backlinks";
+          readonly dofollow: "Dofollow";
+          readonly domain: "Referring domain";
+          readonly firstSeen: "First seen";
+          readonly pages: "Ref. pages";
+          readonly rank: "DR";
+          readonly spam: "Spam";
+        };
+        readonly loadButton: "Load referring domains";
+        readonly loadedSummary: "Showing {loaded, number} of {total, number} referring domains";
+        readonly loadFailed: "Referring domains could not be loaded. Try again.";
+        readonly loading: "Loading referring domains...";
+        readonly loadingNext: "Loading next 100 domains...";
+        readonly loadNext: "Load next 100 domains";
+        readonly promptDescription: "Showing referring domains grouped from fetched link rows. Load the full referring domains list directly from the index (estimated {count, number} total).";
+        readonly refresh: "Refresh";
+        readonly searchAria: "Filter referring domains";
+        readonly searchPlaceholder: "Filter domain...";
+      };
       readonly snapshot: {
         readonly cached: "cached, free for {duration}";
+        readonly cacheExpiredHint: "Saved cache expired. Review the estimated price above and run a fresh analysis.";
+        readonly costDetails: "Cost details";
         readonly exactPage: "Exact page";
+        readonly hideSummary: "Hide summary";
         readonly historyUnavailable: "History is unavailable for this result. The summary and links are still available.";
         readonly loadingAria: "Backlinks loading";
         readonly recentTargets: "Recent targets";
@@ -4680,6 +4714,7 @@ export type CoreMessages = {
         };
         readonly removeRecent: "Remove {target} from recent targets";
         readonly resultsAria: "Backlinks results";
+        readonly showSummary: "Show summary";
         readonly snapshot: "- snapshot";
         readonly source: "Source: {provider}";
         readonly unknownSource: "Unknown source";
@@ -4691,11 +4726,12 @@ export type CoreMessages = {
         readonly brokenPages: "Broken pages";
         readonly delta: "{sign}{value, number} / 30d";
         readonly dofollowLinks: "Dofollow links";
-        readonly domainRank: "Domain rank";
+        readonly domainRank: "Domain Rating";
         readonly health: "Profile health";
         readonly healthAria: "Profile health";
         readonly healthNote: "Spam and rank come with the summary call - no extra cost.";
         readonly lossSummary: "links in 12 months - biggest loss: {loss, number} in {month}";
+        readonly lossSummaryMonths: "links in {months, plural, one {# month} other {# months}} - biggest loss: {loss, number} in {month}";
         readonly lost: "Lost";
         readonly monthlyAria: "New and lost backlinks by month";
         readonly net: "Net";
@@ -4726,7 +4762,8 @@ export type CoreMessages = {
         readonly coverage: "Coverage";
         readonly coverageReferringDomains: "{count, plural, one {# referring domain} other {# referring domains}}";
         readonly coverageTargetPages: "{count, plural, one {# target page} other {# target pages}}";
-        readonly domainAuthority: "Domain authority";
+        readonly domainAuthority: "Domain Rating";
+        readonly domainRatingAbbr: "DR";
         readonly domains: "{count, plural, one {domain} other {domains}}";
         readonly fetched: "Fetched {fetched, plural, one {#} other {#}} of {total, plural, one {# link} other {# links}}";
         readonly filterAria: "{label} {count, number} {domains}";
@@ -4771,6 +4808,59 @@ export type CoreMessages = {
     };
   };
   readonly projectCompetitors: {
+    readonly discovery: {
+      readonly addButton: "Add";
+      readonly categoryCompetitor: "Competitor";
+      readonly categoryOther: "Editorial / other";
+      readonly categoryPlatform: "Platform";
+      readonly clearSelection: "Clear";
+      readonly columns: {
+        readonly action: "Tracking";
+        readonly avgPosition: "Avg. pos.";
+        readonly backlinks: "Backlinks";
+        readonly bestPosition: "Best pos.";
+        readonly category: "Type";
+        readonly coverage: "SERP coverage";
+        readonly domain: "Domain";
+        readonly keywords: "Organic keywords";
+        readonly overlap: "Shared keywords";
+        readonly traffic: "Est. traffic";
+      };
+      readonly configureProvider: "Configure provider";
+      readonly discoverButton: "Discover competitors";
+      readonly dismiss: "Dismiss";
+      readonly dismissSelected: "Dismiss {count, number}";
+      readonly empty: "No overlapping organic competitors were returned for this market.";
+      readonly error: "Could not load organic competitors. Check your provider connection and try again.";
+      readonly hidePlatforms: "Hide platforms";
+      readonly hideTracked: "Hide tracked";
+      readonly includePlatforms: "Show platforms ({count, number})";
+      readonly lastFetched: "Updated {date}";
+      readonly marketScopeAria: "Discovery market scope";
+      readonly nonBrandOverlap: "{count, number} non-brand";
+      readonly organicTab: "Organic database";
+      readonly organicTabPaid: "DataForSEO";
+      readonly providerUnavailable: "Connect a DataForSEO account or enable hosted credits in settings to run organic competitor discovery.";
+      readonly refresh: "Refresh";
+      readonly resultLimitAria: "Result limit";
+      readonly searchDomains: "Filter domains...";
+      readonly seenOf: "{seen, number} of {total, number}";
+      readonly selectedCount: "{count, number} selected";
+      readonly selectionActionsAria: "Selected domain actions";
+      readonly serpNoChecksDescription: "Run a rank check to automatically detect domains competing in your SERPs, or search DataForSEO's organic index right away.";
+      readonly serpNoChecksTitle: "No SERP detections yet";
+      readonly serpOpenOrganic: "Search organic database";
+      readonly serpOpenRankTracker: "Open Rank Tracker";
+      readonly serpSubtitle: "Free discovery extracted automatically from saved SERP snapshots in this project.";
+      readonly serpTab: "Detected in your SERPs";
+      readonly serpTabFree: "Free";
+      readonly serpTitle: "Domains detected in your tracked SERPs";
+      readonly subtitle: "Find domains competing for the same organic search keywords as {domain}.";
+      readonly tabsAria: "Competitor discovery sources";
+      readonly title: "Discover organic competitors";
+      readonly trackedBadge: "Tracked";
+      readonly trackSelected: "Track {count, number}";
+    };
     readonly ui: {
       readonly actions: "Actions";
       readonly actionsFor: "Actions for {domain}";
@@ -4778,6 +4868,16 @@ export type CoreMessages = {
       readonly addCompetitor: "Add competitor";
       readonly addCompetitorDescription: "Benchmark another domain across your tracked keywords.";
       readonly addCompetitorHeadToHead: "Add at least one competitor to compare head-to-head rankings.";
+      readonly addDrawer: {
+        readonly addMultiple: "Add {count, number} {count, plural, one {competitor} other {competitors}}";
+        readonly bulkHint: "Paste one domain per line, or separate with commas or spaces.";
+        readonly bulkLabel: "Competitor domains";
+        readonly bulkMode: "Bulk paste";
+        readonly bulkPlaceholder: "competitor.com\nrival.example, other-site.org";
+        readonly bulkPreview: "{valid, number} ready · {duplicates, number} skipped";
+        readonly openDiscoverLink: "Looking for ideas? Open Discover";
+        readonly singleMode: "Single domain";
+      };
       readonly added: "Added";
       readonly addError: "Competitor could not be added.";
       readonly adding: "Adding...";
@@ -4788,9 +4888,11 @@ export type CoreMessages = {
       readonly allTags: "All tags";
       readonly bareDomainHint: "Bare domains work best. We normalize https:// and www.";
       readonly brandAliases: "Brand aliases";
-      readonly brandAliasesHint: "Brand names and spelling variants, separated by commas. Saved for future AI mention matching.";
+      readonly brandAliasesHint: "Brand names and spelling variants. Saved for future AI mention matching.";
       readonly brandAliasesOptional: "Brand aliases (optional)";
-      readonly brandAliasesPlaceholder: "Brand, Brand Platform";
+      readonly brandAliasesPlaceholder: "Brand Platform";
+      readonly brandNameIdentityConflict: "The brand label and domain cannot be excluded.";
+      readonly brandNameOverlap: "A name cannot be both an alias and an excluded name.";
       readonly cancel: "Cancel";
       readonly cancelAlias: "Cancel alias";
       readonly cancelRename: "Cancel rename";
@@ -4804,6 +4906,7 @@ export type CoreMessages = {
       readonly competitorDevice: "Competitor device";
       readonly competitorDomain: "Competitor domain";
       readonly competitorDomainPlaceholder: "competitor.example.com";
+      readonly competitorExcludedNames: "Excluded competitor names";
       readonly competitorLabel: "Competitor label";
       readonly competitorLabelPlaceholder: "Example competitor";
       readonly competitorMarket: "Competitor market";
@@ -4825,10 +4928,35 @@ export type CoreMessages = {
       readonly done: "Done";
       readonly edit: "Edit";
       readonly editCompetitor: "Edit competitor";
+      readonly excludedNamesEmpty: "Excluded names cannot be empty.";
+      readonly excludedNamesHint: "Names to ignore when matching competitor mentions in AI answers.";
+      readonly excludedNamesOptional: "Excluded names (optional)";
+      readonly excludedNamesPlaceholder: "Legacy Brand";
+      readonly excludedNamesUnique: "Excluded names must be unique.";
       readonly excludeVisible: "Exclude visible";
       readonly export: "Export";
       readonly filterByTag: "Filter by tag";
       readonly gap: "Gap";
+      readonly gapFilterAll: "All ({count, number})";
+      readonly gapFilterAria: "Content gap filter";
+      readonly gapFilterLosing: "Losing ({count, number})";
+      readonly gapFilterMissing: "Missing rank ({count, number})";
+      readonly gapToolbar: {
+        readonly allRivals: "All competitors";
+        readonly bestRival: "Best rival";
+        readonly gapFilterLosing: "Losing ({count, number})";
+        readonly gapFilterWinning: "Winning ({count, number})";
+        readonly missingBadge: "Missing";
+        readonly notInTop10: "Out";
+        readonly openBacklinks: "Inspect in Backlinks";
+        readonly positionBlocksMissingHint: "{position} excludes keywords where you have no Top 100 rank.";
+        readonly quickWinBadge: "Quick win";
+        readonly quickWins: "Quick wins ({count, number})";
+        readonly resetPositionFilter: "Show all positions";
+        readonly rivalFocusAria: "Focus competitor";
+        readonly searchPlaceholder: "Search keywords...";
+        readonly volume: "Volume";
+      };
       readonly headToHeadEmpty: "No competitor rankings have been observed for this market yet.";
       readonly headToHeadFilteredEmpty: "No completed rank checks match the current filters.";
       readonly headToHeadNoChecks: "Run at least one rank check for this market to populate head-to-head rows.";
@@ -4837,8 +4965,28 @@ export type CoreMessages = {
       readonly included: "Included";
       readonly includedExcluded: "{included, plural, one {# included} other {# included}} · {excluded, plural, one {# excluded} other {# excluded}}";
       readonly inMarkets: "In markets";
+      readonly inspectDomainOverview: "Inspect {domain} in Domain Overview";
       readonly invalidField: "Check this field and try again.";
+      readonly jumpAiVisibility: "Open AI Visibility";
+      readonly jumpBacklinks: "Inspect Backlinks";
+      readonly jumpDomainOverview: "Inspect Domain Overview";
+      readonly jumpKeywordGap: "Open Keyword Gap";
+      readonly jumpSetAlert: "Set overtake alert";
       readonly keyword: "Keyword";
+      readonly kpi: {
+        readonly avgPosition: "Your avg. position";
+        readonly avgPositionCaption: "{ranked, number} ranked";
+        readonly behindBy: "{diff, number} pts behind {domain} ({rivalSov, number}%)";
+        readonly bestRivalAvg: "Best rival #{rank, number}";
+        readonly leadingBy: "Ahead of {domain} by {diff, number} pts";
+        readonly mutualOverlap: "Mutual keyword overlap";
+        readonly mutualOverlapCaption: "{checked, number} checked · {percent, number}%";
+        readonly outcomes: "Head-to-head outcomes";
+        readonly outcomesBreakdown: "{winning, number}W / {losing, number}L / {missing, number}M";
+        readonly quickWinsCount: "{count, number} quick {count, plural, one {win} other {wins}}";
+        readonly rankInSet: "#{rank, number} of {total, number}";
+        readonly yourSov: "Your share of voice";
+      };
       readonly label: "Label";
       readonly labelHint: "Optional. Used in the charts and head-to-head table.";
       readonly labelRequired: "Enter a competitor label.";
@@ -4862,6 +5010,7 @@ export type CoreMessages = {
       readonly observedInSerps: "Observed in your SERPs";
       readonly observedKeywords: "{count, number} observed {count, plural, one {keyword} other {keywords}}";
       readonly onHold: "On hold";
+      readonly openKeywordInRankTracker: "Open {keyword} in Rank Tracker";
       readonly paused: "paused";
       readonly pausedMarketTooltip: "Enable this market in Settings before using it for SOV.";
       readonly pending: "Pending";
@@ -4900,9 +5049,18 @@ export type CoreMessages = {
       readonly showMorePositive: "+{count, number} more";
       readonly showTopCompetitors: "Show top competitors";
       readonly source: "Source";
+      readonly sovCol: {
+        readonly aheadBehindValue: "{ahead, number}W / {behind, number}L";
+        readonly avgPos: "Avg pos";
+        readonly compareRival: "Compare keywords vs this rival";
+        readonly inspectBacklinks: "Inspect {domain} in Backlinks";
+        readonly manageTracked: "Manage tracked competitors";
+        readonly top10: "Top 10";
+        readonly top3: "Top 3";
+      };
       readonly sovCompletedUnranked: "Rank checks have completed for this market, but no tracked domain ranked in the top 100.";
       readonly sovCoverageUnknown: "unknown";
-      readonly sovDefinition: "SOV = share of estimated top-10 visibility (rank x search volume).";
+      readonly sovDefinition: "Share of Voice measures Top 10 visibility weighted by search volume, where higher positions earn more weight.";
       readonly sovFilterExcludesAll: "No completed rank checks match the current filters. Adjust the filters to view available market data.";
       readonly sovNoCompletedChecks: "No completed rank checks exist for this market yet. Run a check to calculate share of voice from real positions.";
       readonly sovNoVolume: "No positive search volume is available for the compared keywords. Head-to-head ranks remain available below.";
@@ -4912,6 +5070,11 @@ export type CoreMessages = {
       readonly sovScopeHint: "Compare the selected market and device.";
       readonly suggestedEvidence: "Suggested from persisted evidence.";
       readonly suggestedEvidenceDetail: "seen on {seenOn, number} of {of, plural, one {# keyword} other {# keywords}} / best #{bestPosition, number}";
+      readonly topOpportunities: {
+        readonly subtitle: "Highest-volume gaps and quick wins across your tracked competitors.";
+        readonly title: "Top keyword opportunities";
+        readonly viewAllGap: "View full keyword gap";
+      };
       readonly trackDeviceKeywords: "Track {device} keywords in this market before using it for SOV.";
       readonly tracked: "Tracked";
       readonly unsavedChanges: "Unsaved changes";
@@ -4926,13 +5089,32 @@ export type CoreMessages = {
     readonly workspace: {
       readonly addKeywords: "Add keywords first";
       readonly comparisonScope: "Comparison scope";
+      readonly discoverIntroDescription: "Review domains detected automatically in your tracked SERPs for free, or search DataForSEO's organic index even before adding keywords.";
+      readonly discoverIntroTitle: "Discover your organic search competitors";
       readonly export: "Export";
+      readonly manageInSettings: "Settings";
       readonly marketNotTrackedDescription: "This exact location and device combination is not tracked yet. Choose an available market or add keywords for this scope.";
       readonly marketNotTrackedTitle: "Market not tracked";
+      readonly moduleDisabledDescription: "The Competitors comparison module is currently disabled in this project's experimental settings.";
+      readonly moduleDisabledRankTracker: "Open Rank Tracker";
+      readonly moduleDisabledSettings: "Open Experimental Settings";
+      readonly moduleDisabledTitle: "Competitors module is disabled";
       readonly noCompetitorsDescription: "Add at least one competitor to compare share of voice and head-to-head rankings.";
       readonly noCompetitorsTitle: "No competitors yet";
       readonly noKeywordsDescription: "{count, plural, one {# competitor} other {# competitors}} ({names}) saved. Track at least one keyword before benchmarking.";
       readonly noKeywordsTitle: "No tracked keywords";
+      readonly overviewEmptyCta: "Discover competitors";
+      readonly suggestedAddAction: "Add competitor";
+      readonly suggestedAddError: "Could not add suggested competitor. Try again.";
+      readonly suggestedFromSerpTitle: "Observed in your SERPs";
+      readonly suggestedSharedKeywords: "{count, plural, one {# shared keyword} other {# shared keywords}}";
+      readonly tabs: {
+        readonly discover: "Discover";
+        readonly gap: "Keyword gap";
+        readonly overview: "Overview";
+        readonly tracked: "Tracked";
+      };
+      readonly tabsAria: "Competitor workspace sections";
       readonly trackMarket: "Track this market";
     };
   };
@@ -5427,6 +5609,8 @@ export type CoreMessages = {
         readonly cached: "{action} free, cached";
         readonly change: "Change";
         readonly changeCountry: "Change country";
+        readonly changeTarget: "Change target";
+        readonly collapseForm: "Hide form";
         readonly countryAria: "Country: {country}";
         readonly detected: "Detected: {scope}";
         readonly enter: "Enter";
@@ -5508,6 +5692,7 @@ export type CoreMessages = {
         readonly columnRankingUrl: "Ranking URL";
         readonly columnSerpChange: "SERP Δ";
         readonly columnVolume: "Volume";
+        readonly costDetails: "Cost details";
         readonly daysAgo: "{count, number}d ago";
         readonly estimated: "Estimated";
         readonly estimatedCost: "~{amount}";
@@ -5578,9 +5763,13 @@ export type CoreMessages = {
         readonly noData: "No data";
         readonly noIndexDescription: "The selected domain has no indexed organic history for this country and language.";
         readonly noIndexTitle: "No index history to display";
+        readonly openPageBacklinks: "Inspect backlinks for {path}";
+        readonly openPageInPages: "Open {path} in Pages";
         readonly organicKeywordPositions: "Organic keyword positions";
         readonly organicPerformance: "Organic performance";
+        readonly pageBacklinks: "Backlinks";
         readonly pageLoading: "Domain Overview page loading";
+        readonly pagePages: "Pages";
         readonly pageRowsMissing: "Page rows were not collected with this saved result.";
         readonly pageRowsTitle: "Page rows not collected";
         readonly positionBucket: "#{position, number}";
@@ -6790,11 +6979,14 @@ export type CoreMessages = {
       readonly ai_visibility: "AI visibility";
       readonly analytics: "Analytics";
       readonly analyticsConversions: "Analytics / Conversions";
+      readonly backlinks: "Backlinks";
+      readonly domain_overview: "Domain Overview";
       readonly manual: "Manual";
       readonly page_indexing: "Index";
       readonly pagespeed: "PageSpeed";
       readonly rank_tracker: "Rank Tracker";
       readonly search_console: "Search Console";
+      readonly site_audit: "Site Audit";
       readonly sitemap: "Sitemap";
     };
     readonly sourcesLine: {
@@ -8322,7 +8514,10 @@ export type CoreMessages = {
           readonly filterLastCheckFailed: "Failed";
           readonly filterLastCheckNotChecked: "Not checked";
           readonly filterLastCheckRunning: "Running";
+          readonly filterPosition11To20: "#11-20";
           readonly filterPosition11To50: "11-50";
+          readonly filterPosition21To50: "#21-50";
+          readonly filterPosition4To10: "#4-10";
           readonly filterPosition51To100: "51-100";
           readonly filterPositionTop10: "Top 10";
           readonly filterPositionTop3: "Top 3";
@@ -8428,7 +8623,10 @@ export type CoreMessages = {
           readonly filterLastCheckFailed: "Failed";
           readonly filterLastCheckNotChecked: "Not checked";
           readonly filterLastCheckRunning: "Running";
+          readonly filterPosition11To20: "#11-20";
           readonly filterPosition11To50: "11-50";
+          readonly filterPosition21To50: "#21-50";
+          readonly filterPosition4To10: "#4-10";
           readonly filterPosition51To100: "51-100";
           readonly filterPositionTop10: "Top 10";
           readonly filterPositionTop3: "Top 3";
@@ -9005,6 +9203,32 @@ export type CoreMessages = {
         readonly runningDetail: "Ranking data will appear after the running checks finish.";
         readonly runningTitle: "Rank checks are running.";
         readonly viewCheckRuns: "View check runs";
+      };
+      readonly positionHistory: {
+        readonly bands: {
+          readonly pos51Plus: "#51+";
+          readonly top11_20: "#11-20";
+          readonly top21_50: "#21-50";
+          readonly top3: "#1-3";
+          readonly top4_10: "#4-10";
+        };
+        readonly empty: "Run at least one rank check to build daily position history.";
+        readonly legendAriaLabel: "Filter by position band";
+        readonly rangeAriaLabel: "History range";
+        readonly ranges: {
+          readonly "30": "30d";
+          readonly "7": "7d";
+          readonly "90": "90d";
+        };
+        readonly subtitle: "Daily keyword distribution across Google top 100 bands.";
+        readonly title: "Position history";
+      };
+      readonly presets: {
+        readonly all: "All columns";
+        readonly ariaLabel: "Column presets";
+        readonly monitoring: "Monitoring";
+        readonly research: "Research";
+        readonly search_console: "Search Console";
       };
       readonly scheduleManual: "Manual";
       readonly scheduleMixed: "{count, plural, one {# schedule} other {# schedules}}";
@@ -11760,6 +11984,7 @@ export type CoreMessages = {
   };
   readonly projectSettingsExperimental: {
     readonly description: "Enable an experimental module for this project. Disabled modules are not available in navigation.";
+    readonly empty: "No experimental modules are available right now.";
     readonly module: {
       readonly competitors: "Competitors";
     };
@@ -12863,6 +13088,16 @@ export type CoreMessages = {
       readonly "3": "Links / images";
       readonly "4": "Issues";
     };
+    readonly config: {
+      readonly cadences: {
+        readonly daily: "Daily";
+        readonly monthly: "Monthly";
+        readonly off: "Off";
+        readonly weekly: "Weekly";
+      };
+      readonly pageLimit: "{count, plural, one {Limit: # page} other {Limit: # pages}}";
+      readonly schedule: "Schedule: {cadence}";
+    };
     readonly cost: "Up to 15 seconds · No provider credits · Results reused according to project cache settings";
     readonly description: "Check HTTP, metadata, headings, indexability, links and image alt text for {domain}.";
     readonly descriptionLabel: "Meta description";
@@ -12888,6 +13123,7 @@ export type CoreMessages = {
     };
     readonly findings: {
       readonly affected: "Affected URLs ({count, number})";
+      readonly allPages: "All URLs ({count, number})";
       readonly backToPages: "Back to affected URLs";
       readonly coverage: "{fetched, plural, one {# fetched} other {# fetched}} · {blocked, plural, one {# blocked by robots.txt} other {# blocked by robots.txt}} · {unavailable, plural, one {# not fetched} other {# not fetched}}";
       readonly currentReport: "Open now";
@@ -12913,8 +13149,12 @@ export type CoreMessages = {
       readonly noCoverage: "No pages were available to assess.";
       readonly noEvidence: "No page evidence is available for this issue.";
       readonly noHistory: "No previous audits.";
+      readonly noMatchingIssues: "No issues match the current filter.";
+      readonly noMatchingUrls: "No URLs match this search.";
       readonly none: "No issues found on the pages checked.";
       readonly observed: "What we found";
+      readonly onlyWithIssues: "Only with issues ({count, number})";
+      readonly openInPages: "Open in Pages";
       readonly openReport: "Open report";
       readonly openSource: "Open source page";
       readonly pages: "Pages";
@@ -12935,6 +13175,15 @@ export type CoreMessages = {
         readonly other: "Other findings";
         readonly robots_disallowed: "Blocked by robots.txt";
       };
+      readonly searchPlaceholder: "Filter issues or URLs…";
+      readonly severityFilter: {
+        readonly all: "All ({count, number})";
+        readonly ariaLabel: "Filter issues by severity";
+        readonly error: "Errors ({count, number})";
+        readonly info: "Info ({count, number})";
+        readonly warning: "Warnings ({count, number})";
+      };
+      readonly urlSearchPlaceholder: "Filter URLs…";
       readonly whatToCheck: "What to check";
     };
     readonly heading: "Site audit";
@@ -12942,6 +13191,7 @@ export type CoreMessages = {
       readonly crawledPages: "Crawled pages";
       readonly errors: "Errors";
       readonly healthScore: "Health Score";
+      readonly partial: "Partial";
       readonly warnings: "Warnings";
     };
     readonly history: "Audit history";
@@ -14304,6 +14554,21 @@ export type CoreMessages = {
         };
       };
       readonly widgetUnavailable: "This section's stored report is unavailable.";
+    };
+    readonly domainContext: {
+      readonly aria: "Domain modules";
+      readonly backlinks: "Backlinks";
+      readonly competitors: "Competitors";
+      readonly domainOverview: "Domain Overview";
+      readonly lessCompetitors: "Show less";
+      readonly moreCompetitors: "+{count, number} more";
+      readonly quickPickAria: "Quick domain switcher";
+      readonly quickPickLabel: "Quick switch:";
+      readonly trackCompetitor: "Track competitor";
+      readonly tracked: "Tracked";
+      readonly trackError: "Could not add competitor. Refresh and try again.";
+      readonly tracking: "Tracking...";
+      readonly yourSite: "Your site";
     };
     readonly domainRating: {
       readonly attribution: "Domain Rating by Ahrefs";
@@ -16290,12 +16555,18 @@ export type CoreMessages = {
       readonly gscPrompt: "Connect Google Search Console to see 28-day clicks, impressions, and query trends here.";
       readonly meta: {
         readonly avgPosition: "Avg. position";
+        readonly checkedOfTotal: "of {total, number} tracked ({checked, number} ranked)";
         readonly clicks: "Clicks (28d)";
         readonly crawled: "{count, number} crawled";
         readonly ctr: "CTR";
         readonly errors: "{count, number} errors";
+        readonly filterDeclined: "Filter declined keywords ({count, number})";
+        readonly filtered: "Filtered";
+        readonly filterImproved: "Filter improved keywords ({count, number})";
         readonly impressions: "Impressions (28d)";
         readonly noData: "No data";
+        readonly partialAudit: "partial audit";
+        readonly partialBadge: "Partial";
         readonly pos21Plus: "#21+";
         readonly top10: "#4-10";
         readonly top20: "#11-20";

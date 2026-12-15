@@ -2,7 +2,7 @@ import type { Prisma } from "@/lib/generated/prisma/client";
 import { type CtrDropMetrics, ctrDropSummary } from "./ctr-drop";
 import { type AlertTrendCheck, downtrendSummary } from "./downtrend";
 import { positionDropAmount } from "./position-drop";
-import type { AlertConditionTypeInput } from "./schema";
+import { type AlertConditionTypeInput, ANY_TRACKED_COMPETITOR } from "./schema";
 import type { AlertSeverity } from "./severity";
 
 type AlertPayloadRule = {
@@ -40,11 +40,21 @@ function formatPlainPosition(position: number | null) {
   return position === null ? "No rank" : String(position);
 }
 
+function formatOvertakingLabel(ruleDomain: string | null, overtakingDomains?: readonly string[]) {
+  if (overtakingDomains && overtakingDomains.length > 0) {
+    return overtakingDomains.length === 1
+      ? overtakingDomains[0]
+      : `${overtakingDomains[0]} (+${overtakingDomains.length - 1})`;
+  }
+  return ruleDomain?.trim() === ANY_TRACKED_COMPETITOR ? "Any tracked competitor" : ruleDomain;
+}
+
 function headlineFor(
   rule: AlertPayloadRule,
   keyword: string,
   before: AlertPayloadSnapshot,
   after: AlertPayloadSnapshot,
+  details?: { overtakingDomains?: readonly string[] },
 ) {
   if (rule.conditionType === "enters_top_n") {
     return `${keyword} entered the top ${rule.topN}`;
@@ -75,7 +85,7 @@ function headlineFor(
       : "Downtrend detected";
   }
   if (rule.conditionType === "competitor_overtake") {
-    return `${rule.competitorDomain} overtook ${keyword}`;
+    return `${formatOvertakingLabel(rule.competitorDomain, details?.overtakingDomains)} overtook ${keyword}`;
   }
   if (rule.conditionType === "url_mismatch") {
     return "Ranking URL differs from the target URL";
@@ -141,19 +151,34 @@ export function alertPayload(
   keyword: { text: string },
   before: AlertPayloadSnapshot,
   after: AlertPayloadSnapshot,
+  details?: { overtakingDomains?: readonly string[] },
 ) {
+  const keywordText = keyword.text;
   const rankingUrl = after.rankingUrl?.trim();
   const targetUrl = after.targetUrl?.trim();
   const positions = payloadPositions(rule.conditionType, before, after);
+  const overtakingDomains = details?.overtakingDomains?.length
+    ? [...details.overtakingDomains]
+    : [];
+  const storedCompetitor =
+    rule.conditionType === "competitor_overtake"
+      ? overtakingDomains.length > 0
+        ? formatOvertakingLabel(rule.competitorDomain, overtakingDomains)
+        : rule.competitorDomain?.trim() && rule.competitorDomain.trim() !== ANY_TRACKED_COMPETITOR
+          ? rule.competitorDomain.trim()
+          : null
+      : null;
 
   return {
     action: actionFor(rule.conditionType),
     conditionType: rule.conditionType,
     ctas: ctasFor(rule.conditionType),
     current: positions.current,
-    headline: headlineFor(rule, keyword.text, before, after),
+    headline: headlineFor(rule, keywordText, before, after, details),
     previous: positions.previous,
     severity: rule.severity,
+    ...(storedCompetitor ? { competitorDomain: storedCompetitor } : {}),
+    ...(overtakingDomains.length > 0 ? { overtakingDomains } : {}),
     ...(rule.conditionType === "url_mismatch" && rankingUrl && targetUrl
       ? { rankingUrl, targetUrl }
       : {}),

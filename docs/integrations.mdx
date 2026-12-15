@@ -1,388 +1,168 @@
 ---
-title: "Integrations"
-description: "Connect SERP providers and analytics sources in bisibility."
+title: "Providers"
+description: "Connect the data providers and analytics sources a project uses, and cap what they can spend."
 ---
 
-bisibility ships without a bundled rank-data source. Connect your own provider
-accounts from the app, keep credentials encrypted in your instance, and pay each
-provider directly according to that provider's pricing.
+bisibility has no built-in rank data. When you connect your own accounts on
+**Providers**, each provider bills you directly for paid requests.
 
-The header loads its usage indicator separately so you can navigate and read the page while budget information is loading. An unavailable indicator does not mean zero usage.
+## What each provider is for
 
-## Integration kinds
-
-The **SEO data** section groups DataForSEO, SerpApi and Ahrefs. Their capabilities stay distinct:
-
-| Kind | What it is for | What it is not for |
+| Provider | Used for | Cost with your own account |
 | - | - | - |
-| SERP providers | Google rank checks for tracked search terms. | Traffic, click, or conversion reporting. |
-| SEO enrichment | Daily Ahrefs Domain Rating history for the project domain. | Search positions or traffic estimates. |
-| Analytics sources | Traffic and index context from Google Search Console, GA4, or Plausible. | Determining rank positions. |
+| DataForSEO | Rank checks, **Keyword Research**, **Backlinks**, ranked-keyword suggestions, **Domain Overview**, and **AI Visibility** (**Prompt Tracker**, **Prompt Research**, and **Brand Visibility**). | Pay as you go, billed per request by DataForSEO. |
+| SerpApi | Rank checks. | A monthly plan with a search allowance. |
+| Ahrefs | Daily Domain Rating for the project domain. | Free. The Domain Rating endpoint works with a free Ahrefs account. |
+| Model providers (OpenAI, Anthropic, OpenRouter, and Vercel AI Gateway) | **Model Playground**. OpenAI, Anthropic, and OpenRouter also work with **Assistant**. | Billed by the model provider. |
+| Google Search Console, Google Analytics 4, and Plausible | Clicks, impressions, sessions, and index status next to your rankings. | No provider usage charge for syncing traffic. |
+| PageSpeed Insights | Core Web Vitals field data in **Pages** and **Site Audit**. | Free, with a Google API key. |
 
-Positions come from completed SERP rank checks. Analytics sources add context,
-but they do not set or replace rank positions.
+Rank positions come only from rank checks. Analytics sources add context; they
+never set a position.
 
-Deploy webhooks are a separate inbound integration for timeline signals. Use
-them when you want deployments from a hosting provider or CI system to appear
-alongside rank and traffic changes. See [Deploy webhooks](/api/deploy-webhooks).
+## Connect a provider
 
-## Connect from the app
+1. Open **Providers** in your project.
+2. Find the provider and select **Connect**.
+3. Enter the credentials described below.
+4. Select **Test connection**. Providers that use a key must pass the test
+   before you can save.
+5. Select **Connect provider**.
 
-1. Open **Integrations** in the app.
-2. Choose a SERP provider and select **Connect**.
-3. Enter the provider credentials listed below.
-4. Select **Test connection**. Credential-based, non-OAuth providers must pass
-   this test before you can save the connection.
-5. Set the optional **Cost estimate per check (USD)**.
-6. Save the connection.
-7. Use **SERP fallback order** to activate providers and arrange the exact
-   top-to-bottom order used for rank checks.
+After connecting a SERP provider, select **Manage key** to change the key or
+set manual rates under **Provider rates**. bisibility encrypts stored
+credentials. A blank secret field keeps the stored value.
 
-Hosted users do not create a Google Cloud OAuth client to connect Search
-Console or GA4. Self-hosted administrators configure that client on
-[Google OAuth and traffic sync](/self-hosting/google-oauth). On self-hosted
-deployments, project-level credentials saved through the UI take precedence
-over optional environment fallback credentials. Blank credential fields on an
-existing connection keep the stored encrypted value.
-
-## Usage display options
-
-In **Integrations**, open **Display options** under usage. Project editors can
-choose currency or recorded raw units and 0, 1, 2, 3, 4, or 6 decimal places.
-These settings are shared by every project member across devices, the header,
-usage summaries, and budget views. Viewers and projects in read-only mode can
-read the saved settings but cannot change them.
-
-Projects start with currency and two decimal places. Old browser-only settings
-are not imported. A save takes effect after the server confirms it. If another
-editor saved first, their current settings are shown with a conflict message;
-review the change before saving again. Other members receive the current
-settings when they load or refresh the project.
-
-Display options change presentation only. Provider amounts, reservations,
-budget admission, and accounting precision stay exact. Currency display uses
-the currency recorded with the amount; it does not convert between currencies.
-Unknown values remain unknown.
+On a self-hosted instance, you can also set fallback credentials in the
+environment (`DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`, and `SERPAPI_API_KEY`).
+Credentials saved on the **Providers** page take precedence.
 
 ## DataForSEO
 
-Use DataForSEO when you want pay-as-you-go SERP requests with provider-reported
-per-request cost.
+In the DataForSEO dashboard, open
+[API Access](https://app.dataforseo.com/api-access). Enter the **API login** and
+the generated **API password**, not your account password.
 
-Use the API password generated separately in the DataForSEO dashboard, not your
-account password. Open [API Access](https://app.dataforseo.com/api-access) in
-the dashboard to find your API login and automatically generated API password.
+bisibility records the cost DataForSEO reports for each check. The rate depends
+on depth, queue priority, and search operators. For current rates, see
+DataForSEO's pricing page.
 
-| Field in bisibility | DataForSEO value |
-| - | - |
-| `Login` | DataForSEO API login from your account dashboard. |
-| `Password` | DataForSEO API password from your account dashboard. |
-| `Cost estimate per check (USD)` | `0.0440` is the most a Top 100 Live check can cost, two reads at the current list estimate; `0.0080` is the Top 10 maximum. One read costs half of each. |
+Google sometimes shows altered results to automated requests, which can make
+your domain look as if it dropped out. To correct this, each check asks for one
+extra result page with the unaltered results. If a previously ranked keyword
+is missing, bisibility reads the results again and keeps the better position.
+One check can therefore cost up to twice as much as a single read.
 
-bisibility currently uses DataForSEO Live. One read costs about `$0.0040`
-for Top 10 and `$0.0220` for Top 100: one result page per ten positions at the
-Live rate, plus one more page per check for restoring poisoned results (see
-below). A check that is read twice costs up to double that, so per-check prices
-run from one read up to two. bisibility stores the actual cost reported by
-DataForSEO for each completed check; if the provider does not report a positive
-cost, the app falls back to the connection's configured per-check estimate.
-
-Google serves altered organic results to automated collection, which makes a
-domain look as if it dropped out of the results. Every Google organic rank
-check therefore sends `resolve_poisoned_results: true`, so DataForSEO compares
-the first page with Google's Web results and restores the affected organic
-entries. DataForSEO bills this as one extra result page at the same mode and
-priority on every check, whatever the depth and whether or not the page was
-altered. Estimates, budgets and the price shown before a run include it. A
-manually entered cost estimate is used as entered, so raise it if you set one
-before this change.
-
-A keyword that ranked in the previous check and is missing now is still the
-likeliest sign of an altered page that was not restored. bisibility reads such a
-keyword once more, and also reads once more when the first read returned no
-results. This applies to every check path: inline Live checks with your own
-DataForSEO credentials, checks paid from Credits, and checks that go through
-the DataForSEO task queue. The better position is kept, and a keyword missing in
-both reads is reported as missing. DataForSEO bills each read as its own
-request, so the price shown before a run is the most it can cost - two reads of
-every keyword - and most checks cost half of that. A second read is never sent
-when it would take a check past the accepted price or a budget. A project can
-turn the restoration page and the second read off in **Settings > Advanced >
-Google results** and then pays for one page per check.
-
-For Top 20 checks, bisibility requests the full configured depth without
-`stop_crawl_on_match`. At other depths, **My position** mode can send the tracked
-domain as a stopping target, so DataForSEO may crawl fewer pages. The actual
-provider-reported cost is still what bisibility records.
-
-Optional environment fallback credentials:
-
-```text
-DATAFORSEO_LOGIN=
-DATAFORSEO_PASSWORD=
-```
+To skip the extra page and the second read, turn off
+**Restore altered Google results** in **Settings > Advanced**.
+If you set a manual rate, enter the cost of one read at your chosen depth,
+including the extra page if enabled. The estimate accounts for the second read.
 
 ## SerpApi
 
-Use SerpApi when you prefer a subscription plan with a monthly search quota.
+Copy your key from the [SerpApi dashboard](https://serpapi.com/manage-api-key)
+into **API key**.
 
-Find your API key in the [SerpApi dashboard](https://serpapi.com/manage-api-key).
+SerpApi does not report a cost per search. For the manual rate under
+**Provider rates**, multiply your price per search by `depth / 10`. A Top 100
+check uses 10 searches. Your price per search is in your SerpApi plan.
 
-| Field in bisibility | SerpApi value |
-| - | - |
-| `API key` | SerpApi API key from your account dashboard. |
-| `Cost estimate per check (USD)` | An estimated USD cost per logical check at your configured depth. |
+If the SERP snapshot has a next page and has not reached position 100, select
+**Fetch next 10 results** within 15 minutes of the check. Each extra page uses
+one search.
 
-SerpApi plans include a monthly search allowance. SerpApi responses do not give
-bisibility a per-response dollar cost, so configure the connection's per-check
-estimate yourself. Multiply your effective per-search price by
-`ceil(depth / 10)` for your configured depth. For example, `$275 / 30,000`
-searches is about `$0.00917` per search; a Top-100 check uses up to 10 searches,
-so enter about `0.0917`.
+## How much of the results page to collect
 
-Optional environment fallback credential:
+At Top 10, Top 50, and Top 100, the **My position** setting lets a provider stop
+once it finds your domain, which costs less. Choose **Full search results** when
+you need every competitor on the page. Top 20 checks always request the full
+depth, but the provider may return fewer than 20 organic results. The price
+shown before a run is always the maximum for the chosen depth.
 
-```text
-SERPAPI_API_KEY=
-```
+## Ahrefs
 
-### Results to collect
+Create an API key in
+[Ahrefs account settings](https://app.ahrefs.com/account/api-keys) and enter it
+under **SEO enrichment**. The **Dashboard** then shows the project domain's
+Domain Rating, checked once a day, with 30-, 90-, and 365-day views.
+Missing days stay as gaps. Changing the project domain starts a new history.
+Pause the daily check in **Schedules**. If you self-host, run the Temporal
+worker for daily Domain Rating and scheduled rank checks. See
+[Temporal and scheduled checks](/self-hosting/temporal).
 
-Top 20 checks always request the full depth, even when your domain appears first.
-This can use more credits or provider requests than stopping after the first page.
-Provider omissions and gaps remain visible as incomplete snapshots; requesting
-Top 20 cannot guarantee that the provider returns twenty usable organic results.
+## Model providers
 
-At Top 10, Top 50 and Top 100, **My position** permits early stopping after a
-tracked-domain match. Choose **Full search results** to collect the configured
-depth for competitor comparisons. The per-check estimate remains the worst-case
-amount for the selected depth; actual usage follows provider receipts.
-
-A confirmed own-domain rank can still update Visibility even when competitor
-results are incomplete, provided the check requested at least Top 20 and meets
-the other measurement requirements. Missing competitors are unknown, not absent.
-Checks below Top 20 do not update Visibility. Saved historical results are not
-refetched or relabeled when these settings change.
-
-### Extend a recent SERP snapshot
-
-On a keyword's **SERP snapshot**, choose **Fetch next 10 results** to request the
-next page with the same keyword, country, language, device, and connected SerpApi
-account. Confirm the positions and estimated usage, up to one search. This is
-available for 15 minutes from the original fetch, up to position 100 or the end
-of the results. Extending does not restart that window.
-
-Google can change results between requests. Additional rows appear under
-**Results added after the check**, with their actual fetch time. Repeated URLs
-are skipped, retaining the earlier row and position. Distinct pages on the same
-domain remain separate, and gaps in position numbers are preserved. The original
-rank, history chart, and comparisons are unchanged. This is a continuation of a
-recent search, not a reconstruction of unrequested historical results.
-
-Use **Refresh snapshot** to reload stored results without spending a provider
-search. If a fetch cannot be confirmed, it is not automatically retried. Earlier
-results remain available. Expired checks, checks without saved continuation
-details, and other providers require a new, deeper **Run check** instead.
-
-## SERP fallback order
-
-The integrations page shows one dedicated order for SERP providers. Active
-connections are tried from top to bottom. Providers that are switched off or
-disconnected are shown separately and are not used for rank checks. New providers
-start switched off unless the project has no other enabled SERP connection.
-They are added after existing connections.
-
-Use the arrow buttons to move a provider, then **Save fallback order** to apply
-the complete order. The switch next to a provider turns it on or off for rank
-checks without disconnecting it. Readers see the ordered list without editing
-controls. When project writes are temporarily paused, managers keep the same
-controls in a disabled state.
-
-If a rank check succeeds, bisibility stores the result with the provider that
-returned it.
-
-### When the next provider is used
-
-bisibility moves to the next active provider when the current one:
-
-- fails without charging for the request, for example an authentication or
-  service error;
-- is rate-limited without a charge;
-- cannot use its stored credentials;
-- has no capacity for the request;
-- has reached its own provider limit;
-- is paid from Credits and the Credits balance or Credits limit is used up;
-- is paid from a funding source (Credits or your own provider keys) whose
-  project limit is reached. The next provider can be paid from the other
-  source if that source still has budget. To prevent this, set the other
-  source's project limit to `0`.
-
-### When the check stops instead
-
-bisibility does not try another provider when:
-
-- the request may have reached the provider but its result was not confirmed.
-  The check is not sent again, so it cannot be paid twice;
-- the provider charged for the request but returned a partial or unusable
-  result. The check fails instead of buying the same check from the next
-  provider;
-- the provider charged for a rate-limited response;
-- a required budget is missing;
-- the shared project budget cap is reached, or earlier usage still needs
-  reconciliation;
-- the check was started with an approved cost quote. It uses only the quoted
-  provider;
-- the check goes through the DataForSEO task queue, which is used when
-  DataForSEO is first in the order. Queued checks use DataForSEO only.
-
-If every provider is rate-limited without a charge, the check is deferred for a
-later retry. If every provider reached a funding limit, the check stops with a
-budget error. If every provider fails for another reason, the check fails with a
-provider error.
-
-## Budget cap
-
-Provider spend is bounded by a monthly budget set per project in
-**Settings > Provider usage**. New projects start at `$50.00`. Project
-owners and admins change the cap with **Edit budget**; every budget change is
-recorded in the audit log with the actor, the old cap, and the new cap.
-
-The enforced total combines rank-check spend with paid provider lookup ledger
-entries. Scheduled and manual checks, ranked-keyword suggestions, keyword
-research, and keyword metrics pause once the project reaches the cap, and
-nothing is charged beyond it. Cached lookups stay free. Spend resets at the
-start of each calendar month, measured in UTC; in other timezones the reset
-lands a few hours before or after local midnight on the 1st.
-
-In-app spend meters use this same enforced monthly total. The session amount
-resets when the app reloads and uses provider-reported costs where available;
-manual rank checks use the displayed estimate until their result includes an
-actual provider cost.
-
-Raise the budget only after estimating provider spend. The public calculator at
-[`/rank-tracking-cost-calculator`](https://bisibility.com/rank-tracking-cost-calculator) estimates
-monthly volume across search-term count, locations, devices, schedule, and provider.
+Under **Model providers**, enter an API key for OpenAI, Anthropic, OpenRouter, or
+Vercel AI Gateway. See [Model Playground](/guides/model-playground) for how the
+keys are used.
 
 ## Analytics sources
 
-Google Search Console, Google Analytics 4, and Plausible are optional analytics
-sources.
+Connect Google Search Console and Google Analytics 4 with **Connect Google
+account**, then pick the property for this project. Google access is read-only.
+Connect Plausible with its **Site domain** and Stats **API token**. For a
+self-hosted Plausible instance, also enter its **API base URL**.
 
-Hosted users connect Search Console from the
-[Search Console](/guides/search-console) page. Connect GA4 and Plausible from
-**Integrations**.
+- [Search Console](/guides/search-console): what is imported and how often.
+- [Traffic analytics](/guides/analytics): GA4 Property ID and Plausible.
+- [Google OAuth](/self-hosting/google-oauth): the Google client
+  a self-hosted instance needs. Hosted Cloud users skip this.
 
-Search Console imports clicks and impressions from Search Analytics, index
-status from URL Inspection, and sitemap status. GA4 imports organic-search
-sessions, engagement rate, and key events per landing page. Analytics imports
-add owned-data context to rank reports; they do not run rank checks.
+If a traffic sync fails with `config_invalid`, select **Connection settings**
+for Search Console or **Manage** for GA4 or Plausible. Check the property or
+site domain.
 
-Self-hosted Google OAuth clients, callbacks, secrets, and the traffic-sync
-worker are documented on
-[Google OAuth and traffic sync](/self-hosting/google-oauth).
+## SERP fallback order
 
-### Finding your GA4 Property ID
+When you connect more than one SERP provider, **SERP fallback order** sets which
+one a rank check tries first. Turn on each provider you want to use, reorder
+the active providers with the arrows, and then select **Save fallback order**.
 
-Google Analytics 4 exposes several identifiers. bisibility needs the
-digits-only **Property ID** used by the Google Analytics Data API.
+If the provider did not charge you, a check can switch providers after an
+authentication error, service error, or rate limit. It can also switch if
+credentials are unreadable, capacity runs out, or a spending limit applies to
+just one provider or funding source.
 
-1. Open Google Analytics 4 and select the property you want to connect.
-2. Select **Admin** (the gear in the bottom-left corner).
-3. Under **Property settings**, select **Property details**.
-4. Copy the digits-only **Property ID**, such as `123456789`.
+The next provider may charge a different account or funding source. To avoid
+that charge, turn off that provider and save the order.
 
-You can also type **Property ID** in the search bar at the top of Google
-Analytics to find the property details page. See Google's documentation for
-[finding the Property ID](https://developers.google.com/analytics/devguides/reporting/data/v1/property-id)
-and [identifying a web data stream's Measurement ID](https://support.google.com/analytics/answer/12270356?hl=en).
+The check cannot switch providers in the following cases.
 
-<Warning>
-  Do not paste an ID beginning with `G-`. That is a web data-stream Measurement
-  ID, not a Property ID. Do not paste a legacy Universal Analytics ID beginning
-  with `UA-` either. bisibility requires the digits-only GA4 Property ID.
-</Warning>
+- The provider charged for the request, even for a rate limit or partial result.
+- The request is unconfirmed or a budget is blocked pending a usage review.
+- The shared project budget is missing or exhausted.
+- An approved cost quote names one provider.
+- The check is queued with DataForSEO.
 
-### Troubleshooting analytics connections
+## Budget cap
 
-If a traffic sync fails with `config_invalid`, open **Integrations**, manage the
-affected connection, and re-select the property. For GA4, confirm that the
-saved value is the digits-only Property ID described above.
+New projects start with a `$50` monthly budget. A missing or exhausted shared
+project budget stops paid checks in both **App & schedules** and **API & agents**.
+Limits reset on the first day of each month (UTC).
 
-### Data freshness and Google API quotas
+On **Usage**, project owners and admins can set optional limits for each paid
+provider. Select **Set limit** or the pencil beside an existing limit.
+On a self-hosted instance, **Edit budgets** opens all provider limits at once.
 
-The daily traffic sync makes two bulk Search Analytics queries per Search
-Console property - one for the stored 28-day aggregate and one for the stored
-7-day aggregate - and matches the returned queries to tracked keywords locally.
-Each bulk query may use up to three paginated API requests on very large
-properties. The cost does not grow with the number of tracked keywords. The
-same sync makes one additional page-stats call per property. Search Analytics
-data is read with a three-day lag because Google finalizes it late; running the
-sync more often would not produce fresher data, so bisibility syncs it daily.
-CTR-drop alerts read those stored 28-day and 7-day aggregates with the same lag.
+- **App & schedules**: checks you start in the app and scheduled checks.
+- **API & agents**: requests from the REST API, SDKs, CLI, and MCP server.
 
-Index-status checks use the separate URL Inspection API. The daily presence
-sync inspects up to the project's **Daily inspection limit** target URLs,
-oldest-checked first. This `inspectionDailyLimit` setting is the maximum number
-of URL Inspection calls the project makes per day. The default is `50`; set it
-to `0` to turn off presence sync for that project. The app reads stored
-inspection results in the UI and does not inspect URLs on demand.
+For a new connection with your own key, **App & schedules** starts at the
+positive balance reported by the connection test, or without a limit if none
+is available. **API & agents** starts without a provider limit.
 
-Google documents these [Search Console API limits](https://developers.google.com/webmaster-tools/limits):
+Reaching a provider limit blocks only that group on that provider.
+Another provider can still take over. See [SERP fallback order](#serp-fallback-order).
 
-| API | Google property limit | Google user limit |
-| - | - | - |
-| Search Analytics | 1,200 queries per minute | 1,200 queries per minute |
-| URL Inspection | 2,000 inspections per day and 600 per minute | No separate user limit documented. |
+Estimate spend before you raise a budget with the
+[rank tracking cost calculator](https://bisibility.com/rank-tracking-cost-calculator).
 
-Search Analytics has no daily per-property cap. Google does not expose an API
-for remaining Search Console quota. Inspect usage in the Google Cloud Console
-quotas tab; an HTTP `429` response is the runtime backstop.
+## Verify
 
-The project limit controls how many target URLs that project may inspect per
-Pacific day. Fixed mode accepts 0-2,000 URLs within the shared property counter.
-Cloud and self-host both offer off, fixed and available quota modes. Google's
-daily `429` blocks the property until Pacific midnight. Other tools also consume quota.
+After you connect a provider, its status is **Connected**, and **Test** reports
+**Connection verified.** For DataForSEO and SerpApi, the test also shows your
+balance or remaining searches.
 
-For `N` tracked target URLs and a project limit `L` greater than zero, each URL
-is re-inspected about every `ceil(N / L)` days. For example, 120 URLs at a limit
-of 50 rotate through all URLs in three days.
+## Next step
 
-| Condition | What bisibility does | Who acts |
-| - | - | - |
-| Minute rate limit | Stops only the current batch, leaves unchecked URLs untouched, and retries oldest URLs on the next run. | Nobody; it recovers automatically. |
-| Google daily quota | Stops the current batch and defers the remaining URLs. Google's daily quota resets around midnight Pacific. | Nobody. If it recurs, lower project limits or reduce the number of projects using the property. |
-| Google authorization is broken | Changes the connection to **Reconnect required** and stops all traffic and presence calls for it. | Reconnect the Google account from **Integrations**. |
-
-Quota exhaustion never requires manual unpausing. Only broken Google
-authorization requires user action.
-
-Rank positions still come exclusively from SERP providers. Search Console adds
-owned traffic and index-status context; it never sets positions.
-
-Plausible connects with these fields:
-
-| Field in bisibility | Plausible value |
-| - | - |
-| `Site domain` | The Plausible site (its `site_id`), such as `example.com`. API and MCP clients send it as `login`; it defaults to the project domain when omitted. |
-| `API token` | Plausible Stats API key from plausible.io Settings. |
-| `API base URL` | Leave blank for Plausible Cloud. Set this only for a self-hosted Plausible instance. |
-
-Plausible imports add traffic and sessions context; they do not run rank checks.
-
-## Ahrefs Domain Rating
-
-Connect Ahrefs under **Integrations > SEO data** using an APIv3 key from
-[Ahrefs account settings](https://app.ahrefs.com/account/api-keys). A free Ahrefs account can generate a key.
-The [Domain Rating endpoint](https://docs.ahrefs.com/en/api/reference/public/get-domain-rating-free)
-is free to call; it does not use the paid Site Explorer API.
-
-The dashboard shows daily observations for the project's current domain with
-30, 90 and 365-day views. Tracking is on by default and requires a running
-Temporal worker. The worker discovers new connections hourly and records at
-most one automatic attempt per project domain per UTC day. Failed or missing
-observations remain gaps; they are never converted to zero or backfilled.
-A domain change starts a separate history for the new domain.
-
-Use **Settings > Data sources > Domain Rating tracking** to pause collection.
-Pausing keeps the existing history. A real zero remains a valid measurement.
-Each chart links the required **Domain Rating by Ahrefs** attribution to Ahrefs.
+[Set the project domain](/guides/project-domain).

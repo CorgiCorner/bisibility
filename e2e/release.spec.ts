@@ -69,32 +69,6 @@ async function expectAppPage(page: Page, path: string, assertVisible: () => Prom
   await assertVisible();
 }
 
-async function enableExperimentalModules(page: Page, projectRef: string) {
-  const path = `/app/${projectRef}/settings/experimental`;
-  const moduleLabels = ["Competitors"] as const;
-  await expectAppPage(page, path, async () => {
-    for (const label of moduleLabels) {
-      const experimentalModule = page.getByRole("switch", { name: label, exact: true });
-      await expect(experimentalModule).toBeEnabled();
-      await expect(experimentalModule).not.toBeChecked();
-      await experimentalModule.focus();
-      const saved = page.waitForResponse(
-        (candidate) =>
-          candidate.request().method() === "POST" && new URL(candidate.url()).pathname === path,
-        { timeout: 30_000 },
-      );
-      const [response] = await Promise.all([saved, page.keyboard.press("Space")]);
-      expect(response.ok()).toBe(true);
-      await expect(experimentalModule).toBeChecked();
-    }
-  });
-
-  await page.reload();
-  for (const label of moduleLabels) {
-    await expect(page.getByRole("switch", { name: label, exact: true })).toBeChecked();
-  }
-}
-
 async function clickThroughAppPages(page: Page, keyword: string, projectRef: string) {
   await expectAppPage(page, `/app/${projectRef}/dashboard`, async () => {
     await expect(
@@ -229,7 +203,6 @@ test("release flow: auth, onboarding, app pages, keyword detail, logout", async 
 
   await signIn(page, email);
   const { keyword, projectRef } = await completeOnboarding(page, suffix);
-  await enableExperimentalModules(page, projectRef);
   const keywordDetailPath = await clickThroughAppPages(page, keyword, projectRef);
   await verifyWorkspaceWidths(page, keywordDetailPath, projectRef);
 

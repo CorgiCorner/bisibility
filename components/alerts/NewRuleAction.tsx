@@ -5,9 +5,11 @@ import { ProjectReadOnlyTooltip } from "@/components/shell/ProjectWriteModeNotic
 import { useProjectWriteMode } from "@/components/shell/ProjectWriteModeProvider";
 import { Button } from "@/components/ui/Button";
 import type { AlertActionHandlers, AlertTargetOptions } from "@/lib/alerts/alert-data";
+import type { RuleTemplateId } from "@/lib/alerts/new-rule-data";
 import { PlusIcon as Plus } from "@phosphor-icons/react/dist/csr/Plus";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type NewRuleActionProps = {
   actions: Pick<
@@ -19,6 +21,9 @@ type NewRuleActionProps = {
     | "upsertWebhookEndpointAction"
   >;
   canManage: boolean;
+  initialCompetitorDomain?: string | null;
+  initialOpen?: boolean;
+  initialTemplate?: RuleTemplateId;
   label?: string;
   projectDomain?: string | null;
   projectId: string;
@@ -28,15 +33,49 @@ type NewRuleActionProps = {
 export function NewRuleAction({
   actions,
   canManage,
+  initialCompetitorDomain,
+  initialOpen = false,
+  initialTemplate,
   label,
   projectDomain,
   projectId,
   targets,
 }: Readonly<NewRuleActionProps>) {
   const t = useTranslations("projectAlerts.drawer");
-  const [open, setOpen] = useState(false);
+  const router = useRouter();
   const { readOnly } = useProjectWriteMode();
+  const prefillKey = initialOpen
+    ? `${projectId}:${initialTemplate ?? ""}:${initialCompetitorDomain ?? ""}`
+    : null;
+  const [open, setOpen] = useState(() => Boolean(initialOpen && !readOnly));
+  const [manualMode, setManualMode] = useState(false);
+  const [consumedKey, setConsumedKey] = useState<string | null>(() =>
+    initialOpen && !readOnly ? prefillKey : null,
+  );
   const resolvedProjectDomain = projectDomain ?? targets.projectDomain;
+
+  useEffect(() => {
+    if (!prefillKey && consumedKey !== null) {
+      setConsumedKey(null);
+      return;
+    }
+    if (readOnly || !prefillKey || prefillKey === consumedKey) return;
+    setManualMode(false);
+    setConsumedKey(prefillKey);
+    setOpen(true);
+  }, [consumedKey, prefillKey, readOnly]);
+
+  function clearPrefillParams() {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    if (!params.has("newRule") && !params.has("competitor")) return;
+    params.delete("newRule");
+    params.delete("competitor");
+    const next = params.toString();
+    router.replace(next ? `${window.location.pathname}?${next}` : window.location.pathname, {
+      scroll: false,
+    });
+  }
 
   return (
     <>
@@ -44,7 +83,10 @@ export function NewRuleAction({
         <Button
           className="shrink-0"
           disabled={readOnly}
-          onClick={() => setOpen(true)}
+          onClick={() => {
+            setManualMode(true);
+            setOpen(true);
+          }}
           size="sm"
           startIcon={<Plus aria-hidden size={14} weight="regular" />}
           type="button"
@@ -55,7 +97,13 @@ export function NewRuleAction({
       <NewRuleDrawer
         actions={actions}
         canManageEndpoints={canManage}
-        onClose={() => setOpen(false)}
+        initialCompetitorDomain={manualMode ? undefined : initialCompetitorDomain}
+        initialTemplate={manualMode ? undefined : initialTemplate}
+        onClose={() => {
+          setOpen(false);
+          setManualMode(true);
+          clearPrefillParams();
+        }}
         open={open}
         projectDomain={resolvedProjectDomain}
         projectId={projectId}

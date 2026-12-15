@@ -393,7 +393,10 @@
             "bestRetainedShort": "Bäst behållna #{position}",
             "retainedUrlShort": "Senast känd",
             "freshnessUnknownHelp": "Vi kan inte bekräfta hur aktuellt det här resultatet är."
-          }
+          },
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "runChecks": {
           "top": "Topp {depth, number}",
@@ -715,7 +718,10 @@
           "aiOverviewShown": "Sparad AI Overview",
           "aiOverviewShownDescription": "Den senaste slutförda kontrollen sparade ett AI Overview-resultat.",
           "volumeMinimumAria": "Lägsta månatliga sökvolym",
-          "volumeMaximumAria": "Högsta månatliga sökvolym"
+          "volumeMaximumAria": "Högsta månatliga sökvolym",
+          "filterPosition4To10": "#4-10",
+          "filterPosition11To20": "#11-20",
+          "filterPosition21To50": "#21-50"
         },
         "savedViews": {
           "allKeywords": "Alla sökord",

@@ -332,7 +332,12 @@ describe("backlinks analyze service", () => {
     });
     expect(mocks.prisma.backlinkSnapshot.findFirst).toHaveBeenCalledWith(
       expect.objectContaining({
-        select: { expiresAt: true, fetchedAt: true },
+        select: {
+          expiresAt: true,
+          fetchedAt: true,
+          fetchedRowCount: true,
+          totalRowsAvailable: true,
+        },
       }),
     );
     expect(mocks.paidCall).not.toHaveBeenCalled();

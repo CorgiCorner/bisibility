@@ -4,7 +4,7 @@ import { LoadingBar as Bar, LoadingTable, LoadingPanel as Panel } from "./Loadin
 /** Mirrors AiTrackingClient's shell-owned heading and initial Prompts view. */
 export function AiTrackingLoading() {
   return (
-    <PageContent variant="section" aria-hidden>
+    <PageContent variant="section" aria-hidden inert>
       <div className="min-w-0 space-y-5" data-tracking-loading="ai-tracking">
         <header className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">

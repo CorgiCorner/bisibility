@@ -126,7 +126,8 @@
         "rule": "Noteikums",
         "project": "Projekts",
         "condition": "Nosacījums"
-      }
+      },
+      "anyTrackedCompetitor": "Jebkurš izsekotais konkurents"
     },
     "delivery": {
       "deadLetter": "Neizdevās / nepiegādājams",
@@ -175,7 +176,8 @@
       "statusLearning": "Mācās",
       "statusSetup": "Nepieciešama iestatīšana",
       "aiSearchCondition": "{metric, select, clicks {{direction, select, drop {AI Search · rādītāja „Klikšķi” kritums · {percent, number}%} rise {AI Search · rādītāja „Klikšķi” kāpums · {percent, number}%} other {AI Search rādītāja izmaiņas · {percent, number}%}}} impressions {{direction, select, drop {AI Search · rādītāja „Rādījumi” kritums · {percent, number}%} rise {AI Search · rādītāja „Rādījumi” kāpums · {percent, number}%} other {AI Search rādītāja izmaiņas · {percent, number}%}}} ctr {{direction, select, drop {AI Search · rādītāja „CTR” kritums · {percent, number}%} rise {AI Search · rādītāja „CTR” kāpums · {percent, number}%} other {AI Search rādītāja izmaiņas · {percent, number}%}}} other {AI Search rādītāja izmaiņas · {percent, number}%}}",
-      "aiSearchPeriod": "{days, number} dienas"
+      "aiSearchPeriod": "{days, number} dienas",
+      "anyTrackedCompetitor": "Jebkurš izsekotais konkurents"
     },
     "drawer": {
       "savePaused": "Saglabāt apturētu",
@@ -296,7 +298,13 @@
         "target": "Izvēlieties vismaz vienu mērķi.",
         "thresholdPosition": "Izvēlieties sliekšņa pozīciju.",
         "topN": "Izvēlieties Top N robežu."
-      }
+      },
+      "anyTrackedCompetitor": "Jebkurš izsekotais konkurents",
+      "chooseCompetitor": "Izvēlieties konkurentu",
+      "customCompetitorDomain": "Pielāgots domēns...",
+      "customCompetitorLabel": "Pielāgots konkurenta domēns",
+      "useAnyTrackedCompetitor": "Vai uzraudzīt jebkuru izsekoto konkurentu",
+      "customCompetitorPlaceholder": "competitor.com"
     },
     "webhook": {
       "description": "Notikumi: alert.fired, alert.digest un alert.daily_cap_reached. Katrs šajā projektā aktivizētais galapunkts saņem visus webhook kanāla brīdinājumus. HMAC slepenā atslēga glabāšanas laikā ir šifrēta, to var tikai ierakstīt, un to nevar nolasīt atkārtoti.",

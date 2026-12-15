@@ -27,7 +27,7 @@ import { readCoreWebVitalsCard } from "@/lib/pagespeed/read";
 import { requireReadableProject, resolveProjectAccess } from "@/lib/queries/_auth";
 import { trackedProjectDomain } from "@/lib/schemas/project";
 import { readSiteAuditAllowance } from "@/lib/site-audit/budget-extension";
-import { listSiteAudits, readSiteAudit } from "@/lib/site-audit/service";
+import { listSiteAudits, readSiteAudit, readSiteAuditScheduleMeta } from "@/lib/site-audit/service";
 import { siteAuditWorkerAvailable } from "@/lib/site-audit/worker-config";
 
 export default async function SiteAuditPage({
@@ -65,7 +65,7 @@ export default async function SiteAuditPage({
   ]);
   const canVerify =
     allowance?.verification === "unverified" && canProjectAction(role, "manage", "project");
-  const [verification, messages, vitals] = await Promise.all([
+  const [verification, messages, vitals, overviewSchedule] = await Promise.all([
     canVerify ? readDomainVerification(project.id, actor) : undefined,
     loadCoreMessages(runtime.locale, [
       "shared",
@@ -77,6 +77,7 @@ export default async function SiteAuditPage({
       pages: initial?.result.pages ?? [],
       projectId: project.id,
     }),
+    readSiteAuditScheduleMeta(project.id),
   ]);
   return (
     <FeatureMessagesProvider
@@ -94,6 +95,7 @@ export default async function SiteAuditPage({
           allowance={allowance}
           allowanceAction={readSiteAuditAllowanceAction}
           activeAuditsAction={listActiveSiteAuditsAction}
+          schedule={overviewSchedule}
           verification={
             verification === undefined ? undefined : { initial: verificationResource(verification) }
           }

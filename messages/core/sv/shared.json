@@ -2342,6 +2342,21 @@
         "promptSchedules": "Promptkontroller per vecka"
       },
       "previewFailed": "Kunde inte förhandsgranska denna ändring. Försök igen."
+    },
+    "domainContext": {
+      "aria": "Domänmoduler",
+      "domainOverview": "Domain Overview",
+      "backlinks": "Backlinks",
+      "competitors": "Konkurrenter",
+      "quickPickAria": "Snabbval av domän",
+      "quickPickLabel": "Snabbväxling:",
+      "yourSite": "Din webbplats",
+      "moreCompetitors": "+{count, number} fler",
+      "lessCompetitors": "Visa färre",
+      "tracked": "Bevakad",
+      "trackCompetitor": "Bevaka konkurrent",
+      "tracking": "Lägger till...",
+      "trackError": "Det gick inte att lägga till konkurrenten. Uppdatera och försök igen."
     }
   }
 }

@@ -21,7 +21,9 @@
         "wholeDomain": "hela domänen",
         "change": "Ändra",
         "scopeHelp": "Omfattningen styrs av det du skriver - anger du en underdomän analyseras endast den.",
-        "previousResult": "Resultaten nedan gäller fortfarande {target}."
+        "previousResult": "Resultaten nedan gäller fortfarande {target}.",
+        "changeTarget": "Byt mål",
+        "collapseForm": "Dölj"
       },
       "demo": {
         "title": "Domain Overview",
@@ -196,7 +198,12 @@
           "rate_limited": "Förfrågan stoppades av en hastighetsbegränsning. Försök igen om en stund.",
           "provider_error": "Leverantören kunde inte returnera de här raderna.",
           "unexpected": "Ett oväntat fel förhindrade insamlingen."
-        }
+        },
+        "costDetails": "Kostnadsdetaljer",
+        "pageBacklinks": "Bakåtlänkar",
+        "openPageBacklinks": "Granska bakåtlänkar för {path}",
+        "pagePages": "Pages",
+        "openPageInPages": "Open {path} in Pages"
       }
     }
   }

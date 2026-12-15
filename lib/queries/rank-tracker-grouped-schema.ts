@@ -10,7 +10,11 @@ const member = z.object({
 export const rankTrackerGroupedRawSelectionSchema = z.object({
   facets: z.object({
     intents: z.array(facetValue),
-    positions: z.array(facetValue.extend({ id: z.enum(["top3", "top10", "11-50", "51-100"]) })),
+    positions: z.array(
+      facetValue.extend({
+        id: z.enum(["top3", "4-10", "top10", "11-20", "21-50", "11-50", "51-100"]),
+      }),
+    ),
     tags: z.array(facetValue),
     topics: z.array(facetValue),
   }),

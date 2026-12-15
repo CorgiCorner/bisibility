@@ -6,8 +6,8 @@ import type {
   SearchInsightsKpi,
 } from "@/lib/search-insights/queries/kpis-model";
 import type { OrganicSessionsPendingPresentation } from "@/lib/search-insights/queries/sessions-context";
-import { cn } from "@/lib/ui/cn";
 import { useFormatter, useTranslations } from "next-intl";
+import { searchInsightsKpiGridClassName } from "./search-insights-skeleton-layout";
 
 export type ConversionsKpiSlot =
   | { href: string; kind: "connect" }
@@ -236,11 +236,8 @@ export function SearchInsightsKpiRow({
   return (
     <>
       <div
-        className={cn(
-          "grid grid-cols-2 gap-2.5",
-          withConversions.length + (conversions?.kind === "connect" ? 1 : 0) > 4
-            ? "md:grid-cols-3"
-            : "lg:grid-cols-4",
+        className={searchInsightsKpiGridClassName(
+          withConversions.length + (conversions?.kind === "connect" ? 1 : 0),
         )}
       >
         {withConversions.map((kpi) =>

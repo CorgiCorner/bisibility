@@ -2342,6 +2342,21 @@
         "promptSchedules": "Έλεγχοι prompts ανά εβδομάδα"
       },
       "previewFailed": "Η προεπισκόπηση αυτής της αλλαγής απέτυχε. Δοκίμασε ξανά."
+    },
+    "domainContext": {
+      "aria": "Ενότητες τομέα",
+      "domainOverview": "Domain Overview",
+      "backlinks": "Backlinks",
+      "competitors": "Ανταγωνιστές",
+      "quickPickAria": "Γρήγορη επιλογή τομέα",
+      "quickPickLabel": "Γρήγορη αλλαγή:",
+      "yourSite": "Ο ιστότοπός σας",
+      "moreCompetitors": "+{count, number} ακόμη",
+      "lessCompetitors": "Λιγότερα",
+      "tracked": "Παρακολουθείται",
+      "trackCompetitor": "Παρακολούθηση ανταγωνιστή",
+      "tracking": "Προσθήκη...",
+      "trackError": "Δεν ήταν δυνατή η προσθήκη ανταγωνιστή. Ανανεώστε και δοκιμάστε ξανά."
     }
   }
 }

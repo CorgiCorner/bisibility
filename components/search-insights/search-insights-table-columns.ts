@@ -178,6 +178,27 @@ export const moduleTableMinWidth = {
   queries: "min-w-129.5",
 } as const satisfies Record<ModuleTableVariant, string>;
 
+export type SearchInsightsSkeletonColumnSpec = {
+  id: string;
+  size: number;
+  minSize?: number;
+  maxSize?: number;
+  flex?: number;
+  align?: "start" | "end";
+};
+
+export const SEARCH_INSIGHTS_DATA_TABLE_COLUMN_SPECS = {
+  text: { id: "text", size: 200, minSize: 160, flex: 1 },
+  clicks: { id: "clicks", size: 80, minSize: 80, align: "end" },
+  impressions: { id: "impressions", size: 72, minSize: 72, align: "end" },
+  ctr: { id: "ctr", size: 64, minSize: 64, align: "end" },
+  position: { id: "position", size: 88, minSize: 88, align: "end" },
+  sessions: { id: "sessions", size: 136, minSize: 136, align: "end" },
+  engagement: { id: "engagement", size: 104, minSize: 104, align: "end" },
+  keyEvents: { id: "key-events", size: 92, minSize: 92, align: "end" },
+  actions: { id: "actions", size: 96, minSize: 96, align: "end" },
+} as const satisfies Record<string, SearchInsightsSkeletonColumnSpec>;
+
 export function moduleTableColumnClasses(variant: ModuleTableVariant) {
   return moduleTableColumnOrder[variant].map((name) => MODULE_TABLE_COLUMN_CLASS[name]);
 }

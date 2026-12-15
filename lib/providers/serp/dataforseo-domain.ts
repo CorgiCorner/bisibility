@@ -4,6 +4,7 @@ import {
   dataForSeoDomainOverview,
   dataForSeoHistoricalOverview,
   dataForSeoLabsSourceSnapshotAt,
+  dataForSeoOrganicCompetitors,
   dataForSeoRelevantPages,
 } from "./dataforseo-domain-payload";
 import { DataForSeoError } from "./dataforseo-errors";
@@ -14,10 +15,15 @@ const OVERVIEW_URL =
 const HISTORY_URL =
   "https://api.dataforseo.com/v3/dataforseo_labs/google/historical_rank_overview/live";
 const PAGES_URL = "https://api.dataforseo.com/v3/dataforseo_labs/google/relevant_pages/live";
+const COMPETITORS_URL =
+  "https://api.dataforseo.com/v3/dataforseo_labs/google/competitors_domain/live";
 
 type DomainMethods = Pick<
   Required<SerpProvider>,
-  "fetchDomainRankOverview" | "fetchHistoricalRankOverview" | "fetchRelevantPages"
+  | "fetchDomainRankOverview"
+  | "fetchHistoricalRankOverview"
+  | "fetchOrganicCompetitors"
+  | "fetchRelevantPages"
 >;
 
 type Dependencies = {
@@ -86,6 +92,15 @@ export function createDataForSeoDomainMethods(deps: Dependencies): DomainMethods
         order_by: ["metrics.organic.etv,desc"],
       });
       return dataForSeoRelevantPages(data);
+    },
+    async fetchOrganicCompetitors(credentials, input) {
+      const limit = Math.max(1, Math.min(1_000, Math.trunc(input.limit)));
+      const data = await deps.request(COMPETITORS_URL, credentials, {
+        ...commonPayload(input),
+        exclude_top_domains: true,
+        limit,
+      });
+      return dataForSeoOrganicCompetitors(data, input.target, input.targetKeywordsCount);
     },
   };
 }

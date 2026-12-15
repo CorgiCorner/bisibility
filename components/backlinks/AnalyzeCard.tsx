@@ -18,6 +18,7 @@ import { GlobeSimpleIcon as GlobeSimple } from "@phosphor-icons/react/dist/csr/G
 import { LinkIcon as Link } from "@phosphor-icons/react/dist/csr/Link";
 import { XIcon as X } from "@phosphor-icons/react/dist/csr/X";
 import { useLocale, useTranslations } from "next-intl";
+import { useState } from "react";
 import { z } from "zod";
 import type { BacklinksEstimateView, BacklinksLimit } from "./backlinks-workspace-model";
 
@@ -25,9 +26,12 @@ const formSchema = z.object({ target: z.string().trim().min(1).max(2048) });
 type FormValues = z.infer<typeof formSchema>;
 
 type AnalyzeCardProps = {
+  compact?: boolean;
   disabled?: boolean;
   estimate: BacklinksEstimateView;
   includeSubdomains: boolean;
+  loadedScope?: BacklinkTargetScope;
+  loadedTarget?: string;
   onIncludeSubdomainsChange: (value: boolean) => void;
   onLimitChange: (value: BacklinksLimit) => void;
   onPaymentOptionChange?: (option: ActionPaymentOption) => void;
@@ -44,9 +48,12 @@ type AnalyzeCardProps = {
 };
 
 export function AnalyzeCard({
+  compact = false,
   disabled = false,
   estimate,
   includeSubdomains,
+  loadedScope,
+  loadedTarget,
   onIncludeSubdomainsChange,
   onLimitChange,
   onProviderChange,
@@ -82,6 +89,12 @@ export function AnalyzeCard({
   const { handleSubmit, register, reset } = useZodForm<FormValues>(formSchema, {
     values: { target },
   });
+  const [expanded, setExpanded] = useState(false);
+  const [prevCompact, setPrevCompact] = useState(compact);
+  if (compact !== prevCompact) {
+    setPrevCompact(compact);
+    if (compact) setExpanded(false);
+  }
   const targetField = register("target");
   const targetIsSet = Boolean(target.trim() && estimate.valid);
   const analyzeDisabled = disabled || submitting || !targetIsSet;
@@ -91,10 +104,52 @@ export function AnalyzeCard({
     onTargetChange("");
   }
 
+  const compactTarget = loadedTarget || target;
+  const compactScope = loadedScope ?? scope;
+
+  if (compact && !expanded) {
+    return (
+      <Card className="min-w-0 px-4 py-2.5" size="md">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex min-w-0 flex-wrap items-center gap-2 text-[13px]">
+            <GlobeSimple
+              weight="regular"
+              aria-hidden
+              className="shrink-0 text-fg-muted"
+              size={14}
+            />
+            <span className="truncate font-semibold text-fg">
+              {compactTarget || t("targetPlaceholder")}
+            </span>
+            <span className="inline-flex items-center rounded-full border border-border bg-bg-sunken px-2 py-0.5 text-[11px] font-medium text-fg-muted">
+              {compactScope === "page" ? t("exactPage") : t("wholeSite")} ·{" "}
+              {t("topLinks", { count: resultLimit })}
+            </span>
+          </div>
+          <Button onClick={() => setExpanded(true)} size="xs" type="button" variant="secondary">
+            {t("changeTarget")}
+          </Button>
+        </div>
+      </Card>
+    );
+  }
+
   return (
-    <Card className="min-w-0 p-4 sm:p-5" size="md">
-      <form className="grid gap-3" onSubmit={handleSubmit(onSubmit)}>
-        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start">
+    <Card className={cn("min-w-0", compact ? "p-3 sm:px-4 sm:py-2.5" : "p-4 sm:p-5")} size="md">
+      <form
+        className={cn("grid", compact ? "gap-2" : "gap-3")}
+        onSubmit={handleSubmit(() => {
+          if (analyzeDisabled) return;
+          setExpanded(false);
+          onSubmit();
+        })}
+      >
+        <div
+          className={cn(
+            "flex flex-col sm:flex-row sm:flex-wrap sm:items-start",
+            compact ? "gap-2" : "gap-3",
+          )}
+        >
           <div
             data-input-shell
             className={`flex ${inputCompoundControlSizeClassName} min-w-0 flex-1 items-center gap-2 rounded-control border border-border-control bg-transparent focus-within:border-accent sm:min-w-[220px]`}
@@ -206,6 +261,11 @@ export function AnalyzeCard({
             >
               {analyzeLabel(false)}
             </Button>
+            {compact ? (
+              <Button onClick={() => setExpanded(false)} size="input" type="button" variant="ghost">
+                {t("collapseForm")}
+              </Button>
+            ) : null}
           </div>
         </div>
       </form>

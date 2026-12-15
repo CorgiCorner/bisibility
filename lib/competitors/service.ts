@@ -6,29 +6,50 @@ import {
   requireProjectScope,
   revalidateCompetitorViews,
 } from "@/lib/actions/_shared";
+import { brandNameIdentityConflict } from "@/lib/ai-tracking/brand-name-schema";
+import { ANY_TRACKED_COMPETITOR } from "@/lib/alerts/schema";
 import { type AuditClient, writeAudit } from "@/lib/auth/audit";
 import type { Actor } from "@/lib/auth/authorize";
 import {
   addManagedCompetitorSchema,
+  normalizeCompetitorDomain,
   removeManagedCompetitorSchema,
   renameManagedCompetitorSchema,
 } from "@/lib/competitors/types";
 import { prisma } from "@/lib/db/prisma";
 import { isPublicIdOfType, makePublicId } from "@/lib/db/public-id";
+import { normalizeDomain } from "@/lib/domains/normalize";
 import { Prisma } from "@/lib/generated/prisma/client";
+import { trackedProjectDomain } from "@/lib/schemas/project";
 
 type CompetitorRecord = {
+  aliases?: string[];
   domain: string;
+  excludedNames?: string[];
   id: string;
   label: string | null;
   publicId: string | null;
+  source?: "manual" | "suggested";
 };
+
+const competitorRecordSelect = {
+  aliases: true,
+  domain: true,
+  excludedNames: true,
+  id: true,
+  label: true,
+  publicId: true,
+  source: true,
+} as const;
 
 function safeCompetitor(competitor: CompetitorRecord) {
   return {
+    aliases: competitor.aliases ?? [],
     domain: competitor.domain,
+    excludedNames: competitor.excludedNames ?? [],
     id: requiredPublicId(competitor.publicId),
     label: competitor.label,
+    source: competitor.source ?? "manual",
   };
 }
 
@@ -46,20 +67,6 @@ async function competitorProjectScope(
 ) {
   const project = await requireProjectScope(actor, action, projectId, { type: "competitor" });
   return { actor, project };
-}
-
-async function findManagedCompetitor(projectId: string, competitorId: string) {
-  if (!isPublicIdOfType(competitorId, "cmp")) {
-    throw new Error("Competitor not found.");
-  }
-  const competitor = await prisma.competitor.findFirst({
-    select: { domain: true, id: true, label: true, publicId: true },
-    where: { projectId, publicId: competitorId },
-  });
-  if (!competitor) {
-    throw new Error("Competitor not found.");
-  }
-  return competitor;
 }
 
 async function lockProjectForSetup(client: Pick<typeof prisma, "$queryRaw">, projectId: string) {
@@ -100,6 +107,10 @@ export async function addManagedCompetitorFor(
 ) {
   const data = parseActionInput(addManagedCompetitorSchema, input);
   const { project } = await competitorProjectScope(context.actor, "create", data.projectId);
+  const ownDomain = normalizeCompetitorDomain(trackedProjectDomain(project.domain) ?? "");
+  if (ownDomain && data.domain === ownDomain) {
+    throw new Error("Cannot add the project's own domain as a competitor.");
+  }
   const result = await prisma.$transaction(async (tx) => {
     const capacity = await prepareResourceCapacity(tx, {
       projectId: project.id,
@@ -121,7 +132,7 @@ export async function addManagedCompetitorFor(
         projectId: project.id,
         publicId: makePublicId("cmp"),
       },
-      select: { domain: true, id: true, label: true, publicId: true },
+      select: competitorRecordSelect,
     });
     await writeAudit(
       {
@@ -151,26 +162,54 @@ export async function renameManagedCompetitorFor(
 ) {
   const data = parseActionInput(renameManagedCompetitorSchema, input);
   const { project } = await competitorProjectScope(context.actor, "update", data.projectId);
-  const before = await findManagedCompetitor(project.id, data.competitorId);
-  const competitor = await prisma.competitor.update({
-    data: { label: data.label },
-    select: { domain: true, id: true, label: true, publicId: true },
-    where: { id: before.id },
+  if (!isPublicIdOfType(data.competitorId, "cmp")) {
+    throw new Error("Competitor not found.");
+  }
+  const { after, before } = await prisma.$transaction(async (tx) => {
+    await tx.$queryRaw(
+      Prisma.sql`SELECT "id" FROM "competitors" WHERE "projectId" = ${project.id} AND "publicId" = ${data.competitorId} FOR UPDATE`,
+    );
+    const existing = await tx.competitor.findFirst({
+      select: competitorRecordSelect,
+      where: { projectId: project.id, publicId: data.competitorId },
+    });
+    if (!existing) {
+      throw new Error("Competitor not found.");
+    }
+    const conflict = brandNameIdentityConflict(existing.excludedNames ?? [], {
+      domain: existing.domain,
+      label: data.label,
+    });
+    if (conflict) {
+      throw new Error(conflict);
+    }
+    const updated = await tx.competitor.update({
+      data: { label: data.label },
+      select: competitorRecordSelect,
+      where: { id: existing.id },
+    });
+    const nextSnapshot = safeCompetitor(updated);
+    const prevSnapshot = safeCompetitor(existing);
+    await writeAudit(
+      {
+        action: "competitor.rename",
+        actorId: context.auditActorId,
+        after: nextSnapshot,
+        before: prevSnapshot,
+        projectId: project.id,
+        targetId: requiredPublicId(updated.publicId),
+        targetType: "competitor",
+      },
+      tx,
+    );
+    return { after: nextSnapshot, before: prevSnapshot };
   });
 
+  void before;
   onCommitted?.();
-  await writeAudit({
-    action: "competitor.rename",
-    actorId: context.auditActorId,
-    after: safeCompetitor(competitor),
-    before: safeCompetitor(before),
-    projectId: project.id,
-    targetId: requiredPublicId(competitor.publicId),
-    targetType: "competitor",
-  });
   revalidateCompetitorViews();
 
-  return safeCompetitor(competitor);
+  return after;
 }
 
 export async function removeManagedCompetitorFor(
@@ -180,19 +219,50 @@ export async function removeManagedCompetitorFor(
 ) {
   const data = parseActionInput(removeManagedCompetitorSchema, input);
   const { project } = await competitorProjectScope(context.actor, "delete", data.projectId);
-  const before = await findManagedCompetitor(project.id, data.competitorId);
+  if (!isPublicIdOfType(data.competitorId, "cmp")) {
+    throw new Error("Competitor not found.");
+  }
 
   await prisma.$transaction(async (tx) => {
-    const alertRuleWhere = {
-      competitorDomain: { equals: before.domain, mode: "insensitive" as const },
-      conditionType: "competitor_overtake" as const,
-      projectId: project.id,
-    };
-    const affectedAlertRules = await tx.alertRule.findMany({
-      select: { publicId: true },
-      where: alertRuleWhere,
+    await tx.$queryRaw(
+      Prisma.sql`SELECT "id" FROM "competitors" WHERE "projectId" = ${project.id} AND "publicId" = ${data.competitorId} FOR UPDATE`,
+    );
+    const before = await tx.competitor.findFirst({
+      select: competitorRecordSelect,
+      where: { projectId: project.id, publicId: data.competitorId },
     });
-    await tx.alertRule.updateMany({ data: { enabled: false }, where: alertRuleWhere });
+    if (!before) {
+      throw new Error("Competitor not found.");
+    }
+    await tx.$queryRaw(
+      Prisma.sql`SELECT "id" FROM "alert_rules" WHERE "projectId" = ${project.id} AND "conditionType" = 'competitor_overtake' FOR UPDATE`,
+    );
+    const rules = await tx.alertRule.findMany({
+      select: { competitorDomain: true, id: true, publicId: true },
+      where: {
+        competitorDomain: { not: null },
+        conditionType: "competitor_overtake",
+        projectId: project.id,
+      },
+    });
+    const normalizedBefore = normalizeDomain(before.domain) ?? before.domain.toLowerCase();
+    const affectedAlertRules = rules.filter(
+      (rule) =>
+        rule.competitorDomain !== null &&
+        rule.competitorDomain.trim() !== ANY_TRACKED_COMPETITOR &&
+        normalizeDomain(rule.competitorDomain) === normalizedBefore,
+    );
+    const affectedIds = affectedAlertRules.map((rule) => rule.id);
+    if (affectedIds.length > 0) {
+      await tx.alertRule.updateMany({
+        data: { enabled: false },
+        where: {
+          conditionType: "competitor_overtake",
+          id: { in: affectedIds },
+          projectId: project.id,
+        },
+      });
+    }
     await tx.competitor.delete({ where: { id: before.id } });
     await writeAudit(
       {

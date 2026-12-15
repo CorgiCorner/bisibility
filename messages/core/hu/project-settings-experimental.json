@@ -5,6 +5,7 @@
     "module": {
       "competitors": "Versenytársak"
     },
-    "saveError": "A kísérleti modulok mentése nem sikerült."
+    "saveError": "A kísérleti modulok mentése nem sikerült.",
+    "empty": "Jelenleg nem érhető el kísérleti modul."
   }
 }

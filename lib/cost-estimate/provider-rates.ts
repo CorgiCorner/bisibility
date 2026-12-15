@@ -145,16 +145,32 @@ export function keywordMetricsRate(providerId: string): ProviderFeatureRate | nu
 }
 
 export function backlinksRates(providerId: string) {
-  const rate = (feature: "backlinks_history" | "backlinks_rows" | "backlinks_summary") =>
+  const rate = (
+    feature:
+      | "backlinks_history"
+      | "backlinks_referring_domains"
+      | "backlinks_rows"
+      | "backlinks_summary",
+  ) =>
     PROVIDER_FEATURE_RATES.find(
       (candidate) => candidate.providerId === providerId && candidate.feature === feature,
     ) ?? null;
 
   return {
     history: rate("backlinks_history"),
+    referringDomains: rate("backlinks_referring_domains"),
     rows: rate("backlinks_rows"),
     summary: rate("backlinks_summary"),
   };
+}
+
+export function competitorsDomainRate(providerId: string) {
+  return (
+    PROVIDER_FEATURE_RATES.find(
+      (candidate) =>
+        candidate.providerId === providerId && candidate.feature === "competitors_domain",
+    ) ?? null
+  );
 }
 
 export function domainOverviewRates(providerId: string) {

@@ -573,7 +573,13 @@
         "impressions": "Impressions (28d)",
         "ctr": "CTR",
         "avgPosition": "Avg. position",
-        "noData": "No data"
+        "noData": "No data",
+        "partialAudit": "audit sebagian",
+        "checkedOfTotal": "dari {total, number} dilacak ({checked, number} berperingkat)",
+        "filtered": "Filtered",
+        "filterImproved": "Filter improved keywords ({count, number})",
+        "filterDeclined": "Filter declined keywords ({count, number})",
+        "partialBadge": "Parsial"
       },
       "frozenPrompt": "Proyek ini dibekukan. <verify>Verifikasi kepemilikan situs web Anda</verify> untuk mengaktifkannya.",
       "quickCheck": {
