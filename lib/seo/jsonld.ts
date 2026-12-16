@@ -154,6 +154,7 @@ export function createWebSiteJsonLd(
   return {
     "@id": `${root}#website`,
     "@type": "WebSite",
+    alternateName: new URL(root).hostname,
     inLanguage: locale,
     name: siteName,
     publisher: { "@id": `${root}#organization` },
@@ -200,6 +201,7 @@ export function createSoftwareApplicationJsonLd(
       priceCurrency: "USD",
     },
     operatingSystem: "Web",
+    publisher: { "@id": `${url}#organization` },
     url,
   };
 }

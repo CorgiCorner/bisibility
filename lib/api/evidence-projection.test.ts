@@ -15,6 +15,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/queries/rank-check-run-reasons", () => ({
   rankRunDeferralReasons: vi.fn(async () => new Map()),
+  rankRunFailureReasons: vi.fn(async () => new Map()),
 }));
 vi.mock("@/lib/provider-evidence/projection/read", () => ({ readCheckEvidence: mocks.evidence }));
 vi.mock("@/lib/provider-evidence/projection/read-runs", () => ({

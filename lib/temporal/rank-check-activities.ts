@@ -13,6 +13,7 @@ import { markRecoveryAttemptStopped } from "../provider-evidence/recovery/captur
 import { ProviderCallError } from "../providers/call-error";
 import { preflightDeploymentRankExecution } from "../providers/execution-extension";
 import { ProviderRateLimitedError } from "../providers/rate-limit";
+import { SERP_ACTIVITY_BUDGET_MS, SERP_INLINE_BUDGET_MS } from "../providers/serp/execution-budget";
 import { ProviderUsagePersistenceError } from "../providers/usage";
 import {
   providerUsageFailureDetails,
@@ -26,6 +27,7 @@ import { activeMarketLocationIds, unrunnableKeywordReason } from "../rank-check/
 import { cancelUnrunnableRankCheckRunItem } from "../rank-check/runs/cancel";
 import { SEND_UNCONFIRMED_REASON } from "../rank-check/runs/contract";
 import { finalizeRankCheckRun } from "../rank-check/runs/finalize";
+import { heartbeatingActivity } from "./heartbeating-activity";
 import {
   AUTOMATIC_EXECUTION_DISABLED_FAILURE,
   BUDGET_EXHAUSTED_FAILURE,
@@ -52,7 +54,22 @@ export { authorizeRankCheckExecutionActivity } from "./rank-check-mode-activitie
 export const PROVIDER_BILLING_FAILURE = "provider_billing";
 export const PROVIDER_AUTH_FAILURE = "provider_auth";
 
+import {
+  DefinitionConflictError,
+  DefinitionUnavailableError,
+} from "@/lib/measurement-definitions/errors";
 import { claimDefinitionPaidCall } from "@/lib/measurement-definitions/worker-claim";
+
+async function persistRunningRankCheckErrorCode(
+  rankCheckId: string | undefined,
+  errorCode: string,
+) {
+  if (!rankCheckId) return;
+  await prisma.rankCheck.updateMany({
+    data: { errorCode },
+    where: { id: rankCheckId, status: "running" },
+  });
+}
 
 const PAID_CALL_ALREADY_ATTEMPTED_FAILURE = "rank_check_paid_call_already_attempted";
 
@@ -166,16 +183,30 @@ export async function runRankCheckActivity(
   try {
     await preflightDeploymentRankExecution({ ...input, rankCheckId: input.rankCheckId });
     definitionPermit = await claimPaidCall(input.rankCheckId, input.inline === true);
-    outcome = await runKeywordCheckWithFallback({
-      definitionPermit,
-      credential: attribution.credential,
-      depth: input.depth,
-      keywordId: input.keywordId,
-      providerId: input.providerId,
-      rankCheckId: input.rankCheckId,
-      source: attribution.source,
-      trigger: attribution.trigger,
-    });
+    const deadlineAtMs =
+      Date.now() + (input.inline ? SERP_INLINE_BUDGET_MS : SERP_ACTIVITY_BUDGET_MS);
+    const executeCheck = (signal?: AbortSignal) =>
+      runKeywordCheckWithFallback({
+        definitionPermit,
+        credential: attribution.credential,
+        depth: input.depth,
+        keywordId: input.keywordId,
+        providerId: input.providerId,
+        rankCheckId: input.rankCheckId,
+        source: attribution.source,
+        trigger: attribution.trigger,
+        deadlineAtMs,
+        signal,
+      });
+    outcome = input.inline
+      ? await executeCheck()
+      : await heartbeatingActivity(
+          {
+            details: { keywordId: input.keywordId, rankCheckId: input.rankCheckId },
+            heartbeatMs: 30_000,
+          },
+          executeCheck,
+        );
   } catch (error) {
     if (error instanceof ActionPaymentError)
       throw ApplicationFailure.create({
@@ -184,10 +215,15 @@ export async function runRankCheckActivity(
         nonRetryable: true,
       });
     if (error instanceof ProviderCallError && error.code === "provider_capacity_unavailable") {
-      await prisma.rankCheck.updateMany({
-        where: { id: input.rankCheckId, status: "running" },
-        data: { errorCode: error.code },
+      await persistRunningRankCheckErrorCode(input.rankCheckId, error.code);
+      throw ApplicationFailure.create({
+        message: error.message,
+        nonRetryable: true,
+        type: error.code,
       });
+    }
+    if (error instanceof DefinitionUnavailableError || error instanceof DefinitionConflictError) {
+      await persistRunningRankCheckErrorCode(input.rankCheckId, error.code);
       throw ApplicationFailure.create({
         message: error.message,
         nonRetryable: true,
@@ -237,6 +273,7 @@ export async function runRankCheckActivity(
       });
     }
     if (error instanceof ProviderUsagePersistenceError) {
+      await persistRunningRankCheckErrorCode(input.rankCheckId, "provider_usage_unconfirmed");
       throw ApplicationFailure.create({
         message: error.message,
         nonRetryable: true,

@@ -141,6 +141,9 @@ async function runCheckScoped(original: RunCheckInput): Promise<RankCheckRunResu
       domain: input.keyword.domain,
       depth: requestedDepth,
       stopOnMatch: resolveProviderSerpStopOnMatch(provider.id, input.stopOnMatch, requestedDepth),
+      ...(provider.id === "serpapi" ? { allowTopUpPage: !hosted } : {}),
+      ...(input.deadlineAtMs !== undefined ? { deadlineAtMs: input.deadlineAtMs } : {}),
+      ...(input.signal !== undefined ? { signal: input.signal } : {}),
       ...(typeof input.restoreAlteredSerpResults === "boolean"
         ? { restoreAlteredSerpResults: input.restoreAlteredSerpResults }
         : {}),
@@ -237,21 +240,25 @@ async function runCheckScoped(original: RunCheckInput): Promise<RankCheckRunResu
     execution?.costCents ??
     (secondRead.started ? (journal?.costCents ?? Number(rank.costCents)) : Number(rank.costCents));
 
-  const definitionPrevious = definition
-    ? await loadDefinitionComparablePrevious(
-        definition.binding,
-        rank.observation?.surface === "web_serp" ? rank.observation : null,
-        rank.position,
-        checkedAt,
-      )
-    : null;
+  const observationUnknown = rank.observation?.completeness === "unknown";
+  const definitionPrevious =
+    definition && !observationUnknown
+      ? await loadDefinitionComparablePrevious(
+          definition.binding,
+          rank.observation?.surface === "web_serp" ? rank.observation : null,
+          rank.position,
+          checkedAt,
+        )
+      : null;
   return {
     comparisonPredecessorId: definition ? (definitionPrevious?.id ?? null) : undefined,
     definitionBindingId: definition?.binding.id ?? null,
     usageRecorded: execution?.started ?? journal?.started ?? false,
-    comparisonAllowed: definition
-      ? definitionPrevious !== null
-      : (input.comparisonAllowed ?? false),
+    comparisonAllowed: observationUnknown
+      ? false
+      : definition
+        ? definitionPrevious !== null
+        : (input.comparisonAllowed ?? false),
     providerCostCents:
       Number.isFinite(reportedCostCents) && reportedCostCents > 0 ? reportedCostCents : undefined,
     providerUsage,
@@ -264,9 +271,11 @@ async function runCheckScoped(original: RunCheckInput): Promise<RankCheckRunResu
       keywordId: input.keyword.id,
       organicRanks: rank.raw ? organicDomainRanksFromV2Results(rank.raw.organic_results) : null,
       position: rank.position,
-      previousPosition: definition
-        ? (definitionPrevious?.position ?? null)
-        : (input.previousPosition ?? null),
+      previousPosition: observationUnknown
+        ? null
+        : definition
+          ? (definitionPrevious?.position ?? null)
+          : (input.previousPosition ?? null),
       rankingUrl: rank.rankingUrl,
       requestedDepth,
       checkedAt,

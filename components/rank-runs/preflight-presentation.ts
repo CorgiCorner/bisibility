@@ -64,6 +64,7 @@ function isPolicyBlock(code: string): code is PreflightBlockCode {
   return (
     code === "measurement_policy_unconfigured" ||
     code === "measurement_policy_unsupported" ||
+    code === "measurement_policy_capability_unsupported" ||
     code === "no_provider" ||
     code === "budget_exhausted" ||
     code === "budget_missing" ||

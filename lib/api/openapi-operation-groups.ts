@@ -54,6 +54,8 @@ export const operationGroups: ReadonlyArray<readonly [OpenApiTagName, readonly s
       "checkDomainVerification",
       "getProjectDefaults",
       "updateProjectDefaults",
+      "getMeasurementPolicy",
+      "configureMeasurementPolicy",
     ],
   ],
   [

@@ -34,9 +34,11 @@ function SearchCardLoading() {
     <div className="min-w-0 rounded-card border border-border bg-bg-elev p-4 sm:p-5">
       <div className="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-start">
         <Bar className="min-h-10 max-sm:min-h-11 flex-1 rounded-control md:min-w-[240px]" />
-        <Bar className="h-10 max-sm:h-11 md:w-[230px]" />
-        <Bar className="h-10 max-sm:h-11 md:w-[132px]" />
-        <Bar className="h-10 max-sm:h-11 md:w-[132px]" />
+        <div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-[minmax(0,1fr)_132px_132px] md:basis-full min-[1280px]:contents">
+          <Bar className="col-span-2 h-10 max-sm:h-11 sm:col-span-1 min-[1280px]:w-[230px]" />
+          <Bar className="h-10 max-sm:h-11 sm:w-[132px]" />
+          <Bar className="h-10 max-sm:h-11 sm:w-[132px]" />
+        </div>
       </div>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-1.5">

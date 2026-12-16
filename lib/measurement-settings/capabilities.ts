@@ -2,7 +2,7 @@ import {
   DATAFORSEO_OBSERVATION_ADAPTER_VERSION,
   SERPAPI_OBSERVATION_ADAPTER_VERSION,
 } from "@/lib/providers/serp/observation-adapter-versions";
-import { serpDepthValues } from "@/lib/serp/constants";
+import type { SerpDepth } from "@/lib/serp/constants";
 
 /** Product adapter capabilities, distinct from provider marketing and billing catalogs. */
 export type MeasurementCapability = {
@@ -21,6 +21,7 @@ export type MeasurementCapability = {
   coordinates: boolean;
   async: boolean;
   zoom: boolean;
+  stopOnMatch: "client_pagination" | "unsupported";
   evidence: Readonly<{
     stableIds: "retained_provider_ids" | "unavailable";
     positions: "organic_group_and_provider_axes_when_retained" | "organic_group";
@@ -40,7 +41,7 @@ const web = {
   devices: ["desktop", "mobile"],
   locationKinds: ["country", "region", "city"],
   maxDepth: 100,
-  depths: serpDepthValues,
+  depths: [10, 20, 50, 100] as const satisfies readonly SerpDepth[],
   rankScale: "organic_group",
   coordinates: false,
   zoom: false,
@@ -61,6 +62,7 @@ const implemented = [
     providerId: "dataforseo",
     nativeBillingUnit: "cents",
     async: true,
+    stopOnMatch: "unsupported",
   },
   {
     ...web,
@@ -68,6 +70,7 @@ const implemented = [
     providerId: "serpapi",
     nativeBillingUnit: "searches",
     async: false,
+    stopOnMatch: "client_pagination",
   },
   {
     ...web,
@@ -82,6 +85,7 @@ const implemented = [
     providerId: "local-sequence",
     nativeBillingUnit: "test",
     async: false,
+    stopOnMatch: "unsupported",
   },
 ] as const satisfies readonly MeasurementCapability[];
 
@@ -94,6 +98,11 @@ export function measurementCapability(
     implemented.find((entry) => entry.providerId === providerId && entry.surface === surface) ??
     null
   );
+}
+
+export function providerSupportsStopOnMatch(providerId: string | null | undefined): boolean {
+  if (!providerId) return false;
+  return measurementCapability(providerId, "web_serp")?.stopOnMatch === "client_pagination";
 }
 
 export function validateMeasurementOptions(input: {

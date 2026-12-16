@@ -279,4 +279,25 @@ describe("ResearchSearchCard", () => {
     expect(controlRow).not.toBeNull();
     expect(controlRow?.className).toMatch(/md:flex-wrap/);
   });
+
+  it("places country, results limit, and mode in one responsive controls group on tablet and mobile", () => {
+    render(<ResearchSearchCard {...baseProps} />);
+
+    const country = screen.getByRole("button", { name: "Country" });
+    const limit = screen.getByRole("button", { name: "Results limit" });
+    const mode = screen.getByRole("button", { name: "Research mode" });
+    const group = country.closest("[data-research-controls-group]");
+
+    expect(group).not.toBeNull();
+    expect(group).toContainElement(limit);
+    expect(group).toContainElement(mode);
+    expect(group).toHaveClass(
+      "grid",
+      "grid-cols-2",
+      "sm:grid-cols-[minmax(0,1fr)_auto_auto]",
+      "min-[1280px]:contents",
+    );
+    expect(limit).toHaveClass("w-full");
+    expect(mode).toHaveClass("w-full");
+  });
 });

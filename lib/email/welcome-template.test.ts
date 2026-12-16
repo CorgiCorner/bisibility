@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { welcomeEmail, welcomeFollowupEmail, welcomeGreetingName } from "./welcome-template";
+import {
+  welcomeEmail,
+  welcomeFollowupEmail,
+  welcomeGreetingName,
+  welcomePmfCheckinEmail,
+} from "./welcome-template";
 
 const origin = "https://cloud.example.com";
 const appUrl = `${origin}/app`;
@@ -34,6 +39,7 @@ const FORBIDDEN_HTML = [
   "<button",
   "display:none",
   "max-height:0",
+  "/bisibility-icon-400.png",
 ] as const;
 
 function assertMinimalHtml(html: string) {
@@ -51,19 +57,6 @@ function assertMinimalHtml(html: string) {
   }
   expect(html.match(/<p>/g)?.length ?? 0).toBe(html.match(/<\/p>/g)?.length ?? 0);
   expect(html.match(/<a\s+href="[^"]*">/g)?.length ?? 0).toBe(html.match(/<\/a>/g)?.length ?? 0);
-}
-
-function assertBrandedHtml(html: string) {
-  expect(html).toContain("/bisibility-icon-400.png");
-  expect(html).toContain("padding-right:12px");
-  expect(html).toContain('height="24"');
-  expect(html).not.toContain("background:");
-  const content = html
-    .split("</table>")[1]
-    ?.replace("</body></html>", "")
-    .replace('<p style="margin:0 0 14px">', "<p>");
-  expect(content).toBeTruthy();
-  assertMinimalHtml(content ?? "");
 }
 
 function assertNoSelfHosting(text: string, html: string) {
@@ -105,9 +98,6 @@ describe("greeting name", () => {
 
 describe("welcome email variant A (onboarding completed)", () => {
   const alertsUrl = `${origin}/app/${projectRef}/alerts`;
-  const integrationsUrl = `${origin}/app/${projectRef}/providers`;
-  const apiDocsUrl = "https://bisibility.com/docs/api/quickstart";
-  const pricingUrl = "https://bisibility.com/pricing";
 
   const completedInput = {
     email: "owner@example.com",
@@ -123,61 +113,43 @@ describe("welcome email variant A (onboarding completed)", () => {
   const expectedText = [
     "Hey Owner,",
     "",
-    "Thanks for setting up bisibility. One thing worth knowing up front: the first check is just a baseline. The value shows up as history builds, so let it run for a week or two before judging it.",
+    "Thanks for setting up bisibility.",
     "",
-    "While it runs, three things worth switching on:",
+    `If you do one thing first, add your main domain and switch on ranking alerts so you hear about moves right away: ${alertsUrl}`,
     "",
-    `- Alerts, so you hear about ranking moves without checking in ${alertsUrl}`,
-    `- Search Console and GA4 (in Providers), to see impressions and clicks next to rankings ${integrationsUrl}`,
-    `- API and webhooks, if you want the data in your own tools ${apiDocsUrl}`,
+    "Quick question - what made you sign up today, and what were you using before?",
     "",
-    "Nothing is charged unless you add a card yourself. Plans and credits are explained at https://bisibility.com/pricing.",
-    "",
-    "If anything is confusing or broken, just reply. I read everything.",
+    "Hit reply anytime if anything feels unclear or broken. I read every email.",
     "",
     "Ada",
     "founder, bisibility",
   ].join("\n");
 
-  it("has the approved subject, text body, and founder signature", () => {
-    expect(message.subject).toBe("Welcome to bisibility Cloud");
+  it("has the plain founder subject, text body, replyTo, and founder signature", () => {
+    expect(message.subject).toBe("quick note on bisibility");
+    expect(message.replyTo).toBe("replies@example.com");
     expect(message.text).toBe(expectedText);
     expect(message.text).toContain("Ada\nfounder, bisibility");
   });
 
-  it("has the three recommendation bullet lines with bare URLs", () => {
-    expect(message.text).toContain(
-      `- Alerts, so you hear about ranking moves without checking in ${alertsUrl}`,
-    );
-    expect(message.text).toContain(
-      `- Search Console and GA4 (in Providers), to see impressions and clicks next to rankings ${integrationsUrl}`,
-    );
-    expect(message.text).toContain(
-      `- API and webhooks, if you want the data in your own tools ${apiDocsUrl}`,
-    );
-  });
-
-  it("has the four hrefs in order with bare URL anchor labels", () => {
+  it("focuses on one clear first action with bare URL anchor", () => {
     const hrefs = [...message.html.matchAll(/href="([^"]*)"/g)].map((m) => m[1]);
-    expect(hrefs).toEqual([alertsUrl, integrationsUrl, apiDocsUrl, pricingUrl]);
+    expect(hrefs).toEqual([alertsUrl]);
     expect(message.html).toContain(`>${alertsUrl}</a>`);
-    expect(message.html).toContain(`>${integrationsUrl}</a>`);
-    expect(message.html).toContain(`>${apiDocsUrl}</a>`);
   });
 
-  it("falls back to the app root for both project links when there is no project", () => {
+  it("falls back to the app root when there is no project", () => {
     const rootLinked = welcomeEmail({ ...completedInput, projectRef: null });
 
     const hrefs = [...rootLinked.html.matchAll(/href="([^"]*)"/g)].map((m) => m[1]);
-    expect(hrefs).toEqual([appUrl, appUrl, apiDocsUrl, pricingUrl]);
-    expect(rootLinked.text).toContain(`without checking in ${appUrl}`);
-    expect(rootLinked.text).toContain(`next to rankings ${appUrl}`);
+    expect(hrefs).toEqual([appUrl]);
+    expect(rootLinked.text).toContain(`right away: ${appUrl}`);
   });
 
-  it("has no self-hosting, P.S., step query, shell markup, or em dash", () => {
+  it("uses minimal plain-style HTML with no heavy chrome, P.S., step query, or em dash", () => {
     assertNoSelfHostOrPS(message.text, message.html);
     assertNoStep(message.text, message.html);
-    assertBrandedHtml(message.html);
+    assertMinimalHtml(message.html);
     assertNoEmDash(message.text, message.html);
   });
 });
@@ -202,18 +174,19 @@ describe("welcome email variant B (onboarding incomplete)", () => {
     "",
     "Prefer to skip that step? Use credits on bisibility Cloud instead: top up in the app and use supported features without connecting your own provider account.",
     "",
-    "If it broke or was confusing, reply and tell me where.",
+    "If it broke or was confusing, hit reply and tell me where. I read every email.",
     "",
     "Ada",
     "founder, bisibility",
   ].join("\n");
 
-  it("has the approved subject and text body", () => {
-    expect(message.subject).toBe("Welcome to bisibility Cloud");
+  it("has the plain founder subject and text body", () => {
+    expect(message.subject).toBe("need a hand finishing bisibility setup?");
+    expect(message.replyTo).toBe("replies@example.com");
     expect(message.text).toBe(expectedText);
   });
 
-  it("presents BYOK and upcoming Cloud Credits consistently in text and HTML", () => {
+  it("presents BYOK and Cloud Credits consistently in text and HTML", () => {
     for (const body of [message.text, message.html]) {
       expect(body).toContain("connect your own provider account and pay them directly");
       expect(body).toContain("Use credits on bisibility Cloud instead");
@@ -233,9 +206,9 @@ describe("welcome email variant B (onboarding incomplete)", () => {
     expect(hrefs).toEqual([appUrl]);
   });
 
-  it("has no self-hosting, shell markup, or em dash", () => {
+  it("uses minimal plain-style HTML with no self-hosting or em dash", () => {
     assertNoSelfHosting(message.text, message.html);
-    assertBrandedHtml(message.html);
+    assertMinimalHtml(message.html);
     assertNoEmDash(message.text, message.html);
   });
 });
@@ -244,42 +217,53 @@ describe("welcome email founder-null fallback", () => {
   const completed = welcomeEmail({ ...nullBase, name: "Owner Example", variant: "completed" });
   const incomplete = welcomeEmail({ ...nullBase, name: "Owner Example", variant: "incomplete" });
   const followup = welcomeFollowupEmail({ ...nullBase, name: "owner", unsubscribeUrl });
+  const pmfCheckin = welcomePmfCheckinEmail({ ...nullBase, name: "owner", unsubscribeUrl });
 
-  it("variant A uses a neutral form for 'I read everything'", () => {
+  it("variant A uses a neutral form for 'I read every email.'", () => {
     expect(completed.text).toContain("Every reply is read.");
-    expect(completed.text).not.toContain("I read everything");
+    expect(completed.text).not.toContain("I read every email");
   });
 
   it("variant B keeps neutral reply wording when no founder is configured", () => {
-    expect(incomplete.text).toContain("reply and let the team know where");
+    expect(incomplete.text).toContain(
+      "hit reply and let the team know where. Every reply is read.",
+    );
     expect(incomplete.text).not.toContain("tell me where");
     expect(incomplete.text).toContain("Use credits on bisibility Cloud instead");
   });
 
   it("uses the generic bisibility team signature and has no null leaks", () => {
-    for (const message of [completed, incomplete]) {
+    for (const message of [completed, incomplete, followup, pmfCheckin]) {
       expect(message.text).toContain("bisibility team");
       expect(message.text).not.toContain("founder, bisibility");
       expect(message.text).not.toContain("null");
     }
   });
 
-  it("has no first-person pronouns in text or HTML across variants and follow-up", () => {
+  it("has no first-person pronouns in text or HTML across Mail #1 and Mail #2", () => {
     for (const message of [completed, incomplete, followup]) {
       expect(firstPersonPronouns(message.text)).toEqual([]);
       expect(firstPersonPronouns(message.html)).toEqual([]);
     }
   });
 
-  it("renders minimal HTML for both variants and the follow-up", () => {
-    assertBrandedHtml(completed.html);
-    assertBrandedHtml(incomplete.html);
+  it("keeps Mail #3 sender voice free of first-person pronouns when founder is null", () => {
+    const withoutOptionC = (body: string) =>
+      body.replace("C) Not disappointed (or I have not really used it yet)", "");
+    expect(firstPersonPronouns(withoutOptionC(pmfCheckin.text))).toEqual([]);
+    expect(firstPersonPronouns(withoutOptionC(pmfCheckin.html))).toEqual([]);
+  });
+
+  it("renders minimal HTML for Mail #1, Mail #2, and Mail #3", () => {
+    assertMinimalHtml(completed.html);
+    assertMinimalHtml(incomplete.html);
     assertMinimalHtml(followup.html);
+    assertMinimalHtml(pmfCheckin.html);
   });
 });
 
-describe("follow-up email", () => {
-  it("founder voice retains approved copy and unsubscribe URL with minimal HTML", () => {
+describe("follow-up email (Mail #2)", () => {
+  it("founder voice retains approved copy, 10-15 min call offer, and unsubscribe URL with minimal HTML", () => {
     const message = welcomeFollowupEmail({
       email: "owner@example.com",
       name: "Owner Example",
@@ -288,16 +272,18 @@ describe("follow-up email", () => {
       ...sender,
     });
 
-    expect(message.subject).toBe("what made you try bisibility?");
+    expect(message.subject).toBe("can I help you set up bisibility?");
+    expect(message.replyTo).toBe("replies@example.com");
     expect(message.text).toContain("Ada here, I build bisibility.");
+    expect(message.text).toContain("10-15 min walkthrough call");
+    expect(message.text).toContain("1-line note on what you are trying to get done");
     expect(message.text).toContain("I read and answer every reply.");
-    expect(message.text).toContain("tell me and I will get you unstuck.");
-    expect(message.text).toContain("what made you sign up, and what were you using before?");
     expect(message.text).toContain(`Unsubscribe: ${unsubscribeUrl}`);
     expect(message.text).toContain("Ada");
     expect(message.html).toContain(`href="${unsubscribeUrl}"`);
     expect(message.html).toContain(">Unsubscribe</a>");
     assertMinimalHtml(message.html);
+    assertNoEmDash(message.text, message.html);
   });
 
   it("uses generic voice when founder is null", () => {
@@ -309,21 +295,41 @@ describe("follow-up email", () => {
 
     expect(message.text).toContain("A quick check-in from bisibility.");
     expect(message.text).toContain("Every reply is read and answered.");
-    expect(message.text).toContain("reply to this email for help getting unstuck.");
     expect(message.text).toContain("bisibility team");
     expect(message.text).not.toContain("I build bisibility.");
     expect(message.text).not.toContain("I read and answer");
     assertMinimalHtml(message.html);
+    assertNoEmDash(message.text, message.html);
   });
+});
 
-  it("has no em dash in text or HTML", () => {
-    const message = welcomeFollowupEmail({
+describe("PMF check-in email (Mail #3)", () => {
+  it("renders Sean Ellis PMF question, two improvement areas, reply invite, and unsubscribe link", () => {
+    const message = welcomePmfCheckinEmail({
       email: "owner@example.com",
-      name: "owner",
+      name: "Owner Example",
       profileNameTrusted: false,
       unsubscribeUrl,
       ...sender,
     });
+
+    expect(message.subject).toBe("Feedback");
+    expect(message.replyTo).toBe("replies@example.com");
+    for (const body of [message.text, message.html]) {
+      expect(body).toContain("How would you feel if you could no longer use bisibility?");
+      expect(body).toContain("A) Very disappointed");
+      expect(body).toContain("B) Somewhat disappointed");
+      expect(body).toContain("C) Not disappointed (or I have not really used it yet)");
+      expect(body).toContain("faster rank-check alerts");
+      expect(body).toContain("cleaner provider setup and reporting");
+      expect(body).toContain("reply with A, B, or C");
+    }
+    expect(message.text).toContain(`Unsubscribe: ${unsubscribeUrl}`);
+    expect(message.text).toContain("Ada\nfounder, bisibility");
+    expect(message.html).toContain(`href="${unsubscribeUrl}"`);
+    expect(message.html).toContain(">Unsubscribe</a>");
+    assertMinimalHtml(message.html);
     assertNoEmDash(message.text, message.html);
+    assertNoSelfHosting(message.text, message.html);
   });
 });

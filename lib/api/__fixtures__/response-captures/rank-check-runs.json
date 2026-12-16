@@ -18,6 +18,7 @@
               "failed": 0,
               "deferred": 0,
               "skipped": 0,
+              "blocked": 0,
               "cancelled": 1
             },
             "counts_basis": "planned_or_unlaunched",
@@ -43,7 +44,8 @@
               "unknown_targets": 1
             },
             "evidence_projections": null,
-            "deferral_reasons": []
+            "deferral_reasons": [],
+            "failure_reasons": []
           }
         ],
         "meta": {
@@ -117,6 +119,7 @@
           "failed": 0,
           "deferred": 0,
           "skipped": 0,
+          "blocked": 0,
           "cancelled": 0
         },
         "counts_basis": "planned_or_unlaunched",
@@ -142,7 +145,8 @@
           "unknown_targets": 1
         },
         "evidence_projections": null,
-        "deferral_reasons": []
+        "deferral_reasons": [],
+        "failure_reasons": []
       },
       "contentType": "application/json",
       "method": "GET",
@@ -166,6 +170,7 @@
           "failed": 0,
           "deferred": 0,
           "skipped": 0,
+          "blocked": 0,
           "cancelled": 1
         },
         "counts_basis": "planned_or_unlaunched",
@@ -191,7 +196,8 @@
           "unknown_targets": 1
         },
         "evidence_projections": null,
-        "deferral_reasons": []
+        "deferral_reasons": [],
+        "failure_reasons": []
       },
       "contentType": "application/json",
       "method": "GET",
@@ -215,6 +221,7 @@
           "failed": 0,
           "deferred": 1,
           "skipped": 0,
+          "blocked": 0,
           "cancelled": 0
         },
         "counts_basis": "planned_or_unlaunched",
@@ -240,7 +247,8 @@
           "unknown_targets": 1
         },
         "evidence_projections": null,
-        "deferral_reasons": []
+        "deferral_reasons": [],
+        "failure_reasons": []
       },
       "contentType": "application/json",
       "method": "GET",
@@ -264,6 +272,7 @@
           "failed": 0,
           "deferred": 1,
           "skipped": 0,
+          "blocked": 0,
           "cancelled": 0
         },
         "counts_basis": "planned_or_unlaunched",
@@ -289,7 +298,8 @@
           "unknown_targets": 1
         },
         "evidence_projections": null,
-        "deferral_reasons": ["provider_account_blocked", "usage_unconfirmed"]
+        "deferral_reasons": ["provider_account_blocked", "usage_unconfirmed"],
+        "failure_reasons": []
       },
       "contentType": "application/json",
       "method": "GET",
@@ -313,6 +323,7 @@
           "failed": 0,
           "deferred": 1,
           "skipped": 0,
+          "blocked": 0,
           "cancelled": 0
         },
         "counts_basis": "planned_or_unlaunched",
@@ -338,7 +349,68 @@
           "unknown_targets": 1
         },
         "evidence_projections": null,
-        "deferral_reasons": []
+        "deferral_reasons": [],
+        "failure_reasons": []
+      },
+      "contentType": "application/json",
+      "method": "GET",
+      "operationId": "getRankCheckRun",
+      "path": "/projects/{project_id}/rank-check-runs/{run_id}",
+      "status": 200
+    },
+    {
+      "body": {
+        "id": "rcr_a00000000000000000000000",
+        "project_id": "prj_a00000000000000000000000",
+        "status": "completed",
+        "outcome": "failed",
+        "terminal": true,
+        "polling_state": "terminal",
+        "trigger": "manual",
+        "counts": {
+          "requested": 3,
+          "total": 3,
+          "completed": 0,
+          "failed": 2,
+          "deferred": 0,
+          "skipped": 1,
+          "blocked": 1,
+          "cancelled": 0
+        },
+        "counts_basis": "planned_or_unlaunched",
+        "keyword_count": 1,
+        "target_count": 1,
+        "planned_for": null,
+        "launched_at": null,
+        "started_at": null,
+        "finished_at": "2026-10-12T10:00:00.000Z",
+        "blocked_reason": null,
+        "expiry_blocked_reason": null,
+        "parent_run_id": null,
+        "cost_cents": null,
+        "usage": {
+          "actual": null,
+          "estimated": null,
+          "unit": "operations"
+        },
+        "native_estimate": {
+          "provider_id": null,
+          "unit": null,
+          "quantity": null,
+          "unknown_targets": 1
+        },
+        "evidence_projections": null,
+        "deferral_reasons": [],
+        "failure_reasons": [
+          {
+            "code": "provider_usage_unconfirmed",
+            "count": 2
+          },
+          {
+            "code": "send_unconfirmed",
+            "count": 1
+          }
+        ]
       },
       "contentType": "application/json",
       "method": "GET",
@@ -362,6 +434,7 @@
           "failed": 0,
           "deferred": 0,
           "skipped": 0,
+          "blocked": 0,
           "cancelled": 0
         },
         "counts_basis": "planned_or_unlaunched",
@@ -387,7 +460,8 @@
           "unknown_targets": 1
         },
         "evidence_projections": null,
-        "deferral_reasons": []
+        "deferral_reasons": [],
+        "failure_reasons": []
       },
       "contentType": "application/json",
       "method": "GET",

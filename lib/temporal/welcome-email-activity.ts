@@ -7,6 +7,7 @@ import {
   prepareWelcomeEmail,
   sendPreparedWelcomeEmail,
   sendWelcomeFollowupEmail,
+  sendWelcomePmfCheckinEmail,
 } from "@/lib/email/welcome-delivery";
 import { NotificationType } from "@/lib/generated/prisma/client";
 import { createNotification } from "@/lib/notifications/create";
@@ -92,9 +93,18 @@ export async function sendWelcomeEmailActivity({ userId }: { userId: string }) {
   return { status: "sent" as const };
 }
 
-export async function sendWelcomeFollowupActivity({ userId }: { userId: string }) {
-  if (skipEmailNotification("founder-followup"))
-    return { status: "notifications_disabled" as const };
+async function sendFounderBulkEmailActivity(
+  userId: string,
+  config: {
+    body: string;
+    buildTitle: (founderName: string) => string;
+    deliver: typeof sendWelcomeFollowupEmail;
+    idempotencyKey: string;
+    logLabel: string;
+    purpose: "founder-followup" | "founder-pmf-checkin";
+  },
+) {
+  if (skipEmailNotification(config.purpose)) return { status: "notifications_disabled" as const };
   const user = await prisma.user.findUnique({
     select: {
       accounts: { select: { providerId: true } },
@@ -122,23 +132,21 @@ export async function sendWelcomeFollowupActivity({ userId }: { userId: string }
   );
   const identity = resolveFounderEmailIdentity();
   const founderName = identity.founderName ?? "the bisibility team";
-  const title = `A note from ${founderName}`;
-  const body = "Quick question: what made you sign up, and what were you using before?";
 
   const claim = await createNotification(
     userId,
     null,
     NotificationType.system,
-    title,
-    body,
+    config.buildTitle(founderName),
+    config.body,
     undefined,
-    "founder_checkin_email",
+    config.idempotencyKey,
   );
 
   if (!claim) return { status: "already_sent" as const };
 
   try {
-    const submitted = await sendWelcomeFollowupEmail({
+    const submitted = await config.deliver({
       email: user.email,
       name: user.name,
       profileNameTrusted: user.accounts.some(({ providerId }) => OAUTH_PROVIDERS.has(providerId)),
@@ -154,10 +162,32 @@ export async function sendWelcomeFollowupActivity({ userId }: { userId: string }
     try {
       await prisma.notification.delete({ where: { id: claim.id } });
     } catch {
-      console.error("welcome follow-up: failed to release delivery claim");
+      console.error(`${config.logLabel}: failed to release delivery claim`);
     }
     throw error;
   }
 
   return { status: "sent" as const };
+}
+
+export async function sendWelcomeFollowupActivity({ userId }: { userId: string }) {
+  return sendFounderBulkEmailActivity(userId, {
+    body: "Quick question: what made you sign up, and what were you using before?",
+    buildTitle: (founderName) => `A note from ${founderName}`,
+    deliver: sendWelcomeFollowupEmail,
+    idempotencyKey: "founder_checkin_email",
+    logLabel: "welcome follow-up",
+    purpose: "founder-followup",
+  });
+}
+
+export async function sendWelcomePmfCheckinActivity({ userId }: { userId: string }) {
+  return sendFounderBulkEmailActivity(userId, {
+    body: "How would you feel if you could no longer use bisibility?",
+    buildTitle: (founderName) => `Feedback check-in from ${founderName}`,
+    deliver: sendWelcomePmfCheckinEmail,
+    idempotencyKey: "founder_pmf_checkin_email",
+    logLabel: "welcome pmf check-in",
+    purpose: "founder-pmf-checkin",
+  });
 }

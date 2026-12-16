@@ -66,6 +66,7 @@ export type FirstCheckPreviewFailureCode =
   | "failed"
   | "measurement_policy_unconfigured"
   | "measurement_policy_unsupported"
+  | "measurement_policy_capability_unsupported"
   | "no_provider"
   | "project_read_only"
   | "rate_limited"
@@ -113,7 +114,8 @@ export function expectedPreviewFailure(error: unknown): RunFirstCheckPreviewResu
   if (
     error instanceof LaunchRankCheckRunError &&
     (error.code === "measurement_policy_unconfigured" ||
-      error.code === "measurement_policy_unsupported")
+      error.code === "measurement_policy_unsupported" ||
+      error.code === "measurement_policy_capability_unsupported")
   )
     return previewFailure(error.code, error.message);
   if (isProjectReadOnlyError(error)) {

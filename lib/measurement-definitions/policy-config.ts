@@ -15,10 +15,12 @@ export function configureDefinitionPolicy(
 ) {
   const data = configurePolicySchema.parse(input);
   const actor = context.actor ? { id: context.actor.id } : null;
+  const auditActorId =
+    context.auditActorId !== undefined ? context.auditActorId : (actor?.id ?? null);
   return db.$transaction(async (tx) => {
     const project = await definitionProjectScope(
       tx,
-      { actor },
+      context,
       data.projectId,
       "update",
       "project_defaults",
@@ -28,16 +30,17 @@ export function configureDefinitionPolicy(
       Array<{ epoch: string; config: unknown }>
     >`SELECT "measurementPolicyEpoch"::text AS epoch,"measurementPolicyConfig" AS config FROM projects WHERE id=${project.id}`;
     const retained = rows[0];
-    if (!retained || retained.epoch !== data.expectedPolicyEpoch)
-      throw new DefinitionConflictError();
+    if (!retained) throw new DefinitionConflictError(null);
     if (sameDefinitionBytes(retained.config, data.config))
       return { policyEpoch: retained.epoch, changed: false };
+    if (retained.epoch !== data.expectedPolicyEpoch)
+      throw new DefinitionConflictError(retained.epoch);
     const changed = await tx.$queryRaw<
       Array<{ epoch: string }>
     >`UPDATE projects SET "measurementPolicyConfig"=${JSON.stringify(data.config)}::jsonb WHERE id=${project.id} AND "measurementPolicyEpoch"=${data.expectedPolicyEpoch}::bigint RETURNING "measurementPolicyEpoch"::text AS epoch`;
-    if (changed.length !== 1) throw new DefinitionConflictError();
+    if (changed.length !== 1) throw new DefinitionConflictError(retained.epoch);
     await recordMutation(tx, {
-      actorId: actor!.id,
+      actorId: auditActorId,
       projectId: project.id,
       keywordId: null,
       operation: "configure",

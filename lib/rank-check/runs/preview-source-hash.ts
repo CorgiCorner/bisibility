@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { hostDefinitionAdapter } from "@/lib/measurement-definitions/host-adapters";
 import type { HostPolicySnapshot } from "@/lib/measurement-definitions/host-policy-contract";
 import type { ProviderRateContext } from "@/lib/provider-rates/resolver";
-import { resolveEffectiveSerpStopOnMatch } from "@/lib/serp/constants";
+import { resolveProviderSerpStopOnMatch } from "@/lib/serp/constants";
 import type { RunSelectionKeyword } from "./selection";
 
 type Source = {
@@ -48,10 +48,7 @@ export function previewSourceHash({
       locationId: row.locationId,
       location: row.locationRef ?? null,
       depth: depths[index],
-      stopOnMatch:
-        provider?.provider === "dataforseo"
-          ? false
-          : resolveEffectiveSerpStopOnMatch(stopOnMatch, depths[index]),
+      stopOnMatch: resolveProviderSerpStopOnMatch(provider?.provider, stopOnMatch, depths[index]),
     }))
     .sort((a, b) => a.id.localeCompare(b.id));
   const capability = provider

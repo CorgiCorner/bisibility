@@ -1,6 +1,7 @@
 import "server-only";
 
 import { prisma } from "@/lib/db/prisma";
+import { providerSupportsStopOnMatch } from "@/lib/measurement-settings/capabilities";
 import { previewDefaultsHost, saveDefaultsHost } from "@/lib/measurement-settings/host/defaults";
 import { SettingsHostError } from "@/lib/measurement-settings/host/errors";
 import { PreviewTokenError } from "@/lib/rank-check/runs/preview-token";
@@ -51,12 +52,18 @@ function defaultsResource(
   defaults: DefaultsResourceRow,
   projectPublicId: string,
   market: Pick<ProjectDefaultMarket, "city" | "country" | "device" | "locationKey" | "source">,
+  serpStopOnMatchSupported: boolean,
 ) {
+  const effectiveForDepth = resolveEffectiveSerpStopOnMatch(
+    defaults.serpStopOnMatch,
+    defaults.serpDepth,
+  );
   return {
     city: market.city,
     country: market.country,
     cron_expression: null,
     device: market.device,
+    effective_serp_stop_on_match: serpStopOnMatchSupported && effectiveForDepth,
     frequency: "manual",
     jitter_minutes: 0,
     inspection_budget_mode: defaults.inspectionBudgetMode ?? "fixed",
@@ -65,21 +72,29 @@ function defaultsResource(
     next_check_at: null,
     project_id: projectPublicId,
     serp_depth: defaults.serpDepth,
-    serp_stop_on_match: resolveEffectiveSerpStopOnMatch(
-      defaults.serpStopOnMatch,
-      defaults.serpDepth,
-    ),
+    serp_stop_on_match: effectiveForDepth,
+    serp_stop_on_match_supported: serpStopOnMatchSupported,
     source: market.source,
     timezone: defaults.timezone,
     updated_at: iso(defaults.updatedAt),
   };
 }
 
+async function projectSupportsStopOnMatch(projectId: string) {
+  const connections = await prisma.providerConnection?.findMany?.({
+    select: { provider: true },
+    where: { enabled: true, kind: "serp", projectId, status: "connected" },
+  });
+  return Array.isArray(connections)
+    ? connections.some((connection) => providerSupportsStopOnMatch(connection.provider))
+    : false;
+}
+
 export async function getProjectDefaults(ctx: ApiContext, projectId: string) {
   if (!projectMatches(ctx.auth, projectId))
     return forbidden(ctx, "API key is not scoped to this project.");
 
-  const [defaults, keywords] = await Promise.all([
+  const [defaults, keywords, serpStopOnMatchSupported] = await Promise.all([
     prisma.projectDefaults.findUnique({
       where: { projectId: ctx.auth.project.id },
     }),
@@ -87,11 +102,17 @@ export async function getProjectDefaults(ctx: ApiContext, projectId: string) {
       select: keywordMarketSelect,
       where: { projectId: ctx.auth.project.id },
     }),
+    projectSupportsStopOnMatch(ctx.auth.project.id),
   ]);
   const market = projectDefaultSerpMarket(defaults, keywords);
 
   return resourceResponse(
-    defaultsResource(defaults ?? unwrittenDefaults, ctx.auth.project.publicId, market),
+    defaultsResource(
+      defaults ?? unwrittenDefaults,
+      ctx.auth.project.publicId,
+      market,
+      serpStopOnMatchSupported,
+    ),
     { headers: ctx.headers },
   );
 }
@@ -115,7 +136,10 @@ export async function updateProjectDefaults(ctx: ApiContext, projectId: string) 
       return resourceResponse(snakeizeKeys(await previewDefaultsHost(context, request)), {
         headers: ctx.headers,
       });
-    const result = await saveDefaultsHost(context, request, body.review);
+    const [result, serpStopOnMatchSupported] = await Promise.all([
+      saveDefaultsHost(context, request, body.review),
+      projectSupportsStopOnMatch(ctx.auth.project.id),
+    ]);
     const v = result.value;
     return resourceResponse(
       defaultsResource(
@@ -131,6 +155,7 @@ export async function updateProjectDefaults(ctx: ApiContext, projectId: string) 
         },
         ctx.auth.project.publicId,
         result.market,
+        serpStopOnMatchSupported,
       ),
       { headers: ctx.headers },
     );

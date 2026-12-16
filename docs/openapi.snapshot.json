@@ -23002,6 +23002,98 @@
         "required": ["id", "email", "name", "projects", "provider_keys_required"],
         "type": "object"
       },
+      "MeasurementPolicy": {
+        "additionalProperties": false,
+        "properties": {
+          "cadence_grace_ms": {
+            "minimum": 0,
+            "type": ["integer", "null"]
+          },
+          "manual_ttl_ms": {
+            "minimum": 0,
+            "type": ["integer", "null"]
+          },
+          "policy_epoch": {
+            "pattern": "^(?:0|[1-9]\\d*)$",
+            "type": ["string", "null"]
+          },
+          "project_id": {
+            "example": "prj_a00000000000000000000000",
+            "pattern": "^prj_[a-z][a-z0-9]{23}$",
+            "type": "string",
+            "x-bisibility-public-id": "prj"
+          },
+          "project_writable": {
+            "type": "boolean"
+          },
+          "state": {
+            "enum": ["ready", "unconfigured", "unsupported", "authority_unavailable"],
+            "type": "string",
+            "x-bisibility-enum": "open",
+            "x-bisibility-name": "MeasurementPolicyState"
+          }
+        },
+        "required": [
+          "project_id",
+          "state",
+          "policy_epoch",
+          "manual_ttl_ms",
+          "cadence_grace_ms",
+          "project_writable"
+        ],
+        "type": "object"
+      },
+      "MeasurementPolicyConfigureInput": {
+        "additionalProperties": false,
+        "properties": {
+          "cadence_grace_ms": {
+            "minimum": 0,
+            "type": ["integer", "null"]
+          },
+          "confirmed": {
+            "const": true,
+            "type": "boolean"
+          },
+          "expected_policy_epoch": {
+            "pattern": "^(?:0|[1-9]\\d*)$",
+            "type": "string"
+          },
+          "manual_ttl_ms": {
+            "minimum": 0,
+            "type": ["integer", "null"]
+          }
+        },
+        "required": ["expected_policy_epoch", "manual_ttl_ms", "cadence_grace_ms", "confirmed"],
+        "type": "object"
+      },
+      "MeasurementPolicyConfigureResult": {
+        "additionalProperties": false,
+        "properties": {
+          "changed": {
+            "type": "boolean"
+          },
+          "policy_epoch": {
+            "pattern": "^(?:0|[1-9]\\d*)$",
+            "type": "string"
+          },
+          "project_id": {
+            "example": "prj_a00000000000000000000000",
+            "pattern": "^prj_[a-z][a-z0-9]{23}$",
+            "type": "string",
+            "x-bisibility-public-id": "prj"
+          },
+          "repreview_required": {
+            "const": true,
+            "type": "boolean"
+          },
+          "state": {
+            "const": "ready",
+            "type": "string"
+          }
+        },
+        "required": ["project_id", "state", "policy_epoch", "changed", "repreview_required"],
+        "type": "object"
+      },
       "MeDelete": {
         "additionalProperties": false,
         "description": "Confirms account deletion with the account's email address.",
@@ -27572,6 +27664,10 @@
             "x-bisibility-enum": "open",
             "x-bisibility-name": "Device"
           },
+          "effective_serp_stop_on_match": {
+            "description": "Effective early-stop behavior based on depth and enabled SERP provider capabilities.",
+            "type": "boolean"
+          },
           "frequency": {
             "deprecated": true,
             "description": "Ignored on writes and always manual on reads. Add keywords to a named schedule to enable recurring checks.",
@@ -27622,6 +27718,10 @@
             "description": "Effective early-stop policy; always false at Top20.",
             "type": "boolean"
           },
+          "serp_stop_on_match_supported": {
+            "description": "Whether at least one enabled SERP provider for this project supports stop-on-match.",
+            "type": "boolean"
+          },
           "source": {
             "description": "How the effective default market was selected.",
             "enum": ["derived", "explicit", "fallback"],
@@ -27651,6 +27751,8 @@
           "next_check_at",
           "serp_depth",
           "serp_stop_on_match",
+          "serp_stop_on_match_supported",
+          "effective_serp_stop_on_match",
           "source"
         ],
         "type": "object"
@@ -31423,6 +31525,10 @@
           },
           "counts": {
             "properties": {
+              "blocked": {
+                "minimum": 0,
+                "type": "integer"
+              },
               "cancelled": {
                 "minimum": 0,
                 "type": "integer"
@@ -31459,6 +31565,7 @@
               "failed",
               "deferred",
               "skipped",
+              "blocked",
               "cancelled"
             ],
             "type": "object",
@@ -31571,6 +31678,24 @@
           "expiry_blocked_reason": {
             "description": "Original blocker when a scheduled occurrence expired.",
             "type": ["string", "null"]
+          },
+          "failure_reasons": {
+            "description": "Aggregated reason counts for failed or blocked items in the run.",
+            "items": {
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "count": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": ["code", "count"],
+              "type": "object",
+              "x-bisibility-name": "RankCheckRunFailureReason"
+            },
+            "type": "array"
           },
           "finished_at": {
             "format": "date-time",
@@ -66744,6 +66869,328 @@
         "tags": ["rank-checks"],
         "x-bisibility-cost": {
           "kind": "free"
+        }
+      }
+    },
+    "/projects/{project_id}/measurement-policy": {
+      "get": {
+        "operationId": "getMeasurementPolicy",
+        "parameters": [
+          {
+            "description": "API contract version requested by the client. Omit this header to use the current backward-compatible behavior.",
+            "in": "header",
+            "name": "Bisibility-API-Version",
+            "required": false,
+            "schema": {
+              "enum": ["v1"],
+              "type": "string",
+              "x-bisibility-enum": "open",
+              "x-bisibility-name": "ApiVersion"
+            }
+          },
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "description": "Public project ID; membership and token scope are enforced.",
+              "example": "prj_a00000000000000000000000",
+              "pattern": "^prj_[a-z][a-z0-9]{23}$",
+              "type": "string",
+              "x-bisibility-public-id": "prj"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/SourceHeader"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeasurementPolicy"
+                }
+              }
+            },
+            "description": "JSON response"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/CapacityLimitProblem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    }
+                  ],
+                  "x-bisibility-name": "ForbiddenProblem",
+                  "x-bisibility-union": {
+                    "cases": ["capacityLimit", "problem"],
+                    "style": "tagged",
+                    "tag": "type"
+                  }
+                }
+              }
+            },
+            "description": "Forbidden; capacity denials use plan_limit_reached"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not found"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unsupported API version"
+          },
+          "429": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Rate limited or weekly_request_cap_reached. Weekly capacity resets at details.resetsAt.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until retry is allowed.",
+                "schema": {
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ProjectApiKey": []
+          },
+          {
+            "PersonalAccessToken": []
+          },
+          {
+            "AppOAuth": ["api:read"]
+          }
+        ],
+        "summary": "Read project measurement policy",
+        "tags": ["projects"],
+        "x-bisibility-cost": {
+          "kind": "free"
+        },
+        "x-bisibility-idempotency": "none",
+        "x-bisibility-pagination": {
+          "style": "none"
+        },
+        "x-bisibility-sdk": {
+          "group": "projects.measurementPolicy",
+          "legacy": {
+            "go": [],
+            "python": [],
+            "ts": []
+          },
+          "method": "get"
+        }
+      },
+      "put": {
+        "operationId": "configureMeasurementPolicy",
+        "parameters": [
+          {
+            "description": "API contract version requested by the client. Omit this header to use the current backward-compatible behavior.",
+            "in": "header",
+            "name": "Bisibility-API-Version",
+            "required": false,
+            "schema": {
+              "enum": ["v1"],
+              "type": "string",
+              "x-bisibility-enum": "open",
+              "x-bisibility-name": "ApiVersion"
+            }
+          },
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "description": "Public project ID; membership and token scope are enforced.",
+              "example": "prj_a00000000000000000000000",
+              "pattern": "^prj_[a-z][a-z0-9]{23}$",
+              "type": "string",
+              "x-bisibility-public-id": "prj"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/SourceHeader"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MeasurementPolicyConfigureInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeasurementPolicyConfigureResult"
+                }
+              }
+            },
+            "description": "JSON response"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/CapacityLimitProblem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    }
+                  ],
+                  "x-bisibility-name": "ForbiddenProblem",
+                  "x-bisibility-union": {
+                    "cases": ["capacityLimit", "problem"],
+                    "style": "tagged",
+                    "tag": "type"
+                  }
+                }
+              }
+            },
+            "description": "Forbidden; capacity denials use plan_limit_reached"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not found"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unsupported API version"
+          },
+          "429": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Rate limited or weekly_request_cap_reached. Weekly capacity resets at details.resetsAt.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until retry is allowed.",
+                "schema": {
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ProjectApiKey": []
+          },
+          {
+            "PersonalAccessToken": []
+          },
+          {
+            "AppOAuth": ["api:write"]
+          }
+        ],
+        "summary": "Configure project measurement policy",
+        "tags": ["projects"],
+        "x-bisibility-cost": {
+          "kind": "free"
+        },
+        "x-bisibility-idempotency": "none",
+        "x-bisibility-pagination": {
+          "style": "none"
+        },
+        "x-bisibility-sdk": {
+          "group": "projects.measurementPolicy",
+          "legacy": {
+            "go": [],
+            "python": [],
+            "ts": []
+          },
+          "method": "configure"
         }
       }
     },

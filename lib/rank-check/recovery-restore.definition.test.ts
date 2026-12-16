@@ -96,7 +96,7 @@ function fixture(bindingId: string | null | undefined, completeness?: "complete"
           executedAt: "2026-10-13T10:00:00Z",
           requestPolicy: {
             depth: 100,
-            stopOnMatch: true,
+            stopOnMatch: binding.request.stopOnMatch,
             forcedAiOverview: false,
             evidence: {
               version: 1,

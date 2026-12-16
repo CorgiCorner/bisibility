@@ -158,6 +158,16 @@ export const projectSchemas = {
         description: "Effective early-stop policy; always false at Top20.",
         type: "boolean",
       },
+      serp_stop_on_match_supported: {
+        description:
+          "Whether at least one enabled SERP provider for this project supports stop-on-match.",
+        type: "boolean",
+      },
+      effective_serp_stop_on_match: {
+        description:
+          "Effective early-stop behavior based on depth and enabled SERP provider capabilities.",
+        type: "boolean",
+      },
       source: {
         description: "How the effective default market was selected.",
         enum: ["derived", "explicit", "fallback"],
@@ -166,21 +176,11 @@ export const projectSchemas = {
       timezone: defaultsTimezoneSchema,
       updated_at: { format: "date-time", type: ["string", "null"] },
     },
+    // biome-ignore format: compact required array keeps schema file under max-lines.
     required: [
-      "project_id",
-      "country",
-      "city",
-      "device",
-      "frequency",
-      "cron_expression",
-      "timezone",
-      "jitter_minutes",
-      "last_checked_at",
-      "location_key",
-      "next_check_at",
-      "serp_depth",
-      "serp_stop_on_match",
-      "source",
+      "project_id", "country", "city", "device", "frequency", "cron_expression", "timezone",
+      "jitter_minutes", "last_checked_at", "location_key", "next_check_at",
+      "serp_depth", "serp_stop_on_match", "serp_stop_on_match_supported", "effective_serp_stop_on_match", "source",
     ],
     type: "object",
   },

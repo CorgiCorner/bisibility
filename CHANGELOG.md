@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.55.0] - 2026-12-16
+
+### Added
+
+- Added REST API and MCP tools to read and configure project measurement policy, with actionable 409 guidance (CorgiCorner/bisibility#7, thanks @natea).
+
+### Changed
+
+- Switched welcome emails to plain founder style and added a day-6 feedback check-in step.
+
+### Fixed
+
+- Stopped sending unsupported stop_crawl_on_match to DataForSEO, exposed provider support, and added failure reasons to rank runs (CorgiCorner/bisibility#8, thanks @natea).
+- Scaled DataForSEO live SERP timeout with search depth (150 s at depth 100) and added Temporal worker heartbeats (CorgiCorner/bisibility#9, thanks @natea).
+- Completed short SERPs and trailing unresolved redirects as unranked with verified depth instead of indeterminate errors (CorgiCorner/bisibility#10, thanks @natea).
+
 ## [0.54.0] - 2026-12-15
 
 ### Added

@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   ACCOUNT_ACCESS_EMAIL_PURPOSES,
   emailNotificationsDisabled,
+  LIFECYCLE_EMAIL_PURPOSES,
   skipEmailNotification,
 } from "./notification-policy";
 import { sendEmail } from "./send";
@@ -11,11 +12,11 @@ const NOTIFICATION_EMAIL_PURPOSES = [
   "alert",
   "alert-digest",
   "achievement",
-  "welcome",
-  "founder-followup",
+  ...LIFECYCLE_EMAIL_PURPOSES,
   "domain-verification-lost",
   "usage-warning",
   "billing-confirmation",
+  "plan-cancellation",
   "access-claim-reminder",
   "retention-notice",
   "roadmap-confirmation",

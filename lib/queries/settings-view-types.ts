@@ -56,6 +56,7 @@ export type SettingsView = {
     locationCount: number;
     serpDepth: SerpDepth;
     serpStopOnMatch: boolean;
+    serpStopOnMatchSupported?: boolean;
     schedule: {
       cron_expression: string | null;
       frequency: "custom_cron" | "daily" | "manual" | "monthly" | "paused" | "weekly";

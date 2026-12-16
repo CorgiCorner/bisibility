@@ -41,7 +41,7 @@ describe("first-run quote policy fence", () => {
     };
     expect(launchPolicyBlock(snapshot, "dataforseo", [row], [100])).toBeNull();
     expect(launchPolicyBlock(snapshot, "dataforseo", [row], [99])).toBe(
-      "measurement_policy_unsupported",
+      "measurement_policy_capability_unsupported",
     );
     expect(
       launchPolicyBlock(
@@ -50,7 +50,7 @@ describe("first-run quote policy fence", () => {
         [{ ...row, device: "invented" as "desktop" }],
         [100],
       ),
-    ).toBe("measurement_policy_unsupported");
+    ).toBe("measurement_policy_capability_unsupported");
     expect(
       launchPolicyBlock(
         snapshot,
@@ -58,6 +58,6 @@ describe("first-run quote policy fence", () => {
         [{ ...row, locationRef: null as unknown as RunSelectionKeyword["locationRef"] }],
         [100],
       ),
-    ).toBe("measurement_policy_unsupported");
+    ).toBe("measurement_policy_capability_unsupported");
   });
 });

@@ -141,4 +141,5 @@ export {
 export {
   sendWelcomeEmailActivity,
   sendWelcomeFollowupActivity,
+  sendWelcomePmfCheckinActivity,
 } from "./welcome-email-activity";
