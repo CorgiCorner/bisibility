@@ -46,6 +46,8 @@ export type RunCheckChainInput = {
   providerUsage?: ProviderRequestAttribution;
   rankCheckId?: string;
   locationGranular?: boolean;
+  deadlineAtMs?: number;
+  signal?: AbortSignal;
   resolveProvider?: (id: string) => SerpProvider;
   source?: ProviderRequestSource;
 };
@@ -166,6 +168,8 @@ export async function runCheckWithFallback(
         projectId: input.projectId,
         providerUsage: input.providerUsage,
         rankCheckId: input.rankCheckId,
+        deadlineAtMs: input.deadlineAtMs,
+        signal: input.signal,
         provider,
         schedule: input.schedule,
       });

@@ -58,6 +58,8 @@ export const operationProviderFree = {
   registerDevicePushToken: { handler: "lib/api/push-tokens.ts", kind: "free" },
   getAnalyticsConsent: { handler: "lib/api/analytics-consent.ts", kind: "free" },
   updateAnalyticsConsent: { handler: "lib/api/analytics-consent.ts", kind: "free" },
+  getMeasurementPolicy: { handler: "lib/api/measurement-policy.ts", kind: "free" },
+  configureMeasurementPolicy: { handler: "lib/api/measurement-policy.ts", kind: "free" },
 } as const;
 
 export const operationProviderSpend = {

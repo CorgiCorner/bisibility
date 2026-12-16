@@ -28,6 +28,8 @@ export const mcpToolNameByCapability = {
   exportRankHistory: "export_rank_history",
   finalizeCloudImportSession: null,
   getCloudImportCompatibility: "get_cloud_import_compatibility",
+  getMeasurementPolicy: "get_measurement_policy",
+  configureMeasurementPolicy: "configure_measurement_policy",
   getNotificationPreferences: "get_notification_preferences",
   getRankCheckResult: "get_rank_check_result",
   importCloudExport: null,

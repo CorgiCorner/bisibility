@@ -50,6 +50,7 @@ export function nativeDefinitionRequestProof(
       };
       const rawStart = url.searchParams.get("start");
       const start = rawStart === null ? 0 : /^\d+$/u.test(rawStart) ? Number(rawStart) : NaN;
+      const maxStart = configured.depth <= 50 ? configured.depth : configured.depth - 10;
       if (
         request.method !== "GET" ||
         request.body ||
@@ -57,7 +58,7 @@ export function nativeDefinitionRequestProof(
         url.pathname !== "/search.json" ||
         !Number.isSafeInteger(start) ||
         start < 0 ||
-        start >= configured.depth ||
+        start > maxStart ||
         start % 10 !== 0 ||
         [...url.searchParams].length !==
           Object.keys(expected).length + (rawStart === null ? 0 : 1) ||

@@ -7,8 +7,10 @@ export class DefinitionUnavailableError extends Error {
 export class DefinitionConflictError extends Error {
   readonly code = "measurement_definition_conflict";
   readonly status = 409;
-  constructor() {
+  readonly currentPolicyEpoch: string | null;
+  constructor(currentPolicyEpoch: string | null = null) {
     super("Measurement definition changed before capture or dispatch.");
+    this.currentPolicyEpoch = currentPolicyEpoch;
   }
 }
 export class DefinitionIntegrityError extends Error {

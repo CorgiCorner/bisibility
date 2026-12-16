@@ -59,6 +59,14 @@ const handlers = {
   createProjectApiKey: (ctx) => createProjectApiKey(ctx, ctx.path[1]),
   getProjectDefaults: (ctx) => getProjectDefaults(ctx, ctx.path[1]),
   updateProjectDefaults: (ctx) => updateProjectDefaults(ctx, ctx.path[1]),
+  getMeasurementPolicy: (ctx) =>
+    import("./measurement-policy").then((routes) =>
+      routes.getProjectMeasurementPolicy(ctx, ctx.path[1]),
+    ),
+  configureMeasurementPolicy: (ctx) =>
+    import("./measurement-policy").then((routes) =>
+      routes.configureProjectMeasurementPolicy(ctx, ctx.path[1]),
+    ),
   getProjectOverview: (ctx) => getProjectOverview(ctx, ctx.path[1]),
   createSignal: (ctx) => import("./signals").then((routes) => routes.createSignalForProject(ctx)),
   listSignals: (ctx) =>

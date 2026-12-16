@@ -53,4 +53,6 @@ export type RunCheckInput = {
   projectId?: string;
   providerUsage?: ProviderRequestAttribution;
   rankCheckId?: string;
+  deadlineAtMs?: number;
+  signal?: AbortSignal;
 };

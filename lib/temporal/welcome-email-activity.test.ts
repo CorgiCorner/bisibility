@@ -24,6 +24,7 @@ vi.mock("@/lib/email/welcome-delivery", () => ({
   prepareWelcomeEmail: mocks.prepareWelcome,
   sendPreparedWelcomeEmail: mocks.sendPrepared,
   sendWelcomeFollowupEmail: vi.fn(),
+  sendWelcomePmfCheckinEmail: vi.fn(),
 }));
 vi.mock("@/lib/seo/origin", () => ({
   absoluteUrl: (o: string, p: string) => `${o}${p}`,

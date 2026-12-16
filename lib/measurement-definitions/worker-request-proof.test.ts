@@ -17,10 +17,24 @@ describe("original native child request before pricing/admission", () => {
     expect(
       nativeDefinitionRequestProof(binding, nativeRequestFixture(binding, 10)),
     ).not.toHaveProperty("completeThrough");
-    for (const start of [1, 20, 100])
+    expect(nativeDefinitionRequestProof(binding, nativeRequestFixture(binding, 20))).toMatchObject({
+      requestedDepth: 20,
+      pageStart: 20,
+      pageSize: 10,
+      nativeDepth: null,
+    });
+    for (const start of [1, 30, 100])
       expect(() =>
         nativeDefinitionRequestProof(binding, nativeRequestFixture(binding, start)),
       ).toThrow();
+    const baseDeepBinding = nativeBindingFixture("serpapi");
+    const deepBinding = {
+      ...baseDeepBinding,
+      request: { ...baseDeepBinding.request, depth: 100 as const },
+    };
+    expect(() =>
+      nativeDefinitionRequestProof(deepBinding, nativeRequestFixture(deepBinding, 100)),
+    ).toThrow();
   });
   it("rejects another keyword, duplicate params, userinfo and caller credentials with a sanitized error", () => {
     const binding = nativeBindingFixture("serpapi");

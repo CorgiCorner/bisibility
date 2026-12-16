@@ -182,6 +182,15 @@ describe("maintenance workflows", () => {
     });
   });
 
+  it("configures runRankCheckActivity with a 2 minute heartbeat timeout", () => {
+    expect(mocks.proxies).toContainEqual(
+      expect.objectContaining({
+        heartbeatTimeout: "2 minutes",
+        startToCloseTimeout: "15 minutes",
+      }),
+    );
+  });
+
   it("continues stale cleanup with a frozen keyset cursor and aggregates failures", async () => {
     mocks.continueAsNew.mockResolvedValue(undefined);
     mocks.activities.markStaleRunningChecksActivity.mockResolvedValueOnce({

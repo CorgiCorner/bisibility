@@ -33,6 +33,13 @@ export function PreflightBlockNotice(props: Readonly<Props>) {
       message: t("measurementPolicyUnsupported"),
       tone: "attention" as const,
     },
+    measurement_policy_capability_unsupported: {
+      cta: t("openIntegrations"),
+      href: props.integrationsHref,
+      label: t("measurementPolicy"),
+      message: t("measurementPolicyUnsupported"),
+      tone: "attention" as const,
+    },
     budget_missing: {
       cta: t("editBudget"),
       href: props.budgetHref,

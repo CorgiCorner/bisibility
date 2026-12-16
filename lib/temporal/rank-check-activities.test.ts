@@ -1062,6 +1062,8 @@ describe("rank-check activities", () => {
       rankCheckId: "rank_running_1",
       source: "app",
       trigger: "manual",
+      deadlineAtMs: expect.any(Number),
+      signal: expect.any(AbortSignal),
     });
     expect(() =>
       assertDefinitionExecutionPermit(
@@ -1942,4 +1944,100 @@ it("preserves the incomplete-coverage code when terminalizing the running failur
   expect(mocks.persistFailedRankCheck).toHaveBeenCalledWith(
     expect.objectContaining({ errorCode: "organic_depth_not_covered" }),
   );
+});
+
+it("persists errorCode provider_usage_unconfirmed before failing on ProviderUsagePersistenceError", async () => {
+  mocks.prisma.rankCheck.updateMany.mockClear();
+  mocks.prisma.$queryRaw.mockImplementationOnce(definitionClaimQueryFixture({ allowed: true }));
+  mocks.runKeywordCheckWithFallback.mockRejectedValueOnce(new ProviderUsagePersistenceError());
+  await expect(
+    runRankCheckActivity({
+      keywordId: "keyword-1",
+      rankCheckId: "check-usage-1",
+      source: "manual",
+    }),
+  ).rejects.toMatchObject({ type: "provider_usage_unconfirmed", nonRetryable: true });
+  expect(mocks.prisma.rankCheck.updateMany).toHaveBeenCalledWith({
+    data: { errorCode: "provider_usage_unconfirmed" },
+    where: { id: "check-usage-1", status: "running" },
+  });
+});
+
+it("fails deterministic post-claim definition errors non-retryably with errorCode instead of retrying into blocked", async () => {
+  const { DefinitionUnavailableError } = await import("@/lib/measurement-definitions/errors");
+  mocks.prisma.rankCheck.updateMany.mockClear();
+  mocks.prisma.$queryRaw.mockImplementationOnce(definitionClaimQueryFixture({ allowed: true }));
+  mocks.runKeywordCheckWithFallback.mockRejectedValueOnce(new DefinitionUnavailableError());
+
+  await expect(
+    runRankCheckActivity({
+      keywordId: "keyword-1",
+      rankCheckId: "check-def-1",
+      source: "manual",
+    }),
+  ).rejects.toMatchObject({
+    type: "measurement_definition_unavailable",
+    nonRetryable: true,
+  });
+  expect(mocks.prisma.rankCheck.updateMany).toHaveBeenCalledWith({
+    data: { errorCode: "measurement_definition_unavailable" },
+    where: { id: "check-def-1", status: "running" },
+  });
+});
+
+it("sends activity heartbeats every 30s and passes deadlineAtMs + signal during non-inline execution", async () => {
+  vi.useFakeTimers();
+  const now = new Date("2026-09-02T08:00:00.000Z");
+  vi.setSystemTime(now);
+  const { Context } = await import("@temporalio/activity");
+  const heartbeat = vi.fn();
+  const controller = new AbortController();
+  const spy = vi.spyOn(Context, "current").mockReturnValue({
+    heartbeat,
+    cancellationSignal: controller.signal,
+    cancelled: new Promise<never>(() => {}),
+    info: {
+      workflowExecution: { workflowId: "rank-check-keyword_1", runId: "run_manual_1" },
+    },
+  } as unknown as ReturnType<typeof Context.current>);
+  try {
+    mocks.prisma.$queryRaw.mockImplementationOnce(definitionClaimQueryFixture({ allowed: true }));
+    let capturedInput: Record<string, unknown> | undefined;
+    mocks.runKeywordCheckWithFallback.mockImplementationOnce(async (input) => {
+      capturedInput = input;
+      await new Promise((resolve) => setTimeout(resolve, 65_000));
+      return {
+        attempts: [],
+        keyword: { id: "keyword-1" },
+        provider: "dataforseo",
+        rankCheck: {
+          checkedAt: new Date("2026-09-02T08:01:05.000Z"),
+          costCents: 1,
+          id: "check-hb-1",
+          keywordId: "keyword-1",
+          position: 2,
+          rankingUrl: "https://example.com/",
+        },
+      };
+    });
+
+    const promise = runRankCheckActivity({
+      keywordId: "keyword-1",
+      rankCheckId: "check-hb-1",
+      source: "manual",
+    });
+    await vi.advanceTimersByTimeAsync(65_000);
+    await promise;
+
+    expect(heartbeat).toHaveBeenCalledTimes(3);
+    expect(heartbeat).toHaveBeenCalledWith({
+      keywordId: "keyword-1",
+      rankCheckId: "check-hb-1",
+    });
+    expect(capturedInput?.signal).toBe(controller.signal);
+    expect(capturedInput?.deadlineAtMs).toBe(now.getTime() + 14 * 60_000);
+  } finally {
+    spy.mockRestore();
+    vi.useRealTimers();
+  }
 });

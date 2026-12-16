@@ -149,18 +149,20 @@ describe("persisted measurement definition proof", () => {
   });
   it("freezes adapter-specific stop target semantics", () => {
     const source = definitionSourceFixture();
+    source.policy.config!.adapters[0].providerId = "serpapi";
     source.policy.config!.adapters[0].nativeFindTargetsIn = "with_subdomains_on_match";
-    expect(frozenRequest(source, "synthetic").findTargetsIn).toBe("with_subdomains");
+    expect(frozenRequest(source, "serpapi").findTargetsIn).toBe("with_subdomains");
     source.policy.defaults!.serpStopOnMatch = false;
-    expect(frozenRequest(source, "synthetic").findTargetsIn).toBeNull();
+    expect(frozenRequest(source, "serpapi").findTargetsIn).toBeNull();
     source.policy.config!.adapters[0].nativeFindTargetsIn = "none";
     source.policy.defaults!.serpStopOnMatch = true;
-    expect(frozenRequest(source, "synthetic").findTargetsIn).toBeNull();
+    expect(frozenRequest(source, "serpapi").findTargetsIn).toBeNull();
   });
   it.each(["project", "override", "schedule"] as const)(
     "freezes Top20 without early stopping from %s depth",
     (origin) => {
       const source = definitionSourceFixture();
+      source.policy.config!.adapters[0].providerId = "serpapi";
       source.policy.config!.adapters[0].nativeFindTargetsIn = "with_subdomains_on_match";
       if (origin === "project") source.policy.defaults!.serpDepth = 20;
       if (origin === "schedule")
@@ -172,16 +174,17 @@ describe("persisted measurement definition proof", () => {
           jitterMinutes: 0,
           serpDepth: 20,
         };
-      const request = frozenRequest(source, "synthetic", origin === "override" ? 20 : undefined);
+      const request = frozenRequest(source, "serpapi", origin === "override" ? 20 : undefined);
       expect(request).toMatchObject({ depth: 20, stopOnMatch: false, findTargetsIn: null });
       expect(source.policy.defaults!.serpStopOnMatch).toBe(true);
     },
   );
   it.each([10, 50, 100] as const)("retains configured early stopping at Top%i", (depth) => {
     const source = definitionSourceFixture();
-    expect(frozenRequest(source, "synthetic", depth).stopOnMatch).toBe(true);
+    source.policy.config!.adapters[0].providerId = "serpapi";
+    expect(frozenRequest(source, "serpapi", depth).stopOnMatch).toBe(true);
     source.policy.defaults!.serpStopOnMatch = false;
-    expect(frozenRequest(source, "synthetic", depth).stopOnMatch).toBe(false);
+    expect(frozenRequest(source, "serpapi", depth).stopOnMatch).toBe(false);
   });
   it("rejects a retired generated workspace host using the actual tracked-domain authority", () => {
     const source = definitionSourceFixture();

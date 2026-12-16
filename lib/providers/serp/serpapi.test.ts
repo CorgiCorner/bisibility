@@ -1212,3 +1212,51 @@ it.each([false, true])(
     expect(result.raw?.provider_response).toEqual([native]);
   },
 );
+
+it("falls back cleanly to partial coverage when BYOK top-up hits an admission refusal", async () => {
+  const { BudgetExhaustedError } = await import("@/lib/metering/admission-errors");
+  const partialPage1 = searchResponse(
+    Array.from({ length: 9 }, (_, index) => ({
+      link: `https://p1-${index + 1}.example.org/`,
+      position: index + 1,
+    })),
+  );
+  const fetchMock = vi
+    .fn()
+    .mockResolvedValueOnce(jsonResponse(partialPage1))
+    .mockResolvedValueOnce(jsonResponse(fullPage("p2")));
+  vi.stubGlobal("fetch", fetchMock);
+
+  let beginCalls = 0;
+  const input = rankInput({ depth: 20, stopOnMatch: false });
+  const result = await serpApiProvider.fetchRank({
+    ...input,
+    credentials: {
+      ...input.credentials,
+      usageObserver: {
+        ...testUsageObserver,
+        async begin(beginInput) {
+          beginCalls += 1;
+          if (beginCalls === 3) {
+            throw new BudgetExhaustedError({
+              projectId: "project_1",
+              capCents: 100,
+              spentCents: 100,
+            });
+          }
+          return testUsageObserver.begin(beginInput);
+        },
+      },
+    },
+  });
+  expect(fetchMock).toHaveBeenCalledTimes(2);
+  expect(beginCalls).toBe(3);
+  expect(result).toMatchObject({
+    position: null,
+    rankingUrl: null,
+    observation: {
+      completeness: "unknown",
+      requestPolicy: { evidence: { completeThrough: { organic_result: 19 } } },
+    },
+  });
+});

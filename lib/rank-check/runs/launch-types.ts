@@ -135,27 +135,36 @@ export type LaunchRankCheckRunErrorCode =
   | "cost_limit_exceeded"
   | "measurement_policy_unconfigured"
   | "measurement_policy_unsupported"
+  | "measurement_policy_capability_unsupported"
   | "no_provider";
+
+function launchErrorMessage(code: LaunchRankCheckRunErrorCode, budgetReason?: BudgetDenialReason) {
+  switch (code) {
+    case "measurement_policy_unconfigured":
+      return "Project measurement policy is not configured yet. Configure it via PUT /api/v1/projects/{project_id}/measurement-policy, MCP configure_measurement_policy, or Project settings > Tracking, then preview again.";
+    case "measurement_policy_unsupported":
+      return "Project measurement policy needs reconfiguration before running checks. Update it via PUT /api/v1/projects/{project_id}/measurement-policy, MCP configure_measurement_policy, or Project settings > Tracking, then preview again.";
+    case "measurement_policy_capability_unsupported":
+      return "Selected provider does not support the requested device, location, or depth.";
+    case "budget_exhausted":
+      if (budgetReason === "budget_missing") return MISSING_PROJECT_BUDGET_MESSAGE;
+      if (budgetReason === "usage_reconciliation_required") return UNRESOLVED_USAGE_MESSAGE;
+      return "Rank check monthly budget reached.";
+    case "cost_limit_exceeded":
+      return "The estimated rank check cost exceeds max_cost_cents.";
+    case "no_provider":
+      return "No connected rank data provider is available.";
+  }
+}
 
 export class LaunchRankCheckRunError extends Error {
   constructor(
     readonly code: LaunchRankCheckRunErrorCode,
     readonly estimatedCostCents?: number,
     readonly budgetReason?: BudgetDenialReason,
+    readonly projectPublicId?: string,
   ) {
-    super(
-      code === "measurement_policy_unconfigured" || code === "measurement_policy_unsupported"
-        ? "Configure measurement policy in Project settings > Tracking, then preview again."
-        : budgetReason === "budget_missing"
-          ? MISSING_PROJECT_BUDGET_MESSAGE
-          : budgetReason === "usage_reconciliation_required"
-            ? UNRESOLVED_USAGE_MESSAGE
-            : code === "budget_exhausted"
-              ? "Rank check monthly budget reached."
-              : code === "cost_limit_exceeded"
-                ? "The estimated rank check cost exceeds max_cost_cents."
-                : "No connected rank data provider is available.",
-    );
+    super(launchErrorMessage(code, budgetReason));
     this.name = "LaunchRankCheckRunError";
   }
 }

@@ -98,6 +98,7 @@ function failureMessage(error: unknown) {
 }
 
 const { runRankCheckActivity } = proxyActivities<RankCheckActivities>({
+  heartbeatTimeout: "2 minutes",
   retry: {
     backoffCoefficient: 2,
     initialInterval: "5 seconds",

@@ -3,7 +3,11 @@ import { vi } from "vitest";
 import { definitionQueryFixture } from "./definition-policy.test-fixture";
 
 export function definitionActivityContextFixture(workflowRunId = "run_manual_1") {
+  const controller = new AbortController();
   return vi.spyOn(Context, "current").mockReturnValue({
+    cancellationSignal: controller.signal,
+    cancelled: new Promise<never>(() => {}),
+    heartbeat: vi.fn(),
     info: {
       workflowExecution: {
         workflowId: "rank-check-keyword_1",
@@ -49,7 +53,7 @@ export function definitionClaimQueryFixture(options: { allowed?: boolean } = {})
     }
     if (sql.includes('SELECT r."publicId",c."workflowRunId"')) {
       const publicId = "rcr_abcdefghijklmnopqrstuvwx";
-      return [{ publicId, workflowRunId: "inline-" + publicId }];
+      return [{ publicId, workflowRunId: `inline-${publicId}` }];
     }
     return [];
   });

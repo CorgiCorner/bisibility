@@ -23,16 +23,21 @@ import {
   skippedByRunPublicId,
   wasSkippedBeforeLaunch,
 } from "./rank-check-run-history";
-import { budgetForRuns, statusCsv } from "./rank-check-run-query-helpers";
+import { budgetForRuns, rankRunBlockedCounts, statusCsv } from "./rank-check-run-query-helpers";
 import { rankCheckRunUsageGroups } from "./rank-check-run-usage";
 
 async function rankCheckRunReadModel(
   row: RankCheckRunRow,
   skippedBy: RankCheckRunActor | null = null,
   budget: { capCents: number; spentCents: number } | null = null,
+  blockedCount = 0,
 ) {
   const payment = await rankRunPaymentReceipt(row);
-  const dto = { ...rankCheckRunDto(row, budget), skippedBy, ...(payment ? { payment } : {}) };
+  const dto = {
+    ...rankCheckRunDto(row, budget, blockedCount),
+    skippedBy,
+    ...(payment ? { payment } : {}),
+  };
   const needsScheduleProjection =
     row.status === "planned" ||
     (row.status === "blocked" && row.launchedAt === null) ||
@@ -59,6 +64,7 @@ async function rankCheckRunReadModel(
   return {
     ...dto,
     counts: {
+      blocked: 0,
       cancelled: 0,
       completed: 0,
       deferred: 0,
@@ -128,9 +134,13 @@ export async function listRankCheckRuns(
       });
   const page = rows.slice(0, limit);
   const skippedBy = await skippedByRunPublicId(page);
-  const [usageGroups, ledgerActuals] = await Promise.all([
+  const [usageGroups, ledgerActuals, blockedCounts] = await Promise.all([
     rankCheckRunUsageGroups(page.map((row) => row.id)),
     rankCheckRunLedgerActuals(
+      projectId,
+      page.map((row) => row.id),
+    ),
+    rankRunBlockedCounts(
       projectId,
       page.map((row) => row.id),
     ),
@@ -157,7 +167,12 @@ export async function listRankCheckRuns(
       page.map(async (row) => {
         const ledger = ledgerActuals.get(row.id);
         return {
-          ...(await rankCheckRunReadModel(row, skippedBy.get(row.publicId) ?? null, budget)),
+          ...(await rankCheckRunReadModel(
+            row,
+            skippedBy.get(row.publicId) ?? null,
+            budget,
+            blockedCounts.get(row.id) ?? 0,
+          )),
           costCents: ledgerActualCostCents(ledger, row.costCents),
           usage: runUsage(
             { ...row, startedTargets: row._count.items },
@@ -184,9 +199,10 @@ export async function getRankCheckRun(projectId: string, publicId: string) {
   });
   if (!row) throw new ApiNotFoundError("Rank-check run not found.");
   const skippedBy = await skippedByRunPublicId([row]);
-  const [usageGroups, ledgerActuals] = await Promise.all([
+  const [usageGroups, ledgerActuals, blockedCounts] = await Promise.all([
     rankCheckRunUsageGroups([row.id]),
     rankCheckRunLedgerActuals(projectId, [row.id]),
+    rankRunBlockedCounts(projectId, [row.id]),
   ]);
   const budget = await budgetForRuns(
     [row],
@@ -200,7 +216,12 @@ export async function getRankCheckRun(projectId: string, publicId: string) {
   });
   return {
     childRuns: childRuns ?? [],
-    ...(await rankCheckRunReadModel(row, skippedBy.get(row.publicId) ?? null, budget)),
+    ...(await rankCheckRunReadModel(
+      row,
+      skippedBy.get(row.publicId) ?? null,
+      budget,
+      blockedCounts.get(row.id) ?? 0,
+    )),
     costCents: ledgerActualCostCents(ledger, row.costCents),
     executedProviders: [...new Set((usageGroups.get(row.id) ?? []).map((group) => group.provider))],
     selectionSpec: row.selectionSpec,

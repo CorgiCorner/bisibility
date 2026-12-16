@@ -1,7 +1,8 @@
 import "server-only";
 import { ApplicationFailure } from "@temporalio/common";
 import { prisma } from "../db/prisma";
-import { providerErrorCodeFromError } from "../providers/call-error";
+import { ProviderAuthError } from "../providers/auth-error";
+import { ProviderCallError, providerErrorCodeFromError } from "../providers/call-error";
 import { DeploymentAdmissionExhaustedError } from "../providers/execution-extension-errors";
 import { ProviderChainError } from "../rank-check/provider-chain-error";
 import { RankCheckRunnerError } from "../rank-check/runner-error";
@@ -103,8 +104,12 @@ export async function handleRankCheckProviderFailure(input: {
   }
   if (error instanceof RankCheckRunnerError && paidCallClaimed && !inline) {
     if (rankCheckId) {
+      const errorCode =
+        error.cause instanceof ProviderCallError || error.cause instanceof ProviderAuthError
+          ? providerErrorCodeFromError(error.cause)
+          : error.code;
       await prisma.rankCheck.updateMany({
-        data: { errorCode: providerErrorCodeFromError(error.cause) },
+        data: { errorCode },
         where: { id: rankCheckId, status: "running" },
       });
     }

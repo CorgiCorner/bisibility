@@ -7,8 +7,9 @@ import type {
   SerpRankResult,
 } from "@/lib/providers/types";
 import { resolveSerpStopOnMatch, type SerpDepth } from "@/lib/serp/constants";
+import { remainingBudgetMs } from "./execution-budget";
 import { serpApiObservationRun } from "./observation-extract-serpapi";
-import { OrganicCoverageError } from "./organic-coverage-error";
+import { resolveSerpApiCoverageDecision } from "./organic-coverage";
 import {
   decideOrganicResult,
   inspectOrganicCandidates,
@@ -16,9 +17,10 @@ import {
 } from "./organic-result-decision";
 import { completeSerpApiOverview } from "./serpapi-overview";
 import { serpApiPageCoverage } from "./serpapi-page-coverage";
-import { rawPayload, requireSerpApiOrganicDecision, type SerpApiResponse } from "./serpapi-payload";
+import { rawPayload, type SerpApiResponse } from "./serpapi-payload";
 import {
   buildSearchUrl,
+  isProviderAdmissionRefusal,
   requestJson,
   requireApiKey,
   SERP_API_SEARCH_TIMEOUT_MS,
@@ -63,11 +65,15 @@ async function fetchGoogleOrganicResults(input: SerpRankInput, apiKey: string) {
   const stopOnMatch = resolveSerpStopOnMatch(input.stopOnMatch);
   const acceptPage = serpApiPageCoverage();
   let coveredPrefix = 0;
+  let uniqueCount = 0;
+  let hasRankGap = false;
+  let emptyWithNext = false;
+  let missingLaterOrganic = false;
   let stoppedOnMatch = false;
   let reachedEnd = false;
   let billingUnits: number | null = 0;
 
-  for (const start of pageStarts) {
+  const fetchPage = async (start: number): Promise<boolean> => {
     const sentPage: SentWebPage = {
       engine: "google",
       start,
@@ -81,7 +87,9 @@ async function fetchGoogleOrganicResults(input: SerpRankInput, apiKey: string) {
     let data = await requestJson(
       buildSearchUrl(input, apiKey, googleParams, start),
       credentials,
-      SERP_API_SEARCH_TIMEOUT_MS,
+      remainingBudgetMs(input.deadlineAtMs, SERP_API_SEARCH_TIMEOUT_MS),
+      undefined,
+      input.signal,
     );
     const quantity = serpApiUsageReceipt(data, { ok: true }).quantity;
     billingUnits = billingUnits === null || quantity === null ? null : billingUnits + quantity;
@@ -102,13 +110,16 @@ async function fetchGoogleOrganicResults(input: SerpRankInput, apiKey: string) {
 
     if (!Array.isArray(pageResults)) {
       if (start > 0) {
-        break;
+        missingLaterOrganic = true;
+        return false;
       }
       throw new SerpApiError("SerpApi response did not include organic results.");
     }
 
     const accepted = acceptPage(data, start, pageResults);
     coveredPrefix = accepted.coveredPrefix;
+    hasRankGap = accepted.hasRankGap;
+    uniqueCount = accepted.uniqueCount;
     pages.push(data);
     sentPages.push(sentPage);
     candidates.push(...accepted.candidates);
@@ -117,14 +128,40 @@ async function fetchGoogleOrganicResults(input: SerpRankInput, apiKey: string) {
       data.serpapi_pagination?.next_link ||
       data.pagination?.next
     );
+    if (pageResults.length === 0 && !reachedEnd) emptyWithNext = true;
 
     const decision = decideOrganicResult({ candidates, depth, domain: input.domain });
     if (stopOnMatch && decision.outcome === "match") {
       stoppedOnMatch = true;
-      break;
+      return false;
     }
 
-    if (reachedEnd) break;
+    return !reachedEnd;
+  };
+
+  for (const start of pageStarts) {
+    if (!(await fetchPage(start))) break;
+  }
+
+  const decisionBeforeTopUp = decideOrganicResult({ candidates, depth, domain: input.domain });
+  const verifiedBeforeTopUp = Math.min(coveredPrefix, uniqueCount);
+  const shouldTopUp =
+    depth <= 50 &&
+    input.allowTopUpPage !== false &&
+    !stoppedOnMatch &&
+    !reachedEnd &&
+    !hasRankGap &&
+    !emptyWithNext &&
+    !missingLaterOrganic &&
+    decisionBeforeTopUp.outcome === "no_match" &&
+    decisionBeforeTopUp.anomalies.length === 0 &&
+    verifiedBeforeTopUp < depth;
+  if (shouldTopUp) {
+    try {
+      await fetchPage(depth);
+    } catch (error) {
+      if (!isProviderAdmissionRefusal(error)) throw error;
+    }
   }
 
   return {
@@ -132,6 +169,9 @@ async function fetchGoogleOrganicResults(input: SerpRankInput, apiKey: string) {
     nativePages,
     candidates,
     coveredPrefix,
+    hasRankGap,
+    emptyWithNext,
+    uniqueCount,
     depth,
     pages,
     reachedEnd,
@@ -196,6 +236,9 @@ export const serpApiProvider: SerpProvider = {
       nativePages,
       candidates,
       coveredPrefix,
+      hasRankGap,
+      emptyWithNext,
+      uniqueCount,
       depth,
       pages,
       reachedEnd,
@@ -203,19 +246,20 @@ export const serpApiProvider: SerpProvider = {
       stoppedOnMatch,
     } = await fetchGoogleOrganicResults(input, requireApiKey(credentials));
     const candidate = decideOrganicResult({ candidates, depth, domain: input.domain });
-    const decision = input.allowIncompleteResults
-      ? candidate
-      : requireSerpApiOrganicDecision(candidate);
-    const complete = decision.outcome !== "indeterminate" && (reachedEnd || coveredPrefix >= depth);
-    if (
-      !input.allowIncompleteResults &&
-      !complete &&
-      (decision.position === null || decision.position > coveredPrefix)
-    ) {
-      throw new OrganicCoverageError(
-        `${coveredPrefix}/${depth} continuous organic ranks within the admitted page budget`,
-      );
-    }
+    const verifiedPrefix = Math.min(coveredPrefix, uniqueCount);
+    const complete =
+      candidate.outcome !== "indeterminate" && (reachedEnd || verifiedPrefix >= depth);
+    const { completeThrough, decision } = resolveSerpApiCoverageDecision({
+      allowIncompleteResults: input.allowIncompleteResults,
+      candidate,
+      candidates,
+      complete,
+      coveredPrefix,
+      depth,
+      emptyWithNext,
+      hasRankGap,
+      verifiedPrefix,
+    });
 
     const stopOnMatch = resolveSerpStopOnMatch(input.stopOnMatch);
     const checkedAt = new Date();
@@ -252,6 +296,7 @@ export const serpApiProvider: SerpProvider = {
           : complete
             ? "complete"
             : "unknown",
+        ...(completeThrough !== undefined ? { completeThrough } : {}),
         configuredScope: {
           device: input.device,
           language: input.location.hl,

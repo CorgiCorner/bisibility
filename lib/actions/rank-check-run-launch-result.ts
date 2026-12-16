@@ -27,6 +27,7 @@ export type LaunchRankCheckRunActionFailure = {
     | "cost_limit_exceeded"
     | "measurement_policy_unconfigured"
     | "measurement_policy_unsupported"
+    | "measurement_policy_capability_unsupported"
     | "no_provider"
     | "payment_already_executed"
     | "payment_unavailable"

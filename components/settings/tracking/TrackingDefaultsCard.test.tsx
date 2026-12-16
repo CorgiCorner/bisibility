@@ -221,4 +221,11 @@ describe("TrackingDefaultsCard", () => {
 
     expect(screen.getByText("Tylko do odczytu")).toBeInTheDocument();
   });
+
+  it("disables early stop and shows full results when no enabled SERP provider supports it", () => {
+    renderCard({ serpDepth: 100, serpStopOnMatch: true, serpStopOnMatchSupported: false });
+    const button = screen.getByRole("button", { name: "Results to collect" });
+    expect(button).toBeDisabled();
+    expect(button).toHaveTextContent("Full search results");
+  });
 });
