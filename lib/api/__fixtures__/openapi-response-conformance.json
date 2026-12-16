@@ -20,6 +20,11 @@
     "status": "none"
   },
   {
+    "kinds": ["no-capture"],
+    "operation": "configureMeasurementPolicy",
+    "status": "none"
+  },
+  {
     "details": ["undeclared-status status 201"],
     "kinds": ["undeclared-status"],
     "operation": "connectProvider",
@@ -164,6 +169,11 @@
   {
     "kinds": ["no-capture"],
     "operation": "getLocalMonitorRunResults",
+    "status": "none"
+  },
+  {
+    "kinds": ["no-capture"],
+    "operation": "getMeasurementPolicy",
     "status": "none"
   },
   {

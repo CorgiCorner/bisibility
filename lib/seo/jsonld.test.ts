@@ -90,6 +90,14 @@ describe("JSON-LD builders", () => {
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       operatingSystem: "Web",
     });
+    expect(app).toMatchObject({
+      name: "bisibility",
+      publisher: { "@id": `${origin}/#organization` },
+    });
+    expect(createWebSiteJsonLd(origin)).toMatchObject({
+      alternateName: new URL(origin).hostname,
+      name: "bisibility",
+    });
     expect(app).not.toHaveProperty("aggregateRating");
     expect(app).not.toHaveProperty("review");
   });

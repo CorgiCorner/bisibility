@@ -10084,5 +10084,99 @@
         }
       }
     }
+  },
+  {
+    "name": "get_measurement_policy",
+    "title": "Read project measurement policy",
+    "description": "Read the project's current measurement policy state, CAS policy_epoch, manual TTL, and cadence grace settings. Call before configure_measurement_policy to obtain expected_policy_epoch.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "pattern": "^prj_[a-z][a-z0-9]{23}$",
+          "description": "Project public identifier (prj_...)."
+        }
+      },
+      "required": ["project_id"],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "configure_measurement_policy",
+    "title": "Configure project measurement policy",
+    "description": "Configure or update the project's measurement policy over REST using optimistic CAS on expected_policy_epoch. Required before launching rank checks when a project is unconfigured or unsupported.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "pattern": "^prj_[a-z][a-z0-9]{23}$",
+          "description": "Project public identifier (prj_...)."
+        },
+        "expected_policy_epoch": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9]\\d*)$",
+          "description": "Optimistic CAS policy epoch string read from get_measurement_policy."
+        },
+        "manual_ttl_ms": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Freshness window for manual checks in milliseconds, or null for unset."
+        },
+        "cadence_grace_ms": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Grace window beyond scheduled cadence in milliseconds, or null for unset."
+        },
+        "confirmed": {
+          "type": "boolean",
+          "const": true,
+          "description": "Explicit confirmation that the project's measurement policy should be saved."
+        }
+      },
+      "required": [
+        "project_id",
+        "expected_policy_epoch",
+        "manual_ttl_ms",
+        "cadence_grace_ms",
+        "confirmed"
+      ],
+      "additionalProperties": false
+    }
   }
 ]

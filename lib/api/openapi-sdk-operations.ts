@@ -67,6 +67,12 @@ export const openApiSdkOperations: Partial<Record<string, SdkOperationExtensions
     python: [],
     ts: [],
   }),
+  getMeasurementPolicy: read("projects.measurementPolicy", "get", { go: [], python: [], ts: [] }),
+  configureMeasurementPolicy: read("projects.measurementPolicy", "configure", {
+    go: [],
+    python: [],
+    ts: [],
+  }),
   getAiSearchPerformance: read("analytics.aiSearch", "get", { go: [], python: [], ts: [] }),
   getSearchPerformanceTotals: read("analytics.searchPerformance", "totals", {
     go: [],

@@ -17,7 +17,7 @@ function input(): WebObservationRunInput {
     executedAt: new Date("2026-10-12T10:00:00Z"),
     requestPolicy: {
       depth: 100,
-      stopOnMatch: true,
+      stopOnMatch: binding.request.stopOnMatch,
       forcedAiOverview: false,
       evidence: {
         version: 1,
@@ -75,7 +75,7 @@ it.each(["check", "scope", "provider", "depth", "stop", "find", "adapter"])(
     if (kind === "scope") observation.configuredScope.location = "Different";
     if (kind === "provider") observation.provider = "different";
     if (kind === "depth") observation.requestPolicy.depth = 20;
-    if (kind === "stop") observation.requestPolicy.stopOnMatch = false;
+    if (kind === "stop") observation.requestPolicy.stopOnMatch = !binding.request.stopOnMatch;
     if (kind === "find") observation.requestPolicy.findTargetsIn = "with_subdomains";
     if (kind === "adapter") observation.requestPolicy.evidence!.adapterVersion = "different";
     await expect(

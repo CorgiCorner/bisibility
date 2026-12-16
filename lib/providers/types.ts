@@ -96,11 +96,8 @@ export type ProviderTestResult = {
 };
 
 export type SerpRankInput = {
-  /** Explicitly quoted SerpApi follow-up; normal checks never spend this extra search. */
   fetchAiOverview?: boolean;
-  /** Optional top-level copy for inspection; native responses are always retained in raw. */
   captureProviderResponse?: boolean;
-  /** Inspect returned SERP rows even when the tracked domain rank is not established. */
   allowIncompleteResults?: boolean;
   attribution?: ProviderRequestAttribution;
   keyword: string;
@@ -112,6 +109,9 @@ export type SerpRankInput = {
   stopOnMatch?: boolean;
   /** False omits `resolve_poisoned_results`. Absent keeps the project default of on. */
   restoreAlteredSerpResults?: boolean;
+  allowTopUpPage?: boolean;
+  deadlineAtMs?: number;
+  signal?: AbortSignal;
   tag?: string;
   credentials?: ProviderCredentials;
 };

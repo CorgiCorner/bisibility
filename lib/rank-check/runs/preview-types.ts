@@ -29,6 +29,7 @@ export type RankCheckRunPreview = {
       | "no_provider"
       | "measurement_policy_unconfigured"
       | "measurement_policy_unsupported"
+      | "measurement_policy_capability_unsupported"
       | null;
     remainingAfterCents: number | null;
     spentCents: number | null;

@@ -14,6 +14,7 @@
         "country": "United States",
         "cron_expression": null,
         "device": "desktop",
+        "effective_serp_stop_on_match": false,
         "frequency": "manual",
         "jitter_minutes": 0,
         "inspection_budget_mode": "fixed",
@@ -23,6 +24,7 @@
         "project_id": "prj_a00000000000000000000000",
         "serp_depth": 100,
         "serp_stop_on_match": true,
+        "serp_stop_on_match_supported": false,
         "source": "explicit",
         "timezone": "UTC",
         "updated_at": "2026-01-03T00:00:00.000Z"
@@ -39,6 +41,7 @@
         "country": "Germany",
         "cron_expression": null,
         "device": "mobile",
+        "effective_serp_stop_on_match": false,
         "frequency": "manual",
         "jitter_minutes": 0,
         "inspection_budget_mode": "fixed",
@@ -48,6 +51,7 @@
         "project_id": "prj_a00000000000000000000000",
         "serp_depth": 100,
         "serp_stop_on_match": false,
+        "serp_stop_on_match_supported": false,
         "source": "explicit",
         "timezone": "UTC",
         "updated_at": "2026-01-03T00:00:00.000Z"
@@ -64,6 +68,7 @@
         "country": "Germany",
         "cron_expression": null,
         "device": "mobile",
+        "effective_serp_stop_on_match": false,
         "frequency": "manual",
         "jitter_minutes": 0,
         "inspection_budget_mode": "fixed",
@@ -73,6 +78,7 @@
         "project_id": "prj_a00000000000000000000000",
         "serp_depth": 100,
         "serp_stop_on_match": true,
+        "serp_stop_on_match_supported": false,
         "source": "explicit",
         "timezone": "UTC",
         "updated_at": "2026-01-03T00:00:00.000Z"

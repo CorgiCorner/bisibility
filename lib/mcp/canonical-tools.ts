@@ -127,6 +127,8 @@ export const MCP_TOOL_NAMES = [
   "get_page_indexing_settings",
   "update_page_indexing_settings",
   "get_search_performance_totals",
+  "get_measurement_policy",
+  "configure_measurement_policy",
   aiSearchPerformanceTool.name,
 ] as const;
 

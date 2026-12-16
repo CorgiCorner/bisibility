@@ -1,5 +1,5 @@
 # GENERATED - do not edit directly.
-# Source hash: a523456889f972926cfeb561a6891b4139b2212ecc9852b891a766ee7ca7ae6b
+# Source hash: d81394403ef31a5769354841b3c7e953e3744f163efb5a8f41ce53ead4642602
 name: CI
 
 on:
@@ -95,7 +95,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     # Include dependency setup, coverage reporting and slower hosted-runner throughput.
-    timeout-minutes: 15
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
