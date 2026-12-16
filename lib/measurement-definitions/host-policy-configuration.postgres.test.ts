@@ -1,6 +1,5 @@
 import { previewSourceHash } from "@/lib/rank-check/runs/preview-source-hash";
 import { describe, expect, it } from "vitest";
-import { DefinitionConflictError } from "./errors";
 import { configureHostDefinitionPolicy } from "./host-policy-configuration";
 import { readHostDefinitionPolicy } from "./host-policy-snapshot";
 import { definitionDatabaseFixture } from "./postgres.test-fixture";
@@ -74,12 +73,19 @@ describe("actual host policy configuration", () => {
         manualTtlMs: 1000,
       });
       const b = await readHostDefinitionPolicy(f.db, context, projectId);
+      // Idempotent replay with an earlier expectedPolicyEpoch when stored bytes already match.
+      const replay = await configureHostDefinitionPolicy(f.db, context, {
+        ...input,
+        expectedPolicyEpoch: a.policyEpoch,
+        manualTtlMs: 1000,
+      });
+      expect(replay).toEqual({ policyEpoch: b.policyEpoch, changed: false });
       await expect(
         configureHostDefinitionPolicy(f.db, context, {
           ...input,
           expectedPolicyEpoch: a.policyEpoch,
         }),
-      ).rejects.toBeInstanceOf(DefinitionConflictError);
+      ).rejects.toMatchObject({ currentPolicyEpoch: b.policyEpoch });
       await configureHostDefinitionPolicy(f.db, context, {
         ...input,
         expectedPolicyEpoch: b.policyEpoch,

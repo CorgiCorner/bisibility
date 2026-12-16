@@ -18,6 +18,7 @@ import {
   redactedMessage,
 } from "./dataforseo-errors";
 import { type DataForSeoResponse, dataForSeoResponseCostCents } from "./dataforseo-payload";
+import { createTimedAbortSignal } from "./execution-budget";
 import { dataForSeoUsageReceipt } from "./usage-receipts";
 
 export const DATA_FOR_SEO_OK_STATUS = 20000;
@@ -149,14 +150,18 @@ function wait(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-async function fetchWithTimeout(url: string, init: RequestInit, timeoutMs = REQUEST_TIMEOUT_MS) {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+async function fetchWithTimeout(
+  url: string,
+  init: RequestInit,
+  timeoutMs = REQUEST_TIMEOUT_MS,
+  parentSignal?: AbortSignal,
+) {
+  const { signal, cleanup } = createTimedAbortSignal(timeoutMs, parentSignal);
 
   try {
-    return await fetch(url, { ...init, signal: controller.signal });
+    return await fetch(url, { ...init, signal });
   } finally {
-    clearTimeout(timeout);
+    cleanup();
   }
 }
 
@@ -177,6 +182,7 @@ export async function requestEnvelope(
   init: RequestInit,
   creds: ProviderCredentials,
   timeoutMs?: number,
+  signal?: AbortSignal,
 ) {
   let lastError: DataForSeoError | null = null;
   let timeoutRetries = 0;
@@ -191,7 +197,7 @@ export async function requestEnvelope(
         captureResponse: creds.captureResponse,
         observer: init.method === "POST" ? creds.usageObserver : undefined,
         requireMeasuredUsage: init.method === "POST",
-        request: () => fetchWithTimeout(url, init, timeoutMs),
+        request: () => fetchWithTimeout(url, init, timeoutMs, signal),
         ...(init.method === "POST"
           ? {
               providerRequest: {
@@ -201,14 +207,16 @@ export async function requestEnvelope(
                 body: init.body,
               },
               dispatch: (request: Parameters<typeof dispatchPricedRequest>[0]) => {
-                const controller = new AbortController();
-                const timer = setTimeout(() => controller.abort(), timeoutMs ?? REQUEST_TIMEOUT_MS);
+                const { signal: timedSignal, cleanup } = createTimedAbortSignal(
+                  timeoutMs ?? REQUEST_TIMEOUT_MS,
+                  signal,
+                );
                 return dispatchPricedRequest(
                   request,
                   fetch,
-                  controller.signal,
+                  timedSignal,
                   dispatchCredentials,
-                ).finally(() => clearTimeout(timer));
+                ).finally(cleanup);
               },
             }
           : {}),
@@ -235,7 +243,9 @@ export async function requestEnvelope(
       // Timeouts (AbortError) are retried at most once so the fallback chain keeps headroom.
       const timedOut = error instanceof Error && error.name === "AbortError";
       lastError = providerError(error, creds);
-      const canRetry = timedOut ? timeoutRetries++ < MAX_TIMEOUT_RETRIES : lastError.retryable;
+      const canRetry =
+        !signal?.aborted &&
+        (timedOut ? timeoutRetries++ < MAX_TIMEOUT_RETRIES : lastError.retryable);
       if (!canRetry || attempt === MAX_ATTEMPTS - 1) {
         throw lastError;
       }

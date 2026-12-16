@@ -5,7 +5,7 @@ import { handleApiRequest, handleMcpPreauthenticatedApiRequest } from "@/lib/api
 import { awaitWithSignal } from "@/lib/async/abort";
 import { requestFailureContext } from "@/lib/observability/request-failure";
 
-type RestMethod = "DELETE" | "GET" | "PATCH" | "POST";
+type RestMethod = "DELETE" | "GET" | "PATCH" | "POST" | "PUT";
 
 export type RestCall = {
   body?: unknown;

@@ -777,7 +777,23 @@ describe("project write API routes", () => {
       device: "mobile",
       location_key: "DE",
       serp_depth: 100,
+      serp_stop_on_match: true,
+      serp_stop_on_match_supported: false,
+      effective_serp_stop_on_match: false,
       source: "explicit",
+    });
+
+    mocks.prisma.providerConnection.findMany.mockResolvedValueOnce([
+      providerConnectionRow({ provider: "serpapi" }),
+    ]);
+    const serpApiResponse = await getProjectDefaults(
+      context("GET", "/projects/prj_a00000000000000000000000/defaults"),
+      "prj_a00000000000000000000000",
+    );
+    await expect(serpApiResponse.json()).resolves.toMatchObject({
+      serp_stop_on_match: true,
+      serp_stop_on_match_supported: true,
+      effective_serp_stop_on_match: true,
     });
   });
 

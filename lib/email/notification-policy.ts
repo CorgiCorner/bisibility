@@ -9,6 +9,12 @@ export const ACCOUNT_ACCESS_EMAIL_PURPOSES = [
 ] as const;
 /** Owner alerts stay on when product notification email is switched off. */
 const OPERATIONAL_EMAIL_PURPOSES = ["ai-limit-alert"] as const;
+/** Product and lifecycle notification purposes controlled by EMAIL_NOTIFICATIONS_DISABLED. */
+export const LIFECYCLE_EMAIL_PURPOSES = [
+  "welcome",
+  "founder-followup",
+  "founder-pmf-checkin",
+] as const;
 /** Extensions define their own notification purposes; account-access and operational purposes bypass the switch. */
 export type EmailPurpose = string;
 

@@ -37,6 +37,7 @@ export type ApiErrorCode =
   | "platform_property"
   | "subscription_required"
   | "saved_view_conflict"
+  | "service_unavailable"
   | "unauthorized"
   | "unsupported_api_version"
   | "unsupported_target"
@@ -118,6 +119,7 @@ const errorTitles = {
   platform_property: "Website property required",
   subscription_required: "Paid access required",
   saved_view_conflict: "Conflict",
+  service_unavailable: "Service unavailable",
   unauthorized: "Unauthorized",
   unsupported_api_version: "Unsupported API version",
   unsupported_target: "Unsupported target",

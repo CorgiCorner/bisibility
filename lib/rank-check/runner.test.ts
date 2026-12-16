@@ -611,4 +611,53 @@ describe("persistRankCheck", () => {
     expect(mocks.assertOperationAccess).not.toHaveBeenCalled();
     expect(fetchRank).toHaveBeenCalledOnce();
   });
+
+  it("disables comparisonAllowed and clears previousPosition when observation completeness is unknown", async () => {
+    const fetchRank = vi.fn().mockResolvedValue({
+      checkedAt: new Date("2026-01-01T06:00:00.000Z"),
+      costCents: 0,
+      position: null,
+      rankingUrl: null,
+      observation: {
+        completeness: "unknown",
+        configuredScope: { device: "desktop", language: "en", location: "United States" },
+        effectiveScope: null,
+        engine: "google",
+        executedAt: new Date("2026-01-01T06:00:00.000Z"),
+        items: [],
+        provider: "serpapi",
+        requestPolicy: {
+          depth: 20,
+          forcedAiOverview: false,
+          stopOnMatch: false,
+          evidence: {
+            version: 1,
+            adapterVersion: "serpapi-v1",
+            observedAt: null,
+            requestedAt: null,
+            completeThrough: { organic_result: 19, local_pack: null, ai_overview: null },
+          },
+        },
+        surface: "web_serp",
+      },
+    });
+    const result = await runCheck({
+      comparisonAllowed: true,
+      connection: { credentials: { apiKey: "serp-key" }, provider: "serpapi" },
+      depth: 20,
+      keyword: {
+        device: "desktop",
+        domain: "example.com",
+        id: "keyword_1",
+        location: US_LOCATION,
+        text: "rank tracker",
+      },
+      previousPosition: 5,
+      provider: provider(fetchRank),
+      schedule: { frequency: "manual", jitterMinutes: 0 },
+    });
+    expect(fetchRank).toHaveBeenCalledWith(expect.objectContaining({ allowTopUpPage: true }));
+    expect(result.comparisonAllowed).toBe(false);
+    expect(result.rankCheck.previousPosition).toBeNull();
+  });
 });

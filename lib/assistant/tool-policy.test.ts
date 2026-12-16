@@ -11,9 +11,9 @@ import {
 } from "./tool-policy";
 
 test("each served tool has exactly one policy and exclusions are explicit", () => {
-  expect(canonicalTools).toHaveLength(154);
-  expect(ASSISTANT_TOOL_POLICY).toHaveLength(155);
-  expect(new Set(ASSISTANT_TOOL_POLICY.map((entry) => entry.tool.name)).size).toBe(155);
+  expect(canonicalTools).toHaveLength(156);
+  expect(ASSISTANT_TOOL_POLICY).toHaveLength(157);
+  expect(new Set(ASSISTANT_TOOL_POLICY.map((entry) => entry.tool.name)).size).toBe(157);
   for (const entry of ASSISTANT_TOOL_POLICY) {
     expect(["read", "paid", "mutation", "destructive", "excluded"]).toContain(entry.category);
     if (entry.category === "excluded") expect(EXCLUDED_ASSISTANT_TOOLS).toContain(entry.tool.name);
@@ -69,6 +69,8 @@ test.each([
   ["list_schedules", "read"],
   ["get_schedule", "read"],
   ["preview_schedule_change", "read"],
+  ["get_measurement_policy", "read"],
+  ["configure_measurement_policy", "mutation"],
   ["create_schedule", "mutation"],
   ["update_schedule", "destructive"],
   ["set_keyword_schedule", "mutation"],

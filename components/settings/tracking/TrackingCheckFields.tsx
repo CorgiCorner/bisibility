@@ -37,6 +37,7 @@ export function TrackingCheckFields({
   const collectionHelpId = useId();
   const device = form.watch("device");
   const depth = form.watch("serpDepth") ?? defaults.serpDepth;
+  const serpStopOnMatchSupported = defaults.serpStopOnMatchSupported ?? true;
   const [location, setLocation] = useState<LocationFieldValue>(() =>
     defaults.city && defaults.locationKey
       ? {
@@ -177,7 +178,7 @@ export function TrackingCheckFields({
                 size="input"
                 ariaDescribedBy={collectionHelpId}
                 ariaLabel={t("resultsCollection")}
-                disabled={!canEdit || depth === VISIBILITY_HORIZON}
+                disabled={!canEdit || depth === VISIBILITY_HORIZON || !serpStopOnMatchSupported}
                 onChange={(value) => {
                   field.onChange(value === "position");
                   markDirty();
@@ -188,12 +189,16 @@ export function TrackingCheckFields({
                 ]}
                 triggerClassName={`${triggerClass} mt-1.5`}
                 triggerWrapperClassName="w-full"
-                value={depth !== VISIBILITY_HORIZON && field.value ? "position" : "full"}
+                value={
+                  depth !== VISIBILITY_HORIZON && serpStopOnMatchSupported && field.value
+                    ? "position"
+                    : "full"
+                }
               />
               <p className="m-0 mt-1.5 text-[11.5px] leading-5 text-fg-muted" id={collectionHelpId}>
                 {depth === VISIBILITY_HORIZON
                   ? t("fullTop20Description")
-                  : field.value
+                  : serpStopOnMatchSupported && field.value
                     ? t("positionOnlyDescription", { domain: domain ?? t("projectDomain") })
                     : t("fullResultsDescription", { depth })}
               </p>

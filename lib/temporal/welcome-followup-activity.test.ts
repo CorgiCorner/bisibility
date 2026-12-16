@@ -1,6 +1,10 @@
+import { EmailSendError, EmailSuppressedError } from "@/lib/email/types";
 import { NotificationType } from "@/lib/generated/prisma/client";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { sendWelcomeFollowupActivity } from "./welcome-email-activity";
+import {
+  sendWelcomeFollowupActivity,
+  sendWelcomePmfCheckinActivity,
+} from "./welcome-email-activity";
 
 const mocks = vi.hoisted(() => ({
   createNotification: vi.fn(),
@@ -9,6 +13,7 @@ const mocks = vi.hoisted(() => ({
   findUnique: vi.fn(),
   founderIdentity: vi.fn(),
   sendFollowup: vi.fn(),
+  sendPmfCheckin: vi.fn(),
   resolveCanonicalOrigin: vi.fn(),
 }));
 
@@ -25,6 +30,7 @@ vi.mock("@/lib/email/welcome-delivery", () => ({
   prepareWelcomeEmail: vi.fn(),
   sendPreparedWelcomeEmail: vi.fn(),
   sendWelcomeFollowupEmail: mocks.sendFollowup,
+  sendWelcomePmfCheckinEmail: mocks.sendPmfCheckin,
 }));
 vi.mock("@/lib/email/marketing-unsubscribe", () => ({
   createMarketingUnsubscribeToken: mocks.createToken,
@@ -249,4 +255,131 @@ it("quietly skips founder follow-up before delivery claims", async () => {
   } finally {
     vi.unstubAllEnvs();
   }
+});
+
+describe("welcome PMF check-in activity", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mocks.findUnique.mockResolvedValue(baseOwner);
+    mocks.sendPmfCheckin.mockResolvedValue(undefined);
+    mocks.createNotification.mockResolvedValue({ id: "ntf_3" });
+    mocks.deleteNotification.mockResolvedValue(undefined);
+    mocks.createToken.mockReturnValue("token-value");
+    mocks.founderIdentity.mockReturnValue({
+      founderName: "Ada Lovelace",
+      from: "hello@example.com",
+      replyTo: "hello@example.com",
+    });
+    mocks.resolveCanonicalOrigin.mockReturnValue("https://staging.example.com");
+  });
+
+  it.each([
+    ["missing", null],
+    ["deactivated", { ...baseOwner, deactivatedAt: new Date() }],
+    ["unsubscribed", { ...baseOwner, marketingEmailUnsubscribedAt: new Date() }],
+    ["invited_member", invitedMember],
+  ])("skips a %s user before claiming", async (status, row) => {
+    mocks.findUnique.mockResolvedValue(row);
+
+    await expect(sendWelcomePmfCheckinActivity({ userId: "user_1" })).resolves.toEqual({ status });
+    expect(mocks.createNotification).not.toHaveBeenCalled();
+    expect(mocks.sendPmfCheckin).not.toHaveBeenCalled();
+  });
+
+  it("claims with founder_pmf_checkin_email key and sends with OAuth provenance and unsubscribe URL", async () => {
+    await expect(sendWelcomePmfCheckinActivity({ userId: "user_1" })).resolves.toEqual({
+      status: "sent",
+    });
+
+    expect(mocks.createNotification).toHaveBeenCalledWith(
+      "user_1",
+      null,
+      NotificationType.system,
+      "Feedback check-in from Ada Lovelace",
+      "How would you feel if you could no longer use bisibility?",
+      undefined,
+      "founder_pmf_checkin_email",
+    );
+    expect(mocks.createNotification.mock.invocationCallOrder[0]).toBeLessThan(
+      mocks.sendPmfCheckin.mock.invocationCallOrder[0] ?? Infinity,
+    );
+    expect(mocks.sendPmfCheckin).toHaveBeenCalledWith(
+      expect.objectContaining({
+        email: "ada@example.com",
+        name: "Ada",
+        profileNameTrusted: true,
+        unsubscribeUrl: "https://staging.example.com/email/unsubscribe?token=token-value",
+      }),
+    );
+  });
+
+  it("uses the team fallback title when no founder name is configured", async () => {
+    mocks.founderIdentity.mockReturnValue({
+      founderName: null,
+      from: "hello@example.com",
+      replyTo: "hello@example.com",
+    });
+
+    await sendWelcomePmfCheckinActivity({ userId: "user_1" });
+
+    expect(mocks.createNotification).toHaveBeenCalledWith(
+      "user_1",
+      null,
+      NotificationType.system,
+      "Feedback check-in from the bisibility team",
+      "How would you feel if you could no longer use bisibility?",
+      undefined,
+      "founder_pmf_checkin_email",
+    );
+  });
+
+  it("skips the mailer when already claimed", async () => {
+    mocks.createNotification.mockResolvedValue(null);
+
+    await expect(sendWelcomePmfCheckinActivity({ userId: "user_1" })).resolves.toEqual({
+      status: "already_sent",
+    });
+    expect(mocks.sendPmfCheckin).not.toHaveBeenCalled();
+  });
+
+  it("returns suppressed and retains claim on EmailSuppressedError", async () => {
+    mocks.sendPmfCheckin.mockRejectedValue(new EmailSuppressedError());
+
+    await expect(sendWelcomePmfCheckinActivity({ userId: "user_1" })).resolves.toEqual({
+      status: "suppressed",
+    });
+    expect(mocks.deleteNotification).not.toHaveBeenCalled();
+  });
+
+  it("returns unknown and retains claim on ambiguous EmailSendError", async () => {
+    mocks.sendPmfCheckin.mockRejectedValue(
+      new EmailSendError("timeout", 504, null, { ambiguous: true }),
+    );
+
+    await expect(sendWelcomePmfCheckinActivity({ userId: "user_1" })).resolves.toEqual({
+      status: "unknown",
+    });
+    expect(mocks.deleteNotification).not.toHaveBeenCalled();
+  });
+
+  it("deletes claim and rethrows on definite send error", async () => {
+    const sendError = new Error("provider rejected");
+    mocks.sendPmfCheckin.mockRejectedValue(sendError);
+
+    await expect(sendWelcomePmfCheckinActivity({ userId: "user_1" })).rejects.toBe(sendError);
+    expect(mocks.deleteNotification).toHaveBeenCalledWith({ where: { id: "ntf_3" } });
+  });
+
+  it("quietly skips PMF check-in before delivery claims when notifications are disabled", async () => {
+    vi.stubEnv("EMAIL_NOTIFICATIONS_DISABLED", "1");
+    try {
+      vi.clearAllMocks();
+      expect(await sendWelcomePmfCheckinActivity({ userId: "user" })).toEqual({
+        status: "notifications_disabled",
+      });
+      for (const mock of Object.values(mocks)) expect(mock).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
 });

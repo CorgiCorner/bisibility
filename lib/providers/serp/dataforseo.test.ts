@@ -913,14 +913,18 @@ describe("dataForSeoProvider", () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
-  it("uses a 30s abort timeout for SERP rank checks and 10s for the connection test", async () => {
+  it("uses depth-scaled abort timeouts for SERP rank checks and 10s for the connection test", async () => {
     const setTimeoutSpy = vi.spyOn(globalThis, "setTimeout");
 
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonResponse(serpEnvelope([]))));
-    await dataForSeoProvider.fetchRank(rankInput());
-    const serpDelays = setTimeoutSpy.mock.calls.map((call) => call[1]);
-    expect(serpDelays).toContain(30_000);
-    expect(serpDelays).not.toContain(10_000);
+    await dataForSeoProvider.fetchRank(rankInput({ depth: 20 }));
+    expect(setTimeoutSpy.mock.calls.map((call) => call[1])).toContain(30_000);
+    expect(setTimeoutSpy.mock.calls.map((call) => call[1])).not.toContain(10_000);
+
+    setTimeoutSpy.mockClear();
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonResponse(serpEnvelope([]))));
+    await dataForSeoProvider.fetchRank(rankInput({ depth: 100 }));
+    expect(setTimeoutSpy.mock.calls.map((call) => call[1])).toContain(150_000);
 
     setTimeoutSpy.mockClear();
     vi.stubGlobal(
@@ -1798,4 +1802,137 @@ it("retains an incomplete SERP after a free conversion without inventing missing
   for (const [url] of fetch.mock.calls.slice(1)) {
     expect(String(url)).toContain("/appendix/goto_url_converter");
   }
+});
+
+describe("depth-scaled live timeout budget", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it("allows depth-100 DataForSEO live requests taking 90s to succeed without aborting at 30s", async () => {
+    vi.useFakeTimers();
+    const payload = serpEnvelope([
+      { domain: "example.com", rank_group: 4, type: "organic", url: "https://example.com/page" },
+    ]);
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        (_url: string, init?: RequestInit) =>
+          new Promise<Response>((resolve, reject) => {
+            const timer = setTimeout(() => resolve(jsonResponse(payload)), 90_000);
+            init?.signal?.addEventListener(
+              "abort",
+              () => {
+                clearTimeout(timer);
+                reject(new DOMException("The operation was aborted.", "AbortError"));
+              },
+              { once: true },
+            );
+          }),
+      ),
+    );
+
+    const promise = dataForSeoProvider.fetchRank(rankInput({ depth: 100 }));
+    await vi.advanceTimersByTimeAsync(90_000);
+    const result = await promise;
+    expect(result.position).toBe(4);
+    expect(result.rankingUrl).toBe("https://example.com/page");
+  });
+
+  it("respects unified deadlineAtMs budget by aborting slow live requests when budget expires", async () => {
+    vi.useFakeTimers();
+    const aborted = vi.fn();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        (_url: string, init?: RequestInit) =>
+          new Promise<Response>((_resolve, reject) => {
+            init?.signal?.addEventListener(
+              "abort",
+              () => {
+                aborted();
+                reject(new DOMException("The operation was aborted.", "AbortError"));
+              },
+              { once: true },
+            );
+          }),
+      ),
+    );
+
+    const promise = dataForSeoProvider.fetchRank({
+      ...rankInput({ depth: 100 }),
+      deadlineAtMs: Date.now() + 45_000,
+    });
+    const assertion = expect(promise).rejects.toMatchObject({
+      phase: "request",
+      name: "ProviderUsagePersistenceError",
+    });
+    await vi.advanceTimersByTimeAsync(45_000);
+    await assertion;
+    expect(aborted).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("truthful partial coverage on unresolved non-matching redirects (ADR-031)", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("completes with completeness=unknown and completeThrough=rank-1 when an unresolved /goto sits past verified prefix", async () => {
+    const items = [
+      ...Array.from({ length: 19 }, (_, index) => ({
+        domain: `competitor-${index + 1}.example.org`,
+        rank_group: index + 1,
+        title: `Competitor ${index + 1}`,
+        type: "organic",
+        url: `https://competitor-${index + 1}.example.org/`,
+      })),
+      {
+        domain: "google.com",
+        rank_group: 20,
+        title: "Redirected tail result",
+        type: "organic",
+        url: "https://www.google.com/goto?url=opaque-tail",
+      },
+    ];
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValueOnce(jsonResponse(serpEnvelope(items)))
+        .mockRejectedValue(new Error("Redirect conversion failed.")),
+    );
+
+    const result = await dataForSeoProvider.fetchRank(rankInput({ depth: 20, stopOnMatch: false }));
+    expect(result.position).toBeNull();
+    expect(result.rankingUrl).toBeNull();
+    expect(result.observation).toMatchObject({
+      completeness: "unknown",
+      requestPolicy: { evidence: { completeThrough: { organic_result: 19 } } },
+    });
+  });
+
+  it("still throws UnresolvedRedirectError when rank 1 itself is unresolved", async () => {
+    const items = [
+      {
+        domain: "google.com",
+        rank_group: 1,
+        title: "Redirected head",
+        type: "organic",
+        url: "https://www.google.com/goto?url=opaque-head",
+      },
+    ];
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValueOnce(jsonResponse(serpEnvelope(items)))
+        .mockRejectedValue(new Error("Redirect conversion failed.")),
+    );
+
+    await expect(
+      dataForSeoProvider.fetchRank(rankInput({ depth: 20, stopOnMatch: false })),
+    ).rejects.toBeInstanceOf(UnresolvedRedirectError);
+  });
 });

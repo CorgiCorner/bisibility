@@ -165,7 +165,23 @@ function mappedError(
       error.code === "measurement_policy_unconfigured" ||
       error.code === "measurement_policy_unsupported"
     )
-      return problem("conflict", error.message, 409, { code: error.code, surface: "app" });
+      return problem("conflict", error.message, 409, {
+        code: error.code,
+        surface: "app",
+        resolve: {
+          rest: {
+            method: "PUT",
+            path: error.projectPublicId
+              ? `/api/v1/projects/${error.projectPublicId}/measurement-policy`
+              : "/api/v1/projects/{project_id}/measurement-policy",
+          },
+          mcp_tool: "configure_measurement_policy",
+          docs_url: "https://bisibility.com/docs/api",
+        },
+      });
+    if (error.code === "measurement_policy_capability_unsupported") {
+      return problem("conflict", error.message, 422, { code: error.code, surface: "app" });
+    }
     if (error.code === "cost_limit_exceeded") {
       // App routes never set max_cost_cents, so this code cannot arrive here; mapped defensively
       // so a future caller still gets the API's shape instead of a 500.

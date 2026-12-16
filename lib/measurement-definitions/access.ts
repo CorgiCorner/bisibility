@@ -15,21 +15,27 @@ export async function definitionProjectScope(
   action: "read" | "update",
   resource: ResourceType = "keyword",
 ) {
-  if (!context.actor) throw new AuthorizationError("unauthenticated");
+  if (!context.actor && context.credential?.kind !== "project_key")
+    throw new AuthorizationError("unauthenticated");
   if (!isPublicIdOfType(projectPublicId, "prj")) throw new DefinitionUnavailableError();
   const project = await tx.project.findUnique({
     where: { publicId: projectPublicId },
     select: { id: true, publicId: true, writeMode: true, isSample: true },
   });
   if (!project) throw new DefinitionUnavailableError();
-  await assertDefinitionActor(tx, context.actor.id, project.id, action, resource);
+  if (context.credential?.kind === "project_key") {
+    if (context.credential.projectId !== project.id) throw new AuthorizationError("forbidden");
+  } else {
+    if (!context.actor) throw new AuthorizationError("unauthenticated");
+    await assertDefinitionActor(tx, context.actor.id, project.id, action, resource);
+  }
   if (action === "update") {
     await tx.$queryRaw`SELECT id FROM projects WHERE id=${project.id} FOR UPDATE`;
     const writable = await tx.project.findUnique({
       where: { id: project.id },
       select: { writeMode: true, isSample: true },
     });
-    if (!writable || writable.writeMode !== "active" || writable.isSample)
+    if (writable?.writeMode !== "active" || writable.isSample)
       throw new ProjectReadOnlyError(project.id);
   }
   return project;
