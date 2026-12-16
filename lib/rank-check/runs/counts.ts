@@ -15,6 +15,7 @@ function sumStatus(groups: RunItemGroup[], statuses: string[]) {
 
 export function runCountsFromItemGroups(groups: RunItemGroup[], requested: number): RunCounts {
   return {
+    blocked: sumStatus(groups, ["blocked"]),
     cancelled: sumStatus(groups, ["cancelled"]),
     completed: sumStatus(groups, ["completed"]),
     deferred: sumStatus(groups, ["deferred"]),

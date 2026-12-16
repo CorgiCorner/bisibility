@@ -148,22 +148,44 @@ describe("SerpApi organic rank numbering across pages", () => {
 
 describe("SerpApi organic depth coverage within the admitted page budget", () => {
   it.each([false, true])(
-    "rejects a 19-row miss at depth 20 (stopOnMatch: %s)",
+    "tops up a 19-row shortfall at depth 20 for BYOK and records partial coverage when hosted/disallowed (stopOnMatch: %s)",
     async (stopOnMatch) => {
-      const fetchMock = vi
+      const byokFetch = vi
         .fn()
         .mockResolvedValueOnce(jsonResponse(page(9, "a")))
         .mockResolvedValueOnce(jsonResponse(page(10, "b")))
         .mockResolvedValueOnce(
           jsonResponse(page(10, "c", { 1: { link: "https://example.com/target" } })),
         );
-      vi.stubGlobal("fetch", fetchMock);
+      vi.stubGlobal("fetch", byokFetch);
 
-      await expect(serpApiProvider.fetchRank({ ...input(), stopOnMatch })).rejects.toMatchObject({
-        message: expect.stringContaining("organic_depth_not_covered"),
-        retryable: false,
+      const byokResult = await serpApiProvider.fetchRank({ ...input(), stopOnMatch });
+      expect(byokResult).toMatchObject({
+        position: 20,
+        rankingUrl: "https://example.com/target",
       });
-      expect(fetchMock).toHaveBeenCalledTimes(2);
+      expect(byokFetch).toHaveBeenCalledTimes(3);
+
+      const hostedFetch = vi
+        .fn()
+        .mockResolvedValueOnce(jsonResponse(page(9, "a")))
+        .mockResolvedValueOnce(jsonResponse(page(10, "b")));
+      vi.stubGlobal("fetch", hostedFetch);
+
+      const hostedResult = await serpApiProvider.fetchRank({
+        ...input(),
+        stopOnMatch,
+        allowTopUpPage: false,
+      });
+      expect(hostedResult).toMatchObject({
+        position: null,
+        rankingUrl: null,
+        observation: {
+          completeness: "unknown",
+          requestPolicy: { evidence: { completeThrough: { organic_result: 19 } } },
+        },
+      });
+      expect(hostedFetch).toHaveBeenCalledTimes(2);
     },
   );
 
@@ -218,7 +240,14 @@ describe("SerpApi organic depth coverage within the admitted page budget", () =>
       );
     vi.stubGlobal("fetch", fetchMock);
 
-    await expect(serpApiProvider.fetchRank(input())).rejects.toThrow("organic_depth_not_covered");
+    const result = await serpApiProvider.fetchRank({ ...input(), allowTopUpPage: false });
+    expect(result).toMatchObject({
+      position: null,
+      observation: {
+        completeness: "unknown",
+        requestPolicy: { evidence: { completeThrough: { organic_result: 19 } } },
+      },
+    });
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
@@ -257,7 +286,15 @@ describe("SerpApi organic depth coverage within the admitted page budget", () =>
       .mockResolvedValueOnce(jsonResponse({ search_metadata: { status: "Success" } }));
     vi.stubGlobal("fetch", fetchMock);
 
-    await expect(serpApiProvider.fetchRank(input())).rejects.toThrow("organic_depth_not_covered");
+    const result = await serpApiProvider.fetchRank(input());
+    expect(result).toMatchObject({
+      position: null,
+      raw: { snapshotContinuation: { ended: false } },
+      observation: {
+        completeness: "unknown",
+        requestPolicy: { evidence: { completeThrough: { organic_result: 9 } } },
+      },
+    });
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
@@ -294,7 +331,7 @@ describe("SerpApi page progression", () => {
   );
 
   it.each([false, true])(
-    "rejects overlapping pages before accepting a later target (stopOnMatch %s)",
+    "deduplicates single shifted cross-page URL overlaps and rejects stuck >=80%% overlaps (stopOnMatch %s)",
     async (stopOnMatch) => {
       const fetchMock = vi
         .fn()
@@ -308,10 +345,26 @@ describe("SerpApi page progression", () => {
           ),
         );
       vi.stubGlobal("fetch", fetchMock);
+      const result = await serpApiProvider.fetchRank({ ...input(), stopOnMatch });
+      expect(result).toMatchObject({
+        position: 13,
+        rankingUrl: "https://example.com/target",
+      });
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+
+      const stuckFetch = vi
+        .fn()
+        .mockResolvedValueOnce(jsonResponse(page(10, "a")))
+        .mockResolvedValueOnce(
+          jsonResponse({
+            ...page(10, "a", { 10: { link: "https://example.com/target" } }),
+            search_metadata: { id: "page-2", status: "Success" },
+          }),
+        );
+      vi.stubGlobal("fetch", stuckFetch);
       await expect(serpApiProvider.fetchRank({ ...input(), stopOnMatch })).rejects.toThrow(
         "organic_depth_not_covered",
       );
-      expect(fetchMock).toHaveBeenCalledTimes(2);
     },
   );
 

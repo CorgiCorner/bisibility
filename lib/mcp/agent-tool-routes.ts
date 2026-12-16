@@ -6,7 +6,7 @@ type ToolArgs = Record<string, unknown>;
 type AgentRestCall = {
   body?: unknown;
   idempotencyKey?: string;
-  method: "DELETE" | "GET" | "PATCH" | "POST";
+  method: "DELETE" | "GET" | "PATCH" | "POST" | "PUT";
   path: string;
   projectId?: string;
 };

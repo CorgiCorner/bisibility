@@ -8,6 +8,7 @@ import type {
   SerpProvider,
   SerpRankInput,
 } from "@/lib/providers/types";
+import { resolveProviderSerpStopOnMatch } from "@/lib/serp/constants";
 import { createDataForSeoBacklinksMethods } from "./dataforseo-backlinks";
 import {
   DATA_FOR_SEO_OK_STATUS,
@@ -33,6 +34,7 @@ import {
 import { createDataForSeoLabsClient } from "./dataforseo-labs-client";
 import {
   DATA_FOR_SEO_NO_SEARCH_RESULTS_STATUS,
+  dataForSeoOrganicCandidates,
   dataForSeoOrganicDecision,
   dataForSeoRankedKeywordsPage,
   dataForSeoRawPayload,
@@ -41,20 +43,21 @@ import {
 import { dataForSeoRankRequest, dataForSeoRankTask } from "./dataforseo-rank-request";
 import { dataForSeoRedirectTransport } from "./dataforseo-redirect-transport";
 import { createDataForSeoResearchMethods } from "./dataforseo-research";
+import {
+  createTimedAbortSignal,
+  dataForSeoLiveTimeoutMs,
+  remainingBudgetMs,
+} from "./execution-budget";
 import { dataForSeoObservationRun } from "./observation-extract-dataforseo";
-import { requireDeterminateOrganicResult } from "./payload-contract-error";
+import { resolveDataForSeoCoverageDecision } from "./organic-coverage";
 import { isRedirectRow, resolveRedirectRows, unresolvedRows } from "./redirect-resolution";
-import { UnresolvedRedirectError } from "./unresolved-redirect-error";
 import { dataForSeoSentScope } from "./web-local-proof";
 
 const USER_DATA_URL = "https://api.dataforseo.com/v3/appendix/user_data";
 const RANKED_KEYWORDS_URL =
   "https://api.dataforseo.com/v3/dataforseo_labs/google/ranked_keywords/live";
 const LABS_STATUS_URL = "https://api.dataforseo.com/v3/dataforseo_labs/status";
-// The synchronous SERP endpoint is slower than other calls; give it more headroom.
-const SERP_REQUEST_TIMEOUT_MS = 30_000;
-// Full rank checks run inside Temporal (15m timeout); fresh Google /goto URLs can take
-// ~35-55s server-side on DataForSEO's converter. Previews (allowIncompleteResults) stay fast.
+// Full rank checks run inside Temporal; fresh Google /goto URLs can take ~35-55s server-side.
 const LIVE_REDIRECT_TIMEOUT_MS = 120_000;
 const LIVE_REDIRECT_BATCH_TIMEOUT_MS = 65_000;
 const PREVIEW_REDIRECT_TIMEOUT_MS = 20_000;
@@ -109,9 +112,17 @@ const domainMethods = createDataForSeoDomainMethods({
 async function fetchDataForSeoRank(input: SerpRankInput) {
   const credentials = input.credentials ?? {};
   const payload = dataForSeoRankTask(input);
-  const stopOnMatch = false;
+  const stopOnMatch = resolveProviderSerpStopOnMatch(
+    "dataforseo",
+    input.stopOnMatch,
+    payload.depth,
+  );
   const native = dataForSeoRankRequest(input);
   const sentScope = dataForSeoSentScope(payload, input.location);
+  const requestTimeoutMs = remainingBudgetMs(
+    input.deadlineAtMs,
+    dataForSeoLiveTimeoutMs(payload.depth),
+  );
   const data = await requestEnvelope(
     native.url,
     {
@@ -119,7 +130,8 @@ async function fetchDataForSeoRank(input: SerpRankInput) {
       headers: { ...native.headers, Authorization: requireDataForSeoLogin(credentials) },
     },
     credentials,
-    SERP_REQUEST_TIMEOUT_MS,
+    requestTimeoutMs,
+    input.signal,
   );
   const task = data.tasks?.[0];
 
@@ -164,41 +176,45 @@ async function fetchDataForSeoRank(input: SerpRankInput) {
       ? task.result.flatMap((result) => result.items ?? [])
       : [null];
   const sourceDecision = dataForSeoOrganicDecision(items, input.domain, payload.depth);
-  const redirectTimeoutMs = input.allowIncompleteResults
-    ? PREVIEW_REDIRECT_TIMEOUT_MS
-    : LIVE_REDIRECT_TIMEOUT_MS;
-  const redirectBatchTimeoutMs = input.allowIncompleteResults
-    ? PREVIEW_REDIRECT_BATCH_TIMEOUT_MS
-    : LIVE_REDIRECT_BATCH_TIMEOUT_MS;
-  // Resolve Google /goto redirect links in bounded parallel batches so large SERPs do not time out.
-  const resolution = items.some(isRedirectRow)
-    ? await resolveRedirectRows(
+  const redirectTimeoutMs = remainingBudgetMs(
+    input.deadlineAtMs,
+    input.allowIncompleteResults ? PREVIEW_REDIRECT_TIMEOUT_MS : LIVE_REDIRECT_TIMEOUT_MS,
+  );
+  const redirectBatchTimeoutMs = Math.min(
+    redirectTimeoutMs,
+    input.allowIncompleteResults
+      ? PREVIEW_REDIRECT_BATCH_TIMEOUT_MS
+      : LIVE_REDIRECT_BATCH_TIMEOUT_MS,
+  );
+  let resolution: Awaited<ReturnType<typeof resolveRedirectRows>>;
+  if (items.some(isRedirectRow)) {
+    const redirectAbort = createTimedAbortSignal(redirectTimeoutMs, input.signal);
+    try {
+      resolution = await resolveRedirectRows(
         items,
-        dataForSeoRedirectTransport(
-          credentials,
-          redirectBatchTimeoutMs,
-          AbortSignal.timeout(redirectTimeoutMs),
-        ),
+        dataForSeoRedirectTransport(credentials, redirectBatchTimeoutMs, redirectAbort.signal),
         {},
         { batchSize: LIVE_REDIRECT_BATCH_SIZE, concurrency: LIVE_REDIRECT_CONCURRENCY },
-      )
-    : unresolvedRows(items);
+      );
+    } finally {
+      redirectAbort.cleanup();
+    }
+  } else {
+    resolution = unresolvedRows(items);
+  }
   const candidateDecision =
     resolution.candidates === items
       ? sourceDecision
       : dataForSeoOrganicDecision(resolution.candidates, input.domain, payload.depth);
-  if (
-    !input.allowIncompleteResults &&
-    candidateDecision.outcome === "indeterminate" &&
-    resolution.resolutions.some((row) => row.status === "unresolved")
-  ) {
-    throw new UnresolvedRedirectError(dataForSeoResponseCostCents(data));
-  }
-  const decision = input.allowIncompleteResults
-    ? candidateDecision
-    : requireDeterminateOrganicResult("DataForSEO", candidateDecision);
+  const { decision, partialCoverage } = resolveDataForSeoCoverageDecision({
+    allowIncompleteResults: input.allowIncompleteResults,
+    candidateDecision,
+    candidates: dataForSeoOrganicCandidates(resolution.candidates),
+    costCents: dataForSeoResponseCostCents(data),
+    depth: payload.depth,
+    hasUnresolvedRedirects: resolution.resolutions.some((row) => row.status === "unresolved"),
+  });
   const checkedAt = new Date();
-
   return {
     billingUnits: 1,
     ...(input.captureProviderResponse ? { providerResponse: redactProviderResponse(data) } : {}),
@@ -215,10 +231,11 @@ async function fetchDataForSeoRank(input: SerpRankInput) {
     observation: dataForSeoObservationRun({
       providerResults: task.result,
       sentScope,
+      ...(partialCoverage ? { completeThrough: partialCoverage.completeThrough } : {}),
       completeness:
         stopOnMatch && decision.outcome === "match"
           ? "truncated_by_stop_on_match"
-          : stopOnMatch || partial || decision.outcome === "indeterminate"
+          : stopOnMatch || partial || partialCoverage || decision.outcome === "indeterminate"
             ? "unknown"
             : "complete",
       configuredScope: {

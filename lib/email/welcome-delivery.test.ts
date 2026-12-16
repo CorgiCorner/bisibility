@@ -5,6 +5,7 @@ const mocks = vi.hoisted(() => ({
   resolveFounderEmailIdentity: vi.fn(),
   welcomeEmail: vi.fn(),
   welcomeFollowupEmail: vi.fn(),
+  welcomePmfCheckinEmail: vi.fn(),
 }));
 
 vi.mock("./send", () => ({ sendEmail: mocks.sendEmail }));
@@ -14,12 +15,14 @@ vi.mock("./founder-email-identity", () => ({
 vi.mock("./welcome-template", () => ({
   welcomeEmail: mocks.welcomeEmail,
   welcomeFollowupEmail: mocks.welcomeFollowupEmail,
+  welcomePmfCheckinEmail: mocks.welcomePmfCheckinEmail,
 }));
 
 import {
   prepareWelcomeEmail,
   sendPreparedWelcomeEmail,
   sendWelcomeFollowupEmail,
+  sendWelcomePmfCheckinEmail,
 } from "./welcome-delivery";
 
 const identity = {
@@ -38,10 +41,18 @@ const welcomeMessage = {
 
 const followupMessage = {
   from: "ada@example.com",
-  html: "<html>",
+  html: "<p>Question</p>",
   replyTo: "replies@example.com",
-  subject: "what made you try bisibility?",
+  subject: "can I help you set up bisibility?",
   text: "Question",
+};
+
+const pmfCheckinMessage = {
+  from: "ada@example.com",
+  html: "<p>Feedback</p>",
+  replyTo: "replies@example.com",
+  subject: "Feedback",
+  text: "Feedback",
 };
 
 const recipient = {
@@ -59,6 +70,7 @@ describe("welcome email delivery categories", () => {
     mocks.resolveFounderEmailIdentity.mockReturnValue(identity);
     mocks.welcomeEmail.mockReturnValue(welcomeMessage);
     mocks.welcomeFollowupEmail.mockReturnValue(followupMessage);
+    mocks.welcomePmfCheckinEmail.mockReturnValue(pmfCheckinMessage);
   });
 
   it("pins Email 1 to transactional", async () => {
@@ -81,6 +93,35 @@ describe("welcome email delivery categories", () => {
     expect(mocks.sendEmail).toHaveBeenCalledWith(
       expect.objectContaining({
         category: "bulk",
+        purpose: "founder-followup",
+        listUnsubscribeUrl:
+          "https://cloud.example.com/api/email/unsubscribe/one-click?stream=marketing&token=signed",
+      }),
+    );
+  });
+
+  it("pins Email 3 (PMF check-in) to bulk with founder-pmf-checkin purpose and marketing unsubscribe", async () => {
+    await sendWelcomePmfCheckinEmail({
+      email: "owner@example.com",
+      name: "Owner",
+      profileNameTrusted: true,
+      unsubscribeUrl: "https://cloud.example.com/email/unsubscribe?token=signed",
+    });
+    expect(mocks.welcomePmfCheckinEmail).toHaveBeenCalledWith(
+      expect.objectContaining({
+        email: "owner@example.com",
+        name: "Owner",
+        profileNameTrusted: true,
+        from: "ada@example.com",
+        replyTo: "replies@example.com",
+        founderName: "Ada",
+        unsubscribeUrl: "https://cloud.example.com/email/unsubscribe?token=signed",
+      }),
+    );
+    expect(mocks.sendEmail).toHaveBeenCalledWith(
+      expect.objectContaining({
+        category: "bulk",
+        purpose: "founder-pmf-checkin",
         listUnsubscribeUrl:
           "https://cloud.example.com/api/email/unsubscribe/one-click?stream=marketing&token=signed",
       }),

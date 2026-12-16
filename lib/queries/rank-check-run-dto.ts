@@ -91,6 +91,7 @@ export function rankCheckRunActorDto(
 export function rankCheckRunDto(
   row: RankCheckRunRow,
   budget: { capCents: number; spentCents: number } | null = null,
+  blockedCount = 0,
 ) {
   const parentRunPublicId = row.parentRun?.publicId ?? null;
   const operation: RankCheckOperation = {
@@ -99,6 +100,7 @@ export function rankCheckRunDto(
     budget: row.blockedReason === "budget_exhausted" ? budget : null,
     costCents: row.costCents,
     counts: {
+      blocked: blockedCount,
       cancelled: row.cancelledCount,
       completed: row.completedCount,
       deferred: row.deferredCount,

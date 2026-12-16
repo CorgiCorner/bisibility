@@ -1,3 +1,4 @@
+import { ActionPaymentError } from "@/lib/action-payment/token";
 import {
   BudgetExhaustedError,
   ProviderAllocationExhaustedError,
@@ -7,11 +8,16 @@ import { ProviderCallError } from "@/lib/providers/call-error";
 import { ProviderCostLimitError } from "@/lib/providers/cost-limit";
 import { DeploymentAdmissionExhaustedError } from "@/lib/providers/execution-extension-errors";
 import type { ProviderCredentials, SerpRankInput } from "@/lib/providers/types";
-import { ProviderUsagePersistenceError, readObservedResponse } from "@/lib/providers/usage";
+import {
+  isProviderAdmissionRefusal as isUsageAdmissionRefusal,
+  ProviderUsagePersistenceError,
+  readObservedResponse,
+} from "@/lib/providers/usage";
 import { resolveSerpDepth } from "@/lib/serp/constants";
 import type { SerpRankLocation } from "@/lib/serp/location";
 import type { ProviderRequest } from "@usagekit/providers";
 import { dispatchPricedRequest } from "@usagekit/providers";
+import { createTimedAbortSignal } from "./execution-budget";
 import type { SerpApiResponse } from "./serpapi-payload";
 import { serpApiUsageReceipt } from "./usage-receipts";
 
@@ -93,9 +99,13 @@ function retryDelay(attempt: number) {
   return RETRY_BASE_MS * 2 ** attempt;
 }
 
-async function observedAttempt(url: string, creds: ProviderCredentials, timeoutMs: number) {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+async function observedAttempt(
+  url: string,
+  creds: ProviderCredentials,
+  timeoutMs: number,
+  parentSignal?: AbortSignal,
+) {
+  const { signal, cleanup } = createTimedAbortSignal(timeoutMs, parentSignal);
   const search = url.startsWith(SEARCH_URL);
   const pricingUrl = new URL(url);
   const dispatchCredentials = { secret: pricingUrl.searchParams.get("api_key") ?? "" };
@@ -105,12 +115,12 @@ async function observedAttempt(url: string, creds: ProviderCredentials, timeoutM
     const result = await readObservedResponse<SerpApiResponse>({
       captureResponse: creds.captureResponse,
       observer: search ? creds.usageObserver : undefined,
-      request: () => fetch(url, { signal: controller.signal }),
+      request: () => fetch(url, { signal }),
       ...(search
         ? {
             providerRequest: { method: "GET", url: pricingUrl.toString() },
             dispatch: (request: Parameters<typeof dispatchPricedRequest>[0]) =>
-              dispatchPricedRequest(request, fetch, controller.signal, dispatchCredentials),
+              dispatchPricedRequest(request, fetch, signal, dispatchCredentials),
           }
         : {}),
       measure: serpApiUsageReceipt,
@@ -120,7 +130,7 @@ async function observedAttempt(url: string, creds: ProviderCredentials, timeoutM
       throw new SerpApiError("SerpApi response could not be read.");
     return result;
   } finally {
-    clearTimeout(timeout);
+    cleanup();
   }
 }
 
@@ -164,11 +174,16 @@ function providerError(error: unknown, creds: ProviderCredentials) {
   return new SerpApiError(redactedMessage(message, creds), error instanceof TypeError);
 }
 
+export function isProviderAdmissionRefusal(error: unknown): boolean {
+  return isUsageAdmissionRefusal(error) || error instanceof ActionPaymentError;
+}
+
 export async function requestJson(
   url: string,
   creds: ProviderCredentials,
   timeoutMs = REQUEST_TIMEOUT_MS,
   maxAttempts = MAX_ATTEMPTS,
+  signal?: AbortSignal,
 ): Promise<SerpApiResponse> {
   let lastError: SerpApiError | null = null;
   const deadline = Date.now() + timeoutMs;
@@ -177,7 +192,7 @@ export async function requestJson(
     try {
       const remaining = deadline - Date.now();
       if (remaining <= 0) throw lastError ?? new SerpApiError("SerpApi request timed out.");
-      const { response, data } = await observedAttempt(url, creds, remaining);
+      const { response, data } = await observedAttempt(url, creds, remaining, signal);
       return readResponse(
         response,
         data,
@@ -198,7 +213,7 @@ export async function requestJson(
       if (url.startsWith(SEARCH_URL) && !(error instanceof SerpApiError))
         throw new ProviderUsagePersistenceError({ cause: error, phase: "request" });
       lastError = providerError(error, creds);
-      if (!lastError.retryable || attempt === maxAttempts - 1) {
+      if (signal?.aborted || !lastError.retryable || attempt === maxAttempts - 1) {
         throw lastError;
       }
       await wait(retryDelay(attempt));

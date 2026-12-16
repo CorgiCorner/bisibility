@@ -17,9 +17,9 @@ export function launchPolicyBlock(
   if (!providerId) return null; // Existing no_provider vocabulary remains authoritative.
   const entry = hostDefinitionAdapter(providerId);
   const configured = snapshot.config?.adapters.find((adapter) => adapter.providerId === providerId);
+  if (!entry || !sameDefinitionBytes(entry.policy, configured))
+    return "measurement_policy_unsupported" as const;
   if (
-    !entry ||
-    !sameDefinitionBytes(entry.policy, configured) ||
     rows.length !== depths.length ||
     rows.some(
       (row, index) =>
@@ -30,7 +30,7 @@ export function launchPolicyBlock(
         depths[index] > entry.capability.maxDepth,
     )
   )
-    return "measurement_policy_unsupported" as const;
+    return "measurement_policy_capability_unsupported" as const;
   return null;
 }
 export function assertLaunchPolicy(...args: Parameters<typeof launchPolicyBlock>) {

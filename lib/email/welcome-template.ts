@@ -1,6 +1,5 @@
 import { appPath, appRootPath } from "@/lib/routing/app-path";
 import { absoluteUrl } from "@/lib/seo/origin";
-import { brandedEmailHtml } from "./branded-template";
 import { escapeHtml } from "./escape-html";
 
 export type WelcomeEmailSender = {
@@ -20,6 +19,7 @@ type WelcomeVariant = "completed" | "incomplete";
 type WelcomeEmailInput = WelcomeIdentity &
   WelcomeEmailSender & { origin: string; projectRef: string | null; variant: WelcomeVariant };
 type WelcomeFollowupInput = WelcomeIdentity & WelcomeEmailSender & { unsubscribeUrl: string };
+type WelcomePmfCheckinInput = WelcomeFollowupInput;
 
 function comparableName(value: string) {
   return value
@@ -66,62 +66,53 @@ export function welcomeEmail(input: WelcomeEmailInput) {
   const sigText = signatureLines(founder);
   const sigHtml = signatureHtmlLines(founder).map(paragraph).join("");
 
-  const readEverything = founder ? "I read everything" : "Every reply is read";
-  const tellWhere = founder ? "reply and tell me where" : "reply and let the team know where";
+  const readEveryEmail = founder ? "I read every email." : "Every reply is read.";
+  const tellWhere = founder
+    ? "hit reply and tell me where"
+    : "hit reply and let the team know where";
 
+  let subject: string;
   let text: string;
   let html: string;
 
   if (input.variant === "completed") {
     // Without an onboarded project there is no project-scoped route to send them to,
-    // so both links fall back to the workspace root rather than a guessed URL.
-    const sectionUrl = (section: string) =>
-      input.projectRef ? absoluteUrl(input.origin, appPath(input.projectRef, section)) : appUrl;
-    const alertsUrl = sectionUrl("alerts");
-    const integrationsUrl = sectionUrl("providers");
-    const apiDocsUrl = "https://bisibility.com/docs/api/quickstart";
-    const pricingUrl = "https://bisibility.com/pricing";
+    // so the link falls back to the workspace root rather than a guessed URL.
+    const alertsUrl = input.projectRef
+      ? absoluteUrl(input.origin, appPath(input.projectRef, "alerts"))
+      : appUrl;
+    const question =
+      "Quick question - what made you sign up today, and what were you using before?";
 
+    subject = "quick note on bisibility";
     text = [
       `Hey ${greeting},`,
       "",
-      "Thanks for setting up bisibility. One thing worth knowing up front: the first check is just a baseline. The value shows up as history builds, so let it run for a week or two before judging it.",
+      "Thanks for setting up bisibility.",
       "",
-      "While it runs, three things worth switching on:",
+      `If you do one thing first, add your main domain and switch on ranking alerts so you hear about moves right away: ${alertsUrl}`,
       "",
-      `- Alerts, so you hear about ranking moves without checking in ${alertsUrl}`,
-      `- Search Console and GA4 (in Providers), to see impressions and clicks next to rankings ${integrationsUrl}`,
-      `- API and webhooks, if you want the data in your own tools ${apiDocsUrl}`,
+      question,
       "",
-      "Nothing is charged unless you add a card yourself. Plans and credits are explained at https://bisibility.com/pricing.",
-      "",
-      `If anything is confusing or broken, just reply. ${readEverything}.`,
+      `Hit reply anytime if anything feels unclear or broken. ${readEveryEmail}`,
       "",
       ...sigText,
     ].join("\n");
 
     html = [
       paragraph(`Hey ${safeGreeting},`),
+      paragraph("Thanks for setting up bisibility."),
       paragraph(
-        "Thanks for setting up bisibility. One thing worth knowing up front: the first check is just a baseline. The value shows up as history builds, so let it run for a week or two before judging it.",
+        `If you do one thing first, add your main domain and switch on ranking alerts so you hear about moves right away: ${anchor(alertsUrl, alertsUrl)}`,
       ),
-      paragraph("While it runs, three things worth switching on:"),
+      paragraph(question),
       paragraph(
-        `- Alerts, so you hear about ranking moves without checking in ${anchor(alertsUrl, alertsUrl)}`,
+        `Hit reply anytime if anything feels unclear or broken. ${escapeHtml(readEveryEmail)}`,
       ),
-      paragraph(
-        `- Search Console and GA4 (in Providers), to see impressions and clicks next to rankings ${anchor(integrationsUrl, integrationsUrl)}`,
-      ),
-      paragraph(
-        `- API and webhooks, if you want the data in your own tools ${anchor(apiDocsUrl, apiDocsUrl)}`,
-      ),
-      paragraph(
-        `Nothing is charged unless you add a card yourself. Plans and credits are explained at ${anchor(pricingUrl, pricingUrl)}.`,
-      ),
-      paragraph(`If anything is confusing or broken, just reply. ${escapeHtml(readEverything)}.`),
       sigHtml,
     ].join("");
   } else {
+    subject = "need a hand finishing bisibility setup?";
     text = [
       `Hey ${greeting},`,
       "",
@@ -131,7 +122,7 @@ export function welcomeEmail(input: WelcomeEmailInput) {
       "",
       "Prefer to skip that step? Use credits on bisibility Cloud instead: top up in the app and use supported features without connecting your own provider account.",
       "",
-      `If it broke or was confusing, ${tellWhere}.`,
+      `If it broke or was confusing, ${tellWhere}. ${readEveryEmail}`,
       "",
       ...sigText,
     ].join("\n");
@@ -147,16 +138,18 @@ export function welcomeEmail(input: WelcomeEmailInput) {
       paragraph(
         "Prefer to skip that step? Use credits on bisibility Cloud instead: top up in the app and use supported features without connecting your own provider account.",
       ),
-      paragraph(`If it broke or was confusing, ${escapeHtml(tellWhere)}.`),
+      paragraph(
+        `If it broke or was confusing, ${escapeHtml(tellWhere)}. ${escapeHtml(readEveryEmail)}`,
+      ),
       sigHtml,
     ].join("");
   }
 
   return {
     from: input.from,
-    html: brandedEmailHtml(html, input.origin),
+    html,
     replyTo: input.replyTo,
-    subject: "Welcome to bisibility Cloud",
+    subject,
     text,
   };
 }
@@ -172,18 +165,20 @@ export function welcomeFollowupEmail(input: WelcomeFollowupInput) {
   const openingHtml = founder
     ? `${escapeHtml(founder)} here, I build bisibility.`
     : "A quick check-in from bisibility.";
+  const walkthroughText = founder
+    ? "If you have not had a chance to finish setup (provider connection is the usual culprit), I am happy to jump on a quick 10-15 min walkthrough call or help over email."
+    : "If setup is not finished yet (provider connection is the usual culprit), reply to schedule a quick 10-15 min walkthrough call or get help over email.";
   const replyText = founder
-    ? "I read and answer every reply. If you hit a wall during setup (provider connection is the usual suspect), tell me and I will get you unstuck."
-    : "Every reply is read and answered. If setup is blocked (provider connection is the usual suspect), reply to this email for help getting unstuck.";
+    ? "Or hit reply with a 1-line note on what you are trying to get done, and I will point you straight to it. I read and answer every reply."
+    : "Or reply with a 1-line note on what you are trying to get done for a direct pointer. Every reply is read and answered.";
   const sigText = founder ? founder : "bisibility team";
   const sigHtml = founder ? escapeHtml(founder) : "bisibility team";
-  const question = "Quick question: what made you sign up, and what were you using before?";
 
   const html = [
     paragraph(`Hey ${safeGreeting},`),
     paragraph(openingHtml),
-    paragraph(question),
-    paragraph(replyText),
+    paragraph(escapeHtml(walkthroughText)),
+    paragraph(escapeHtml(replyText)),
     paragraph(sigHtml),
     paragraph(
       `Do not want these founder check-ins? ${anchor(input.unsubscribeUrl, "Unsubscribe")}.`,
@@ -195,7 +190,7 @@ export function welcomeFollowupEmail(input: WelcomeFollowupInput) {
     "",
     openingText,
     "",
-    question,
+    walkthroughText,
     "",
     replyText,
     "",
@@ -208,7 +203,70 @@ export function welcomeFollowupEmail(input: WelcomeFollowupInput) {
     from: input.from,
     html,
     replyTo: input.replyTo,
-    subject: "what made you try bisibility?",
+    subject: "can I help you set up bisibility?",
+    text,
+  };
+}
+
+export function welcomePmfCheckinEmail(input: WelcomePmfCheckinInput) {
+  const greeting = welcomeGreetingName(input);
+  const safeGreeting = escapeHtml(greeting);
+  const founder = input.founderName;
+
+  const opening = founder
+    ? `${founder} here - you signed up for bisibility about a week ago, and your honest feedback shapes what gets built next.`
+    : "A quick check-in from bisibility - you signed up about a week ago, and honest feedback shapes what gets built next.";
+  const improvements = founder
+    ? "Right now I am focused on two improvements: faster rank-check alerts and cleaner provider setup and reporting."
+    : "Right now the focus is on two improvements: faster rank-check alerts and cleaner provider setup and reporting.";
+  const question = "How would you feel if you could no longer use bisibility?";
+  const options = [
+    "A) Very disappointed",
+    "B) Somewhat disappointed",
+    "C) Not disappointed (or I have not really used it yet)",
+  ] as const;
+  const replyPrompt = founder
+    ? "Just hit reply with A, B, or C (and one line on why if you have 10 seconds). I read every reply."
+    : "Just reply with A, B, or C (and one line on why if there is 10 seconds to spare). Every reply is read.";
+  const sigText = founder ? [founder, "founder, bisibility"] : ["bisibility team"];
+  const sigHtml = signatureHtmlLines(founder).map(paragraph).join("");
+
+  const html = [
+    paragraph(`Hey ${safeGreeting},`),
+    paragraph(escapeHtml(opening)),
+    paragraph(escapeHtml(improvements)),
+    paragraph(question),
+    ...options.map((option) => paragraph(escapeHtml(option))),
+    paragraph(escapeHtml(replyPrompt)),
+    sigHtml,
+    paragraph(
+      `Do not want these founder check-ins? ${anchor(input.unsubscribeUrl, "Unsubscribe")}.`,
+    ),
+  ].join("");
+
+  const text = [
+    `Hey ${greeting},`,
+    "",
+    opening,
+    "",
+    improvements,
+    "",
+    question,
+    "",
+    ...options,
+    "",
+    replyPrompt,
+    "",
+    ...sigText,
+    "",
+    `Unsubscribe: ${input.unsubscribeUrl}`,
+  ].join("\n");
+
+  return {
+    from: input.from,
+    html,
+    replyTo: input.replyTo,
+    subject: "Feedback",
     text,
   };
 }

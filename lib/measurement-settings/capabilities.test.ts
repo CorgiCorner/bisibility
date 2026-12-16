@@ -1,5 +1,10 @@
+import { resolveProviderSerpStopOnMatch } from "@/lib/serp/constants";
 import { describe, expect, it } from "vitest";
-import { measurementCapability, validateMeasurementOptions } from "./capabilities";
+import {
+  measurementCapability,
+  providerSupportsStopOnMatch,
+  validateMeasurementOptions,
+} from "./capabilities";
 
 const web = {
   providerId: "dataforseo",
@@ -32,5 +37,17 @@ describe("implemented measurement capabilities", () => {
       reason: "unsupported_depth",
     });
     expect(validateMeasurementOptions(web).supported).toBe(true);
+  });
+
+  it("reports stop-on-match capability per provider and resolves effective behavior from it", () => {
+    expect(providerSupportsStopOnMatch("dataforseo")).toBe(false);
+    expect(providerSupportsStopOnMatch("local-sequence")).toBe(false);
+    expect(providerSupportsStopOnMatch("serpapi")).toBe(true);
+    expect(providerSupportsStopOnMatch("unknown")).toBe(false);
+    expect(providerSupportsStopOnMatch(null)).toBe(false);
+
+    expect(resolveProviderSerpStopOnMatch("dataforseo", true, 100)).toBe(false);
+    expect(resolveProviderSerpStopOnMatch("serpapi", true, 100)).toBe(true);
+    expect(resolveProviderSerpStopOnMatch("serpapi", true, 20)).toBe(false);
   });
 });

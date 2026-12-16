@@ -48,6 +48,8 @@ export type RunKeywordCheckWithFallbackInput = {
   resolveProvider?: (id: string) => SerpProvider;
   source?: ProviderRequestSource;
   trigger?: ProviderRequestTrigger;
+  deadlineAtMs?: number;
+  signal?: AbortSignal;
 };
 
 async function runKeywordCheckWithFallbackOriginal(input: RunKeywordCheckWithFallbackInput) {
@@ -122,6 +124,8 @@ async function runKeywordCheckWithFallbackOriginal(input: RunKeywordCheckWithFal
     projectId: keyword.projectId,
     providerUsage,
     rankCheckId: input.rankCheckId,
+    deadlineAtMs: input.deadlineAtMs,
+    signal: input.signal,
     resolveProvider: input.resolveProvider,
     schedule: keywordMembershipSchedule(
       keyword.checkSchedule,
@@ -141,6 +145,7 @@ async function runKeywordCheckWithFallbackOriginal(input: RunKeywordCheckWithFal
       ? await prisma.rankCheck.findUnique({ where: { id: outcome.result.comparisonPredecessorId } })
       : null;
   }
+  if (!outcome.result.comparisonAllowed) previous = null;
   const expectedUrl = outcome.result.definitionBindingId
     ? {
         url: await retainedTargetUrl(

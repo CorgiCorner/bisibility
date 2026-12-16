@@ -23,6 +23,22 @@ function sideBorders(source: string): string[] {
   return [...widths, ...declarations].map((match) => match[0]);
 }
 
+function marketingSideHighlightShadows(source: string): string[] {
+  const cssShadows = source.matchAll(
+    /box-shadow\s*:\s*inset\s+-?\d+(?:\.\d+)?px\s+0\s+0[^;\n]*;/gi,
+  );
+  const twShadows = source.matchAll(/shadow-\[inset_-?\d+(?:\.\d+)?px_0_0_[^\]\s"']+\]/gi);
+  return [...cssShadows, ...twShadows].map((match) => match[0]);
+}
+
+function isMarketingPath(path: string): boolean {
+  return (
+    path.startsWith("components/marketing/") ||
+    path.startsWith("app/(static)/(marketing)/") ||
+    path.startsWith("app/(marketing-current)/")
+  );
+}
+
 type Separator = { path: string; token: string; reason: string; count?: number };
 // Exact file + token + occurrence count: another use in the same file still fails.
 // Test files contain assertions/negative fixtures, so only production and stories are scanned.
@@ -192,13 +208,20 @@ it("bans side-border widths including responsive, logical and arbitrary utilitie
   expect(sideBorders("border border-border border-t border-b-2 divide-x border-l-green")).toEqual(
     [],
   );
+  expect(
+    marketingSideHighlightShadows(".yours { box-shadow: inset 2px 0 0 var(--accent-solid); }"),
+  ).toEqual(["box-shadow: inset 2px 0 0 var(--accent-solid);"]);
+  expect(
+    marketingSideHighlightShadows('<a className="hover:shadow-[inset_3px_0_0_var(--accent)]" />'),
+  ).toEqual(["shadow-[inset_3px_0_0_var(--accent)]"]);
 });
 
 it("keeps every side border limited to explicit structural separators", () => {
   const paths = ["app", "components"].flatMap(sourceFiles);
   const violations: string[] = [];
   for (const path of paths) {
-    const tokens = sideBorders(readFileSync(path, "utf8"));
+    const source = readFileSync(path, "utf8");
+    const tokens = sideBorders(source);
     const allowed = separators.filter((entry) => entry.path === path);
     for (const entry of allowed) {
       expect(entry.reason.trim()).not.toBe("");
@@ -209,6 +232,9 @@ it("keeps every side border limited to explicit structural separators", () => {
       for (let n = 0; n < (entry.count ?? 1); n++) tokens.splice(tokens.indexOf(entry.token), 1);
     }
     violations.push(...tokens.map((token) => `${path}: ${token}`));
+    if (isMarketingPath(path)) {
+      violations.push(...marketingSideHighlightShadows(source).map((token) => `${path}: ${token}`));
+    }
   }
   expect(violations).toEqual([]);
 });

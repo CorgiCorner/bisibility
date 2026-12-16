@@ -1,3 +1,4 @@
+import { isRepeatedOrganicPage } from "./organic-coverage";
 import { OrganicCoverageError } from "./organic-coverage-error";
 import { type SerpApiResponse, serpApiOrganicCandidates } from "./serpapi-payload";
 
@@ -13,8 +14,10 @@ function requireNextOffset(next: string | undefined, start: number) {
     throw new OrganicCoverageError("continuation did not advance to the next page");
 }
 
-function requireDistinctRows(results: readonly unknown[], links: Set<string>) {
+function collectPageLinks(results: readonly unknown[], seenLinks: Set<string>) {
   const positions = new Set<number>();
+  const withinPageLinks = new Set<string>();
+  const pageLinks: string[] = [];
   for (const value of results) {
     if (!value || typeof value !== "object") continue;
     const row = value as { position?: unknown; link?: unknown };
@@ -25,9 +28,16 @@ function requireDistinctRows(results: readonly unknown[], links: Set<string>) {
     }
     if (typeof row.link !== "string") continue;
     const link = row.link.trim();
-    if (links.has(link)) throw new OrganicCoverageError("overlapping organic destinations");
-    links.add(link);
+    if (!link) continue;
+    if (withinPageLinks.has(link))
+      throw new OrganicCoverageError("overlapping organic destinations");
+    withinPageLinks.add(link);
+    pageLinks.push(link);
   }
+  if (isRepeatedOrganicPage(seenLinks, pageLinks)) {
+    throw new OrganicCoverageError("overlapping organic destinations");
+  }
+  return pageLinks;
 }
 
 /** Validate page progression and retain the continuous observed organic prefix. */
@@ -48,17 +58,26 @@ export function serpApiPageCoverage() {
     const identity = data.search_metadata?.id;
     if (identity && identities.has(identity))
       throw new OrganicCoverageError("repeated native page identity");
-    requireDistinctRows(results, links);
-    const candidates = serpApiOrganicCandidates(results, organicCount, start);
-    for (const { rank } of candidates) {
+    const pageLinks = collectPageLinks(results, links);
+    const allCandidates = serpApiOrganicCandidates(results, organicCount, start);
+    for (const { rank } of allCandidates) {
       if (typeof rank !== "number" || !Number.isSafeInteger(rank) || rank < 1) continue;
       if (ranks.has(rank)) throw new OrganicCoverageError("overlapping absolute organic positions");
       ranks.add(rank);
     }
+    const candidates = allCandidates.filter(
+      (candidate) => typeof candidate.url !== "string" || !links.has(candidate.url.trim()),
+    );
+    for (const link of pageLinks) links.add(link);
     while (ranks.has(coveredPrefix + 1)) coveredPrefix += 1;
     organicCount += results.length;
     if (identity) identities.add(identity);
     previousStart = start;
-    return { candidates, coveredPrefix };
+    return {
+      candidates,
+      coveredPrefix,
+      hasRankGap: coveredPrefix < organicCount,
+      uniqueCount: links.size,
+    };
   };
 }

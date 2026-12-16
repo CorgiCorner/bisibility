@@ -15,7 +15,16 @@ export type DefinitionOwner = Readonly<{
   executionKey: string;
   queuedTaskId: string | null;
 }>;
-export type DefinitionActorContext = Readonly<{ actor: Actor | null }>;
+export type DefinitionActorCredential = Readonly<{
+  kind: "project_key" | "personal_token" | "oauth_client";
+  id: string;
+  projectId?: string;
+}>;
+export type DefinitionActorContext = Readonly<{
+  actor: Actor | null;
+  auditActorId?: string | null;
+  credential?: DefinitionActorCredential;
+}>;
 export type DefinitionBinding = Readonly<{
   id: string;
   projectId: string;
