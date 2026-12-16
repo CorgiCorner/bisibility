@@ -186,32 +186,37 @@ export function ResearchSearchCard({
             </div>
             {seedSuggestions?.(seedDraft, seedFocused)}
           </div>
-          <div className="md:w-[230px]">
-            <ResearchScopePicker
-              disabled={researching}
-              onChange={onScopeChange}
-              scopes={scopes}
-              value={scope}
+          <div
+            className="grid w-full grid-cols-2 gap-3 sm:grid-cols-[minmax(0,1fr)_auto_auto] md:basis-full min-[1280px]:contents"
+            data-research-controls-group
+          >
+            <div className="col-span-2 sm:col-span-1 min-[1280px]:w-[230px]">
+              <ResearchScopePicker
+                disabled={researching}
+                onChange={onScopeChange}
+                scopes={scopes}
+                value={scope}
+              />
+            </div>
+            <MenuSelect
+              ariaLabel={t("resultsLimitAria")}
+              size="input"
+              onChange={(value) => onLimitChange(Number(value) as 100 | 300 | 500)}
+              options={limitOptions}
+              triggerClassName="w-full justify-between sm:w-auto sm:min-w-[132px] min-[1280px]:self-start"
+              value={String(resultLimit)}
+            />
+            <MenuSelect
+              ariaLabel={t("modeAria")}
+              size="input"
+              leadingLabel={t("modeLabel")}
+              onChange={(value) => onModeChange(value as KeywordResearchMode)}
+              pinCaret
+              options={modeOptions}
+              triggerClassName="w-full sm:w-auto sm:min-w-[132px] min-[1280px]:self-start"
+              value={mode}
             />
           </div>
-          <MenuSelect
-            ariaLabel={t("resultsLimitAria")}
-            size="input"
-            onChange={(value) => onLimitChange(Number(value) as 100 | 300 | 500)}
-            options={limitOptions}
-            triggerClassName="w-auto self-start justify-between md:w-[132px]"
-            value={String(resultLimit)}
-          />
-          <MenuSelect
-            ariaLabel={t("modeAria")}
-            size="input"
-            leadingLabel={t("modeLabel")}
-            onChange={(value) => onModeChange(value as KeywordResearchMode)}
-            pinCaret
-            options={modeOptions}
-            triggerClassName="w-auto self-start md:min-w-[132px]"
-            value={mode}
-          />
         </div>
 
         <p id={seedHelpId} className="m-0 text-[11px] leading-4 text-fg-muted">

@@ -1435,7 +1435,7 @@ describe("runKeywordCheckWithFallback", () => {
     "resolves depth from the $label",
     async ({ expectedDepth, expectedStopOnMatch, projectDefaults, schedule, checkSchedule }) => {
       const fetchRank = vi.fn().mockResolvedValue(ranked(5));
-      const primary = provider("primary", fetchRank);
+      const primary = provider("serpapi", fetchRank);
       mocks.prisma.keyword.findUnique.mockResolvedValue({
         _count: { rankChecks: 2 },
         device: "desktop",
@@ -1453,7 +1453,7 @@ describe("runKeywordCheckWithFallback", () => {
       mocks.prisma.providerConnection.findMany.mockResolvedValue([
         {
           credentialsEncrypted: encryptSecret(JSON.stringify({ apiKey: "primary-key" })),
-          provider: "primary",
+          provider: "serpapi",
         },
       ]);
       mocks.prisma.providerConnection.findFirst.mockResolvedValue({ id: "connection_primary" });

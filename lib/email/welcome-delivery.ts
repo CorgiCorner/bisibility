@@ -3,7 +3,7 @@ import "server-only";
 import { resolveFounderEmailIdentity } from "./founder-email-identity";
 import { oneClickUnsubscribeUrl } from "./one-click-link";
 import { sendEmail } from "./send";
-import { welcomeEmail, welcomeFollowupEmail } from "./welcome-template";
+import { welcomeEmail, welcomeFollowupEmail, welcomePmfCheckinEmail } from "./welcome-template";
 
 type WelcomeRecipient = {
   email: string;
@@ -36,16 +36,30 @@ export async function sendPreparedWelcomeEmail(prepared: PreparedWelcomeEmail) {
   return sendEmail({ ...prepared, purpose: "welcome" });
 }
 
-export async function sendWelcomeFollowupEmail(
+async function sendBulkFounderEmail(
   recipient: WelcomeRecipient & { unsubscribeUrl: string },
+  purpose: "founder-followup" | "founder-pmf-checkin",
+  buildMessage: typeof welcomeFollowupEmail,
 ) {
   const identity = resolveFounderEmailIdentity();
-  const message = welcomeFollowupEmail({ ...recipient, ...identity });
+  const message = buildMessage({ ...recipient, ...identity });
   return sendEmail({
-    purpose: "founder-followup",
+    purpose,
     ...message,
     category: "bulk",
     to: recipient.email,
     listUnsubscribeUrl: oneClickUnsubscribeUrl(recipient.unsubscribeUrl, "marketing"),
   });
+}
+
+export async function sendWelcomeFollowupEmail(
+  recipient: WelcomeRecipient & { unsubscribeUrl: string },
+) {
+  return sendBulkFounderEmail(recipient, "founder-followup", welcomeFollowupEmail);
+}
+
+export async function sendWelcomePmfCheckinEmail(
+  recipient: WelcomeRecipient & { unsubscribeUrl: string },
+) {
+  return sendBulkFounderEmail(recipient, "founder-pmf-checkin", welcomePmfCheckinEmail);
 }

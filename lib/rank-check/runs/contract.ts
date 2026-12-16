@@ -75,6 +75,7 @@ export const runCountsSchema = z.object({
   requested: nonNegativeIntegerSchema,
   total: nonNegativeIntegerSchema,
   skipped: nonNegativeIntegerSchema,
+  blocked: nonNegativeIntegerSchema.optional(),
   completed: nonNegativeIntegerSchema,
   failed: nonNegativeIntegerSchema,
   deferred: nonNegativeIntegerSchema,

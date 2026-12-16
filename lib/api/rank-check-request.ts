@@ -4,7 +4,10 @@ import { writeAudit } from "@/lib/auth/audit";
 import { prisma } from "@/lib/db/prisma";
 import { inlineRankCheckExecutionEnabled } from "@/lib/rank-check/inline-execution";
 import { launchSingleRankCheckRun } from "@/lib/rank-check/runs/launch-single";
-import { isLaunchRankCheckRunNothingToRun } from "@/lib/rank-check/runs/launch-types";
+import {
+  isLaunchRankCheckRunNothingToRun,
+  LaunchRankCheckRunError,
+} from "@/lib/rank-check/runs/launch-types";
 import { previewRankCheckRun } from "@/lib/rank-check/runs/preview";
 import { actionPaymentInputFromWire, paymentResource } from "./action-payment";
 import type { ApiContext } from "./context";
@@ -58,22 +61,33 @@ export async function requestRankCheck(
       { headers: ctx.headers },
     );
   }
+  const launchRun = async () => {
+    try {
+      return await launchSingleRankCheckRun({
+        ...actionPaymentInputFromWire(data),
+        idempotencyKey: ctx.req.headers.get("Idempotency-Key") ?? undefined,
+        actorId: ctx.actorId ?? null,
+        keywordId: keyword.publicId as `kw_${string}`,
+        maxCostCents: data.max_cost_cents,
+        origin: providerOrigin(ctx.origin),
+        project,
+        providerId: data.provider_id,
+        trigger: "api",
+      });
+    } catch (error) {
+      if (error instanceof LaunchRankCheckRunError && !error.projectPublicId) {
+        throw new LaunchRankCheckRunError(
+          error.code,
+          error.estimatedCostCents,
+          error.budgetReason,
+          ctx.auth.project.publicId,
+        );
+      }
+      throw error;
+    }
+  };
   const inlineExecution = inlineRankCheckExecutionEnabled();
-  const launched = await launchSingleRankCheckRun({
-    ...actionPaymentInputFromWire(data),
-    idempotencyKey: ctx.req.headers.get("Idempotency-Key") ?? undefined,
-    actorId: ctx.actorId ?? null,
-    keywordId: keyword.publicId as `kw_${string}`,
-    maxCostCents: data.max_cost_cents,
-    origin: providerOrigin(ctx.origin),
-    project: {
-      domain: keyword.project.domain,
-      id: keyword.projectId,
-      isSample: keyword.project.isSample,
-    },
-    providerId: data.provider_id,
-    trigger: "api",
-  });
+  const launched = await launchRun();
   if (isLaunchRankCheckRunNothingToRun(launched)) {
     // The launch names why nothing ran; the reason travels with the message so a client can tell
     // a paused market from a check that is genuinely already in flight without parsing prose.

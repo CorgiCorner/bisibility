@@ -13,6 +13,7 @@ import {
 } from "./instance-import";
 import { keywordCreateBodySchema } from "./keyword-create-input";
 import { keywordListQueryAliases, keywordListQuerySchema } from "./keyword-list-query";
+import { configureMeasurementPolicyWireSchema } from "./measurement-policy-schema";
 import { mintTokenSchema } from "./migration-tokens";
 import { modelPlaygroundInputs } from "./model-playground-registry";
 import { preferencePatchSchema } from "./notification-prefs";
@@ -72,6 +73,10 @@ export const operationInputs = {
   getDomainVerification: noInput,
   issueDomainVerification: { body: zodInput(verificationInputSchema, { keys: "wire" }) },
   checkDomainVerification: noInput,
+  getMeasurementPolicy: noInput,
+  configureMeasurementPolicy: {
+    body: zodInput(configureMeasurementPolicyWireSchema),
+  },
   ...promptTrackerOperationInputs,
   ...researchOperationInputs,
   addCompetitor: { body: zodInput(addManagedCompetitorSchema, { serverKeys: projectKey }) },

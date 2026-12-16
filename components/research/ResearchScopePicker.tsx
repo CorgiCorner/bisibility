@@ -55,6 +55,7 @@ export function ResearchScopePicker({
       size="input"
       countries={countries}
       disabled={disabled}
+      menuWidth={320}
       onChange={handleChange}
       trackedCodes={trackedCodes}
       triggerClassName="justify-between bg-bg-elev"

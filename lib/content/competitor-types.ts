@@ -172,6 +172,7 @@ export function compareRows(opts: {
   seats: CompareCell;
   api: CompareCell;
   hostedPlan: string;
+  hostedCloudLabel?: string;
   selfHosting?: CompareCell;
   customerDatabase?: CompareCell;
   directSql?: CompareCell;
@@ -237,7 +238,10 @@ export function compareRows(opts: {
     },
     {
       ...COMPARE_CRITERIA.hostedPlan,
-      bisibility: featureCell("hostedCloud", "Free plan, paid from $3/month"),
+      bisibility: featureCell(
+        "hostedCloud",
+        opts.hostedCloudLabel ?? "Free plan; paid Cloud plans",
+      ),
       competitor: cell("paid", opts.hostedPlan),
     },
     {

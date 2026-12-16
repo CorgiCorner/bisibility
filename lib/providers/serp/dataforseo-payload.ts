@@ -212,16 +212,20 @@ function organicCandidate(value: unknown) {
   };
 }
 
+export function dataForSeoOrganicCandidates(items: readonly unknown[] | undefined) {
+  return (items ?? []).flatMap((item) => {
+    const candidate = organicCandidate(item);
+    return candidate === null ? [] : [candidate];
+  });
+}
+
 export function dataForSeoOrganicDecision(
   items: readonly unknown[] | undefined,
   domain: string,
   depth: SerpDepth,
 ) {
   return decideOrganicResult({
-    candidates: (items ?? []).flatMap((item) => {
-      const candidate = organicCandidate(item);
-      return candidate === null ? [] : [candidate];
-    }),
+    candidates: dataForSeoOrganicCandidates(items),
     depth,
     domain,
   });

@@ -68,6 +68,7 @@ export type DefaultsData = {
   locationCount: number;
   serpDepth: SerpDepth;
   serpStopOnMatch: boolean;
+  serpStopOnMatchSupported?: boolean;
   deviceCount: number;
   costPerCheck: number;
   schedule: KeywordSchedule;

@@ -8,6 +8,7 @@ import { closeoutPostgresFixture } from "@/lib/metering/history-closeout/postgre
 import {
   sendWelcomeEmailActivity,
   sendWelcomeFollowupActivity,
+  sendWelcomePmfCheckinActivity,
 } from "@/lib/temporal/welcome-email-activity";
 import { afterAll, afterEach, beforeAll, expect, it, vi } from "vitest";
 import { applyMailProviderFeedback, assertMailNotSuppressed } from "./provider-feedback-store";
@@ -170,7 +171,7 @@ it("preserves a one-message bulk allowance for an eligible recipient", async () 
   vi.stubEnv("EMAIL_DAILY_BUDGET_BULK", "");
 });
 
-it.each([sendWelcomeEmailActivity, sendWelcomeFollowupActivity])(
+it.each([sendWelcomeEmailActivity, sendWelcomeFollowupActivity, sendWelcomePmfCheckinActivity])(
   "retains the welcome claim after accepted mail cannot be recorded",
   async (activity) => {
     const user = await shared.db.user.create({
@@ -237,7 +238,7 @@ it("leaves the real bulk allowance available after a suppressed prepared deliver
   expect(shared.send).toHaveBeenCalledOnce();
 });
 
-it.each([sendWelcomeEmailActivity, sendWelcomeFollowupActivity])(
+it.each([sendWelcomeEmailActivity, sendWelcomeFollowupActivity, sendWelcomePmfCheckinActivity])(
   "releases a welcome claim after a definite provider rejection",
   async (activity) => {
     const user = await shared.db.user.create({

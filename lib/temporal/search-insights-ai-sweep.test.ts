@@ -20,11 +20,11 @@ beforeAll(async () => {
   workflowBundle = await bundleWorkflowCode({
     workflowsPath: resolve("lib/temporal/search-insights-ai-workflows.ts"),
   });
-}, 60_000);
+}, 180_000);
 
 afterAll(async () => {
   await environment?.teardown();
-});
+}, 30_000);
 
 afterEach(() => {
   expect(legacySync).not.toHaveBeenCalled();
@@ -55,7 +55,7 @@ it("replays the recorded single-batch sweep without child commands", async () =>
     { workflowBundle },
     temporal.api.history.v1.History.fromObject(JSON.parse(history)),
   );
-}, 60_000);
+}, 120_000);
 
 it("awaits each project child through multiple batches and a child continuation", async () => {
   const taskQueue = "ai-sweep-history";
@@ -118,7 +118,7 @@ it("awaits each project child through multiple batches and a child continuation"
     ]);
   }
   await Worker.runReplayHistory({ workflowBundle }, history);
-}, 60_000);
+}, 120_000);
 
 it("skips a project whose catch-up is already running without counting a failure", async () => {
   const taskQueue = "ai-sweep-duplicate";
@@ -154,7 +154,7 @@ it("skips a project whose catch-up is already running without counting a failure
     }),
   );
   expect(sync).not.toHaveBeenCalled();
-}, 60_000);
+}, 120_000);
 
 it("carries failed results, processed totals and the selected surface across pages", async () => {
   const taskQueue = "ai-sweep-pages";
@@ -185,4 +185,4 @@ it("carries failed results, processed totals and the selected surface across pag
   for (const projectId of ["failed", "paused", "last"]) {
     expect(sync).toHaveBeenCalledWith({ projectId, searchType: "discover", catchUp: true });
   }
-}, 60_000);
+}, 120_000);

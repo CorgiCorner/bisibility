@@ -127,6 +127,7 @@ function resultText(
           return t("results.failure.budgetExhausted");
         case "measurement_policy_unconfigured":
         case "measurement_policy_unsupported":
+        case "measurement_policy_capability_unsupported":
           return t("results.failure.measurementPolicy");
         case "no_provider":
           return t("results.failure.noProvider");

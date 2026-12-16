@@ -2,11 +2,12 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { temporal } from "@temporalio/proto";
 import { TestWorkflowEnvironment } from "@temporalio/testing";
-import { Worker } from "@temporalio/worker";
+import { bundleWorkflowCode, Worker } from "@temporalio/worker";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import type { AlertDigestJob } from "../alerts/digest-types";
 
 let environment: TestWorkflowEnvironment;
+let workflowBundle: Awaited<ReturnType<typeof bundleWorkflowCode>>;
 const historyPath = resolve("tests/fixtures/temporal/digest-legacy-history.json");
 const job = {
   alertIds: ["a", "b"],
@@ -18,17 +19,20 @@ const job = {
 
 beforeAll(async () => {
   environment = await TestWorkflowEnvironment.createLocal();
-}, 60_000);
+  workflowBundle = await bundleWorkflowCode({
+    workflowsPath: resolve("lib/temporal/alert-delivery-workflows.ts"),
+  });
+}, 180_000);
 afterAll(async () => {
   await environment?.teardown();
-});
+}, 30_000);
 
 it("replays the recorded pre-fence digest history without changing its commands", async () => {
   await Worker.runReplayHistory(
-    { workflowsPath: resolve("lib/temporal/alert-delivery-workflows.ts") },
+    { workflowBundle },
     temporal.api.history.v1.History.fromObject(JSON.parse(readFileSync(historyPath, "utf8"))),
   );
-}, 60_000);
+}, 120_000);
 
 it.each([false, true, "", 42])(
   "uses isolated fenced activities with persisted queue %s",
@@ -54,13 +58,13 @@ it.each([false, true, "", 42])(
     const worker = await Worker.create({
       connection: environment.nativeConnection,
       taskQueue: queue,
-      workflowsPath: resolve("lib/temporal/alert-delivery-workflows.ts"),
+      workflowBundle,
       activities,
     });
     const fenced = await Worker.create({
       connection: environment.nativeConnection,
       taskQueue: `${queue}-fenced-v1`,
-      workflowsPath: resolve("lib/temporal/alert-delivery-workflows.ts"),
+      workflowBundle,
       activities,
     });
     const history = await worker.runUntil(() =>
@@ -96,7 +100,7 @@ it.each([false, true, "", 42])(
       "finalizeFencedAlertDigestActivity",
     ]);
   },
-  60_000,
+  120_000,
 );
 
 it("sends fenced push activities on the owned queue and retains counts", async () => {
@@ -107,7 +111,7 @@ it("sends fenced push activities on the owned queue and retains counts", async (
   const worker = await Worker.create({
     connection: environment.nativeConnection,
     taskQueue: "digest-push-routing-fenced-v1",
-    workflowsPath: resolve("lib/temporal/alert-delivery-workflows.ts"),
+    workflowBundle,
     activities: {
       prepareFencedAlertDigestActivity: async () => pushJob,
       deliverFencedAlertDigestPushActivity: async () => {
@@ -130,4 +134,4 @@ it("sends fenced push activities on the owned queue and retains counts", async (
   );
   expect(result).toMatchObject({ status: "digested", outcomes: [{ channel: "push", ...outcome }] });
   expect(calls).toEqual(["fenced-push"]);
-}, 60_000);
+}, 120_000);

@@ -18,10 +18,7 @@ import {
 import { ProviderRateLimitedError } from "@/lib/providers/rate-limit";
 import { ProviderChainError } from "@/lib/rank-check/provider-chain-error";
 import { RankCheckRunnerError } from "@/lib/rank-check/runner-error";
-import {
-  LaunchRankCheckRunError,
-  UnrunnableInlineRankCheckError,
-} from "@/lib/rank-check/runs/launch-types";
+import { UnrunnableInlineRankCheckError } from "@/lib/rank-check/runs/launch-types";
 import { SavedViewConflictError } from "@/lib/saved-views/errors";
 import {
   ScheduleMutationError,
@@ -39,6 +36,7 @@ import {
   ApiNotFoundError,
   RequestBodyLimitError,
 } from "./errors";
+import { measurementPolicyErrorResponse } from "./measurement-policy-problem";
 import { ACTIVATION_REQUIRED_DETAIL, errorResponse } from "./responses";
 
 export function errorFromUnknown(
@@ -210,36 +208,10 @@ export function errorFromUnknown(
   if (error instanceof ProjectReadOnlyError) {
     return errorResponse("project_read_only", error.message, 423, { headers, instance });
   }
+  const policyResponse = measurementPolicyErrorResponse(error, headers, instance);
+  if (policyResponse) return policyResponse;
   if (error instanceof ProjectDomainRequiredError) {
     return errorResponse("project_domain_required", error.message, 422, { headers, instance });
-  }
-  if (error instanceof LaunchRankCheckRunError) {
-    if (
-      error.code === "measurement_policy_unconfigured" ||
-      error.code === "measurement_policy_unsupported"
-    )
-      return errorResponse("conflict", error.message, 409, {
-        headers,
-        instance,
-        problemDetails: { code: error.code },
-      });
-    if (error.code === "budget_exhausted") {
-      return budgetExhaustedResponse(
-        { headers, instance },
-        {
-          surface: "programmatic",
-          reason: error.budgetReason,
-        },
-      );
-    }
-    if (error.code === "cost_limit_exceeded") {
-      return errorResponse("cost_limit_exceeded", error.message, 422, {
-        headers,
-        instance,
-        problemDetails: { estimated_cost_cents: error.estimatedCostCents },
-      });
-    }
-    return errorResponse("provider_unavailable", error.message, 409, { headers, instance });
   }
   if (error instanceof BudgetExhaustedError) {
     return budgetExhaustedResponse(

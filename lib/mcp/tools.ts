@@ -9,6 +9,7 @@ import { dispatchExtendedToolRoute, providerSettingsBody } from "./extended-tool
 import { dispatchKeywordResearchTool } from "./keyword-research-tools";
 import { dispatchLocalMonitorTool } from "./local-monitor-tools";
 import { dispatchLoopClosureTool } from "./loop-closure-tools";
+import { dispatchMeasurementPolicy } from "./measurement-policy-tools";
 import { operationPath } from "./operation-path";
 import { validateMcpPublicIds } from "./public-id-input";
 import { dispatchRankRunTool } from "./rank-run-tools";
@@ -44,6 +45,8 @@ function dispatchToRest(name: string, input: ToolArgs): RestCall {
   if (aiSearchRoute) return aiSearchRoute;
   const domainRoute = dispatchDomainVerification(name, input);
   if (domainRoute) return domainRoute;
+  const measurementPolicyRoute = dispatchMeasurementPolicy(name, input);
+  if (measurementPolicyRoute) return measurementPolicyRoute;
   const rankRunRoute = dispatchRankRunTool(name, input);
   if (rankRunRoute) return rankRunRoute;
   const localRoute = dispatchLocalMonitorTool(name, input);

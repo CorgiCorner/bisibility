@@ -7,6 +7,7 @@ import { alertRuleSchema, triggeredAlertSchema } from "./openapi-alert-response-
 import { competitorSchemas } from "./openapi-competitor-components";
 import { costEstimateSchema } from "./openapi-cost-estimate-components";
 import { domainVerificationSchemas } from "./openapi-domain-verification";
+import { measurementPolicySchemas } from "./openapi-measurement-policy";
 import { publicIdSchema } from "./openapi-public-id";
 import { rankRunSchemas } from "./openapi-rank-run-components";
 import { savedViewInputSchema, savedViewSchema } from "./openapi-saved-views";
@@ -83,6 +84,7 @@ const notificationPreferenceRequired = [
 
 export const resourceSchemas = {
   ...domainVerificationSchemas,
+  ...measurementPolicySchemas,
   ...rankRunSchemas,
   AlertRule: alertRuleSchema,
   Capability: {

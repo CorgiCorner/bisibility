@@ -62,6 +62,7 @@ export function dataForSeoObservationRun(input: {
   items: readonly unknown[];
   requestPolicy: ObservationRequestPolicy;
   completeness: ObservationCompleteness;
+  completeThrough?: number | null;
   configuredScope: ObservationScope;
   effectiveScope?: ObservationScope | null;
   executedAt: Date;
@@ -105,6 +106,14 @@ export function dataForSeoObservationRun(input: {
       ...policy,
       evidence: {
         ...policy.evidence,
+        ...(input.completeThrough !== undefined
+          ? {
+              completeThrough: {
+                ...policy.evidence.completeThrough,
+                organic_result: input.completeThrough,
+              },
+            }
+          : {}),
         observedAt: captured.observedAt,
         observedThrough: captured.observedThrough,
       },

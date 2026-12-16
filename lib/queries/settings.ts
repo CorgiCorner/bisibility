@@ -6,6 +6,7 @@ import { prisma } from "@/lib/db/prisma";
 import { parsePublicId } from "@/lib/db/public-id";
 import { centsToDollars } from "@/lib/format/currency";
 import { createUserDateTimeFormatter } from "@/lib/format/user-datetime";
+import { providerSupportsStopOnMatch } from "@/lib/measurement-settings/capabilities";
 import { rankCheckBudgetCapCents } from "@/lib/metering/rank-check-budget-read";
 import { monthlySpendCents } from "@/lib/metering/usage-read";
 import { monthUtcRange } from "@/lib/metering/utc-window";
@@ -148,6 +149,9 @@ export async function getSettings(projectId: string, options: { dateFormat?: Dat
   ]);
 
   const primarySerp = primaryProviderConnection(connections, "serp");
+  const serpStopOnMatchSupported = connections.some(
+    (c) => c.kind === "serp" && c.enabled && c.status === "connected" && providerSupportsStopOnMatch(c.provider),
+  );
   const schedule = fullProject.defaults ?? {
     cronExpression: null,
     frequency: "manual" as const,
@@ -226,6 +230,7 @@ export async function getSettings(projectId: string, options: { dateFormat?: Dat
       locationCount: locations.size || 1,
       serpDepth,
       serpStopOnMatch: resolveSerpStopOnMatch(fullProject.defaults?.serpStopOnMatch),
+      serpStopOnMatchSupported,
       schedule: {
         cron_expression: schedule.cronExpression,
         frequency: schedule.frequency,

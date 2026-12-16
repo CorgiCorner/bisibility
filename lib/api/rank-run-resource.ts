@@ -34,6 +34,7 @@ export function publicRankCheckRun(run: ReadRun, projectId: string) {
       failed: run.counts.failed,
       deferred: run.counts.deferred,
       skipped: run.counts.skipped,
+      blocked: run.counts.blocked ?? 0,
       cancelled: run.counts.cancelled,
     },
     counts_basis: run.launchedAt === null ? "planned_or_unlaunched" : "run_snapshot",

@@ -5,6 +5,7 @@ import { ApiNotFoundError } from "./errors";
 const mocks = vi.hoisted(() => ({
   evidence: vi.fn(async () => new Map()),
   reasons: vi.fn(async () => new Map()),
+  failureReasons: vi.fn(async () => new Map()),
   authenticate: vi.fn(),
   readRun: vi.fn(),
   readRuns: vi.fn(),
@@ -12,7 +13,10 @@ const mocks = vi.hoisted(() => ({
   project: vi.fn(),
   keyword: vi.fn(),
 }));
-vi.mock("@/lib/queries/rank-check-run-reasons", () => ({ rankRunDeferralReasons: mocks.reasons }));
+vi.mock("@/lib/queries/rank-check-run-reasons", () => ({
+  rankRunDeferralReasons: mocks.reasons,
+  rankRunFailureReasons: mocks.failureReasons,
+}));
 vi.mock("@/lib/provider-evidence/projection/read-runs", () => ({
   readRunEvidence: mocks.evidence,
 }));
@@ -207,4 +211,40 @@ it("does not expose malformed expiry causes", async () => {
   });
   const response = await request(`projects/${projectRef}/rank-check-runs/${runRef}`);
   expect(await response.json()).toMatchObject({ expiry_blocked_reason: null });
+});
+
+it("includes failure_reasons and additive counts.blocked on run reads", async () => {
+  mocks.readRun.mockResolvedValue({
+    ...run("completed", "failed"),
+    counts: {
+      requested: 3,
+      total: 3,
+      completed: 0,
+      failed: 2,
+      deferred: 0,
+      skipped: 1,
+      blocked: 1,
+      cancelled: 0,
+    },
+  });
+  mocks.failureReasons.mockResolvedValueOnce(
+    new Map([
+      [
+        runRef,
+        [
+          { code: "provider_usage_unconfirmed", count: 2 },
+          { code: "send_unconfirmed", count: 1 },
+        ],
+      ],
+    ]),
+  );
+  const response = await request(`projects/${projectRef}/rank-check-runs/${runRef}`);
+  expect(response.status).toBe(200);
+  expect(await response.json()).toMatchObject({
+    counts: { skipped: 1, blocked: 1, failed: 2 },
+    failure_reasons: [
+      { code: "provider_usage_unconfirmed", count: 2 },
+      { code: "send_unconfirmed", count: 1 },
+    ],
+  });
 });

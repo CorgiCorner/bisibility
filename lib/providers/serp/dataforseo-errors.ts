@@ -1,4 +1,5 @@
 import { ProviderCallError } from "@/lib/providers/call-error";
+import type { ProviderErrorCode } from "@/lib/providers/provider-error-code";
 import type { ProviderCredentials } from "@/lib/providers/types";
 
 export type DataForSeoStatusDetails = { statusCode?: number; statusMessage?: string };
@@ -138,4 +139,30 @@ export function dataForSeoSubmissionRejection(
     null,
     { statusCode, statusMessage },
   );
+}
+
+function classifyDataForSeoError(error: unknown): ProviderErrorCode {
+  if (error instanceof ProviderCallError && error.code === "provider_account_restricted")
+    return error.code;
+  if (error instanceof DataForSeoBillingError) return "provider_billing";
+  if (error instanceof DataForSeoValidationError) return "provider_validation";
+  if (error instanceof DataForSeoError) {
+    const status = error.httpStatus;
+    if (status === 402) return "provider_billing";
+    if (status === 401 || status === 403) return "provider_auth";
+    if (status === 429) return "provider_rate_limited";
+    if (error.statusCode === 40501 || error.statusCode === 40506 || error.statusCode === 40507) {
+      return "provider_validation";
+    }
+    const message = error.message.toLowerCase();
+    if (/payment required|negative balance|insufficient funds?/.test(message)) {
+      return "provider_billing";
+    }
+  }
+  return "provider_transient";
+}
+
+export function withProviderErrorCode<T extends ProviderCallError>(error: T): T {
+  error.code = classifyDataForSeoError(error);
+  return error;
 }

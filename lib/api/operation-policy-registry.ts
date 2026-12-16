@@ -88,6 +88,8 @@ export const operationPolicy = {
   getMe: policy("GET", "/me", "read"),
   getAnalyticsConsent: policy("GET", "/me/analytics-consent", "read"),
   updateAnalyticsConsent: policy("PUT", "/me/analytics-consent", "write"),
+  getMeasurementPolicy: policy("GET", "/projects/{project_id}/measurement-policy", "read"),
+  configureMeasurementPolicy: policy("PUT", "/projects/{project_id}/measurement-policy", "write"),
   getNotificationPreferences: policy(
     "GET",
     "/projects/{project_id}/notification-preferences",
