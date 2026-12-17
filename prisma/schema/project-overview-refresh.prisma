@@ -6,8 +6,10 @@ model ProjectOverviewSchedule {
   project               Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
   domainOverviewCadence String    @default("inherit") // inherit | off | weekly | monthly
   backlinksCadence      String    @default("off")     // off | monthly
-  siteAuditCadence      String    @default("off")     // off | weekly | monthly
-  siteAuditMaxPages     Int?
+  siteAuditCadence         String    @default("off")     // off | weekly | monthly
+  siteAuditMaxPages        Int?
+  siteAuditPausedReason    String?
+  siteAuditPauseNotifiedAt DateTime?
   lastDomainOverviewAt  DateTime?
   lastBacklinksAt       DateTime?
   lastSiteAuditAt       DateTime?

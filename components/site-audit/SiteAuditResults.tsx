@@ -8,27 +8,18 @@ import { PillBadge } from "@/components/ui/Pill";
 import { SummaryStrip } from "@/components/ui/SummaryStrip";
 import { ToolbarSearch } from "@/components/ui/ToolbarSearch";
 import { auditFailureReason } from "@/lib/site-audit/failure";
-import { auditCoverage, hasAuditContent } from "@/lib/site-audit/presentation";
+import {
+  auditCoverage,
+  hasAuditContent,
+  numericIssueKeys,
+  plainIssueKeys,
+} from "@/lib/site-audit/presentation";
 import type { SiteAuditIssue, SiteAuditPage, SiteAuditResult } from "@/lib/site-audit/schema";
 import { cn } from "@/lib/ui/cn";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { SiteAuditPageDetailsDrawer } from "./SiteAuditPageDetailsDrawer";
 import { siteAuditTableLayout } from "./site-audit-table-layout";
-
-const numericIssueKeys = {
-  http_error: "issues.http_error",
-  h1_count: "issues.h1_count",
-  missing_image_alt: "issues.missing_image_alt",
-  broken_internal_link: "issues.broken_internal_link",
-} as const;
-const plainIssueKeys = {
-  missing_title: "issues.missing_title",
-  missing_description: "issues.missing_description",
-  noindex: "issues.noindex",
-  non_html: "issues.non_html",
-  robots_disallowed: "issues.robots_disallowed",
-} as const;
 
 type AuditRow = SiteAuditPage & { id: string };
 

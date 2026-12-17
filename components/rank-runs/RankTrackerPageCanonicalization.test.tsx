@@ -83,6 +83,12 @@ vi.mock("@/lib/queries/rank-check-runs", () => ({
 vi.mock("@/lib/queries/rank-tracker-list", () => ({
   getRankTrackerKeywordList: mocks.getRankTrackerKeywordList,
 }));
+vi.mock("@/lib/queries/rank-tracker-competitor-compare", () => ({
+  loadRankTrackerCompetitorCompareData: vi.fn(async () => ({
+    competitors: [],
+    comparison: null,
+  })),
+}));
 vi.mock("@/lib/queries/saved-keywords", () => ({
   listSavedKeywords: mocks.listSavedKeywords,
   savedKeywordCount: mocks.savedKeywordCount,

@@ -514,7 +514,29 @@
       "openSaved": "Відкрити збережений результат",
       "confirmRepeat": "Запустити новий пошук",
       "savedShown": "Показано збережений результат. Запустіть новий пошук, щоб отримати актуальні дані.",
-      "searchedAt": "Пошук: {date}"
+      "searchedAt": "Пошук: {date}",
+      "yourSite": "Ваш сайт",
+      "competitor": "Конкурент",
+      "trackCompetitor": "Відстежувати",
+      "trackingCompetitor": "Додавання…"
+    },
+    "competitorCompare": {
+      "barAria": "Порівняння конкурентів",
+      "compareLabel": "Порівняти",
+      "selectAria": "Вибрати конкурента",
+      "none": "Вимк.",
+      "filterAria": "Фільтри порівняння",
+      "filterAll": "Усі ({count})",
+      "filterOutranks": "Випереджає вас ({count})",
+      "filterRivalOnly": "Лише конкурент ({count})",
+      "filterYouLead": "Ви попереду ({count})",
+      "openKeywordGap": "Keyword Gap",
+      "gap": "Різниця",
+      "gapTitle": "Різниця позицій щодо конкурента",
+      "tied": "Рівно",
+      "rivalOnly": "Лише конкурент",
+      "onlyYou": "Лише ви",
+      "notInMarket": "Поза ринком"
     }
   }
 }

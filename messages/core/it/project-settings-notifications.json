@@ -15,7 +15,8 @@
       "unavailable": "{label} non è disponibile",
       "unavailableHelp": "Un trattino indica che il canale non esiste per quell’evento - il report settimanale è un’email e viene inviato solo una volta a settimana. Le email di invito sono transazionali e vanno a chi è invitato; queste preferenze non le controllano.",
       "saveError": "Non è stato possibile confermare lo stato del salvataggio. Sono mostrate le preferenze salvate.",
-      "providerIncident": "Incidenti del provider"
+      "providerIncident": "Incidenti del provider",
+      "siteAudit": "Site audit"
     },
     "delivery": {
       "title": "Indirizzo di recapito",
@@ -44,6 +45,19 @@
         "all": "Ogni riepilogo dei controlli",
         "important": "Cambiamenti significativi e controlli non riusciti",
         "none": "Riepiloghi dei controlli disattivati"
+      }
+    },
+    "siteAudit": {
+      "mode": "Site audit emails",
+      "modes": {
+        "every_crawl": "Every crawl",
+        "changes_or_errors": "Errors & changes",
+        "off": "Off"
+      },
+      "optionDescriptions": {
+        "every_crawl": "Send after every completed audit",
+        "changes_or_errors": "Only when errors or changes appear",
+        "off": "Site audit emails off"
       }
     }
   }

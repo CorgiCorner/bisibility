@@ -207,6 +207,13 @@ export function competitorSetColumns({
           projectRef && onNavigate
             ? [
                 {
+                  label: t("jumpCompareRankTracker"),
+                  onSelect: () =>
+                    onNavigate(
+                      `${appPath(projectRef, "rank-tracker")}?compare=${encodeURIComponent(row.original.publicId)}`,
+                    ),
+                },
+                {
                   label: t("jumpKeywordGap"),
                   onSelect: () =>
                     onNavigate(

@@ -15,7 +15,10 @@
       "validTitle": "Zastaviť správy od zakladateľa?",
       "notificationTitle": "Zastaviť tieto e-maily projektu?",
       "notificationDescription": "Tento typ e-mailu pre tento projekt ti prestane chodiť. Ostatné predvoľby e-mailu ostanú bez zmeny.",
-      "notificationSuccess": "Tento typ e-mailu pre tento projekt už dostávať nebudeš."
+      "notificationSuccess": "Tento typ e-mailu pre tento projekt už dostávať nebudeš.",
+      "siteAuditAllTitle": "Stop all Site Audit emails?",
+      "siteAuditAllDescription": "You will stop receiving scheduled and manual Site Audit summary emails across all your projects.",
+      "siteAuditAllSuccess": "You are unsubscribed from all Site Audit notification emails."
     },
     "button": {
       "error": "Predvoľbu sa nepodarilo aktualizovať. Skús to znova.",

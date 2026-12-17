@@ -15,7 +15,10 @@
       "validTitle": "Ngừng nhận email hỏi thăm từ người sáng lập?",
       "notificationTitle": "Ngừng nhận các email dự án này?",
       "notificationDescription": "Bạn sẽ ngừng nhận loại email này cho dự án này. Các tùy chọn email khác được giữ nguyên.",
-      "notificationSuccess": "Bạn sẽ không còn nhận loại email này cho dự án này."
+      "notificationSuccess": "Bạn sẽ không còn nhận loại email này cho dự án này.",
+      "siteAuditAllTitle": "Stop all Site Audit emails?",
+      "siteAuditAllDescription": "You will stop receiving scheduled and manual Site Audit summary emails across all your projects.",
+      "siteAuditAllSuccess": "You are unsubscribed from all Site Audit notification emails."
     },
     "button": {
       "error": "Chúng tôi không thể cập nhật tùy chọn của bạn. Vui lòng thử lại.",

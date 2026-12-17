@@ -512,7 +512,9 @@
           "refetch": "Friss AI Overview lekérése",
           "load": "AI Overview betöltése",
           "notLoaded": "Észlelve, a tartalom nincs betöltve"
-        }
+        },
+        "trackCompetitor": "Követés",
+        "trackingCompetitor": "Hozzáadás…"
       },
       "comparison": {
         "entered": "Belépett",

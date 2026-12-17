@@ -512,7 +512,9 @@
           "refetch": "Dohvati novi AI Overview",
           "load": "Učitaj pregled",
           "notLoaded": "Otkriveno, sadržaj nije učitan"
-        }
+        },
+        "trackCompetitor": "Prati",
+        "trackingCompetitor": "Dodavanje…"
       },
       "comparison": {
         "entered": "Novi ulaz",

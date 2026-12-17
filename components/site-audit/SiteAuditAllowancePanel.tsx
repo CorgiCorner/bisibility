@@ -81,7 +81,12 @@ export function SiteAuditAllowancePanel({
       ) : null}
       {verifyMore ? (
         verification ? (
-          <div>
+          <div className="grid justify-items-start gap-2">
+            {allowance.maxPages === 0 ? (
+              <p className="m-0 text-fg">
+                {t("allowance.verifyPrompt", { limit: allowance.verifiedMaxPages })}
+              </p>
+            ) : null}
             <Button
               size="input"
               variant="outline"

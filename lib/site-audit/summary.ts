@@ -1,3 +1,4 @@
+import { computeSiteAuditHealthScore } from "./audit-diff";
 import { URL_DISCOVERY_LIMITATION } from "./frontier";
 import type { CrawlStopReason } from "./run-contract";
 import type { SiteAuditPage, SiteAuditResult } from "./schema";
@@ -15,6 +16,7 @@ export function auditRunSummary(input: {
     pages: number;
     errors: number;
     warnings: number;
+    notices?: number;
     indexable: number;
     unavailable: number;
   };
@@ -57,20 +59,31 @@ export function auditRunSummary(input: {
           pages: input.totals.pages,
           errors: input.totals.errors,
           warnings: input.totals.warnings,
+          notices: input.totals.notices ?? 0,
           indexable: input.totals.indexable,
+          healthScore: computeSiteAuditHealthScore(input.totals.pages, input.totals.errors),
         }
-      : {
-          pages: pages.length,
-          errors: pages.reduce(
+      : (() => {
+          const errors = pages.reduce(
             (sum, page) => sum + page.issues.filter((issue) => issue.severity === "error").length,
             0,
-          ),
-          warnings: pages.reduce(
-            (sum, page) => sum + page.issues.filter((issue) => issue.severity === "warning").length,
-            0,
-          ),
-          indexable: pages.filter((page) => page.indexable).length,
-        },
+          );
+          return {
+            pages: pages.length,
+            errors,
+            warnings: pages.reduce(
+              (sum, page) =>
+                sum + page.issues.filter((issue) => issue.severity === "warning").length,
+              0,
+            ),
+            notices: pages.reduce(
+              (sum, page) => sum + page.issues.filter((issue) => issue.severity === "info").length,
+              0,
+            ),
+            indexable: pages.filter((page) => page.indexable).length,
+            healthScore: computeSiteAuditHealthScore(pages.length, errors),
+          };
+        })(),
     limitations: [
       "HTTP crawl only; JavaScript rendering and Lighthouse are not included.",
       "Only sampled pages are included in this summary; use paginated pages for the full crawl.",

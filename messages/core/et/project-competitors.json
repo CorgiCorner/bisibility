@@ -254,7 +254,8 @@
       "jumpBacklinks": "Kontrolli Backlinks",
       "jumpAiVisibility": "Ava AI Visibility",
       "jumpSetAlert": "Määra möödumise teavitus",
-      "brandNameIdentityConflict": "Brändinime ja domeeni ei saa välistada."
+      "brandNameIdentityConflict": "Brändinime ja domeeni ei saa välistada.",
+      "jumpCompareRankTracker": "Võrdle Rank Trackeris"
     },
     "discovery": {
       "title": "Avasta orgaanilised konkurendid",

@@ -15,7 +15,10 @@
       "validTitle": "Oprești mesajele periodice de la fondator?",
       "notificationTitle": "Oprești aceste emailuri de proiect?",
       "notificationDescription": "Nu vei mai primi acest tip de email pentru acest proiect. Celelalte preferințe email rămân neschimbate.",
-      "notificationSuccess": "Nu vei mai primi acest tip de email pentru acest proiect."
+      "notificationSuccess": "Nu vei mai primi acest tip de email pentru acest proiect.",
+      "siteAuditAllTitle": "Stop all Site Audit emails?",
+      "siteAuditAllDescription": "You will stop receiving scheduled and manual Site Audit summary emails across all your projects.",
+      "siteAuditAllSuccess": "You are unsubscribed from all Site Audit notification emails."
     },
     "button": {
       "error": "Nu am putut actualiza preferința ta. Încearcă din nou.",

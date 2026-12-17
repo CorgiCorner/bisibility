@@ -514,7 +514,29 @@
       "openSaved": "Atidaryti įrašytą rezultatą",
       "confirmRepeat": "Vykdyti naują paiešką",
       "savedShown": "Rodomas įrašytas rezultatas. Norėdami naujausių duomenų, vykdykite naują paiešką.",
-      "searchedAt": "Ieškota {date}"
+      "searchedAt": "Ieškota {date}",
+      "yourSite": "Jūsų svetainė",
+      "competitor": "Konkurentas",
+      "trackCompetitor": "Sekti",
+      "trackingCompetitor": "Pridedama…"
+    },
+    "competitorCompare": {
+      "barAria": "Konkurentų palyginimas",
+      "compareLabel": "Palyginti",
+      "selectAria": "Pasirinkti konkurentą",
+      "none": "Išjungta",
+      "filterAria": "Palyginimo filtrai",
+      "filterAll": "Visi ({count})",
+      "filterOutranks": "Lenkia jus ({count})",
+      "filterRivalOnly": "Tik konkurentas ({count})",
+      "filterYouLead": "Pirmaujate ({count})",
+      "openKeywordGap": "Keyword Gap",
+      "gap": "Skirtumas",
+      "gapTitle": "Pozicijų skirtumas nuo konkurento",
+      "tied": "Lygiosios",
+      "rivalOnly": "Tik konkurentas",
+      "onlyYou": "Tik jūs",
+      "notInMarket": "Ne rinkoje"
     }
   }
 }

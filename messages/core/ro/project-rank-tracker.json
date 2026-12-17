@@ -514,7 +514,29 @@
       "openSaved": "Deschide rezultatul salvat",
       "confirmRepeat": "Rulează o căutare nouă",
       "savedShown": "Rezultatul salvat este afișat. Rulează o căutare nouă pentru date actuale.",
-      "searchedAt": "Căutat la {date}"
+      "searchedAt": "Căutat la {date}",
+      "yourSite": "Site-ul tău",
+      "competitor": "Competitor",
+      "trackCompetitor": "Urmărește",
+      "trackingCompetitor": "Se adaugă…"
+    },
+    "competitorCompare": {
+      "barAria": "Comparație competitori",
+      "compareLabel": "Compară",
+      "selectAria": "Alege competitorul",
+      "none": "Oprit",
+      "filterAria": "Filtre de comparație",
+      "filterAll": "Toate ({count})",
+      "filterOutranks": "Te depășește ({count})",
+      "filterRivalOnly": "Doar competitor ({count})",
+      "filterYouLead": "Conduci ({count})",
+      "openKeywordGap": "Keyword Gap",
+      "gap": "Diferență",
+      "gapTitle": "Diferență de poziție față de competitor",
+      "tied": "Egalitate",
+      "rivalOnly": "Doar competitor",
+      "onlyYou": "Doar tu",
+      "notInMarket": "În afara pieței"
     }
   }
 }

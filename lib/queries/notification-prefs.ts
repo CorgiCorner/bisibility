@@ -3,7 +3,10 @@ import "server-only";
 import { type Actor, authorize } from "@/lib/auth/authorize";
 import { prisma } from "@/lib/db/prisma";
 import { checkPreferenceSelect, checkPreferenceView } from "@/lib/notifications/check-preferences";
-import type { CheckNotificationSettingValue } from "@/lib/notifications/preference-defaults";
+import type {
+  CheckNotificationSettingValue,
+  SiteAuditEmailModeValue,
+} from "@/lib/notifications/preference-defaults";
 import { notificationPreferencesForMissingRow } from "@/lib/notifications/preference-defaults";
 import { getQueryActor } from "./_auth";
 
@@ -27,6 +30,9 @@ export type NotificationPreferencesView = {
   inviteInApp: boolean;
   projectId: string;
   reportEmail: boolean;
+  siteAuditEmail?: boolean;
+  siteAuditEmailMode?: SiteAuditEmailModeValue;
+  siteAuditInApp?: boolean;
   slackAvailable: boolean;
   webhookAvailable: boolean;
 };
@@ -44,6 +50,9 @@ const defaultPreferences = {
   inviteEmail: missingPreferences.inviteEmail,
   inviteInApp: missingPreferences.inviteInApp,
   reportEmail: missingPreferences.reportEmail,
+  siteAuditEmail: missingPreferences.siteAuditEmail,
+  siteAuditEmailMode: missingPreferences.siteAuditEmailMode,
+  siteAuditInApp: missingPreferences.siteAuditInApp,
 };
 
 const preferenceSelect = {
@@ -58,6 +67,9 @@ const preferenceSelect = {
   inviteEmail: true,
   inviteInApp: true,
   reportEmail: true,
+  siteAuditEmail: true,
+  siteAuditEmailMode: true,
+  siteAuditInApp: true,
 };
 
 export async function readNotificationPreferencesFor(

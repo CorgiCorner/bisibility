@@ -514,7 +514,29 @@
       "openSaved": "Odprite shranjen rezultat",
       "confirmRepeat": "Zaženite novo iskanje",
       "savedShown": "Prikazan je shranjen rezultat. Za aktualne podatke zaženite novo iskanje.",
-      "searchedAt": "Iskano {date}"
+      "searchedAt": "Iskano {date}",
+      "yourSite": "Vaše spletno mesto",
+      "competitor": "Konkurent",
+      "trackCompetitor": "Sledi",
+      "trackingCompetitor": "Dodajanje…"
+    },
+    "competitorCompare": {
+      "barAria": "Primerjava konkurentov",
+      "compareLabel": "Primerjaj",
+      "selectAria": "Izberi konkurenta",
+      "none": "Izklopljeno",
+      "filterAria": "Filtri primerjave",
+      "filterAll": "Vse ({count})",
+      "filterOutranks": "Pred vami ({count})",
+      "filterRivalOnly": "Samo konkurent ({count})",
+      "filterYouLead": "Vodite ({count})",
+      "openKeywordGap": "Keyword Gap",
+      "gap": "Razlika",
+      "gapTitle": "Razlika v uvrstitvi glede na konkurenta",
+      "tied": "Izenačeno",
+      "rivalOnly": "Samo konkurent",
+      "onlyYou": "Samo vi",
+      "notInMarket": "Ni na trgu"
     }
   }
 }

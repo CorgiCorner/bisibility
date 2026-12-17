@@ -15,7 +15,10 @@
       "validTitle": "創業者からの近況メールを停止しますか？",
       "notificationTitle": "このプロジェクトのメールを停止しますか？",
       "notificationDescription": "このプロジェクトのこの種類のメールを停止します。他のメール設定は変更されません。",
-      "notificationSuccess": "このプロジェクトのこの種類のメールは送信されなくなります。"
+      "notificationSuccess": "このプロジェクトのこの種類のメールは送信されなくなります。",
+      "siteAuditAllTitle": "Stop all Site Audit emails?",
+      "siteAuditAllDescription": "You will stop receiving scheduled and manual Site Audit summary emails across all your projects.",
+      "siteAuditAllSuccess": "You are unsubscribed from all Site Audit notification emails."
     },
     "button": {
       "error": "設定を更新できませんでした。再試行してください。",

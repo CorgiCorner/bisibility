@@ -254,7 +254,8 @@
       "jumpBacklinks": "Переглянути Backlinks",
       "jumpAiVisibility": "Відкрити AI Visibility",
       "jumpSetAlert": "Налаштувати сповіщення про обгін",
-      "brandNameIdentityConflict": "Назву бренду та домен не можна виключити."
+      "brandNameIdentityConflict": "Назву бренду та домен не можна виключити.",
+      "jumpCompareRankTracker": "Порівняти в Rank Tracker"
     },
     "discovery": {
       "title": "Знайдіть органічних конкурентів",

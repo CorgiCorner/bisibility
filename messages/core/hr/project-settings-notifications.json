@@ -15,7 +15,8 @@
       "unavailable": "Kanal {label} nije dostupan",
       "unavailableHelp": "Crta znači da kanal ne postoji za taj događaj - tjedno izvješće dolazi emailom i šalje se samo jednom tjedno. Emailovi s pozivnicama transakcijski su i šalju se pozvanom korisniku; ove postavke njih ne kontroliraju.",
       "saveError": "Status spremanja nije bilo moguće potvrditi. Prikazuju se spremljene postavke.",
-      "providerIncident": "Incidenti pružatelja"
+      "providerIncident": "Incidenti pružatelja",
+      "siteAudit": "Site audit"
     },
     "delivery": {
       "title": "Adresa za isporuku",
@@ -44,6 +45,19 @@
         "all": "Svaki sažetak provjere",
         "important": "Značajne promjene i greške",
         "none": "Sažeci provjera isključeni"
+      }
+    },
+    "siteAudit": {
+      "mode": "Site audit emails",
+      "modes": {
+        "every_crawl": "Every crawl",
+        "changes_or_errors": "Errors & changes",
+        "off": "Off"
+      },
+      "optionDescriptions": {
+        "every_crawl": "Send after every completed audit",
+        "changes_or_errors": "Only when errors or changes appear",
+        "off": "Site audit emails off"
       }
     }
   }

@@ -512,7 +512,9 @@
           "refetch": "Nieuwe AI Overview ophalen",
           "load": "AI Overview laden",
           "notLoaded": "Gedetecteerd, inhoud niet geladen"
-        }
+        },
+        "trackCompetitor": "Volgen",
+        "trackingCompetitor": "Toevoegen…"
       },
       "comparison": {
         "entered": "Binnengekomen",

@@ -5,12 +5,23 @@ import type { RetrievedResults } from "@/lib/checks/contract";
 import type { TrackedCompetitor } from "@/lib/competitors/serp-comparison";
 import { useTranslations } from "next-intl";
 import { RetrievedResultsLadder } from "./RetrievedResultsLadder";
+import type { AddSerpCompetitorAction } from "./SerpRowCompetitorControl";
 
 export function SnapshotExtensionResults({
+  addCompetitorAction,
+  allTrackedCompetitorDomains,
+  canCreateCompetitor,
+  ownDomain,
+  projectRef,
   results,
   competitors,
   formatDateTime,
 }: Readonly<{
+  addCompetitorAction?: AddSerpCompetitorAction;
+  allTrackedCompetitorDomains?: readonly string[];
+  canCreateCompetitor?: boolean;
+  ownDomain?: string;
+  projectRef?: string;
   results: Extract<RetrievedResults, { tier: "full" }>;
   competitors: readonly TrackedCompetitor[];
   formatDateTime: (value: string) => string;
@@ -42,6 +53,11 @@ export function SnapshotExtensionResults({
             <PaymentChargeLine original payment={page.payment} />
           </div>
           <RetrievedResultsLadder
+            addCompetitorAction={addCompetitorAction}
+            allTrackedCompetitorDomains={allTrackedCompetitorDomains}
+            canCreateCompetitor={canCreateCompetitor}
+            ownDomain={ownDomain}
+            projectRef={projectRef}
             startRank={page.start + 1}
             storedGaps
             competitors={competitors}

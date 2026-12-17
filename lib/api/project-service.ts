@@ -65,6 +65,9 @@ export async function createProjectRecordInTransaction(
       // Provider allocations stay null until an explicit allocation change or legacy backfill.
       publicId: makePublicId("prj"),
       trackingScope: data.trackingScope,
+      ...(data.domain?.trim()
+        ? { overviewSchedule: { create: { siteAuditCadence: "weekly" } } }
+        : {}),
     },
     select: projectSelect,
   });

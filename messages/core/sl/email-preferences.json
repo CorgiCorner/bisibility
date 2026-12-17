@@ -15,7 +15,10 @@
       "validTitle": "Želite izklopiti sporočila ustanovitelja?",
       "notificationTitle": "Želite izklopiti ta projektna e-poštna sporočila?",
       "notificationDescription": "Te vrste e-poštnih sporočil za ta projekt ne boste več prejemali. Druge nastavitve e-pošte ostanejo nespremenjene.",
-      "notificationSuccess": "Te vrste e-poštnih sporočil za ta projekt ne boste več prejemali."
+      "notificationSuccess": "Te vrste e-poštnih sporočil za ta projekt ne boste več prejemali.",
+      "siteAuditAllTitle": "Stop all Site Audit emails?",
+      "siteAuditAllDescription": "You will stop receiving scheduled and manual Site Audit summary emails across all your projects.",
+      "siteAuditAllSuccess": "You are unsubscribed from all Site Audit notification emails."
     },
     "button": {
       "error": "Vaše nastavitve ni bilo mogoče posodobiti. Poskusite znova.",

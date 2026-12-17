@@ -25,6 +25,7 @@ export async function refreshProjectOverviewBatchActivity(cursor: string | null)
                 OR: [
                   { overviewSchedule: { is: null } },
                   { overviewSchedule: { is: { domainOverviewCadence: { not: "off" } } } },
+                  { overviewSchedule: { is: { siteAuditCadence: { in: ["weekly", "monthly"] } } } },
                 ],
               },
             ]

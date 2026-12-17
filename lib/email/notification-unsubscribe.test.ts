@@ -7,9 +7,14 @@ vi.mock("node:crypto", async (importOriginal) => {
   return { ...crypto, createDecipheriv: vi.fn(crypto.createDecipheriv) };
 });
 
-const m = vi.hoisted(() => ({ upsert: vi.fn() }));
+const m = vi.hoisted(() => ({ upsert: vi.fn(), userUpdate: vi.fn() }));
 vi.mock("@/lib/providers/crypto", () => ({ getPurposeSecretKeys: () => [Buffer.alloc(32, 7)] }));
-vi.mock("@/lib/db/prisma", () => ({ prisma: { notificationPreference: { upsert: m.upsert } } }));
+vi.mock("@/lib/db/prisma", () => ({
+  prisma: {
+    notificationPreference: { upsert: m.upsert },
+    user: { update: m.userUpdate },
+  },
+}));
 
 import {
   createNotificationUnsubscribeToken,
@@ -49,7 +54,7 @@ it("keeps refusing unsubscribe in the legacy read-only snapshot, which sends no 
   expect(await unsubscribeNotificationEmail(ownerToken())).toBe(false);
   expect(m.upsert).not.toHaveBeenCalled();
 });
-it.each(["alert", "report"] as const)(
+it.each(["alert", "report", "site_audit"] as const)(
   "opts out only the named project and %s stream",
   async (stream) => {
     const token = createNotificationUnsubscribeToken({
@@ -59,14 +64,32 @@ it.each(["alert", "report"] as const)(
     });
     expect(token).not.toContain("user-a");
     expect(await unsubscribeNotificationEmail(token)).toBe(true);
-    const field = stream === "alert" ? "alertEmail" : "reportEmail";
+    const data =
+      stream === "alert"
+        ? { alertEmail: false }
+        : stream === "site_audit"
+          ? { siteAuditEmail: false, siteAuditEmailMode: "off" }
+          : { reportEmail: false };
     expect(m.upsert).toHaveBeenCalledWith({
       where: { userId_projectId: { userId: "user-a", projectId: "project-a" } },
-      create: { userId: "user-a", projectId: "project-a", [field]: false },
-      update: { [field]: false },
+      create: { userId: "user-a", projectId: "project-a", ...data },
+      update: data,
     });
   },
 );
+it("opts out of all site audit emails globally for site_audit_all stream", async () => {
+  const token = createNotificationUnsubscribeToken({
+    userId: "user-a",
+    projectId: "project-a",
+    stream: "site_audit_all",
+  });
+  expect(await unsubscribeNotificationEmail(token)).toBe(true);
+  expect(m.userUpdate).toHaveBeenCalledWith({
+    where: { id: "user-a" },
+    data: { siteAuditEmailUnsubscribedAt: expect.any(Date) },
+  });
+  expect(m.upsert).not.toHaveBeenCalled();
+});
 it("rejects tampered and expired tokens", async () => {
   const token = createNotificationUnsubscribeToken(
     { userId: "user-a", projectId: "project-a", stream: "alert" },

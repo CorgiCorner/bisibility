@@ -304,3 +304,59 @@ it("adding a second provider only selects it, without charging or searching", as
   expect(service.preview).not.toHaveBeenCalled();
   expect(service.launch).not.toHaveBeenCalled();
 });
+
+it("renders Your site, Competitor link, and 1-click Track action on SERP Playground results", async () => {
+  const { SerpPlaygroundResults } = await import("./SerpPlaygroundResults");
+  const addCompetitorAction = vi.fn(async () => ({ ok: true }));
+  const baseResult = run.sides[0].result;
+  if (!baseResult) throw new Error("Expected fixture result");
+  const sampleRun: ComparisonRun = {
+    ...run,
+    sides: [
+      {
+        ...run.sides[0],
+        result: {
+          ...baseResult,
+          results: [
+            { rank: 1, url: "https://mysite.com/post", title: "Mine", domain: "mysite.com" },
+            { rank: 2, url: "https://rival.com/guide", title: "Rival", domain: "rival.com" },
+            {
+              rank: 3,
+              url: "https://www.prospect.com/a",
+              title: "Prospect",
+              domain: "www.prospect.com",
+            },
+          ],
+        },
+      },
+    ],
+  };
+
+  render(
+    <SerpPlaygroundResults
+      addCompetitorAction={addCompetitorAction}
+      canCreateCompetitor
+      competitors={[{ domain: "rival.com", label: "Rival", publicId: "cmp_1" }]}
+      loading={false}
+      ownDomain="mysite.com"
+      projectRef="prj_test"
+      providers={["dataforseo"]}
+      run={sampleRun}
+      view="serp"
+    />,
+  );
+
+  expect(screen.getByText("Your site")).toBeVisible();
+  expect(screen.getByRole("link", { name: "Competitor" })).toHaveAttribute(
+    "href",
+    "/app/prj_test/competitors?tab=gap&view=&rival=rival.com",
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Track" }));
+  await waitFor(() =>
+    expect(addCompetitorAction).toHaveBeenCalledWith({
+      domain: "prospect.com",
+      projectId: "prj_test",
+    }),
+  );
+  expect(await screen.findAllByRole("link", { name: "Competitor" })).toHaveLength(2);
+});

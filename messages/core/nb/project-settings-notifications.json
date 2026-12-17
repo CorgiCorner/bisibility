@@ -15,7 +15,8 @@
       "unavailable": "{label} er ikke tilgjengelig",
       "unavailableHelp": "En strek betyr at kanalen ikke finnes for den hendelsen. Ukesrapporten er en e-post og sendes bare én gang i uken. Invitasjons-e-poster er transaksjonsmeldinger og sendes til den inviterte. Disse preferansene styrer dem ikke.",
       "saveError": "Lagringsstatusen kunne ikke bekreftes. Viser de lagrede preferansene.",
-      "providerIncident": "Leverandørhendelser"
+      "providerIncident": "Leverandørhendelser",
+      "siteAudit": "Site audit"
     },
     "delivery": {
       "title": "Leveringsadresse",
@@ -44,6 +45,19 @@
         "all": "Alle sjekksammendrag",
         "important": "Vesentlige endringer og feil",
         "none": "Sjekksammendrag av"
+      }
+    },
+    "siteAudit": {
+      "mode": "Site audit emails",
+      "modes": {
+        "every_crawl": "Every crawl",
+        "changes_or_errors": "Errors & changes",
+        "off": "Off"
+      },
+      "optionDescriptions": {
+        "every_crawl": "Send after every completed audit",
+        "changes_or_errors": "Only when errors or changes appear",
+        "off": "Site audit emails off"
       }
     }
   }

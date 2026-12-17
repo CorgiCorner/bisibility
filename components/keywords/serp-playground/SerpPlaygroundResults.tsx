@@ -1,12 +1,17 @@
 "use client";
 import { ResolveSerpUrls } from "@/components/keywords/ResolveSerpUrls";
 import { SerpFeatureSummary } from "@/components/keywords/SerpFeatureSummary";
+import {
+  type AddSerpCompetitorAction,
+  SerpRowCompetitorControl,
+} from "@/components/keywords/SerpRowCompetitorControl";
 import { Card } from "@/components/ui/Card";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ProviderLogo } from "@/components/ui/ProviderLogo";
 import { Spinner } from "@/components/ui/Spinner";
 import { formatMeasuredPaymentAmount } from "@/lib/action-payment/format";
+import { matchingCompetitor, type TrackedCompetitor } from "@/lib/competitors/serp-comparison";
 import { centsToCreditMillis, formatCreditPrice } from "@/lib/format/credit-count";
 import { centsToDollars } from "@/lib/format/currency";
 import type { ComparisonProvider, ComparisonRun } from "@/lib/provider-comparison/types";
@@ -14,13 +19,27 @@ import { isResolvableRedirect } from "@/lib/providers/serp/google-redirect";
 import { featureUrls } from "@/lib/serp-url-repair/presentation";
 import { MagnifyingGlassIcon } from "@phosphor-icons/react/dist/csr/MagnifyingGlass";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useState } from "react";
 import { AddPlaygroundProvider } from "./AddPlaygroundProvider";
 import { providerLabels } from "./provider-labels";
 import { RawProviderResult } from "./RawProviderResult";
 import { SavePlaygroundResult } from "./SavePlaygroundResult";
 
+function safeHost(domain: string | null, url: string): string {
+  if (domain?.trim()) return domain.trim();
+  try {
+    return new URL(url).hostname;
+  } catch {
+    return "";
+  }
+}
+
 export { providerLabels } from "./provider-labels";
 export function SerpPlaygroundResults({
+  addCompetitorAction,
+  canCreateCompetitor = false,
+  competitors = [],
+  ownDomain,
   providers,
   run,
   view,
@@ -31,6 +50,10 @@ export function SerpPlaygroundResults({
   onAddProvider,
   onResolved,
 }: {
+  addCompetitorAction?: AddSerpCompetitorAction;
+  canCreateCompetitor?: boolean;
+  competitors?: readonly TrackedCompetitor[];
+  ownDomain?: string | null;
   providers: readonly ComparisonProvider[];
   run: ComparisonRun | null;
   view: "serp" | "json" | "provider";
@@ -44,6 +67,7 @@ export function SerpPlaygroundResults({
   const t = useTranslations("projectRankTracker.serpPlayground");
   const format = useFormatter();
   const locale = useLocale();
+  const [locallyTracked, setLocallyTracked] = useState<ReadonlySet<string>>(() => new Set());
   const comparisonKinds = [
     ...new Set(
       run?.sides.flatMap(
@@ -160,30 +184,47 @@ export function SerpPlaygroundResults({
                 <EmptyState compact title={t("noResults")} description={t("noResultsHelp")} />
               ) : (
                 <ol className="m-0 max-h-[580px] list-none divide-y divide-border-soft overflow-auto p-0">
-                  {result.results.map((row, index) => (
-                    <li
-                      key={`${row.rank}:${row.url}:${index}`}
-                      className="grid grid-cols-[1.5rem_minmax(0,1fr)] gap-3 px-5 py-4"
-                    >
-                      <span className="pt-1 text-xs tabular-nums text-fg-muted">
-                        {format.number(row.rank)}
-                      </span>
-                      <div className="min-w-0">
-                        <p className="m-0 break-all text-xs text-fg-muted">
-                          {row.domain || new URL(row.url).hostname}
-                        </p>
-                        <a
-                          href={row.url}
-                          target="_blank"
-                          rel="noreferrer noopener"
-                          className="mt-1 block break-words text-sm font-medium text-fg underline-offset-4 hover:underline"
-                        >
-                          {row.title || row.url}
-                        </a>
-                        <p className="mb-0 mt-1 truncate text-xs text-fg-muted">{row.url}</p>
-                      </div>
-                    </li>
-                  ))}
+                  {result.results.map((row, index) => {
+                    const host = safeHost(row.domain, row.url);
+                    return (
+                      <li
+                        key={`${row.rank}:${row.url}:${index}`}
+                        className="grid grid-cols-[1.5rem_minmax(0,1fr)_auto] items-start gap-3 px-5 py-4"
+                      >
+                        <span className="pt-1 text-xs tabular-nums text-fg-muted">
+                          {format.number(row.rank)}
+                        </span>
+                        <div className="min-w-0">
+                          <p className="m-0 break-all text-xs text-fg-muted">{host}</p>
+                          <a
+                            href={row.url}
+                            target="_blank"
+                            rel="noreferrer noopener"
+                            className="mt-1 block break-words text-sm font-medium text-fg underline-offset-4 hover:underline"
+                          >
+                            {row.title || row.url}
+                          </a>
+                          <p className="mb-0 mt-1 truncate text-xs text-fg-muted">{row.url}</p>
+                        </div>
+                        <SerpRowCompetitorControl
+                          addCompetitorAction={addCompetitorAction}
+                          canCreateCompetitor={canCreateCompetitor}
+                          competitor={host ? matchingCompetitor(host, competitors) : undefined}
+                          competitorLabel={t("competitor")}
+                          domain={host || row.url}
+                          locallyTracked={locallyTracked}
+                          onTracked={(domain) =>
+                            setLocallyTracked((prev) => new Set([...prev, domain]))
+                          }
+                          ownDomain={ownDomain ?? undefined}
+                          projectRef={projectRef}
+                          trackLabel={t("trackCompetitor")}
+                          trackingLabel={t("trackingCompetitor")}
+                          yourSiteLabel={t("yourSite")}
+                        />
+                      </li>
+                    );
+                  })}
                 </ol>
               )}
             </div>

@@ -55,7 +55,10 @@ vi.mock("@/components/keywords/rank-tracker-cost-context", () => ({
 vi.mock("@/lib/queries/keyword-target-context", () => ({
   getKeywordTargetContext: async () => ({ projectMarkets: undefined, targets: [] }),
 }));
-vi.mock("@/lib/queries/competitor-policies", () => ({ getKeywordCompetitors: async () => [] }));
+vi.mock("@/lib/queries/competitor-policies", () => ({
+  getKeywordCompetitors: async () => [],
+  getProjectTrackedCompetitorDomains: async () => [],
+}));
 vi.mock("@/lib/queries/retrieved-results", () => ({
   storedResultsIndex: detailPageMocks.rawIndex,
   loadRetrievedResultsForChecks: detailPageMocks.rawLoad,

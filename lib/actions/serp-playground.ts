@@ -21,6 +21,7 @@ import {
 } from "@/lib/provider-comparison/playground-service";
 import { readPlaygroundRaw, readProviderComparison } from "@/lib/provider-comparison/read";
 import { comparisonProviders } from "@/lib/provider-comparison/types";
+import { trackedProjectDomain } from "@/lib/schemas/project";
 import { type LocationSelection, normalizeCanonicalLocationKey } from "@/lib/serp/location";
 import { resolveKeywordLocation } from "@/lib/serp/location-service";
 import { z } from "zod";
@@ -38,7 +39,7 @@ async function scope(projectRef: string, write = false) {
 
 export async function getSerpPlaygroundPage(projectRef: string): Promise<PlaygroundPageData> {
   const { actor, project } = await scope(projectRef);
-  const [connections, market, runs] = await Promise.all([
+  const [connections, market, runs, competitors] = await Promise.all([
     prisma.providerConnection.findMany({
       where: { projectId: project.id, provider: { in: [...comparisonProviders] } },
       select: {
@@ -55,10 +56,19 @@ export async function getSerpPlaygroundPage(projectRef: string): Promise<Playgro
       include: { location: true },
     }),
     readRecentPlaygroundSearches(project.id),
+    prisma.competitor.findMany({
+      where: { projectId: project.id },
+      orderBy: [{ label: "asc" }, { domain: "asc" }],
+      select: { domain: true, label: true, publicId: true },
+    }),
   ]);
+  const role = getProjectRole(actor, project.id);
   const location = market?.location;
   return {
-    canRun: canProjectAction(getProjectRole(actor, project.id), "create", "keyword"),
+    canCreateCompetitor: canProjectAction(role, "create", "competitor"),
+    canRun: canProjectAction(role, "create", "keyword"),
+    competitors,
+    ownDomain: trackedProjectDomain(project.domain) ?? null,
     providers: comparisonProviders.map((provider) => {
       const connection = connections.find((item) => item.provider === provider);
       return {

@@ -512,7 +512,9 @@
           "refetch": "Gauti naują apžvalgą",
           "load": "Įkelti apžvalgą",
           "notLoaded": "Aptikta, turinys neįkeltas"
-        }
+        },
+        "trackCompetitor": "Sekti",
+        "trackingCompetitor": "Pridedama…"
       },
       "comparison": {
         "entered": "Pateko",

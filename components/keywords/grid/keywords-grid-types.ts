@@ -19,6 +19,10 @@ import type { ProjectCostContext } from "@/lib/queries/cost-calculator";
 import type { ProjectMarketsView } from "@/lib/queries/project-markets";
 import type { ProjectOverviewItem } from "@/lib/queries/projects-overview";
 import type { RankTrackerAiOverviewPresentation } from "@/lib/queries/rank-tracker-ai-overview-model";
+import type {
+  RankTrackerCompetitorComparison,
+  RankTrackerCompetitorOption,
+} from "@/lib/queries/rank-tracker-competitor-compare-model";
 import type { RankTrackerLocalPresentation } from "@/lib/queries/rank-tracker-local-model";
 import type { PositionHistoryDayPoint } from "@/lib/queries/rank-tracker-position-history";
 import type { KeywordPersonalViewContext } from "@/lib/saved-views/keyword-personal-context";
@@ -60,6 +64,8 @@ export type KeywordsGridProps = KeywordActions.KeywordWorkspaceActions & {
   query: RankTrackerQueryState;
   local?: RankTrackerLocalPresentation;
   aiOverview?: RankTrackerAiOverviewPresentation;
+  competitorCompareOptions?: readonly RankTrackerCompetitorOption[];
+  competitorComparison?: RankTrackerCompetitorComparison | null;
   rows: MarketGridViewRow[];
   viewDevices?: readonly import("@/lib/keywords/view-devices").KeywordViewDevice[];
   filtered?: boolean;

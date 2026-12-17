@@ -13,6 +13,9 @@ export const upsertWebhookEndpoint = capacityActionClient(upsertWebhookEndpointA
 import { addKeywords as addKeywordsAction } from "@/lib/actions/keyword";
 export const addKeywords = scheduleActionClient(addKeywordsAction);
 
+import { addManagedCompetitor as addManagedCompetitorAction } from "@/lib/actions/competitors";
+export const addManagedCompetitor = capacityActionClient(addManagedCompetitorAction);
+
 import { addManualCompetitor as addManualCompetitorAction } from "@/lib/actions/competitor-set";
 export const addManualCompetitor = capacityActionClient(addManualCompetitorAction);
 

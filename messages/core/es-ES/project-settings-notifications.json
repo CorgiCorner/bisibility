@@ -15,7 +15,8 @@
       "unavailable": "{label} no está disponible",
       "unavailableHelp": "Un guion indica que el canal no existe para ese evento: el informe semanal es un correo y solo se envía una vez a la semana. Los correos de invitación son transaccionales y se envían a la persona invitada; estas preferencias no los controlan.",
       "saveError": "No se ha podido confirmar el guardado. Se muestran las preferencias guardadas.",
-      "providerIncident": "Incidencias del proveedor"
+      "providerIncident": "Incidencias del proveedor",
+      "siteAudit": "Site audit"
     },
     "delivery": {
       "title": "Dirección de destino",
@@ -44,6 +45,19 @@
         "all": "Todos los resúmenes",
         "important": "Cambios importantes y fallos",
         "none": "Resúmenes desactivados"
+      }
+    },
+    "siteAudit": {
+      "mode": "Site audit emails",
+      "modes": {
+        "every_crawl": "Every crawl",
+        "changes_or_errors": "Errors & changes",
+        "off": "Off"
+      },
+      "optionDescriptions": {
+        "every_crawl": "Send after every completed audit",
+        "changes_or_errors": "Only when errors or changes appear",
+        "off": "Site audit emails off"
       }
     }
   }

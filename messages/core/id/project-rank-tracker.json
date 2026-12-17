@@ -514,7 +514,29 @@
       "openSaved": "Buka hasil tersimpan",
       "confirmRepeat": "Jalankan pencarian baru",
       "savedShown": "Hasil tersimpan ditampilkan. Jalankan pencarian baru untuk data terkini.",
-      "searchedAt": "Dicari {date}"
+      "searchedAt": "Dicari {date}",
+      "yourSite": "Situsmu",
+      "competitor": "Kompetitor",
+      "trackCompetitor": "Pantau",
+      "trackingCompetitor": "Menambahkan…"
+    },
+    "competitorCompare": {
+      "barAria": "Perbandingan kompetitor",
+      "compareLabel": "Bandingkan",
+      "selectAria": "Pilih kompetitor",
+      "none": "Nonaktif",
+      "filterAria": "Filter perbandingan",
+      "filterAll": "Semua ({count})",
+      "filterOutranks": "Mengungguli Anda ({count})",
+      "filterRivalOnly": "Hanya kompetitor ({count})",
+      "filterYouLead": "Anda unggul ({count})",
+      "openKeywordGap": "Keyword Gap",
+      "gap": "Selisih",
+      "gapTitle": "Selisih peringkat vs kompetitor",
+      "tied": "Imbang",
+      "rivalOnly": "Hanya kompetitor",
+      "onlyYou": "Hanya Anda",
+      "notInMarket": "Tidak di pasar"
     }
   }
 }

@@ -15,7 +15,10 @@
       "validTitle": "Apturēt dibinātāja ziņas?",
       "notificationTitle": "Atcelt šī projekta e-pastus?",
       "notificationDescription": "Jūs vairs nesaņemsiet šī tipa e-pastus par šo projektu. Pārējie e-pasta iestatījumi paliek nemainīgi.",
-      "notificationSuccess": "Jūs vairs nesaņemsiet šī tipa e-pastus par šo projektu."
+      "notificationSuccess": "Jūs vairs nesaņemsiet šī tipa e-pastus par šo projektu.",
+      "siteAuditAllTitle": "Stop all Site Audit emails?",
+      "siteAuditAllDescription": "You will stop receiving scheduled and manual Site Audit summary emails across all your projects.",
+      "siteAuditAllSuccess": "You are unsubscribed from all Site Audit notification emails."
     },
     "button": {
       "error": "Iestatījumu neizdevās atjaunināt. Lūdzu, mēģiniet vēlreiz.",

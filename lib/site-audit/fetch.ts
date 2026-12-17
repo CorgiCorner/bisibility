@@ -157,6 +157,8 @@ export async function fetchAuditPage(
   const now = transport.now ?? Date.now;
   const started = now();
   let current = url;
+  let initialStatus: number | null = null;
+  const redirectChain: string[] = [];
   let hop = 0;
   let retries = 0;
   let pacingWaitMs = 0;
@@ -207,6 +209,7 @@ export async function fetchAuditPage(
         headers: { "User-Agent": "BisibilitySiteAudit/1.0", Accept: "text/html,text/plain;q=0.5" },
       };
       const response = await request(current, options);
+      if (hop === 0 && initialStatus === null) initialStatus = response.status;
       const retryAfter = response.headers.get("retry-after");
       const redirect = [301, 302, 303, 307, 308].includes(response.status);
       const retryAfterMs =
@@ -237,15 +240,25 @@ export async function fetchAuditPage(
         if (retryAfterMs >= budget.deadline - now())
           throw new AuditOriginDeferredError("origin_throttled");
         if (!permit || next.origin !== current.origin) delayBeforeHopMs = retryAfterMs;
+        if (redirectChain.length < 5) redirectChain.push(next.href);
         current = next;
         hop++;
         continue;
       }
       const html = await readBody(response);
+      const httpToHttps =
+        hop > 0 &&
+        url.protocol === "http:" &&
+        current.protocol === "https:" &&
+        url.host === current.host;
       return {
         html,
         url: current.href,
         status: response.status,
+        initialStatus: initialStatus ?? response.status,
+        redirectHops: hop,
+        redirectChain,
+        httpToHttps,
         headers: new Headers([...response.headers]),
         responseTimeMs: Math.max(0, now() - started - pacingWaitMs),
       };

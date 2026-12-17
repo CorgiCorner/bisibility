@@ -27,7 +27,13 @@ import { readCoreWebVitalsCard } from "@/lib/pagespeed/read";
 import { requireReadableProject, resolveProjectAccess } from "@/lib/queries/_auth";
 import { trackedProjectDomain } from "@/lib/schemas/project";
 import { readSiteAuditAllowance } from "@/lib/site-audit/budget-extension";
-import { listSiteAudits, readSiteAudit, readSiteAuditScheduleMeta } from "@/lib/site-audit/service";
+import { type SiteAuditSeverity, siteAuditRule } from "@/lib/site-audit/issue-overview";
+import {
+  listSiteAudits,
+  readSiteAudit,
+  readSiteAuditHealthTrend,
+  readSiteAuditScheduleMeta,
+} from "@/lib/site-audit/service";
 import { siteAuditWorkerAvailable } from "@/lib/site-audit/worker-config";
 
 export default async function SiteAuditPage({
@@ -35,12 +41,24 @@ export default async function SiteAuditPage({
   searchParams,
 }: Readonly<{
   params: Promise<{ project: string }>;
-  searchParams: Promise<{ audit?: string | string[] }>;
+  searchParams: Promise<{
+    audit?: string | string[];
+    issue?: string | string[];
+    severity?: string | string[];
+    tab?: string | string[];
+  }>;
 }>) {
   const { project: ref } = await params;
-  const { audit } = await searchParams;
+  const { audit, issue, severity, tab } = await searchParams;
   const reportId =
     typeof audit === "string" && parsePublicId(audit)?.prefix === "agr" ? audit : undefined;
+  const parsedIssue = typeof issue === "string" ? siteAuditRule.safeParse(issue).data : undefined;
+  const initialSeverity: "all" | SiteAuditSeverity | undefined =
+    severity === "error" || severity === "warning" || severity === "info" || severity === "all"
+      ? severity
+      : undefined;
+  const initialTab: "issues" | "pages" | "history" | undefined =
+    tab === "issues" || tab === "pages" || tab === "history" ? tab : undefined;
   const runtime = await resolveRegionalDocumentLocale();
   const { publicId } = await resolveProjectAccess(ref);
   const { actor, project } = await requireReadableProject(publicId);
@@ -65,7 +83,7 @@ export default async function SiteAuditPage({
   ]);
   const canVerify =
     allowance?.verification === "unverified" && canProjectAction(role, "manage", "project");
-  const [verification, messages, vitals, overviewSchedule] = await Promise.all([
+  const [verification, messages, vitals, overviewSchedule, healthTrend] = await Promise.all([
     canVerify ? readDomainVerification(project.id, actor) : undefined,
     loadCoreMessages(runtime.locale, [
       "shared",
@@ -78,6 +96,7 @@ export default async function SiteAuditPage({
       projectId: project.id,
     }),
     readSiteAuditScheduleMeta(project.id),
+    readSiteAuditHealthTrend(project.id),
   ]);
   return (
     <FeatureMessagesProvider
@@ -96,6 +115,10 @@ export default async function SiteAuditPage({
           allowanceAction={readSiteAuditAllowanceAction}
           activeAuditsAction={listActiveSiteAuditsAction}
           schedule={overviewSchedule}
+          healthTrend={healthTrend}
+          initialIssue={parsedIssue}
+          initialSeverity={initialSeverity}
+          initialTab={initialTab}
           verification={
             verification === undefined ? undefined : { initial: verificationResource(verification) }
           }

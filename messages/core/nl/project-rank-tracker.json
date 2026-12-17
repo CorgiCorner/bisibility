@@ -514,7 +514,29 @@
       "openSaved": "Opgeslagen resultaat openen",
       "confirmRepeat": "Nieuwe zoekopdracht uitvoeren",
       "savedShown": "Opgeslagen resultaat getoond. Voer een nieuwe zoekopdracht uit voor actuele gegevens.",
-      "searchedAt": "Gezocht op {date}"
+      "searchedAt": "Gezocht op {date}",
+      "yourSite": "Je site",
+      "competitor": "Concurrent",
+      "trackCompetitor": "Volgen",
+      "trackingCompetitor": "Toevoegen…"
+    },
+    "competitorCompare": {
+      "barAria": "Concurrentievergelijking",
+      "compareLabel": "Vergelijken",
+      "selectAria": "Kies concurrent",
+      "none": "Uit",
+      "filterAria": "Vergelijkingsfilters",
+      "filterAll": "Alle ({count})",
+      "filterOutranks": "Staat voor op jou ({count})",
+      "filterRivalOnly": "Alleen concurrent ({count})",
+      "filterYouLead": "Jij leidt ({count})",
+      "openKeywordGap": "Keyword Gap",
+      "gap": "Verschil",
+      "gapTitle": "Positieverschil met concurrent",
+      "tied": "Gelijk",
+      "rivalOnly": "Alleen concurrent",
+      "onlyYou": "Alleen jij",
+      "notInMarket": "Niet in markt"
     }
   }
 }

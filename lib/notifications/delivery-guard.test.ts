@@ -31,6 +31,7 @@ it("exhaustively classifies every enum value; no new type silently bypasses the 
     "manual_run_summary",
     "provider_incident",
     "scheduled_window_summary",
+    "site_audit_complete",
   ]);
   expect(() => guardedNotificationType("future_type" as NotificationType)).toThrow(
     "Unhandled notification type",
@@ -95,6 +96,7 @@ it("classifies project-only types exhaustively without changing account and team
     "manual_run_summary",
     "provider_incident",
     "scheduled_window_summary",
+    "site_audit_complete",
   ]);
   expect(() => notificationRequiresProject("future_type" as NotificationType)).toThrow(
     "Unhandled notification type",

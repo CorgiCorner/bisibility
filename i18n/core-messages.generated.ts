@@ -1353,6 +1353,9 @@ export type CoreMessages = {
       readonly notificationDescription: "You will stop receiving this type of email for this project. Other email preferences stay unchanged.";
       readonly notificationSuccess: "You will no longer receive this type of email for this project.";
       readonly notificationTitle: "Stop these project emails?";
+      readonly siteAuditAllDescription: "You will stop receiving scheduled and manual Site Audit summary emails across all your projects.";
+      readonly siteAuditAllSuccess: "You are unsubscribed from all Site Audit notification emails.";
+      readonly siteAuditAllTitle: "Stop all Site Audit emails?";
       readonly successDescription: "We will not send you welcome follow-ups or other marketing emails. Account and service messages are unaffected.";
       readonly successTitle: "You are unsubscribed";
       readonly validDescription: "You will stop receiving founder check-ins and other marketing emails. Account and service messages will still arrive.";
@@ -4969,6 +4972,7 @@ export type CoreMessages = {
       readonly invalidField: "Check this field and try again.";
       readonly jumpAiVisibility: "Open AI Visibility";
       readonly jumpBacklinks: "Inspect Backlinks";
+      readonly jumpCompareRankTracker: "Compare in Rank Tracker";
       readonly jumpDomainOverview: "Inspect Domain Overview";
       readonly jumpKeywordGap: "Open Keyword Gap";
       readonly jumpSetAlert: "Set overtake alert";
@@ -7257,6 +7261,24 @@ export type CoreMessages = {
       readonly yesterday: "yesterday";
       readonly yourResult: "Your result at #{position, number}";
     };
+    readonly competitorCompare: {
+      readonly barAria: "Competitor comparison";
+      readonly compareLabel: "Compare";
+      readonly filterAll: "All ({count})";
+      readonly filterAria: "Comparison filters";
+      readonly filterOutranks: "Rival beats you ({count})";
+      readonly filterRivalOnly: "Rival only ({count})";
+      readonly filterYouLead: "You lead ({count})";
+      readonly gap: "Gap";
+      readonly gapTitle: "Rank gap vs competitor";
+      readonly none: "Off";
+      readonly notInMarket: "Not in market";
+      readonly onlyYou: "Only you";
+      readonly openKeywordGap: "Keyword Gap";
+      readonly rivalOnly: "Rival only";
+      readonly selectAria: "Select competitor";
+      readonly tied: "Tied";
+    };
     readonly deletion: {
       readonly becomesEmpty: "This schedule will have no keywords. Add keywords to resume checks.";
       readonly kept: "Schedule settings are kept.";
@@ -8083,6 +8105,8 @@ export type CoreMessages = {
         readonly storedChecks: "Stored checks";
         readonly titleTip: "Checks may stop at the first tracked-domain match when that project setting is enabled. This card shows what this check kept and which positions it did not retrieve.";
         readonly to: "To";
+        readonly trackCompetitor: "Track";
+        readonly trackingCompetitor: "Adding…";
         readonly urlRepair: {
           readonly action: "Resolve URLs";
           readonly complete: "{resolved} links resolved; {unresolved} still unavailable.";
@@ -9338,6 +9362,7 @@ export type CoreMessages = {
       readonly cancel: "Cancel";
       readonly compareProviderHelp: "Try the same search with another source. Review the cost before running it.";
       readonly compareProviderTitle: "Compare another provider";
+      readonly competitor: "Competitor";
       readonly confirm: "Run search";
       readonly confirmRepeat: "Run new search";
       readonly connect: "Connect providers";
@@ -9416,7 +9441,10 @@ export type CoreMessages = {
       readonly searchFailed: "The search could not be started. Check your providers and try again.";
       readonly searchHistory: "Find a search";
       readonly stillRunning: "The search is still running. Its result will remain in Recent searches.";
+      readonly trackCompetitor: "Track";
+      readonly trackingCompetitor: "Adding…";
       readonly view: "Results format";
+      readonly yourSite: "Your site";
     };
     readonly tabs: {
       readonly navigationAriaLabel: "Rank Tracker views";
@@ -12345,6 +12373,7 @@ export type CoreMessages = {
       readonly invite: "Invite";
       readonly providerIncident: "Provider incidents";
       readonly saveError: "Save status could not be confirmed. Showing the saved preferences.";
+      readonly siteAudit: "Site audit";
       readonly title: "Channels";
       readonly unavailable: "{label} is not available";
       readonly unavailableHelp: "A dash means the channel does not exist for that event - the weekly report is an email and is only ever sent once a week. Invitation emails are transactional and sent to the invitee; these preferences do not control them.";
@@ -12378,6 +12407,19 @@ export type CoreMessages = {
       readonly description: "The address that receives notification emails.";
       readonly manageEmail: "Manage email";
       readonly title: "Delivery address";
+    };
+    readonly siteAudit: {
+      readonly mode: "Site audit emails";
+      readonly modes: {
+        readonly changes_or_errors: "Errors & changes";
+        readonly every_crawl: "Every crawl";
+        readonly off: "Off";
+      };
+      readonly optionDescriptions: {
+        readonly changes_or_errors: "Only when errors or changes appear";
+        readonly every_crawl: "Send after every completed audit";
+        readonly off: "Site audit emails off";
+      };
     };
   };
   readonly projectSettingsShell: {
@@ -13071,6 +13113,7 @@ export type CoreMessages = {
       readonly upgrade: "{plan} includes {pages, plural, one {# page} other {# pages}} per audit and {pool, plural, one {# page} other {# pages}} per month.";
       readonly verified: "Domain verified";
       readonly verify: "Verify domain";
+      readonly verifyPrompt: "Verify your domain to unlock free weekly Site Audits for up to {limit, plural, one {# page} other {# pages}} per crawl.";
       readonly viewActive: "View active audits";
     };
     readonly budgetEmpty: "No pages are available for an audit right now.";
@@ -13104,6 +13147,45 @@ export type CoreMessages = {
     readonly details: "Page details";
     readonly detailsExpired: "Page details expired on {date}. Issue totals and audit history are still available.";
     readonly discoveryLimited: "The URL discovery limit was reached. This audit may not include every reachable page.";
+    readonly email: {
+      readonly allClearTitle: "All clear";
+      readonly ctaPaidAction: "Configure alerts";
+      readonly ctaPaidBody: "Connect Slack or Webhooks in project settings to receive instant alerts whenever a crawl finds critical errors or a Health Score drop.";
+      readonly ctaPaidTitle: "Stay ahead of regressions";
+      readonly ctaUpgradeAction: "Compare plans";
+      readonly ctaUpgradeBody: "Your crawl reached the {limit, number}-page Free tier cap. Upgrade for up to 5,000-20,000 pages per audit and higher priority.";
+      readonly ctaUpgradeTitle: "Need larger crawls?";
+      readonly ctaVerifyAction: "Verify domain";
+      readonly ctaVerifyBody: "Verify ownership of {domain} in 1 click to audit up to {limit, number} pages every week for free.";
+      readonly ctaVerifyTitle: "Unlock scheduled full-site checks";
+      readonly errorsLabel: "Errors";
+      readonly firstCrawl: "First crawl";
+      readonly fixAction: "Fix";
+      readonly healthScoreHint: "Proportion of crawled internal URLs free of critical errors.";
+      readonly healthScoreLabel: "Health Score";
+      readonly kicker: "Site Audit Report";
+      readonly newErrorsCount: "+{count, number} new errors";
+      readonly noIssuesFound: "No errors or warnings were detected in this crawl.";
+      readonly noticesLabel: "Notices";
+      readonly pauseAction: "Resume weekly audits";
+      readonly pauseBody: "We paused scheduled weekly Site Audits for {domain} because the account has been inactive for over 60 days. Your existing audit reports and Health Score history remain saved.";
+      readonly pauseSubject: "({domain}) Weekly Site Audit paused after 60 days of inactivity";
+      readonly pauseTitle: "Weekly Site Audit paused";
+      readonly resolvedErrorsCount: "-{count, number} resolved errors";
+      readonly resolvedRuleItem: "{rule}: fixed ({count, number} URLs)";
+      readonly subjectDefault: "({domain}) Site Audit: Health Score {score} ({pages, number} pages crawled)";
+      readonly subjectImproved: "({domain}) Health Score improved to {score} ({delta})";
+      readonly subjectRegression: "({domain}) {topIssue}: {count, number} URLs (Health {score}, {delta})";
+      readonly subtitle: "{pages, plural, one {# internal URL analyzed} other {# internal URLs analyzed}} on {domain}";
+      readonly title: "New crawl for {projectName}";
+      readonly topIssuesHeading: "Top Issues";
+      readonly unsubscribeAll: "Unsubscribe from all Site Audit notifications";
+      readonly unsubscribeProject: "Unsubscribe from this project";
+      readonly viewAllIssues: "View all issues";
+      readonly viewResults: "View crawl results";
+      readonly warningsLabel: "Warnings";
+      readonly whatChanged: "What changed since previous crawl";
+    };
     readonly emptyDescription: "Start a bounded crawl of your project domain. Each audit is saved so you and your agents can review URL issues later.";
     readonly emptyTitle: "Find technical issues on your site";
     readonly errorLoad: "Report could not be loaded.";
@@ -13127,22 +13209,49 @@ export type CoreMessages = {
       readonly backToPages: "Back to affected URLs";
       readonly coverage: "{fetched, plural, one {# fetched} other {# fetched}} · {blocked, plural, one {# blocked by robots.txt} other {# blocked by robots.txt}} · {unavailable, plural, one {# not fetched} other {# not fetched}}";
       readonly currentReport: "Open now";
+      readonly diff: {
+        readonly new: "New";
+        readonly resolvedCount: "{count, plural, one {# fixed} other {# fixed}}";
+        readonly resolvedTitle: "Fixed since previous crawl";
+      };
       readonly guidance: {
         readonly broken_internal_link: "Edit the link on the source page to point to an address that works.";
+        readonly canonical_mismatch: "Confirm the canonical URL points to the preferred indexable version or update internal links.";
+        readonly canonical_orphan: "Add internal links to canonical URLs you want indexed, or remove unnecessary self-referential canonicals.";
+        readonly description_too_long: "Trim meta descriptions to 150-160 characters to keep snippets focused.";
+        readonly duplicate_description: "Write unique meta descriptions tailored to each page's search intent.";
+        readonly duplicate_title: "Give each indexable page a unique title reflecting its specific topic.";
         readonly fetch_failed: "Check the reported request failure before retrying this URL.";
         readonly h1_count: "Check that the main heading reflects the page content.";
+        readonly hreflang_incomplete: "Ensure every hreflang alternate points to a live reciprocal page within your site.";
+        readonly hreflang_invalid: "Fix invalid language or region codes and ensure every hreflang target is a valid absolute URL.";
         readonly http_404: "If this address should work, restore the page or update links to point to its replacement.";
         readonly http_5xx: "If the page should be live, check the application and server logs for this request.";
         readonly http_error: "Check whether the HTTP response matches the purpose of this URL.";
+        readonly http_to_https_redirect: "Update internal HTTP links to use HTTPS directly.";
+        readonly invalid_json_ld: "Fix JSON-LD syntax errors and include required Schema.org fields for Rich Results.";
+        readonly missing_canonical: "Add a self-referencing canonical link tag to prevent duplicate URL parameters.";
         readonly missing_description: "Add a meta description if the page should have one.";
         readonly missing_image_alt: "Describe meaningful images with alt text. Use an empty alt attribute for decorative images.";
         readonly missing_title: "Set a descriptive HTML title for the page.";
+        readonly nofollow_internal_link: 'Remove rel="nofollow" from internal links unless you intentionally want crawlers to ignore them.';
         readonly noindex: "Keep noindex when the page should stay out of search results. Otherwise update its robots directive.";
         readonly non_html: "Check the response content type if this URL should serve a web page.";
+        readonly orphan_page: "Add internal navigation or contextual links to help users and crawlers reach this page.";
         readonly other: "Review the recorded observation for this URL.";
+        readonly redirect_3xx: "Update internal links to point directly to the final destination URL to avoid extra redirect hops.";
+        readonly redirect_chain: "Shorten multi-hop redirects so URLs resolve to their final destination in a single hop.";
+        readonly redirected_orphan: "Keep clean direct links or verify the old redirected URL can safely be retired.";
         readonly robots_disallowed: "Review the robots.txt rule if you expect crawlers to access this URL.";
+        readonly title_too_long: "Shorten the title to around 60 characters so search results do not truncate key terms.";
+        readonly title_too_short: "Expand short titles with descriptive keywords and brand context.";
       };
       readonly history: "History";
+      readonly impact: {
+        readonly aiCitations: "{count, number} AI cites";
+        readonly clicks: "{count, number} GSC clicks";
+        readonly top10: "{count, number} Top-10";
+      };
       readonly issues: "Issues";
       readonly loading: "Loading findings";
       readonly newAudit: "New audit";
@@ -13162,18 +13271,35 @@ export type CoreMessages = {
       readonly reportViews: "Audit views";
       readonly rules: {
         readonly broken_internal_link: "Broken internal links";
+        readonly canonical_mismatch: "Canonical points to another URL";
+        readonly canonical_orphan: "Canonical URL has no incoming internal links";
+        readonly description_too_long: "Meta descriptions too long (> 160 characters)";
+        readonly duplicate_description: "Duplicate meta descriptions";
+        readonly duplicate_title: "Duplicate titles";
         readonly fetch_failed: "Pages that could not be fetched";
         readonly h1_count: "Unexpected H1 count";
+        readonly hreflang_incomplete: "Incomplete hreflang cluster";
+        readonly hreflang_invalid: "Invalid hreflang annotations";
         readonly http_404: "Pages returning 404";
         readonly http_5xx: "Pages returning 5xx";
         readonly http_error: "Other HTTP errors";
+        readonly http_to_https_redirect: "HTTP to HTTPS redirects";
+        readonly invalid_json_ld: "Structured data validation errors (JSON-LD)";
+        readonly missing_canonical: "Missing canonical tags";
         readonly missing_description: "Missing meta descriptions";
         readonly missing_image_alt: "Images missing alt text";
         readonly missing_title: "Missing titles";
+        readonly nofollow_internal_link: "Pages with nofollow internal links";
         readonly noindex: "Pages marked noindex";
         readonly non_html: "Non-HTML responses";
+        readonly orphan_page: "Orphan pages (no incoming internal links)";
         readonly other: "Other findings";
+        readonly redirect_3xx: "3xx redirects";
+        readonly redirect_chain: "Redirect chains";
+        readonly redirected_orphan: "Redirected pages with no incoming internal links";
         readonly robots_disallowed: "Blocked by robots.txt";
+        readonly title_too_long: "Titles too long (> 60 characters)";
+        readonly title_too_short: "Titles too short (< 15 characters)";
       };
       readonly searchPlaceholder: "Filter issues or URLs…";
       readonly severityFilter: {
@@ -13191,7 +13317,9 @@ export type CoreMessages = {
       readonly crawledPages: "Crawled pages";
       readonly errors: "Errors";
       readonly healthScore: "Health Score";
+      readonly notices: "Notices";
       readonly partial: "Partial";
+      readonly trendLabel: "Health Score history";
       readonly warnings: "Warnings";
     };
     readonly history: "Audit history";
@@ -13199,15 +13327,32 @@ export type CoreMessages = {
     readonly internal: "{count, plural, one {# internal} other {# internal}}";
     readonly issues: {
       readonly broken_internal_link: "{count, plural, one {# sampled internal link} other {# sampled internal links}} returned HTTP errors.";
+      readonly canonical_mismatch: "Canonical URL points to a different address.";
+      readonly canonical_orphan: "Canonical URL has no incoming internal links.";
+      readonly description_too_long: "Meta description exceeds 160 characters.";
+      readonly duplicate_description: "Duplicate meta description across indexable pages.";
+      readonly duplicate_title: "Duplicate page title across indexable pages.";
       readonly fetch_failed: "Page could not be fetched within the safe crawl limits.";
       readonly h1_count: "{count, plural, one {# H1 heading} other {# H1 headings}}; expected one.";
+      readonly hreflang_incomplete: "Not all pages from the hreflang group were crawled.";
+      readonly hreflang_invalid: "Invalid hreflang annotation found.";
       readonly http_error: "HTTP {count, number}";
+      readonly http_to_https_redirect: "HTTP URL redirects to HTTPS.";
+      readonly invalid_json_ld: "Structured data JSON-LD validation error.";
+      readonly missing_canonical: "Canonical link tag is missing.";
       readonly missing_description: "Meta description is missing.";
       readonly missing_image_alt: "{count, plural, one {# image has} other {# images have}} no alt attribute.";
       readonly missing_title: "Title is missing.";
+      readonly nofollow_internal_link: '{count, plural, one {# internal link has} other {# internal links have}} rel="nofollow".';
       readonly noindex: "Robots directives disallow indexing.";
       readonly non_html: "Response is not HTML; on-page checks are unavailable.";
+      readonly orphan_page: "Orphan page has no incoming internal links.";
+      readonly redirect_3xx: "URL returns an HTTP 3xx redirect.";
+      readonly redirect_chain: "Redirect chain has multiple hops.";
+      readonly redirected_orphan: "Redirected page has no incoming internal links.";
       readonly robots_disallowed: "Crawl skipped because robots.txt disallows this URL.";
+      readonly title_too_long: "Title exceeds 60 characters.";
+      readonly title_too_short: "Title is shorter than 15 characters.";
     };
     readonly limitations: "HTTP crawl only; JavaScript rendering and Lighthouse are not included. Indexability uses HTTP status, meta robots and X-Robots-Tag; canonical and search-engine indexing are not verified. Only the project origin and URLs without query strings are crawled. Links and headings are bounded samples.";
     readonly loadingHistory: "Loading saved report...";

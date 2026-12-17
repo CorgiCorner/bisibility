@@ -1,3 +1,4 @@
+import { computeSiteAuditHealthScore } from "./audit-diff";
 import { auditFailureMessage } from "./failure";
 import {
   AuditOriginDeferredError,
@@ -155,18 +156,26 @@ export async function crawlSite(
     },
     requests: budget.requests,
     pages,
-    summary: {
-      pages: pages.length,
-      errors: pages.reduce(
+    summary: (() => {
+      const errors = pages.reduce(
         (sum, page) => sum + page.issues.filter((issue) => issue.severity === "error").length,
         0,
-      ),
-      warnings: pages.reduce(
-        (sum, page) => sum + page.issues.filter((issue) => issue.severity === "warning").length,
-        0,
-      ),
-      indexable: pages.filter((page) => page.indexable).length,
-    },
+      );
+      return {
+        pages: pages.length,
+        errors,
+        warnings: pages.reduce(
+          (sum, page) => sum + page.issues.filter((issue) => issue.severity === "warning").length,
+          0,
+        ),
+        notices: pages.reduce(
+          (sum, page) => sum + page.issues.filter((issue) => issue.severity === "info").length,
+          0,
+        ),
+        indexable: pages.filter((page) => page.indexable).length,
+        healthScore: computeSiteAuditHealthScore(pages.length, errors),
+      };
+    })(),
     limitations,
   };
 }

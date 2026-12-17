@@ -15,7 +15,10 @@
       "validTitle": "Vuoi interrompere le email dal fondatore?",
       "notificationTitle": "Vuoi interrompere queste email di progetto?",
       "notificationDescription": "Non riceverai più questo tipo di email per questo progetto. Le altre preferenze email restano invariate.",
-      "notificationSuccess": "Non riceverai più questo tipo di email per questo progetto."
+      "notificationSuccess": "Non riceverai più questo tipo di email per questo progetto.",
+      "siteAuditAllTitle": "Stop all Site Audit emails?",
+      "siteAuditAllDescription": "You will stop receiving scheduled and manual Site Audit summary emails across all your projects.",
+      "siteAuditAllSuccess": "You are unsubscribed from all Site Audit notification emails."
     },
     "button": {
       "error": "Impossibile aggiornare la preferenza. Riprova.",

@@ -254,7 +254,8 @@
       "jumpBacklinks": "Backlinks 보기",
       "jumpAiVisibility": "AI Visibility 열기",
       "jumpSetAlert": "순위 역전 알림 설정",
-      "brandNameIdentityConflict": "브랜드 이름과 도메인은 제외할 수 없습니다."
+      "brandNameIdentityConflict": "브랜드 이름과 도메인은 제외할 수 없습니다.",
+      "jumpCompareRankTracker": "Rank Tracker에서 비교"
     },
     "discovery": {
       "title": "오가닉 경쟁사 찾기",

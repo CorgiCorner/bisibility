@@ -15,7 +15,10 @@
       "validTitle": "Да спрат ли съобщенията от основателя?",
       "notificationTitle": "Да спрат ли тези имейли за проекта?",
       "notificationDescription": "Ще спрете да получавате този тип имейли за този проект. Другите предпочитания за имейли остават непроменени.",
-      "notificationSuccess": "Вече няма да получавате този тип имейли за този проект."
+      "notificationSuccess": "Вече няма да получавате този тип имейли за този проект.",
+      "siteAuditAllTitle": "Stop all Site Audit emails?",
+      "siteAuditAllDescription": "You will stop receiving scheduled and manual Site Audit summary emails across all your projects.",
+      "siteAuditAllSuccess": "You are unsubscribed from all Site Audit notification emails."
     },
     "button": {
       "error": "Не успяхме да обновим предпочитанието Ви. Моля, опитайте отново.",

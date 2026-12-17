@@ -512,7 +512,9 @@
           "refetch": "ดึง Overview ใหม่",
           "load": "โหลด Overview",
           "notLoaded": "ตรวจพบแล้ว แต่ยังไม่ได้โหลดเนื้อหา"
-        }
+        },
+        "trackCompetitor": "ติดตาม",
+        "trackingCompetitor": "กำลังเพิ่ม…"
       },
       "comparison": {
         "entered": "เข้ามาใหม่",

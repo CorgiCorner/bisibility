@@ -5,6 +5,7 @@ import {
   type TrackedCompetitor,
 } from "@/lib/competitors/serp-comparison";
 import { prisma } from "@/lib/db/prisma";
+import { normalizeDomain } from "@/lib/domains/normalize";
 import { requireReadableProject } from "./_auth";
 
 // Internal project IDs only; public entry points authorize before loading policies.
@@ -47,4 +48,13 @@ export async function getKeywordCompetitors(
   return competitors
     .filter((competitor) => competitorAppliesToMarket(competitor, keyword.locationId))
     .map(({ domain, label, publicId }) => ({ domain, label, publicId }));
+}
+
+export async function getProjectTrackedCompetitorDomains(projectRef: string): Promise<string[]> {
+  const { project } = await requireReadableProject(projectRef);
+  const rows = await prisma.competitor.findMany({
+    select: { domain: true },
+    where: { projectId: project.id },
+  });
+  return [...new Set(rows.flatMap((row) => normalizeDomain(row.domain) ?? []))];
 }

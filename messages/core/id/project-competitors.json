@@ -254,7 +254,8 @@
       "jumpBacklinks": "Periksa Backlinks",
       "jumpAiVisibility": "Buka AI Visibility",
       "jumpSetAlert": "Atur peringatan menyalip",
-      "brandNameIdentityConflict": "Label merek dan domain tidak dapat dikecualikan."
+      "brandNameIdentityConflict": "Label merek dan domain tidak dapat dikecualikan.",
+      "jumpCompareRankTracker": "Bandingkan di Rank Tracker"
     },
     "discovery": {
       "title": "Temukan kompetitor organik",

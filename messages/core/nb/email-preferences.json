@@ -15,7 +15,10 @@
       "validTitle": "Stoppe oppfølging fra grunnleggeren?",
       "notificationTitle": "Stoppe disse prosjekt-e-postene?",
       "notificationDescription": "Du slutter å motta denne typen e-post for dette prosjektet. Andre e-postpreferanser forblir uendret.",
-      "notificationSuccess": "Du mottar ikke lenger denne typen e-post for dette prosjektet."
+      "notificationSuccess": "Du mottar ikke lenger denne typen e-post for dette prosjektet.",
+      "siteAuditAllTitle": "Stop all Site Audit emails?",
+      "siteAuditAllDescription": "You will stop receiving scheduled and manual Site Audit summary emails across all your projects.",
+      "siteAuditAllSuccess": "You are unsubscribed from all Site Audit notification emails."
     },
     "button": {
       "error": "Vi kunne ikke oppdatere preferansen din. Prøv igjen.",

@@ -1,6 +1,7 @@
 "use client";
 
 import { LocationField } from "@/components/keywords/LocationField";
+import type { AddSerpCompetitorAction } from "@/components/keywords/SerpRowCompetitorControl";
 import { ResearchResultsToolbar } from "@/components/research-history/ResearchResultsToolbar";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -23,10 +24,12 @@ import { SerpPlaygroundResults } from "./SerpPlaygroundResults";
 import { playgroundActions, useSerpPlayground } from "./useSerpPlayground";
 
 export function SerpPlayground({
+  addCompetitorAction,
   projectRef,
   data,
   service = playgroundActions,
 }: {
+  addCompetitorAction?: AddSerpCompetitorAction;
   projectRef: string;
   data: PlaygroundPageData;
   service?: typeof playgroundActions;
@@ -264,7 +267,11 @@ export function SerpPlayground({
         </div>
       ) : null}
       <SerpPlaygroundResults
+        addCompetitorAction={addCompetitorAction}
+        canCreateCompetitor={data.canCreateCompetitor}
+        competitors={data.competitors}
         onResolved={refresh}
+        ownDomain={data.ownDomain}
         readyProviders={data.providers
           .filter((provider) => provider.ready)
           .map((provider) => provider.provider)}

@@ -25,6 +25,7 @@ import {
   CheckModeDescription,
   CheckModeSelect,
   CheckNotificationThresholds,
+  SiteAuditEmailModeSelect,
 } from "./CheckNotificationControls";
 import {
   formDefaults,
@@ -38,6 +39,7 @@ type PreferenceField = Exclude<
   | "checkNotificationSetting"
   | "checkNotificationTopN"
   | "checkNotificationPositionMove"
+  | "siteAuditEmailMode"
 >;
 type ChannelKey = "email" | "inApp";
 
@@ -49,6 +51,7 @@ type NotificationRow = {
     | "checkComplete"
     | "importFinished"
     | "invite"
+    | "siteAudit"
     | "weeklyReport"
     | "providerIncident";
 };
@@ -59,6 +62,7 @@ const rows: readonly NotificationRow[] = [
   { inApp: "providerIncidentInApp", labelKey: "providerIncident" },
   { inApp: "importInApp", labelKey: "importFinished" },
   { inApp: "inviteInApp", labelKey: "invite" },
+  { email: "siteAuditEmail", inApp: "siteAuditInApp", labelKey: "siteAudit" },
   { email: "reportEmail", labelKey: "weeklyReport" },
 ] satisfies readonly NotificationRow[];
 
@@ -247,6 +251,12 @@ export function NotificationChannelsCard({
                           <div className="flex min-w-0 justify-center px-2 py-2" key={channel.key}>
                             {row.labelKey === "checkComplete" && channel.key === "inApp" ? (
                               <CheckModeSelect
+                                form={form}
+                                disabled={controlsDisabled}
+                                onChange={changePreference}
+                              />
+                            ) : row.labelKey === "siteAudit" && channel.key === "email" ? (
+                              <SiteAuditEmailModeSelect
                                 form={form}
                                 disabled={controlsDisabled}
                                 onChange={changePreference}

@@ -15,7 +15,8 @@
       "unavailable": "{label} neprieinamas",
       "unavailableHelp": "Brūkšnys reiškia, kad tam įvykiui kanalo nėra - savaitinė ataskaita yra el. laiškas ir siunčiama tik kartą per savaitę. Pakvietimo el. laiškai yra transakciniai ir siunčiami kviečiamajam; šie nustatymai jų nevaldo.",
       "saveError": "Nepavyko patvirtinti įrašymo būsenos. Rodomi įrašyti nustatymai.",
-      "providerIncident": "Tiekėjų incidentai"
+      "providerIncident": "Tiekėjų incidentai",
+      "siteAudit": "Site audit"
     },
     "delivery": {
       "title": "Pristatymo adresas",
@@ -44,6 +45,19 @@
         "all": "Visi patikrų apibendrinimai",
         "important": "Reikšmingi pokyčiai ir klaidos",
         "none": "Patikrų apibendrinimai išjungti"
+      }
+    },
+    "siteAudit": {
+      "mode": "Site audit emails",
+      "modes": {
+        "every_crawl": "Every crawl",
+        "changes_or_errors": "Errors & changes",
+        "off": "Off"
+      },
+      "optionDescriptions": {
+        "every_crawl": "Send after every completed audit",
+        "changes_or_errors": "Only when errors or changes appear",
+        "off": "Site audit emails off"
       }
     }
   }

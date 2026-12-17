@@ -113,6 +113,12 @@ vi.mock("@/lib/queries/saved-keywords", () => ({ savedKeywordCount: mocks.savedK
 vi.mock("@/lib/queries/rank-tracker-personal-context", () => ({
   loadRankTrackerPersonalContext: mocks.loadRankTrackerPersonalContext,
 }));
+vi.mock("@/lib/queries/rank-tracker-competitor-compare", () => ({
+  loadRankTrackerCompetitorCompareData: vi.fn(async () => ({
+    competitors: [],
+    comparison: null,
+  })),
+}));
 vi.mock("@/lib/project-usage-display/store", async () => {
   const { defaultUsageDisplayOptions } = await import("@/lib/project-usage-display/schema");
   return {

@@ -254,7 +254,8 @@
       "jumpBacklinks": "Se Backlinks",
       "jumpAiVisibility": "Åpne AI Visibility",
       "jumpSetAlert": "Sett varsel ved forbikjøring",
-      "brandNameIdentityConflict": "Merkevarenavnet og domenet kan ikke utelukkes."
+      "brandNameIdentityConflict": "Merkevarenavnet og domenet kan ikke utelukkes.",
+      "jumpCompareRankTracker": "Sammenlign i Rank Tracker"
     },
     "discovery": {
       "title": "Oppdag organiske konkurrenter",

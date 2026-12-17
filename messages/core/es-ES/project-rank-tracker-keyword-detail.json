@@ -512,7 +512,9 @@
           "refetch": "Obtener un nuevo AI Overview",
           "load": "Cargar AI Overview",
           "notLoaded": "Detectado, contenido sin cargar"
-        }
+        },
+        "trackCompetitor": "Seguir",
+        "trackingCompetitor": "Añadiendo…"
       },
       "comparison": {
         "entered": "Ha entrado",

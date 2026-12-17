@@ -254,7 +254,8 @@
       "jumpBacklinks": "Backlinks megtekintése",
       "jumpAiVisibility": "AI Visibility megnyitása",
       "jumpSetAlert": "Előzés riasztás beállítása",
-      "brandNameIdentityConflict": "A márkanév és a domain nem zárható ki."
+      "brandNameIdentityConflict": "A márkanév és a domain nem zárható ki.",
+      "jumpCompareRankTracker": "Összehasonlítás a Rank Trackerben"
     },
     "discovery": {
       "title": "Organikus versenytársak felfedezése",

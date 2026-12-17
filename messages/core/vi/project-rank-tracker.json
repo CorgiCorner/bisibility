@@ -514,7 +514,29 @@
       "openSaved": "Mở kết quả đã lưu",
       "confirmRepeat": "Chạy tìm kiếm mới",
       "savedShown": "Đang hiển thị kết quả đã lưu. Hãy chạy tìm kiếm mới để lấy dữ liệu hiện tại.",
-      "searchedAt": "Đã tìm kiếm vào {date}"
+      "searchedAt": "Đã tìm kiếm vào {date}",
+      "yourSite": "Trang web của bạn",
+      "competitor": "Đối thủ cạnh tranh",
+      "trackCompetitor": "Theo dõi",
+      "trackingCompetitor": "Đang thêm…"
+    },
+    "competitorCompare": {
+      "barAria": "So sánh đối thủ",
+      "compareLabel": "So sánh",
+      "selectAria": "Chọn đối thủ",
+      "none": "Tắt",
+      "filterAria": "Bộ lọc so sánh",
+      "filterAll": "Tất cả ({count})",
+      "filterOutranks": "Đối thủ vượt bạn ({count})",
+      "filterRivalOnly": "Chỉ đối thủ ({count})",
+      "filterYouLead": "Bạn dẫn trước ({count})",
+      "openKeywordGap": "Keyword Gap",
+      "gap": "Chênh lệch",
+      "gapTitle": "Chênh lệch thứ hạng so với đối thủ",
+      "tied": "Hòa",
+      "rivalOnly": "Chỉ đối thủ",
+      "onlyYou": "Chỉ bạn",
+      "notInMarket": "Ngoài thị trường"
     }
   }
 }

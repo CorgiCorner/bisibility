@@ -514,7 +514,29 @@
       "openSaved": "Abrir resultado salvo",
       "confirmRepeat": "Executar nova pesquisa",
       "savedShown": "Resultado salvo exibido. Execute uma pesquisa atualizada para dados atuais.",
-      "searchedAt": "Pesquisado em {date}"
+      "searchedAt": "Pesquisado em {date}",
+      "yourSite": "Seu site",
+      "competitor": "Concorrente",
+      "trackCompetitor": "Monitorar",
+      "trackingCompetitor": "Adicionando…"
+    },
+    "competitorCompare": {
+      "barAria": "Comparação de concorrentes",
+      "compareLabel": "Comparar",
+      "selectAria": "Selecionar concorrente",
+      "none": "Desligado",
+      "filterAria": "Filtros de comparação",
+      "filterAll": "Todos ({count})",
+      "filterOutranks": "À sua frente ({count})",
+      "filterRivalOnly": "Só concorrente ({count})",
+      "filterYouLead": "Você lidera ({count})",
+      "openKeywordGap": "Keyword Gap",
+      "gap": "Diferença",
+      "gapTitle": "Diferença de posição vs. concorrente",
+      "tied": "Empate",
+      "rivalOnly": "Só concorrente",
+      "onlyYou": "Só você",
+      "notInMarket": "Fora do mercado"
     }
   }
 }

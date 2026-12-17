@@ -16,6 +16,7 @@ vi.mock("@temporalio/workflow", () => ({
       }
     },
     failSiteAuditActivity: runtime.fail,
+    notifySiteAuditCompletionActivity: vi.fn(async () => undefined),
   }),
   continueAsNew: runtime.next,
   isCancellation: () => false,

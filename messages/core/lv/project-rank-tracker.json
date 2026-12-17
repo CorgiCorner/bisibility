@@ -514,7 +514,29 @@
       "openSaved": "Atvērt saglabāto rezultātu",
       "confirmRepeat": "Veikt jaunu meklējumu",
       "savedShown": "Ir parādīts saglabātais rezultāts. Veiciet jaunu meklējumu, lai iegūtu aktuālos datus.",
-      "searchedAt": "Meklēts {date}"
+      "searchedAt": "Meklēts {date}",
+      "yourSite": "Jūsu vietne",
+      "competitor": "Konkurents",
+      "trackCompetitor": "Sekot",
+      "trackingCompetitor": "Pievieno…"
+    },
+    "competitorCompare": {
+      "barAria": "Konkurentu salīdzinājums",
+      "compareLabel": "Salīdzināt",
+      "selectAria": "Izvēlēties konkurentu",
+      "none": "Izslēgts",
+      "filterAria": "Salīdzināšanas filtri",
+      "filterAll": "Visi ({count})",
+      "filterOutranks": "Apsteidz jūs ({count})",
+      "filterRivalOnly": "Tikai konkurents ({count})",
+      "filterYouLead": "Jūs vadāt ({count})",
+      "openKeywordGap": "Keyword Gap",
+      "gap": "Atšķirība",
+      "gapTitle": "Pozīciju starpība pret konkurentu",
+      "tied": "Neizšķirts",
+      "rivalOnly": "Tikai konkurents",
+      "onlyYou": "Tikai jūs",
+      "notInMarket": "Nav tirgū"
     }
   }
 }

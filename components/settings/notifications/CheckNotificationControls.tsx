@@ -2,7 +2,10 @@
 import { FieldLabel } from "@/components/ui/FieldLabel";
 import { Input } from "@/components/ui/Input";
 import { MenuSelect } from "@/components/ui/MenuSelect";
-import { CHECK_NOTIFICATION_SETTINGS } from "@/lib/notifications/preference-defaults";
+import {
+  CHECK_NOTIFICATION_SETTINGS,
+  SITE_AUDIT_EMAIL_MODES,
+} from "@/lib/notifications/preference-defaults";
 import type { notificationSettingsFormSchema } from "@/lib/notifications/preference-schema";
 import { useTranslations } from "next-intl";
 import { Controller, type UseFormReturn } from "react-hook-form";
@@ -43,6 +46,46 @@ export function CheckModeSelect({
     />
   );
 }
+export function SiteAuditEmailModeSelect({
+  form,
+  disabled,
+  onChange,
+}: {
+  form: Form;
+  disabled: boolean;
+  onChange: (change: () => void) => void;
+}) {
+  const t = useTranslations("projectSettingsNotifications.siteAudit");
+  return (
+    <Controller
+      control={form.control}
+      name="siteAuditEmailMode"
+      render={({ field }) => (
+        <MenuSelect
+          ariaLabel={t("mode")}
+          compact
+          menuWidth={280}
+          disabled={disabled}
+          selectedContent={(option) => <span className="whitespace-normal">{option?.label}</span>}
+          value={field.value ?? "every_crawl"}
+          options={SITE_AUDIT_EMAIL_MODES.map((value) => ({
+            value,
+            label: t(`modes.${value}`),
+            ariaLabel: t(`modes.${value}`),
+            secondary: t(`optionDescriptions.${value}`),
+          }))}
+          onChange={(value) =>
+            onChange(() => {
+              field.onChange(value);
+              form.setValue("siteAuditEmail", value !== "off");
+            })
+          }
+        />
+      )}
+    />
+  );
+}
+
 export function CheckModeDescription({ form }: { form: Form }) {
   const t = useTranslations("projectSettingsNotifications.checks");
   const mode = form.watch("checkNotificationSetting") ?? "important";

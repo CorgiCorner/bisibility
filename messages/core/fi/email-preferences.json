@@ -15,7 +15,10 @@
       "validTitle": "Lopetetaanko perustajan kuulumiset?",
       "notificationTitle": "Lopetetaanko nämä projektisähköpostit?",
       "notificationDescription": "Et saa enää tämän tyyppisiä sähköposteja tästä projektista. Muut sähköpostiasetukset pysyvät ennallaan.",
-      "notificationSuccess": "Et saa enää tämän tyyppisiä sähköposteja tästä projektista."
+      "notificationSuccess": "Et saa enää tämän tyyppisiä sähköposteja tästä projektista.",
+      "siteAuditAllTitle": "Stop all Site Audit emails?",
+      "siteAuditAllDescription": "You will stop receiving scheduled and manual Site Audit summary emails across all your projects.",
+      "siteAuditAllSuccess": "You are unsubscribed from all Site Audit notification emails."
     },
     "button": {
       "error": "Asetusta ei voitu päivittää. Yritä uudelleen.",

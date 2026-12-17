@@ -254,7 +254,8 @@
       "jumpBacklinks": "Bekijk Backlinks",
       "jumpAiVisibility": "Open AI Visibility",
       "jumpSetAlert": "Melding bij inhalen instellen",
-      "brandNameIdentityConflict": "Het merklabel en het domein kunnen niet worden uitgesloten."
+      "brandNameIdentityConflict": "Het merklabel en het domein kunnen niet worden uitgesloten.",
+      "jumpCompareRankTracker": "Vergelijken in Rank Tracker"
     },
     "discovery": {
       "title": "Organische concurrenten ontdekken",

@@ -4,24 +4,32 @@ import { DEFAULT_OVERVIEW_REFRESH_POLICY } from "./schema";
 const {
   analyzeBacklinksMock,
   analyzeDomainOverviewMock,
+  auditLogFindFirstMock,
   createSiteAuditRunMock,
   deploymentModeMock,
   ensureVerifiedMock,
   projectFindUniqueMock,
   readPolicyMock,
+  readSiteAuditPageLimitMock,
   resolveOwnersPaidMock,
   scheduleUpdateMock,
+  sessionFindFirstMock,
+  siteAuditRunCountMock,
   siteAuditWorkerAvailableMock,
 } = vi.hoisted(() => ({
   analyzeBacklinksMock: vi.fn(),
   analyzeDomainOverviewMock: vi.fn(),
+  auditLogFindFirstMock: vi.fn(),
   createSiteAuditRunMock: vi.fn(),
   deploymentModeMock: vi.fn(),
   ensureVerifiedMock: vi.fn(),
   projectFindUniqueMock: vi.fn(),
   readPolicyMock: vi.fn(),
+  readSiteAuditPageLimitMock: vi.fn(),
   resolveOwnersPaidMock: vi.fn(),
   scheduleUpdateMock: vi.fn(),
+  sessionFindFirstMock: vi.fn(),
+  siteAuditRunCountMock: vi.fn(),
   siteAuditWorkerAvailableMock: vi.fn(),
 }));
 
@@ -29,7 +37,13 @@ vi.mock("@/lib/db/prisma", () => ({
   prisma: {
     project: { findUnique: projectFindUniqueMock },
     projectOverviewSchedule: { update: scheduleUpdateMock },
+    siteAuditRun: { count: siteAuditRunCountMock },
+    session: { findFirst: sessionFindFirstMock },
+    auditLog: { findFirst: auditLogFindFirstMock },
   },
+}));
+vi.mock("@/lib/site-audit/budget-extension", () => ({
+  readSiteAuditPageLimit: readSiteAuditPageLimitMock,
 }));
 vi.mock("@/lib/deployment/deployment", () => ({
   deploymentMode: deploymentModeMock,
@@ -53,6 +67,9 @@ vi.mock("@/lib/site-audit/worker-config", () => ({
 vi.mock("@/lib/site-audit/runs", () => ({
   createSiteAuditRun: createSiteAuditRunMock,
 }));
+vi.mock("@/lib/site-audit/notify", () => ({
+  deliverSiteAuditPauseEmail: vi.fn(async () => undefined),
+}));
 
 import { refreshProjectOverview } from "./runner";
 
@@ -70,16 +87,23 @@ describe("refreshProjectOverview", () => {
     analyzeBacklinksMock.mockResolvedValue({ ok: true });
     createSiteAuditRunMock.mockResolvedValue({ id: "aud_1" });
     scheduleUpdateMock.mockResolvedValue({});
+    siteAuditRunCountMock.mockResolvedValue(0);
+    sessionFindFirstMock.mockResolvedValue({ updatedAt: NOW });
+    auditLogFindFirstMock.mockResolvedValue({ createdAt: NOW });
+    readSiteAuditPageLimitMock.mockResolvedValue(500);
   });
 
   it("uses plan-included snapshot refresh for Cloud verified domain with inherit schedule", async () => {
     projectFindUniqueMock.mockResolvedValue({
       id: "prj_1",
+      publicId: "prj_pub_1",
+      name: "Example",
       domain: "example.com",
       domainVerifiedAt: new Date("2026-11-01T00:00:00Z"),
       ownerId: "usr_1",
       isSample: false,
       writeMode: "active",
+      updatedAt: NOW,
       owner: { deactivatedAt: null },
       overviewSchedule: null,
       locations: [],
@@ -95,15 +119,95 @@ describe("refreshProjectOverview", () => {
     expect(analyzeDomainOverviewMock).not.toHaveBeenCalled();
   });
 
+  it("skips unverified Free weekly Site Audit without failure and auto-pauses after 60 days inactivity", async () => {
+    deploymentModeMock.mockReturnValue("cloud");
+    readSiteAuditPageLimitMock.mockResolvedValue(250);
+    projectFindUniqueMock.mockResolvedValue({
+      id: "prj_free_unverified",
+      publicId: "prj_pub_u",
+      name: "Unverified Free",
+      domain: "free.example.com",
+      domainVerifiedAt: null,
+      ownerId: "usr_free",
+      isSample: false,
+      writeMode: "active",
+      updatedAt: NOW,
+      owner: { deactivatedAt: null },
+      overviewSchedule: {
+        id: "sched_u",
+        domainOverviewCadence: "inherit",
+        backlinksCadence: "off",
+        siteAuditCadence: "weekly",
+        siteAuditMaxPages: null,
+        siteAuditPausedReason: null,
+        siteAuditPauseNotifiedAt: null,
+        lastDomainOverviewAt: null,
+        lastBacklinksAt: null,
+        lastSiteAuditAt: null,
+      },
+      locations: [],
+    });
+    await expect(refreshProjectOverview("prj_free_unverified", NOW)).resolves.toEqual({
+      status: "skipped",
+      reason: "not_due",
+    });
+    expect(createSiteAuditRunMock).not.toHaveBeenCalled();
+
+    const ninetyDaysAgo = new Date(NOW.getTime() - 90 * 24 * 60 * 60 * 1000);
+    sessionFindFirstMock.mockResolvedValue({ updatedAt: ninetyDaysAgo });
+    auditLogFindFirstMock.mockResolvedValue(null);
+    projectFindUniqueMock.mockResolvedValue({
+      id: "prj_free_dormant",
+      publicId: "prj_pub_d",
+      name: "Dormant Free",
+      domain: "dormant.example.com",
+      domainVerifiedAt: ninetyDaysAgo,
+      ownerId: "usr_free",
+      isSample: false,
+      writeMode: "active",
+      updatedAt: ninetyDaysAgo,
+      owner: { deactivatedAt: null },
+      overviewSchedule: {
+        id: "sched_d",
+        domainOverviewCadence: "off",
+        backlinksCadence: "off",
+        siteAuditCadence: "weekly",
+        siteAuditMaxPages: 250,
+        siteAuditPausedReason: null,
+        siteAuditPauseNotifiedAt: null,
+        lastDomainOverviewAt: null,
+        lastBacklinksAt: null,
+        lastSiteAuditAt: null,
+      },
+      locations: [],
+    });
+    await expect(refreshProjectOverview("prj_free_dormant", NOW)).resolves.toEqual({
+      status: "skipped",
+      reason: "not_due",
+    });
+    expect(createSiteAuditRunMock).not.toHaveBeenCalled();
+    expect(scheduleUpdateMock).toHaveBeenCalledWith({
+      where: { id: "sched_d" },
+      data: {
+        siteAuditCadence: "off",
+        siteAuditPausedReason: "free_inactive_60d",
+        siteAuditPauseNotifiedAt: NOW,
+      },
+    });
+  });
+
   it("runs opt-in Domain Overview, Backlinks, and Site Audit in OSS mode when due", async () => {
     deploymentModeMock.mockReturnValue("self-host");
     projectFindUniqueMock.mockResolvedValue({
       id: "prj_2",
+      publicId: "prj_pub_2",
+      name: "OSS Example",
       domain: "example.org",
       domainVerifiedAt: null,
       ownerId: "usr_2",
       isSample: false,
       writeMode: "active",
+      updatedAt: NOW,
       owner: { deactivatedAt: null },
       overviewSchedule: {
         id: "sched_2",
@@ -111,6 +215,8 @@ describe("refreshProjectOverview", () => {
         backlinksCadence: "monthly",
         siteAuditCadence: "weekly",
         siteAuditMaxPages: 40,
+        siteAuditPausedReason: null,
+        siteAuditPauseNotifiedAt: null,
         lastDomainOverviewAt: null,
         lastBacklinksAt: null,
         lastSiteAuditAt: null,
@@ -151,11 +257,14 @@ describe("refreshProjectOverview", () => {
     deploymentModeMock.mockReturnValue("self-host");
     projectFindUniqueMock.mockResolvedValue({
       id: "prj_3",
+      publicId: "prj_pub_3",
+      name: "Net Example",
       domain: "example.net",
       domainVerifiedAt: null,
       ownerId: "usr_3",
       isSample: false,
       writeMode: "active",
+      updatedAt: NOW,
       owner: { deactivatedAt: null },
       overviewSchedule: {
         id: "sched_3",
@@ -163,6 +272,8 @@ describe("refreshProjectOverview", () => {
         backlinksCadence: "off",
         siteAuditCadence: "off",
         siteAuditMaxPages: null,
+        siteAuditPausedReason: null,
+        siteAuditPauseNotifiedAt: null,
         lastDomainOverviewAt: new Date(NOW.getTime() - 2 * 24 * 60 * 60 * 1000),
         lastBacklinksAt: null,
         lastSiteAuditAt: null,

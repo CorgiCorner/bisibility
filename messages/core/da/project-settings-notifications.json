@@ -15,7 +15,8 @@
       "unavailable": "{label} er ikke tilgængelig",
       "unavailableHelp": "En streg betyder, at kanalen ikke findes for den hændelse - den ugentlige rapport er en e-mail og sendes kun én gang om ugen. Invitationsmails er transaktionsmails og sendes til den inviterede. Disse præferencer styrer dem ikke.",
       "saveError": "Det kunne ikke bekræftes, om ændringerne blev gemt. De gemte præferencer vises.",
-      "providerIncident": "Provider-hændelser"
+      "providerIncident": "Provider-hændelser",
+      "siteAudit": "Site audit"
     },
     "delivery": {
       "title": "Modtageradresse",
@@ -44,6 +45,19 @@
         "all": "Alle check-oversigter",
         "important": "Væsentlige ændringer og fejl",
         "none": "Check-oversigter fra"
+      }
+    },
+    "siteAudit": {
+      "mode": "Site audit emails",
+      "modes": {
+        "every_crawl": "Every crawl",
+        "changes_or_errors": "Errors & changes",
+        "off": "Off"
+      },
+      "optionDescriptions": {
+        "every_crawl": "Send after every completed audit",
+        "changes_or_errors": "Only when errors or changes appear",
+        "off": "Site audit emails off"
       }
     }
   }

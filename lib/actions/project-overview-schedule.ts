@@ -167,6 +167,8 @@ export async function saveProjectOverviewScheduleAction(input: unknown) {
         backlinksCadence: nextBacklinksCadence,
         siteAuditCadence: nextSiteAuditCadence,
         siteAuditMaxPages: nextSiteAuditMaxPages,
+        siteAuditPausedReason: null,
+        siteAuditPauseNotifiedAt: null,
       },
     });
     await writeAudit(

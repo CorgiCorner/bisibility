@@ -204,6 +204,7 @@ See [Temporal and scheduled checks](/self-hosting/temporal) for setup.
 | `BISIBILITY_API_ANON_RATE_LIMIT_PER_MINUTE` | Anonymous requests per minute. Default `60`. |
 | `BISIBILITY_MAX_KEYWORDS_PER_PROJECT` | Keyword cap per project. Unset or `0` means no cap. In Compose, pass it to `app` in an override. |
 | `BISIBILITY_MAX_PROJECTS_PER_USER` | Project cap per user. Unset or `0` means no cap. In Compose, pass it to `app` in an override. |
+| `SELF_HOST_SITE_AUDIT_MAX_PAGES` | Maximum pages per self-hosted **Site Audit** crawl, `15` to `20000`. Default `500`. |
 | `BISIBILITY_CLIENT_IP_HEADER` | Header your proxy sets with the real client IP. See [Trusted client IP](/self-hosting/security#trusted-client-ip). |
 | `BISIBILITY_CLIENT_IP_XFF_DEPTH` | For `x-forwarded-for` only: entries your own proxies add. Default `1`. |
 | `WEBHOOK_ALLOW_PRIVATE_NETWORK` | `1` allows webhooks to private and loopback addresses. See [Webhook SSRF and private-network delivery](/self-hosting/security#webhook-ssrf-and-private-network-delivery). |

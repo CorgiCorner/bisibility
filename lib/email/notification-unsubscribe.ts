@@ -9,7 +9,11 @@ import { getPurposeSecretKeys } from "@/lib/providers/crypto";
 
 const PURPOSE = "notification-email-unsubscribe";
 const LIFETIME_MS = 730 * 24 * 60 * 60 * 1000;
-type Scope = { userId: string; projectId: string; stream: "alert" | "report" };
+type Scope = {
+  userId: string;
+  projectId: string;
+  stream: "alert" | "report" | "site_audit" | "site_audit_all";
+};
 
 export function createNotificationUnsubscribeToken(scope: Scope, now = new Date()) {
   const key = getPurposeSecretKeys(PURPOSE)[0];
@@ -43,7 +47,10 @@ function readToken(token: string, now: Date): Scope | null {
         typeof data.projectId === "string" &&
         data.projectId.length > 0 &&
         data.projectId.length <= 200 &&
-        (data.stream === "alert" || data.stream === "report") &&
+        (data.stream === "alert" ||
+          data.stream === "report" ||
+          data.stream === "site_audit" ||
+          data.stream === "site_audit_all") &&
         typeof data.expiresAt === "number" &&
         data.expiresAt > now.getTime()
       )
@@ -57,12 +64,41 @@ export function verifyNotificationUnsubscribeToken(token: string) {
   return readToken(token, new Date()) !== null;
 }
 
+export function readNotificationUnsubscribeStream(token: string) {
+  return readToken(token, new Date())?.stream ?? null;
+}
+
+export function notificationUnsubscribeConfirmUrl(oneClickUrl: string) {
+  const confirmation = new URL(oneClickUrl);
+  confirmation.pathname = "/email/unsubscribe/notifications";
+  confirmation.searchParams.delete("stream");
+  return confirmation.toString();
+}
+
 export async function unsubscribeNotificationEmail(token: string) {
   // Editable demo mail ships normally, so its unsubscribe must work; the legacy snapshot sends none.
   if (readOnlyDemoConfig()) return false;
   const scope = readToken(token, new Date());
   if (!scope) return false;
-  const data = scope.stream === "alert" ? { alertEmail: false } : { reportEmail: false };
+  if (scope.stream === "site_audit_all") {
+    try {
+      await prisma.user.update({
+        where: { id: scope.userId },
+        data: { siteAuditEmailUnsubscribedAt: new Date() },
+      });
+    } catch (error) {
+      if (!(error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2025")) {
+        throw error;
+      }
+    }
+    return true;
+  }
+  const data =
+    scope.stream === "alert"
+      ? { alertEmail: false }
+      : scope.stream === "site_audit"
+        ? { siteAuditEmail: false, siteAuditEmailMode: "off" as const }
+        : { reportEmail: false };
   try {
     await prisma.notificationPreference.upsert({
       where: { userId_projectId: { userId: scope.userId, projectId: scope.projectId } },

@@ -15,7 +15,8 @@
       "unavailable": "{label} ist nicht verfügbar",
       "unavailableHelp": "Ein Strich bedeutet, dass es den Kanal für dieses Ereignis nicht gibt. Der Wochenbericht ist eine E-Mail und wird nur einmal pro Woche gesendet. Einladungs-E-Mails sind transaktional und gehen an die eingeladene Person; diese Einstellungen steuern sie nicht.",
       "saveError": "Der Speicherstatus konnte nicht bestätigt werden. Die gespeicherten Einstellungen werden angezeigt.",
-      "providerIncident": "Anbieterstörungen"
+      "providerIncident": "Anbieterstörungen",
+      "siteAudit": "Site audit"
     },
     "delivery": {
       "title": "Zustelladresse",
@@ -44,6 +45,19 @@
         "all": "Jede Check-Zusammenfassung",
         "important": "Signifikante Änderungen und Fehler",
         "none": "Check-Zusammenfassungen deaktiviert"
+      }
+    },
+    "siteAudit": {
+      "mode": "Site audit emails",
+      "modes": {
+        "every_crawl": "Every crawl",
+        "changes_or_errors": "Errors & changes",
+        "off": "Off"
+      },
+      "optionDescriptions": {
+        "every_crawl": "Send after every completed audit",
+        "changes_or_errors": "Only when errors or changes appear",
+        "off": "Site audit emails off"
       }
     }
   }

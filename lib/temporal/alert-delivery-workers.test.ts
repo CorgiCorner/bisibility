@@ -7,6 +7,7 @@ vi.mock("./fenced-digest-activities", () => ({ deliverFencedAlertDigestWebhookAc
 vi.mock("./site-audit-activities", () => ({
   crawlSiteAuditBatchActivity: vi.fn(),
   failSiteAuditActivity: vi.fn(),
+  notifySiteAuditCompletionActivity: vi.fn(),
 }));
 vi.mock("./worker-config", () => ({ maxConcurrentActivities: () => 4 }));
 beforeEach(() => {
@@ -33,6 +34,7 @@ it("keeps the fenced queue's activity registry separate from legacy polling", as
   expect(Object.keys(calls[3].activities).sort()).toEqual([
     "crawlSiteAuditBatchActivity",
     "failSiteAuditActivity",
+    "notifySiteAuditCompletionActivity",
   ]);
   expect(calls[3].workflowsPath).toMatch(/site-audit-workflows\.ts$/);
   expect(calls.every((options) => options.maxConcurrentActivityTaskExecutions === 4)).toBe(true);

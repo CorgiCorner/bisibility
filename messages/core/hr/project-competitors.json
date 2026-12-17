@@ -254,7 +254,8 @@
       "jumpBacklinks": "Provjeri Backlinks",
       "jumpAiVisibility": "Otvori AI Visibility",
       "jumpSetAlert": "Postavi upozorenje za prestizanje",
-      "brandNameIdentityConflict": "Naziv robne marke i domena ne mogu se isključiti."
+      "brandNameIdentityConflict": "Naziv robne marke i domena ne mogu se isključiti.",
+      "jumpCompareRankTracker": "Usporedi u Rank Trackeru"
     },
     "discovery": {
       "title": "Otkrijte organske konkurente",

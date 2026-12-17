@@ -254,7 +254,8 @@
       "jumpBacklinks": "Kiểm tra Backlinks",
       "jumpAiVisibility": "Mở AI Visibility",
       "jumpSetAlert": "Đặt cảnh báo vượt hạng",
-      "brandNameIdentityConflict": "Không thể loại trừ tên thương hiệu và tên miền."
+      "brandNameIdentityConflict": "Không thể loại trừ tên thương hiệu và tên miền.",
+      "jumpCompareRankTracker": "So sánh trong Rank Tracker"
     },
     "discovery": {
       "title": "Khám phá đối thủ tự nhiên",
