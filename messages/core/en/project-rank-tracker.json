@@ -514,7 +514,29 @@
       "openSaved": "Open saved result",
       "confirmRepeat": "Run new search",
       "savedShown": "Saved result shown. Run a fresh search for current data.",
-      "searchedAt": "Searched {date}"
+      "searchedAt": "Searched {date}",
+      "yourSite": "Your site",
+      "competitor": "Competitor",
+      "trackCompetitor": "Track",
+      "trackingCompetitor": "Adding…"
+    },
+    "competitorCompare": {
+      "barAria": "Competitor comparison",
+      "compareLabel": "Compare",
+      "selectAria": "Select competitor",
+      "none": "Off",
+      "filterAria": "Comparison filters",
+      "filterAll": "All ({count})",
+      "filterOutranks": "Rival beats you ({count})",
+      "filterRivalOnly": "Rival only ({count})",
+      "filterYouLead": "You lead ({count})",
+      "openKeywordGap": "Keyword Gap",
+      "gap": "Gap",
+      "gapTitle": "Rank gap vs competitor",
+      "tied": "Tied",
+      "rivalOnly": "Rival only",
+      "onlyYou": "Only you",
+      "notInMarket": "Not in market"
     }
   }
 }

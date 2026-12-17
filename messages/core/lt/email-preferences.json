@@ -15,7 +15,10 @@
       "validTitle": "Atsisakyti įkūrėjo laiškų?",
       "notificationTitle": "Atsisakyti šių projekto el. laiškų?",
       "notificationDescription": "Nebegausite tokio tipo el. laiškų apie šį projektą. Kitos el. pašto nuostatos liks nepakitusios.",
-      "notificationSuccess": "Daugiau nebegausite tokio tipo el. laiškų apie šį projektą."
+      "notificationSuccess": "Daugiau nebegausite tokio tipo el. laiškų apie šį projektą.",
+      "siteAuditAllTitle": "Stop all Site Audit emails?",
+      "siteAuditAllDescription": "You will stop receiving scheduled and manual Site Audit summary emails across all your projects.",
+      "siteAuditAllSuccess": "You are unsubscribed from all Site Audit notification emails."
     },
     "button": {
       "error": "Nepavyko atnaujinti jūsų nuostatos. Bandykite dar kartą.",

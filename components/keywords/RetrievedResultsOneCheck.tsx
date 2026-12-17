@@ -16,8 +16,13 @@ import { useRef } from "react";
 import { ResolveSerpUrls } from "./ResolveSerpUrls";
 import { RetrievedAiOverview } from "./RetrievedAiOverview";
 import { RetrievedResultsLadder } from "./RetrievedResultsLadder";
+import type { AddSerpCompetitorAction } from "./SerpRowCompetitorControl";
 
 type Props = {
+  addCompetitorAction?: AddSerpCompetitorAction;
+  allTrackedCompetitorDomains?: readonly string[];
+  canCreateCompetitor?: boolean;
+  ownDomain?: string;
   projectRef?: string;
   onResolved?: () => Promise<unknown>;
   competitors?: readonly TrackedCompetitor[];
@@ -127,6 +132,10 @@ function RetainedUrl({ url }: Readonly<{ url: string | null }>) {
 }
 
 export function RetrievedResultsOneCheck({
+  addCompetitorAction,
+  allTrackedCompetitorDomains,
+  canCreateCompetitor,
+  ownDomain,
   projectRef,
   onResolved,
   competitors = [],
@@ -241,7 +250,16 @@ export function RetrievedResultsOneCheck({
         </p>
       ) : null}
       <RetrievedAiOverview results={results} projectRef={projectRef} />
-      <RetrievedResultsLadder competitors={competitors} results={results} trackedRef={trackedRef} />
+      <RetrievedResultsLadder
+        addCompetitorAction={addCompetitorAction}
+        allTrackedCompetitorDomains={allTrackedCompetitorDomains}
+        canCreateCompetitor={canCreateCompetitor}
+        competitors={competitors}
+        ownDomain={ownDomain}
+        projectRef={projectRef}
+        results={results}
+        trackedRef={trackedRef}
+      />
       <p className="m-0 flex items-center gap-1.5 border-t border-border px-4 py-3 text-[12px] text-fg-muted sm:px-5">
         {results.fullDetailUntil === null
           ? t("selfHostedRetention")

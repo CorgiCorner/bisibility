@@ -512,7 +512,9 @@
           "refetch": "Preia un overview nou",
           "load": "Încarcă AI Overview",
           "notLoaded": "Detectat, conținut neîncărcat"
-        }
+        },
+        "trackCompetitor": "Urmărește",
+        "trackingCompetitor": "Se adaugă…"
       },
       "comparison": {
         "entered": "A intrat",

@@ -11,6 +11,7 @@
       "checkComplete": "Powiadomienia o sprawdzeniach",
       "importFinished": "Import zakończony",
       "invite": "Zaproszenie",
+      "siteAudit": "Audyt strony",
       "weeklyReport": "Raport tygodniowy",
       "unavailable": "{label} – niedostępne",
       "unavailableHelp": "Kreska oznacza, że dany kanał nie jest dostępny dla tego zdarzenia – raport tygodniowy to e-mail wysyłany tylko raz w tygodniu. Wiadomości z zaproszeniami są transakcyjne i trafiają do zapraszanej osoby; te ustawienia nie mają na nie wpływu.",
@@ -44,6 +45,19 @@
         "all": "Wszystkie podsumowania",
         "important": "Istotne zmiany i błędy",
         "none": "Podsumowania wyłączone"
+      }
+    },
+    "siteAudit": {
+      "mode": "E-maile z audytu strony",
+      "modes": {
+        "every_crawl": "Po każdym audycie",
+        "changes_or_errors": "Błędy i zmiany",
+        "off": "Wyłączone"
+      },
+      "optionDescriptions": {
+        "every_crawl": "Wysyłaj po każdym ukończonym audycie",
+        "changes_or_errors": "Tylko gdy pojawią się błędy lub zmiany",
+        "off": "E-maile z audytu wyłączone"
       }
     }
   }

@@ -122,6 +122,8 @@ describe("project overview schedule actions", () => {
         backlinksCadence: "monthly",
         siteAuditCadence: "weekly",
         siteAuditMaxPages: 30,
+        siteAuditPausedReason: null,
+        siteAuditPauseNotifiedAt: null,
       },
     });
     expect(writeAuditMock).toHaveBeenCalledWith(

@@ -15,7 +15,10 @@
       "validTitle": "Kas peatada asutaja järelkirjad?",
       "notificationTitle": "Kas peatada need projekti e-kirjad?",
       "notificationDescription": "Sa ei saa enam selle projekti kohta seda tüüpi e-kirju. Muud e-posti eelistused jäävad samaks.",
-      "notificationSuccess": "Sa ei saa enam selle projekti kohta seda tüüpi e-kirju."
+      "notificationSuccess": "Sa ei saa enam selle projekti kohta seda tüüpi e-kirju.",
+      "siteAuditAllTitle": "Stop all Site Audit emails?",
+      "siteAuditAllDescription": "You will stop receiving scheduled and manual Site Audit summary emails across all your projects.",
+      "siteAuditAllSuccess": "You are unsubscribed from all Site Audit notification emails."
     },
     "button": {
       "error": "Sinu eelistust ei õnnestunud uuendada. Proovi uuesti.",

@@ -254,7 +254,8 @@
       "jumpBacklinks": "Undersøg Backlinks",
       "jumpAiVisibility": "Åbn AI Visibility",
       "jumpSetAlert": "Opret overhalingsadvarsel",
-      "brandNameIdentityConflict": "Brandnavnet og domænet kan ikke udelukkes."
+      "brandNameIdentityConflict": "Brandnavnet og domænet kan ikke udelukkes.",
+      "jumpCompareRankTracker": "Sammenlign i Rank Tracker"
     },
     "discovery": {
       "title": "Opdag organiske konkurrenter",

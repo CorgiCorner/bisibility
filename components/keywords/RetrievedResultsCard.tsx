@@ -30,12 +30,16 @@ import { CompetitorSnapshotCard } from "./CompetitorSnapshotCard";
 import { RetrievedResultsCompare } from "./RetrievedResultsCompare";
 import { RetrievedResultsHeader } from "./RetrievedResultsHeader";
 import { RetrievedResultsOneCheck } from "./RetrievedResultsOneCheck";
+import type { AddSerpCompetitorAction } from "./SerpRowCompetitorControl";
 import { SnapshotDownloads } from "./SnapshotDownloads";
 import { SnapshotExtensionControl } from "./SnapshotExtensionControl";
 import { SnapshotExtensionResults } from "./SnapshotExtensionResults";
 
 type LoadResults = (checkIds: string[]) => Promise<RetrievedResults[]>;
 type CardProps = {
+  addCompetitorAction?: AddSerpCompetitorAction;
+  allTrackedCompetitorDomains?: readonly string[];
+  canCreateCompetitor?: boolean;
   projectRef?: string;
   extendSnapshotAction?: ExtendSnapshotAction;
   previewSnapshotExtensionAction?: PreviewSnapshotExtensionAction;
@@ -52,6 +56,9 @@ type CardProps = {
 };
 
 function LegacyRetrievedResultsCard({
+  addCompetitorAction,
+  allTrackedCompetitorDomains,
+  canCreateCompetitor,
   projectRef,
   extendSnapshotAction,
   previewSnapshotExtensionAction,
@@ -218,6 +225,10 @@ function LegacyRetrievedResultsCard({
             ) : null}
             {mode === "one" && current ? (
               <RetrievedResultsOneCheck
+                addCompetitorAction={addCompetitorAction}
+                allTrackedCompetitorDomains={allTrackedCompetitorDomains}
+                canCreateCompetitor={canCreateCompetitor}
+                ownDomain={ownDomain}
                 projectRef={projectRef}
                 onResolved={async () => {
                   const fetched = await loadResults([current.checkId]);
@@ -235,6 +246,11 @@ function LegacyRetrievedResultsCard({
             ) : null}
             {mode === "one" && current?.tier === "full" ? (
               <SnapshotExtensionResults
+                addCompetitorAction={addCompetitorAction}
+                allTrackedCompetitorDomains={allTrackedCompetitorDomains}
+                canCreateCompetitor={canCreateCompetitor}
+                ownDomain={ownDomain}
+                projectRef={projectRef}
                 results={current}
                 competitors={competitors}
                 formatDateTime={format.dateTime}

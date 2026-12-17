@@ -512,7 +512,9 @@
           "refetch": "Recupera una nuova panoramica",
           "load": "Carica panoramica",
           "notLoaded": "Rilevata, contenuto non caricato"
-        }
+        },
+        "trackCompetitor": "Monitora",
+        "trackingCompetitor": "Aggiunta…"
       },
       "comparison": {
         "entered": "Entrato",

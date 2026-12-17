@@ -514,7 +514,29 @@
       "openSaved": "Отворете запазения резултат",
       "confirmRepeat": "Стартирайте ново търсене",
       "savedShown": "Показан е запазен резултат. Стартирайте ново търсене за актуални данни.",
-      "searchedAt": "Търсено на {date}"
+      "searchedAt": "Търсено на {date}",
+      "yourSite": "Вашият сайт",
+      "competitor": "Конкурент",
+      "trackCompetitor": "Проследявай",
+      "trackingCompetitor": "Добавяне…"
+    },
+    "competitorCompare": {
+      "barAria": "Сравнение с конкуренти",
+      "compareLabel": "Сравнение",
+      "selectAria": "Избор на конкурент",
+      "none": "Изкл.",
+      "filterAria": "Филтри за сравнение",
+      "filterAll": "Всички ({count})",
+      "filterOutranks": "Изпреварва ви ({count})",
+      "filterRivalOnly": "Само конкурент ({count})",
+      "filterYouLead": "Водите ({count})",
+      "openKeywordGap": "Keyword Gap",
+      "gap": "Разлика",
+      "gapTitle": "Разлика в позициите спрямо конкурента",
+      "tied": "Равно",
+      "rivalOnly": "Само конкурент",
+      "onlyYou": "Само вие",
+      "notInMarket": "Извън пазара"
     }
   }
 }

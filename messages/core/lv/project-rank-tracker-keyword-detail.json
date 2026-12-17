@@ -512,7 +512,9 @@
           "refetch": "Iegūt jaunu pārskatu",
           "load": "Ielādēt pārskatu",
           "notLoaded": "Konstatēts, saturs nav ielādēts"
-        }
+        },
+        "trackCompetitor": "Sekot",
+        "trackingCompetitor": "Pievieno…"
       },
       "comparison": {
         "entered": "Iekļuva",

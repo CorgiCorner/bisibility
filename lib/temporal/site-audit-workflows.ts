@@ -1,6 +1,10 @@
 import { continueAsNew, isCancellation, proxyActivities, sleep } from "@temporalio/workflow";
 import type { CrawlProgress } from "../site-audit/run-contract";
-import type { crawlSiteAuditBatchActivity, failSiteAuditActivity } from "./site-audit-activities";
+import type {
+  crawlSiteAuditBatchActivity,
+  failSiteAuditActivity,
+  notifySiteAuditCompletionActivity,
+} from "./site-audit-activities";
 
 const { crawlSiteAuditBatchActivity: crawl, failSiteAuditActivity: fail } = proxyActivities<{
   crawlSiteAuditBatchActivity: typeof crawlSiteAuditBatchActivity;
@@ -9,6 +13,13 @@ const { crawlSiteAuditBatchActivity: crawl, failSiteAuditActivity: fail } = prox
   startToCloseTimeout: "2 minutes",
   heartbeatTimeout: "30 seconds",
   retry: { initialInterval: "5 seconds", maximumInterval: "30 seconds", maximumAttempts: 10 },
+});
+
+const { notifySiteAuditCompletionActivity: notify } = proxyActivities<{
+  notifySiteAuditCompletionActivity: typeof notifySiteAuditCompletionActivity;
+}>({
+  startToCloseTimeout: "1 minute",
+  retry: { initialInterval: "5 seconds", maximumAttempts: 3 },
 });
 
 export async function siteAuditCrawlWorkflow(input: {
@@ -30,7 +41,12 @@ export async function siteAuditCrawlWorkflow(input: {
       if (isCancellation(error)) throw error;
       return fail({ runId: input.runId, generation: input.generation ?? 0 });
     }
-    if (!["queued", "running"].includes(progress.state)) return progress;
+    if (!["queued", "running"].includes(progress.state)) {
+      if (!input.findingRecheck && progress.pagesCrawled > 0 && progress.state !== "cancelled") {
+        await notify({ runId: input.runId }).catch(() => undefined);
+      }
+      return progress;
+    }
     batches++;
     if (batches >= 20)
       return continueAsNew<typeof siteAuditCrawlWorkflow>({ ...input, batches: 0 });

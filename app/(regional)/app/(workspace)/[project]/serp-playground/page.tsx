@@ -3,6 +3,7 @@ import { SerpPlayground } from "@/components/keywords/serp-playground/SerpPlaygr
 import { PageContent } from "@/components/shell/PageContent";
 import { loadCoreMessages } from "@/i18n/catalog-loader.server";
 import { resolveRegionalDocumentLocale } from "@/i18n/document-locale.server";
+import { addManagedCompetitor } from "@/lib/actions/competitors";
 import { getSerpPlaygroundPage } from "@/lib/actions/serp-playground";
 
 export const maxDuration = 60;
@@ -23,7 +24,11 @@ export default async function SerpPlaygroundPage({
       timeZone={runtime.timeZone}
     >
       <PageContent variant="section">
-        <SerpPlayground projectRef={project} data={data} />
+        <SerpPlayground
+          addCompetitorAction={data.canCreateCompetitor ? addManagedCompetitor : undefined}
+          data={data}
+          projectRef={project}
+        />
       </PageContent>
     </FeatureMessagesProvider>
   );

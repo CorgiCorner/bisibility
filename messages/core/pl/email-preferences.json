@@ -15,7 +15,10 @@
       "validTitle": "Wypisać się z wiadomości od założyciela?",
       "notificationTitle": "Wypisać się z tych e-maili projektu?",
       "notificationDescription": "Przestaniesz otrzymywać ten rodzaj e-maili dla tego projektu. Pozostałe preferencje pozostaną bez zmian.",
-      "notificationSuccess": "Nie będziesz już otrzymywać tego rodzaju e-maili dla tego projektu."
+      "notificationSuccess": "Nie będziesz już otrzymywać tego rodzaju e-maili dla tego projektu.",
+      "siteAuditAllTitle": "Wypisać się ze wszystkich e-maili Site Audit?",
+      "siteAuditAllDescription": "Przestaniesz otrzymywać podsumowania Site Audit ze wszystkich swoich projektów.",
+      "siteAuditAllSuccess": "Wypisano Cię ze wszystkich powiadomień e-mail z Site Audit."
     },
     "button": {
       "error": "Nie udało się zaktualizować preferencji. Spróbuj ponownie.",

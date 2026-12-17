@@ -254,7 +254,8 @@
       "jumpBacklinks": "Sprawdź Backlinks",
       "jumpAiVisibility": "Otwórz AI Visibility",
       "jumpSetAlert": "Ustaw alert wyprzedzenia",
-      "brandNameIdentityConflict": "Nazwa marki i domena nie mogą być wykluczone."
+      "brandNameIdentityConflict": "Nazwa marki i domena nie mogą być wykluczone.",
+      "jumpCompareRankTracker": "Porównaj w Rank Trackerze"
     },
     "discovery": {
       "title": "Odkryj konkurentów w Google",

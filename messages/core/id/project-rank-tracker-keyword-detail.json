@@ -512,7 +512,9 @@
           "refetch": "Ambil overview baru",
           "load": "Muat overview",
           "notLoaded": "Terdeteksi, konten belum dimuat"
-        }
+        },
+        "trackCompetitor": "Pantau",
+        "trackingCompetitor": "Menambahkan…"
       },
       "comparison": {
         "entered": "Masuk",

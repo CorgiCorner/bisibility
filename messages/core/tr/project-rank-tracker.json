@@ -514,7 +514,29 @@
       "openSaved": "Kayıtlı sonucu aç",
       "confirmRepeat": "Yeni arama yap",
       "savedShown": "Kayıtlı sonuç gösteriliyor. Güncel veri için yeni bir arama yapın.",
-      "searchedAt": "{date} tarihinde arandı"
+      "searchedAt": "{date} tarihinde arandı",
+      "yourSite": "Siteniz",
+      "competitor": "Rakip",
+      "trackCompetitor": "Takip et",
+      "trackingCompetitor": "Ekleniyor…"
+    },
+    "competitorCompare": {
+      "barAria": "Rakip karşılaştırması",
+      "compareLabel": "Karşılaştır",
+      "selectAria": "Rakip seç",
+      "none": "Kapalı",
+      "filterAria": "Karşılaştırma filtreleri",
+      "filterAll": "Tümü ({count})",
+      "filterOutranks": "Rakip önde ({count})",
+      "filterRivalOnly": "Sadece rakip ({count})",
+      "filterYouLead": "Siz öndesiniz ({count})",
+      "openKeywordGap": "Keyword Gap",
+      "gap": "Fark",
+      "gapTitle": "Rakibe göre sıralama farkı",
+      "tied": "Eşit",
+      "rivalOnly": "Sadece rakip",
+      "onlyYou": "Sadece siz",
+      "notInMarket": "Pazar dışı"
     }
   }
 }

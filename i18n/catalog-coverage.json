@@ -8620,6 +8620,21 @@
       },
       {
         "arguments": [],
+        "key": "emailPreferences.page.siteAuditAllDescription",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "emailPreferences.page.siteAuditAllSuccess",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "emailPreferences.page.siteAuditAllTitle",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "emailPreferences.page.successDescription",
         "tags": []
       },
@@ -27529,6 +27544,11 @@
       },
       {
         "arguments": [],
+        "key": "projectCompetitors.ui.jumpCompareRankTracker",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectCompetitors.ui.jumpDomainOverview",
         "tags": []
       },
@@ -40128,6 +40148,106 @@
       },
       {
         "arguments": [],
+        "key": "projectRankTracker.competitorCompare.barAria",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.competitorCompare.compareLabel",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "count",
+            1
+          ]
+        ],
+        "key": "projectRankTracker.competitorCompare.filterAll",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.competitorCompare.filterAria",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "count",
+            1
+          ]
+        ],
+        "key": "projectRankTracker.competitorCompare.filterOutranks",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "count",
+            1
+          ]
+        ],
+        "key": "projectRankTracker.competitorCompare.filterRivalOnly",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "count",
+            1
+          ]
+        ],
+        "key": "projectRankTracker.competitorCompare.filterYouLead",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.competitorCompare.gap",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.competitorCompare.gapTitle",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.competitorCompare.none",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.competitorCompare.notInMarket",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.competitorCompare.onlyYou",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.competitorCompare.openKeywordGap",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.competitorCompare.rivalOnly",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.competitorCompare.selectAria",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.competitorCompare.tied",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectRankTracker.deletion.becomesEmpty",
         "tags": []
       },
@@ -44640,6 +44760,16 @@
       {
         "arguments": [],
         "key": "projectRankTracker.keywordDetail.results.to",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordDetail.results.trackCompetitor",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.keywordDetail.results.trackingCompetitor",
         "tags": []
       },
       {
@@ -51667,6 +51797,11 @@
       },
       {
         "arguments": [],
+        "key": "projectRankTracker.serpPlayground.competitor",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectRankTracker.serpPlayground.confirm",
         "tags": []
       },
@@ -52092,7 +52227,22 @@
       },
       {
         "arguments": [],
+        "key": "projectRankTracker.serpPlayground.trackCompetitor",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.serpPlayground.trackingCompetitor",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectRankTracker.serpPlayground.view",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectRankTracker.serpPlayground.yourSite",
         "tags": []
       },
       {
@@ -67181,6 +67331,11 @@
       },
       {
         "arguments": [],
+        "key": "projectSettingsNotifications.channels.siteAudit",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectSettingsNotifications.channels.title",
         "tags": []
       },
@@ -67304,6 +67459,41 @@
       {
         "arguments": [],
         "key": "projectSettingsNotifications.delivery.title",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSettingsNotifications.siteAudit.mode",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSettingsNotifications.siteAudit.modes.changes_or_errors",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSettingsNotifications.siteAudit.modes.every_crawl",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSettingsNotifications.siteAudit.modes.off",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSettingsNotifications.siteAudit.optionDescriptions.changes_or_errors",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSettingsNotifications.siteAudit.optionDescriptions.every_crawl",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSettingsNotifications.siteAudit.optionDescriptions.off",
         "tags": []
       },
       {
@@ -70632,6 +70822,16 @@
         "tags": []
       },
       {
+        "arguments": [
+          [
+            "limit",
+            6
+          ]
+        ],
+        "key": "projectSiteAudit.allowance.verifyPrompt",
+        "tags": []
+      },
+      {
         "arguments": [],
         "key": "projectSiteAudit.allowance.viewActive",
         "tags": []
@@ -70773,6 +70973,295 @@
       },
       {
         "arguments": [],
+        "key": "projectSiteAudit.email.allClearTitle",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.email.ctaPaidAction",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.email.ctaPaidBody",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.email.ctaPaidTitle",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.email.ctaUpgradeAction",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "limit",
+            2
+          ]
+        ],
+        "key": "projectSiteAudit.email.ctaUpgradeBody",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.email.ctaUpgradeTitle",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.email.ctaVerifyAction",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "domain",
+            1
+          ],
+          [
+            "limit",
+            2
+          ]
+        ],
+        "key": "projectSiteAudit.email.ctaVerifyBody",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.email.ctaVerifyTitle",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.email.errorsLabel",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.email.firstCrawl",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.email.fixAction",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.email.healthScoreHint",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.email.healthScoreLabel",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.email.kicker",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "count",
+            2
+          ]
+        ],
+        "key": "projectSiteAudit.email.newErrorsCount",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.email.noIssuesFound",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.email.noticesLabel",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.email.pauseAction",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "domain",
+            1
+          ]
+        ],
+        "key": "projectSiteAudit.email.pauseBody",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "domain",
+            1
+          ]
+        ],
+        "key": "projectSiteAudit.email.pauseSubject",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.email.pauseTitle",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "count",
+            2
+          ]
+        ],
+        "key": "projectSiteAudit.email.resolvedErrorsCount",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "count",
+            2
+          ],
+          [
+            "rule",
+            1
+          ]
+        ],
+        "key": "projectSiteAudit.email.resolvedRuleItem",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "domain",
+            1
+          ],
+          [
+            "pages",
+            2
+          ],
+          [
+            "score",
+            1
+          ]
+        ],
+        "key": "projectSiteAudit.email.subjectDefault",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "delta",
+            1
+          ],
+          [
+            "domain",
+            1
+          ],
+          [
+            "score",
+            1
+          ]
+        ],
+        "key": "projectSiteAudit.email.subjectImproved",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "count",
+            2
+          ],
+          [
+            "delta",
+            1
+          ],
+          [
+            "domain",
+            1
+          ],
+          [
+            "score",
+            1
+          ],
+          [
+            "topIssue",
+            1
+          ]
+        ],
+        "key": "projectSiteAudit.email.subjectRegression",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "domain",
+            1
+          ],
+          [
+            "pages",
+            6
+          ]
+        ],
+        "key": "projectSiteAudit.email.subtitle",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "projectName",
+            1
+          ]
+        ],
+        "key": "projectSiteAudit.email.title",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.email.topIssuesHeading",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.email.unsubscribeAll",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.email.unsubscribeProject",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.email.viewAllIssues",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.email.viewResults",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.email.warningsLabel",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.email.whatChanged",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectSiteAudit.emptyDescription",
         "tags": []
       },
@@ -70901,7 +71390,52 @@
       },
       {
         "arguments": [],
+        "key": "projectSiteAudit.findings.diff.new",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "count",
+            6
+          ]
+        ],
+        "key": "projectSiteAudit.findings.diff.resolvedCount",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.diff.resolvedTitle",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectSiteAudit.findings.guidance.broken_internal_link",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.guidance.canonical_mismatch",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.guidance.canonical_orphan",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.guidance.description_too_long",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.guidance.duplicate_description",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.guidance.duplicate_title",
         "tags": []
       },
       {
@@ -70912,6 +71446,16 @@
       {
         "arguments": [],
         "key": "projectSiteAudit.findings.guidance.h1_count",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.guidance.hreflang_incomplete",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.guidance.hreflang_invalid",
         "tags": []
       },
       {
@@ -70931,6 +71475,21 @@
       },
       {
         "arguments": [],
+        "key": "projectSiteAudit.findings.guidance.http_to_https_redirect",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.guidance.invalid_json_ld",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.guidance.missing_canonical",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectSiteAudit.findings.guidance.missing_description",
         "tags": []
       },
@@ -70946,6 +71505,11 @@
       },
       {
         "arguments": [],
+        "key": "projectSiteAudit.findings.guidance.nofollow_internal_link",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectSiteAudit.findings.guidance.noindex",
         "tags": []
       },
@@ -70956,7 +71520,27 @@
       },
       {
         "arguments": [],
+        "key": "projectSiteAudit.findings.guidance.orphan_page",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectSiteAudit.findings.guidance.other",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.guidance.redirect_3xx",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.guidance.redirect_chain",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.guidance.redirected_orphan",
         "tags": []
       },
       {
@@ -70966,7 +71550,47 @@
       },
       {
         "arguments": [],
+        "key": "projectSiteAudit.findings.guidance.title_too_long",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.guidance.title_too_short",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectSiteAudit.findings.history",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "count",
+            2
+          ]
+        ],
+        "key": "projectSiteAudit.findings.impact.aiCitations",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "count",
+            2
+          ]
+        ],
+        "key": "projectSiteAudit.findings.impact.clicks",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "count",
+            2
+          ]
+        ],
+        "key": "projectSiteAudit.findings.impact.top10",
         "tags": []
       },
       {
@@ -71066,12 +71690,47 @@
       },
       {
         "arguments": [],
+        "key": "projectSiteAudit.findings.rules.canonical_mismatch",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.rules.canonical_orphan",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.rules.description_too_long",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.rules.duplicate_description",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.rules.duplicate_title",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectSiteAudit.findings.rules.fetch_failed",
         "tags": []
       },
       {
         "arguments": [],
         "key": "projectSiteAudit.findings.rules.h1_count",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.rules.hreflang_incomplete",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.rules.hreflang_invalid",
         "tags": []
       },
       {
@@ -71091,6 +71750,21 @@
       },
       {
         "arguments": [],
+        "key": "projectSiteAudit.findings.rules.http_to_https_redirect",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.rules.invalid_json_ld",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.rules.missing_canonical",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectSiteAudit.findings.rules.missing_description",
         "tags": []
       },
@@ -71106,6 +71780,11 @@
       },
       {
         "arguments": [],
+        "key": "projectSiteAudit.findings.rules.nofollow_internal_link",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectSiteAudit.findings.rules.noindex",
         "tags": []
       },
@@ -71116,12 +71795,42 @@
       },
       {
         "arguments": [],
+        "key": "projectSiteAudit.findings.rules.orphan_page",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectSiteAudit.findings.rules.other",
         "tags": []
       },
       {
         "arguments": [],
+        "key": "projectSiteAudit.findings.rules.redirect_3xx",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.rules.redirect_chain",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.rules.redirected_orphan",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectSiteAudit.findings.rules.robots_disallowed",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.rules.title_too_long",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.findings.rules.title_too_short",
         "tags": []
       },
       {
@@ -71206,7 +71915,17 @@
       },
       {
         "arguments": [],
+        "key": "projectSiteAudit.healthStrip.notices",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectSiteAudit.healthStrip.partial",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.healthStrip.trendLabel",
         "tags": []
       },
       {
@@ -71251,6 +71970,31 @@
       },
       {
         "arguments": [],
+        "key": "projectSiteAudit.issues.canonical_mismatch",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.issues.canonical_orphan",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.issues.description_too_long",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.issues.duplicate_description",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.issues.duplicate_title",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectSiteAudit.issues.fetch_failed",
         "tags": []
       },
@@ -71265,6 +72009,16 @@
         "tags": []
       },
       {
+        "arguments": [],
+        "key": "projectSiteAudit.issues.hreflang_incomplete",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.issues.hreflang_invalid",
+        "tags": []
+      },
+      {
         "arguments": [
           [
             "count",
@@ -71272,6 +72026,21 @@
           ]
         ],
         "key": "projectSiteAudit.issues.http_error",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.issues.http_to_https_redirect",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.issues.invalid_json_ld",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.issues.missing_canonical",
         "tags": []
       },
       {
@@ -71295,6 +72064,16 @@
         "tags": []
       },
       {
+        "arguments": [
+          [
+            "count",
+            6
+          ]
+        ],
+        "key": "projectSiteAudit.issues.nofollow_internal_link",
+        "tags": []
+      },
+      {
         "arguments": [],
         "key": "projectSiteAudit.issues.noindex",
         "tags": []
@@ -71306,7 +72085,37 @@
       },
       {
         "arguments": [],
+        "key": "projectSiteAudit.issues.orphan_page",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.issues.redirect_3xx",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.issues.redirect_chain",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.issues.redirected_orphan",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectSiteAudit.issues.robots_disallowed",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.issues.title_too_long",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.issues.title_too_short",
         "tags": []
       },
       {

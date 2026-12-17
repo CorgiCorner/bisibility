@@ -155,6 +155,12 @@ vi.mock("@/lib/queries/project-markets", () => ({ getProjectMarkets: mocks.getPr
 vi.mock("@/lib/queries/projects-overview", () => ({
   getProjectOverviewSnapshot: vi.fn(async () => null),
 }));
+vi.mock("@/lib/queries/rank-tracker-competitor-compare", () => ({
+  loadRankTrackerCompetitorCompareData: vi.fn(async () => ({
+    competitors: [],
+    comparison: null,
+  })),
+}));
 vi.mock("@/i18n/document-locale.server", () => ({
   resolveRegionalDocumentLocale: vi.fn(async () => ({ locale: "en", timeZone: "UTC" })),
 }));

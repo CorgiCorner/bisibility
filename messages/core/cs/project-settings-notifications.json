@@ -15,7 +15,8 @@
       "unavailable": "{label} není k dispozici",
       "unavailableHelp": "Pomlčka znamená, že pro danou událost kanál neexistuje - týdenní report je e-mail a odesílá se vždy jen jednou týdně. E-maily s pozvánkou jsou transakční a odcházejí pozvanému; tyto předvolby je neovlivňují.",
       "saveError": "Stav uložení se nepodařilo potvrdit. Zobrazují se uložené předvolby.",
-      "providerIncident": "Incidenty poskytovatele"
+      "providerIncident": "Incidenty poskytovatele",
+      "siteAudit": "Site audit"
     },
     "delivery": {
       "title": "Doručovací adresa",
@@ -44,6 +45,19 @@
         "all": "Každý souhrn kontroly",
         "important": "Výrazné změny a selhání",
         "none": "Souhrny kontrol vypnuté"
+      }
+    },
+    "siteAudit": {
+      "mode": "Site audit emails",
+      "modes": {
+        "every_crawl": "Every crawl",
+        "changes_or_errors": "Errors & changes",
+        "off": "Off"
+      },
+      "optionDescriptions": {
+        "every_crawl": "Send after every completed audit",
+        "changes_or_errors": "Only when errors or changes appear",
+        "off": "Site audit emails off"
       }
     }
   }

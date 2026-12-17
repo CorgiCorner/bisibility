@@ -15,7 +15,8 @@
       "unavailable": "Το {label} δεν είναι διαθέσιμο",
       "unavailableHelp": "Η παύλα σημαίνει ότι το κανάλι δεν υπάρχει για αυτό το συμβάν - η εβδομαδιαία αναφορά είναι email και αποστέλλεται το πολύ μία φορά την εβδομάδα. Τα emails προσκλήσεων είναι αυτοματοποιημένα emails συστήματος και αποστέλλονται στον προσκαλούμενο. Αυτές οι προτιμήσεις δεν τα ελέγχουν.",
       "saveError": "Δεν ήταν δυνατή η επιβεβαίωση της κατάστασης αποθήκευσης. Εμφανίζονται οι αποθηκευμένες προτιμήσεις.",
-      "providerIncident": "Περιστατικά παρόχων"
+      "providerIncident": "Περιστατικά παρόχων",
+      "siteAudit": "Site audit"
     },
     "delivery": {
       "title": "Διεύθυνση αποστολής",
@@ -44,6 +45,19 @@
         "all": "Κάθε σύνοψη ελέγχου",
         "important": "Σημαντικές μεταβολές και αποτυχίες",
         "none": "Χωρίς συνόψεις ελέγχων"
+      }
+    },
+    "siteAudit": {
+      "mode": "Site audit emails",
+      "modes": {
+        "every_crawl": "Every crawl",
+        "changes_or_errors": "Errors & changes",
+        "off": "Off"
+      },
+      "optionDescriptions": {
+        "every_crawl": "Send after every completed audit",
+        "changes_or_errors": "Only when errors or changes appear",
+        "off": "Site audit emails off"
       }
     }
   }

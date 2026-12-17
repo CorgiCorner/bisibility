@@ -514,7 +514,29 @@
       "openSaved": "सहेजा गया परिणाम खोलें",
       "confirmRepeat": "नई खोज चलाएं",
       "savedShown": "सहेजा गया परिणाम दिखाया गया है। ताज़ा डेटा के लिए नई खोज चलाएं।",
-      "searchedAt": "{date} को खोजा गया"
+      "searchedAt": "{date} को खोजा गया",
+      "yourSite": "आपकी साइट",
+      "competitor": "प्रतिस्पर्धी",
+      "trackCompetitor": "ट्रैक करें",
+      "trackingCompetitor": "जोड़ रहे हैं…"
+    },
+    "competitorCompare": {
+      "barAria": "प्रतिस्पर्धी तुलना",
+      "compareLabel": "तुलना करें",
+      "selectAria": "प्रतिस्पर्धी चुनें",
+      "none": "बंद",
+      "filterAria": "तुलना फ़िल्टर",
+      "filterAll": "सभी ({count})",
+      "filterOutranks": "प्रतिस्पर्धी आगे ({count})",
+      "filterRivalOnly": "केवल प्रतिस्पर्धी ({count})",
+      "filterYouLead": "आप आगे ({count})",
+      "openKeywordGap": "Keyword Gap",
+      "gap": "अंतर",
+      "gapTitle": "प्रतिस्पर्धी से रैंक अंतर",
+      "tied": "बराबर",
+      "rivalOnly": "केवल प्रतिस्पर्धी",
+      "onlyYou": "केवल आप",
+      "notInMarket": "बाज़ार में नहीं"
     }
   }
 }

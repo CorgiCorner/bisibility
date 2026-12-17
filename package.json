@@ -1,6 +1,6 @@
 {
   "name": "bisibility",
-  "version": "0.55.0",
+  "version": "0.56.0",
   "private": true,
   "description": "Self-hostable open-source keyword rank tracker with keyword and backlink research, MCP, and bring-your-own providers.",
   "license": "AGPL-3.0-only",
@@ -253,7 +253,7 @@
     "storybook": "^10.6.3",
     "tailwindcss": "^4.3.2",
     "typescript": "^7.0.2",
-    "vite": "^8.1.6",
+    "vite": "^8.1.7",
     "vitest": "5.0.5",
     "yaml": "^2.9.0"
   },

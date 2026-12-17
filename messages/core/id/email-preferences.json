@@ -15,7 +15,10 @@
       "validTitle": "Hentikan check-in founder?",
       "notificationTitle": "Hentikan email proyek ini?",
       "notificationDescription": "Kamu tidak akan lagi menerima email jenis ini untuk proyek ini. Preferensi email lain tetap tidak berubah.",
-      "notificationSuccess": "Kamu tidak akan lagi menerima email jenis ini untuk proyek ini."
+      "notificationSuccess": "Kamu tidak akan lagi menerima email jenis ini untuk proyek ini.",
+      "siteAuditAllTitle": "Stop all Site Audit emails?",
+      "siteAuditAllDescription": "You will stop receiving scheduled and manual Site Audit summary emails across all your projects.",
+      "siteAuditAllSuccess": "You are unsubscribed from all Site Audit notification emails."
     },
     "button": {
       "error": "Kami tidak bisa memperbarui preferensimu. Coba lagi.",

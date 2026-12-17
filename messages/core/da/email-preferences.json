@@ -15,7 +15,10 @@
       "validTitle": "Stop opfølgninger fra stifteren?",
       "notificationTitle": "Stop disse projekt-e-mails?",
       "notificationDescription": "Du holder op med at modtage denne type e-mail for dette projekt. Andre e-mailpræferencer forbliver uændrede.",
-      "notificationSuccess": "Du modtager ikke længere denne type e-mail for dette projekt."
+      "notificationSuccess": "Du modtager ikke længere denne type e-mail for dette projekt.",
+      "siteAuditAllTitle": "Stop all Site Audit emails?",
+      "siteAuditAllDescription": "You will stop receiving scheduled and manual Site Audit summary emails across all your projects.",
+      "siteAuditAllSuccess": "You are unsubscribed from all Site Audit notification emails."
     },
     "button": {
       "error": "Din præference kunne ikke opdateres. Prøv igen.",

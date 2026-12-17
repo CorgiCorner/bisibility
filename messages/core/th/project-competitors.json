@@ -254,7 +254,8 @@
       "jumpBacklinks": "ตรวจสอบ Backlinks",
       "jumpAiVisibility": "เปิด AI Visibility",
       "jumpSetAlert": "ตั้งแจ้งเตือนเมื่อถูกแซง",
-      "brandNameIdentityConflict": "ไม่สามารถยกเว้นชื่อแบรนด์และโดเมนได้"
+      "brandNameIdentityConflict": "ไม่สามารถยกเว้นชื่อแบรนด์และโดเมนได้",
+      "jumpCompareRankTracker": "เปรียบเทียบใน Rank Tracker"
     },
     "discovery": {
       "title": "ค้นหาคู่แข่งทางออร์แกนิก",

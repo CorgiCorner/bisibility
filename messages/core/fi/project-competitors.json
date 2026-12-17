@@ -254,7 +254,8 @@
       "jumpBacklinks": "Tarkastele Backlinks",
       "jumpAiVisibility": "Avaa AI Visibility",
       "jumpSetAlert": "Aseta ohitushälytys",
-      "brandNameIdentityConflict": "Brändin nimeä ja verkkotunnusta ei voi sulkea pois."
+      "brandNameIdentityConflict": "Brändin nimeä ja verkkotunnusta ei voi sulkea pois.",
+      "jumpCompareRankTracker": "Vertaile Rank Trackerissa"
     },
     "discovery": {
       "title": "Löydä orgaaniset kilpailijat",

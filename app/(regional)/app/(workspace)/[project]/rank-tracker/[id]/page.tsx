@@ -12,6 +12,7 @@ import { Card } from "@/components/ui/Card";
 import { loadCoreMessages } from "@/i18n/catalog-loader.server";
 import { resolveRegionalDocumentLocale } from "@/i18n/document-locale.server";
 import { createIntlTranslator } from "@/i18n/translator.server";
+import { addManagedCompetitor } from "@/lib/actions/competitors";
 import { extendSerpSnapshot, previewSerpSnapshotExtension } from "@/lib/actions/extend-snapshot";
 import { updateKeyword } from "@/lib/actions/keyword";
 import { runCheckNow } from "@/lib/actions/rankCheck";
@@ -27,7 +28,10 @@ import { deriveKeywordDetailState } from "@/lib/keyword-detail/state-model";
 import { rankTrackerDetailReturnHref } from "@/lib/keywords/rank-tracker-detail-navigation";
 import type { NextSearchParams } from "@/lib/keywords/rank-tracker-query";
 import { requireReadableProject, resolveProjectAccess } from "@/lib/queries/_auth";
-import { getKeywordCompetitors } from "@/lib/queries/competitor-policies";
+import {
+  getKeywordCompetitors,
+  getProjectTrackedCompetitorDomains,
+} from "@/lib/queries/competitor-policies";
 import {
   loadKeywordDetailHistoryWindow,
   loadKeywordHistoryAttemptDiagnostics,
@@ -62,15 +66,23 @@ export default async function KeywordDetailPage({
   const { publicId } = await resolveProjectAccess(project);
   const query = (await searchParams) ?? {};
   const returnHref = rankTrackerDetailReturnHref(publicId, query);
-  const [keywordMetadata, tagSuggestions, readable, costContext, targetContext, competitors] =
-    await Promise.all([
-      getKeywordDetail(publicId, id),
-      getKeywordTagSuggestions(publicId),
-      requireReadableProject(publicId),
-      loadRankTrackerCostContext(publicId),
-      getKeywordTargetContext(publicId, id),
-      getKeywordCompetitors(publicId, id),
-    ]);
+  const [
+    keywordMetadata,
+    tagSuggestions,
+    readable,
+    costContext,
+    targetContext,
+    competitors,
+    allTrackedCompetitorDomains,
+  ] = await Promise.all([
+    getKeywordDetail(publicId, id),
+    getKeywordTagSuggestions(publicId),
+    requireReadableProject(publicId),
+    loadRankTrackerCostContext(publicId),
+    getKeywordTargetContext(publicId, id),
+    getKeywordCompetitors(publicId, id),
+    getProjectTrackedCompetitorDomains(publicId),
+  ]);
 
   if (!keywordMetadata) {
     notFound();
@@ -135,6 +147,7 @@ export default async function KeywordDetailPage({
       })
     : [];
   const role = getProjectRole(readable.actor, readable.project.id);
+  const canCreateCompetitor = canProjectAction(role, "create", "competitor");
   const canUpdateKeyword = canProjectAction(role, "update", "keyword");
   const canSyncTraffic = canProjectAction(role, "update", "project");
   // Unrelated traffic connection state keeps its existing adapter; rank state comes from the shared snapshot.
@@ -152,6 +165,9 @@ export default async function KeywordDetailPage({
   const retrievedResultsCard = (
     <RetrievedResultsCard
       key={`${newestResults?.checkId}:${newestResults?.tier === "full" ? `${newestResults.extension?.reason}:${newestResults.extension?.nextStart}:${newestResults.extension?.pages.at(-1)?.fetchedAt}` : newestResults?.tier}`}
+      addCompetitorAction={canCreateCompetitor ? addManagedCompetitor : undefined}
+      allTrackedCompetitorDomains={allTrackedCompetitorDomains}
+      canCreateCompetitor={canCreateCompetitor}
       projectRef={publicId}
       extendSnapshotAction={canUpdateKeyword ? extendSerpSnapshot : undefined}
       previewSnapshotExtensionAction={canUpdateKeyword ? previewSerpSnapshotExtension : undefined}

@@ -15,7 +15,8 @@
       "unavailable": "{label} är inte tillgänglig",
       "unavailableHelp": "Ett streck betyder att kanalen inte finns för den händelsen. Veckorapporten skickas bara en gång i veckan, via e-post. Inbjudningar skickas som transaktionsmejl till den som bjudits in och påverkas inte av de här inställningarna.",
       "saveError": "Sparstatus kunde inte bekräftas. Visar de sparade inställningarna.",
-      "providerIncident": "Leverantörsincidenter"
+      "providerIncident": "Leverantörsincidenter",
+      "siteAudit": "Site audit"
     },
     "delivery": {
       "title": "Mottagaradress",
@@ -44,6 +45,19 @@
         "all": "Alla kontrollsammanfattningar",
         "important": "Betydande förändringar och fel",
         "none": "Kontrollsammanfattningar avstängda"
+      }
+    },
+    "siteAudit": {
+      "mode": "Site audit emails",
+      "modes": {
+        "every_crawl": "Every crawl",
+        "changes_or_errors": "Errors & changes",
+        "off": "Off"
+      },
+      "optionDescriptions": {
+        "every_crawl": "Send after every completed audit",
+        "changes_or_errors": "Only when errors or changes appear",
+        "off": "Site audit emails off"
       }
     }
   }

@@ -15,7 +15,10 @@
       "validTitle": "Stop founder check-ins?",
       "notificationTitle": "Stop these project emails?",
       "notificationDescription": "You will stop receiving this type of email for this project. Other email preferences stay unchanged.",
-      "notificationSuccess": "You will no longer receive this type of email for this project."
+      "notificationSuccess": "You will no longer receive this type of email for this project.",
+      "siteAuditAllTitle": "Stop all Site Audit emails?",
+      "siteAuditAllDescription": "You will stop receiving scheduled and manual Site Audit summary emails across all your projects.",
+      "siteAuditAllSuccess": "You are unsubscribed from all Site Audit notification emails."
     },
     "button": {
       "error": "We could not update your preference. Please try again.",

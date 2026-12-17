@@ -4,7 +4,10 @@ import { SystemPage, SystemPrimaryAction } from "@/components/marketing/system/S
 import { loadCoreMessages } from "@/i18n/catalog-loader.server";
 import { resolveAnonymousDocumentLocale } from "@/i18n/document-locale.server";
 import { createIntlTranslator } from "@/i18n/translator.server";
-import { verifyNotificationUnsubscribeToken } from "@/lib/email/notification-unsubscribe";
+import {
+  readNotificationUnsubscribeStream,
+  verifyNotificationUnsubscribeToken,
+} from "@/lib/email/notification-unsubscribe";
 
 export async function generateMetadata() {
   const runtime = await resolveAnonymousDocumentLocale();
@@ -22,15 +25,25 @@ export default async function NotificationUnsubscribePage({
   const token = typeof params.token === "string" ? params.token : "";
   const success = params.status === "success";
   const valid = !success && verifyNotificationUnsubscribeToken(token);
+  const stream = valid ? (readNotificationUnsubscribeStream?.(token) ?? null) : null;
+  const isSiteAuditAll = stream === "site_audit_all";
   const title = success
     ? t("emailPreferences.page.successTitle")
     : valid
-      ? t("emailPreferences.page.notificationTitle")
+      ? t(
+          isSiteAuditAll
+            ? "emailPreferences.page.siteAuditAllTitle"
+            : "emailPreferences.page.notificationTitle",
+        )
       : t("emailPreferences.page.invalidTitle");
   const description = success
     ? t("emailPreferences.page.notificationSuccess")
     : valid
-      ? t("emailPreferences.page.notificationDescription")
+      ? t(
+          isSiteAuditAll
+            ? "emailPreferences.page.siteAuditAllDescription"
+            : "emailPreferences.page.notificationDescription",
+        )
       : t("emailPreferences.page.invalidDescription");
   return (
     <FeatureMessagesProvider

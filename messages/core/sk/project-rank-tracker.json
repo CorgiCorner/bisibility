@@ -514,7 +514,29 @@
       "openSaved": "Otvoriť uložený výsledok",
       "confirmRepeat": "Spustiť nové vyhľadávanie",
       "savedShown": "Zobrazuje sa uložený výsledok. Pre aktuálne údaje spusti nové vyhľadávanie.",
-      "searchedAt": "Vyhľadané {date}"
+      "searchedAt": "Vyhľadané {date}",
+      "yourSite": "Tvoj web",
+      "competitor": "Konkurent",
+      "trackCompetitor": "Sledovať",
+      "trackingCompetitor": "Pridáva sa…"
+    },
+    "competitorCompare": {
+      "barAria": "Porovnanie konkurentov",
+      "compareLabel": "Porovnať",
+      "selectAria": "Vybrať konkurenta",
+      "none": "Vypnuté",
+      "filterAria": "Filtre porovnania",
+      "filterAll": "Všetky ({count})",
+      "filterOutranks": "Predbieha vás ({count})",
+      "filterRivalOnly": "Len konkurent ({count})",
+      "filterYouLead": "Vediete ({count})",
+      "openKeywordGap": "Keyword Gap",
+      "gap": "Rozdiel",
+      "gapTitle": "Rozdiel pozícií oproti konkurentovi",
+      "tied": "Remíza",
+      "rivalOnly": "Len konkurent",
+      "onlyYou": "Len vy",
+      "notInMarket": "Mimo trhu"
     }
   }
 }

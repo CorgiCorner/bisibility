@@ -22,6 +22,7 @@ import { type RemoveCompetitorAction, RemoveCompetitorDialog } from "./RemoveCom
 
 type CompetitorSetTableProps = CompetitorSetSettingsModel & {
   addCompetitor?: (input: CompetitorDetails & { projectId: string }) => Promise<unknown>;
+  canCreate?: boolean;
   canCreateAlert?: boolean;
   canDelete: boolean;
   canEdit: boolean;
@@ -36,6 +37,7 @@ type Competitor = CompetitorSetSettingsModel["competitors"][number];
 
 export function CompetitorSetTable({
   addCompetitor,
+  canCreate,
   canCreateAlert = false,
   canDelete,
   canEdit,
@@ -59,7 +61,7 @@ export function CompetitorSetTable({
   const [removing, setRemoving] = useState<Competitor | null>(null);
   const effectiveCanEdit = canEdit && Boolean(updateCompetitor);
   const effectiveCanDelete = canDelete && Boolean(removeCompetitor);
-  const canAdd = canEdit && Boolean(addCompetitor);
+  const canAdd = (canCreate ?? canEdit) && Boolean(addCompetitor);
   const columns = useMemo(
     () =>
       competitorSetColumns({

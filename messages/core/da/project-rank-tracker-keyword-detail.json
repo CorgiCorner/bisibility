@@ -512,7 +512,9 @@
           "refetch": "Hent et nyt overblik",
           "load": "Indlæs overblik",
           "notLoaded": "Registreret, indhold ikke indlæst"
-        }
+        },
+        "trackCompetitor": "Spor",
+        "trackingCompetitor": "Tilføjer…"
       },
       "comparison": {
         "entered": "Kom ind",

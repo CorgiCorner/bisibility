@@ -15,7 +15,10 @@
       "validTitle": "Gründer-Check-ins beenden?",
       "notificationTitle": "Diese Projekt-E-Mails beenden?",
       "notificationDescription": "Du erhältst diese Art von E-Mail für dieses Projekt nicht mehr. Andere E-Mail-Präferenzen bleiben unverändert.",
-      "notificationSuccess": "Du erhältst diese Art von E-Mail für dieses Projekt nicht mehr."
+      "notificationSuccess": "Du erhältst diese Art von E-Mail für dieses Projekt nicht mehr.",
+      "siteAuditAllTitle": "Stop all Site Audit emails?",
+      "siteAuditAllDescription": "You will stop receiving scheduled and manual Site Audit summary emails across all your projects.",
+      "siteAuditAllSuccess": "You are unsubscribed from all Site Audit notification emails."
     },
     "button": {
       "error": "Deine Präferenz konnte nicht aktualisiert werden. Versuche es erneut.",

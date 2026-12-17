@@ -39,6 +39,7 @@ import { isProviderConnected } from "@/lib/queries/integrations";
 import { getKeywordDefaultMarket, getKeywordTagSuggestions } from "@/lib/queries/keywords";
 import { getProjectMarkets } from "@/lib/queries/project-markets";
 import { getProjectOverviewSnapshot } from "@/lib/queries/projects-overview";
+import { loadRankTrackerCompetitorCompareData } from "@/lib/queries/rank-tracker-competitor-compare";
 import { getRankTrackerListPositionHistory } from "@/lib/queries/rank-tracker-position-history";
 import { savedKeywordCount } from "@/lib/queries/saved-keywords";
 import { appPath } from "@/lib/routing/app-path";
@@ -187,12 +188,19 @@ export default async function KeywordsPage({
     getFilterChips(query.filters).length > 0 ||
     query.lens.device !== DEFAULT_LENS_DEVICE ||
     Boolean(!marketLocationKey && query.lens.locationId);
-  const positionHistory =
-    reportView === "general" ? await getRankTrackerListPositionHistory(projectId, list) : [];
+  const gridRows = list.mode === "grouped-server" ? list.groups : list.rows;
+  const requestedCompare = paramValue(params?.compare) ?? null;
+  const [positionHistory, compareData] =
+    reportView === "general"
+      ? await Promise.all([
+          getRankTrackerListPositionHistory(projectId, list),
+          loadRankTrackerCompetitorCompareData(projectId, gridRows, requestedCompare),
+        ])
+      : [[], { competitors: [], comparison: null }];
   const { density } = parsePreferences({
     density: preferenceCookies.get(PREFERENCE_COOKIES.density)?.value,
   });
-  const gridKey = `${JSON.stringify(query.reportScope)}:${personalPreferences.scopeKey}:${personalPreferences.preference.revision}:${list.mode}:${activeView?.id ?? "all-keywords"}:${query.page}:${query.pageSize}:${query.search}:${query.sort.field}:${query.sort.direction}:${JSON.stringify(query.filters)}:${query.lens.device}:${query.lens.locationId ?? "all"}`;
+  const gridKey = `${JSON.stringify(query.reportScope)}:${requestedCompare ?? ""}:${personalPreferences.scopeKey}:${personalPreferences.preference.revision}:${list.mode}:${activeView?.id ?? "all-keywords"}:${query.page}:${query.pageSize}:${query.search}:${query.sort.field}:${query.sort.direction}:${JSON.stringify(query.filters)}:${query.lens.device}:${query.lens.locationId ?? "all"}`;
   const role = getProjectRole(readable.actor, readable.project.id);
   const deletableSavedViewIds = savedViews.filter((view) => view.canDelete).map((view) => view.id);
   return (
@@ -207,6 +215,8 @@ export default async function KeywordsPage({
               <KeywordsGrid
                 local={list.local}
                 aiOverview={list.aiOverview}
+                competitorCompareOptions={compareData.competitors}
+                competitorComparison={compareData.comparison}
                 savedCount={savedCount}
                 reportControls={
                   <>

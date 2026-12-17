@@ -15,7 +15,10 @@
       "validTitle": "창업자 안부 메일 수신을 중단할까요?",
       "notificationTitle": "이 프로젝트 이메일 수신을 중단할까요?",
       "notificationDescription": "이 프로젝트의 해당 유형 이메일을 더 이상 받지 않아요. 다른 이메일 설정은 그대로 유지돼요.",
-      "notificationSuccess": "이 프로젝트의 해당 유형 이메일을 더 이상 받지 않아요."
+      "notificationSuccess": "이 프로젝트의 해당 유형 이메일을 더 이상 받지 않아요.",
+      "siteAuditAllTitle": "Stop all Site Audit emails?",
+      "siteAuditAllDescription": "You will stop receiving scheduled and manual Site Audit summary emails across all your projects.",
+      "siteAuditAllSuccess": "You are unsubscribed from all Site Audit notification emails."
     },
     "button": {
       "error": "설정을 업데이트하지 못했어요. 다시 시도하세요.",

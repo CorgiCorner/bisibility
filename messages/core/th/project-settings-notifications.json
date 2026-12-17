@@ -15,7 +15,8 @@
       "unavailable": "{label} ไม่พร้อมใช้งาน",
       "unavailableHelp": "เครื่องหมายขีดหมายถึงไม่มีช่องทางนี้สำหรับเหตุการณ์นั้น รายงานประจำสัปดาห์เป็นอีเมลและส่งสัปดาห์ละครั้งเท่านั้น อีเมลคำเชิญเป็นอีเมลจากระบบที่ส่งถึงผู้ได้รับเชิญ การตั้งค่าเหล่านี้จึงไม่มีผลกับอีเมลดังกล่าว",
       "saveError": "ไม่สามารถยืนยันสถานะการบันทึกได้ กำลังแสดงการตั้งค่าที่บันทึกไว้",
-      "providerIncident": "เหตุขัดข้องของผู้ให้บริการ"
+      "providerIncident": "เหตุขัดข้องของผู้ให้บริการ",
+      "siteAudit": "Site audit"
     },
     "delivery": {
       "title": "ที่อยู่อีเมลปลายทาง",
@@ -44,6 +45,19 @@
         "all": "สรุปการตรวจสอบทุกครั้ง",
         "important": "การเปลี่ยนแปลงที่สำคัญและความล้มเหลว",
         "none": "ปิดสรุปการตรวจสอบ"
+      }
+    },
+    "siteAudit": {
+      "mode": "Site audit emails",
+      "modes": {
+        "every_crawl": "Every crawl",
+        "changes_or_errors": "Errors & changes",
+        "off": "Off"
+      },
+      "optionDescriptions": {
+        "every_crawl": "Send after every completed audit",
+        "changes_or_errors": "Only when errors or changes appear",
+        "off": "Site audit emails off"
       }
     }
   }

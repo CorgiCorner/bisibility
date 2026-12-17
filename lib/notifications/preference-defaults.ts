@@ -2,9 +2,14 @@ export const CHECK_NOTIFICATION_SETTINGS = ["all", "important", "none"] as const
 
 export type CheckNotificationSettingValue = (typeof CHECK_NOTIFICATION_SETTINGS)[number];
 
+export const SITE_AUDIT_EMAIL_MODES = ["every_crawl", "changes_or_errors", "off"] as const;
+
+export type SiteAuditEmailModeValue = (typeof SITE_AUDIT_EMAIL_MODES)[number];
+
 export const PROVIDER_INCIDENT_IN_APP_DEFAULT = true;
 export const CHECK_NOTIFICATION_SETTING_DEFAULT =
   "important" satisfies CheckNotificationSettingValue;
+export const SITE_AUDIT_EMAIL_MODE_DEFAULT = "every_crawl" satisfies SiteAuditEmailModeValue;
 export const CHECK_NOTIFICATION_TOP_N = { min: 1, max: 100, default: 10 } as const;
 export const CHECK_NOTIFICATION_POSITION_MOVE = { min: 1, max: 100, default: 5 } as const;
 
@@ -22,6 +27,9 @@ export const notificationPreferenceSelect = {
   inviteInApp: true,
   providerIncidentInApp: true,
   reportEmail: true,
+  siteAuditEmail: true,
+  siteAuditEmailMode: true,
+  siteAuditInApp: true,
 } as const;
 
 export type StoredNotificationPreference = {
@@ -38,6 +46,9 @@ export type StoredNotificationPreference = {
   inviteInApp: boolean;
   providerIncidentInApp: boolean;
   reportEmail: boolean;
+  siteAuditEmail: boolean;
+  siteAuditEmailMode: SiteAuditEmailModeValue;
+  siteAuditInApp: boolean;
 };
 
 export function notificationPreferencesForMissingRow(): StoredNotificationPreference {
@@ -55,6 +66,9 @@ export function notificationPreferencesForMissingRow(): StoredNotificationPrefer
     inviteInApp: true,
     providerIncidentInApp: PROVIDER_INCIDENT_IN_APP_DEFAULT,
     reportEmail: true,
+    siteAuditEmail: true,
+    siteAuditEmailMode: SITE_AUDIT_EMAIL_MODE_DEFAULT,
+    siteAuditInApp: true,
   };
 }
 
@@ -80,5 +94,8 @@ export function exportNotificationPreferenceFields(item: StoredNotificationPrefe
     invite_in_app: item.inviteInApp,
     provider_incident_in_app: item.providerIncidentInApp,
     report_email: item.reportEmail,
+    site_audit_email: item.siteAuditEmail,
+    site_audit_email_mode: item.siteAuditEmailMode,
+    site_audit_in_app: item.siteAuditInApp,
   };
 }

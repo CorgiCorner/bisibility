@@ -15,7 +15,8 @@
       "unavailable": "{label} não está disponível",
       "unavailableHelp": "Um traço significa que o canal não existe para esse evento - o relatório semanal é um e-mail e só é enviado uma vez por semana. Os e-mails de convite são transacionais e enviados ao convidado; estas preferências não os controlam.",
       "saveError": "Não foi possível confirmar o salvamento. Exibindo as preferências salvas.",
-      "providerIncident": "Incidentes do provedor"
+      "providerIncident": "Incidentes do provedor",
+      "siteAudit": "Site audit"
     },
     "delivery": {
       "title": "Endereço de recebimento",
@@ -44,6 +45,19 @@
         "all": "Todos os resumos de verificação",
         "important": "Mudanças significativas e falhas",
         "none": "Resumos de verificação desativados"
+      }
+    },
+    "siteAudit": {
+      "mode": "Site audit emails",
+      "modes": {
+        "every_crawl": "Every crawl",
+        "changes_or_errors": "Errors & changes",
+        "off": "Off"
+      },
+      "optionDescriptions": {
+        "every_crawl": "Send after every completed audit",
+        "changes_or_errors": "Only when errors or changes appear",
+        "off": "Site audit emails off"
       }
     }
   }

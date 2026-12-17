@@ -254,7 +254,8 @@
       "jumpBacklinks": "Έλεγχος Backlinks",
       "jumpAiVisibility": "Άνοιγμα AI Visibility",
       "jumpSetAlert": "Ορισμός ειδοποίησης προσπέρασης",
-      "brandNameIdentityConflict": "Η ετικέτα επωνυμίας και ο τομέας δεν μπορούν να εξαιρεθούν."
+      "brandNameIdentityConflict": "Η ετικέτα επωνυμίας και ο τομέας δεν μπορούν να εξαιρεθούν.",
+      "jumpCompareRankTracker": "Σύγκριση στο Rank Tracker"
     },
     "discovery": {
       "title": "Ανακάλυψη οργανικών ανταγωνιστών",

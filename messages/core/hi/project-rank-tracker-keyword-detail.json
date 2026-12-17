@@ -512,7 +512,9 @@
           "refetch": "नया ओवरव्यू फ़ेच करें",
           "load": "ओवरव्यू लोड करें",
           "notLoaded": "पता चला, कंटेंट लोड नहीं हुआ"
-        }
+        },
+        "trackCompetitor": "ट्रैक करें",
+        "trackingCompetitor": "जोड़ रहे हैं…"
       },
       "comparison": {
         "entered": "शामिल हुए",

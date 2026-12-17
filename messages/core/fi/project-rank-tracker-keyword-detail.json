@@ -512,7 +512,9 @@
           "refetch": "Hae tuore yleiskatsaus",
           "load": "Lataa yleiskatsaus",
           "notLoaded": "Havaittu, sisältöä ei ladattu"
-        }
+        },
+        "trackCompetitor": "Seuraa",
+        "trackingCompetitor": "Lisätään…"
       },
       "comparison": {
         "entered": "Tullut mukaan",

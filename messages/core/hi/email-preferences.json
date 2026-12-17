@@ -15,7 +15,10 @@
       "validTitle": "फ़ाउंडर चेक-इन बंद करें?",
       "notificationTitle": "ये प्रोजेक्ट ईमेल बंद करें?",
       "notificationDescription": "इस प्रोजेक्ट के लिए आपको इस तरह का ईमेल मिलना बंद हो जाएगा। अन्य ईमेल प्राथमिकताएं वैसी ही रहेंगी।",
-      "notificationSuccess": "इस प्रोजेक्ट के लिए आपको इस तरह का ईमेल अब नहीं मिलेगा।"
+      "notificationSuccess": "इस प्रोजेक्ट के लिए आपको इस तरह का ईमेल अब नहीं मिलेगा।",
+      "siteAuditAllTitle": "Stop all Site Audit emails?",
+      "siteAuditAllDescription": "You will stop receiving scheduled and manual Site Audit summary emails across all your projects.",
+      "siteAuditAllSuccess": "You are unsubscribed from all Site Audit notification emails."
     },
     "button": {
       "error": "हम आपकी प्राथमिकता अपडेट नहीं कर सके। कृपया फिर कोशिश करें।",

@@ -3,7 +3,11 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   setting: vi.fn(),
   project: vi.fn(),
+  projectUpdate: vi.fn(),
   projectFind: vi.fn(),
+  scheduleFind: vi.fn(),
+  scheduleCreate: vi.fn(),
+  scheduleUpdate: vi.fn(),
   find: vi.fn(),
   update: vi.fn(),
   findOrThrow: vi.fn(),
@@ -21,7 +25,16 @@ vi.mock("@/lib/db/prisma", () => ({
   prisma: {
     $transaction: mocks.transaction,
     instanceSetting: { findUnique: mocks.setting },
-    project: { findUniqueOrThrow: mocks.project, findUnique: mocks.projectFind },
+    project: {
+      findUniqueOrThrow: mocks.project,
+      findUnique: mocks.projectFind,
+      update: mocks.projectUpdate,
+    },
+    projectOverviewSchedule: {
+      findUnique: mocks.scheduleFind,
+      create: mocks.scheduleCreate,
+      update: mocks.scheduleUpdate,
+    },
     projectDomainVerification: {
       findUnique: mocks.find,
       updateMany: mocks.update,
@@ -47,12 +60,21 @@ describe("domain verification authority", () => {
     vi.clearAllMocks();
     mocks.setting.mockResolvedValue({ value: "1" });
     mocks.project.mockResolvedValue({ domain: "example.com" });
+    mocks.projectUpdate.mockResolvedValue({});
+    mocks.scheduleFind.mockResolvedValue(null);
+    mocks.scheduleCreate.mockResolvedValue({});
+    mocks.scheduleUpdate.mockResolvedValue({});
     mocks.find.mockResolvedValue(null);
     mocks.failure.mockResolvedValue(undefined);
     mocks.update.mockResolvedValue({ count: 1 });
     mocks.transaction.mockImplementation(async (callback) =>
       callback({
-        project: { findUniqueOrThrow: mocks.project },
+        project: { findUniqueOrThrow: mocks.project, update: mocks.projectUpdate },
+        projectOverviewSchedule: {
+          findUnique: mocks.scheduleFind,
+          create: mocks.scheduleCreate,
+          update: mocks.scheduleUpdate,
+        },
         projectDomainVerification: {
           updateMany: mocks.update,
           findUniqueOrThrow: mocks.findOrThrow,
@@ -207,6 +229,44 @@ describe("domain verification authority", () => {
         data: expect.objectContaining({ failures: 3, verifiedAt: null, revokedAt: now }),
       }),
     );
+    expect(mocks.projectUpdate).toHaveBeenCalledWith({
+      where: { id: "project" },
+      data: { domainVerifiedAt: null },
+    });
     expect(JSON.stringify(mocks.update.mock.calls)).not.toContain("challenge");
+  });
+
+  it("syncs project domainVerifiedAt and enables weekly site audit on grant", async () => {
+    const now = new Date("2026-11-06T00:00:00Z");
+    const row = {
+      id: "id",
+      revision: 1,
+      projectId: "project",
+      domain: "example.com",
+      method: "dns_txt",
+      token: "challenge",
+      proofScope: null,
+      verifiedAt: null,
+      failures: 0,
+      issuedAt: now,
+      updatedAt: now,
+      revokedAt: null,
+      noticeSentAt: null,
+      nextCheckAt: now,
+      lastCheckedAt: null,
+      lastCheckResult: null,
+    };
+    mocks.findOrThrow.mockResolvedValue({ ...row, verifiedAt: now, proofScope: "domain" });
+    await checkStoredVerification(row, now, {
+      dns: async () => "verified",
+      search: async () => ({ result: "missing", scope: null }),
+    });
+    expect(mocks.projectUpdate).toHaveBeenCalledWith({
+      where: { id: "project" },
+      data: { domainVerifiedAt: now },
+    });
+    expect(mocks.scheduleCreate).toHaveBeenCalledWith({
+      data: { projectId: "project", siteAuditCadence: "weekly" },
+    });
   });
 });

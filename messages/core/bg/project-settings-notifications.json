@@ -15,7 +15,8 @@
       "unavailable": "{label} не е налично",
       "unavailableHelp": "Тире означава, че за това събитие няма такъв канал - седмичният отчет е имейл и се изпраща само веднъж седмично. Имейлите с покани са транзакционни и се изпращат на поканения; тези предпочитания не ги управляват.",
       "saveError": "Неуспешно потвърждаване на статуса на запазване. Показват се запазените предпочитания.",
-      "providerIncident": "Инциденти при доставчици"
+      "providerIncident": "Инциденти при доставчици",
+      "siteAudit": "Site audit"
     },
     "delivery": {
       "title": "Адрес за получаване",
@@ -44,6 +45,19 @@
         "all": "Всяко резюме от проверка",
         "important": "Значителни промени и неуспехи",
         "none": "Резюметата от проверки са изключени"
+      }
+    },
+    "siteAudit": {
+      "mode": "Site audit emails",
+      "modes": {
+        "every_crawl": "Every crawl",
+        "changes_or_errors": "Errors & changes",
+        "off": "Off"
+      },
+      "optionDescriptions": {
+        "every_crawl": "Send after every completed audit",
+        "changes_or_errors": "Only when errors or changes appear",
+        "off": "Site audit emails off"
       }
     }
   }

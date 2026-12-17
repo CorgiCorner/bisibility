@@ -5,6 +5,7 @@ import { prisma } from "../db/prisma";
 import { crawlSiteAuditBatch } from "../site-audit/batch";
 import { readAdmittedCrawlBudget } from "../site-audit/budget-extension";
 import { interruptSiteAuditRun } from "../site-audit/interrupt";
+import { notifySiteAuditCompletion } from "../site-audit/notify";
 import { siteAuditNetworkTransport } from "../site-audit/origin-window";
 import { createCrawlStore } from "../site-audit/pages-store";
 import { runSiteAuditRecheck } from "../site-audit/recheck-worker";
@@ -25,6 +26,10 @@ export async function failSiteAuditActivity(input: { runId: string; generation: 
     pagesCrawled: row.pagesCrawled,
     stopReason: row.stopReason as CrawlStopReason | null,
   };
+}
+
+export async function notifySiteAuditCompletionActivity(input: { runId: string }) {
+  await notifySiteAuditCompletion(input.runId);
 }
 
 export async function crawlSiteAuditBatchActivity(input: {

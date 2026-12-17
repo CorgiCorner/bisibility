@@ -512,7 +512,9 @@
           "refetch": "Pridobite svež pregled",
           "load": "Naložite pregled",
           "notLoaded": "Zaznano, vsebina ni naložena"
-        }
+        },
+        "trackCompetitor": "Sledi",
+        "trackingCompetitor": "Dodajanje…"
       },
       "comparison": {
         "entered": "Vstopila",

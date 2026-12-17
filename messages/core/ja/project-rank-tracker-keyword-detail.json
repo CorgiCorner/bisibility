@@ -512,7 +512,9 @@
           "refetch": "最新のAI Overviewを取得",
           "load": "AI Overviewを読み込む",
           "notLoaded": "検出済み、内容は未読み込み"
-        }
+        },
+        "trackCompetitor": "追跡する",
+        "trackingCompetitor": "追加中…"
       },
       "comparison": {
         "entered": "新規ランクイン",

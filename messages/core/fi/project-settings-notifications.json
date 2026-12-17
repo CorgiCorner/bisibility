@@ -15,7 +15,8 @@
       "unavailable": "{label} ei ole käytettävissä",
       "unavailableHelp": "Viiva tarkoittaa, ettei kanavaa ole kyseiselle tapahtumalle. Viikkoraportti lähetetään sähköpostitse vain kerran viikossa. Kutsusähköpostit ovat tapahtumaviestejä, jotka lähetetään kutsutulle. Nämä asetukset eivät ohjaa niitä.",
       "saveError": "Tallennusta ei voitu vahvistaa. Näytetään tallennetut asetukset.",
-      "providerIncident": "Palveluntarjoajan häiriöt"
+      "providerIncident": "Palveluntarjoajan häiriöt",
+      "siteAudit": "Site audit"
     },
     "delivery": {
       "title": "Vastaanotto-osoite",
@@ -44,6 +45,19 @@
         "all": "Jokainen tarkistusyhteenveto",
         "important": "Merkittävät muutokset ja epäonnistumiset",
         "none": "Tarkistusyhteenvedot pois käytöstä"
+      }
+    },
+    "siteAudit": {
+      "mode": "Site audit emails",
+      "modes": {
+        "every_crawl": "Every crawl",
+        "changes_or_errors": "Errors & changes",
+        "off": "Off"
+      },
+      "optionDescriptions": {
+        "every_crawl": "Send after every completed audit",
+        "changes_or_errors": "Only when errors or changes appear",
+        "off": "Site audit emails off"
       }
     }
   }

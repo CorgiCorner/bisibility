@@ -15,7 +15,8 @@
       "unavailable": "{label} недоступно",
       "unavailableHelp": "Риска означає, що для цієї події канал не передбачено – тижневий звіт надсилається лише електронною поштою й лише раз на тиждень. Листи із запрошеннями є транзакційними й надсилаються запрошеним; ці налаштування на них не впливають.",
       "saveError": "Не вдалося підтвердити збереження. Показано збережені налаштування.",
-      "providerIncident": "Інциденти провайдерів"
+      "providerIncident": "Інциденти провайдерів",
+      "siteAudit": "Site audit"
     },
     "delivery": {
       "title": "Адреса доставки",
@@ -44,6 +45,19 @@
         "all": "Кожен підсумок перевірки",
         "important": "Суттєві зміни та збої",
         "none": "Підсумки перевірок вимкнено"
+      }
+    },
+    "siteAudit": {
+      "mode": "Site audit emails",
+      "modes": {
+        "every_crawl": "Every crawl",
+        "changes_or_errors": "Errors & changes",
+        "off": "Off"
+      },
+      "optionDescriptions": {
+        "every_crawl": "Send after every completed audit",
+        "changes_or_errors": "Only when errors or changes appear",
+        "off": "Site audit emails off"
       }
     }
   }

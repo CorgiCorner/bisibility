@@ -179,6 +179,13 @@ enum NotificationType {
   provider_incident
   manual_run_summary
   scheduled_window_summary
+  site_audit_complete
+}
+
+enum SiteAuditEmailMode {
+  every_crawl
+  changes_or_errors
+  off
 }
 
 enum MigrationScope {
@@ -282,6 +289,7 @@ model User {
   isInstanceAdmin              Boolean                  @default(false)
   deactivatedAt                DateTime?
   marketingEmailUnsubscribedAt DateTime?
+  siteAuditEmailUnsubscribedAt DateTime?
   dateFormat                   String                   @default("auto")
   uiLocale                     String                   @default("en")
   uiLocaleSelectedAt           DateTime?
@@ -2417,6 +2425,9 @@ model NotificationPreference {
   importEmail Boolean  @default(true)
   importInApp Boolean  @default(true)
   reportEmail Boolean  @default(true)
+  siteAuditEmail     Boolean            @default(true)
+  siteAuditEmailMode SiteAuditEmailMode @default(every_crawl)
+  siteAuditInApp     Boolean            @default(true)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 

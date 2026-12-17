@@ -254,7 +254,8 @@
       "jumpBacklinks": "Analizează Backlinks",
       "jumpAiVisibility": "Deschide AI Visibility",
       "jumpSetAlert": "Setează alertă de depășire",
-      "brandNameIdentityConflict": "Eticheta mărcii și domeniul nu pot fi excluse."
+      "brandNameIdentityConflict": "Eticheta mărcii și domeniul nu pot fi excluse.",
+      "jumpCompareRankTracker": "Compară în Rank Tracker"
     },
     "discovery": {
       "title": "Descoperă concurenți organici",

@@ -15,7 +15,10 @@
       "validTitle": "Parar as mensagens do fundador?",
       "notificationTitle": "Parar estes e-mails do projeto?",
       "notificationDescription": "Vais deixar de receber este tipo de e-mail deste projeto. As outras preferências de e-mail mantêm-se.",
-      "notificationSuccess": "Já não vais receber este tipo de e-mail deste projeto."
+      "notificationSuccess": "Já não vais receber este tipo de e-mail deste projeto.",
+      "siteAuditAllTitle": "Stop all Site Audit emails?",
+      "siteAuditAllDescription": "You will stop receiving scheduled and manual Site Audit summary emails across all your projects.",
+      "siteAuditAllSuccess": "You are unsubscribed from all Site Audit notification emails."
     },
     "button": {
       "error": "Não foi possível atualizar a tua preferência. Tenta novamente.",

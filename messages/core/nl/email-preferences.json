@@ -15,7 +15,10 @@
       "validTitle": "Korte berichten van de oprichter stoppen?",
       "notificationTitle": "Deze project-e-mails stoppen?",
       "notificationDescription": "Je ontvangt dit type e-mail voor dit project niet meer. Andere e-mailvoorkeuren blijven ongewijzigd.",
-      "notificationSuccess": "Je ontvangt dit type e-mail voor dit project niet meer."
+      "notificationSuccess": "Je ontvangt dit type e-mail voor dit project niet meer.",
+      "siteAuditAllTitle": "Stop all Site Audit emails?",
+      "siteAuditAllDescription": "You will stop receiving scheduled and manual Site Audit summary emails across all your projects.",
+      "siteAuditAllSuccess": "You are unsubscribed from all Site Audit notification emails."
     },
     "button": {
       "error": "We konden je voorkeur niet bijwerken. Probeer het opnieuw.",

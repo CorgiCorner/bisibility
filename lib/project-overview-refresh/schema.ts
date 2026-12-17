@@ -32,7 +32,7 @@ export const overviewRefreshPolicySchema = z.object({
   cloudFreeVerifiedCadence: overviewCadenceSchema,
   cloudPaidVerifiedCadence: overviewCadenceSchema,
   cloudOwnerDailyCap: z.number().int().min(1).max(50),
-  defaultSiteAuditMaxPages: z.number().int().min(5).max(250),
+  defaultSiteAuditMaxPages: z.number().int().min(5).max(20_000),
 });
 
 export type OverviewRefreshPolicy = z.infer<typeof overviewRefreshPolicySchema>;
@@ -51,7 +51,7 @@ export const projectOverviewScheduleInputSchema = z.object({
   domainOverviewCadence: projectDomainOverviewCadenceSchema,
   backlinksCadence: projectBacklinksCadenceSchema,
   siteAuditCadence: siteAuditCadenceSchema,
-  siteAuditMaxPages: z.number().int().min(5).max(250).nullable(),
+  siteAuditMaxPages: z.number().int().min(5).max(20_000).nullable(),
 });
 
 export type ProjectOverviewScheduleInput = z.infer<typeof projectOverviewScheduleInputSchema>;

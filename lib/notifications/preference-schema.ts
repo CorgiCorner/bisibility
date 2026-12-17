@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { checkPreferencePatch } from "./check-preferences";
+import { SITE_AUDIT_EMAIL_MODES } from "./preference-defaults";
 
 const idSchema = z.string().trim().min(1).max(120);
 
@@ -18,6 +19,9 @@ export const notificationPreferenceSchema = z.object({
   projectId: idSchema,
   reportEmail: z.boolean(),
   providerIncidentInApp: z.boolean().optional(),
+  siteAuditEmail: z.boolean().optional(),
+  siteAuditEmailMode: z.enum(SITE_AUDIT_EMAIL_MODES).optional(),
+  siteAuditInApp: z.boolean().optional(),
 });
 
 export const notificationSettingsFormSchema = notificationPreferenceSchema.omit({

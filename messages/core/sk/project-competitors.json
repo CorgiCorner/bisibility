@@ -254,7 +254,8 @@
       "jumpBacklinks": "Skontrolovať Backlinks",
       "jumpAiVisibility": "Otvoriť AI Visibility",
       "jumpSetAlert": "Nastaviť upozornenie na predbehnutie",
-      "brandNameIdentityConflict": "Názov značky a doménu nie je možné vylúčiť."
+      "brandNameIdentityConflict": "Názov značky a doménu nie je možné vylúčiť.",
+      "jumpCompareRankTracker": "Porovnať v Rank Tracker"
     },
     "discovery": {
       "title": "Objavte organických konkurentov",

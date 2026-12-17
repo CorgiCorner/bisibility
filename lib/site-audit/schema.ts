@@ -31,7 +31,14 @@ export type SiteAuditResult = {
   requests: number;
   pages: SiteAuditPage[];
   detailsExpiredAt?: string;
-  summary: { pages: number; errors: number; warnings: number; indexable: number };
+  summary: {
+    pages: number;
+    errors: number;
+    warnings: number;
+    indexable: number;
+    notices?: number;
+    healthScore?: number;
+  };
   limitations: string[];
 };
 export type SavedSiteAudit = {
@@ -56,6 +63,9 @@ export const pageSchema = z.object({
   url: z.string().max(1024),
   finalUrl: z.string().max(1024),
   status: z.number().int().min(100).max(599).nullable(),
+  initialStatus: z.number().int().min(100).max(599).nullable().optional(),
+  redirectHops: z.number().int().min(0).max(10).optional(),
+  httpToHttps: z.boolean().optional(),
   responseTimeMs: z.number().nonnegative(),
   title: z.string().max(400).nullable(),
   description: z.string().max(400).nullable(),
@@ -68,7 +78,12 @@ export const pageSchema = z.object({
   robots: z.string().max(400).nullable(),
   internalLinkCount: z.number().int().nonnegative(),
   externalLinkCount: z.number().int().nonnegative(),
-  internalLinks: z.array(z.string().max(1024)).max(10),
+  nofollowInternalLinkCount: z.number().int().nonnegative().optional(),
+  internalLinks: z.array(z.string().max(1024)).max(100),
+  hreflangs: z
+    .array(z.object({ lang: z.string().max(32), url: z.string().max(1024) }))
+    .max(30)
+    .optional(),
   imageCount: z.number().int().nonnegative(),
   missingAltCount: z.number().int().nonnegative(),
   issues: z
@@ -79,7 +94,7 @@ export const pageSchema = z.object({
         message: z.string().max(400),
       }),
     )
-    .max(20),
+    .max(30),
 });
 export const siteAuditResultSchema = z.object({
   version: z.literal(1),
@@ -102,6 +117,8 @@ export const siteAuditResultSchema = z.object({
     errors: z.number().int().nonnegative(),
     warnings: z.number().int().nonnegative(),
     indexable: z.number().int().nonnegative(),
+    notices: z.number().int().nonnegative().optional(),
+    healthScore: z.number().int().min(0).max(100).optional(),
   }),
   limitations: z.array(z.string().max(500)).max(10),
 });

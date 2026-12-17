@@ -254,7 +254,8 @@
       "jumpBacklinks": "Granska Backlinks",
       "jumpAiVisibility": "Öppna AI Visibility",
       "jumpSetAlert": "Skapa varning vid omkörning",
-      "brandNameIdentityConflict": "Varumärkesetiketten och domänen kan inte undantas."
+      "brandNameIdentityConflict": "Varumärkesetiketten och domänen kan inte undantas.",
+      "jumpCompareRankTracker": "Jämför i Rank Tracker"
     },
     "discovery": {
       "title": "Upptäck organiska konkurrenter",

@@ -254,7 +254,8 @@
       "jumpBacklinks": "Skatīt Backlinks",
       "jumpAiVisibility": "Atvērt AI Visibility",
       "jumpSetAlert": "Iestatīt apsteigšanas brīdinājumu",
-      "brandNameIdentityConflict": "Zīmola nosaukumu un domēnu nevar izslēgt."
+      "brandNameIdentityConflict": "Zīmola nosaukumu un domēnu nevar izslēgt.",
+      "jumpCompareRankTracker": "Salīdzināt Rank Tracker"
     },
     "discovery": {
       "title": "Atklājiet organiskos konkurentus",

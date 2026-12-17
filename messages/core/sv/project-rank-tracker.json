@@ -514,7 +514,29 @@
       "openSaved": "Öppna sparat resultat",
       "confirmRepeat": "Kör ny sökning",
       "savedShown": "Sparat resultat visas. Kör en ny sökning för aktuella data.",
-      "searchedAt": "Sökt {date}"
+      "searchedAt": "Sökt {date}",
+      "yourSite": "Din webbplats",
+      "competitor": "Konkurrent",
+      "trackCompetitor": "Följ",
+      "trackingCompetitor": "Lägger till…"
+    },
+    "competitorCompare": {
+      "barAria": "Konkurrentjämförelse",
+      "compareLabel": "Jämför",
+      "selectAria": "Välj konkurrent",
+      "none": "Av",
+      "filterAria": "Jämförelsefilter",
+      "filterAll": "Alla ({count})",
+      "filterOutranks": "Före dig ({count})",
+      "filterRivalOnly": "Endast konkurrent ({count})",
+      "filterYouLead": "Du leder ({count})",
+      "openKeywordGap": "Keyword Gap",
+      "gap": "Skillnad",
+      "gapTitle": "Placeringsskillnad mot konkurrent",
+      "tied": "Oavgjort",
+      "rivalOnly": "Endast konkurrent",
+      "onlyYou": "Endast du",
+      "notInMarket": "Ej på marknaden"
     }
   }
 }

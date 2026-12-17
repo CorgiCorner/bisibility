@@ -15,7 +15,10 @@
       "validTitle": "Stoppa avstämningar från grundaren?",
       "notificationTitle": "Stoppa de här projektmejlen?",
       "notificationDescription": "Du slutar få den här typen av mejl för det här projektet. Andra e-postpreferenser ändras inte.",
-      "notificationSuccess": "Du får inte längre den här typen av mejl för det här projektet."
+      "notificationSuccess": "Du får inte längre den här typen av mejl för det här projektet.",
+      "siteAuditAllTitle": "Stop all Site Audit emails?",
+      "siteAuditAllDescription": "You will stop receiving scheduled and manual Site Audit summary emails across all your projects.",
+      "siteAuditAllSuccess": "You are unsubscribed from all Site Audit notification emails."
     },
     "button": {
       "error": "Vi kunde inte uppdatera din preferens. Försök igen.",

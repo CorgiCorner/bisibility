@@ -10,6 +10,10 @@ import type { RankTrackerQueryState } from "@/lib/keywords/rank-tracker-query-ty
 import type { MarketScope } from "@/lib/markets/market-scope";
 import type { ProjectMarketsView } from "@/lib/queries/project-markets";
 import type { RankTrackerAiOverviewPresentation } from "@/lib/queries/rank-tracker-ai-overview-model";
+import type {
+  RankTrackerCompareFilter,
+  RankTrackerCompetitorComparison,
+} from "@/lib/queries/rank-tracker-competitor-compare-model";
 import type { RankTrackerLocalPresentation } from "@/lib/queries/rank-tracker-local-model";
 import type { KeywordPersonalViewContext } from "@/lib/saved-views/keyword-personal-context";
 import type { SerpDepth } from "@/lib/serp/constants";
@@ -46,6 +50,8 @@ export type KeywordDataTableProps = Omit<KeywordWorkspaceActions, "addKeywordsAc
     rankTrackerPath?: string;
     local?: RankTrackerLocalPresentation;
     aiOverview?: RankTrackerAiOverviewPresentation;
+    compareFilter?: RankTrackerCompareFilter;
+    competitorComparison?: RankTrackerCompetitorComparison | null;
     rows: MarketGridViewRow[];
     viewDevices?: readonly import("@/lib/keywords/view-devices").KeywordViewDevice[];
     noRowsState?: KeywordNoRowsState;

@@ -1,14 +1,17 @@
 import "server-only";
 
 import { analyzeBacklinks } from "@/lib/backlinks/service";
+import { CapacityLimitError } from "@/lib/capacity/errors";
 import { prisma } from "@/lib/db/prisma";
 import { deploymentMode } from "@/lib/deployment/deployment";
 import { analyzeDomainOverview } from "@/lib/domain-overview/service";
 import { domainOverviewLocationCode } from "@/lib/domain-overview/target";
+import { isOperationAccessDeniedError } from "@/lib/operations/access-error";
 import {
   ensureVerifiedDomainOverviewSnapshot,
   resolveOwnersPaidCoverage,
 } from "@/lib/operations/access-extension";
+import { deliverSiteAuditPauseEmail } from "@/lib/site-audit/notify";
 import { createSiteAuditRun } from "@/lib/site-audit/runs";
 import { auditTarget } from "@/lib/site-audit/target";
 import { siteAuditWorkerAvailable } from "@/lib/site-audit/worker-config";
@@ -20,6 +23,7 @@ import {
   projectDomainOverviewCadenceSchema,
   resolveDomainOverviewScheduleMode,
 } from "./schema";
+import { resolveScheduledSiteAuditEligibility } from "./site-audit-eligibility";
 
 export type RefreshProjectOverviewResult = {
   status: "succeeded" | "skipped" | "failed";
@@ -70,11 +74,14 @@ export async function refreshProjectOverview(
     where: { id: projectId },
     select: {
       id: true,
+      publicId: true,
+      name: true,
       domain: true,
       domainVerifiedAt: true,
       ownerId: true,
       isSample: true,
       writeMode: true,
+      updatedAt: true,
       owner: { select: { deactivatedAt: true } },
       overviewSchedule: {
         select: {
@@ -83,6 +90,8 @@ export async function refreshProjectOverview(
           backlinksCadence: true,
           siteAuditCadence: true,
           siteAuditMaxPages: true,
+          siteAuditPausedReason: true,
+          siteAuditPauseNotifiedAt: true,
           lastDomainOverviewAt: true,
           lastBacklinksAt: true,
           lastSiteAuditAt: true,
@@ -110,9 +119,10 @@ export async function refreshProjectOverview(
   const schedule = project.overviewSchedule;
   const isCloud = deploymentMode() === "cloud";
   const isVerified = isCloud && project.domainVerifiedAt !== null;
-  const isPaid = isVerified
+  const hasPaidCoverage = isCloud
     ? (await resolveOwnersPaidCoverage([project.ownerId])).has(project.ownerId)
     : false;
+  const isPaid = isVerified && hasPaidCoverage;
 
   const domainCadence =
     projectDomainOverviewCadenceSchema.safeParse(schedule?.domainOverviewCadence).data ?? "inherit";
@@ -208,23 +218,42 @@ export async function refreshProjectOverview(
     policy.allowProjectOptIn &&
     siteAuditCadence !== "off" &&
     auditIntervalMs &&
-    isDue(schedule?.lastSiteAuditAt, auditIntervalMs, now)
+    isDue(schedule?.lastSiteAuditAt, auditIntervalMs, now) &&
+    (await siteAuditWorkerAvailable())
   ) {
-    if (await siteAuditWorkerAvailable()) {
+    const eligibility = await resolveScheduledSiteAuditEligibility({
+      project: {
+        id: project.id,
+        publicId: project.publicId,
+        name: project.name,
+        domain,
+        ownerId: project.ownerId,
+        updatedAt: project.updatedAt,
+      },
+      schedule,
+      isCloud,
+      isVerified,
+      hasPaidCoverage,
+      defaultMaxPages: policy.defaultSiteAuditMaxPages,
+      now,
+      onFreeDormancyPause: deliverSiteAuditPauseEmail,
+    });
+    if (eligibility.status === "run") {
       attempted = true;
       try {
         const target = auditTarget(domain);
-        const requestedPages = schedule?.siteAuditMaxPages ?? policy.defaultSiteAuditMaxPages;
         await createSiteAuditRun({
           projectId: project.id,
           actorId: null,
           domain,
           target: target.href,
-          requestedPages,
+          requestedPages: eligibility.requestedPages,
         });
         updates.lastSiteAuditAt = now;
-      } catch {
-        errorCode ??= "site_audit_error";
+      } catch (error) {
+        if (!(isOperationAccessDeniedError(error) || error instanceof CapacityLimitError)) {
+          errorCode ??= "site_audit_error";
+        }
       }
     }
   }

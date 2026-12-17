@@ -15,7 +15,8 @@
       "unavailable": "{label} không khả dụng",
       "unavailableHelp": "Dấu gạch ngang nghĩa là kênh không áp dụng cho sự kiện đó - báo cáo hằng tuần chỉ được gửi qua email mỗi tuần một lần. Email lời mời là email giao dịch gửi tới người được mời, nên các tùy chọn này không áp dụng.",
       "saveError": "Không thể xác nhận trạng thái lưu. Đang hiển thị các tùy chọn đã lưu.",
-      "providerIncident": "Sự cố nhà cung cấp"
+      "providerIncident": "Sự cố nhà cung cấp",
+      "siteAudit": "Site audit"
     },
     "delivery": {
       "title": "Địa chỉ nhận",
@@ -44,6 +45,19 @@
         "all": "Mọi bản tóm tắt kiểm tra",
         "important": "Thay đổi đáng kể và lỗi",
         "none": "Tắt tóm tắt kiểm tra"
+      }
+    },
+    "siteAudit": {
+      "mode": "Site audit emails",
+      "modes": {
+        "every_crawl": "Every crawl",
+        "changes_or_errors": "Errors & changes",
+        "off": "Off"
+      },
+      "optionDescriptions": {
+        "every_crawl": "Send after every completed audit",
+        "changes_or_errors": "Only when errors or changes appear",
+        "off": "Site audit emails off"
       }
     }
   }

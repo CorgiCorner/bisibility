@@ -254,7 +254,8 @@
       "jumpBacklinks": "Backlinks'i incele",
       "jumpAiVisibility": "AI Visibility'yi aç",
       "jumpSetAlert": "Geçilme uyarısı kur",
-      "brandNameIdentityConflict": "Marka etiketi ve alan adı hariç tutulamaz."
+      "brandNameIdentityConflict": "Marka etiketi ve alan adı hariç tutulamaz.",
+      "jumpCompareRankTracker": "Rank Tracker'da karşılaştır"
     },
     "discovery": {
       "title": "Organik rakipleri keşfedin",

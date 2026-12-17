@@ -53,6 +53,7 @@ const iconForType: Record<NotificationFeedItem["type"], Icon> = {
   member_joined: UsersThree,
   provider_incident: WarningCircle,
   scheduled_window_summary: FlagCheckered,
+  site_audit_complete: ChartLineUp,
   system: Bell,
 };
 
@@ -67,6 +68,7 @@ const kindForType: Record<NotificationFeedItem["type"], NotificationKind> = {
   member_joined: "team",
   provider_incident: "error",
   scheduled_window_summary: "check",
+  site_audit_complete: "check",
   system: "system",
 };
 

@@ -15,7 +15,8 @@
       "unavailable": "{label} nu este disponibil",
       "unavailableHelp": "O liniuță înseamnă că acel canal nu există pentru evenimentul respectiv - raportul săptămânal este un e-mail și se trimite o singură dată pe săptămână. E-mailurile de invitație sunt tranzacționale și se trimit invitatului; aceste preferințe nu le controlează.",
       "saveError": "Starea salvării nu a putut fi confirmată. Se afișează preferințele salvate.",
-      "providerIncident": "Incidente furnizori"
+      "providerIncident": "Incidente furnizori",
+      "siteAudit": "Site audit"
     },
     "delivery": {
       "title": "Adresă de livrare",
@@ -44,6 +45,19 @@
         "all": "Toate rezumatele de verificări",
         "important": "Modificări semnificative și erori",
         "none": "Rezumate de verificări dezactivate"
+      }
+    },
+    "siteAudit": {
+      "mode": "Site audit emails",
+      "modes": {
+        "every_crawl": "Every crawl",
+        "changes_or_errors": "Errors & changes",
+        "off": "Off"
+      },
+      "optionDescriptions": {
+        "every_crawl": "Send after every completed audit",
+        "changes_or_errors": "Only when errors or changes appear",
+        "off": "Site audit emails off"
       }
     }
   }

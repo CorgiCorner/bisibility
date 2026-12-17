@@ -514,7 +514,29 @@
       "openSaved": "Åbn gemt resultat",
       "confirmRepeat": "Kør ny søgning",
       "savedShown": "Gemt resultat vises. Kør en ny søgning for at få aktuelle data.",
-      "searchedAt": "Søgt {date}"
+      "searchedAt": "Søgt {date}",
+      "yourSite": "Dit site",
+      "competitor": "Konkurrent",
+      "trackCompetitor": "Spor",
+      "trackingCompetitor": "Tilføjer…"
+    },
+    "competitorCompare": {
+      "barAria": "Sammenligning af konkurrenter",
+      "compareLabel": "Sammenlign",
+      "selectAria": "Vælg konkurrent",
+      "none": "Fra",
+      "filterAria": "Sammenligningsfiltre",
+      "filterAll": "Alle ({count})",
+      "filterOutranks": "Overhaler dig ({count})",
+      "filterRivalOnly": "Kun konkurrent ({count})",
+      "filterYouLead": "Du fører ({count})",
+      "openKeywordGap": "Keyword Gap",
+      "gap": "Forskel",
+      "gapTitle": "Placeringsforskel vs. konkurrent",
+      "tied": "Uafgjort",
+      "rivalOnly": "Kun konkurrent",
+      "onlyYou": "Kun dig",
+      "notInMarket": "Ikke på markedet"
     }
   }
 }

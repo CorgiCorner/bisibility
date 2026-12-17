@@ -512,7 +512,9 @@
           "refetch": "Lấy AI Overview mới",
           "load": "Tải AI Overview",
           "notLoaded": "Đã phát hiện, nội dung chưa được tải"
-        }
+        },
+        "trackCompetitor": "Theo dõi",
+        "trackingCompetitor": "Đang thêm…"
       },
       "comparison": {
         "entered": "Mới vào",

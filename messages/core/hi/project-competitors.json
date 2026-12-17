@@ -254,7 +254,8 @@
       "jumpBacklinks": "Backlinks देखें",
       "jumpAiVisibility": "AI Visibility खोलें",
       "jumpSetAlert": "आगे निकलने का अलर्ट सेट करें",
-      "brandNameIdentityConflict": "ब्रांड लेबल और डोमेन को बाहर नहीं किया जा सकता।"
+      "brandNameIdentityConflict": "ब्रांड लेबल और डोमेन को बाहर नहीं किया जा सकता।",
+      "jumpCompareRankTracker": "Rank Tracker में तुलना करें"
     },
     "discovery": {
       "title": "ऑर्गेनिक प्रतिस्पर्धी खोजें",

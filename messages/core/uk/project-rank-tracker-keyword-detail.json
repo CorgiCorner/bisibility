@@ -512,7 +512,9 @@
           "refetch": "Отримати актуальний огляд",
           "load": "Завантажити огляд",
           "notLoaded": "Виявлено, вміст не завантажено"
-        }
+        },
+        "trackCompetitor": "Відстежувати",
+        "trackingCompetitor": "Додавання…"
       },
       "comparison": {
         "entered": "Увійшли",

@@ -2,11 +2,8 @@
 
 import { Card } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { type CapacityFailure, capacityActionClient } from "@/lib/capacity/action";
-import type { verificationResource } from "@/lib/domain-verification/service";
-import type { CoreWebVitalsCardModel, PageVitalsActionResult } from "@/lib/pagespeed/view";
-import type { ActiveSiteAudit, SiteAuditAllowance } from "@/lib/site-audit/allowance";
-import type { SavedSiteAudit, SiteAuditInput } from "@/lib/site-audit/schema";
+import { capacityActionClient } from "@/lib/capacity/action";
+import type { SiteAuditInput } from "@/lib/site-audit/schema";
 import { MagnifyingGlassIcon } from "@phosphor-icons/react/dist/csr/MagnifyingGlass";
 import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
@@ -15,44 +12,17 @@ import { useState } from "react";
 import { CoreWebVitalsCard } from "./CoreWebVitalsCard";
 import { SiteAuditForm } from "./SiteAuditForm";
 import { SiteAuditHealthStrip } from "./SiteAuditHealthStrip";
-import type { SiteAuditIssueActions } from "./SiteAuditIssues";
+import { healthScoreDeltaFromTrend, isSiteAuditCapacityDenial } from "./SiteAuditHealthTrend";
 import { SiteAuditResultsLoading } from "./SiteAuditLoading";
-import { SiteAuditMetaBar, type SiteAuditScheduleMeta } from "./SiteAuditMetaBar";
-import { SiteAuditPages, type SiteAuditPagesAction } from "./SiteAuditPages";
+import { SiteAuditMetaBar } from "./SiteAuditMetaBar";
+import { SiteAuditPages } from "./SiteAuditPages";
 import { SiteAuditReportPanel } from "./SiteAuditReportPanel";
 import { SiteAuditRunStatus } from "./SiteAuditRunStatus";
 import { SiteAuditStart } from "./SiteAuditStart";
+import type { SiteAuditWorkspaceProps } from "./site-audit-table-layout";
 import { useSiteAuditProgress } from "./useSiteAuditProgress";
-export type SiteAuditWorkspaceProps = {
-  domain: string;
-  projectId: string;
-  canRun: boolean;
-  workerEnabled?: boolean;
-  maxPages?: number;
-  allowance?: SiteAuditAllowance | null;
-  allowanceAction?: (input: { projectId: string }) => Promise<SiteAuditAllowance | null>;
-  activeAuditsAction?: (input: { projectId: string }) => Promise<ActiveSiteAudit[]>;
-  verification?: { initial: ReturnType<typeof verificationResource> };
-  initial: SavedSiteAudit | null;
-  history: { id: string; title: string; createdAt: string }[];
-  runAction: (
-    input: SiteAuditInput & { projectId: string },
-  ) => Promise<SavedSiteAudit | CapacityFailure>;
-  readAction: (input: { projectId: string; reportId: string }) => Promise<SavedSiteAudit | null>;
-  progressAction?: (input: {
-    projectId: string;
-    reportId: string;
-  }) => Promise<NonNullable<SavedSiteAudit["run"]> | null>;
-  issueActions?: SiteAuditIssueActions;
-  cancelAction?: (input: { projectId: string; reportId: string }) => Promise<unknown>;
-  resumeAction?: (input: { projectId: string; reportId: string }) => Promise<unknown>;
-  pagesAction?: SiteAuditPagesAction;
-  schedule?: SiteAuditScheduleMeta | null;
-  vitals?: {
-    checkAction: (input: { projectId: string }) => Promise<PageVitalsActionResult>;
-    model: CoreWebVitalsCardModel;
-  };
-};
+
+export type { SiteAuditWorkspaceProps };
 export function SiteAuditWorkspace(props: Readonly<SiteAuditWorkspaceProps>) {
   const [client] = useState(() => new QueryClient());
   return (
@@ -73,6 +43,10 @@ function Workspace({
   verification,
   initial,
   history,
+  healthTrend,
+  initialIssue,
+  initialSeverity,
+  initialTab,
   runAction,
   readAction,
   progressAction,
@@ -116,7 +90,7 @@ function Workspace({
       if (allowanceAction && initialAllowance) void allowanceQuery.refetch();
       router.refresh();
     } catch (error) {
-      if (!isCapacityDenial(error)) setError(t("errorRun"));
+      if (!isSiteAuditCapacityDenial(error)) setError(t("errorRun"));
     } finally {
       setSubmitting(false);
     }
@@ -147,7 +121,7 @@ function Workspace({
       setSaved(report);
       if (allowanceAction && initialAllowance) void allowanceQuery.refetch();
     } catch (error) {
-      if (!isCapacityDenial(error)) setError(t("errorRun"));
+      if (!isSiteAuditCapacityDenial(error)) setError(t("errorRun"));
     } finally {
       setChangingRun(false);
     }
@@ -238,6 +212,8 @@ function Workspace({
             target={saved.result.target}
           />
           <SiteAuditHealthStrip
+            healthScoreDelta={healthScoreDeltaFromTrend(healthTrend)}
+            healthTrend={healthTrend}
             partial={saved.result.state === "partial"}
             summary={saved.result.summary}
           />
@@ -246,6 +222,9 @@ function Workspace({
             busy={busy}
             domain={domain}
             history={reportHistory}
+            initialIssue={initialIssue}
+            initialSeverity={initialSeverity}
+            initialTab={initialTab}
             issueActions={issueActions}
             onOpen={(id) => void open(id)}
             projectId={projectId}
@@ -281,13 +260,5 @@ function Workspace({
         />
       ) : null}
     </section>
-  );
-}
-
-function isCapacityDenial(error: unknown) {
-  return (
-    error instanceof Error &&
-    "code" in error &&
-    (error.code === "plan_limit_reached" || error.code === "subscription_required")
   );
 }

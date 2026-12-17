@@ -3,6 +3,7 @@ import {
   CHECK_NOTIFICATION_SETTING_DEFAULT,
   CHECK_NOTIFICATION_TOP_N,
   PROVIDER_INCIDENT_IN_APP_DEFAULT,
+  SITE_AUDIT_EMAIL_MODE_DEFAULT,
 } from "@/lib/notifications/preference-defaults";
 import type { notificationSettingsFormSchema } from "@/lib/notifications/preference-schema";
 import type { NotificationPreferencesView } from "@/lib/queries/notification-prefs";
@@ -33,5 +34,8 @@ export function formDefaults(
     inviteInApp: preferences.inviteInApp,
     projectId: preferences.projectId,
     reportEmail: preferences.reportEmail,
+    siteAuditEmail: preferences.siteAuditEmail ?? true,
+    siteAuditEmailMode: preferences.siteAuditEmailMode ?? SITE_AUDIT_EMAIL_MODE_DEFAULT,
+    siteAuditInApp: preferences.siteAuditInApp ?? true,
   };
 }

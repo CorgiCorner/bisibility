@@ -36,30 +36,16 @@ import { emptyCheckStates } from "./keyword-empty-check-states";
 import { keywordNoRowsState } from "./keyword-scope-summary";
 import { initialAddKeywordDraft } from "./keywords-grid-initial-state";
 import type { KeywordsGridProps } from "./keywords-grid-types";
+import { RankTrackerCompetitorBar, useRankTrackerCompare } from "./RankTrackerCompetitorBar";
 import { useRankTrackerNavigation } from "./use-flat-rank-tracker-navigation";
 import { useKeywordsGridViewState } from "./use-keywords-grid-view-state";
 
 export function KeywordsGrid(props: KeywordsGridProps) {
   const runText = useTranslations("shared.rankPreflight");
   const t = useTranslations("projectRankTracker.keywordImport.management.grid");
-  const {
-    activeViewId = null,
-    canCreateKeyword,
-    costContext,
-    createSavedViewAction,
-    deletableSavedViewIds,
-    deleteSavedViewAction,
-    facets,
-    initialAddOpen = false,
-    locations,
-    matchedGroupCount,
-    matchedTargetCount,
-    projectId,
-    query,
-    rows,
-    savedViews = [],
-    totalCount,
-  } = props;
+  const { query, rows, projectId } = props;
+  const activeViewId = props.activeViewId ?? null;
+  const savedViews = props.savedViews ?? [];
   const { readOnly } = useProjectWriteMode();
   const { openKeywordImport } = useKeywordImport();
   // The URL, never a cookie, decides which market this page stands in; an unnameable market
@@ -67,24 +53,32 @@ export function KeywordsGrid(props: KeywordsGridProps) {
   const marketContext = useMarketContext();
   const marketScope = resolveMarketScope(marketContext, props.projectMarkets?.markets);
   const [addDraft, setAddDraft] = useState(() =>
-    initialAddKeywordDraft(canCreateKeyword, initialAddOpen),
+    initialAddKeywordDraft(props.canCreateKeyword, props.initialAddOpen ?? false),
   );
   const [draftFilters, setDraftFilters] = useState(query.filters);
   const [exportTarget, setExportTarget] = useState<KeywordExportTarget | null>(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [searchValue, setSearchValue] = useState(query.search);
-  const preflight = useRunPreflight({ projectId, providerId: costContext?.providerId });
+  const keywordsPath = marketContext.market
+    ? marketPath(projectId, marketContext.market.ref, "rank-tracker")
+    : appPath(projectId, "rank-tracker");
+  const { compareFilter, showCompareBar, visibleRows, barProps } = useRankTrackerCompare(
+    rows,
+    props.competitorCompareOptions,
+    props.competitorComparison,
+    Boolean(props.local || props.aiOverview),
+    keywordsPath,
+    projectId,
+  );
+  const preflight = useRunPreflight({ projectId, providerId: props.costContext?.providerId });
   const { capturedFilters, currentViewConfig, filterChips, targetRows } = useKeywordsGridViewState({
     activeLens: query.lens,
     filters: query.filters,
-    locations,
+    locations: props.locations,
     rows,
     searchValue,
     t,
   });
-  const keywordsPath = marketContext.market
-    ? marketPath(projectId, marketContext.market.ref, "rank-tracker")
-    : appPath(projectId, "rank-tracker");
   const { markSearchCommitted, navigateQuery, onSearchChange, onSearchCommit, resetScope } =
     useRankTrackerNavigation({ keywordsPath, query, searchValue, setSearchValue });
   const openAddDrawer = (keyword = "", tab: AddKeywordDraft["tab"] = "manual") =>
@@ -95,14 +89,13 @@ export function KeywordsGrid(props: KeywordsGridProps) {
       initialMarketKey: marketScope?.canonicalKey,
     });
   const locationFiltered = !marketContext.market && Boolean(query.lens.locationId);
-  const clearFilters = () => navigateQuery(...clearRankTrackerGridFilters(query, locationFiltered));
   const scopeView = KeywordsGridScopeView({
     activeFiltersSummary: capturedFilters,
     activeViewId,
     config: currentViewConfig,
-    createSavedViewAction,
-    deletableSavedViewIds,
-    deleteSavedViewAction,
+    createSavedViewAction: props.createSavedViewAction,
+    deletableSavedViewIds: props.deletableSavedViewIds,
+    deleteSavedViewAction: props.deleteSavedViewAction,
     projectId,
     savedViews,
   });
@@ -111,22 +104,24 @@ export function KeywordsGrid(props: KeywordsGridProps) {
       filterChips,
       filteredRows: targetRows,
       flatServerQuery: query,
-      matchedTargetCount,
+      matchedTargetCount: props.matchedTargetCount,
       rows: targetRows,
       searchValue,
       selectedIds,
     });
-  const requestRunChecks = (keywordIds: string[], depth?: SerpDepth) => {
-    const selectedRows = targetRows.filter((row) => keywordIds.includes(row.id));
-    void preflight.requestRows(selectedRows, depth, costContext?.depth);
-  };
+  const requestRunChecks = (keywordIds: string[], depth?: SerpDepth) =>
+    void preflight.requestRows(
+      targetRows.filter((r) => keywordIds.includes(r.id)),
+      depth,
+      props.costContext?.depth,
+    );
   const runMarket = () => {
     if (!readOnly && props.canUpdateKeyword && marketScope && marketScope.status !== "paused") {
-      void preflight.requestMarket(marketScope, costContext?.depth);
+      void preflight.requestMarket(marketScope, props.costContext?.depth);
     }
   };
   const marketKeywordCount = marketScope
-    ? locations.find((location) => location.id === marketScope.canonicalKey)?.count
+    ? props.locations.find((location) => location.id === marketScope.canonicalKey)?.count
     : undefined;
   const scopedRunIds = marketRunPartition(targetRows, marketScope).inMarketIds;
   const dialogs = (
@@ -136,9 +131,7 @@ export function KeywordsGrid(props: KeywordsGridProps) {
       exportTarget={exportTarget}
       marketScope={marketScope}
       exportSupported={!props.local}
-      onExport={() => {
-        if (!props.local) setExportTarget(buildExportTarget());
-      }}
+      onExport={() => !props.local && setExportTarget(buildExportTarget())}
       onFilter={() => {
         setDraftFilters(query.filters);
         setFiltersOpen(true);
@@ -154,16 +147,16 @@ export function KeywordsGrid(props: KeywordsGridProps) {
       setExportTarget={setExportTarget}
     />
   );
-  const empty = (marketKeywordCount ?? totalCount) === 0;
+  const empty = (marketKeywordCount ?? props.totalCount) === 0;
   const header = (
     <>
       <RankTrackerTabs
         activeTab="tracked"
         projectRef={projectId}
         savedCount={props.savedCount ?? 0}
-        trackedCount={totalCount ?? matchedTargetCount}
+        trackedCount={props.totalCount ?? props.matchedTargetCount}
         actions={
-          !empty && canCreateKeyword ? (
+          !empty && props.canCreateKeyword ? (
             <RankTrackerAddKeyword onAdd={() => openAddDrawer()} onImport={openImport} />
           ) : undefined
         }
@@ -204,10 +197,25 @@ export function KeywordsGrid(props: KeywordsGridProps) {
             hasSearch: Boolean(searchValue.trim()),
             lens: query.lens,
             onResetScope: resetScope,
-            options: locations,
+            options: props.locations,
             t,
           })
         : undefined;
+  const providerRate = props.costContext
+    ? {
+        overrideCents: props.costContext.costPerCheckCents,
+        providerId: props.costContext.providerId,
+      }
+    : undefined;
+  const scopeChip = locationFiltered ? (
+    <KeywordsGridScopeChip
+      activeViewId={activeViewId}
+      keywordsPath={keywordsPath}
+      lens={query.lens}
+      locationOptions={props.locations}
+      query={query}
+    />
+  ) : undefined;
   return (
     <ReplaySurface kind="rank-tracker" className="grid w-full min-w-0 gap-4">
       {header}
@@ -237,32 +245,33 @@ export function KeywordsGrid(props: KeywordsGridProps) {
           </Button>
         </div>
       ) : null}
+      {showCompareBar ? <RankTrackerCompetitorBar {...barProps} /> : null}
       <KeywordDataTable
         {...props}
-        providerRate={
-          costContext
-            ? { overrideCents: costContext.costPerCheckCents, providerId: costContext.providerId }
-            : undefined
-        }
-        matchedGroupCount={matchedGroupCount}
+        compareFilter={compareFilter}
+        competitorComparison={props.competitorComparison}
+        rows={visibleRows}
+        providerRate={providerRate}
+        matchedGroupCount={props.matchedGroupCount}
         filterChips={filterChips}
         filterCount={filterChips.length + Number(locationFiltered)}
         noRowsState={noRowsState}
         savedViewControl={scopeView}
-        onClearFilters={clearFilters}
+        onClearFilters={() =>
+          navigateQuery(...clearRankTrackerGridFilters(query, locationFiltered))
+        }
         onOpenExport={(selectedIds) => setExportTarget(buildExportTarget(selectedIds))}
         onOpenFilters={() => {
           setDraftFilters(query.filters);
           setFiltersOpen(true);
         }}
         onQueryNavigation={markSearchCommitted}
-        onRemoveFilter={(key) => {
-          const filters = removeFilterChip(query.filters, key);
-          navigateQuery(patchRankTrackerFilters(query, filters), [
+        onRemoveFilter={(key) =>
+          navigateQuery(patchRankTrackerFilters(query, removeFilterChip(query.filters, key)), [
             ...filterFieldsForChip(key),
             "page",
-          ]);
-        }}
+          ])
+        }
         onRunChecks={requestRunChecks}
         onSearchChange={onSearchChange}
         onSearchCommit={onSearchCommit}
@@ -270,25 +279,15 @@ export function KeywordsGrid(props: KeywordsGridProps) {
         marketScope={marketScope}
         rankTrackerPath={keywordsPath}
         searchValue={searchValue}
-        scopeChip={
-          locationFiltered ? (
-            <KeywordsGridScopeChip
-              activeViewId={activeViewId}
-              keywordsPath={keywordsPath}
-              lens={query.lens}
-              locationOptions={locations}
-              query={query}
-            />
-          ) : undefined
-        }
+        scopeChip={scopeChip}
       />
       <KeywordsGridServerFilters
         activeViewId={activeViewId}
         draftFilters={draftFilters}
-        facets={facets}
+        facets={props.facets}
         keywordsPath={keywordsPath}
         lens={query.lens}
-        locationOptions={locations}
+        locationOptions={props.locations}
         navigateQuery={navigateQuery}
         onClose={() => setFiltersOpen(false)}
         open={filtersOpen}

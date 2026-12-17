@@ -15,7 +15,8 @@
       "unavailable": "A(z) {label} nem érhető el",
       "unavailableHelp": "A kötőjel azt jelenti, hogy az eseményhez nincs ilyen csatorna - a heti jelentés e-mail, és hetente csak egyszer megy ki. A meghívó e-mailek tranzakciósak, a meghívott kapja őket; ezek a beállítások nem vonatkoznak rájuk.",
       "saveError": "A mentés állapotát nem sikerült megerősíteni. A mentett beállítások látszanak.",
-      "providerIncident": "Szolgáltatói incidensek"
+      "providerIncident": "Szolgáltatói incidensek",
+      "siteAudit": "Site audit"
     },
     "delivery": {
       "title": "Kézbesítési cím",
@@ -44,6 +45,19 @@
         "all": "Minden ellenőrzési összefoglaló",
         "important": "Jelentős változások és hibák",
         "none": "Ellenőrzési összefoglalók kikapcsolva"
+      }
+    },
+    "siteAudit": {
+      "mode": "Site audit emails",
+      "modes": {
+        "every_crawl": "Every crawl",
+        "changes_or_errors": "Errors & changes",
+        "off": "Off"
+      },
+      "optionDescriptions": {
+        "every_crawl": "Send after every completed audit",
+        "changes_or_errors": "Only when errors or changes appear",
+        "off": "Site audit emails off"
       }
     }
   }
