@@ -7823,6 +7823,11 @@
     },
     {
       "kind": "render",
+      "path": "components/keywords/grid/KeywordCompetitorColumns.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
       "path": "components/keywords/grid/KeywordDataTable.tsx",
       "status": "migrated"
     },
@@ -8005,6 +8010,11 @@
       "kind": "render",
       "path": "components/keywords/grid/NewScheduleFromSelection.tsx",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/keywords/grid/RankTrackerCompetitorBar.tsx",
+      "status": "pending"
     },
     {
       "kind": "render",
@@ -8650,6 +8660,11 @@
       "kind": "render",
       "path": "components/keywords/SerpRichFeatureDetails.tsx",
       "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/keywords/SerpRowCompetitorControl.tsx",
+      "status": "pending"
     },
     {
       "kind": "ui-data",
@@ -12437,6 +12452,11 @@
     {
       "kind": "render",
       "path": "components/site-audit/SiteAuditHealthStrip.tsx",
+      "status": "pending"
+    },
+    {
+      "kind": "render",
+      "path": "components/site-audit/SiteAuditHealthTrend.tsx",
       "status": "pending"
     },
     {

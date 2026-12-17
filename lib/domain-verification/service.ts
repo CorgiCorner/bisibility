@@ -164,7 +164,39 @@ export async function checkStoredVerification(
         where: { id: row.projectId },
         select: { publicId: true, ownerId: true },
       });
-      if (granted && !revoked) verifiedOwnerId = project.ownerId;
+      await tx.project.update({
+        where: { id: row.projectId },
+        data: { domainVerifiedAt: revoked ? null : now },
+      });
+      if (granted && !revoked) {
+        verifiedOwnerId = project.ownerId;
+        const schedule = await tx.projectOverviewSchedule.findUnique({
+          where: { projectId: row.projectId },
+          select: {
+            id: true,
+            siteAuditCadence: true,
+            lastSiteAuditAt: true,
+            siteAuditPausedReason: true,
+            createdAt: true,
+            updatedAt: true,
+          },
+        });
+        if (!schedule) {
+          await tx.projectOverviewSchedule.create({
+            data: { projectId: row.projectId, siteAuditCadence: "weekly" },
+          });
+        } else if (
+          schedule.siteAuditCadence === "off" &&
+          !schedule.lastSiteAuditAt &&
+          !schedule.siteAuditPausedReason &&
+          schedule.createdAt.getTime() === schedule.updatedAt.getTime()
+        ) {
+          await tx.projectOverviewSchedule.update({
+            where: { id: schedule.id },
+            data: { siteAuditCadence: "weekly" },
+          });
+        }
+      }
       const snapshot = (value: typeof row) => ({
         domain: value.domain,
         method: value.method,

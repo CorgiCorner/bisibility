@@ -64,7 +64,24 @@
       "non_html": "Yanıt HTML değil; sayfa içi kontroller kullanılamıyor.",
       "robots_disallowed": "robots.txt bu URL’ye izin vermediği için tarama atlandı.",
       "fetch_failed": "Sayfa, güvenli tarama sınırları içinde alınamadı.",
-      "broken_internal_link": "Örneklenen {count, plural, one {# iç bağlantı} other {# iç bağlantı}} HTTP hatası döndürdü."
+      "broken_internal_link": "Örneklenen {count, plural, one {# iç bağlantı} other {# iç bağlantı}} HTTP hatası döndürdü.",
+      "canonical_orphan": "Canonical URL has no incoming internal links.",
+      "redirect_3xx": "URL returns an HTTP 3xx redirect.",
+      "redirect_chain": "Redirect chain has multiple hops.",
+      "redirected_orphan": "Redirected page has no incoming internal links.",
+      "orphan_page": "Orphan page has no incoming internal links.",
+      "canonical_mismatch": "Canonical URL points to a different address.",
+      "title_too_long": "Title exceeds 60 characters.",
+      "duplicate_title": "Duplicate page title across indexable pages.",
+      "duplicate_description": "Duplicate meta description across indexable pages.",
+      "hreflang_invalid": "Invalid hreflang annotation found.",
+      "hreflang_incomplete": "Not all pages from the hreflang group were crawled.",
+      "invalid_json_ld": "Structured data JSON-LD validation error.",
+      "http_to_https_redirect": "HTTP URL redirects to HTTPS.",
+      "missing_canonical": "Canonical link tag is missing.",
+      "title_too_short": "Title is shorter than 15 characters.",
+      "description_too_long": "Meta description exceeds 160 characters.",
+      "nofollow_internal_link": "{count, plural, one {# internal link has} other {# internal links have}} rel=\"nofollow\"."
     },
     "errorRun": "Site denetimi tamamlanamadı. Yeniden deneyin.",
     "errorLoad": "Rapor yüklenemedi.",
@@ -177,7 +194,24 @@
         "noindex": "noindex olarak işaretlenmiş sayfalar",
         "non_html": "HTML olmayan yanıtlar",
         "robots_disallowed": "robots.txt tarafından engellendi",
-        "other": "Diğer bulgular"
+        "other": "Diğer bulgular",
+        "canonical_orphan": "Canonical URL has no incoming internal links",
+        "redirect_3xx": "3xx redirects",
+        "redirect_chain": "Redirect chains",
+        "redirected_orphan": "Redirected pages with no incoming internal links",
+        "orphan_page": "Orphan pages (no incoming internal links)",
+        "canonical_mismatch": "Canonical points to another URL",
+        "title_too_long": "Titles too long (> 60 characters)",
+        "duplicate_title": "Duplicate titles",
+        "duplicate_description": "Duplicate meta descriptions",
+        "hreflang_invalid": "Invalid hreflang annotations",
+        "hreflang_incomplete": "Incomplete hreflang cluster",
+        "invalid_json_ld": "Structured data validation errors (JSON-LD)",
+        "http_to_https_redirect": "HTTP to HTTPS redirects",
+        "missing_canonical": "Missing canonical tags",
+        "title_too_short": "Titles too short (< 15 characters)",
+        "description_too_long": "Meta descriptions too long (> 160 characters)",
+        "nofollow_internal_link": "Pages with nofollow internal links"
       },
       "guidance": {
         "http_5xx": "Sayfanın yayında olması gerekiyorsa bu istek için uygulama ve sunucu günlüklerini kontrol edin.",
@@ -192,7 +226,24 @@
         "noindex": "Sayfanın arama sonuçları dışında kalması gerekiyorsa noindex yönergesini koruyun. Aksi durumda robots yönergesini güncelleyin.",
         "non_html": "Bu URL’nin bir web sayfası sunması gerekiyorsa yanıtın içerik türünü kontrol edin.",
         "robots_disallowed": "Tarayıcıların bu URL’ye erişmesini bekliyorsanız robots.txt kuralını inceleyin.",
-        "other": "Bu URL için kaydedilen gözlemi inceleyin."
+        "other": "Bu URL için kaydedilen gözlemi inceleyin.",
+        "canonical_orphan": "Add internal links to canonical URLs you want indexed, or remove unnecessary self-referential canonicals.",
+        "redirect_3xx": "Update internal links to point directly to the final destination URL to avoid extra redirect hops.",
+        "redirect_chain": "Shorten multi-hop redirects so URLs resolve to their final destination in a single hop.",
+        "redirected_orphan": "Keep clean direct links or verify the old redirected URL can safely be retired.",
+        "orphan_page": "Add internal navigation or contextual links to help users and crawlers reach this page.",
+        "canonical_mismatch": "Confirm the canonical URL points to the preferred indexable version or update internal links.",
+        "title_too_long": "Shorten the title to around 60 characters so search results do not truncate key terms.",
+        "duplicate_title": "Give each indexable page a unique title reflecting its specific topic.",
+        "duplicate_description": "Write unique meta descriptions tailored to each page's search intent.",
+        "hreflang_invalid": "Fix invalid language or region codes and ensure every hreflang target is a valid absolute URL.",
+        "hreflang_incomplete": "Ensure every hreflang alternate points to a live reciprocal page within your site.",
+        "invalid_json_ld": "Fix JSON-LD syntax errors and include required Schema.org fields for Rich Results.",
+        "http_to_https_redirect": "Update internal HTTP links to use HTTPS directly.",
+        "missing_canonical": "Add a self-referencing canonical link tag to prevent duplicate URL parameters.",
+        "title_too_short": "Expand short titles with descriptive keywords and brand context.",
+        "description_too_long": "Trim meta descriptions to 150-160 characters to keep snippets focused.",
+        "nofollow_internal_link": "Remove rel=\"nofollow\" from internal links unless you intentionally want crawlers to ignore them."
       },
       "openInPages": "Open in Pages",
       "searchPlaceholder": "Filter issues or URLs…",
@@ -207,6 +258,16 @@
         "error": "Errors ({count, number})",
         "warning": "Warnings ({count, number})",
         "info": "Info ({count, number})"
+      },
+      "diff": {
+        "new": "New",
+        "resolvedTitle": "Fixed since previous crawl",
+        "resolvedCount": "{count, plural, one {# fixed} other {# fixed}}"
+      },
+      "impact": {
+        "clicks": "{count, number} GSC clicks",
+        "top10": "{count, number} Top-10",
+        "aiCitations": "{count, number} AI cites"
       }
     },
     "allowance": {
@@ -224,7 +285,8 @@
       "loadingActive": "Etkin denetimler yükleniyor…",
       "noVisibleActive": "Erişebildiğiniz projelerde etkin denetim yok.",
       "upgrade": "{plan}, denetim başına {pages, plural, one {# sayfa} other {# sayfa}} ve ayda {pool, plural, one {# sayfa} other {# sayfa}} içerir.",
-      "compare": "Planları karşılaştır"
+      "compare": "Planları karşılaştır",
+      "verifyPrompt": "Verify your domain to unlock free weekly Site Audits for up to {limit, plural, one {# page} other {# pages}} per crawl."
     },
     "runStopReasons": {
       "page_budget": "Denetim sayfa sınırına ulaştı.",
@@ -251,7 +313,9 @@
       "crawledPages": "Crawled pages",
       "errors": "Errors",
       "warnings": "Warnings",
-      "partial": "Kısmi"
+      "partial": "Kısmi",
+      "notices": "Notices",
+      "trendLabel": "Health Score history"
     },
     "config": {
       "pageLimit": "{count, plural, one {Sınır: # sayfa} other {Sınır: # sayfa}}",
@@ -262,6 +326,45 @@
         "weekly": "Weekly",
         "monthly": "Monthly"
       }
+    },
+    "email": {
+      "subjectRegression": "({domain}) {topIssue}: {count, number} URLs (Health {score}, {delta})",
+      "subjectImproved": "({domain}) Health Score improved to {score} ({delta})",
+      "subjectDefault": "({domain}) Site Audit: Health Score {score} ({pages, number} pages crawled)",
+      "kicker": "Site Audit Report",
+      "title": "New crawl for {projectName}",
+      "subtitle": "{pages, plural, one {# internal URL analyzed} other {# internal URLs analyzed}} on {domain}",
+      "viewResults": "View crawl results",
+      "healthScoreLabel": "Health Score",
+      "healthScoreHint": "Proportion of crawled internal URLs free of critical errors.",
+      "firstCrawl": "First crawl",
+      "errorsLabel": "Errors",
+      "warningsLabel": "Warnings",
+      "noticesLabel": "Notices",
+      "whatChanged": "What changed since previous crawl",
+      "newErrorsCount": "+{count, number} new errors",
+      "resolvedErrorsCount": "-{count, number} resolved errors",
+      "resolvedRuleItem": "{rule}: fixed ({count, number} URLs)",
+      "topIssuesHeading": "Top Issues",
+      "noIssuesFound": "No errors or warnings were detected in this crawl.",
+      "allClearTitle": "Her şey yolunda",
+      "fixAction": "Fix",
+      "viewAllIssues": "View all issues",
+      "ctaVerifyTitle": "Unlock scheduled full-site checks",
+      "ctaVerifyBody": "Verify ownership of {domain} in 1 click to audit up to {limit, number} pages every week for free.",
+      "ctaVerifyAction": "Verify domain",
+      "ctaUpgradeTitle": "Need larger crawls?",
+      "ctaUpgradeBody": "Your crawl reached the {limit, number}-page Free tier cap. Upgrade for up to 5,000-20,000 pages per audit and higher priority.",
+      "ctaUpgradeAction": "Compare plans",
+      "ctaPaidTitle": "Stay ahead of regressions",
+      "ctaPaidBody": "Connect Slack or Webhooks in project settings to receive instant alerts whenever a crawl finds critical errors or a Health Score drop.",
+      "ctaPaidAction": "Configure alerts",
+      "unsubscribeProject": "Unsubscribe from this project",
+      "unsubscribeAll": "Unsubscribe from all Site Audit notifications",
+      "pauseSubject": "({domain}) Weekly Site Audit paused after 60 days of inactivity",
+      "pauseTitle": "Weekly Site Audit paused",
+      "pauseBody": "We paused scheduled weekly Site Audits for {domain} because the account has been inactive for over 60 days. Your existing audit reports and Health Score history remain saved.",
+      "pauseAction": "Resume weekly audits"
     }
   }
 }

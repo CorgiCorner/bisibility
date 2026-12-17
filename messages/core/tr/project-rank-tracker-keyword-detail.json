@@ -512,7 +512,9 @@
           "refetch": "Yeni bir özet getir",
           "load": "Özeti yükle",
           "notLoaded": "Algılandı, içerik yüklenmedi"
-        }
+        },
+        "trackCompetitor": "Takip et",
+        "trackingCompetitor": "Ekleniyor…"
       },
       "comparison": {
         "entered": "Girdi",

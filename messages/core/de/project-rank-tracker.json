@@ -514,7 +514,29 @@
       "openSaved": "Gespeichertes Ergebnis öffnen",
       "confirmRepeat": "Neue Suche starten",
       "savedShown": "Gespeichertes Ergebnis wird angezeigt. Führe eine neue Suche aus, um aktuelle Daten zu erhalten.",
-      "searchedAt": "Gesucht am {date}"
+      "searchedAt": "Gesucht am {date}",
+      "yourSite": "Deine Website",
+      "competitor": "Wettbewerber",
+      "trackCompetitor": "Verfolgen",
+      "trackingCompetitor": "Wird hinzugefügt…"
+    },
+    "competitorCompare": {
+      "barAria": "Wettbewerbsvergleich",
+      "compareLabel": "Vergleichen",
+      "selectAria": "Wettbewerber wählen",
+      "none": "Aus",
+      "filterAria": "Vergleichsfilter",
+      "filterAll": "Alle ({count})",
+      "filterOutranks": "Überholt Sie ({count})",
+      "filterRivalOnly": "Nur Wettbewerber ({count})",
+      "filterYouLead": "Sie führen ({count})",
+      "openKeywordGap": "Keyword Gap",
+      "gap": "Abstand",
+      "gapTitle": "Positionsabstand zum Wettbewerber",
+      "tied": "Gleichstand",
+      "rivalOnly": "Nur Wettbewerber",
+      "onlyYou": "Nur Sie",
+      "notInMarket": "Nicht im Markt"
     }
   }
 }

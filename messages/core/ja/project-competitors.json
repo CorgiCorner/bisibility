@@ -254,7 +254,8 @@
       "jumpBacklinks": "Backlinksを確認",
       "jumpAiVisibility": "AI Visibilityを開く",
       "jumpSetAlert": "追い抜きアラートを設定",
-      "brandNameIdentityConflict": "ブランド名とドメインは除外できません。"
+      "brandNameIdentityConflict": "ブランド名とドメインは除外できません。",
+      "jumpCompareRankTracker": "Rank Trackerで比較"
     },
     "discovery": {
       "title": "自然検索の競合を発見",

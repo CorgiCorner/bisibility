@@ -15,7 +15,10 @@
       "validTitle": "Vypnout zprávy od zakladatele?",
       "notificationTitle": "Vypnout tyto projektové e-maily?",
       "notificationDescription": "Tento typ e-mailu k tomuto projektu přestanete dostávat. Ostatní předvolby e-mailu zůstanou stejné.",
-      "notificationSuccess": "Tento typ e-mailu k tomuto projektu už dostávat nebudete."
+      "notificationSuccess": "Tento typ e-mailu k tomuto projektu už dostávat nebudete.",
+      "siteAuditAllTitle": "Stop all Site Audit emails?",
+      "siteAuditAllDescription": "You will stop receiving scheduled and manual Site Audit summary emails across all your projects.",
+      "siteAuditAllSuccess": "You are unsubscribed from all Site Audit notification emails."
     },
     "button": {
       "error": "Předvolbu se nepodařilo aktualizovat. Zkuste to znovu.",

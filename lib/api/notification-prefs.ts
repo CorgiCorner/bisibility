@@ -1,6 +1,7 @@
 import "server-only";
 
 import { checkPreferencePatch } from "@/lib/notifications/check-preferences";
+import { SITE_AUDIT_EMAIL_MODES } from "@/lib/notifications/preference-defaults";
 import {
   applyNotificationPreferences,
   PreferenceWriteError,
@@ -35,6 +36,9 @@ export const preferencePatchSchema = z
     importInApp: z.boolean().optional(),
     inviteEmail: z.boolean().optional(),
     inviteInApp: z.boolean().optional(),
+    siteAuditEmail: z.boolean().optional(),
+    siteAuditEmailMode: z.enum(SITE_AUDIT_EMAIL_MODES).optional(),
+    siteAuditInApp: z.boolean().optional(),
   })
   .strict();
 

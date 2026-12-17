@@ -514,7 +514,29 @@
       "openSaved": "保存済みの結果を開く",
       "confirmRepeat": "新しく検索",
       "savedShown": "保存済みの結果を表示しています。最新データが必要な場合は新しく検索してください。",
-      "searchedAt": "検索日時：{date}"
+      "searchedAt": "検索日時：{date}",
+      "yourSite": "自サイト",
+      "competitor": "競合ドメイン",
+      "trackCompetitor": "追跡する",
+      "trackingCompetitor": "追加中…"
+    },
+    "competitorCompare": {
+      "barAria": "競合比較",
+      "compareLabel": "比較",
+      "selectAria": "競合を選択",
+      "none": "オフ",
+      "filterAria": "比較フィルター",
+      "filterAll": "すべて ({count})",
+      "filterOutranks": "競合が上位 ({count})",
+      "filterRivalOnly": "競合のみ ({count})",
+      "filterYouLead": "自社が上位 ({count})",
+      "openKeywordGap": "Keyword Gap",
+      "gap": "順位差",
+      "gapTitle": "競合との順位差",
+      "tied": "同順位",
+      "rivalOnly": "競合のみ",
+      "onlyYou": "自社のみ",
+      "notInMarket": "対象外市場"
     }
   }
 }

@@ -254,7 +254,8 @@
       "jumpBacklinks": "Inspect Backlinks",
       "jumpAiVisibility": "Open AI Visibility",
       "jumpSetAlert": "Set overtake alert",
-      "brandNameIdentityConflict": "The brand label and domain cannot be excluded."
+      "brandNameIdentityConflict": "The brand label and domain cannot be excluded.",
+      "jumpCompareRankTracker": "Compare in Rank Tracker"
     },
     "discovery": {
       "title": "Discover organic competitors",

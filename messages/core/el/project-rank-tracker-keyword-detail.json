@@ -512,7 +512,9 @@
           "refetch": "Ανάκτηση νέου overview",
           "load": "Φόρτωση overview",
           "notLoaded": "Εντοπίστηκε, το περιεχόμενο δεν φορτώθηκε"
-        }
+        },
+        "trackCompetitor": "Παρακολούθηση",
+        "trackingCompetitor": "Προσθήκη…"
       },
       "comparison": {
         "entered": "Μπήκε",

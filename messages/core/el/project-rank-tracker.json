@@ -514,7 +514,29 @@
       "openSaved": "Άνοιγμα αποθηκευμένου αποτελέσματος",
       "confirmRepeat": "Εκτέλεση νέας αναζήτησης",
       "savedShown": "Εμφανίζεται το αποθηκευμένο αποτέλεσμα. Εκτέλεσε μια νέα αναζήτηση για τρέχοντα δεδομένα.",
-      "searchedAt": "Αναζήτηση: {date}"
+      "searchedAt": "Αναζήτηση: {date}",
+      "yourSite": "Ο ιστότοπός σου",
+      "competitor": "Ανταγωνιστής",
+      "trackCompetitor": "Παρακολούθηση",
+      "trackingCompetitor": "Προσθήκη…"
+    },
+    "competitorCompare": {
+      "barAria": "Σύγκριση ανταγωνιστών",
+      "compareLabel": "Σύγκριση",
+      "selectAria": "Επιλογή ανταγωνιστή",
+      "none": "Ανενεργό",
+      "filterAria": "Φίλτρα σύγκρισης",
+      "filterAll": "Όλα ({count})",
+      "filterOutranks": "Σας ξεπερνά ({count})",
+      "filterRivalOnly": "Μόνο ανταγωνιστής ({count})",
+      "filterYouLead": "Προηγείστε ({count})",
+      "openKeywordGap": "Keyword Gap",
+      "gap": "Διαφορά",
+      "gapTitle": "Διαφορά θέσης έναντι ανταγωνιστή",
+      "tied": "Ισοπαλία",
+      "rivalOnly": "Μόνο ανταγωνιστής",
+      "onlyYou": "Μόνο εσείς",
+      "notInMarket": "Εκτός αγοράς"
     }
   }
 }

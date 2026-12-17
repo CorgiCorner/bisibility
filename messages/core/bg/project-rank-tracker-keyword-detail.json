@@ -512,7 +512,9 @@
           "refetch": "Извлечете актуален AI Overview",
           "load": "Заредете AI Overview",
           "notLoaded": "Открито, съдържанието не е заредено"
-        }
+        },
+        "trackCompetitor": "Проследявай",
+        "trackingCompetitor": "Добавяне…"
       },
       "comparison": {
         "entered": "Влезе",

@@ -351,6 +351,24 @@
     "location": "body"
   },
   {
+    "operation": "importCloudExport",
+    "kind": "spec-missing-field",
+    "path": "notification_preferences[].site_audit_email",
+    "location": "body"
+  },
+  {
+    "operation": "importCloudExport",
+    "kind": "spec-missing-field",
+    "path": "notification_preferences[].site_audit_email_mode",
+    "location": "body"
+  },
+  {
+    "operation": "importCloudExport",
+    "kind": "spec-missing-field",
+    "path": "notification_preferences[].site_audit_in_app",
+    "location": "body"
+  },
+  {
     "operation": "listAgentReports",
     "path": "kind",
     "detail": "minLength spec=none validator=1",

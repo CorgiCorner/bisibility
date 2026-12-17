@@ -15,7 +15,10 @@
       "validTitle": "Prekinuti primanje poruka osnivača?",
       "notificationTitle": "Prekinuti primanje ovih e-poruka projekta?",
       "notificationDescription": "Više nećete primati ovu vrstu e-poruka za ovaj projekt. Ostale postavke e-pošte ostaju nepromijenjene.",
-      "notificationSuccess": "Više nećete primati ovu vrstu e-poruka za ovaj projekt."
+      "notificationSuccess": "Više nećete primati ovu vrstu e-poruka za ovaj projekt.",
+      "siteAuditAllTitle": "Stop all Site Audit emails?",
+      "siteAuditAllDescription": "You will stop receiving scheduled and manual Site Audit summary emails across all your projects.",
+      "siteAuditAllSuccess": "You are unsubscribed from all Site Audit notification emails."
     },
     "button": {
       "error": "Vašu postavku nije bilo moguće ažurirati. Pokušajte ponovno.",

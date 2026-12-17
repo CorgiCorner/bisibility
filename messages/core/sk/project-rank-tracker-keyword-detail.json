@@ -512,7 +512,9 @@
           "refetch": "Načítať čerstvý prehľad",
           "load": "Načítať prehľad",
           "notLoaded": "Zistené, obsah nenačítaný"
-        }
+        },
+        "trackCompetitor": "Sledovať",
+        "trackingCompetitor": "Pridáva sa…"
       },
       "comparison": {
         "entered": "Pribudlo",

@@ -514,7 +514,29 @@
       "openSaved": "Mentett eredmény megnyitása",
       "confirmRepeat": "Új keresés futtatása",
       "savedShown": "Mentett eredmény megjelenítve. Friss adatokhoz futtass új keresést.",
-      "searchedAt": "Keresve: {date}"
+      "searchedAt": "Keresve: {date}",
+      "yourSite": "Saját weboldal",
+      "competitor": "Versenytárs",
+      "trackCompetitor": "Követés",
+      "trackingCompetitor": "Hozzáadás…"
+    },
+    "competitorCompare": {
+      "barAria": "Versenytárs-összehasonlítás",
+      "compareLabel": "Összehasonlítás",
+      "selectAria": "Versenytárs kiválasztása",
+      "none": "Ki",
+      "filterAria": "Összehasonlítási szűrők",
+      "filterAll": "Összes ({count})",
+      "filterOutranks": "Megelőz ({count})",
+      "filterRivalOnly": "Csak versenytárs ({count})",
+      "filterYouLead": "Ön vezet ({count})",
+      "openKeywordGap": "Keyword Gap",
+      "gap": "Különbség",
+      "gapTitle": "Helyezéskülönbség a versenytárshoz képest",
+      "tied": "Döntetlen",
+      "rivalOnly": "Csak versenytárs",
+      "onlyYou": "Csak ön",
+      "notInMarket": "Nincs a piacon"
     }
   }
 }

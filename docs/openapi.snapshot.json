@@ -25895,6 +25895,20 @@
           "report_email": {
             "type": "boolean"
           },
+          "site_audit_email": {
+            "default": true,
+            "type": "boolean"
+          },
+          "site_audit_email_mode": {
+            "enum": ["every_crawl", "changes_or_errors", "off"],
+            "type": "string",
+            "x-bisibility-enum": "open",
+            "x-bisibility-name": "SiteAuditEmailMode"
+          },
+          "site_audit_in_app": {
+            "default": true,
+            "type": "boolean"
+          },
           "slack_available": {
             "type": "boolean"
           },
@@ -25991,6 +26005,20 @@
           "provider_incident_in_app": {
             "default": true,
             "type": "boolean"
+          },
+          "site_audit_email": {
+            "default": true,
+            "type": "boolean"
+          },
+          "site_audit_email_mode": {
+            "enum": ["every_crawl", "changes_or_errors", "off"],
+            "type": "string",
+            "x-bisibility-enum": "open",
+            "x-bisibility-name": "SiteAuditEmailMode"
+          },
+          "site_audit_in_app": {
+            "default": true,
+            "type": "boolean"
           }
         },
         "type": "object"
@@ -26063,6 +26091,20 @@
             "type": "boolean"
           },
           "report_email": {
+            "type": "boolean"
+          },
+          "site_audit_email": {
+            "default": true,
+            "type": "boolean"
+          },
+          "site_audit_email_mode": {
+            "enum": ["every_crawl", "changes_or_errors", "off"],
+            "type": "string",
+            "x-bisibility-enum": "open",
+            "x-bisibility-name": "SiteAuditEmailMode"
+          },
+          "site_audit_in_app": {
+            "default": true,
             "type": "boolean"
           },
           "warnings": {
@@ -90064,6 +90106,29 @@
                                     "maxItems": 10,
                                     "type": "array"
                                   },
+                                  "hreflangs": {
+                                    "items": {
+                                      "additionalProperties": false,
+                                      "properties": {
+                                        "lang": {
+                                          "maxLength": 32,
+                                          "type": "string"
+                                        },
+                                        "url": {
+                                          "maxLength": 1024,
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": ["lang", "url"],
+                                      "type": "object",
+                                      "x-bisibility-name": "SiteAuditHreflang"
+                                    },
+                                    "maxItems": 30,
+                                    "type": "array"
+                                  },
+                                  "http_to_https": {
+                                    "type": "boolean"
+                                  },
                                   "image_count": {
                                     "maximum": 9007199254740991,
                                     "minimum": 0,
@@ -90071,6 +90136,18 @@
                                   },
                                   "indexable": {
                                     "type": "boolean"
+                                  },
+                                  "initial_status": {
+                                    "anyOf": [
+                                      {
+                                        "maximum": 599,
+                                        "minimum": 100,
+                                        "type": "integer"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
                                   },
                                   "internal_link_count": {
                                     "maximum": 9007199254740991,
@@ -90082,7 +90159,7 @@
                                       "maxLength": 1024,
                                       "type": "string"
                                     },
-                                    "maxItems": 10,
+                                    "maxItems": 100,
                                     "type": "array"
                                   },
                                   "issues": {
@@ -90108,11 +90185,21 @@
                                       "type": "object",
                                       "x-bisibility-name": "SiteAuditIssue"
                                     },
-                                    "maxItems": 20,
+                                    "maxItems": 30,
                                     "type": "array"
                                   },
                                   "missing_alt_count": {
                                     "maximum": 9007199254740991,
+                                    "minimum": 0,
+                                    "type": "integer"
+                                  },
+                                  "nofollow_internal_link_count": {
+                                    "maximum": 9007199254740991,
+                                    "minimum": 0,
+                                    "type": "integer"
+                                  },
+                                  "redirect_hops": {
+                                    "maximum": 10,
                                     "minimum": 0,
                                     "type": "integer"
                                   },
@@ -90214,7 +90301,17 @@
                                   "minimum": 0,
                                   "type": "integer"
                                 },
+                                "health_score": {
+                                  "maximum": 100,
+                                  "minimum": 0,
+                                  "type": "integer"
+                                },
                                 "indexable": {
+                                  "maximum": 9007199254740991,
+                                  "minimum": 0,
+                                  "type": "integer"
+                                },
+                                "notices": {
                                   "maximum": 9007199254740991,
                                   "minimum": 0,
                                   "type": "integer"
@@ -90658,6 +90755,29 @@
                                     "maxItems": 10,
                                     "type": "array"
                                   },
+                                  "hreflangs": {
+                                    "items": {
+                                      "additionalProperties": false,
+                                      "properties": {
+                                        "lang": {
+                                          "maxLength": 32,
+                                          "type": "string"
+                                        },
+                                        "url": {
+                                          "maxLength": 1024,
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": ["lang", "url"],
+                                      "type": "object",
+                                      "x-bisibility-name": "SiteAuditHreflang"
+                                    },
+                                    "maxItems": 30,
+                                    "type": "array"
+                                  },
+                                  "http_to_https": {
+                                    "type": "boolean"
+                                  },
                                   "image_count": {
                                     "maximum": 9007199254740991,
                                     "minimum": 0,
@@ -90665,6 +90785,18 @@
                                   },
                                   "indexable": {
                                     "type": "boolean"
+                                  },
+                                  "initial_status": {
+                                    "anyOf": [
+                                      {
+                                        "maximum": 599,
+                                        "minimum": 100,
+                                        "type": "integer"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
                                   },
                                   "internal_link_count": {
                                     "maximum": 9007199254740991,
@@ -90676,7 +90808,7 @@
                                       "maxLength": 1024,
                                       "type": "string"
                                     },
-                                    "maxItems": 10,
+                                    "maxItems": 100,
                                     "type": "array"
                                   },
                                   "issues": {
@@ -90702,11 +90834,21 @@
                                       "type": "object",
                                       "x-bisibility-name": "SiteAuditIssue"
                                     },
-                                    "maxItems": 20,
+                                    "maxItems": 30,
                                     "type": "array"
                                   },
                                   "missing_alt_count": {
                                     "maximum": 9007199254740991,
+                                    "minimum": 0,
+                                    "type": "integer"
+                                  },
+                                  "nofollow_internal_link_count": {
+                                    "maximum": 9007199254740991,
+                                    "minimum": 0,
+                                    "type": "integer"
+                                  },
+                                  "redirect_hops": {
+                                    "maximum": 10,
                                     "minimum": 0,
                                     "type": "integer"
                                   },
@@ -90808,7 +90950,17 @@
                                   "minimum": 0,
                                   "type": "integer"
                                 },
+                                "health_score": {
+                                  "maximum": 100,
+                                  "minimum": 0,
+                                  "type": "integer"
+                                },
                                 "indexable": {
+                                  "maximum": 9007199254740991,
+                                  "minimum": 0,
+                                  "type": "integer"
+                                },
+                                "notices": {
                                   "maximum": 9007199254740991,
                                   "minimum": 0,
                                   "type": "integer"
@@ -91441,6 +91593,29 @@
                                 "maxItems": 10,
                                 "type": "array"
                               },
+                              "hreflangs": {
+                                "items": {
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "lang": {
+                                      "maxLength": 32,
+                                      "type": "string"
+                                    },
+                                    "url": {
+                                      "maxLength": 1024,
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": ["lang", "url"],
+                                  "type": "object",
+                                  "x-bisibility-name": "SiteAuditHreflang"
+                                },
+                                "maxItems": 30,
+                                "type": "array"
+                              },
+                              "http_to_https": {
+                                "type": "boolean"
+                              },
                               "image_count": {
                                 "maximum": 9007199254740991,
                                 "minimum": 0,
@@ -91448,6 +91623,18 @@
                               },
                               "indexable": {
                                 "type": "boolean"
+                              },
+                              "initial_status": {
+                                "anyOf": [
+                                  {
+                                    "maximum": 599,
+                                    "minimum": 100,
+                                    "type": "integer"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
                               },
                               "internal_link_count": {
                                 "maximum": 9007199254740991,
@@ -91459,7 +91646,7 @@
                                   "maxLength": 1024,
                                   "type": "string"
                                 },
-                                "maxItems": 10,
+                                "maxItems": 100,
                                 "type": "array"
                               },
                               "issues": {
@@ -91485,11 +91672,21 @@
                                   "type": "object",
                                   "x-bisibility-name": "SiteAuditIssue"
                                 },
-                                "maxItems": 20,
+                                "maxItems": 30,
                                 "type": "array"
                               },
                               "missing_alt_count": {
                                 "maximum": 9007199254740991,
+                                "minimum": 0,
+                                "type": "integer"
+                              },
+                              "nofollow_internal_link_count": {
+                                "maximum": 9007199254740991,
+                                "minimum": 0,
+                                "type": "integer"
+                              },
+                              "redirect_hops": {
+                                "maximum": 10,
                                 "minimum": 0,
                                 "type": "integer"
                               },

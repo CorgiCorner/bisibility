@@ -168,3 +168,17 @@ export async function readSiteAuditScheduleMeta(projectId: string) {
     ? { cadence: row.siteAuditCadence, maxPages: row.siteAuditMaxPages }
     : { cadence: "off", maxPages: null };
 }
+
+export async function readSiteAuditHealthTrend(projectId: string) {
+  const rows = await prisma.projectOverviewMetricPoint.findMany({
+    where: { projectId, source: "site_audit", healthScore: { not: null } },
+    orderBy: { capturedAt: "asc" },
+    take: 12,
+    select: { capturedAt: true, healthScore: true },
+  });
+  return rows.flatMap((row) =>
+    row.healthScore === null
+      ? []
+      : [{ capturedAt: row.capturedAt.toISOString(), healthScore: row.healthScore }],
+  );
+}

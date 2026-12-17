@@ -254,7 +254,8 @@
       "jumpBacklinks": "Preveri Backlinks",
       "jumpAiVisibility": "Odpri AI Visibility",
       "jumpSetAlert": "Nastavi opozorilo o prehititvi",
-      "brandNameIdentityConflict": "Oznake blagovne znamke in domene ni mogoče izključiti."
+      "brandNameIdentityConflict": "Oznake blagovne znamke in domene ni mogoče izključiti.",
+      "jumpCompareRankTracker": "Primerjaj v Rank Trackerju"
     },
     "discovery": {
       "title": "Odkrijte organske konkurente",

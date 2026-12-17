@@ -5,6 +5,8 @@ import {
   CHECK_NOTIFICATION_TOP_N,
   notificationPreferencesForMissingRow,
   PROVIDER_INCIDENT_IN_APP_DEFAULT,
+  SITE_AUDIT_EMAIL_MODE_DEFAULT,
+  SITE_AUDIT_EMAIL_MODES,
 } from "@/lib/notifications/preference-defaults";
 import { z } from "zod";
 
@@ -33,6 +35,9 @@ export const notificationPreferenceSchema = z
     invite_in_app: z.boolean().optional(),
     provider_incident_in_app: z.boolean().optional(),
     report_email: z.boolean().optional(),
+    site_audit_email: z.boolean().optional(),
+    site_audit_email_mode: z.enum(SITE_AUDIT_EMAIL_MODES).optional(),
+    site_audit_in_app: z.boolean().optional(),
   })
   .strict()
   .transform((value) => ({
@@ -52,4 +57,7 @@ export const notificationPreferenceSchema = z
     inviteInApp: value.invite_in_app ?? true,
     providerIncidentInApp: value.provider_incident_in_app ?? PROVIDER_INCIDENT_IN_APP_DEFAULT,
     reportEmail: value.report_email ?? true,
+    siteAuditEmail: value.site_audit_email ?? true,
+    siteAuditEmailMode: value.site_audit_email_mode ?? SITE_AUDIT_EMAIL_MODE_DEFAULT,
+    siteAuditInApp: value.site_audit_in_app ?? true,
   }));

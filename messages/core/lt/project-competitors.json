@@ -254,7 +254,8 @@
       "jumpBacklinks": "Peržiūrėti Backlinks",
       "jumpAiVisibility": "Atidaryti AI Visibility",
       "jumpSetAlert": "Nustatyti aplenkimo įspėjimą",
-      "brandNameIdentityConflict": "Prekės ženklo pavadinimo ir domeno negalima išskirti."
+      "brandNameIdentityConflict": "Prekės ženklo pavadinimo ir domeno negalima išskirti.",
+      "jumpCompareRankTracker": "Palyginti Rank Tracker"
     },
     "discovery": {
       "title": "Atraskite organinius konkurentus",

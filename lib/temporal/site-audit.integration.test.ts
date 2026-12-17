@@ -95,6 +95,7 @@ describe.runIf(process.env.SITE_AUDIT_TEMPORAL_TEST === "1")(
       });
       const taskQueue = siteAuditTaskQueue(`fixture-${randomUUID()}`);
       const activities = {
+        notifySiteAuditCompletionActivity: async () => {},
         crawlSiteAuditBatchActivity: async () =>
           crawlSiteAuditBatch(run.id, {
             store: createCrawlStore(fixture.db),

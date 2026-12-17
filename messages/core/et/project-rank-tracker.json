@@ -514,7 +514,29 @@
       "openSaved": "Ava salvestatud tulemus",
       "confirmRepeat": "Käivita uus otsing",
       "savedShown": "Kuvatakse salvestatud tulemust. Värskete andmete saamiseks käivita uus otsing.",
-      "searchedAt": "Otsitud {date}"
+      "searchedAt": "Otsitud {date}",
+      "yourSite": "Sinu sait",
+      "competitor": "Konkurent",
+      "trackCompetitor": "Jälgi",
+      "trackingCompetitor": "Lisamine…"
+    },
+    "competitorCompare": {
+      "barAria": "Konkurentide võrdlus",
+      "compareLabel": "Võrdle",
+      "selectAria": "Vali konkurent",
+      "none": "Väljas",
+      "filterAria": "Võrdlusfiltrid",
+      "filterAll": "Kõik ({count})",
+      "filterOutranks": "Eespool ({count})",
+      "filterRivalOnly": "Ainult konkurent ({count})",
+      "filterYouLead": "Juhite ({count})",
+      "openKeywordGap": "Keyword Gap",
+      "gap": "Vahe",
+      "gapTitle": "Positsioonide vahe konkurendiga",
+      "tied": "Viik",
+      "rivalOnly": "Ainult konkurent",
+      "onlyYou": "Ainult teie",
+      "notInMarket": "Pole turul"
     }
   }
 }

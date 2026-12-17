@@ -15,7 +15,10 @@
       "validTitle": "Leállítod az alapítói érdeklődő üzeneteket?",
       "notificationTitle": "Leállítod ezeket a projekt-e-maileket?",
       "notificationDescription": "Ezután nem kapsz ilyen típusú e-mailt ehhez a projekthez. A többi e-mail-beállítás változatlan marad.",
-      "notificationSuccess": "Nem kapsz többé ilyen típusú e-mailt ehhez a projekthez."
+      "notificationSuccess": "Nem kapsz többé ilyen típusú e-mailt ehhez a projekthez.",
+      "siteAuditAllTitle": "Stop all Site Audit emails?",
+      "siteAuditAllDescription": "You will stop receiving scheduled and manual Site Audit summary emails across all your projects.",
+      "siteAuditAllSuccess": "You are unsubscribed from all Site Audit notification emails."
     },
     "button": {
       "error": "A beállítást nem sikerült frissíteni. Próbáld újra.",

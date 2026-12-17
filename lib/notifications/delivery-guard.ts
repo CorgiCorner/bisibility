@@ -15,6 +15,7 @@ export function guardedNotificationType(type: NotificationType): boolean {
     case "provider_incident":
     case "manual_run_summary":
     case "scheduled_window_summary":
+    case "site_audit_complete":
       return true;
     case "alert_fired":
     case "check_complete":
@@ -42,6 +43,7 @@ export function notificationRequiresProject(type: NotificationType): boolean {
     case "provider_incident":
     case "manual_run_summary":
     case "scheduled_window_summary":
+    case "site_audit_complete":
       return true;
     case "invite":
     case "member_joined":
@@ -90,6 +92,8 @@ export async function notificationDeliveryAllowed(
     case "manual_run_summary":
     case "scheduled_window_summary":
       return preference.checkNotificationSetting !== "none";
+    case "site_audit_complete":
+      return preference.siteAuditInApp;
     default:
       return field ? preference[field] : true;
   }

@@ -4,6 +4,7 @@ import "server-only";
 import {
   parseActionInput,
   requireProjectScope,
+  revalidateAlertViews,
   revalidateCompetitorViews,
 } from "@/lib/actions/_shared";
 import { brandNameIdentityConflict } from "@/lib/ai-tracking/brand-name-schema";
@@ -223,7 +224,7 @@ export async function removeManagedCompetitorFor(
     throw new Error("Competitor not found.");
   }
 
-  await prisma.$transaction(async (tx) => {
+  const disabledAlertCount = await prisma.$transaction(async (tx) => {
     await tx.$queryRaw(
       Prisma.sql`SELECT "id" FROM "competitors" WHERE "projectId" = ${project.id} AND "publicId" = ${data.competitorId} FOR UPDATE`,
     );
@@ -278,9 +279,11 @@ export async function removeManagedCompetitorFor(
       },
       tx,
     );
+    return affectedAlertRules.length;
   });
   onCommitted?.();
   revalidateCompetitorViews();
+  if (disabledAlertCount > 0) revalidateAlertViews();
 
   return { removed: true };
 }

@@ -514,7 +514,29 @@
       "openSaved": "Avaa tallennettu tulos",
       "confirmRepeat": "Aja uusi haku",
       "savedShown": "Näytetään tallennettu tulos. Aja uusi haku, jos haluat ajantasaiset tiedot.",
-      "searchedAt": "Haettu {date}"
+      "searchedAt": "Haettu {date}",
+      "yourSite": "Sivustosi",
+      "competitor": "Kilpailija",
+      "trackCompetitor": "Seuraa",
+      "trackingCompetitor": "Lisätään…"
+    },
+    "competitorCompare": {
+      "barAria": "Kilpailijavertailu",
+      "compareLabel": "Vertaile",
+      "selectAria": "Valitse kilpailija",
+      "none": "Pois",
+      "filterAria": "Vertailusuodattimet",
+      "filterAll": "Kaikki ({count})",
+      "filterOutranks": "Edelläsi ({count})",
+      "filterRivalOnly": "Vain kilpailija ({count})",
+      "filterYouLead": "Johdat ({count})",
+      "openKeywordGap": "Keyword Gap",
+      "gap": "Ero",
+      "gapTitle": "Sijoitusero kilpailijaan",
+      "tied": "Tasapeli",
+      "rivalOnly": "Vain kilpailija",
+      "onlyYou": "Vain sinä",
+      "notInMarket": "Ei markkinalla"
     }
   }
 }

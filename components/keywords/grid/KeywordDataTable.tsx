@@ -56,7 +56,7 @@ function leafRows(rows: KeywordDataTableProps["rows"]): KeywordRow[] {
 }
 
 // biome-ignore format: Compact parameter destructuring keeps this production module within 300 lines.
-export function KeywordDataTable({ bulkClearTargetAction, bulkDeleteAction, bulkSetTargetAction, bulkTagAction, canDeleteKeyword, canUpdateKeyword, filterChips, filterCount, initialDensity, local, aiOverview, marketScope = null, matchedGroupCount, matchedTargetCount, page, pageSize, query, onClearFilters, onOpenExport, onOpenFilters, onQueryNavigation, onRemoveFilter, onRunChecks, onSearchChange, onSearchCommit, pendingCheckIds, personalPreferences, providerConnected, providerRate, projectId, projectMarkets, rankTrackerPath, rows: incomingRows, viewDevices, noRowsState, savedViewControl, searchValue, scopeChip, updateKeywordAction }: KeywordDataTableProps) {
+export function KeywordDataTable({ bulkClearTargetAction, bulkDeleteAction, bulkSetTargetAction, bulkTagAction, canDeleteKeyword, canUpdateKeyword, compareFilter, competitorComparison, filterChips, filterCount, initialDensity, local, aiOverview, marketScope = null, matchedGroupCount, matchedTargetCount, page, pageSize, query, onClearFilters, onOpenExport, onOpenFilters, onQueryNavigation, onRemoveFilter, onRunChecks, onSearchChange, onSearchCommit, pendingCheckIds, personalPreferences, providerConnected, providerRate, projectId, projectMarkets, rankTrackerPath, rows: incomingRows, viewDevices, noRowsState, savedViewControl, searchValue, scopeChip, updateKeywordAction }: KeywordDataTableProps) {
   const t = useTranslations("projectRankTracker.keywordImport.management.grid");
   const columnT = useTranslations("projectRankTracker.keywordImport.management.columns");
   const researchT = useTranslations("projectRankTracker.keywordImport.management.saved");
@@ -65,7 +65,7 @@ export function KeywordDataTable({ bulkClearTargetAction, bulkDeleteAction, bulk
   const router = useRouter();
   const searchParams = useSearchParams();
   const { rankDataVersion = 0 } = useAppRealtime();
-  const held = useHeldRows(incomingRows, JSON.stringify([projectId, query, marketScope, searchValue]), rankDataVersion);
+  const held = useHeldRows(incomingRows, JSON.stringify([projectId, query, marketScope, searchValue, competitorComparison?.competitor.publicId ?? "", compareFilter ?? "all"]), rankDataVersion);
   const rows = held.rows;
   const listFocus = useRef<HTMLDivElement>(null);
   const layout = useDataTableLayout(KEYWORD_DATA_TABLE_ID);
@@ -138,7 +138,7 @@ export function KeywordDataTable({ bulkClearTargetAction, bulkDeleteAction, bulk
       ),
     [aiOverview, canDeleteKeyword, canUpdateKeyword, columnLabels, deletion.open, onRunChecks, pendingCheckIds, projectId, query, showDevices],
   );
-  const viewColumns = useRankTrackerViewColumns(columns, local, aiOverview);
+  const viewColumns = useRankTrackerViewColumns(columns, local, aiOverview, competitorComparison);
   const personalLayout = usePersonalKeywordLayout(personalPreferences, viewColumns);
   const presentationScope = keywordViewScopeLabels(query.lens, marketScope, projectMarkets?.markets, {
     allLocations: t("allLocations"), selectedLocation: t("selectedLocation"), allDevices: t("allDevices"),

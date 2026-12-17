@@ -512,7 +512,9 @@
           "refetch": "새 AI Overview 가져오기",
           "load": "AI Overview 불러오기",
           "notLoaded": "감지됨, 내용 불러오지 않음"
-        }
+        },
+        "trackCompetitor": "추적",
+        "trackingCompetitor": "추가 중…"
       },
       "comparison": {
         "entered": "신규 진입",

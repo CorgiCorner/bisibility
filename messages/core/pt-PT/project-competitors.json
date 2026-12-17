@@ -254,7 +254,8 @@
       "jumpBacklinks": "Inspecionar Backlinks",
       "jumpAiVisibility": "Abrir AI Visibility",
       "jumpSetAlert": "Definir alerta de ultrapassagem",
-      "brandNameIdentityConflict": "O nome da marca e o domínio não podem ser excluídos."
+      "brandNameIdentityConflict": "O nome da marca e o domínio não podem ser excluídos.",
+      "jumpCompareRankTracker": "Comparar no Rank Tracker"
     },
     "discovery": {
       "title": "Descobrir concorrentes orgânicos",

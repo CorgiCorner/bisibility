@@ -512,7 +512,9 @@
           "refetch": "Récupérer un nouvel aperçu",
           "load": "Charger l’aperçu",
           "notLoaded": "Détecté, contenu non chargé"
-        }
+        },
+        "trackCompetitor": "Suivre",
+        "trackingCompetitor": "Ajout…"
       },
       "comparison": {
         "entered": "Entré",

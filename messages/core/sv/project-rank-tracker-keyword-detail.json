@@ -512,7 +512,9 @@
           "refetch": "Hämta en ny översikt",
           "load": "Läs in översikt",
           "notLoaded": "Upptäckt, innehållet inte inläst"
-        }
+        },
+        "trackCompetitor": "Följ",
+        "trackingCompetitor": "Lägger till…"
       },
       "comparison": {
         "entered": "Kom in",

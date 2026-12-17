@@ -15,7 +15,8 @@
       "unavailable": "{label} pole saadaval",
       "unavailableHelp": "Kriips tähendab, et selle sündmuse jaoks kanalit pole – nädalaaruanne on e-kiri ja see saadetakse ainult kord nädalas. Kutsekirjad on automaatsed süsteemikirjad ja saadetakse kutsutule; need eelistused neid ei mõjuta.",
       "saveError": "Salvestamise olekut ei õnnestunud kinnitada. Kuvatakse salvestatud eelistused.",
-      "providerIncident": "Teenusepakkujate intsidendid"
+      "providerIncident": "Teenusepakkujate intsidendid",
+      "siteAudit": "Site audit"
     },
     "delivery": {
       "title": "Saaja aadress",
@@ -44,6 +45,19 @@
         "all": "Kõik kontrollide kokkuvõtted",
         "important": "Olulised muutused ja tõrked",
         "none": "Kontrollide kokkuvõtted väljas"
+      }
+    },
+    "siteAudit": {
+      "mode": "Site audit emails",
+      "modes": {
+        "every_crawl": "Every crawl",
+        "changes_or_errors": "Errors & changes",
+        "off": "Off"
+      },
+      "optionDescriptions": {
+        "every_crawl": "Send after every completed audit",
+        "changes_or_errors": "Only when errors or changes appear",
+        "off": "Site audit emails off"
       }
     }
   }

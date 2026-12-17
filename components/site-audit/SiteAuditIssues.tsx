@@ -42,20 +42,24 @@ export type SiteAuditIssueActions = {
 export function SiteAuditIssues({
   actions,
   domain,
+  initialIssue,
+  initialSeverity,
   projectId,
   report,
   active,
 }: Readonly<{
   actions?: SiteAuditIssueActions;
   domain?: string;
+  initialIssue?: SiteAuditRule;
+  initialSeverity?: "all" | SiteAuditSeverity;
   projectId: string;
   report: SavedSiteAudit;
   active: boolean;
 }>) {
   const t = useTranslations("projectSiteAudit");
-  const [rule, setRule] = useState<SiteAuditRule | null>(null);
-  const [issueOpen, setIssueOpen] = useState(false);
-  const [severity, setSeverity] = useState<"all" | SiteAuditSeverity>("all");
+  const [rule, setRule] = useState<SiteAuditRule | null>(initialIssue ?? null);
+  const [issueOpen, setIssueOpen] = useState(Boolean(initialIssue));
+  const [severity, setSeverity] = useState<"all" | SiteAuditSeverity>(initialSeverity ?? "all");
   const [query, setQuery] = useState("");
   const revision = report.result.completedAt;
   const scope = { projectId, reportId: report.id, expectedAt: revision };
@@ -178,36 +182,89 @@ export function SiteAuditIssues({
             </div>
             {filteredGroups.length ? (
               <ul className="m-0 grid list-none divide-y divide-border p-0">
-                {filteredGroups.map(({ rule: itemRule, count }) => (
-                  <li
-                    className="grid justify-items-start gap-2 py-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center"
-                    key={itemRule}
-                  >
-                    <span className="min-w-0 break-words text-ui-body font-medium">
-                      {t(`findings.rules.${itemRule}`)}
-                    </span>
-                    {report.result.detailsExpiredAt ? (
-                      <span className="text-ui-caption text-fg-muted">
-                        {t("findings.affected", { count })}
-                      </span>
-                    ) : (
-                      <Button
-                        size="xs"
-                        variant="outline"
-                        onClick={() => {
-                          setRule(itemRule);
-                          setIssueOpen(true);
-                        }}
-                      >
-                        {t("findings.affected", { count })}
-                      </Button>
-                    )}
-                  </li>
-                ))}
+                {filteredGroups.map((group) => {
+                  const itemRule = group.rule;
+                  const count = group.count;
+                  return (
+                    <li
+                      className="grid justify-items-start gap-2 py-2.5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center"
+                      key={itemRule}
+                    >
+                      <div className="min-w-0 space-y-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="min-w-0 break-words text-ui-body font-medium">
+                            {t(`findings.rules.${itemRule}`)}
+                          </span>
+                          {group.changeStatus === "new" ? (
+                            <span className="rounded-full bg-bg-subtle px-2 py-0.5 text-[11px] font-medium text-red-text">
+                              {t("findings.diff.new")}
+                            </span>
+                          ) : group.delta ? (
+                            <span
+                              className={`font-sans text-[11px] font-medium tabular-nums ${
+                                group.delta > 0 ? "text-red-text" : "text-green-text"
+                              }`}
+                            >
+                              {group.delta > 0 ? `+${group.delta}` : group.delta}
+                            </span>
+                          ) : null}
+                        </div>
+                        {group.impact ? (
+                          <div className="flex flex-wrap gap-2 text-[11px] text-fg-muted">
+                            {group.impact.clicks > 0 ? (
+                              <span>
+                                {t("findings.impact.clicks", { count: group.impact.clicks })}
+                              </span>
+                            ) : null}
+                            {group.impact.top10Keywords > 0 ? (
+                              <span>
+                                {t("findings.impact.top10", { count: group.impact.top10Keywords })}
+                              </span>
+                            ) : null}
+                            {group.impact.aiCitations > 0 ? (
+                              <span>
+                                {t("findings.impact.aiCitations", {
+                                  count: group.impact.aiCitations,
+                                })}
+                              </span>
+                            ) : null}
+                          </div>
+                        ) : null}
+                      </div>
+                      {report.result.detailsExpiredAt ? (
+                        <span className="text-ui-caption text-fg-muted">
+                          {t("findings.affected", { count })}
+                        </span>
+                      ) : (
+                        <Button
+                          size="xs"
+                          variant="outline"
+                          onClick={() => {
+                            setRule(itemRule);
+                            setIssueOpen(true);
+                          }}
+                        >
+                          {t("findings.affected", { count })}
+                        </Button>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             ) : (
               <p className="m-0 text-ui-body text-fg-muted">{t("findings.noMatchingIssues")}</p>
             )}
+            {result.diff?.resolvedRules.length ? (
+              <div className="border-t border-border pt-2.5 text-ui-caption text-fg-muted">
+                <span className="font-medium text-green-text">
+                  {t("findings.diff.resolvedTitle")}:
+                </span>{" "}
+                {result.diff.resolvedRules
+                  .slice(0, 5)
+                  .map((r) => `${t(`findings.rules.${r.rule}`)} (${r.previousCount})`)
+                  .join(" · ")}
+              </div>
+            ) : null}
           </>
         ) : (
           <p className="m-0 text-ui-body">

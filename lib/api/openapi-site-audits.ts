@@ -9,6 +9,7 @@ const typeNames: Record<string, string> = {
   limits: "SiteAuditLimits",
   pages: "SiteAuditPage",
   "pages.headings": "SiteAuditHeading",
+  "pages.hreflangs": "SiteAuditHreflang",
   "pages.issues": "SiteAuditIssue",
   "pages.issues.severity": "SiteAuditSeverity",
   state: "SiteAuditState",

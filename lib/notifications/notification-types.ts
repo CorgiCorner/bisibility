@@ -25,6 +25,8 @@ export function notificationTypePresentation(type: NotificationType): {
       return { href: "rank-tracker", label: "Provider incident" };
     case "scheduled_window_summary":
       return { href: "rank-tracker", label: "Scheduled checks" };
+    case "site_audit_complete":
+      return { href: "site-audit", label: "Site Audit" };
     case "system":
       return { href: "overview", label: "System" };
     default: {

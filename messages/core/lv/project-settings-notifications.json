@@ -15,7 +15,8 @@
       "unavailable": "{label} nav pieejams",
       "unavailableHelp": "Domuzīme nozīmē, ka šim notikumam kanāls nepastāv; nedēļas atskaite ir e-pasts, un to sūta tikai vienu reizi nedēļā. Uzaicinājuma e-pasti ir transakciju e-pasti un tiek nosūtīti uzaicinātajam; šie iestatījumi tos neietekmē.",
       "saveError": "Saglabāšanas statusu neizdevās apstiprināt. Tiek rādīti saglabātie iestatījumi.",
-      "providerIncident": "Pakalpojumu sniedzēja incidenti"
+      "providerIncident": "Pakalpojumu sniedzēja incidenti",
+      "siteAudit": "Site audit"
     },
     "delivery": {
       "title": "Saņemšanas adrese",
@@ -44,6 +45,19 @@
         "all": "Katrs pārbaudes kopsavilkums",
         "important": "Būtiskās izmaiņas un kļūmes",
         "none": "Pārbaudes kopsavilkumi izslēgti"
+      }
+    },
+    "siteAudit": {
+      "mode": "Site audit emails",
+      "modes": {
+        "every_crawl": "Every crawl",
+        "changes_or_errors": "Errors & changes",
+        "off": "Off"
+      },
+      "optionDescriptions": {
+        "every_crawl": "Send after every completed audit",
+        "changes_or_errors": "Only when errors or changes appear",
+        "off": "Site audit emails off"
       }
     }
   }

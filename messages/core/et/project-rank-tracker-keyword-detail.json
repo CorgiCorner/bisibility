@@ -512,7 +512,9 @@
           "refetch": "Laadi värske ülevaade",
           "load": "Laadi ülevaade",
           "notLoaded": "Tuvastatud, sisu pole laaditud"
-        }
+        },
+        "trackCompetitor": "Jälgi",
+        "trackingCompetitor": "Lisamine…"
       },
       "comparison": {
         "entered": "Sisenes",

@@ -514,7 +514,29 @@
       "openSaved": "Otevřít uložený výsledek",
       "confirmRepeat": "Spustit nové hledání",
       "savedShown": "Zobrazuje se uložený výsledek. Pro aktuální data spusťte nové hledání.",
-      "searchedAt": "Hledáno {date}"
+      "searchedAt": "Hledáno {date}",
+      "yourSite": "Váš web",
+      "competitor": "Konkurent",
+      "trackCompetitor": "Sledovat",
+      "trackingCompetitor": "Přidávání…"
+    },
+    "competitorCompare": {
+      "barAria": "Porovnání konkurentů",
+      "compareLabel": "Porovnat",
+      "selectAria": "Vyberte konkurenta",
+      "none": "Vypnuto",
+      "filterAria": "Filtry porovnání",
+      "filterAll": "Vše ({count})",
+      "filterOutranks": "Předbíhá vás ({count})",
+      "filterRivalOnly": "Pouze konkurent ({count})",
+      "filterYouLead": "Vedete ({count})",
+      "openKeywordGap": "Keyword Gap",
+      "gap": "Rozdíl",
+      "gapTitle": "Rozdíl pozic vůči konkurentovi",
+      "tied": "Shoda",
+      "rivalOnly": "Pouze konkurent",
+      "onlyYou": "Pouze vy",
+      "notInMarket": "Mimo trh"
     }
   }
 }

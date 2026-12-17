@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Tabs } from "@/components/ui/Tabs";
+import type { SiteAuditRule, SiteAuditSeverity } from "@/lib/site-audit/issue-overview";
 import type { SavedSiteAudit } from "@/lib/site-audit/schema";
 import { useFormatter, useTranslations } from "next-intl";
 import { type ReactNode, useId, useState } from "react";
@@ -15,6 +16,9 @@ export function SiteAuditReportPanel({
   busy,
   domain,
   history,
+  initialIssue,
+  initialSeverity,
+  initialTab,
   issueActions,
   onOpen,
   pages,
@@ -25,6 +29,9 @@ export function SiteAuditReportPanel({
   busy: boolean;
   domain?: string;
   history: SiteAuditHistoryItem[];
+  initialIssue?: SiteAuditRule;
+  initialSeverity?: "all" | SiteAuditSeverity;
+  initialTab?: "issues" | "pages" | "history";
   issueActions?: SiteAuditIssueActions;
   onOpen: (id: string) => void;
   pages: ReactNode;
@@ -33,7 +40,7 @@ export function SiteAuditReportPanel({
 }>) {
   const t = useTranslations("projectSiteAudit");
   const format = useFormatter();
-  const [tab, setTab] = useState<"issues" | "pages" | "history">("issues");
+  const [tab, setTab] = useState<"issues" | "pages" | "history">(initialTab ?? "issues");
   const panelId = useId();
   return (
     <div className="grid min-w-0 gap-3">
@@ -71,6 +78,8 @@ export function SiteAuditReportPanel({
             key={report.id}
             actions={issueActions}
             domain={domain}
+            initialIssue={initialIssue}
+            initialSeverity={initialSeverity}
             projectId={projectId}
             report={report}
             active={active}

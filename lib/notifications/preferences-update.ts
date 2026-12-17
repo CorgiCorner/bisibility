@@ -46,9 +46,18 @@ const preferenceSelect = {
   inviteEmail: true,
   inviteInApp: true,
   reportEmail: true,
+  siteAuditEmail: true,
+  siteAuditEmailMode: true,
+  siteAuditInApp: true,
 };
 
 function preferenceData(data: NotificationPreferencesForm) {
+  const derivedSiteAuditEmail =
+    data.siteAuditEmailMode !== undefined ? data.siteAuditEmailMode !== "off" : data.siteAuditEmail;
+  const derivedSiteAuditMode =
+    data.siteAuditEmail === false && data.siteAuditEmailMode === undefined
+      ? ("off" as const)
+      : data.siteAuditEmailMode;
   return {
     alertEmail: data.alertEmail,
     alertInApp: data.alertInApp,
@@ -71,6 +80,9 @@ function preferenceData(data: NotificationPreferencesForm) {
     inviteEmail: data.inviteEmail,
     inviteInApp: data.inviteInApp,
     reportEmail: data.reportEmail,
+    ...(derivedSiteAuditEmail === undefined ? {} : { siteAuditEmail: derivedSiteAuditEmail }),
+    ...(derivedSiteAuditMode === undefined ? {} : { siteAuditEmailMode: derivedSiteAuditMode }),
+    ...(data.siteAuditInApp === undefined ? {} : { siteAuditInApp: data.siteAuditInApp }),
   };
 }
 

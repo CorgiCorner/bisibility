@@ -514,7 +514,29 @@
       "openSaved": "เปิดผลลัพธ์ที่บันทึกไว้",
       "confirmRepeat": "รันการค้นหาใหม่",
       "savedShown": "แสดงผลลัพธ์ที่บันทึกไว้ รันการค้นหาใหม่เพื่อดูข้อมูลปัจจุบัน",
-      "searchedAt": "ค้นหาเมื่อ {date}"
+      "searchedAt": "ค้นหาเมื่อ {date}",
+      "yourSite": "เว็บไซต์ของคุณ",
+      "competitor": "คู่แข่ง",
+      "trackCompetitor": "ติดตาม",
+      "trackingCompetitor": "กำลังเพิ่ม…"
+    },
+    "competitorCompare": {
+      "barAria": "เปรียบเทียบคู่แข่ง",
+      "compareLabel": "เปรียบเทียบ",
+      "selectAria": "เลือกคู่แข่ง",
+      "none": "ปิด",
+      "filterAria": "ตัวกรองการเปรียบเทียบ",
+      "filterAll": "ทั้งหมด ({count})",
+      "filterOutranks": "คู่แข่งนำอยู่ ({count})",
+      "filterRivalOnly": "เฉพาะคู่แข่ง ({count})",
+      "filterYouLead": "คุณนำอยู่ ({count})",
+      "openKeywordGap": "Keyword Gap",
+      "gap": "ส่วนต่าง",
+      "gapTitle": "ส่วนต่างอันดับเทียบคู่แข่ง",
+      "tied": "เท่ากัน",
+      "rivalOnly": "เฉพาะคู่แข่ง",
+      "onlyYou": "เฉพาะคุณ",
+      "notInMarket": "ไม่อยู่ในตลาด"
     }
   }
 }

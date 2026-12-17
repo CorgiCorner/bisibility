@@ -15,7 +15,8 @@
       "unavailable": "{label} tidak tersedia",
       "unavailableHelp": "Tanda strip berarti saluran tidak tersedia untuk event tersebut - laporan mingguan dikirim sebagai email dan hanya sekali sepekan. Email undangan bersifat transaksional dan dikirim ke penerima undangan; preferensi ini tidak mengaturnya.",
       "saveError": "Status penyimpanan tidak bisa dikonfirmasi. Menampilkan preferensi yang tersimpan.",
-      "providerIncident": "Insiden provider"
+      "providerIncident": "Insiden provider",
+      "siteAudit": "Site audit"
     },
     "delivery": {
       "title": "Alamat pengiriman",
@@ -44,6 +45,19 @@
         "all": "Semua ringkasan pengecekan",
         "important": "Perubahan signifikan dan kegagalan",
         "none": "Ringkasan pengecekan nonaktif"
+      }
+    },
+    "siteAudit": {
+      "mode": "Site audit emails",
+      "modes": {
+        "every_crawl": "Every crawl",
+        "changes_or_errors": "Errors & changes",
+        "off": "Off"
+      },
+      "optionDescriptions": {
+        "every_crawl": "Send after every completed audit",
+        "changes_or_errors": "Only when errors or changes appear",
+        "off": "Site audit emails off"
       }
     }
   }

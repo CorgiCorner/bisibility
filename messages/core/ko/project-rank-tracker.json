@@ -514,7 +514,29 @@
       "openSaved": "저장된 결과 열기",
       "confirmRepeat": "새 검색 실행",
       "savedShown": "저장된 결과를 표시하고 있어요. 최신 데이터를 보려면 새 검색을 실행하세요.",
-      "searchedAt": "검색일 {date}"
+      "searchedAt": "검색일 {date}",
+      "yourSite": "내 사이트",
+      "competitor": "경쟁사",
+      "trackCompetitor": "추적",
+      "trackingCompetitor": "추가 중…"
+    },
+    "competitorCompare": {
+      "barAria": "경쟁사 비교",
+      "compareLabel": "비교",
+      "selectAria": "경쟁사 선택",
+      "none": "끄기",
+      "filterAria": "비교 필터",
+      "filterAll": "전체 ({count})",
+      "filterOutranks": "경쟁사 우위 ({count})",
+      "filterRivalOnly": "경쟁사만 ({count})",
+      "filterYouLead": "내 사이트 우위 ({count})",
+      "openKeywordGap": "Keyword Gap",
+      "gap": "격차",
+      "gapTitle": "경쟁사 대비 순위 격차",
+      "tied": "동순위",
+      "rivalOnly": "경쟁사만",
+      "onlyYou": "내 사이트만",
+      "notInMarket": "시장 제외"
     }
   }
 }

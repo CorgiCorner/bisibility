@@ -6,6 +6,14 @@ import { matchesAuditTarget } from "@/lib/site-audit/target";
 
 export { assertOperationAccess as assertSiteAuditOperationAccess } from "@/lib/operations/access-extension";
 
+export function readSelfHostSiteAuditMaxPages() {
+  const raw = process.env.SELF_HOST_SITE_AUDIT_MAX_PAGES?.trim();
+  if (!raw) return 500;
+  const parsed = Number(raw);
+  if (!Number.isSafeInteger(parsed)) return 500;
+  return Math.max(15, Math.min(20_000, parsed));
+}
+
 export async function resolveSiteAuditBudget(
   input: {
     projectId: string;
@@ -16,11 +24,15 @@ export async function resolveSiteAuditBudget(
   },
   _tx?: Prisma.TransactionClient,
 ): Promise<CrawlBudgetResolution> {
-  return { maxPages: Math.min(input.requestedPages, 15), stopReason: "page_budget", priority: 0 };
+  return {
+    maxPages: Math.min(input.requestedPages, readSelfHostSiteAuditMaxPages()),
+    stopReason: "page_budget",
+    priority: 0,
+  };
 }
 
 export async function readSiteAuditPageLimit(_projectId: string) {
-  return 15;
+  return readSelfHostSiteAuditMaxPages();
 }
 
 export async function readSiteAuditAllowance(

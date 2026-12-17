@@ -567,4 +567,53 @@ describe("site audit workspace", () => {
       expect(screen.getByRole("button", { name: "Only with issues (0)" })).toBeInTheDocument();
     });
   });
+
+  it("auto-opens linked issue drawer and renders diff/impact badges and health trend", async () => {
+    const overview = vi.fn(async () => ({
+      groups: [
+        {
+          rule: "canonical_orphan" as const,
+          count: 3,
+          previousCount: 1,
+          delta: 2,
+          changeStatus: "worsened" as const,
+          impact: { clicks: 84, impressions: 900, top10Keywords: 2, aiCitations: 1 },
+        },
+      ],
+      fetched: 25,
+      blocked: 0,
+      unavailable: 0,
+      diff: {
+        previousReportId: "agr_prev",
+        previousCompletedAt: "2026-12-09T10:00:00Z",
+        previousHealthScore: 92,
+        healthScore: 88,
+        healthScoreDelta: -4,
+        newErrors: 2,
+        resolvedErrors: 1,
+        resolvedRules: [
+          { rule: "http_5xx" as const, severity: "error" as const, previousCount: 1 },
+        ],
+      },
+    }));
+    const pages = vi.fn(async () => ({ pages: [], next: null }));
+    wrap("en", {
+      initial: auditFixture,
+      issueActions: { overview, pages },
+      initialIssue: "canonical_orphan",
+      initialSeverity: "error",
+      healthTrend: [
+        { capturedAt: "2026-12-09T10:00:00Z", healthScore: 92 },
+        { capturedAt: "2026-12-16T10:00:00Z", healthScore: 88 },
+      ],
+    });
+    expect(screen.getByRole("img", { name: "Health Score history" })).toBeInTheDocument();
+    expect(screen.getByText("-4")).toBeInTheDocument();
+    expect(
+      await screen.findByRole("dialog", { name: "Canonical URL has no incoming internal links" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("84 GSC clicks")).toBeInTheDocument();
+    expect(screen.getByText("2 Top-10")).toBeInTheDocument();
+    expect(screen.getByText("1 AI cites")).toBeInTheDocument();
+  });
 });

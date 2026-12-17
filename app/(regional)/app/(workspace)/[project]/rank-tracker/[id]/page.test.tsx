@@ -39,6 +39,7 @@ vi.mock("@/lib/queries/keyword-detail-history", () => ({
 
 vi.mock("@/lib/queries/competitor-policies", () => ({
   getKeywordCompetitors: mocks.getKeywordCompetitors,
+  getProjectTrackedCompetitorDomains: async () => [],
 }));
 vi.mock("@/i18n/document-locale.server", () => ({
   resolveRegionalDocumentLocale: mocks.resolveRegionalDocumentLocale,

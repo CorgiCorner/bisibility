@@ -1,41 +1,19 @@
 import "server-only";
 import type { Prisma, SiteAuditRun } from "@/lib/generated/prisma/client";
+import { attachAuditDiff, computeSiteAuditHealthScore } from "./audit-diff";
+import { runSiteAuditGraphPostPass } from "./graph-postpass";
 import { collectSiteAuditIssueOverview } from "./issue-evidence";
+import { enrichIssueGroupsWithImpact } from "./issue-impact";
+import { siteAuditIssueOverview } from "./issue-overview";
 import { auditPageEvidence } from "./page-evidence";
 import type { CrawlStopReason } from "./run-contract";
+import { siteAuditResultSchema } from "./schema";
 import { auditRunSummary } from "./summary";
 
 export async function saveSiteAuditSummary(tx: Prisma.TransactionClient, run: SiteAuditRun) {
-  // Resolve sampled broken links against every persisted page, including later batches.
-  await tx.$executeRaw`
-    WITH latest AS MATERIALIZED (
-      SELECT DISTINCT ON (observed.url) observed.url, (facts->>'status')::integer AS status
-      FROM site_audit_pages
-      CROSS JOIN LATERAL (VALUES (facts->>'url'), (facts->>'finalUrl')) AS observed(url)
-      WHERE "runId" = ${run.id} AND facts->>'status' IS NOT NULL
-      ORDER BY observed.url, ordinal DESC
-    ), broken AS (
-      SELECT p.id, COUNT(DISTINCT link.url)::integer AS count
-      FROM site_audit_pages p
-      CROSS JOIN LATERAL jsonb_array_elements_text(p.facts->'internalLinks') AS link(url)
-      JOIN latest f ON f.url = link.url AND f.status >= 400 AND f.status <> 429
-      WHERE p."runId" = ${run.id} GROUP BY p.id
-    ), revised AS (
-      SELECT p.id, COALESCE(broken.count, 0) AS count
-      FROM site_audit_pages p LEFT JOIN broken ON p.id = broken.id
-      WHERE p."runId" = ${run.id}
-        AND (broken.id IS NOT NULL OR p.facts->'issues' @> '[{"code":"broken_internal_link"}]')
-    )
-    UPDATE site_audit_pages p SET facts = jsonb_set(p.facts, '{issues}',
-      (SELECT COALESCE(jsonb_agg(issue), '[]'::jsonb) FROM (
-        SELECT issue FROM jsonb_array_elements(p.facts->'issues') AS issue
-        WHERE issue->>'code' <> 'broken_internal_link' LIMIT 19
-      ) existing) || CASE WHEN revised.count = 0 THEN '[]'::jsonb ELSE jsonb_build_array(jsonb_build_object(
-        'code', 'broken_internal_link', 'severity', 'warning',
-        'message', revised.count || ' sampled internal links returned HTTP errors.')) END)
-    FROM revised WHERE p.id = revised.id`;
+  await runSiteAuditGraphPostPass(tx, run);
   const evidence = await auditPageEvidence(tx, run.id);
-  const issueOverview = await collectSiteAuditIssueOverview(tx, run.id);
+  let issueOverview = await collectSiteAuditIssueOverview(tx, run.id);
   const now = run.completedAt ?? new Date();
   const body = auditRunSummary({
     target: run.target,
@@ -47,6 +25,65 @@ export async function saveSiteAuditSummary(tx: Prisma.TransactionClient, run: Si
     discoveryLimited: run.discoveryLimited,
     ...evidence,
   });
+
+  const healthScore =
+    body.summary.healthScore ??
+    computeSiteAuditHealthScore(body.summary.pages, body.summary.errors);
+
+  const enrichedGroups = await enrichIssueGroupsWithImpact(tx, {
+    projectId: run.projectId,
+    runId: run.id,
+    groups: issueOverview.groups,
+    now,
+  });
+  issueOverview = { ...issueOverview, groups: enrichedGroups };
+
+  const currentReport = await tx.agentReport.findUnique({
+    where: { id: run.reportId },
+    select: { kind: true, createdAt: true },
+  });
+
+  if (currentReport?.kind === "site_audit") {
+    const previousReport = await tx.agentReport.findFirst({
+      where: {
+        projectId: run.projectId,
+        kind: "site_audit",
+        id: { not: run.reportId },
+        createdAt: { lt: currentReport.createdAt },
+        siteAuditRun: { is: { state: { in: ["complete", "stopped"] }, pagesCrawled: { gt: 0 } } },
+      },
+      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+      select: { publicId: true, body: true },
+    });
+    if (previousReport?.body) {
+      const prevBody = siteAuditResultSchema.safeParse(previousReport.body);
+      const prevOverview = siteAuditIssueOverview.safeParse(
+        (previousReport.body as { issueOverview?: unknown })?.issueOverview,
+      );
+      if (prevBody.success && prevOverview.success) {
+        issueOverview = attachAuditDiff(issueOverview, healthScore, {
+          reportId: previousReport.publicId,
+          completedAt: prevBody.data.completedAt,
+          pages: prevBody.data.summary.pages,
+          errors: prevBody.data.summary.errors,
+          healthScore: prevBody.data.summary.healthScore,
+          groups: prevOverview.data.groups,
+        });
+      }
+    }
+
+    if (evidence.totals.pages > 0) {
+      await tx.projectOverviewMetricPoint.create({
+        data: {
+          projectId: run.projectId,
+          source: "site_audit",
+          capturedAt: now,
+          healthScore,
+        },
+      });
+    }
+  }
+
   await tx.agentReport.update({
     where: { id: run.reportId },
     data: {

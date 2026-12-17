@@ -2,6 +2,7 @@ import {
   CHECK_NOTIFICATION_POSITION_MOVE,
   CHECK_NOTIFICATION_SETTINGS,
   CHECK_NOTIFICATION_TOP_N,
+  SITE_AUDIT_EMAIL_MODES,
 } from "@/lib/notifications/preference-defaults";
 import { alertRuleSchema, triggeredAlertSchema } from "./openapi-alert-response-components";
 import { competitorSchemas } from "./openapi-competitor-components";
@@ -55,6 +56,13 @@ const notificationPreferenceProperties = {
   import_in_app: { type: "boolean" },
   invite_email: { type: "boolean" },
   invite_in_app: { type: "boolean" },
+  site_audit_email: { type: "boolean", default: true },
+  site_audit_email_mode: {
+    enum: SITE_AUDIT_EMAIL_MODES,
+    type: "string",
+    ...openEnum("SiteAuditEmailMode"),
+  },
+  site_audit_in_app: { type: "boolean", default: true },
 };
 
 function ignoredProjectChannelField(channel: string, commands: string) {

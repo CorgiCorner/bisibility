@@ -512,7 +512,9 @@
           "refetch": "Fetch a fresh overview",
           "load": "Load overview",
           "notLoaded": "Detected, content not loaded"
-        }
+        },
+        "trackCompetitor": "Track",
+        "trackingCompetitor": "Adding…"
       },
       "comparison": {
         "entered": "Entered",

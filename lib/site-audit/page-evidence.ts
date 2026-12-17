@@ -19,6 +19,7 @@ export async function auditPageEvidence(
         pages: number;
         errors: number;
         warnings: number;
+        notices: number;
         indexable: number;
         unavailable: number;
       }>
@@ -28,7 +29,8 @@ export async function auditPageEvidence(
         COUNT(*) FILTER (WHERE (facts->>'status' IS NULL OR facts->>'status' = '429')
           AND NOT jsonb_path_exists(facts, '$.issues[*] ? (@.code == "robots_disallowed")'))::integer AS unavailable,
         COALESCE(SUM(jsonb_array_length(jsonb_path_query_array(facts, '$.issues[*] ? (@.severity == "error")'))), 0)::integer AS errors,
-        COALESCE(SUM(jsonb_array_length(jsonb_path_query_array(facts, '$.issues[*] ? (@.severity == "warning")'))), 0)::integer AS warnings
+        COALESCE(SUM(jsonb_array_length(jsonb_path_query_array(facts, '$.issues[*] ? (@.severity == "warning")'))), 0)::integer AS warnings,
+        COALESCE(SUM(jsonb_array_length(jsonb_path_query_array(facts, '$.issues[*] ? (@.severity == "info")'))), 0)::integer AS notices
       FROM site_audit_pages WHERE "runId" = ${runId}`,
   ]);
   return { pages: rows.map((row) => row.facts as unknown as SiteAuditPage), totals: totals[0] };

@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.56.0] - 2026-12-17
+
+### Added
+
+- Added free verified scheduled Site Audits with parity checks, health trend, and cross-client HTML email reports (including dark mode and all-clear state).
+- Added Rank Tracker competitor comparison mode with rival filters and 1-click Track competitor actions on Keyword Detail and SERP Playground results.
+
+### Fixed
+
+- Updated Vite to 8.1.7 to address GHSA-p4f5-76q4-ffq7.
+
 ## [0.55.0] - 2026-12-16
 
 ### Added

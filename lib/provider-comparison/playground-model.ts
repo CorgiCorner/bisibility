@@ -27,7 +27,10 @@ export type PlaygroundSource = {
 };
 
 export type PlaygroundPageData = {
+  canCreateCompetitor?: boolean;
   canRun: boolean;
+  competitors?: readonly import("@/lib/competitors/serp-comparison").TrackedCompetitor[];
+  ownDomain?: string | null;
   providers: {
     provider: (typeof comparisonProviders)[number];
     ready: boolean;

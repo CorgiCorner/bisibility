@@ -12,7 +12,7 @@ import type {
 import { RANK_TRACKER_SORT_FIELDS } from "./rank-tracker-query-types";
 import { rankTrackerScope } from "./rank-tracker-report-scope";
 
-const ORTHOGONAL_PARAMS = ["tab", "add", "action"] as const;
+const ORTHOGONAL_PARAMS = ["tab", "add", "action", "compare"] as const;
 export const RANK_TRACKER_FILTER_FIELDS = Object.keys(emptyKeywordFilters) as Array<
   keyof KeywordFilters
 >;

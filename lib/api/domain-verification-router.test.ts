@@ -10,7 +10,8 @@ const mocks = vi.hoisted(() => ({
   prisma: {
     $transaction: vi.fn(),
     instanceSetting: { findUnique: vi.fn() },
-    project: { findUniqueOrThrow: vi.fn() },
+    project: { findUniqueOrThrow: vi.fn(), update: vi.fn() },
+    projectOverviewSchedule: { findUnique: vi.fn(), create: vi.fn(), update: vi.fn() },
     projectDomainVerification: {
       findUnique: vi.fn(),
       findUniqueOrThrow: vi.fn(),
@@ -77,6 +78,18 @@ beforeEach(() => {
   });
   mocks.prisma.instanceSetting.findUnique.mockResolvedValue({ value: "1" });
   mocks.prisma.project.findUniqueOrThrow.mockResolvedValue(project);
+  mocks.prisma.project.update.mockResolvedValue(project);
+  mocks.prisma.projectOverviewSchedule.findUnique.mockResolvedValue(null);
+  mocks.prisma.projectOverviewSchedule.create.mockResolvedValue({
+    id: "sched_1",
+    projectId: project.id,
+    siteAuditCadence: "weekly",
+  });
+  mocks.prisma.projectOverviewSchedule.update.mockResolvedValue({
+    id: "sched_1",
+    projectId: project.id,
+    siteAuditCadence: "weekly",
+  });
   mocks.prisma.$transaction.mockImplementation(async (callback) => callback(mocks.prisma));
   mocks.prisma.projectDomainVerification.findUnique.mockImplementation(async () => mocks.row);
   mocks.prisma.projectDomainVerification.findUniqueOrThrow.mockImplementation(

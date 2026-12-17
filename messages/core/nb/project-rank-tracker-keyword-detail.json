@@ -512,7 +512,9 @@
           "refetch": "Hent en fersk oversikt",
           "load": "Last inn oversikt",
           "notLoaded": "Oppdaget, innhold ikke lastet inn"
-        }
+        },
+        "trackCompetitor": "Spor",
+        "trackingCompetitor": "Legger til…"
       },
       "comparison": {
         "entered": "Kom inn",

@@ -15,7 +15,10 @@
       "validTitle": "Вимкнути листи від засновника?",
       "notificationTitle": "Вимкнути ці листи проєкту?",
       "notificationDescription": "Ви більше не отримуватимете цей тип листів для цього проєкту. Інші параметри листів залишаться без змін.",
-      "notificationSuccess": "Ви більше не отримуватимете цей тип листів для цього проєкту."
+      "notificationSuccess": "Ви більше не отримуватимете цей тип листів для цього проєкту.",
+      "siteAuditAllTitle": "Stop all Site Audit emails?",
+      "siteAuditAllDescription": "You will stop receiving scheduled and manual Site Audit summary emails across all your projects.",
+      "siteAuditAllSuccess": "You are unsubscribed from all Site Audit notification emails."
     },
     "button": {
       "error": "Не вдалося оновити параметри. Спробуйте ще раз.",

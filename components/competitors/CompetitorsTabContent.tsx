@@ -135,6 +135,7 @@ export function CompetitorsTabContent({
     return (
       <CompetitorSetTable
         addCompetitor={addManualCompetitorAction}
+        canCreate={canCreate}
         canCreateAlert={canCreateAlert}
         canDelete={canDelete}
         canEdit={canUpdate}

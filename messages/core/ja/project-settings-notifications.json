@@ -15,7 +15,8 @@
       "unavailable": "{label}は利用不可",
       "unavailableHelp": "「-」は、そのイベントに対応するチャネルがないことを示します。週次レポートはメールのみで、週に1回配信されます。招待メールは招待されたユーザーに自動送信されるため、これらの設定は適用されません。",
       "saveError": "保存結果を確認できませんでした。保存済みの設定を表示しています。",
-      "providerIncident": "プロバイダーのインシデント"
+      "providerIncident": "プロバイダーのインシデント",
+      "siteAudit": "Site audit"
     },
     "delivery": {
       "title": "配信先アドレス",
@@ -44,6 +45,19 @@
         "all": "すべてのチェックのサマリー",
         "important": "大きな変動と失敗のみ",
         "none": "チェックのサマリーを通知しない"
+      }
+    },
+    "siteAudit": {
+      "mode": "Site audit emails",
+      "modes": {
+        "every_crawl": "Every crawl",
+        "changes_or_errors": "Errors & changes",
+        "off": "Off"
+      },
+      "optionDescriptions": {
+        "every_crawl": "Send after every completed audit",
+        "changes_or_errors": "Only when errors or changes appear",
+        "off": "Site audit emails off"
       }
     }
   }

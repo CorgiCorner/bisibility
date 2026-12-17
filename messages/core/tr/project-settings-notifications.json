@@ -15,7 +15,8 @@
       "unavailable": "{label} kullanılamıyor",
       "unavailableHelp": "Tire, ilgili olay için bu kanalın bulunmadığını gösterir. Haftalık rapor yalnızca e-postayla ve haftada bir gönderilir. Davet e-postaları işlem e-postalarıdır ve davet edilen kişiye gönderilir. Bu tercihler davet e-postalarını etkilemez.",
       "saveError": "Kaydetme durumu doğrulanamadı. Kayıtlı tercihler gösteriliyor.",
-      "providerIncident": "Sağlayıcı kesintileri"
+      "providerIncident": "Sağlayıcı kesintileri",
+      "siteAudit": "Site audit"
     },
     "delivery": {
       "title": "İletim adresi",
@@ -44,6 +45,19 @@
         "all": "Her kontrol özeti",
         "important": "Belirgin değişiklikler ve başarısız kontroller",
         "none": "Kontrol özetleri kapalı"
+      }
+    },
+    "siteAudit": {
+      "mode": "Site audit emails",
+      "modes": {
+        "every_crawl": "Every crawl",
+        "changes_or_errors": "Errors & changes",
+        "off": "Off"
+      },
+      "optionDescriptions": {
+        "every_crawl": "Send after every completed audit",
+        "changes_or_errors": "Only when errors or changes appear",
+        "off": "Site audit emails off"
       }
     }
   }

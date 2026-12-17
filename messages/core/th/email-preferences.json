@@ -15,7 +15,10 @@
       "validTitle": "หยุดรับอีเมลเช็กอินจากผู้ก่อตั้งหรือไม่",
       "notificationTitle": "หยุดรับอีเมลเหล่านี้ของโปรเจกต์หรือไม่",
       "notificationDescription": "คุณจะไม่ได้รับอีเมลประเภทนี้ของโปรเจกต์นี้อีก ค่ากำหนดอีเมลอื่นจะไม่เปลี่ยน",
-      "notificationSuccess": "คุณจะไม่ได้รับอีเมลประเภทนี้ของโปรเจกต์นี้อีกต่อไป"
+      "notificationSuccess": "คุณจะไม่ได้รับอีเมลประเภทนี้ของโปรเจกต์นี้อีกต่อไป",
+      "siteAuditAllTitle": "Stop all Site Audit emails?",
+      "siteAuditAllDescription": "You will stop receiving scheduled and manual Site Audit summary emails across all your projects.",
+      "siteAuditAllSuccess": "You are unsubscribed from all Site Audit notification emails."
     },
     "button": {
       "error": "อัปเดตค่ากำหนดของคุณไม่ได้ ลองอีกครั้ง",

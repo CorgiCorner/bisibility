@@ -4,13 +4,19 @@ import type { RetrievedResults, RetrievedRow } from "@/lib/checks/contract";
 import { gapBlock } from "@/lib/checks/retrieved-results-model";
 import { matchingCompetitor, type TrackedCompetitor } from "@/lib/competitors/serp-comparison";
 import { useTranslations } from "next-intl";
-import { type RefObject, useCallback, useRef } from "react";
+import { type RefObject, useCallback, useRef, useState } from "react";
+import { type AddSerpCompetitorAction, SerpRowCompetitorControl } from "./SerpRowCompetitorControl";
 
 const ROW_HEIGHT = 65;
 const CONTEXT_ROWS = 3;
 
 type LadderProps = {
+  addCompetitorAction?: AddSerpCompetitorAction;
+  allTrackedCompetitorDomains?: readonly string[];
+  canCreateCompetitor?: boolean;
   competitors?: readonly TrackedCompetitor[];
+  ownDomain?: string;
+  projectRef?: string;
   results: Extract<RetrievedResults, { tier: "full" }>;
   trackedRef?: RefObject<HTMLLIElement | null>;
   startRank?: number;
@@ -28,11 +34,25 @@ function rowLabel(
 }
 
 function LadderRow({
+  addCompetitorAction,
+  allTrackedCompetitorDomains,
+  canCreateCompetitor,
   competitor,
+  locallyTracked,
+  onTracked,
+  ownDomain,
+  projectRef,
   row,
   trackedRef,
 }: Readonly<{
+  addCompetitorAction?: AddSerpCompetitorAction;
+  allTrackedCompetitorDomains?: readonly string[];
+  canCreateCompetitor?: boolean;
   competitor?: TrackedCompetitor;
+  locallyTracked: ReadonlySet<string>;
+  onTracked: (domain: string) => void;
+  ownDomain?: string;
+  projectRef?: string;
   row: RetrievedRow;
   trackedRef?: RefObject<HTMLLIElement | null>;
 }>) {
@@ -68,17 +88,33 @@ function LadderRow({
           {row.domain}
         </span>
       </span>
-      {row.tracked || competitor ? (
-        <span className="rounded-full border border-accent-solid px-2.5 py-1 font-sans tabular-nums text-[10px] font-medium text-accent-text">
-          {row.tracked ? t("yourSite") : t("competitor")}
-        </span>
-      ) : null}
+      <SerpRowCompetitorControl
+        addCompetitorAction={addCompetitorAction}
+        allTrackedCompetitorDomains={allTrackedCompetitorDomains}
+        canCreateCompetitor={canCreateCompetitor}
+        competitor={competitor}
+        competitorLabel={t("competitor")}
+        domain={row.domain || (row.url ?? "")}
+        locallyTracked={locallyTracked}
+        onTracked={onTracked}
+        ownDomain={ownDomain}
+        projectRef={projectRef}
+        rowTracked={row.tracked}
+        trackLabel={t("trackCompetitor")}
+        trackingLabel={t("trackingCompetitor")}
+        yourSiteLabel={t("yourSite")}
+      />
     </li>
   );
 }
 
 export function RetrievedResultsLadder({
+  addCompetitorAction,
+  allTrackedCompetitorDomains = [],
+  canCreateCompetitor = false,
   competitors = [],
+  ownDomain,
+  projectRef,
   results,
   trackedRef,
   startRank = 1,
@@ -86,6 +122,7 @@ export function RetrievedResultsLadder({
 }: Readonly<LadderProps>) {
   const t = useTranslations("projectRankTracker.keywordDetail.results");
   const scrollerRef = useRef<HTMLElement | null>(null);
+  const [locallyTracked, setLocallyTracked] = useState<ReadonlySet<string>>(() => new Set());
   const gap = gapBlock({
     requestedDepth: results.requestedDepth,
     retrievedPositions: results.retrievedPositions,
@@ -127,8 +164,15 @@ export function RetrievedResultsLadder({
           if (row)
             return (
               <LadderRow
+                addCompetitorAction={addCompetitorAction}
+                allTrackedCompetitorDomains={allTrackedCompetitorDomains}
+                canCreateCompetitor={canCreateCompetitor}
                 competitor={matchingCompetitor(row.domain, competitors)}
                 key={`${row.position}-${row.domain}`}
+                locallyTracked={locallyTracked}
+                onTracked={(domain) => setLocallyTracked((prev) => new Set([...prev, domain]))}
+                ownDomain={ownDomain}
+                projectRef={projectRef}
                 row={row}
                 trackedRef={trackedRef}
               />
