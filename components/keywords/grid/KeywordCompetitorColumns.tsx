@@ -38,7 +38,7 @@ function RivalPositionCell({
       title={fact.url}
     >
       {label}
-      <ArrowUpRight aria-hidden className="text-fg-muted" size={11} />
+      <ArrowUpRight aria-hidden className="text-fg-muted" size={11} weight="regular" />
     </a>
   );
 }

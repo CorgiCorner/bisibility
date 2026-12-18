@@ -159,7 +159,7 @@ export function RankTrackerCompetitorBar({
           href={`${appPath(projectId, "competitors")}?tab=gap&view=&rival=${encodeURIComponent(comparison.competitor.domain)}`}
         >
           {t("openKeywordGap")}
-          <ArrowUpRight aria-hidden size={12} />
+          <ArrowUpRight aria-hidden size={12} weight="regular" />
         </Link>
       ) : null}
     </div>

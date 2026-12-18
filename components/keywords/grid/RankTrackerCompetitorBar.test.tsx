@@ -1,17 +1,9 @@
 import { renderWithProjectRankTrackerMessages as render } from "@/i18n/test-support/render-with-feature-messages";
 import type { MarketGridViewRow } from "@/lib/keywords/market-grid-model";
+import { routerMock, setNavigationState } from "@/tests/next-navigation";
 import { fireEvent, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { RankTrackerCompetitorBar } from "./RankTrackerCompetitorBar";
-
-const replace = vi.fn();
-const searchParamsValue = { value: "page=2" };
-
-vi.mock("next/navigation", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("next/navigation")>()),
-  useRouter: () => ({ replace }),
-  useSearchParams: () => new URLSearchParams(searchParamsValue.value),
-}));
 
 function makeRow(id: string, position: number | null): MarketGridViewRow {
   return {
@@ -28,7 +20,7 @@ function makeRow(id: string, position: number | null): MarketGridViewRow {
 describe("RankTrackerCompetitorBar", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    searchParamsValue.value = "page=2";
+    setNavigationState({ searchParams: { page: "2" } });
   });
 
   it("navigates with ?compare=... and updates filter pills and Keyword Gap link", () => {
@@ -58,7 +50,7 @@ describe("RankTrackerCompetitorBar", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Select competitor" }));
     fireEvent.click(screen.getByRole("menuitem", { name: "Ahrefs (ahrefs.com)" }));
-    expect(replace).toHaveBeenCalledWith("/app/prj_1/rank-tracker?page=2&compare=cmp_1");
+    expect(routerMock.replace).toHaveBeenCalledWith("/app/prj_1/rank-tracker?page=2&compare=cmp_1");
     expect(onFilterChange).toHaveBeenCalledWith("all");
 
     rerender(

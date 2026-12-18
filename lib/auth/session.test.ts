@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   connection: vi.fn(),
   deleteMany: vi.fn(),
+  findSession: vi.fn(),
   findUnique: vi.fn(),
   getAuthSession: vi.fn(),
   headers: vi.fn(),
@@ -16,7 +17,7 @@ vi.mock("@/lib/activity/record-extension", () => ({ recordUserActivity: mocks.ac
 vi.mock("@/lib/auth/auth", () => ({ auth: { api: { getSession: mocks.getAuthSession } } }));
 vi.mock("@/lib/db/prisma", () => ({
   prisma: {
-    session: { deleteMany: mocks.deleteMany },
+    session: { deleteMany: mocks.deleteMany, findFirst: mocks.findSession },
     user: { findUnique: mocks.findUnique },
   },
 }));
@@ -54,7 +55,7 @@ describe("enforceActiveSession", () => {
   it("records an authenticated app GET as seen without an action", async () => {
     const signedIn = { ...session, user: { ...session.user, email: "user@example.invalid" } };
     mocks.getAuthSession.mockResolvedValueOnce(signedIn);
-    mocks.findUnique.mockResolvedValueOnce({ deactivatedAt: null });
+    mocks.findSession.mockResolvedValueOnce({ user: { deactivatedAt: null } });
     mocks.headers.mockResolvedValue(
       new Headers({
         [RETURN_TO_REQUEST_HEADER]: "/app/projects",
@@ -75,9 +76,8 @@ describe("enforceActiveSession", () => {
   it("does not infer acted activity from a mutation before role authorization", async () => {
     const signedIn = { ...session, user: { ...session.user, email: "user@example.invalid" } };
     mocks.getAuthSession.mockResolvedValueOnce(signedIn);
-    mocks.findUnique
-      .mockResolvedValueOnce({ deactivatedAt: null })
-      .mockResolvedValueOnce({ role: "viewer" });
+    mocks.findSession.mockResolvedValueOnce({ user: { deactivatedAt: null } });
+    mocks.findUnique.mockResolvedValueOnce({ role: "viewer" });
     mocks.headers.mockResolvedValue(
       new Headers({
         [RETURN_TO_REQUEST_HEADER]: "/app/projects",
@@ -92,10 +92,14 @@ describe("enforceActiveSession", () => {
   });
 
   it("passes through an active account session", async () => {
-    mocks.findUnique.mockResolvedValueOnce({ deactivatedAt: null });
+    mocks.findSession.mockResolvedValueOnce({ user: { deactivatedAt: null } });
 
     await expect(enforceActiveSession(session)).resolves.toBe(session);
 
+    expect(mocks.findSession).toHaveBeenCalledExactlyOnceWith({
+      select: { user: { select: { deactivatedAt: true } } },
+      where: { expiresAt: { gt: expect.any(Date) }, id: "session_1", userId: "user_1" },
+    });
     expect(mocks.deleteMany).not.toHaveBeenCalled();
   });
 
@@ -109,23 +113,23 @@ describe("enforceActiveSession", () => {
     await expect(enforceActiveSession(session)).resolves.toBe(session);
     mocks.demoActor.mockResolvedValue(null);
     await expect(enforceActiveSession(session)).resolves.toBeNull();
-    expect(mocks.findUnique).not.toHaveBeenCalled();
+    expect(mocks.findSession).not.toHaveBeenCalled();
     vi.unstubAllEnvs();
   });
 
   it("retries the active-account lookup after a transient database timeout", async () => {
-    mocks.findUnique
+    mocks.findSession
       .mockRejectedValueOnce(new Error("Connection terminated due to connection timeout"))
-      .mockResolvedValueOnce({ deactivatedAt: null });
+      .mockResolvedValueOnce({ user: { deactivatedAt: null } });
 
     await expect(enforceActiveSession(session)).resolves.toBe(session);
 
-    expect(mocks.findUnique).toHaveBeenCalledTimes(2);
+    expect(mocks.findSession).toHaveBeenCalledTimes(2);
   });
 
   it("rejects a cached session and removes persisted sessions when deactivated", async () => {
-    mocks.findUnique.mockResolvedValueOnce({
-      deactivatedAt: new Date("2026-07-18T00:30:00.000Z"),
+    mocks.findSession.mockResolvedValueOnce({
+      user: { deactivatedAt: new Date("2026-07-18T00:30:00.000Z") },
     });
 
     await expect(enforceActiveSession(session)).resolves.toBeNull();
@@ -138,8 +142,8 @@ describe("enforceActiveSession", () => {
     });
   });
 
-  it("fails closed for a missing user", async () => {
-    mocks.findUnique.mockResolvedValueOnce(null);
+  it("rejects a cached session whose row was revoked", async () => {
+    mocks.findSession.mockResolvedValueOnce(null);
 
     await expect(enforceActiveSession(session)).resolves.toBeNull();
 
@@ -148,8 +152,8 @@ describe("enforceActiveSession", () => {
 
   it("still fails closed when best-effort cleanup fails", async () => {
     const consoleError = vi.spyOn(console, "error").mockImplementation(() => undefined);
-    mocks.findUnique.mockResolvedValueOnce({
-      deactivatedAt: new Date("2026-07-18T00:30:00.000Z"),
+    mocks.findSession.mockResolvedValueOnce({
+      user: { deactivatedAt: new Date("2026-07-18T00:30:00.000Z") },
     });
     mocks.deleteMany.mockRejectedValueOnce(new Error("database unavailable"));
 
@@ -169,12 +173,12 @@ describe("enforceActiveSession", () => {
         }),
       )
       .mockResolvedValueOnce(session);
-    mocks.findUnique.mockResolvedValueOnce({ deactivatedAt: null });
+    mocks.findSession.mockResolvedValueOnce({ user: { deactivatedAt: null } });
 
     await expect(getSession()).resolves.toBe(session);
 
     expect(mocks.getAuthSession).toHaveBeenCalledTimes(2);
-    expect(mocks.findUnique).toHaveBeenCalledOnce();
+    expect(mocks.findSession).toHaveBeenCalledOnce();
   });
 
   it("fails closed without throwing after repeated transient session timeouts", async () => {
@@ -184,7 +188,7 @@ describe("enforceActiveSession", () => {
     await expect(getSession()).resolves.toBeNull();
 
     expect(mocks.getAuthSession).toHaveBeenCalledTimes(2);
-    expect(mocks.findUnique).not.toHaveBeenCalled();
+    expect(mocks.findSession).not.toHaveBeenCalled();
   });
 
   it.each([
@@ -210,11 +214,11 @@ describe("enforceActiveSession", () => {
         }),
       )
       .mockResolvedValueOnce(session);
-    mocks.findUnique.mockResolvedValueOnce({ deactivatedAt: null });
+    mocks.findSession.mockResolvedValueOnce({ user: { deactivatedAt: null } });
 
     await expect(getSession()).resolves.toBe(session);
     expect(mocks.getAuthSession).toHaveBeenCalledTimes(2);
-    expect(mocks.findUnique).toHaveBeenCalledOnce();
+    expect(mocks.findSession).toHaveBeenCalledOnce();
   });
 
   it("fails closed after exactly two pool checkout timeouts", async () => {
@@ -224,7 +228,7 @@ describe("enforceActiveSession", () => {
 
     await expect(getSession()).resolves.toBeNull();
     expect(mocks.getAuthSession).toHaveBeenCalledTimes(2);
-    expect(mocks.findUnique).not.toHaveBeenCalled();
+    expect(mocks.findSession).not.toHaveBeenCalled();
     expect(mocks.deleteMany).not.toHaveBeenCalled();
   });
 
@@ -234,7 +238,7 @@ describe("enforceActiveSession", () => {
     await expect(getSession()).resolves.toBeNull();
 
     expect(mocks.getAuthSession).toHaveBeenCalledOnce();
-    expect(mocks.findUnique).not.toHaveBeenCalled();
+    expect(mocks.findSession).not.toHaveBeenCalled();
   });
 
   it("exposes a session reference without treating it as active authorization", async () => {
@@ -242,7 +246,7 @@ describe("enforceActiveSession", () => {
 
     await expect(getSessionReference()).resolves.toBe(session);
 
-    expect(mocks.findUnique).not.toHaveBeenCalled();
+    expect(mocks.findSession).not.toHaveBeenCalled();
   });
 
   it("does not mask non-transient session failures", async () => {

@@ -191,10 +191,9 @@ describe("site audit persisted page fencing", () => {
     expect(await db.siteAuditPage.count({ where: { runId: run.id } })).toBe(0);
     const stored = await db.agentReport.findUniqueOrThrow({ where: { id: run.reportId } });
     expect(stored.body).toMatchObject({ pages: [], detailsExpiredAt: expired.toISOString() });
-    expect((await readSiteAuditIssueOverview("normal", saved.id))?.groups).toContainEqual({
-      rule: "missing_description",
-      count: 1,
-    });
+    expect((await readSiteAuditIssueOverview("normal", saved.id))?.groups).toContainEqual(
+      expect.objectContaining({ rule: "missing_description", count: 1 }),
+    );
     await db.siteAuditRetention.update({
       where: { reportId: run.reportId },
       data: { summaryUntil: expired },
@@ -536,7 +535,7 @@ describe("site audit persisted page fencing", () => {
     await store.save({
       claim,
       entry: { url: missing, depth: 1 },
-      page: { ...page, url: missing, finalUrl: finalMissing, status: 404 },
+      page: { ...page, url: missing, finalUrl: finalMissing, status: 404, indexable: false },
       discovered: [],
       requests: 1,
     });
@@ -600,7 +599,7 @@ describe("site audit persisted page fencing", () => {
       }),
     });
     await store.finish(claim, "finished", 0);
-    expect(await readSiteAuditIssueOverview("normal", run.publicId)).toEqual({
+    expect(await readSiteAuditIssueOverview("normal", run.publicId)).toMatchObject({
       fetched: 17,
       unavailable: 0,
       blocked: 0,

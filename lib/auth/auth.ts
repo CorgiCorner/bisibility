@@ -26,6 +26,7 @@ import {
 } from "@/lib/auth/oauth-policy";
 import { oidcScopes } from "@/lib/auth/oidc-scopes";
 import { sendOtpEmail } from "@/lib/auth/otp-email";
+import { passwordRouteGuard } from "@/lib/auth/password-route-guard";
 import {
   DEMO_FIXED_OTP_ACKNOWLEDGED,
   DEMO_FIXED_OTP_ENABLED,
@@ -189,6 +190,7 @@ export const auth = betterAuth({
   },
   emailAndPassword: {
     enabled: false,
+    revokeSessionsOnPasswordReset: true,
   },
   socialProviders,
   session: {
@@ -260,6 +262,7 @@ export const auth = betterAuth({
         await withOtpEmailRequest(context?.context, () => sendOtpEmail(data));
       },
     }),
+    passwordRouteGuard(),
     twoFactorRouteGuard(),
     twoFactor({
       allowPasswordless: true,

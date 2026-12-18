@@ -88,12 +88,13 @@ export const getSession = perRequestCache(async () => {
   return recordSessionActivity(await enforceActiveSession(await getSessionReference()));
 });
 
-// Cookie-cached sessions can outlive an account-state change for up to 60 seconds. Keep this
-// database check as defense in depth even though deactivation normally deletes all sessions.
-export async function enforceActiveSession<T extends { user: { id: string } }>(
-  session: T | null,
-  requireAvailability = false,
-): Promise<T | null> {
+// Better Auth trusts its signed session cookie cache for up to 60 seconds, so a revoked session
+// ("sign out everywhere", revoking one session, an email change) or a deactivated account would
+// otherwise keep working until the cookie expires. Read the session row with the account state on
+// every request so revocation and deactivation take effect at once.
+export async function enforceActiveSession<
+  T extends { session: { id: string }; user: { id: string } },
+>(session: T | null, requireAvailability = false): Promise<T | null> {
   if (!session) {
     return null;
   }
@@ -110,16 +111,17 @@ export async function enforceActiveSession<T extends { user: { id: string } }>(
   }
 
   const resolved = await retryTransientSessionDatabaseRead(() =>
-    prisma.user.findUnique({
-      select: { deactivatedAt: true },
-      where: { id: session.user.id },
+    prisma.session.findFirst({
+      select: { user: { select: { deactivatedAt: true } } },
+      where: { expiresAt: { gt: new Date() }, id: session.session.id, userId: session.user.id },
     }),
   );
   if (!resolved.ok) {
     if (requireAvailability) throw new SessionReadUnavailableError();
     return null;
   }
-  const user = resolved.value;
+  // A missing row means the session was revoked or has expired since the cookie was cached.
+  const user = resolved.value?.user;
   if (user?.deactivatedAt === null) {
     return session;
   }

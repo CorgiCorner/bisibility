@@ -99,7 +99,7 @@ function execute(keywordId: string) {
   });
 }
 
-it.each(["repeat", "overlap", "short", "gap-local", "gap-absolute"])(
+it.each(["repeat", "gap-local", "gap-absolute"])(
   "persists %s coverage as failed without a completed miss or drop alert",
   async (mode) => {
     const target = await keyword(`coverage-${mode}`);
@@ -146,8 +146,7 @@ it.each(["repeat", "overlap", "short", "gap-local", "gap-absolute"])(
       },
     });
     const first = page(0);
-    const second = mode === "repeat" ? first : page(10, mode === "overlap");
-    if (mode === "short") first.organic_results.pop();
+    const second = mode === "repeat" ? first : page(10);
     if (mode.startsWith("gap-")) first.organic_results[9].position = 11;
     if (mode === "gap-absolute") for (const row of second.organic_results) row.position += 10;
     const fetchMock = vi
@@ -202,7 +201,85 @@ it.each(["repeat", "overlap", "short", "gap-local", "gap-absolute"])(
   },
 );
 
-it("preserves a later positive rank on distinct short pages", async () => {
+// A BYOK run tops up one page when unique ranks fall short of the depth. When that page adds
+// no organic ranks, the check proves only rank 1-19: it records no position and no comparison.
+it.each(["short", "overlap"])(
+  "records %s coverage as unknown through rank 19 without a comparison or alert",
+  async (mode) => {
+    const target = await keyword(`coverage-partial-${mode}`);
+    await fixture.db.rankCheck.create({
+      data: {
+        checkedAt: new Date("2026-01-01"),
+        keywordId: target.id,
+        publicId: makePublicId("check"),
+        position: 1,
+        provider: "serpapi",
+        status: "completed",
+        requestedDepth: 20,
+      },
+    });
+    const rule = await fixture.db.alertRule.create({
+      data: {
+        projectId: "normal",
+        publicId: makePublicId("alr"),
+        name: "Partial exit",
+        conditionType: "exits_top_n",
+        severity: "warning",
+        targetType: "keyword",
+        channels: [],
+        topN: 10,
+        targets: { create: { keywordId: target.id } },
+      },
+    });
+    const first = page(0);
+    const second = page(10, mode === "overlap");
+    if (mode === "short") first.organic_results.pop();
+    const topUp = {
+      search_metadata: { id: "search-20", status: "Success" },
+      search_parameters: { start: 20 },
+    };
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify(first)))
+      .mockResolvedValueOnce(new Response(JSON.stringify(second)))
+      .mockResolvedValueOnce(new Response(JSON.stringify(topUp)));
+    vi.stubGlobal("fetch", fetchMock);
+    const result = await execute(target.id);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+    expect(result.comparisonAllowed).toBe(false);
+    expect(result.rankCheck).toMatchObject({
+      position: null,
+      previousPosition: null,
+      rankingUrl: null,
+      observation: {
+        completeness: "unknown",
+        requestPolicy: { evidence: { completeThrough: { organic_result: 19 } } },
+      },
+    });
+    const check = await fixture.db.rankCheck.create({
+      data: {
+        keywordId: target.id,
+        publicId: makePublicId("check"),
+        position: null,
+        previousPosition: result.rankCheck.previousPosition,
+        comparisonAllowed: result.comparisonAllowed,
+        provider: "serpapi",
+        requestedDepth: 20,
+        status: "completed",
+      },
+    });
+    const alerts = await evaluateKeywordAlerts(
+      target.id,
+      { position: 1 },
+      { position: null, requestedDepth: 20, rankCheckId: check.id },
+      { comparisonAllowed: result.comparisonAllowed, deliveryMode: "deferred" },
+    );
+    expect(alerts.some((alert) => alert.ruleId === rule.id)).toBe(false);
+    expect(await fixture.db.triggeredAlert.count({ where: { keywordId: target.id } })).toBe(0);
+  },
+);
+
+it("keeps a later positive rank on short pages without a comparison", async () => {
   const target = await keyword("coverage-positive");
   const first = page(0);
   first.organic_results.pop();
@@ -217,8 +294,12 @@ it("preserves a later positive rank on distinct short pages", async () => {
   expect(result.rankCheck).toMatchObject({
     position: 12,
     rankingUrl: "https://example.com/target",
+    previousPosition: null,
+    observation: { completeness: "unknown" },
   });
-  expect(result.comparisonAllowed).toBe(true);
+  // Nineteen unique ranks do not cover depth 20, so the match is not compared with history.
+  expect(result.comparisonAllowed).toBe(false);
+  // A match needs no top-up page.
   expect(fetchMock).toHaveBeenCalledTimes(2);
 });
 

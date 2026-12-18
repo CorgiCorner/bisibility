@@ -1,16 +1,10 @@
 import { ProjectWriteModeProvider } from "@/components/shell/ProjectWriteModeProvider";
 import { renderWithProjectRankTrackerMessages as render } from "@/i18n/test-support/render-with-feature-messages";
 import type { RetrievedResults } from "@/lib/checks/contract";
+import { routerMock } from "@/tests/next-navigation";
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { RetrievedResultsLadder } from "./RetrievedResultsLadder";
-
-const refresh = vi.fn();
-
-vi.mock("next/navigation", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("next/navigation")>()),
-  useRouter: () => ({ refresh }),
-}));
 
 const sampleResults: Extract<RetrievedResults, { tier: "full" }> = {
   checkId: "check_1",
@@ -81,7 +75,7 @@ describe("RetrievedResultsLadder competitor tracking", () => {
         projectId: "prj_123",
       }),
     );
-    await waitFor(() => expect(refresh).toHaveBeenCalled());
+    await waitFor(() => expect(routerMock.refresh).toHaveBeenCalled());
     expect(screen.getAllByRole("link", { name: "Competitor" })).toHaveLength(2);
   });
 

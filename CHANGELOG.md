@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.56.1] - 2026-12-18
+
+### Fixed
+
+- Fixed site audits failing to save their report because issue impact ranking queried a keyword column that does not exist.
+- The self-host environment template now lists `SELF_HOST_SITE_AUDIT_MAX_PAGES`.
+- Site audits now save their report even when the optional issue impact lookup fails.
+- Signing out everywhere, revoking a session or changing the account email now ends the other sessions at once, and the unused password routes are closed.
+
 ## [0.56.0] - 2026-12-17
 
 ### Added

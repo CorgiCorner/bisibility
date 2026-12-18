@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   getSession: vi.fn(),
+  activeSession: vi.fn(),
   user: vi.fn(),
   project: vi.fn(),
   deleteSessions: vi.fn(),
@@ -21,7 +22,7 @@ vi.mock("@/lib/db/prisma", () => ({
   prisma: {
     user: { findUnique: mocks.user },
     project: { findUnique: mocks.project },
-    session: { deleteMany: mocks.deleteSessions },
+    session: { deleteMany: mocks.deleteSessions, findFirst: mocks.activeSession },
   },
 }));
 vi.mock("@/lib/demo/identity", () => ({ loadConfiguredDemoActor: mocks.demoActor }));
@@ -49,7 +50,7 @@ import { GET } from "./stream-route";
 
 const publicId = "prj_abcdefghijklmnopqrstuvwx";
 const session = { session: { id: "session_1" }, user: { id: "user_1" } };
-const active = { deactivatedAt: null };
+const active = { user: { deactivatedAt: null } };
 const actor = { role: "member", memberships: [{ projectId: "project_1", role: "owner" }] };
 const request = () =>
   new Request(`https://example.com/api/realtime/stream?project=${publicId}`) as NextRequest;
@@ -66,7 +67,8 @@ async function expectRetry(response: Response) {
 beforeEach(() => {
   vi.resetAllMocks();
   mocks.getSession.mockResolvedValue(session);
-  mocks.user.mockImplementation(async ({ select }) => (select.role ? actor : active));
+  mocks.activeSession.mockResolvedValue(active);
+  mocks.user.mockResolvedValue(actor);
   mocks.project.mockResolvedValue({ id: "project_1", publicId, isSample: false });
   mocks.canRead.mockResolvedValue(true);
   mocks.feed.mockResolvedValue({ items: [], unreadCount: 0 });
@@ -91,18 +93,18 @@ describe("stream identity with real session and project authorization", () => {
     async (stage) => {
       const failure = new Error("timeout exceeded when trying to connect");
       if (stage === "session") mocks.getSession.mockRejectedValue(failure);
-      if (stage === "active account") mocks.user.mockRejectedValue(failure);
-      if (stage === "actor")
-        mocks.user.mockResolvedValueOnce(active).mockRejectedValueOnce(failure);
+      if (stage === "active account") mocks.activeSession.mockRejectedValue(failure);
+      if (stage === "actor") mocks.user.mockRejectedValueOnce(failure);
       if (stage === "project") mocks.project.mockRejectedValueOnce(failure);
       await expectRetry(await GET(request()));
       expect(redirect).not.toHaveBeenCalled();
       expect(notFound).not.toHaveBeenCalled();
       if (stage === "session") expect(mocks.getSession).toHaveBeenCalledTimes(2);
-      if (stage === "active account") expect(mocks.user).toHaveBeenCalledTimes(2);
+      if (stage === "active account") expect(mocks.activeSession).toHaveBeenCalledTimes(2);
 
       mocks.getSession.mockResolvedValue(session);
-      mocks.user.mockImplementation(async ({ select }) => (select.role ? actor : active));
+      mocks.activeSession.mockResolvedValue(active);
+      mocks.user.mockResolvedValue(actor);
       const healthy = await GET(request());
       expect(healthy.status).toBe(200);
       expect(mocks.feed).toHaveBeenCalledOnce();
@@ -110,12 +112,13 @@ describe("stream identity with real session and project authorization", () => {
     },
   );
 
-  it.each(["missing session", "missing user", "deactivated", "revoked session"])(
+  it.each(["missing session", "missing session row", "deactivated", "revoked session"])(
     "keeps confirmed %s terminal",
     async (denial) => {
       if (denial === "missing session") mocks.getSession.mockResolvedValue(null);
-      if (denial === "missing user") mocks.user.mockResolvedValue(null);
-      if (denial === "deactivated") mocks.user.mockResolvedValue({ deactivatedAt: new Date() });
+      if (denial === "missing session row") mocks.activeSession.mockResolvedValue(null);
+      if (denial === "deactivated")
+        mocks.activeSession.mockResolvedValue({ user: { deactivatedAt: new Date() } });
       if (denial === "revoked session") mocks.canRead.mockResolvedValue(false);
       const response = await GET(request());
       expect(response.status).toBe(401);
@@ -125,7 +128,7 @@ describe("stream identity with real session and project authorization", () => {
   );
 
   it("keeps revoked membership and missing projects terminal", async () => {
-    mocks.user.mockResolvedValueOnce(active).mockResolvedValueOnce({ ...actor, memberships: [] });
+    mocks.user.mockResolvedValueOnce({ ...actor, memberships: [] });
     expect((await GET(request())).status).toBe(404);
     mocks.project.mockResolvedValueOnce(null);
     expect((await GET(request())).status).toBe(404);
