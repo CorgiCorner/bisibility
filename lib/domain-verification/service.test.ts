@@ -18,7 +18,7 @@ const mocks = vi.hoisted(() => ({
   transaction: vi.fn(),
 }));
 vi.mock("@/lib/auth/audit", () => ({ writeAudit: mocks.audit, writeAuditFailure: mocks.failure }));
-vi.mock("@/lib/operations/access-extension", () => ({
+vi.mock("@/lib/operations/verified-domain-snapshot-extension", () => ({
   ensureVerifiedDomainOverviewSnapshot: mocks.snapshot,
 }));
 vi.mock("@/lib/db/prisma", () => ({

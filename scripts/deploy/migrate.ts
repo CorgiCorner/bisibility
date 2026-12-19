@@ -10,6 +10,11 @@ import { completedDataMigrations } from "./completed-data-migrations";
 import { activeDataMigrationManifest } from "../../lib/data-migrations/manifest";
 import { runStagedMigrationPipeline } from "./staged-data-migrations";
 import { assertMigrationPostgresVersion } from "./postgres-version";
+import {
+  deferredValidationEnvironment,
+  nonPublicMigrationSchema,
+  repairPublicPinnedRoutines,
+} from "../../lib/db/migration-routine-scopes";
 
 type PrismaRuntime = {
   cli: string;
@@ -73,6 +78,26 @@ export async function runPrismaMigrateDeploy(
   }
 }
 
+/**
+ * On a schema other than `public`, one historical migration creates trigger routines pinned to
+ * `public`. Migrate with body validation deferred, then re-scope those routines before any data
+ * migration runs. Previews pass their own runner with stricter checks.
+ */
+export async function runSchemaScopedPrismaMigrateDeploy(
+  runtime: PrismaRuntime,
+  projectRoot: string,
+  migrationsPath?: string,
+  environment: NodeJS.ProcessEnv = process.env,
+  { prisma = runPrismaMigrateDeploy, repair = repairPublicPinnedRoutines } = {},
+) {
+  if (!nonPublicMigrationSchema(environment)) {
+    await prisma(runtime, projectRoot, migrationsPath, environment);
+    return;
+  }
+  await prisma(runtime, projectRoot, migrationsPath, deferredValidationEnvironment(environment));
+  await repair(environment);
+}
+
 type MigrationPipeline = {
   prisma: () => Promise<void>;
   runData: () => Promise<void>;
@@ -86,7 +111,7 @@ export async function runMigrationPipeline(pipeline: MigrationPipeline) {
 }
 
 export async function runMigrations({
-  prisma = runPrismaMigrateDeploy,
+  prisma = runSchemaScopedPrismaMigrateDeploy,
   preflight = assertMigrationPostgresVersion,
 } = {}) {
   await preflight();

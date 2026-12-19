@@ -160,7 +160,7 @@ const cases = sizes.flatMap(([width, height]) =>
   ]),
 );
 it.each(cases)(
-  "keeps the summary between toolbar and header at $width/$theme/$grouped/$density",
+  "keeps the table header against the toolbar at $width/$theme/$grouped/$density",
   async ({ width, height, theme, grouped, density, filtered }) => {
     await setup(width, height, theme);
     render(table(grouped, density, filtered));
@@ -171,9 +171,8 @@ it.each(cases)(
       document.querySelector<HTMLElement>("[data-keywords-toolbar]") ??
       screen.getByRole("searchbox").closest("label")?.parentElement?.parentElement?.parentElement;
     if (!toolbar) throw new Error("Expected toolbar");
-    const summary = toolbar.nextElementSibling as HTMLElement | null;
-    if (!summary) throw new Error("Expected report summary");
-    expect(summary).toHaveAttribute("role", "status");
+    // The report summary row was removed; the header now sits directly under the toolbar, as in
+    // the loading state below.
     await waitFor(() => expect(header.getBoundingClientRect().width).toBeGreaterThan(100));
     await page.screenshot({
       path: `../.tmp/ui-comparison/rank-${width}-${theme}-${grouped ? "grouped" : "flat"}.png`,
@@ -181,10 +180,7 @@ it.each(cases)(
     expect(screen.queryByText("No rankings yet")).not.toBeInTheDocument();
     expect(screen.queryByRole("radio", { name: /Grouped|Flat/ })).not.toBeInTheDocument();
     expect(
-      Math.abs(summary.getBoundingClientRect().top - toolbar.getBoundingClientRect().bottom),
-    ).toBeLessThan(1);
-    expect(
-      Math.abs(header.getBoundingClientRect().top - summary.getBoundingClientRect().bottom),
+      Math.abs(header.getBoundingClientRect().top - toolbar.getBoundingClientRect().bottom),
     ).toBeLessThan(1);
     expect(getComputedStyle(toolbar).borderBottomWidth).toBe("0px");
     expect(getComputedStyle(header).borderTopWidth).toBe("1px");

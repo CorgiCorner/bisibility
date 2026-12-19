@@ -10,17 +10,22 @@ test("backlinks smoke: analyze, filter, expand, and load more", async ({ page })
   const { projectRef } = await completeOnboarding(page, suffix);
   await page.goto(`/app/${projectRef}/backlinks`);
 
-  await expect(page.getByText("Point it at any domain")).toBeVisible();
+  // The loading placeholder repeats this empty state; wait for the interactive workspace.
+  await expect(
+    page.getByLabel("Backlinks introduction").getByText("Point it at any domain"),
+  ).toBeVisible();
   const analyze = page.getByRole("button", { name: "Analyze", exact: true });
   await expect(analyze).toBeDisabled();
   await page.getByRole("textbox", { name: "Backlinks target" }).fill("example.com");
-  const pricedAnalyze = page.getByRole("button", { name: "Analyze ~$0.08" });
+  const pricedAnalyze = page.getByRole("button", { name: "Analyze ≈ $0.076068" });
   await expect(pricedAnalyze).toBeEnabled();
-
   await pricedAnalyze.click();
+  const review = page.getByRole("dialog", { name: "Review cost" });
+  await expect(review).toContainText("Total: ≈ $0.076068");
+  await review.getByRole("button", { name: "Start", exact: true }).click();
   await expect(page.getByRole("region", { name: "Backlinks results" })).toBeVisible();
   await expect(page.getByRole("region", { name: "Backlink totals" })).toContainText("220");
-  await expect(page.getByRole("region", { name: "Profile health" })).toContainText("Domain rank");
+  await expect(page.getByRole("region", { name: "Profile health" })).toContainText("Domain Rating");
   await expect(page.getByText("alpha.example")).toBeVisible();
   await expect(page.getByText("Fetched 100 of 220 links")).toBeVisible();
 
@@ -29,13 +34,15 @@ test("backlinks smoke: analyze, filter, expand, and load more", async ({ page })
     "aria-expanded",
     "true",
   );
-  await page.getByRole("button", { name: "Broken 0" }).click();
-  await expect(page.getByText("No broken backlinks")).toBeVisible();
+  // Broken links are a profile health metric now; the list segments are All, New and Lost.
+  await page.getByRole("button", { name: "Lost 30d 0 domains" }).click();
+  const backlinksTable = page.getByRole("tabpanel", { name: "Backlinks" }).getByRole("table");
+  await expect(backlinksTable.getByRole("row")).toHaveCount(1);
   await expect(page.getByRole("button", { name: /Load 100 more/ })).toHaveCount(0);
   await page.getByRole("button", { name: "All 219 domains" }).click();
 
   await page.getByRole("button", { name: "Filters 0" }).click();
-  const minimumAuthority = page.getByRole("slider", { name: "Domain authority minimum" });
+  const minimumAuthority = page.getByRole("slider", { name: "Domain Rating minimum" });
   await minimumAuthority.press("Home");
   for (let step = 0; step < 5; step += 1) await minimumAuthority.press("PageUp");
   await expect(minimumAuthority).toHaveAttribute("aria-valuenow", "50");
@@ -49,7 +56,10 @@ test("backlinks smoke: analyze, filter, expand, and load more", async ({ page })
   await page.getByRole("button", { name: "Reset" }).click();
   await page.getByRole("button", { name: "Show 99 domains" }).click();
 
-  await page.getByRole("button", { name: "Load 100 more ~$0.03" }).click();
+  await page.getByRole("button", { name: "Load 100 more ≈ $0.03" }).click();
+  const loadMoreReview = page.getByRole("dialog", { name: "Review cost" });
+  await expect(loadMoreReview).toContainText("Total: ≈ $0.0276");
+  await loadMoreReview.getByRole("button", { name: "Start", exact: true }).click();
   await expect(page.getByText("source-149.example")).toBeVisible();
   await expect(page.getByText("Fetched 200 of 220 links")).toBeVisible();
   await expect(page.getByText("Showing 199 of 219 domains")).toBeVisible();

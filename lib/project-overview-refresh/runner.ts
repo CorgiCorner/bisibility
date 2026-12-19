@@ -7,10 +7,8 @@ import { deploymentMode } from "@/lib/deployment/deployment";
 import { analyzeDomainOverview } from "@/lib/domain-overview/service";
 import { domainOverviewLocationCode } from "@/lib/domain-overview/target";
 import { isOperationAccessDeniedError } from "@/lib/operations/access-error";
-import {
-  ensureVerifiedDomainOverviewSnapshot,
-  resolveOwnersPaidCoverage,
-} from "@/lib/operations/access-extension";
+import { resolveOwnersPaidCoverage } from "@/lib/operations/access-extension";
+import { ensureVerifiedDomainOverviewSnapshot } from "@/lib/operations/verified-domain-snapshot-extension";
 import { deliverSiteAuditPauseEmail } from "@/lib/site-audit/notify";
 import { createSiteAuditRun } from "@/lib/site-audit/runs";
 import { auditTarget } from "@/lib/site-audit/target";

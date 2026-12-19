@@ -26,3 +26,9 @@ export async function pinResearchHistoryAction() {
 export async function unpinResearchHistoryAction() {
   return { ok: false };
 }
+export async function loadReportHistoryAction() {
+  return { ok: false as const };
+}
+export async function readStoredResearchReportAction() {
+  return { ok: false as const };
+}

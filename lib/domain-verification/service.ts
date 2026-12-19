@@ -3,8 +3,7 @@ import { recordDomainVerifiedMilestone } from "@/lib/activity/account-milestone-
 import { writeAudit } from "@/lib/auth/audit";
 import { type Actor, authorize } from "@/lib/auth/authorize";
 import { prisma } from "@/lib/db/prisma";
-import type { Prisma } from "@/lib/generated/prisma/client";
-import { ensureVerifiedDomainOverviewSnapshot } from "@/lib/operations/access-extension";
+import { ensureVerifiedDomainOverviewSnapshot } from "@/lib/operations/verified-domain-snapshot-extension";
 import { requireTrackedDomain } from "@/lib/projects/tracked-domain";
 import { checkDnsProof } from "./dns-check";
 import { domainVerificationEnabled } from "./feature";
@@ -261,37 +260,7 @@ export async function checkDomainVerification(
   return verificationForHost({ ...context, row });
 }
 
-export async function isProjectDomainVerified(
-  projectId: string,
-  host: string,
-  db: Prisma.TransactionClient = prisma,
-) {
-  if (!(await domainVerificationEnabled(db))) return false;
-  let domain: string;
-  try {
-    domain = domainApex(host);
-  } catch {
-    return false;
-  }
-  const project = await db.project.findUnique({
-    where: { id: projectId },
-    select: { domain: true },
-  });
-  try {
-    if (!project?.domain || domainApex(project.domain) !== domain) return false;
-  } catch {
-    return false;
-  }
-  const row = await db.projectDomainVerification.findUnique({
-    where: { projectId_domain: { projectId, domain } },
-  });
-  const hostName = domainHost(host);
-  return Boolean(
-    row &&
-      hasRecentVerification(row) &&
-      (row.proofScope === "domain" || row.proofScope === `host:${hostName}`),
-  );
-}
+export { isProjectDomainVerified } from "./status";
 
 export function verificationResource(row: Awaited<ReturnType<typeof readDomainVerification>>) {
   if (!row) return null;

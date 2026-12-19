@@ -45,13 +45,13 @@ test.describe("roadmap board", () => {
 
   test("opens from the keyboard with a single tab stop per card", async ({ page }) => {
     await page.goto("/roadmap");
-    await page.locator("#roadmap-card-i18n").focus();
+    await page.locator("#roadmap-card-ai-overview").focus();
 
     await page.keyboard.press("Enter");
 
-    await expect(page).toHaveURL(/\/roadmap\?feature=i18n$/);
+    await expect(page).toHaveURL(/\/roadmap\?feature=ai-overview$/);
     await expect(page.getByRole("dialog")).toHaveAttribute("aria-labelledby", /.+/);
-    await expect(page.locator("#roadmap-card-i18n button")).toHaveCount(0);
+    await expect(page.locator("#roadmap-card-ai-overview button")).toHaveCount(0);
   });
 
   test("a link opened directly closes back to the board", async ({ page }) => {
@@ -82,11 +82,12 @@ test.describe("roadmap board", () => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
 
-    await page.goto("/roadmap?feature=gsc-insights");
+    await page.goto("/roadmap?feature=market");
     const html = await page.content();
 
-    expect(html).toContain("8 features on the board");
-    expect(html).toContain("Available in beta with a connected Search Console property");
+    // The board's size follows the catalog; the summary line itself must render server-side.
+    expect(html).toMatch(/\d+ features on the board/);
+    expect(html).toContain("Available in early use. Each market has its own keyword set.");
     await context.close();
   });
 });

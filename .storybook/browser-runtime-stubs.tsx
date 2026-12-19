@@ -492,6 +492,8 @@ export async function getSession() {
 }
 
 export const getSessionReference = getSession;
+export const getAvailableSession = getSession;
+export const getOptionalAvailableSession = getSession;
 
 export async function requireSession() {
   return {
@@ -804,3 +806,43 @@ async function savedViewFixtureRequired() {
 export const createSavedViewV2 = savedViewFixtureRequired;
 export const updateSavedViewV2 = savedViewFixtureRequired;
 export const deleteSavedViewV2 = savedViewFixtureRequired;
+
+/** Mutations stories reach through client components; they fail closed like the other actions. */
+function actionUnavailable(): never {
+  throw new Error("Action unavailable in Storybook preview");
+}
+export const upsertWebhookEndpoint = async () => actionUnavailable();
+export const addManualCompetitor = async () => actionUnavailable();
+export const confirmSuggestedCompetitor = async () => actionUnavailable();
+export const addProjectMarketDeviceTargets = async () => actionUnavailable();
+export const publishReportShareAction = async () => actionUnavailable();
+export const publishReportShareUpdateAction = async () => actionUnavailable();
+export const reissueReportShareAction = async () => actionUnavailable();
+export const revokeReportShareAction = async () => actionUnavailable();
+export const updateReportShareExpiryAction = async () => actionUnavailable();
+export const updateReportShareSettingsAction = async () => actionUnavailable();
+
+/** The annotation page picker searches as the user types; stories have no project pages. */
+export async function searchAnnotationPages() {
+  return { pages: [] as Array<{ path: string; url: string }> };
+}
+
+/**
+ * `next/server` is node-only: its bundle reads `__dirname` on load. Client-reachable modules use
+ * `connection` and `after` from it, and `NextResponse` through shared response helpers.
+ */
+export async function connection() {}
+export function after(task: unknown) {
+  void task;
+}
+export class NextResponse extends Response {
+  static json(body: unknown, init?: ResponseInit) {
+    return Response.json(body, init);
+  }
+  static redirect(url: string | URL, status = 307) {
+    return Response.redirect(url, status);
+  }
+  static next() {
+    return new Response(null);
+  }
+}

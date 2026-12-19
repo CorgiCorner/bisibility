@@ -23,6 +23,10 @@ vi.mock("@/lib/project-usage-display/store", () => ({
   readProjectUsageDisplaySettings: mocks.readUsageDisplay,
 }));
 vi.mock("@/lib/actions/project-usage-display", () => ({ updateProjectUsageDisplay: vi.fn() }));
+// No open challenge window: the real reader queries the database, which a unit test must not reach.
+vi.mock("@/lib/challenge-report/project-challenge-check-in", () => ({
+  readChallengeVisitTimeZone: async () => null,
+}));
 vi.mock("@/components/settings/AccountDataSourceExtension", () => ({
   renderProjectDataSourceExtension: mocks.decorateSource,
 }));

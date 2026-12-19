@@ -52,8 +52,10 @@ vi.mock("./policy", () => ({
   readOverviewRefreshPolicy: readPolicyMock,
 }));
 vi.mock("@/lib/operations/access-extension", () => ({
-  ensureVerifiedDomainOverviewSnapshot: ensureVerifiedMock,
   resolveOwnersPaidCoverage: resolveOwnersPaidMock,
+}));
+vi.mock("@/lib/operations/verified-domain-snapshot-extension", () => ({
+  ensureVerifiedDomainOverviewSnapshot: ensureVerifiedMock,
 }));
 vi.mock("@/lib/domain-overview/service", () => ({
   analyzeDomainOverview: analyzeDomainOverviewMock,

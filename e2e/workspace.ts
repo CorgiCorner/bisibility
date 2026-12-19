@@ -1,6 +1,5 @@
 import fs from "node:fs/promises";
 import { expect, type Page } from "@playwright/test";
-import { configureSyntheticMeasurementPolicy } from "./measurement-policy";
 
 const otpFile = process.env.BISIBILITY_E2E_OTP_FILE;
 const wizardNavigationTimeout = 30_000;
@@ -49,19 +48,6 @@ async function clickWizardPrimary(page: Page, label: string, nextUrl: RegExp) {
   await expect(page).toHaveURL(nextUrl, { timeout: wizardNavigationTimeout });
 }
 
-async function clickProviderContinue(page: Page, nextUrl: RegExp) {
-  for (let attempt = 0; attempt < 4; attempt += 1) {
-    await page.getByRole("button", { name: "Continue", exact: true }).click();
-    try {
-      await expect(page).toHaveURL(nextUrl, { timeout: 4000 });
-      return;
-    } catch {
-      await page.waitForLoadState("networkidle");
-    }
-  }
-  await expect(page).toHaveURL(nextUrl, { timeout: wizardNavigationTimeout });
-}
-
 export async function testAndSaveDataForSeo(page: Page) {
   const status = page.locator("#onboarding-step-form").getByRole("status");
   for (let attempt = 0; attempt < 2; attempt += 1) {
@@ -90,10 +76,71 @@ export async function testAndSaveDataForSeo(page: Page) {
   await expect(page.getByRole("button", { name: "Continue", exact: true })).toBeEnabled();
 }
 
+/** Provider controls remount once provider access is verified, closing any drawer opened earlier. */
+async function waitForProviderControls(page: Page) {
+  await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+  await expect(page.getByText("Verifying provider access...", { exact: true })).toHaveCount(0, {
+    timeout: wizardNavigationTimeout,
+  });
+}
+
+export async function connectFakeDataForSeo(page: Page, projectRef: string) {
+  await page.goto(`/app/${projectRef}/providers`);
+  const card = page
+    .locator("div")
+    .filter({ has: page.getByRole("heading", { name: "DataForSEO", exact: true, level: 3 }) })
+    .filter({ has: page.getByRole("button", { name: "Connect", exact: true }) })
+    .last();
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    await waitForProviderControls(page);
+    await card.getByRole("button", { name: "Connect", exact: true }).click();
+    const drawer = page.getByRole("dialog").filter({ has: page.getByLabel("API login") });
+    try {
+      await drawer.getByLabel("API login").fill("fake-login", { timeout: 10_000 });
+      await drawer.getByRole("textbox", { name: /API password/ }).fill("fake-secret");
+      await drawer.getByRole("button", { name: "Test connection", exact: true }).click();
+      const connect = drawer.getByRole("button", { name: "Connect provider", exact: true });
+      await expect(connect).toBeEnabled({ timeout: 15_000 });
+      await connect.click();
+      await expect(drawer).toHaveCount(0, { timeout: 15_000 });
+      break;
+    } catch (error) {
+      if (attempt === 1) throw error;
+      // A first dev compilation can still refresh the route under the open drawer. Reload and
+      // repeat the idempotent test once; nothing is saved before Connect provider succeeds.
+      await page.reload();
+    }
+  }
+  await expect(card.getByText("Connected", { exact: true })).toBeVisible({ timeout: 15_000 });
+}
+
+/** Creates the project's first market through the Rank Tracker with one pasted keyword. */
+export async function addFirstKeyword(page: Page, projectRef: string, keyword: string) {
+  await page.goto(`/app/${projectRef}/rank-tracker?add=1`);
+  await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+  await page.getByRole("button", { name: "New market", exact: true }).click();
+  const market = page.getByRole("dialog", { name: "New market" });
+  await market.getByRole("button", { name: "Country", exact: true }).click();
+  await page.getByRole("menuitem", { name: "United States", exact: true }).click();
+  await market.getByRole("button", { name: "Language", exact: true }).click();
+  await page
+    .getByRole("menuitem", { name: /^English/ })
+    .first()
+    .click();
+  await market.getByRole("button", { name: "Devices", exact: true }).click();
+  await page.getByRole("menuitem", { name: "Desktop", exact: true }).click();
+  await market.getByText("Paste", { exact: true }).click();
+  await market.getByRole("textbox", { name: "Paste keywords" }).fill(keyword);
+  const create = market.getByRole("button", { name: "Create market", exact: true });
+  await expect(create).toBeEnabled();
+  await create.click();
+  await expect(market).toHaveCount(0, { timeout: wizardNavigationTimeout });
+}
+
 export async function completeOnboarding(
   page: Page,
   suffix: string,
-  options: { runPreview?: boolean; skipProvider?: boolean } = {},
+  options: { skipProvider?: boolean } = {},
 ) {
   const domain = `e2e-${suffix}.example.com`;
   const keyword = `rank tracker ${suffix}`;
@@ -102,35 +149,11 @@ export async function completeOnboarding(
   const website = page.getByLabel("Your website", { exact: true });
   await expect(website).toBeVisible();
   await website.fill(domain);
-  await clickWizardPrimary(page, "Continue", /[?&]step=2(?:&|$)/);
-
-  if (options.skipProvider) {
-    // The wizard passes onSkip, so the affordance renders as a button; it falls back to a
-    // link when only an href is supplied. Match either rather than pinning one role.
-    await page
-      .getByRole("button", { name: /Skip provider connection/ })
-      .or(page.getByRole("link", { name: /Skip provider connection/ }))
-      .click();
-    await expect(page).toHaveURL(/[?&]step=3(?:&|$)/, { timeout: wizardNavigationTimeout });
-  } else {
-    await testAndSaveDataForSeo(page);
-    await clickProviderContinue(page, /[?&]step=3(?:&|$)/);
-  }
-
-  await page.getByPlaceholder("One keyword per line").fill(keyword);
-  await clickWizardPrimary(page, "Continue", /[?&]step=4(?:&|$)/);
-  if (options.runPreview) {
-    const configuredProject = new URL(page.url()).searchParams.get("projectId");
-    if (!configuredProject) throw new Error("Onboarding lacks its actual project public ID.");
-    await configureSyntheticMeasurementPolicy(page, configuredProject);
-    const runCheck = page.getByRole("button", { name: "Run check", exact: true });
-    await expect(runCheck).toBeEnabled();
-    await runCheck.click();
-    await expect(page.getByText(/Sample checks are queued|recorded cost/)).toBeVisible();
-  }
-  await clickWizardPrimary(page, "Open app", /\/app\/prj_[^/]+\/getting-started$/);
+  await clickWizardPrimary(page, "Create project", /\/app\/prj_[^/]+\/getting-started$/);
 
   const projectRef = new URL(page.url()).pathname.split("/")[2];
-  if (!projectRef) throw new Error("Onboarding did not land on project-scoped getting started.");
+  if (!projectRef) throw new Error("Quick create did not land on project-scoped getting started.");
+  if (!options.skipProvider) await connectFakeDataForSeo(page, projectRef);
+  await addFirstKeyword(page, projectRef, keyword);
   return { keyword, projectRef };
 }

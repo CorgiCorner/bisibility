@@ -57,20 +57,21 @@ for (const marketCount of [0, 1] as const) {
       await selectionActions.getByRole("button", { name: "Clear", exact: true }).click();
       await expect(selectionActions).toBeHidden();
 
-      await page.getByRole("button", { name: "Sort Position descending" }).click();
+      // Position sorts best rank first on the first click.
+      await page.getByRole("button", { name: "Sort Position ascending" }).click();
       await expect(page).toHaveURL(
         hasQuery(trackerPath, {
-          dir: "desc",
+          dir: "asc",
           page: "1",
           pageSize: "25",
           sort: "position",
         }),
       );
-      await expect(page.getByRole("button", { name: "Clear Position sorting" })).toBeVisible();
+      await expect(page.getByRole("button", { name: "Sort Position descending" })).toBeVisible();
 
       await page.getByRole("button", { name: "Next page" }).click();
       await expect(page).toHaveURL(
-        hasQuery(trackerPath, { dir: "desc", page: "2", pageSize: "25" }),
+        hasQuery(trackerPath, { dir: "asc", page: "2", pageSize: "25" }),
       );
       await expectMountedTopLevelRows(rankTrackerBody(page), 25);
       await expect(page.getByText("26-50 of 50", { exact: true })).toBeVisible();

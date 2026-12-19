@@ -11,10 +11,11 @@ export async function configureSyntheticMeasurementPolicy(page: Page, projectRef
   const returnUrl = page.url();
   await page.goto(`/app/${projectRef}/settings/tracking#measurement-policy`);
   const card = page.locator("#measurement-policy");
+  const status = card.getByRole("status");
   await expect(
-    card.getByText("Configure measurement policy before running new checks.", { exact: true }),
+    status.filter({ hasText: "Configure measurement policy before running new checks." }),
   ).toBeVisible();
   await card.getByRole("button", { name: "Configure policy", exact: true }).click();
-  await expect(card.getByText("Measurement policy is configured.", { exact: true })).toBeVisible();
+  await expect(status.filter({ hasText: "Measurement policy is configured." })).toBeVisible();
   await page.goto(returnUrl);
 }

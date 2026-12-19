@@ -230,7 +230,12 @@ export function getSerpProvider(id: string) {
   }
 
   if (process.env.BISIBILITY_FAKE_PROVIDER === "1") {
-    const fake = fakeSerpProvider(provider.id, provider.label);
+    // The fake replaces provider requests, not the pricing contract that payment quotes use.
+    const fake: SerpProvider = {
+      ...fakeSerpProvider(provider.id, provider.label),
+      payment: provider.payment,
+      paymentFor: provider.paymentFor?.bind(provider),
+    };
     return developmentSerpProvider(fake) ?? fake;
   }
 

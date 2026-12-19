@@ -153,7 +153,9 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
+    /* Repeat the drawer selector: its specificity would otherwise keep the slide. */
     .panel[data-state],
+    .panel:is([data-side="right"], [data-side="left"], [data-side="bottom"])[data-state],
     .backdrop[data-state] {
       animation: none;
     }

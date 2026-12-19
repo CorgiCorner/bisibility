@@ -3,7 +3,7 @@ import "server-only";
 import { recordDomainVerifiedMilestone } from "@/lib/activity/account-milestone-extension";
 import { writeAudit } from "@/lib/auth/audit";
 import type { Prisma } from "@/lib/generated/prisma/client";
-import { ensureVerifiedDomainOverviewSnapshot } from "@/lib/operations/access-extension";
+import { ensureVerifiedDomainOverviewSnapshot } from "@/lib/operations/verified-domain-snapshot-extension";
 import {
   hasGscCreatorProfilePrefix,
   parseGscProperty,

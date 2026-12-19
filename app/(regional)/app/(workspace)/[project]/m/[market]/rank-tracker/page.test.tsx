@@ -32,6 +32,11 @@ const mocks = vi.hoisted(() => ({
 
 let capturedGridProps: Record<string, unknown> = {};
 
+// The challenge flag is an instance setting in the database; a unit render must not reach it.
+vi.mock("@/lib/challenge-report/feature", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/challenge-report/feature")>()),
+  projectSeoChallengeEnabled: async () => false,
+}));
 vi.mock("@/i18n/document-locale.server", () => ({
   resolveRegionalDocumentLocale: vi.fn(async () => ({ locale: "en", timeZone: "UTC" })),
 }));

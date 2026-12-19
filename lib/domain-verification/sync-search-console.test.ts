@@ -17,7 +17,7 @@ vi.mock("@/lib/auth/audit", () => ({ writeAudit: mocks.audit }));
 vi.mock("@/lib/activity/account-milestone-extension", () => ({
   recordDomainVerifiedMilestone: mocks.milestone,
 }));
-vi.mock("@/lib/operations/access-extension", () => ({
+vi.mock("@/lib/operations/verified-domain-snapshot-extension", () => ({
   ensureVerifiedDomainOverviewSnapshot: mocks.snapshot,
 }));
 

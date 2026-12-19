@@ -159,7 +159,8 @@ describe("Portalled suggestions inside a modal", () => {
     expect(selected).toHaveBeenCalledExactlyOnceWith(
       expect.objectContaining({ canonicalKey: "PL/Mazovia/Warsaw", kind: "city" }),
     );
-    expect((input as HTMLInputElement).value).toBe("Warsaw, Mazovia, Poland");
+    // The field shows the compact place and country; the canonical key above keeps the region.
+    expect((input as HTMLInputElement).value).toBe("Warsaw, Poland");
     expect(screen.getByRole("dialog", { name: "Tracking location" })).toBeTruthy();
     expect(closed).not.toHaveBeenCalled();
     expect(document.activeElement).toBe(input);

@@ -25,6 +25,7 @@ const rankRunActionStub = fileURLToPath(new URL("./rank-run-action-stubs.ts", im
 const prismaRuntimeStub = fileURLToPath(new URL("./prisma-runtime-stub.ts", import.meta.url));
 const imageStub = fileURLToPath(new URL("./next-image-stub.tsx", import.meta.url));
 const fontStub = fileURLToPath(new URL("./next-font-stub.ts", import.meta.url));
+const catalogFilesStub = fileURLToPath(new URL("./catalog-files-stub.ts", import.meta.url));
 export const rankRunActionBoundaries = {
   "@/lib/actions/rank-check-run-launch": rankRunActionStub,
 } as const;
@@ -190,6 +191,8 @@ export const runtimeAliases = {
   "next/image": imageStub,
   "next/link": runtimeStubs,
   "next/navigation": runtimeStubs,
+  "next/server": runtimeStubs,
+  "@/i18n/catalog-files.server": catalogFilesStub,
   "node:async_hooks": runtimeStubs,
   "node:crypto": runtimeStubs,
   "node:dns/promises": runtimeStubs,

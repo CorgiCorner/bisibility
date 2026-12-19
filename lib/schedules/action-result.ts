@@ -1,7 +1,11 @@
-import { ACTIVATION_REQUIRED_DETAIL } from "@/lib/api/responses";
 import type { CapacityFailure } from "@/lib/capacity/action";
 import { publishCapacityNotice } from "@/lib/capacity/notice-store";
-import { isActivationRequiredError } from "@/lib/operations/access-error";
+// Imported from its source, not from `@/lib/api/responses`: this module runs in client
+// components, and the responses module pulls `next/server` into the browser bundle.
+import {
+  ACTIVATION_REQUIRED_DETAIL,
+  isActivationRequiredError,
+} from "@/lib/operations/access-error";
 import { ZodError } from "zod";
 import {
   DataSyncStateError,

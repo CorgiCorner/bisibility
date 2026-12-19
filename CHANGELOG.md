@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.56.2] - 2026-12-19
+
+### Fixed
+
+- Side and bottom drawers open without the slide animation again when the system asks for reduced motion.
+- Database migrations complete again when `DATABASE_URL` sets a schema other than `public`.
+
 ## [0.56.1] - 2026-12-18
 
 ### Fixed

@@ -18,4 +18,4 @@ export const NotificationType = {
   system: "system",
 } as const;
 
-export { ProviderCostFeature } from "@/lib/generated/prisma/enums";
+export { ProviderCostFeature, Role } from "@/lib/generated/prisma/enums";

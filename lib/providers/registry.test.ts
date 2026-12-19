@@ -98,6 +98,23 @@ describe("local sequence provider gating", () => {
     expect(provider("local-sequence").label).toBe("Local rank test (fake)");
   });
 
+  it("keeps each provider's payment contract when the fake replaces its requests", async () => {
+    vi.stubEnv("BISIBILITY_FAKE_PROVIDER", "1");
+    vi.resetModules();
+    const { getSerpProvider: provider } = await import("./registry");
+    const { dataForSeoProvider } = await import("./serp/dataforseo");
+    const { serpApiProvider } = await import("./serp/serpapi");
+    const { resolveProviderPayment } = await import("@/lib/action-payment/provider-descriptor");
+    expect(provider("dataforseo").label).toBe("DataForSEO (fake)");
+    expect(resolveProviderPayment(provider("dataforseo"), "backlinks")).toEqual(
+      resolveProviderPayment(dataForSeoProvider, "backlinks"),
+    );
+    expect(resolveProviderPayment(provider("dataforseo"), "backlinks")).not.toBeNull();
+    expect(resolveProviderPayment(provider("serpapi"), "rank_check")).toEqual(
+      resolveProviderPayment(serpApiProvider, "rank_check"),
+    );
+  });
+
   it("does not register the adapter in production even when explicitly requested", async () => {
     vi.stubEnv("BISIBILITY_DEV_SERP_PROVIDER", "1");
     vi.stubEnv("NODE_ENV", "production");

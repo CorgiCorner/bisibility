@@ -24,3 +24,8 @@ export async function previewSerpOverviewFetchAction(): Promise<ComparisonPrevie
     ],
   };
 }
+
+/** Stories start without a saved overview; the fetch preview above drives the flow. */
+export async function readSavedSerpOverviewAction() {
+  return { run: null };
+}

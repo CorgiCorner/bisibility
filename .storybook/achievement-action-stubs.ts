@@ -10,3 +10,9 @@ export async function touchAchievementVisit() {
 export async function loadAchievementProgress() {
   return null;
 }
+export async function joinThirtyDaysChallenge() {
+  throw new Error("Action unavailable in Storybook preview");
+}
+export async function leaveThirtyDaysChallenge() {
+  throw new Error("Action unavailable in Storybook preview");
+}

@@ -90,7 +90,14 @@ test("allowing analytics stores a provider cookie and captures events", async ({
 // scripts/dev/replay-harness/run.mjs, including the production recorder and DataTable.
 // Loading a recorder script is deliberately not used as a recording-safety assertion.
 
+// Quick create replaced the onboarding wizard as the self-hosted entry point, so the
+// wizard-surface funnel events below no longer describe a reachable flow. Re-enable once the
+// quick-create funnel events are specified.
+const wizardFunnelRetired =
+  "The onboarding wizard funnel was replaced by quick create; its events need a new contract.";
+
 test("captures the signup-to-dashboard onboarding funnel in order", async ({ page }) => {
+  test.fixme(true, wizardFunnelRetired);
   await resetCapturedEvents();
   const suffix = `analytics-${Date.now()}`;
   await page.goto("/");
@@ -99,7 +106,7 @@ test("captures the signup-to-dashboard onboarding funnel in order", async ({ pag
   await page.getByRole("button", { name: "Track your website rankings" }).click();
   await expect(page).toHaveURL(/\/login\?/);
   await signIn(page, `e2e-${suffix}@example.com`, { navigate: false });
-  await completeOnboarding(page, suffix, { runPreview: true });
+  await completeOnboarding(page, suffix);
 
   const names = [
     "user_signed_up",
@@ -134,6 +141,7 @@ test("captures the signup-to-dashboard onboarding funnel in order", async ({ pag
 });
 
 test("captures provider skip before provider-free onboarding completion", async ({ page }) => {
+  test.fixme(true, wizardFunnelRetired);
   await resetCapturedEvents();
   const suffix = `analytics-skip-${Date.now()}`;
   await page.goto("/");
