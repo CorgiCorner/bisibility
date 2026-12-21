@@ -154,7 +154,14 @@ async function waitForHttp(url) {
 }
 
 async function warmDevelopmentRoutes() {
-  const paths = ["/login", "/onboarding", "/app/prj_e2e_warmup/dashboard"];
+  // The schedule preview answers GET with 405 after compiling. Compiled on demand instead, the
+  // first market creation's preview request was aborted mid-compile and the sheet stayed open.
+  const paths = [
+    "/login",
+    "/onboarding",
+    "/app/prj_e2e_warmup/dashboard",
+    "/api/check-schedules/preview",
+  ];
 
   for (const routePath of paths) {
     const response = await fetch(new URL(routePath, baseUrl), { redirect: "manual" });

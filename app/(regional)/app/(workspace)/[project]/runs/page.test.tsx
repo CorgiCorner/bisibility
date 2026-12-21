@@ -1,9 +1,11 @@
-import { redirect } from "@/tests/next-navigation";
+import { ProjectRunsCursorError } from "@/lib/runs/cursor";
+import { redirect, unstable_rethrow } from "@/tests/next-navigation";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import RunsPage from "./page";
 
 const mocks = vi.hoisted(() => ({
   content: vi.fn(() => null),
+  loadError: vi.fn(() => null),
   hasEnabledKeywordSchedule: vi.fn(),
   listProjectRuns: vi.fn(),
   readOperationSnapshot: vi.fn(),
@@ -13,6 +15,7 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("@/components/project-runs/ProjectRunsContent", () => ({
   ProjectRunsContent: mocks.content,
+  ProjectRunsLoadError: mocks.loadError,
 }));
 vi.mock("@/lib/queries/_auth", () => ({
   requireReadableProject: mocks.requireReadableProject,
@@ -134,5 +137,112 @@ describe("RunsPage", () => {
       { id: "project_1", name: "Example", publicId: projectRef },
       { cursor: null, limit: 20, source: "search_console", status: "all", view: "timeline" },
     );
+  });
+
+  it("logs stage, codes, and redacted message when listProjectRuns fails", async () => {
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    try {
+      const redactedSourceUrl = ["postgres", "admin:supersecret@db.internal:5432/app"].join("://");
+      const failure = Object.assign(
+        new Error(`${redactedSourceUrl} failed: invalid input syntax for type bigint: "1.5"`),
+        { code: "P2010", meta: { code: "22P02" } },
+      );
+      mocks.listProjectRuns.mockRejectedValueOnce(failure);
+
+      const rendered = await RunsPage({
+        params: Promise.resolve({ project: projectRef }),
+        searchParams: Promise.resolve({}),
+      });
+      const fallback = (
+        rendered.props.children as { props: { children: { props: Record<string, unknown> } } }
+      ).props.children.props;
+
+      expect(fallback).toMatchObject({ projectRef, stale: false });
+      expect(errorSpy).toHaveBeenCalledTimes(1);
+      const [label, payload] = errorSpy.mock.calls[0] as [string, Record<string, unknown>];
+      expect(label).toBe("[project-runs] Failed to load project runs");
+      expect(payload).toMatchObject({
+        databaseCode: "22P02",
+        errorCode: "P2010",
+        errorName: "Error",
+        hasCursor: false,
+        projectRef,
+        source: "all",
+        stage: "listProjectRuns",
+        status: "all",
+        view: "timeline",
+      });
+      expect(String(payload.message)).toContain("[REDACTED]");
+      expect(String(payload.message)).not.toContain("supersecret");
+      expect(String(payload.stack ?? "")).not.toContain("supersecret");
+    } finally {
+      errorSpy.mockRestore();
+    }
+  });
+
+  it("records the failing stage when readOperationSnapshot rejects", async () => {
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    try {
+      mocks.readOperationSnapshot.mockRejectedValueOnce(new Error("snapshot boom"));
+
+      const rendered = await RunsPage({
+        params: Promise.resolve({ project: projectRef }),
+        searchParams: Promise.resolve({}),
+      });
+      const fallback = (
+        rendered.props.children as { props: { children: { props: Record<string, unknown> } } }
+      ).props.children.props;
+
+      expect(fallback).toMatchObject({ projectRef, stale: false });
+      expect(errorSpy).toHaveBeenCalledTimes(1);
+      expect(errorSpy.mock.calls[0]?.[1]).toMatchObject({ stage: "readOperationSnapshot" });
+    } finally {
+      errorSpy.mockRestore();
+    }
+  });
+
+  it("does not log expected stale cursor errors", async () => {
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    try {
+      mocks.listProjectRuns.mockRejectedValueOnce(new ProjectRunsCursorError("stale cursor"));
+
+      const rendered = await RunsPage({
+        params: Promise.resolve({ project: projectRef }),
+        searchParams: Promise.resolve({ cursor: "old-cursor" }),
+      });
+      const fallback = (
+        rendered.props.children as { props: { children: { props: Record<string, unknown> } } }
+      ).props.children.props;
+
+      expect(fallback).toMatchObject({ projectRef, stale: true });
+      expect(errorSpy).not.toHaveBeenCalled();
+    } finally {
+      errorSpy.mockRestore();
+    }
+  });
+
+  it("rethrows Next.js control-flow errors without logging", async () => {
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    try {
+      const controlFlow = new Error("NEXT_REDIRECT");
+      mocks.listProjectRuns.mockRejectedValueOnce(controlFlow);
+      unstable_rethrow.mockImplementation((err) => {
+        if (err === controlFlow) {
+          throw err;
+        }
+      });
+
+      await expect(
+        RunsPage({
+          params: Promise.resolve({ project: projectRef }),
+          searchParams: Promise.resolve({}),
+        }),
+      ).rejects.toBe(controlFlow);
+      expect(unstable_rethrow).toHaveBeenCalledWith(controlFlow);
+      expect(errorSpy).not.toHaveBeenCalled();
+    } finally {
+      unstable_rethrow.mockImplementation(() => undefined);
+      errorSpy.mockRestore();
+    }
   });
 });

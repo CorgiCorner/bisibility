@@ -99,11 +99,48 @@ describe("GET operations", () => {
   });
 
   it("returns a non-cacheable degraded response when the snapshot cannot be read", async () => {
-    mocks.readOperationSnapshot.mockRejectedValue(new Error("snapshot unavailable"));
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    try {
+      mocks.readOperationSnapshot.mockRejectedValue(new Error("snapshot unavailable"));
 
-    const response = await GET(new Request("https://example.com/api/operations?project=prj_1"));
+      const response = await GET(new Request("https://example.com/api/operations?project=prj_1"));
 
-    expect(response.status).toBe(500);
-    expect(response.headers.get("cache-control")).toBe("private, no-store");
+      expect(response.status).toBe(500);
+      expect(response.headers.get("cache-control")).toBe("private, no-store");
+      expect(errorSpy).toHaveBeenCalledTimes(1);
+    } finally {
+      errorSpy.mockRestore();
+    }
+  });
+
+  it("logs redacted database diagnostics when reading operations fails", async () => {
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    try {
+      const redactedSourceUrl = ["postgres", "admin:supersecret@db.internal:5432/app"].join("://");
+      const error = Object.assign(
+        new Error(`${redactedSourceUrl} failed: invalid input syntax for type bigint: "1.5"`),
+        { code: "P2010", meta: { code: "22P02" } },
+      );
+      mocks.readOperationSnapshot.mockRejectedValue(error);
+
+      const response = await GET(new Request("https://example.com/api/operations?project=prj_1"));
+
+      expect(response.status).toBe(500);
+      expect(response.headers.get("cache-control")).toBe("private, no-store");
+      expect(errorSpy).toHaveBeenCalledTimes(1);
+      const [label, details] = errorSpy.mock.calls[0] as [string, Record<string, unknown>];
+      expect(label).toBe("[api/operations] Failed to read operations");
+      expect(details).toMatchObject({
+        databaseCode: "22P02",
+        errorCode: "P2010",
+        errorName: "Error",
+        projectRef: "prj_1",
+      });
+      expect(String(details.message)).toContain("invalid input syntax for type bigint");
+      expect(String(details.message)).not.toContain("supersecret");
+      expect(String(details.stack ?? "")).not.toContain("supersecret");
+    } finally {
+      errorSpy.mockRestore();
+    }
   });
 });

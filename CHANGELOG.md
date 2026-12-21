@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.56.3] - 2026-12-21
+
+### Fixed
+
+- Log redacted diagnostics (stage, error/database codes, truncated stack) when the runs page or `/api/operations` fails to load (CorgiCorner/bisibility#11).
+
 ## [0.56.2] - 2026-12-19
 
 ### Fixed
