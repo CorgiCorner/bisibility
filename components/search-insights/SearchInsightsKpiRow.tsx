@@ -10,8 +10,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { searchInsightsKpiGridClassName } from "./search-insights-skeleton-layout";
 
 export type ConversionsKpiSlot =
-  | { href: string; kind: "connect" }
-  | { kind: "value"; kpi: SearchInsightsKpi };
+  { href: string; kind: "connect" } | { kind: "value"; kpi: SearchInsightsKpi };
 
 export type SearchInsightsKpiRowProps = {
   /** Conversions for the same period, or a connect card when no source is connected. */

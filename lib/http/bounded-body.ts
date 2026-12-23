@@ -1,8 +1,7 @@
 import "server-only";
 
 export type BoundedBody =
-  | { bytes: Buffer; ok: true }
-  | { ok: false; reason: "too_large" | "unreadable" };
+  { bytes: Buffer; ok: true } | { ok: false; reason: "too_large" | "unreadable" };
 
 /**
  * Reads at most `limit` bytes from a request. An oversized body is refused as soon as the

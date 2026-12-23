@@ -23,8 +23,7 @@ type BodyOptions = {
 };
 
 type RateLimitResult =
-  | { headers: Headers; response?: never }
-  | { headers?: never; response: Response };
+  { headers: Headers; response?: never } | { headers?: never; response: Response };
 
 type AuthResult =
   | { headers: Headers; response?: never; token: VerifiedMigrationToken }

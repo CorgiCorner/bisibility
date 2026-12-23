@@ -215,7 +215,7 @@
         "previousResult": "ผลลัพธ์ที่สำเร็จก่อนหน้านี้ การวิเคราะห์ที่ล้มเหลวไม่ได้แทนที่ผลลัพธ์นั้น"
       },
       "referringDomainsPanel": {
-        "promptDescription": "Showing referring domains grouped from fetched link rows. Load the full referring domains list directly from the index (estimated {count, number} total).",
+        "promptDescription": "แสดงโดเมนอ้างอิงที่จัดกลุ่มจากแถวลิงก์ที่ดึงมา โหลดรายการโดเมนอ้างอิงทั้งหมดโดยตรงจากดัชนี (โดยประมาณทั้งหมด {count, number})",
         "loadButton": "Load referring domains",
         "loading": "Loading referring domains...",
         "loadNext": "Load next 100 domains",

@@ -44,6 +44,8 @@ export function ConnectedAppsSection({
         return scopeCopy("write");
       case "admin":
         return scopeCopy("admin");
+      case "api:assistant":
+        return scopeCopy("assistant");
       case "tokens:write":
         return scopeCopy("tokens");
       default:

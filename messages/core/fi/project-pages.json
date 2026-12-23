@@ -113,7 +113,9 @@
         "invalid_key": "PageSpeed Insights -API-avain hylättiin.",
         "no_sample": "Valitse tähän projektiin kuuluvat sivut.",
         "not_connected": "Yhdistä PageSpeed Insights ennen tarkistusta.",
-        "quota": "PageSpeed Insights -kiintiö täyttyi. Yritä myöhemmin uudelleen."
+        "quota": "PageSpeed Insights -kiintiö täyttyi. Yritä myöhemmin uudelleen.",
+        "included_project_limit": "Tämä projekti saavutti sisältyvien tarkistusten päivärajan. Yritä huomenna uudelleen tai lisää oma PageSpeed Insights -API-avain.",
+        "included_unavailable": "Sisältyvät tarkistukset eivät ole nyt käytettävissä. Yritä myöhemmin uudelleen tai lisää oma PageSpeed Insights -API-avain."
       },
       "milliseconds": "{value} ms",
       "needsWork": "Parannettavaa",

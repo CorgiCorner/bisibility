@@ -3,6 +3,8 @@ import type { ApiContext } from "./context";
 export function researchWorkspaceRoute(ctx: ApiContext) {
   const [first, projectId, resource] = ctx.path;
   if (first !== "projects" || !projectId) return null;
+  if (resource === "assistant")
+    return import("./assistant").then((routes) => routes.assistantRoute(ctx));
   if (resource === "model-playground")
     return import("./model-playground").then((routes) => routes.modelPlaygroundRoute(ctx));
   if (resource === "prompt-tracker" || resource === "prompt-research") {

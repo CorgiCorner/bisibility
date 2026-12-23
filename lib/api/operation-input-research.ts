@@ -26,6 +26,7 @@ import {
   relevantPageBodySchema,
 } from "./domain-overview";
 import { metricsBodySchema, researchQuerySchema } from "./keyword-research";
+import { weakSpotsBodySchema } from "./keyword-weak-spots";
 import { querySchema as locationQuerySchema } from "./locations";
 import { noInput, type OperationInput, zodInput } from "./operation-input-helpers";
 import { projectOverviewQuerySchema } from "./project-overview";
@@ -71,6 +72,20 @@ export const researchOperationInputs = {
   getKeywordMetrics: {
     body: zodInput(
       metricsBodySchema.extend({
+        connection_id: z
+          .string()
+          .trim()
+          .min(1)
+          .max(120)
+          .regex(/^conn_[a-z][a-z0-9]{23}$/)
+          .optional(),
+      }),
+      { keys: "wire" },
+    ),
+  },
+  findKeywordWeakSpots: {
+    body: zodInput(
+      weakSpotsBodySchema.extend({
         connection_id: z
           .string()
           .trim()

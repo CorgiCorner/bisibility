@@ -205,6 +205,7 @@ describe.skipIf(!process.env.PROVIDER_UI_TEST_DATABASE_URL)(
         data: { projectId: project.id, frequency: "manual", timezone: "UTC", serpDepth: 20 },
       });
       const config = structuredClone(f.config);
+      config.adapters[0].providerId = "synthetic";
       config.freshness = {
         configurationRevision: "synthetic-local-freshness-v1",
         manualTtlMs: 3600000,

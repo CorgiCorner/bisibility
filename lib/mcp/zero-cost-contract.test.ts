@@ -9,6 +9,7 @@ const paidTools = [
   "load_more_backlink_rows",
   "research_keywords",
   "get_keyword_metrics",
+  "find_keyword_weak_spots",
   "list_ranked_keyword_suggestions",
   "run_rank_check",
   "analyze_brand_visibility",

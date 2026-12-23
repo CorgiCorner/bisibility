@@ -1,3 +1,4 @@
+import { IOS_OAUTH_CLIENT_ID } from "@/lib/auth/oauth-policy";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import { describe, expect, it, vi } from "vitest";
 import type { HistoryExportAuthority } from "./export-authority";
@@ -42,6 +43,11 @@ function database() {
       findFirst: vi
         .fn<RetainedCredentialReadPort["oauthConsent"]["findFirst"]>()
         .mockResolvedValue({ scopes: ["read"] }),
+    },
+    oauthRefreshToken: {
+      findMany: vi
+        .fn<RetainedCredentialReadPort["oauthRefreshToken"]["findMany"]>()
+        .mockResolvedValue([{ scopes: ["api:read"] }]),
     },
   };
 }
@@ -151,6 +157,26 @@ describe("retained project read credentials", () => {
         ).rejects.toMatchObject({ code: "forbidden" });
       }
     }
+  });
+  it("accepts the app's own scopes without a consent row while its sign-in lives", async () => {
+    const context: HistoryExportAuthority = {
+      actor: { id: "user-db" },
+      credential: { id: IOS_OAUTH_CLIENT_ID, kind: "oauth_client" },
+      credentialId: IOS_OAUTH_CLIENT_ID,
+      transport: "personal_token",
+    };
+    const read = (db: ReturnType<typeof database>) => {
+      const binding = retainedProjectReadAuthority(project.id, context);
+      return authorizeRetainedProjectRead(db, binding, context.actor, project, "entity_match");
+    };
+    const db = database();
+    db.oauthClient.findUnique.mockResolvedValue({ disabled: false, scopes: ["api:read"] });
+    db.oauthConsent.findFirst.mockResolvedValue(null);
+    await expect(read(db)).resolves.toMatchObject({ grant: { role: "viewer" } });
+    const revoked = database();
+    revoked.oauthClient.findUnique.mockResolvedValue({ disabled: false, scopes: ["api:read"] });
+    revoked.oauthRefreshToken.findMany.mockResolvedValue([]);
+    await expect(read(revoked)).rejects.toMatchObject({ code: "forbidden" });
   });
   it("refuses disabled OAuth, consent loss, consent scope loss and deactivated users", async () => {
     for (const mode of ["disabled", "consent", "scopes", "deactivated", "membership"] as const) {

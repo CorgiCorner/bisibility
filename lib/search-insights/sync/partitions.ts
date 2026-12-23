@@ -22,9 +22,7 @@ import { chunk, numberValue } from "./rows";
 const WRITE_CHUNK_SIZE = 1_000;
 const PARTITION_TRANSACTION_TIMEOUT_MS = 120_000;
 export type PartitionDimensions =
-  | readonly ["page"]
-  | readonly ["query"]
-  | readonly ["query", "page"];
+  readonly ["page"] | readonly ["query"] | readonly ["query", "page"];
 export type PartitionProvenance = {
   capHit: boolean;
   pages: number;

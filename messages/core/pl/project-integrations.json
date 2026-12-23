@@ -68,7 +68,9 @@
       "costHelp": "Opcjonalny koszt jednego sprawdzenia pozycji w USD przy ustawionej głębokości – w DataForSEO Live Top 10 kosztuje od ok. 0,004 do 0,008 USD, a Top 100 od ok. 0,022 do 0,044 USD, ponieważ sprawdzenie może zostać odczytane dwukrotnie. W ustawieniach projektu możesz wyłączyć przywracanie wyników, aby płacić za jedną stronę na sprawdzenie.",
       "testPassedUnsavedMessage": "Test zakończony pomyślnie. Kliknij {action}, aby zapisać połączenie.",
       "connectionSaved": "Połączenie z {provider} zostało zapisane.",
-      "connectionSavedTraffic": "Połączenie z {provider} zostało zapisane. Synchronizacja danych o ruchu czeka w kolejce."
+      "connectionSavedTraffic": "Połączenie z {provider} zostało zapisane. Synchronizacja danych o ruchu czeka w kolejce.",
+      "pagespeedIncludedHelp": "Sprawdzanie działa już bez klucza. Dodaj własny, aby korzystać ze swojego limitu Google.",
+      "pagespeedGetKey": "Pobierz klucz API od Google"
     },
     "oauth": {
       "gscSyncSchedule": "Import z Search Console i sprawdzanie indeksowania stron działają codziennie po włączeniu. Możesz je wstrzymać w sekcji „Harmonogramy”.",
@@ -200,7 +202,10 @@
       "ahrefsDescription": "Codzienny Domain Rating Twojej domeny. Ten endpoint jest bezpłatny.",
       "notConnected": "Niepołączony",
       "dataforseoDescription": "Śledzenie pozycji, analiza słów kluczowych i linków zwrotnych. Rozlicza DataForSEO.",
-      "connectionPaused": "Połączenie wstrzymane"
+      "connectionPaused": "Połączenie wstrzymane",
+      "included": "W cenie",
+      "useOwnKey": "Użyj własnego klucza",
+      "pagespeedIncludedDescription": "Sprawdzanie Core Web Vitals jest w cenie. Nie trzeba niczego konfigurować."
     },
     "meta": {
       "labels": {

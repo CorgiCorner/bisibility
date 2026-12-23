@@ -43,6 +43,13 @@
     "history": "Lịch sử",
     "emptyHistory": "Chưa có cuộc trò chuyện nào.",
     "empty": "Hãy đặt câu hỏi về dự án này.",
+    "starters": {
+      "rankings": "Giải thích thay đổi thứ hạng gần đây",
+      "visibility": "Tóm tắt khả năng hiển thị",
+      "competitors": "Tìm hiểu đối thủ cạnh tranh",
+      "keywords": "Đề xuất từ khóa",
+      "tracking": "Chuẩn bị theo dõi"
+    },
     "input": "Nhắn cho trợ lý",
     "send": "Gửi",
     "stop": "Dừng",
@@ -106,7 +113,11 @@
       "assistant_paused": "Trợ lý AI đang tạm dừng. Vui lòng thử lại sau.",
       "team_daily_limit": "Nhóm của bạn đã đạt giới hạn credit AI trả phí trong ngày hôm nay. Giới hạn đặt lại vào nửa đêm UTC; câu trả lời dùng khóa riêng của bạn vẫn hoạt động.",
       "team_concurrency_limit": "Nhóm của bạn đã đạt số lượng tối đa câu trả lời AI trả phí đang chạy cùng lúc. Hãy đợi một câu hoàn tất rồi thử lại.",
-      "activation_required": "Hãy kích hoạt gói trả phí để thực hiện hành động này."
+      "activation_required": "Hãy kích hoạt gói trả phí để thực hiện hành động này.",
+      "consent_required": "Hãy đồng ý gửi dữ liệu cho nhà cung cấp AI trước khi hỏi.",
+      "free_questions_used": "Bạn đã dùng hết các câu hỏi miễn phí.",
+      "free_budget_exhausted": "Các câu hỏi miễn phí của tháng này đã hết. Hãy thử lại vào tháng sau.",
+      "free_paused": "Các câu hỏi miễn phí hiện đang tạm dừng. Vui lòng thử lại sau."
     },
     "statuses": {
       "proposed": "Đã đề xuất",

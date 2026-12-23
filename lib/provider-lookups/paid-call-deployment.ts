@@ -39,6 +39,17 @@ export function deploymentEstimate(value: number, fractionDigits: 4 | 6): string
   return serialized;
 }
 
+/** Each request reserves its own price, so parallel requests never ask for the whole call again. */
+function requestEstimate(costCents: number, quantity: number, requests: number | undefined) {
+  if (requests === undefined || requests === 1) return undefined;
+  if (!Number.isSafeInteger(requests) || requests < 1)
+    throw new RangeError("Deployment execution needs a positive number of requests.");
+  return {
+    costCents: deploymentEstimate(costCents / requests, 4),
+    quantity: deploymentEstimate(quantity / requests, 6),
+  };
+}
+
 export async function runDeploymentPaidCall<T extends { costCents: number }>(input: {
   attribution: ProviderRequestAttribution;
   call: (credentials: ProviderCredentials, usage: ProviderRequestAttribution) => Promise<T>;
@@ -47,6 +58,8 @@ export async function runDeploymentPaidCall<T extends { costCents: number }>(inp
   credential?: ProviderCredential;
   estimatedCostCents: number;
   estimatedQuantity: number;
+  /** Equal requests inside this call. The estimate above covers all of them. */
+  requests?: number;
   provider: string;
   maxCostCents?: number;
   costLimit?: RequestCostLimit;
@@ -61,6 +74,11 @@ export async function runDeploymentPaidCall<T extends { costCents: number }>(inp
         credential: input.credential,
         estimatedCostCents: deploymentEstimate(input.estimatedCostCents, 4),
         estimatedQuantity: deploymentEstimate(input.estimatedQuantity, 6),
+        attemptEstimate: requestEstimate(
+          input.estimatedCostCents,
+          input.estimatedQuantity,
+          input.requests,
+        ),
         operationKey,
         provider: input.provider,
         maxCostCents: input.maxCostCents,

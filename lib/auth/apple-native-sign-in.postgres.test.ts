@@ -212,7 +212,7 @@ describe.skipIf(!process.env.PROVIDER_UI_TEST_DATABASE_URL)("native Sign in with
       access_token: expect.any(String),
       expires_in: 900,
       refresh_token: expect.any(String),
-      scope: "openid profile email offline_access api:read api:write",
+      scope: "openid profile email offline_access api:read api:write api:assistant",
       token_type: "Bearer",
     });
     expect(result.body.access_token).not.toContain(".");

@@ -207,10 +207,12 @@ function TooltipContent({
       });
 
   if (isDescription) {
+    // While open, the primitive adds the id of the visible tooltip, which holds the same text. Naming
+    // the hidden copy as well would make assistive technology read the description twice.
+    const ownDescriptionId = disabled || open ? undefined : descriptionId;
     childElement = cloneElement(childElement as ReactElement<Record<string, unknown>>, {
-      "aria-describedby": disabled
-        ? childProps["aria-describedby"]
-        : [childProps["aria-describedby"], descriptionId].filter(Boolean).join(" "),
+      "aria-describedby":
+        [childProps["aria-describedby"], ownDescriptionId].filter(Boolean).join(" ") || undefined,
       "aria-label": childProps["aria-label"],
       "aria-labelledby": childProps["aria-labelledby"],
     });

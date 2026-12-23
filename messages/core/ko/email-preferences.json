@@ -17,7 +17,7 @@
       "notificationDescription": "이 프로젝트의 해당 유형 이메일을 더 이상 받지 않아요. 다른 이메일 설정은 그대로 유지돼요.",
       "notificationSuccess": "이 프로젝트의 해당 유형 이메일을 더 이상 받지 않아요.",
       "siteAuditAllTitle": "Stop all Site Audit emails?",
-      "siteAuditAllDescription": "You will stop receiving scheduled and manual Site Audit summary emails across all your projects.",
+      "siteAuditAllDescription": "모든 프로젝트에서 예약 및 수동 사이트 감사 요약 이메일 수신을 중단해요.",
       "siteAuditAllSuccess": "You are unsubscribed from all Site Audit notification emails."
     },
     "button": {

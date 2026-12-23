@@ -6,7 +6,7 @@ import type {
 import type { AssistantEffort } from "./effort";
 import type { KeyRejection } from "./key-rejection";
 import type { AssistantUsage } from "./pricing";
-import type { AssistantErrorCode, AssistantProvider, FundingMode } from "./wire";
+import type { AssistantErrorCode, AssistantProvider, RunFundingMode } from "./wire";
 
 export type ProviderEvent =
   | { type: "text-delta"; text: string }
@@ -69,14 +69,14 @@ export type ProviderRequest = {
   provider: AssistantProvider;
   model: string;
   apiKey: string;
-  funding: FundingMode;
+  funding: RunFundingMode;
   body: AssistantPromptBody;
   effort: AssistantEffort | null;
   signal: AbortSignal;
   timeoutMs: number;
 };
 
-export function statusError(status: number, funding: FundingMode): AssistantErrorCode {
+export function statusError(status: number, funding: RunFundingMode): AssistantErrorCode {
   if (status === 401 || status === 403)
     return funding === "byok" ? "byok_invalid" : "provider_unavailable";
   if (status === 402) return "provider_unavailable";

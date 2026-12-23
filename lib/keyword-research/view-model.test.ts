@@ -65,3 +65,31 @@ it("filters the full keyword text case-insensitively together with metric filter
   expect(applyResearchFilters(rows, { ...emptyResearchFilters, query: "missing" })).toEqual([]);
   expect(applyResearchFilters(rows, { ...emptyResearchFilters, query: "  " })).toHaveLength(3);
 });
+
+it("counts only the top filter and tests checked competitors at the selected threshold", () => {
+  const result = {
+    domain: "example.org",
+    position: 4,
+    domainRank: 100,
+    own: false,
+    title: null,
+    url: null,
+  };
+  const checked = row({
+    serpStrength: {
+      checkedAt: "2026-12-07T00:00:00Z",
+      results: [
+        result,
+        { ...result, position: 1, own: true, domainRank: 0 },
+        { ...result, position: 2, domainRank: null },
+      ],
+    },
+  });
+  const rows = [row(), checked];
+  const filters = { ...emptyResearchFilters, weakSpotThreshold: 150 as const };
+  expect(activeResearchFilterCount(filters)).toBe(0);
+  expect(activeResearchFilterCount({ ...filters, weakSpotTop: 5 })).toBe(1);
+  expect(applyResearchFilters(rows, { ...filters, weakSpotTop: 3 })).toEqual([]);
+  expect(applyResearchFilters(rows, { ...filters, weakSpotTop: 5 })).toEqual([checked]);
+  expect(applyResearchFilters(rows, { ...emptyResearchFilters, weakSpotTop: 10 })).toEqual([]);
+});

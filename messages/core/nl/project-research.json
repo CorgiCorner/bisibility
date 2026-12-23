@@ -231,6 +231,36 @@
       "difficultyUnavailable": "KD niet beschikbaar",
       "cpcUnavailable": "CPC niet beschikbaar",
       "trendAria": "Maandelijkse trend in zoekvolume voor {keyword}"
+    },
+    "weakSpots": {
+      "column": "Zwakke sites",
+      "count": "{count, plural, one {# zwakke} other {# zwakke}}",
+      "from": "vanaf plek {position}",
+      "none": "Geen zwakke",
+      "unchecked": "Niet gecheckt",
+      "unknown": "Sterkte onbekend",
+      "find": "Zwakke sites zoeken ({count, number})",
+      "limit": "Maximaal {limit, number} zoekwoorden tegelijk",
+      "title": "Wie staat er vandaag in Google",
+      "hint": "Check of er kleine sites in de top 10 staan die je kunt inhalen.",
+      "check": "Dit zoekwoord checken",
+      "again": "Nu vernieuwen",
+      "hard": "Geen enkele zwakke site. Hier kom je er moeilijker tussen.",
+      "verdict": "{count, plural, one {# zwakke site} other {# zwakke sites}} in de top 10, de hoogste op plek {position}.",
+      "verdictUnknown": "De sterkte van {count, plural, one {# site} other {# sites}} is onbekend, dus er kunnen hier toch zwakke sites staan.",
+      "weak": "Zwak",
+      "own": "Jouw site",
+      "address": "Adres niet beschikbaar",
+      "caption": "Het getal is de domeinsterkte van 0 tot 1000 op basis van links, van DataForSEO. Gecheckt op {date}.",
+      "filters": "Zwakke sites in Google",
+      "top": "Zwakke site in de top {top}",
+      "threshold": "Zwak betekent een domeinsterkte onder",
+      "quote": "Google-resultaten en domeinsterkte voor {count, plural, one {# zoekwoord} other {# zoekwoorden}}",
+      "confirm": "Checken",
+      "running": "Zwakke sites zoeken",
+      "partial": "{failed, number} van {total, plural, one {# zoekwoord} other {# zoekwoorden}} konden niet worden gecheckt. Je kunt het opnieuw proberen.",
+      "unavailable": "De posities zijn opgeslagen, maar DataForSEO gaf geen domeinsterkte terug. Controleer of je DataForSEO-account toegang heeft tot de Backlinks API.",
+      "inProgress": "Deze zoekwoorden worden al gecheckt. Probeer het zo meteen opnieuw."
     }
   }
 }

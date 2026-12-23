@@ -128,6 +128,21 @@ test("a new directory lands in exactly one slice", () => {
   }
 });
 
+test("a build skips the type check only when a separate job owns it", () => {
+  const commands = (env) => {
+    const events = [];
+    runBuild({ env, projects: ["slice.json"], spawn: (_executable, args) => { events.push(args[0]); return { status: 0 }; } });
+    return events;
+  };
+  const checker = "node_modules/typescript/lib/tsc.js";
+  assert.ok(commands({}).includes(checker));
+  assert.ok(commands({ CI_TYPES_CHECKED_SEPARATELY: "" }).includes(checker));
+  assert.deepEqual(commands({ CI_TYPES_CHECKED_SEPARATELY: "1" }), commands({}).filter((entry) => entry !== checker));
+  // The separate job must see the generated route types too.
+  const { scripts } = JSON.parse(fs.readFileSync("package.json", "utf8"));
+  assert.match(scripts["pretypecheck:slices"], /&& next typegen$/);
+});
+
 test("typecheck projects are written after next typegen", () => {
   const events = [];
   const result = runBuild({

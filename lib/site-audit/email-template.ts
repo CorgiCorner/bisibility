@@ -15,9 +15,7 @@ import {
 } from "./issue-overview";
 
 export type SiteAuditEmailContext =
-  | { kind: "unverified"; limit: number }
-  | { kind: "free_cap"; limit: number }
-  | { kind: "paid" };
+  { kind: "unverified"; limit: number } | { kind: "free_cap"; limit: number } | { kind: "paid" };
 
 export type SiteAuditEmailBase = {
   locale: AppLocale;

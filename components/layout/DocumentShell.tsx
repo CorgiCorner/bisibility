@@ -14,6 +14,7 @@ import { resolveServerAnalyticsUser } from "@/lib/analytics/server-user";
 import { appExtensions } from "@/lib/app-extensions";
 import { getSessionReference } from "@/lib/auth/session";
 import { sessionHintInitScript } from "@/lib/auth/session-hint";
+import { demoModeDeclared } from "@/lib/demo/config";
 import { themeInitScript } from "@/lib/theme/browser-theme";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
@@ -41,10 +42,12 @@ export async function DocumentShell({
   setRequestLocale(locale);
   const environment = process.env;
   const provider = resolveAnalyticsProvider(process.env);
+  const isDemo = demoModeDeclared(environment);
   const [consent, session] = providerRequiresConsent(provider)
     ? await Promise.all([readConsentFromCookies(), getSessionReference()])
     : [pendingConsent(), null];
-  const analyticsUser = session ? await resolveServerAnalyticsUser(session.user.id, consent) : null;
+  const analyticsUser =
+    session && !isDemo ? await resolveServerAnalyticsUser(session.user.id, consent) : null;
 
   return (
     <html
@@ -62,7 +65,7 @@ export async function DocumentShell({
       </head>
       <body suppressHydrationWarning>
         <AnalyticsRuntime
-          authenticated={Boolean(session)}
+          authenticated={Boolean(session) && !isDemo}
           consent={consent}
           provider={provider}
           userId={analyticsUser?.distinctId}

@@ -37,8 +37,7 @@ const RANK_CONTENT_FIELDS = [
 ] as const;
 
 export type ScheduleCreateInput =
-  | { kind: "rank"; input: CreateCheckScheduleInput }
-  | { kind: "ai"; input: ScheduleInput };
+  { kind: "rank"; input: CreateCheckScheduleInput } | { kind: "ai"; input: ScheduleInput };
 
 export type ScheduleUpdateInput =
   | { kind: "rank"; input: UpdateCheckScheduleInput }

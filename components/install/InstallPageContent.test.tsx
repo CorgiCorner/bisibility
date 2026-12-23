@@ -191,15 +191,19 @@ describe("InstallPageContent", () => {
     );
 
     expect(curlBlock.textContent).toBe(expectedCurl);
-    expect(screen.getByText("curl", { selector: "span" })).toHaveStyle({ color: "var(--blue)" });
-    expect(screen.getByText("-H", { selector: "span" })).toHaveStyle({ color: "var(--blue)" });
+    expect(screen.getByText("curl", { selector: "span" })).toHaveInlineStyle({
+      color: "var(--blue)",
+    });
+    expect(screen.getByText("-H", { selector: "span" })).toHaveInlineStyle({
+      color: "var(--blue)",
+    });
     expect(
       screen.getByText(
         (_content, element) =>
           element?.tagName === "SPAN" && element.textContent === '"Authorization: Bearer ',
       ),
-    ).toHaveStyle({ color: "var(--green)" });
-    expect(screen.getByText("$BISIBILITY_API_KEY", { selector: "span" })).toHaveStyle({
+    ).toHaveInlineStyle({ color: "var(--green)" });
+    expect(screen.getByText("$BISIBILITY_API_KEY", { selector: "span" })).toHaveInlineStyle({
       color: "var(--accent)",
     });
     expect(

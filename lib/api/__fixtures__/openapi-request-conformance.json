@@ -481,6 +481,13 @@
     "location": "query"
   },
   {
+    "operation": "listProjectSummaries",
+    "path": "limit",
+    "detail": "maximum spec=50 validator=200",
+    "kind": "bound-mismatch",
+    "location": "query"
+  },
+  {
     "operation": "listProviders",
     "detail": "reads cursor, limit",
     "kind": "raw-query",

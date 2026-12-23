@@ -5,6 +5,7 @@ import { recordAppAction } from "@/lib/activity/app-mutation";
 import { writeAudit } from "@/lib/auth/audit";
 import { prisma } from "@/lib/db/prisma";
 import { deploymentMode } from "@/lib/deployment/deployment";
+import { isProjectDomainVerified } from "@/lib/domain-verification/status";
 import { resolveOwnersPaidCoverage } from "@/lib/operations/access-extension";
 import { readOverviewRefreshPolicy } from "@/lib/project-overview-refresh/policy";
 import {
@@ -54,7 +55,6 @@ async function buildScheduleSnapshot(projectPublicId: string, action: "read" | "
         id: true,
         publicId: true,
         domain: true,
-        domainVerifiedAt: true,
         ownerId: true,
         overviewSchedule: {
           select: {
@@ -76,7 +76,10 @@ async function buildScheduleSnapshot(projectPublicId: string, action: "read" | "
   ]);
 
   const isCloud = deploymentMode() === "cloud";
-  const isVerified = isCloud && project.domainVerifiedAt !== null;
+  const isVerified =
+    isCloud &&
+    project.domain !== null &&
+    (await isProjectDomainVerified(project.id, project.domain));
   const isPaid = isVerified
     ? (await resolveOwnersPaidCoverage([project.ownerId])).has(project.ownerId)
     : false;

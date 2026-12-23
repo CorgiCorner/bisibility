@@ -11,6 +11,7 @@ import { dispatchLocalMonitorTool } from "./local-monitor-tools";
 import { dispatchLoopClosureTool } from "./loop-closure-tools";
 import { dispatchMeasurementPolicy } from "./measurement-policy-tools";
 import { operationPath } from "./operation-path";
+import { dispatchProjectDataTool } from "./project-data-tools";
 import { validateMcpPublicIds } from "./public-id-input";
 import { dispatchRankRunTool } from "./rank-run-tools";
 import { dispatchResearchWorkspaceTool } from "./research-workspace-tools";
@@ -43,6 +44,8 @@ function dispatchToRest(name: string, input: ToolArgs): RestCall {
   validateMcpPublicIds(name, input);
   const aiSearchRoute = dispatchAiSearchTool(name, input);
   if (aiSearchRoute) return aiSearchRoute;
+  const projectDataRoute = dispatchProjectDataTool(name, input);
+  if (projectDataRoute) return projectDataRoute;
   const domainRoute = dispatchDomainVerification(name, input);
   if (domainRoute) return domainRoute;
   const measurementPolicyRoute = dispatchMeasurementPolicy(name, input);

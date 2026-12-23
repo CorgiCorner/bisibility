@@ -138,7 +138,9 @@
         "invalid_key": "PageSpeed Insights API raktas buvo atmestas.",
         "no_sample": "Paleiskite svetainės auditą, kad pasirinktumėte tikrintinus puslapius.",
         "not_connected": "Prieš tikrindami prijunkite PageSpeed Insights.",
-        "quota": "PageSpeed Insights kvota išnaudota. Pabandykite vėliau."
+        "quota": "PageSpeed Insights kvota išnaudota. Pabandykite vėliau.",
+        "included_project_limit": "Šis projektas pasiekė įtrauktų patikrų dienos limitą. Pabandykite rytoj arba pridėkite savo PageSpeed Insights API raktą.",
+        "included_unavailable": "Įtrauktos patikros šiuo metu nepasiekiamos. Pabandykite vėliau arba pridėkite savo PageSpeed Insights API raktą."
       },
       "goodHint": "Gera: LCP iki 2,5 s, INP iki 200 ms, CLS iki 0,1",
       "milliseconds": "{value} ms",

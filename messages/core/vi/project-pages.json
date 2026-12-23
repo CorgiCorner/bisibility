@@ -113,7 +113,9 @@
         "invalid_key": "Khóa API PageSpeed Insights bị từ chối.",
         "no_sample": "Hãy chọn các trang thuộc dự án này.",
         "not_connected": "Hãy kết nối PageSpeed Insights trước khi kiểm tra.",
-        "quota": "Đã hết hạn mức PageSpeed Insights. Vui lòng thử lại sau."
+        "quota": "Đã hết hạn mức PageSpeed Insights. Vui lòng thử lại sau.",
+        "included_project_limit": "Dự án này đã đạt giới hạn kiểm tra có sẵn trong ngày. Hãy thử lại vào ngày mai hoặc thêm khóa API PageSpeed Insights của riêng bạn.",
+        "included_unavailable": "Tính năng kiểm tra có sẵn hiện không khả dụng. Hãy thử lại sau hoặc thêm khóa API PageSpeed Insights của riêng bạn."
       },
       "milliseconds": "{value} ms",
       "needsWork": "Cần cải thiện",

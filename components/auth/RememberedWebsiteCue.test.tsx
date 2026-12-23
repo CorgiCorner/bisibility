@@ -34,7 +34,7 @@ describe("RememberedWebsiteCue", () => {
     });
     fireEvent.load(probe);
 
-    expect(screen.getByTestId("remembered-website-favicon")).toHaveStyle({
+    expect(screen.getByTestId("remembered-website-favicon")).toHaveInlineStyle({
       backgroundImage: 'url("https://www.google.com/s2/favicons?domain=www.example.com&sz=32")',
       backgroundSize: "cover",
     });

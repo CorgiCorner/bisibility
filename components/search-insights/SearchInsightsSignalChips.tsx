@@ -25,8 +25,7 @@ export type SearchInsightsSignalChipsProps = {
 };
 
 export type SearchInsightsSignalResult =
-  | { state: "error" }
-  | { state: "ready"; signals: SearchInsightsSignals };
+  { state: "error" } | { state: "ready"; signals: SearchInsightsSignals };
 
 function Chip({
   count,

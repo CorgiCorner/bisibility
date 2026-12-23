@@ -79,7 +79,7 @@ describe("OtpStep resend action", () => {
       minHeight: "36px",
       padding: "0",
     });
-    expect(resend).not.toHaveStyle({
+    expect(resend).not.toHaveInlineStyle({
       backgroundColor: "var(--accent-soft)",
       borderRadius: "8px",
       paddingInline: "11px",
@@ -99,7 +99,7 @@ describe("OtpStep resend action", () => {
     expect(resend.style.getPropertyValue("--control-background-color")).toBe("transparent");
     expect(resend).toHaveStyle("--control-border: none");
     expect(resend).toHaveStyle("--control-disabled-opacity: 1");
-    expect(resend).not.toHaveStyle({
+    expect(resend).not.toHaveInlineStyle({
       backgroundColor: "var(--bg-sunken)",
       paddingInline: "11px",
     });
@@ -111,12 +111,16 @@ describe("OtpStep resend action", () => {
 
     const resend = screen.getByRole("button", { name: "Resend code" });
 
-    expect(resend).toHaveStyle("--control-color: var(--fg); --control-text-decoration: none");
+    expect(resend).toHaveInlineStyle({
+      "--control-color": "var(--fg)",
+      "--control-text-decoration": "none",
+    });
     view.rerender(<Harness cooldownRemaining={56} />);
 
-    expect(screen.getByRole("button", { name: "Resend in 0:56" })).toHaveStyle(
-      "--control-disabled-color: var(--fg-muted); --control-disabled-text-decoration: none",
-    );
+    expect(screen.getByRole("button", { name: "Resend in 0:56" })).toHaveInlineStyle({
+      "--control-disabled-color": "var(--fg-muted)",
+      "--control-disabled-text-decoration": "none",
+    });
   });
 
   it("shows the resent confirmation and exact countdown without layout shifts", () => {

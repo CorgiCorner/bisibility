@@ -58,6 +58,10 @@ function localizedCredentialField(
       label: t("credentialApiKey"),
       placeholder: t("credentialApiKeyPlaceholder"),
     },
+    "pagespeed:secret": {
+      label: t("credentialApiKey"),
+      placeholder: t("credentialApiKeyPlaceholder"),
+    },
     "serpapi:secret": {
       label: t("credentialApiKey"),
       placeholder: t("credentialApiKeyPlaceholder"),

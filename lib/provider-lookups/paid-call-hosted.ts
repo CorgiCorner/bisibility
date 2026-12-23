@@ -28,6 +28,7 @@ export async function runHostedPaidProviderCall<
   onNotDispatched?: () => void;
   feature: Exclude<ProviderCostFeature, "rank_check" | "local_scan">;
   itemCount: number;
+  requests?: number;
   projectId: string;
   provider: SerpProvider;
   source: ProviderRequestSource;
@@ -57,6 +58,7 @@ export async function runHostedPaidProviderCall<
     credential: input.credential,
     estimatedCostCents: input.estimatedCostCents,
     estimatedQuantity: input.itemCount,
+    requests: input.requests,
     provider: input.provider.id,
     maxCostCents: input.maxCostCents,
     costLimit: input.costLimit,

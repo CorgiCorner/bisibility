@@ -231,6 +231,36 @@
       "difficultyUnavailable": "KD non disponibile",
       "cpcUnavailable": "CPC non disponibile",
       "trendAria": "Trend del volume mensile per {keyword}"
+    },
+    "weakSpots": {
+      "column": "Siti deboli",
+      "count": "{count, plural, one {# debole} many {# deboli} other {# deboli}}",
+      "from": "dalla posizione {position}",
+      "none": "Nessuno debole",
+      "unchecked": "Non controllata",
+      "unknown": "Forza sconosciuta",
+      "find": "Trova siti deboli ({count, number})",
+      "limit": "Fino a {limit, number} keyword alla volta",
+      "title": "Chi c'è oggi su Google",
+      "hint": "Controlla se nella top 10 ci sono piccoli siti che puoi superare.",
+      "check": "Controlla questa keyword",
+      "again": "Aggiorna ora",
+      "hard": "Nessun sito debole. Qui è più difficile farsi strada.",
+      "verdict": "{count, plural, one {# sito debole} many {# di siti deboli} other {# siti deboli}} nella top 10, il migliore in posizione {position}.",
+      "verdictUnknown": "La forza di {count, plural, one {# sito} many {# di siti} other {# siti}} è sconosciuta, quindi qui potrebbero comunque esserci siti deboli.",
+      "weak": "Debole",
+      "own": "Il tuo sito",
+      "address": "Indirizzo non disponibile",
+      "caption": "Il numero è la forza del dominio da 0 a 1000 in base ai link, secondo DataForSEO. Controllo del {date}.",
+      "filters": "Siti deboli su Google",
+      "top": "Sito debole nella top {top}",
+      "threshold": "Debole se la forza del dominio è sotto",
+      "quote": "Risultati di Google e forza dei domini per {count, plural, one {# keyword} many {# di keyword} other {# keyword}}",
+      "confirm": "Controlla",
+      "running": "Ricerca di siti deboli in corso",
+      "partial": "Non è stato possibile controllare {failed, number} di {total, plural, one {# keyword} many {# di keyword} other {# keyword}}. Puoi riprovare.",
+      "unavailable": "Le posizioni sono salvate, ma DataForSEO non ha restituito la forza dei domini. Controlla che il tuo account DataForSEO abbia accesso alla Backlinks API.",
+      "inProgress": "Queste keyword sono già in fase di controllo. Riprova tra un momento."
     }
   }
 }

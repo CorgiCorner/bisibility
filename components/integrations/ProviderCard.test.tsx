@@ -51,6 +51,26 @@ describe("ProviderCard", () => {
     expect(screen.getByTestId("connect-drawer")).toBeInTheDocument();
   });
 
+  it("shows an included provider without asking for a connection", () => {
+    const pageSpeed = integrationCategories[1].providers.find((item) => item.id === "pagespeed");
+    if (!pageSpeed) throw new Error("Missing PageSpeed fixture");
+    render(
+      <ProviderCard
+        canManageProviders
+        canUpdateProject
+        provider={{ ...pageSpeed, included: true }}
+      />,
+    );
+    expect(screen.getByText("Included")).toBeInTheDocument();
+    expect(screen.queryByText("Not connected")).not.toBeInTheDocument();
+    expect(
+      screen.getByText("Core Web Vitals checks are included. No setup is needed."),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Connect" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Use your own key" }));
+    expect(screen.getByTestId("connect-drawer")).toBeInTheDocument();
+  });
+
   it("uses one muted accent interaction contract for consumer-row actions", () => {
     expect(consumerActionStyle).toEqual({
       "--control-color": "var(--fg-muted)",

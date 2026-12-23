@@ -140,9 +140,7 @@ export type DomainOverviewReport = {
 };
 
 export type DomainOverviewOutcome =
-  | DomainOverviewEstimate
-  | DomainOverviewReport
-  | DomainOverviewLookupFailure;
+  DomainOverviewEstimate | DomainOverviewReport | DomainOverviewLookupFailure;
 
 export type DomainHistoryOutcome = DomainModuleOutcome<HistoricalOverviewRow[]>;
 

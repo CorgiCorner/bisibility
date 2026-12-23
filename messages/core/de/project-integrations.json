@@ -68,7 +68,9 @@
       "costHelp": "Optionale Kosten in USD für einen Rank-Check bei der eingestellten Tiefe. Bei DataForSEO Live liegt Top 10 bei etwa 0,004 bis 0,008 und Top 100 bei etwa 0,022 bis 0,044, weil ein Check zweimal abgerufen werden kann. In den Projekteinstellungen lassen sich wiederhergestellte Ergebnisse deaktivieren, sodass nur eine Seite pro Check anfällt.",
       "testPassedUnsavedMessage": "Test bestanden. Klicke auf {action}, um die Verbindung zu speichern.",
       "connectionSaved": "Verbindung mit {provider} gespeichert.",
-      "connectionSavedTraffic": "Verbindung mit {provider} gespeichert. Die Traffic-Synchronisierung steht in der Warteschlange."
+      "connectionSavedTraffic": "Verbindung mit {provider} gespeichert. Die Traffic-Synchronisierung steht in der Warteschlange.",
+      "pagespeedIncludedHelp": "Prüfungen funktionieren bereits ohne Schlüssel. Füge deinen eigenen hinzu, um dein eigenes Google-Kontingent zu nutzen.",
+      "pagespeedGetKey": "API-Schlüssel bei Google holen"
     },
     "oauth": {
       "gscSyncSchedule": "Importe aus Search Console und Checks der Seitenindexierung laufen täglich, wenn sie aktiviert sind. Du kannst sie unter „Zeitpläne“ pausieren.",
@@ -200,7 +202,10 @@
       "ahrefsDescription": "Tägliches Domain Rating für deine Domain. Dieser Endpunkt ist kostenlos.",
       "notConnected": "Nicht verbunden",
       "dataforseoDescription": "Rank-Tracking, Keyword-Recherche und Backlink-Daten. Abgerechnet durch DataForSEO.",
-      "connectionPaused": "Verbindung pausiert"
+      "connectionPaused": "Verbindung pausiert",
+      "included": "Enthalten",
+      "useOwnKey": "Eigenen Schlüssel verwenden",
+      "pagespeedIncludedDescription": "Prüfungen der Core Web Vitals sind enthalten. Du musst nichts einrichten."
     },
     "meta": {
       "labels": {

@@ -43,6 +43,13 @@
     "history": "Geçmiş",
     "emptyHistory": "Henüz konuşma yok.",
     "empty": "Bu proje hakkında bir soru sorun.",
+    "starters": {
+      "rankings": "Son sıralama değişikliklerini açıkla",
+      "visibility": "Görünürlüğü özetle",
+      "competitors": "Rakipleri incele",
+      "keywords": "Anahtar kelime öner",
+      "tracking": "Takibi hazırla"
+    },
     "input": "Asistana mesaj",
     "send": "Gönder",
     "stop": "Durdur",
@@ -106,7 +113,11 @@
       "assistant_paused": "AI asistanı şimdilik duraklatıldı. Daha sonra yeniden deneyin.",
       "team_daily_limit": "Ekibiniz, ücretli AI kredisi için bugünkü sınıra ulaştı. Sınır UTC gece yarısında sıfırlanır. Kendi anahtarınızla yanıt almaya devam edebilirsiniz.",
       "team_concurrency_limit": "Ekibiniz aynı anda çalıştırılabilecek en fazla ücretli AI yanıtı sayısına ulaştı. Biri tamamlanınca yeniden deneyin.",
-      "activation_required": "Bu işlemi çalıştırmak için ücretli bir plan etkinleştirin."
+      "activation_required": "Bu işlemi çalıştırmak için ücretli bir plan etkinleştirin.",
+      "consent_required": "Soru sormadan önce verilerin yapay zeka sağlayıcısına gönderilmesini onaylayın.",
+      "free_questions_used": "Tüm ücretsiz sorularınızı kullandınız.",
+      "free_budget_exhausted": "Bu ayın ücretsiz soruları tükendi. Gelecek ay yeniden deneyin.",
+      "free_paused": "Ücretsiz sorular şu anda duraklatıldı. Lütfen daha sonra yeniden deneyin."
     },
     "statuses": {
       "proposed": "Önerildi",

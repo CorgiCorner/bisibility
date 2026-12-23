@@ -10,12 +10,10 @@ const RANK_CHECK_ONLY_FAILURE_CODES = [
 export const ORGANIC_RESULT_UNCLASSIFIABLE = "organic_result_unclassifiable";
 
 export type RankCheckFailureCode =
-  | ProviderErrorCode
-  | (typeof RANK_CHECK_ONLY_FAILURE_CODES)[number];
+  ProviderErrorCode | (typeof RANK_CHECK_ONLY_FAILURE_CODES)[number];
 
 export type PresentedRankCheckFailureCode =
-  | RankCheckFailureCode
-  | typeof ORGANIC_RESULT_UNCLASSIFIABLE;
+  RankCheckFailureCode | typeof ORGANIC_RESULT_UNCLASSIFIABLE;
 
 export function isRankCheckFailureCode(value: unknown): value is RankCheckFailureCode {
   return (

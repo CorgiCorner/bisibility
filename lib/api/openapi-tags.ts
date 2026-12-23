@@ -10,6 +10,12 @@ export const openApiTags = [
     "x-group": "Schedules",
   },
   {
+    name: "assistant",
+    description:
+      "Ask the project assistant from the first-party app, read its answer as resumable events and decide on the actions it proposes.",
+    "x-group": "Assistant",
+  },
+  {
     name: "model-playground",
     description:
       "Preview and run native models on your own provider keys, then read retained results.",

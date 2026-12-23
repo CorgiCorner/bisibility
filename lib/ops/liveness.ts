@@ -33,12 +33,7 @@ const perRequestCache: typeof cache = typeof cache === "function" ? cache : (fn)
  * used to collapse into "absent", which reported an outage the app had not observed.
  */
 export type WorkerHeartbeatState =
-  | "absent"
-  | "fresh"
-  | "future"
-  | "invalid"
-  | "stale"
-  | "unreadable";
+  "absent" | "fresh" | "future" | "invalid" | "stale" | "unreadable";
 export type WorkerLivenessStatus = "ok" | "stale" | "unknown";
 
 export type WorkerLiveness = WorkerTemporalIdentity & {

@@ -22,6 +22,7 @@ vi.mock("@/lib/deployment/runtime-env.generated", () => ({}));
 vi.mock("@/lib/auth/session", () => ({ getSession: mocks.getSession }));
 vi.mock("@/lib/auth/first-run", () => ({ isFirstRun: mocks.isFirstRun }));
 vi.mock("@/lib/email/registry", () => ({ isEmailConfigured: mocks.isEmailConfigured }));
+vi.mock("@/lib/queries/workspaces", () => ({ listWorkspaces: vi.fn() }));
 vi.mock("@/lib/site/github-stars", () => ({ getGitHubStars: mocks.getGitHubStars }));
 vi.mock("@/components/auth/LoginForm", () => ({
   LoginForm: (props: Record<string, unknown>) => {

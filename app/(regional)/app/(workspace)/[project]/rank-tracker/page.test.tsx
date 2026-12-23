@@ -201,4 +201,18 @@ describe("KeywordsPage tabs", () => {
       "/app/prj_1/runs/rank-checks/rcr_abcdefghijklmnopqrstuvwx",
     );
   });
+
+  it("passes validated addReturnHref when ?add=1&returnTo=getting-started and rejects unsafe returnTo", async () => {
+    await renderPage({ add: "1", returnTo: "getting-started" });
+    expect(captured.gridProps).toMatchObject({
+      addReturnHref: "/app/prj_1/getting-started",
+      initialAddOpen: true,
+    });
+
+    await renderPage({ add: "1", returnTo: "https://evil.example" });
+    expect(captured.gridProps).toMatchObject({
+      addReturnHref: null,
+      initialAddOpen: true,
+    });
+  });
 });

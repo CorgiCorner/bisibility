@@ -43,6 +43,13 @@
     "history": "Povijest",
     "emptyHistory": "Još nema razgovora.",
     "empty": "Postavite pitanje o ovom projektu.",
+    "starters": {
+      "rankings": "Objasni nedavne promjene pozicija",
+      "visibility": "Sažmi vidljivost",
+      "competitors": "Istraži konkurente",
+      "keywords": "Predloži ključne riječi",
+      "tracking": "Pripremi praćenje"
+    },
     "input": "Poruka asistentu",
     "send": "Pošalji",
     "stop": "Zaustavi",
@@ -106,7 +113,11 @@
       "assistant_paused": "AI asistent trenutačno je pauziran. Pokušajte ponovno kasnije.",
       "team_daily_limit": "Vaš je tim dosegnuo današnje ograničenje za plaćene AI kredite. Ograničenje se poništava u ponoć po UTC-u; odgovori s Vašim vlastitim ključem i dalje rade.",
       "team_concurrency_limit": "Vaš tim već ima maksimalan broj pokrenutih plaćenih AI odgovora. Pričekajte da jedan završi i pokušajte ponovno.",
-      "activation_required": "Aktivirajte plaćeni plan kako biste pokrenuli ovu radnju."
+      "activation_required": "Aktivirajte plaćeni plan kako biste pokrenuli ovu radnju.",
+      "consent_required": "Prije postavljanja pitanja pristanite na slanje podataka pružatelju AI usluge.",
+      "free_questions_used": "Iskoristili ste sva besplatna pitanja.",
+      "free_budget_exhausted": "Besplatna pitanja za ovaj mjesec su iskorištena. Pokušajte ponovno sljedeći mjesec.",
+      "free_paused": "Besplatna pitanja trenutačno su pauzirana. Pokušajte ponovno kasnije."
     },
     "statuses": {
       "proposed": "Predloženo",

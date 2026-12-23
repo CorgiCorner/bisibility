@@ -1,5 +1,6 @@
 import packageJson from "@/package.json";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { sentryPrivacyOptions } from "./sentry-privacy";
 
 const sdk = vi.hoisted(() => ({ init: vi.fn(), nativeNodeFetchIntegration: vi.fn() }));
 vi.mock("@sentry/nextjs", () => sdk);
@@ -38,7 +39,7 @@ describe("Sentry runtime build attribution", () => {
       expect(sdk.init).toHaveBeenCalledWith(
         expect.objectContaining({
           release: "source-map-release",
-          sendDefaultPii: false,
+          ...sentryPrivacyOptions,
           initialScope: {
             tags: {
               "app.version": packageJson.version,

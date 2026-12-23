@@ -68,7 +68,9 @@
       "costHelp": "Yapılandırdığınız derinlikte bir sıralama kontrolünün isteğe bağlı USD maliyeti - bir kontrol iki kez okunabileceği için DataForSEO Live’da İlk 10 yaklaşık 0,004 ile 0,008, İlk 100 yaklaşık 0,022 ile 0,044 arasındadır. Kontrol başına tek sayfa kullanmak için proje ayarlarından geri yüklenen sonuçları kapatabilirsiniz.",
       "testPassedUnsavedMessage": "Test başarılı. Bağlantıyı kaydetmek için {action} düğmesine tıklayın.",
       "connectionSaved": "{provider} bağlantısı kaydedildi.",
-      "connectionSavedTraffic": "{provider} bağlantısı kaydedildi. Trafik eşitlemesi kuyruğa alındı."
+      "connectionSavedTraffic": "{provider} bağlantısı kaydedildi. Trafik eşitlemesi kuyruğa alındı.",
+      "pagespeedIncludedHelp": "Kontroller anahtar olmadan da çalışır. Kendi Google kotanızı kullanmak için anahtarınızı ekleyin.",
+      "pagespeedGetKey": "Google’dan API anahtarı alın"
     },
     "oauth": {
       "gscSyncSchedule": "Search Console içe aktarma işlemleri ve sayfa dizin durumu kontrolleri etkinleştirildiğinde her gün çalışır. Bunları “Zamanlamalar” bölümünde duraklatabilirsiniz.",
@@ -200,7 +202,10 @@
       "ahrefsDescription": "Domain’iniz için günlük Domain Rating. Bu uç nokta ücretsizdir.",
       "notConnected": "Bağlı değil",
       "dataforseoDescription": "Sıralama takibi, anahtar kelime araştırması ve backlink verisi. Faturalandırmayı DataForSEO yapar.",
-      "connectionPaused": "Bağlantı duraklatıldı"
+      "connectionPaused": "Bağlantı duraklatıldı",
+      "included": "Dahil",
+      "useOwnKey": "Kendi anahtarınızı kullanın",
+      "pagespeedIncludedDescription": "Core Web Vitals kontrolleri dahildir. Kurulum gerekmez."
     },
     "meta": {
       "labels": {

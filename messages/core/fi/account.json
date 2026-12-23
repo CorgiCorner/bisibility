@@ -266,7 +266,8 @@
           "write": "Projektidatan muuttaminen",
           "admin": "Hallitse projekteja ja käyttöoikeuksia",
           "tokens": "Luo API-tunnuksia",
-          "other": "Lisäkäyttöoikeus: {scope}"
+          "other": "Lisäkäyttöoikeus: {scope}",
+          "assistant": "Käyttää tekoälyavustajaa"
         }
       }
     },

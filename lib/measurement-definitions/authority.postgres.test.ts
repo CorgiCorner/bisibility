@@ -187,17 +187,24 @@ describe.skipIf(!process.env.PROVIDER_UI_TEST_DATABASE_URL)(
           f.host.recordMutation,
         );
       }
-      await expect(
+      const stale = (config: typeof f.config) =>
         configureDefinitionPolicy(
           f.db,
           f.project.writerContext,
           {
             projectId: f.project.project.publicId,
             expectedPolicyEpoch: first.source.epochs.projectPolicy,
-            config: f.config,
+            config,
           },
           f.host.recordMutation,
-        ),
+        );
+      // Repeating the stored bytes changes nothing; any other write with an old epoch conflicts.
+      await expect(stale(f.config)).resolves.toMatchObject({ changed: false });
+      await expect(
+        stale({
+          ...f.config,
+          freshness: { ...f.config.freshness, configurationRevision: "config-c" },
+        }),
       ).rejects.toMatchObject({ status: 409 });
       f.input = { ...f.input, owner: { ...f.input.owner, executionKey: randomUUID() } };
       const next = await capture();
@@ -211,7 +218,7 @@ describe.skipIf(!process.env.PROVIDER_UI_TEST_DATABASE_URL)(
         data: {
           id: randomUUID(),
           projectId: f.input.projectId,
-          provider: "synthetic",
+          provider: "serpapi",
           priority: "normal",
           state: "prepared",
           claimedAt: new Date(),
@@ -349,7 +356,7 @@ describe.skipIf(!process.env.PROVIDER_UI_TEST_DATABASE_URL)(
         data: {
           id: randomUUID(),
           projectId: foreign.id,
-          provider: "synthetic",
+          provider: "serpapi",
           priority: "normal",
           state: "prepared",
           claimedAt: new Date(),

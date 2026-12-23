@@ -8,7 +8,38 @@ import { storedFundingMode } from "./funding-resolve";
 import { killSwitchRefusal, readAssistantKillSwitch } from "./kill-switch";
 import { remainingAssistantOutput, runAssistantOutputLimit } from "./limits";
 import { type AssistantModel, parseAssistantModels } from "./model-config";
+import { estimateAssistantCost } from "./pricing";
 import type { AssistantErrorCode } from "./wire";
+
+/** The model of a free run, with its input cut to the size the reservation was priced for. */
+export function freeRunModel(model: AssistantModel, limits: { contextChars: number }) {
+  return { ...model, contextChars: Math.min(model.contextChars, limits.contextChars) };
+}
+
+/** A free step runs only on an open reservation, on a platform key, and within its reserved cost. */
+async function verifyFreeRun(tx: Prisma.TransactionClient, binding: AssistantAccountingBinding) {
+  const { freeQuestionsPaused, freeRunLimits } = await import("./app-extension");
+  if (await freeQuestionsPaused(tx)) throw new AssistantBindingError("free_paused");
+  const limits = await freeRunLimits(tx, binding.runId);
+  if (!limits || binding.credentialId || binding.credentialVersion)
+    throw new AssistantBindingError("permission_denied");
+  const others = await tx.assistantAttempt.findMany({
+    where: { runId: binding.runId, operationId: { not: binding.operationId } },
+    select: { status: true, reservedMicroUsd: true, settledMicroUsd: true },
+  });
+  const spent = others.reduce((sum, item) => {
+    if (item.status === "released") return sum;
+    return sum + BigInt((item.settledMicroUsd ?? item.reservedMicroUsd).toFixed(0));
+  }, 0n);
+  const step = estimateAssistantCost(
+    binding.model.pricing,
+    binding.promptBytes,
+    binding.model.maxOutputTokens,
+    binding.model.provider === "anthropic",
+  );
+  if (spent + step > limits.reservedMicroUsd) throw new AssistantBindingError("limit_exceeded");
+  return limits;
+}
 
 export class AssistantBindingError extends Error {
   constructor(readonly code: AssistantErrorCode) {
@@ -61,6 +92,7 @@ export async function verifyAssistantBinding(
     )
   )
     throw new AssistantBindingError("permission_denied");
+  const free = binding.funding === "free" ? await verifyFreeRun(tx, binding) : null;
   const preference = await tx.projectAiFundingPreference.findUnique({
     where: {
       projectId_provider: { projectId: binding.projectId, provider: binding.model.provider },
@@ -69,14 +101,16 @@ export async function verifyAssistantBinding(
   });
   const selected = storedFundingMode(preference?.mode);
   if (
+    !free &&
     selected &&
     selected !== binding.funding &&
     (selected !== "credits" || (await import("./funding-extension")).assistantCreditsEnabled())
   )
     throw new AssistantBindingError("permission_denied");
-  const configured = parseAssistantModels(process.env.ASSISTANT_MODELS_JSON)?.find(
+  const catalog = parseAssistantModels(process.env.ASSISTANT_MODELS_JSON)?.find(
     (model) => model.id === run.modelId,
   );
+  const configured = catalog && free ? freeRunModel(catalog, free) : catalog;
   if (
     !configured ||
     // The bound model carries what is left of the run's output cap after its settled output.
@@ -133,6 +167,12 @@ export async function verifyAssistantBinding(
     )
       throw new AssistantBindingError("byok_invalid");
     return { credential };
+  }
+  if (free) {
+    const { hostedAssistantProviderKey } = await import("./funding-extension");
+    if (!(await hostedAssistantProviderKey(binding.model.provider, { client: tx })))
+      throw new AssistantBindingError("model_unavailable");
+    return { credential: null };
   }
   // A static import would cycle through the credits admission adapter.
   const { assertAssistantCreditsReady } = await import("./funding-extension");

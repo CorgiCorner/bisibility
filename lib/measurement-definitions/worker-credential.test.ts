@@ -87,3 +87,21 @@ it("refuses attributing a project credential to an unrelated user", async () => 
   expect(f.raw).not.toHaveBeenCalled();
   expect(f.findFirst).not.toHaveBeenCalled();
 });
+
+it("runs a check started in the app while that sign-in lives", async () => {
+  const signIns = vi.fn(async () => [{ scopes: ["api:write"] }]);
+  const tx = {
+    $queryRaw: vi.fn(async () => []),
+    oauthClient: { findUnique: async () => ({ disabled: false, scopes: ["api:write"] }) },
+    oauthRefreshToken: { findMany: signIns },
+  } as unknown as DefinitionTransaction;
+  const run = () =>
+    assertDefinitionRunCredential(tx, "project-a", {
+      credentialId: "bisibility-ios",
+      credentialKind: "oauth_client",
+      requestedById: "user-a",
+    });
+  await run();
+  signIns.mockResolvedValue([]);
+  await expect(run()).rejects.toMatchObject({ code: "measurement_definition_unavailable" });
+});

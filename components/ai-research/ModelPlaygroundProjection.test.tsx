@@ -13,6 +13,9 @@ vi.mock("@/lib/db/prisma", () => ({
     operationalRun: { findMany: vi.fn(async () => []) },
   },
 }));
+vi.mock("@/lib/pagespeed/credentials", () => ({
+  resolvePageSpeedCredentials: async () => null,
+}));
 vi.mock("@/lib/queries/_auth", () => ({
   requireReadableProject: async () => ({ project: { id: "project" } }),
 }));

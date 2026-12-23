@@ -140,8 +140,13 @@ export function dataForSeoKeywordMetricsPage(data: DataForSeoResponse) {
 
 export function dataForSeoRankedKeywordsPage(data: DataForSeoResponse): RankedKeywordsPage {
   const result = data.tasks?.[0]?.result?.[0] as
-    | { items?: RankedKeywordItem[]; total_count?: number }
+    | {
+        items?: RankedKeywordItem[];
+        metrics?: { organic?: { pos_1?: number; pos_2_3?: number; pos_4_10?: number } };
+        total_count?: number;
+      }
     | undefined;
+  const organic = result?.metrics?.organic;
   const items = result?.items ?? [];
   const rows = items.flatMap((item) => {
     const keywordData = item.keyword_data;
@@ -185,6 +190,15 @@ export function dataForSeoRankedKeywordsPage(data: DataForSeoResponse): RankedKe
   return {
     consumedCount: items.length,
     costCents: dataForSeoResponseCostCents(data),
+    ...(organic
+      ? {
+          pageOneCount:
+            (finiteNumber(organic.pos_1) ?? 0) +
+            (finiteNumber(organic.pos_2_3) ?? 0) +
+            (finiteNumber(organic.pos_4_10) ?? 0),
+          topThreeCount: (finiteNumber(organic.pos_1) ?? 0) + (finiteNumber(organic.pos_2_3) ?? 0),
+        }
+      : {}),
     rows,
     totalCount: finiteNumber(result?.total_count),
   };

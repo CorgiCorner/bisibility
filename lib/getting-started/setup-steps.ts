@@ -2,11 +2,7 @@ import type { PublicIdForPrefix } from "@/lib/db/public-id";
 import type { SetupVideoRef } from "@/lib/getting-started/video-manifest";
 
 export type SetupStepId =
-  | "create_project"
-  | "add_keywords"
-  | "connect_source"
-  | "first_check"
-  | "confirm_competitors";
+  "create_project" | "add_keywords" | "connect_source" | "first_check" | "confirm_competitors";
 
 export type CompetitorSuggestionEvidence = {
   kind?: "competitor" | "other" | "platform";

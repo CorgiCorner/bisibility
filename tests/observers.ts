@@ -14,6 +14,7 @@ const originalResizeObserver = globalThis.ResizeObserver;
 
 function stubObserver<TObserver, TEntry>(
   install: (observerClass: ObserverConstructor<TObserver, TEntry>) => void,
+  beforeTrigger?: (entries: TEntry[], targets: ReadonlySet<Element>) => void,
 ): ObserverController<TObserver, TEntry>[] {
   const controllers: ObserverController<TObserver, TEntry>[] = [];
 
@@ -22,21 +23,31 @@ function stubObserver<TObserver, TEntry>(
     readonly rootMargin = "";
     readonly scrollMargin = "";
     readonly thresholds: number[] = [];
+    readonly #targets = new Set<Element>();
 
     constructor(callback: (entries: TEntry[], observer: TObserver) => void) {
       const observer = this as unknown as TObserver;
       controllers.push({
         observer,
-        trigger: (entries) => callback(entries, observer),
+        trigger: (entries) => {
+          beforeTrigger?.(entries, this.#targets);
+          callback(entries, observer);
+        },
       });
     }
 
-    disconnect() {}
-    observe() {}
+    disconnect() {
+      this.#targets.clear();
+    }
+    observe(target: Element) {
+      this.#targets.add(target);
+    }
     takeRecords(): TEntry[] {
       return [];
     }
-    unobserve() {}
+    unobserve(target: Element) {
+      this.#targets.delete(target);
+    }
   }
 
   install(MockObserver as unknown as ObserverConstructor<TObserver, TEntry>);
@@ -49,10 +60,26 @@ export function stubIntersectionObserver() {
   });
 }
 
+/**
+ * Observers may re-read the element instead of the entry, so the element takes the reported size.
+ * The page root outlives a test, so it keeps its own size.
+ */
+function applyReportedSize(entries: ResizeObserverEntry[], targets: ReadonlySet<Element>) {
+  for (const { contentRect, target } of entries) {
+    for (const element of target ? [target] : targets) {
+      if (element === document.documentElement || element === document.body) continue;
+      Object.defineProperties(element, {
+        clientHeight: { configurable: true, value: contentRect?.height ?? element.clientHeight },
+        clientWidth: { configurable: true, value: contentRect?.width ?? element.clientWidth },
+      });
+    }
+  }
+}
+
 export function stubResizeObserver() {
   return stubObserver<ResizeObserver, ResizeObserverEntry>((observerClass) => {
     globalThis.ResizeObserver = observerClass as typeof ResizeObserver;
-  });
+  }, applyReportedSize);
 }
 
 afterEach(() => {

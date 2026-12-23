@@ -73,7 +73,56 @@ the top 20; 100 means every keyword ranks first. `visibility_delta` is in
 percentage points. Values are `null` when there is not enough data, and failed
 or partial checks never count as lost rankings.
 
+## Compare all your projects
+
+`listProjectSummaries` returns every project you belong to in one list, up to 50
+per page: rank and search totals, the latest site audit score, your unread
+alerts, and how fresh each data source is. It needs a personal access token and
+reads stored data only.
+
+Search totals cover the last 28 days. `improved_count` and `declined_count`
+compare each keyword's two latest completed checks, so they can differ from the
+range comparison in the project overview.
+
+## See how fresh the data is
+
+`getProjectDataSources` lists each source of one project with its last
+successful update, its next one, and a `state`:
+
+| State | Meaning |
+| - | - |
+| `ok` | The stored data is current. |
+| `stale` | The last update is older than the source's schedule allows. |
+| `never` | Nothing has been stored yet. |
+| `not_connected` | The project has no connection for this source. |
+| `needs_reauth` | The connection exists but needs to be connected again. |
+| `blocked_by_plan` | The account's plan does not update this source. Stored data stays readable. |
+| `failed` | The latest update failed. `reason` has a machine-readable cause when one is known. |
+
+## Refresh free data
+
+`refreshProjectData` asks for a new Search Console and analytics update and
+returns at once. It never starts a rank check or anything else that costs money.
+
+```bash
+curl "$BISIBILITY_BASE_URL/projects/$PROJECT_ID/refresh" \
+  -X POST \
+  -H "Authorization: Bearer $BISIBILITY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{ "sources": ["search_console"] }'
+```
+
+Each source answers `queued`, `fresh` when the newest available data is already
+stored, or `skipped` with a `reason`. Requests made while an update is pending
+join it. Read `getProjectDataSources` until `refreshing` is `false` to see the
+result.
+
 ## Related operations
+
+- [`GET /me/project-summaries`](/api-reference/projects/list-project-summaries) (`listProjectSummaries`)
+- [`GET /projects/{project_id}/data-sources`](/api-reference/projects/get-project-data-freshness) (`getProjectDataSources`)
+- [`GET /projects/{project_id}/rank-movers`](/api-reference/projects/list-biggest-rank-moves) (`listRankMovers`)
+- [`POST /projects/{project_id}/refresh`](/api-reference/projects/refresh-free-project-data) (`refreshProjectData`)
 
 - [`GET /projects`](/api-reference/projects/list-projects-visible-to-this-api-key) (`listProjects`)
 - [`POST /projects`](/api-reference/projects/create-a-project) (`createProject`)

@@ -14,7 +14,10 @@ type DocumentedOperation = {
 
 function usesApiCredential(operation: { security?: object[] }) {
   return operation.security?.some(
-    (requirement) => "PersonalAccessToken" in requirement || "ProjectApiKey" in requirement,
+    (requirement) =>
+      "PersonalAccessToken" in requirement ||
+      "ProjectApiKey" in requirement ||
+      "AppOAuth" in requirement,
   );
 }
 
@@ -40,12 +43,22 @@ function readOnlyTrackingPost(method: string, path: string[]) {
   );
 }
 
+/** The app's own tokens reach these with the assistant scope; a write is checked per tool call. */
+function assistantRoute(path: string[]) {
+  return path[0] === "projects" && path[2] === "assistant";
+}
+
 function legacyRequiredScope(method: string, path: string[]): ApiScope {
+  if (assistantRoute(path)) return method === "PUT" ? "write" : "read";
   if (readOnlyTrackingPost(method, path)) return "read";
   if (method === "POST" && path[0] === "projects" && path[2] === "keyword-matches") {
     return "read";
   }
-  if (method === "POST" && path[0] === "projects" && path[2] === "keyword-metrics") {
+  if (
+    method === "POST" &&
+    path[0] === "projects" &&
+    ["keyword-metrics", "keyword-weak-spots"].includes(path[2])
+  ) {
     return "write";
   }
   if (path[0] === "projects" && path[2] === "domain-verification") return "admin";
@@ -77,10 +90,11 @@ function legacyRequiredScope(method: string, path: string[]): ApiScope {
 
 function legacyProjectAccess(method: string, path: string[]): ProjectAccess {
   return method === "GET" ||
+    assistantRoute(path) ||
     readOnlyTrackingPost(method, path) ||
     (method === "POST" &&
       path[0] === "projects" &&
-      (["keyword-matches", "keyword-metrics"].includes(path[2]) ||
+      (["keyword-matches", "keyword-metrics", "keyword-weak-spots"].includes(path[2]) ||
         (path[2] === "schedules" && path[3] === "preview")))
     ? "read"
     : "write";
@@ -124,7 +138,7 @@ describe("operation policy", () => {
 
     expect(after).toEqual(before);
     // Existing rank-run list/detail reads are now documented at the top level.
-    expect(before).toHaveLength(169);
+    expect(before).toHaveLength(182);
     const localReads = before.filter(({ path }) => path.includes("/local-monitors/"));
     expect(localReads).toHaveLength(5);
     expect(
@@ -169,7 +183,7 @@ describe("operation policy", () => {
       { admin: 0, read: 0, write: 0 },
     );
 
-    expect(counts).toEqual({ admin: 20, read: 74, write: 75 });
+    expect(counts).toEqual({ admin: 20, read: 84, write: 78 });
   });
 
   it("declares self-revocation and prefers it over the token-id route", () => {

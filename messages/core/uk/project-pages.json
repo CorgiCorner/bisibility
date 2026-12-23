@@ -113,7 +113,9 @@
         "invalid_key": "API-ключ PageSpeed Insights відхилено.",
         "no_sample": "Виберіть сторінки, що належать до цього проєкту.",
         "not_connected": "Підключіть PageSpeed Insights перед перевіркою.",
-        "quota": "Вичерпано квоту PageSpeed Insights. Спробуйте пізніше."
+        "quota": "Вичерпано квоту PageSpeed Insights. Спробуйте пізніше.",
+        "included_project_limit": "Цей проєкт досяг денного ліміту включених перевірок. Спробуйте завтра або додайте власний API-ключ PageSpeed Insights.",
+        "included_unavailable": "Включені перевірки зараз недоступні. Спробуйте пізніше або додайте власний API-ключ PageSpeed Insights."
       },
       "milliseconds": "{value} мс",
       "needsWork": "Потребує покращення",

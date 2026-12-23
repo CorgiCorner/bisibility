@@ -107,7 +107,7 @@ describe("AuditFilters command registration", () => {
     await user.click(screen.getByRole("button", { name: "Status" }));
 
     const menu = screen.getByRole("menu", { name: "Status" });
-    expect(menu.closest("[data-ui-overlay]")).toHaveStyle({
+    expect(menu.closest("[data-ui-overlay]")).toHaveInlineStyle({
       maxWidth: "calc(100vw - 32px)",
       minWidth: "min(160px, calc(100vw - 32px))",
       width: "max-content",

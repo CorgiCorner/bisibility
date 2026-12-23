@@ -11,6 +11,7 @@ export async function isPracticeEstimate(request: Request, url: URL, operation: 
     ![
       "analyzeDomainOverview",
       "getKeywordMetrics",
+      "findKeywordWeakSpots",
       "analyzeBrandVisibility",
       "compareAiPrompts",
     ].includes(operation)

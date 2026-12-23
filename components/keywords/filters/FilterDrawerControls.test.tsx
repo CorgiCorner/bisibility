@@ -28,6 +28,14 @@ describe("FilterCheckTile", () => {
     expect(checkbox).toHaveClass("border-accent");
     expect(tile).toHaveClass("hover:border-border-control-hover", "focus-visible:border-accent");
   });
+
+  // The accent fill is near-white in the dark theme, so a fixed white glyph disappears on it.
+  it("draws its check in the color paired with the solid accent fill", () => {
+    const { checkbox } = renderTile(true);
+
+    expect(checkbox.style.backgroundColor).toBe("var(--accent-solid)");
+    expect(checkbox.querySelector("svg")).toHaveClass("text-accent-on-solid");
+  });
 });
 
 type SegmentValue = "any" | "up" | "down" | "new" | "lost";

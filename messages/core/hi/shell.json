@@ -603,7 +603,7 @@
       },
       "schedule": {
         "title": "Refresh schedule",
-        "description": "Set automatic background refreshes for {domain}.",
+        "description": "{domain} के लिए ऑटोमेटिक बैकग्राउंड रीफ़्रेश सेट करें।",
         "cancel": "Cancel",
         "save": "Save schedule",
         "saving": "Saving…",

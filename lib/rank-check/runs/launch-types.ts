@@ -66,8 +66,7 @@ export const ALREADY_IN_PROGRESS_REASON = "already_in_progress";
  * cancelled items - one vocabulary from the claim loop through to the screen.
  */
 export type LaunchRankCheckRunNothingToRunReason =
-  | typeof ALREADY_IN_PROGRESS_REASON
-  | UnrunnableReason;
+  typeof ALREADY_IN_PROGRESS_REASON | UnrunnableReason;
 
 const NOTHING_TO_RUN_MESSAGES = {
   already_in_progress: "All selected keywords already have rank checks in progress.",
@@ -82,8 +81,7 @@ export type LaunchRankCheckRunNothingToRunResult = {
 };
 
 export type LaunchRankCheckRunResult =
-  | LaunchRankCheckRunCreatedResult
-  | LaunchRankCheckRunNothingToRunResult;
+  LaunchRankCheckRunCreatedResult | LaunchRankCheckRunNothingToRunResult;
 
 /** The reason is required: a caller that cannot name the cause must not guess one. */
 export function launchRankCheckRunNothingToRun(

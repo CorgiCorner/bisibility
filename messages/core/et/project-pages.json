@@ -113,7 +113,9 @@
         "invalid_key": "PageSpeed Insightsi API-võti lükati tagasi.",
         "no_sample": "Vali lehed, mis kuuluvad sellesse projekti.",
         "not_connected": "Enne kontrollimist ühenda PageSpeed Insights.",
-        "quota": "PageSpeed Insightsi kvoot on täis. Proovi hiljem uuesti."
+        "quota": "PageSpeed Insightsi kvoot on täis. Proovi hiljem uuesti.",
+        "included_project_limit": "See projekt jõudis kaasatud kontrollide päevalimiidini. Proovi homme uuesti või lisa oma PageSpeed Insightsi API-võti.",
+        "included_unavailable": "Kaasatud kontrollid pole praegu saadaval. Proovi hiljem uuesti või lisa oma PageSpeed Insightsi API-võti."
       },
       "milliseconds": "{value} ms",
       "needsWork": "Vajab parandamist",

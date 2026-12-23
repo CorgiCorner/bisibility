@@ -7,8 +7,7 @@ import {
 import { isScheduledMaintenanceEnabled } from "./maintenance-schedule-bootstrap";
 
 export type ProviderUsageReconciliationActivityResult =
-  | ProviderUsageReconciliationResult
-  | { status: "skipped" };
+  ProviderUsageReconciliationResult | { status: "skipped" };
 
 export async function reconcileProviderUsageActivity(): Promise<ProviderUsageReconciliationActivityResult> {
   if (!isScheduledMaintenanceEnabled()) return { status: "skipped" };

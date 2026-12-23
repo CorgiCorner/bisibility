@@ -138,7 +138,9 @@
         "invalid_key": "PageSpeed Insightsi API-võti lükati tagasi.",
         "no_sample": "Käivita veebilehe audit, et valida kontrollitavad lehed.",
         "not_connected": "Ühenda enne kontrollimist PageSpeed Insights.",
-        "quota": "PageSpeed Insightsi kvoot sai täis. Proovi hiljem uuesti."
+        "quota": "PageSpeed Insightsi kvoot sai täis. Proovi hiljem uuesti.",
+        "included_project_limit": "See projekt jõudis kaasatud kontrollide päevalimiidini. Proovi homme uuesti või lisa oma PageSpeed Insightsi API-võti.",
+        "included_unavailable": "Kaasatud kontrollid pole praegu saadaval. Proovi hiljem uuesti või lisa oma PageSpeed Insightsi API-võti."
       },
       "goodHint": "Hea: LCP alla 2,5 s, INP alla 200 ms, CLS alla 0,1",
       "milliseconds": "{value} ms",

@@ -40,8 +40,7 @@ export type SelectionKeywordLocationInput = {
 };
 
 export type ResolveKeywordLocationInput =
-  | LegacyKeywordLocationInput
-  | SelectionKeywordLocationInput;
+  LegacyKeywordLocationInput | SelectionKeywordLocationInput;
 
 export type SuggestKeywordLocationsInput = {
   projectId?: string | null;

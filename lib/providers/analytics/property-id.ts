@@ -1,8 +1,7 @@
 import { hasGscCreatorProfilePrefix, parseGscProperty } from "./gsc-property";
 
 export type PropertyNormalizationResult<ErrorCode extends string> =
-  | { ok: true; value: string }
-  | { error: { code: ErrorCode; message: string }; ok: false };
+  { ok: true; value: string } | { error: { code: ErrorCode; message: string }; ok: false };
 
 export type Ga4PropertyErrorCode = "empty" | "measurement-id" | "universal-analytics" | "invalid";
 export type GscPropertyErrorCode = "invalid";

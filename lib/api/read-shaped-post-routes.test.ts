@@ -5,9 +5,12 @@ import {
 } from "./read-shaped-post-routes";
 
 describe("read-shaped project POST routes", () => {
-  it.each(["keyword-matches", "keyword-metrics"])("recognizes %s", (resource) => {
-    expect(isReadShapedProjectPostRoute("POST", ["projects", "prj_1", resource])).toBe(true);
-  });
+  it.each(["keyword-matches", "keyword-metrics", "keyword-weak-spots"])(
+    "recognizes %s",
+    (resource) => {
+      expect(isReadShapedProjectPostRoute("POST", ["projects", "prj_1", resource])).toBe(true);
+    },
+  );
 
   it("rejects writes and unrelated routes", () => {
     expect(isReadShapedProjectPostRoute("GET", ["projects", "prj_1", "keyword-matches"])).toBe(
@@ -16,12 +19,11 @@ describe("read-shaped project POST routes", () => {
     expect(isReadShapedProjectPostRoute("POST", ["projects", "prj_1", "keywords"])).toBe(false);
   });
 
-  it("keeps budget-spending metrics on write scope", () => {
+  it("keeps budget-spending lookups on write scope", () => {
     expect(readShapedProjectPostScope("POST", ["projects", "prj_1", "keyword-matches"])).toBe(
       "read",
     );
-    expect(readShapedProjectPostScope("POST", ["projects", "prj_1", "keyword-metrics"])).toBe(
-      "write",
-    );
+    for (const resource of ["keyword-metrics", "keyword-weak-spots"])
+      expect(readShapedProjectPostScope("POST", ["projects", "prj_1", resource])).toBe("write");
   });
 });

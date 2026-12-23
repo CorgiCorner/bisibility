@@ -6,6 +6,7 @@ const db = vi.hoisted(() => ({
   personalAccessToken: { findFirst: vi.fn() },
   oauthClient: { findUnique: vi.fn() },
   oauthConsent: { findFirst: vi.fn() },
+  oauthRefreshToken: { findMany: vi.fn() },
   user: { findUnique: vi.fn() },
 }));
 vi.mock("@/lib/db/prisma", () => ({ prisma: db }));
@@ -107,4 +108,22 @@ it("a write key whose creator was lowered to viewer loses its write scope", asyn
       actorCredential: { id: "key", kind: "project_key" },
     }),
   ).rejects.toThrow(/write scope/);
+});
+it("an app run needs a live app sign-in with its write scope, not a consent row", async () => {
+  db.oauthClient.findUnique.mockResolvedValue({
+    disabled: false,
+    scopes: ["api:read", "api:write"],
+  });
+  const run = () =>
+    reauthorizeTrackingActor("project", {
+      actorId: "user",
+      actorCredential: { id: "bisibility-ios", kind: "oauth_client" },
+    });
+  db.oauthRefreshToken.findMany.mockResolvedValue([{ scopes: ["api:write"] }]);
+  await run();
+  expect(db.oauthConsent.findFirst).not.toHaveBeenCalled();
+  db.oauthRefreshToken.findMany.mockResolvedValue([{ scopes: ["api:read"] }]);
+  await expect(run()).rejects.toThrow(/write scope/);
+  db.oauthRefreshToken.findMany.mockResolvedValue([]);
+  await expect(run()).rejects.toThrow(/revoked/);
 });

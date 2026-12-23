@@ -2,10 +2,13 @@ import type { MeterReserveInput } from "@usagekit/core";
 import type { AssistantEffort } from "./effort";
 import type { AssistantModel } from "./model-config";
 import { estimateAssistantCost } from "./pricing";
-import type { FundingMode } from "./wire";
+import type { RunFundingMode } from "./wire";
 
 /** UsageKit namespace for assistant attempts. It is not configurable. */
 export const ASSISTANT_METERING_NAMESPACE = "assistant";
+
+/** Marks free questions in the meter, apart from project AI limits. */
+export const ASSISTANT_FREE_TAG = "assistant:free";
 
 /** Values are server-owned identities already verified against the run and current membership. */
 export type AssistantAccountingBinding = {
@@ -16,7 +19,7 @@ export type AssistantAccountingBinding = {
   runId: string;
   operationId: string;
   model: AssistantModel;
-  funding: FundingMode;
+  funding: RunFundingMode;
   credentialId?: string;
   credentialVersion?: string;
   promptBytes: number;
@@ -41,8 +44,8 @@ export function assistantReservation(binding: AssistantAccountingBinding): Meter
     throw new Error("Assistant context exceeds model limit");
   if (funding === "byok" && (!binding.credentialId || !binding.credentialVersion))
     throw new Error("Invalid BYOK binding");
-  if (funding === "credits" && (binding.credentialId || binding.credentialVersion))
-    throw new Error("Invalid credits binding");
+  if (funding !== "byok" && (binding.credentialId || binding.credentialVersion))
+    throw new Error("Invalid platform binding");
   return {
     operationId: binding.operationId,
     scope: {
@@ -57,9 +60,10 @@ export function assistantReservation(binding: AssistantAccountingBinding): Meter
         ? { providerCredentialVersion: binding.credentialVersion }
         : {}),
       ...(funding === "credits" ? { tags: [`assistant:project:${binding.projectId}`] } : {}),
+      ...(funding === "free" ? { tags: [ASSISTANT_FREE_TAG] } : {}),
     },
     fundingSource: funding === "byok" ? "byok" : "platform",
-    ...(funding === "credits" ? { platformPools: [`provider:${model.provider}`, "global"] } : {}),
+    ...(funding !== "byok" ? { platformPools: [`provider:${model.provider}`, "global"] } : {}),
     costOwner: funding === "byok" ? binding.ownerId : "platform",
     surface: "app",
     source: "app",

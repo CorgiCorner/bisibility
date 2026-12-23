@@ -266,7 +266,8 @@
           "write": "Ändra projektdata",
           "admin": "Hantera projekt och åtkomst",
           "tokens": "Skapa API-token",
-          "other": "Ytterligare behörighet: {scope}"
+          "other": "Ytterligare behörighet: {scope}",
+          "assistant": "Använda AI-assistenten"
         }
       }
     },

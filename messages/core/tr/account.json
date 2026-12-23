@@ -266,7 +266,8 @@
           "write": "Proje verilerini değiştirme",
           "admin": "Projeleri ve erişimi yönetme",
           "tokens": "API token’ı oluşturma",
-          "other": "Ek izin: {scope}"
+          "other": "Ek izin: {scope}",
+          "assistant": "Yapay zeka asistanını kullanma"
         }
       }
     },

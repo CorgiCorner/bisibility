@@ -1,5 +1,5 @@
 import "server-only";
-import type { NativeSessionPrincipal } from "@/lib/api/native-session";
+import type { ProjectPrincipal } from "@/lib/api/app-principal";
 import { prisma } from "@/lib/db/prisma";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import { z } from "zod";
@@ -24,7 +24,7 @@ export async function processAssistantToolCalls(input: {
   conversationId: string;
   projectId: string;
   projectPublicId: string;
-  principal: NativeSessionPrincipal;
+  principal: ProjectPrincipal;
   /** A read-only role or project: write, paid and destructive tools are refused, never proposed. */
   readOnly: boolean;
   onUpdate: (call: ToolCallView) => void;

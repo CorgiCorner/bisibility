@@ -165,7 +165,7 @@ describe("MenuSelect", () => {
 
     await user.click(screen.getByRole("button", { name: "Tag" }));
     const paper = screen.getByRole("menu");
-    expect(paper).toHaveStyle({
+    expect(paper).toHaveInlineStyle({
       boxShadow: "none",
       maxWidth: "calc(100vw - 32px)",
       minWidth: "min(180px, calc(100vw - 32px))",
@@ -190,7 +190,7 @@ describe("MenuSelect", () => {
 
     await user.click(screen.getByRole("button", { name: "Property" }));
     const paper = screen.getByRole("menu");
-    expect(paper).toHaveStyle({
+    expect(paper).toHaveInlineStyle({
       marginTop: "6px",
       maxHeight: "min(192px, calc(100dvh - 84px))",
       overflowY: "auto",
@@ -210,7 +210,10 @@ describe("MenuSelect", () => {
 
     await user.click(screen.getByRole("button", { name: "Default property" }));
     const paper = screen.getByRole("menu");
-    expect(paper).toHaveStyle({ marginTop: "6px", maxHeight: "min(360px, calc(100dvh - 84px))" });
+    expect(paper).toHaveInlineStyle({
+      marginTop: "6px",
+      maxHeight: "min(360px, calc(100dvh - 84px))",
+    });
   });
 
   it("does not bold the selected option in the open menu", async () => {

@@ -65,8 +65,7 @@ export type ResultColumn = {
   costEvidence: ModelCostEvidence | null;
 };
 export type ResultCell =
-  | { kind: "unknown" | "not_named" }
-  | { kind: "position"; position: number; cited: boolean };
+  { kind: "unknown" | "not_named" } | { kind: "position"; position: number; cited: boolean };
 export type ResultMatrixRow = { entity: PlaygroundEntity; cells: ResultCell[] };
 
 /** Projection only: the selected key provider and actual upstream identity stay separate. */

@@ -5,11 +5,10 @@ import { checkSelectedPageVitalsAction, checkSiteAuditVitalsAction } from "./pag
 const mocks = vi.hoisted(() => ({
   actor: { id: "user_1" },
   check: vi.fn(),
-  decrypt: vi.fn(),
+  credentials: vi.fn(),
   listAudits: vi.fn(),
   prisma: {
     projectPage: { findMany: vi.fn() },
-    providerConnection: { findFirst: vi.fn() },
   },
   readAudit: vi.fn(),
   record: vi.fn(),
@@ -36,7 +35,9 @@ vi.mock("@/lib/pagespeed/check", () => ({
       url: `https://example.com${page.path}`,
     })),
 }));
-vi.mock("@/lib/providers/crypto", () => ({ decryptProviderCredentials: mocks.decrypt }));
+vi.mock("@/lib/pagespeed/credentials", () => ({
+  resolvePageSpeedCredentials: mocks.credentials,
+}));
 vi.mock("@/lib/site-audit/service", () => ({
   listSiteAudits: mocks.listAudits,
   readSiteAudit: mocks.readAudit,
@@ -56,8 +57,7 @@ describe("page vitals actions", () => {
       id: "project_1",
       publicId: "prj_1",
     });
-    mocks.prisma.providerConnection.findFirst.mockResolvedValue({ credentialsEncrypted: "saved" });
-    mocks.decrypt.mockReturnValue({ apiKey: "test-key" });
+    mocks.credentials.mockResolvedValue({ key: "test-key", source: "own" });
     mocks.listAudits.mockResolvedValue([{ id: "report_1" }]);
     mocks.readAudit.mockResolvedValue({ result: { pages: [{ url: "https://example.com/" }] } });
     mocks.prisma.projectPage.findMany.mockResolvedValue([{ id: "page_1", path: "/docs" }]);
@@ -77,11 +77,14 @@ describe("page vitals actions", () => {
         after: { checked: 2, code: "ok", scope: "audit" },
       }),
     );
-    expect(mocks.check).toHaveBeenCalledWith(expect.objectContaining({ apiKey: "test-key" }));
+    expect(mocks.credentials).toHaveBeenCalledWith("project_1", expect.any(Date));
+    expect(mocks.check).toHaveBeenCalledWith(
+      expect.objectContaining({ acquire: undefined, apiKey: "test-key" }),
+    );
   });
 
   it("returns a clear error when PageSpeed is not connected", async () => {
-    mocks.prisma.providerConnection.findFirst.mockResolvedValue(null);
+    mocks.credentials.mockResolvedValue(null);
     const result = await checkSelectedPageVitalsAction({ paths: ["/docs"], projectId: "prj_1" });
     expect(result).toEqual({ checked: 0, code: "not_connected", ok: false });
     expect(mocks.check).not.toHaveBeenCalled();
@@ -94,6 +97,34 @@ describe("page vitals actions", () => {
     mocks.check.mockResolvedValue({ checked: 1, code: "quota" });
     const result = await checkSiteAuditVitalsAction({ projectId: "prj_1" });
     expect(result).toEqual({ checked: 1, code: "quota", ok: false });
+  });
+
+  it("passes the shared quota guard along with an included key", async () => {
+    const acquire = vi.fn();
+    mocks.credentials.mockResolvedValue({ acquire, key: "managed-fixture", source: "hosted" });
+    await checkSelectedPageVitalsAction({ paths: ["/docs"], projectId: "prj_1" });
+    expect(mocks.check).toHaveBeenCalledWith(
+      expect.objectContaining({ acquire, apiKey: "managed-fixture" }),
+    );
+  });
+
+  it.each([
+    ["invalid_key", "included_unavailable"],
+    ["quota", "included_unavailable"],
+    ["included_project_limit", "included_project_limit"],
+    ["included_unavailable", "included_unavailable"],
+  ])("reports %s on an included key as %s", async (code, expected) => {
+    mocks.credentials.mockResolvedValue({
+      acquire: vi.fn(),
+      key: "managed-fixture",
+      source: "hosted",
+    });
+    mocks.check.mockResolvedValue({ checked: 1, code });
+    expect(await checkSiteAuditVitalsAction({ projectId: "prj_1" })).toEqual({
+      checked: 1,
+      code: expected,
+      ok: false,
+    });
   });
 
   it("refuses a read-only project before any check", async () => {

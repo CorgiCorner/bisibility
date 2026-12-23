@@ -1,11 +1,7 @@
 import type { ProviderErrorCode } from "@/lib/providers/provider-error-code";
 
 export type AccountHealth =
-  | "ready"
-  | "payment_required"
-  | "credentials_rejected"
-  | "access_restricted"
-  | "not_verified";
+  "ready" | "payment_required" | "credentials_rejected" | "access_restricted" | "not_verified";
 export type CapabilityScope = { kind: "account" } | { kind: "capability"; capability: string };
 export type AccountEvidence = {
   reason: ProviderErrorCode;

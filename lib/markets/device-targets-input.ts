@@ -45,8 +45,7 @@ export type MarketDevicePreview =
     }
   | { outcome: "unavailable"; reason: MarketDeviceFailure };
 export type MarketDeviceResult =
-  | { outcome: "created"; created: number }
-  | { outcome: "unavailable"; reason: MarketDeviceFailure };
+  { outcome: "created"; created: number } | { outcome: "unavailable"; reason: MarketDeviceFailure };
 export type MarketDeviceActions = {
   preview: (input: MarketDeviceSelection) => Promise<MarketDevicePreview>;
   add: (

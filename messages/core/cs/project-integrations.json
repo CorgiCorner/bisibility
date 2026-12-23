@@ -68,7 +68,9 @@
       "costHelp": "Volitelná cena v USD za jednu kontrolu pozic v nastavené hloubce - u DataForSEO Live stojí Top 10 přibližně 0,004 až 0,008 a Top 100 přibližně 0,022 až 0,044, protože se kontrola může načíst dvakrát. V nastavení projektu můžete obnovené výsledky vypnout, a načítat tak jednu stránku na kontrolu.",
       "testPassedUnsavedMessage": "Test prošel. Připojení uložíte tlačítkem {action}.",
       "connectionSaved": "Připojení {provider} uloženo.",
-      "connectionSavedTraffic": "Připojení {provider} uloženo. Synchronizace návštěvnosti je ve frontě."
+      "connectionSavedTraffic": "Připojení {provider} uloženo. Synchronizace návštěvnosti je ve frontě.",
+      "pagespeedIncludedHelp": "Kontroly fungují i bez klíče. Přidejte vlastní, pokud chcete využívat svou kvótu Google.",
+      "pagespeedGetKey": "Získat API klíč od Googlu"
     },
     "oauth": {
       "gscSyncSchedule": "Importy ze Search Console a kontroly indexování stránek běží denně, pokud jsou zapnuté. Pozastavit je můžete v sekci „Rozvrhy“.",
@@ -200,7 +202,10 @@
       "ahrefsDescription": "Denní Domain Rating vaší domény. Toto volání je zdarma.",
       "notConnected": "Nepřipojeno",
       "dataforseoDescription": "Sledování pozic, analýza klíčových slov a data zpětných odkazů. Účtuje DataForSEO.",
-      "connectionPaused": "Připojení pozastaveno"
+      "connectionPaused": "Připojení pozastaveno",
+      "included": "Zahrnuto",
+      "useOwnKey": "Použít vlastní klíč",
+      "pagespeedIncludedDescription": "Kontroly Core Web Vitals jsou zahrnuté. Není potřeba nic nastavovat."
     },
     "meta": {
       "labels": {

@@ -142,6 +142,13 @@ const names = {
     "get_keyword_metrics",
     "GetKeywordMetrics",
   ],
+  findKeywordWeakSpots: [
+    "keywords.weakSpots",
+    "find",
+    "findKeywordWeakSpots",
+    "find_keyword_weak_spots",
+    "FindKeywordWeakSpots",
+  ],
   getNotificationPreferences: [
     "notificationSettings",
     "get",

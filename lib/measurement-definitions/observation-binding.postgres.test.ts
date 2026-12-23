@@ -37,7 +37,7 @@ describe.skipIf(!process.env.PROVIDER_UI_TEST_DATABASE_URL)("original observatio
     const check = await f.db.rankCheck.create({
       data: {
         keywordId: f.input.keywordId,
-        provider: "synthetic",
+        provider: "serpapi",
         publicId: makePublicId("check"),
         requestedDepth: 100,
         status: "running",
@@ -121,7 +121,7 @@ describe.skipIf(!process.env.PROVIDER_UI_TEST_DATABASE_URL)("original observatio
     const other = await f.db.rankCheck.create({
       data: {
         keywordId: f.input.keywordId,
-        provider: "synthetic",
+        provider: "serpapi",
         publicId: makePublicId("check"),
       },
     });

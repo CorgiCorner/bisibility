@@ -25,12 +25,7 @@ export const PLAUSIBLE_SYNC_MAX_DAYS = 90;
 const WRITE_CHUNK = 400;
 
 export type PlausibleSyncError =
-  | "auth"
-  | "configuration"
-  | "invalid_response"
-  | "not_connected"
-  | "provider"
-  | "rate_limited";
+  "auth" | "configuration" | "invalid_response" | "not_connected" | "provider" | "rate_limited";
 
 export type PlausibleConversionsSyncResult = {
   created: number;

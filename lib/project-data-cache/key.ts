@@ -169,6 +169,9 @@ export function lookupCacheScope(key: string): {
     if (parts[0] === "ai-catalog" && parts[1] === "v1") {
       return { projectId: parts[2], module: "ai_catalog" };
     }
+    if (parts[0] === "dr" && parts[1] === "v1") {
+      return { projectId: parts[2], module: "domain_ranks" };
+    }
   }
   if (key.startsWith("ai:prompt-research-v2:")) {
     return { projectId: null, module: "prompt_research_shared" };

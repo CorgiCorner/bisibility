@@ -11,9 +11,7 @@ export type RoutingRun = {
   deletedAt: Date | null;
 };
 export type SummaryRoute =
-  | { kind: "manual"; runId: string; userId: string }
-  | { kind: "scheduled" }
-  | { kind: "none" };
+  { kind: "manual"; runId: string; userId: string } | { kind: "scheduled" } | { kind: "none" };
 
 /** Retry inherits origin, while its summary belongs to the retry and its requester. */
 export function routeCheckSummary(

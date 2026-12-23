@@ -15,6 +15,7 @@ import {
   paymentResource,
 } from "./action-payment";
 import type { ApiContext } from "./context";
+import { serpStrengthResource } from "./keyword-serp-resource";
 import { commonLookupFailureResponse } from "./lookup-failure-response";
 import { requireApiPublicId } from "./public-id";
 import { providerOrigin } from "./request-origin";
@@ -84,7 +85,7 @@ function connectionResources(connections: Array<{ id: string; label: string; pro
   }));
 }
 
-function lookupError(ctx: ApiContext, outcome: ProviderLookupFailure) {
+export function lookupError(ctx: ApiContext, outcome: ProviderLookupFailure) {
   return paymentFailureResponse(
     paymentAdmissionResponse(ctx, outcome) ?? lookupErrorBase(ctx, outcome),
     outcome,
@@ -198,6 +199,7 @@ export async function getKeywordResearch(ctx: ApiContext, projectId: string) {
         ...metricsResource(row),
         already_tracked: row.alreadyTracked,
         keyword: row.keyword,
+        serp_strength: serpStrengthResource(row.serpStrength),
         source: row.source,
       })),
       sources: result.sources.map((source) => ({

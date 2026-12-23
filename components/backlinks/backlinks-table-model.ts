@@ -202,12 +202,7 @@ function aggregate(
 }
 
 export type AggregateSortKey =
-  | "coverageCount"
-  | "domainAuthority"
-  | "firstSeen"
-  | "label"
-  | "linksCount"
-  | "spamScore";
+  "coverageCount" | "domainAuthority" | "firstSeen" | "label" | "linksCount" | "spamScore";
 
 export type SortDirection = "asc" | "desc";
 

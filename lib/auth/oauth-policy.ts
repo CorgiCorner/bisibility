@@ -3,7 +3,13 @@ export const FIRST_PARTY_OAUTH_CLIENT_ID = "bisibility-cli";
 export const IOS_OAUTH_CLIENT_ID = "bisibility-ios";
 export const FIRST_PARTY_API_OAUTH_CLIENT_IDS: readonly string[] = [IOS_OAUTH_CLIENT_ID];
 /** Scopes only first-party API clients may hold; never offered to registered clients. */
-export const FIRST_PARTY_API_OAUTH_SCOPES = ["api:read", "api:write"] as const;
+/** AI assistant access for the app, asked for separately from project data access. */
+export const ASSISTANT_OAUTH_SCOPE = "api:assistant";
+export const FIRST_PARTY_API_OAUTH_SCOPES = [
+  "api:read",
+  "api:write",
+  ASSISTANT_OAUTH_SCOPE,
+] as const;
 export const IOS_OAUTH_CLIENT_SCOPES = [
   "openid",
   "profile",

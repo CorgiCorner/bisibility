@@ -22,6 +22,8 @@ export async function trackApiEvent(
   identity: ApiAnalyticsIdentity | undefined,
   event: ServerAnalyticsEvent,
   properties: Record<string, unknown>,
+  /** A stable value makes a repeated delivery count once. */
+  uuid?: string,
 ): Promise<void> {
   if (!identity) return;
   try {
@@ -39,6 +41,7 @@ export async function trackApiEvent(
       attribution: identity.attribution,
       projectId: identity.projectId,
       processPersonProfile: !isProjectKey,
+      ...(uuid ? { uuid } : {}),
     });
   } catch {
     // Consent lookup and delivery failures cannot change the committed product result.

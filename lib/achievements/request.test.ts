@@ -36,6 +36,7 @@ describe("practice request qualification", () => {
 it.each([
   "analyzeDomainOverview",
   "getKeywordMetrics",
+  "findKeywordWeakSpots",
   "analyzeBrandVisibility",
   "compareAiPrompts",
 ])("excludes body estimates for %s without consuming the request", async (operation) => {

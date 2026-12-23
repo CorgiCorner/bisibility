@@ -2,12 +2,7 @@ import type { SerpDepth } from "@/lib/serp/constants";
 export const comparisonProviders = ["dataforseo", "serpapi"] as const;
 export type ComparisonProvider = (typeof comparisonProviders)[number];
 export type ComparisonSideStatus =
-  | "queued"
-  | "claimed"
-  | "completed"
-  | "failed"
-  | "unknown"
-  | "cancelled";
+  "queued" | "claimed" | "completed" | "failed" | "unknown" | "cancelled";
 export type ComparisonConnectionState = "ready" | "missing" | "unavailable" | "quote_unavailable";
 export type ComparisonContext = {
   keyword: { id: string; text: string; device: "desktop" | "mobile"; locationLabel: string };

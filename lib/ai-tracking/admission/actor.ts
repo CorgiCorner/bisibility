@@ -1,7 +1,9 @@
 import "server-only";
 import type { PlanTrackingRunInput } from "@/lib/ai-tracking/contract";
+import { liveAppSignInScopes } from "@/lib/api/app-sign-in-scopes";
 import { liveApiKeyScopes } from "@/lib/api/key-creator";
 import { authorize } from "@/lib/auth/authorize";
+import { isFirstPartyApiOAuthClient } from "@/lib/auth/oauth-policy";
 import { prisma } from "@/lib/db/prisma";
 
 function writable(scopes: readonly string[]) {
@@ -46,7 +48,11 @@ export async function reauthorizeTrackingActor(
     )
       throw new Error("Original tracking personal credential was revoked or lost write scope.");
   }
-  if (credential?.kind === "oauth_client") {
+  if (credential?.kind === "oauth_client" && isFirstPartyApiOAuthClient(credential.id)) {
+    const app = { clientId: credential.id, userId: input.actorId };
+    if (!writable(await liveAppSignInScopes(prisma, app)))
+      throw new Error("Original tracking app sign-in was revoked or lost write scope.");
+  } else if (credential?.kind === "oauth_client") {
     const client = await prisma.oauthClient.findUnique({
       where: { clientId: credential.id },
       select: { disabled: true },

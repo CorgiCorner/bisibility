@@ -449,7 +449,7 @@
         "title": "Website"
       },
       "verifyAndRun": {
-        "description": "Confirm domain and run free check",
+        "description": "Konfirmasi domain dan jalankan pemeriksaan gratis",
         "title": "Verify & run"
       },
       "verifyDomain": {
@@ -505,12 +505,12 @@
     "verifyDomain": {
       "title": "Verifikasi kepemilikan domain",
       "optionalBadge": "Opsional",
-      "description": "Konfirmasi bahwa Anda memiliki situs ini untuk membuka 1 pemeriksaan peringkat gratis hingga 25 kata kunci ($0, halaman 1). Anda juga bisa memverifikasi nanti di pengaturan proyek.",
+      "description": "Konfirmasi bahwa kamu memiliki situs ini untuk membuka 1 pemeriksaan peringkat gratis hingga 25 kata kunci ($0, halaman 1). Kamu juga bisa memverifikasi nanti di pengaturan proyek.",
       "verifiedBanner": "Domain terverifikasi - pemeriksaan gratis hingga 25 kata kunci ($0) telah terbuka. Lanjutkan untuk menambahkan kata kunci.",
       "gscTitle": "Tercepat: Google Search Console",
-      "gscDescription": "Verifikasi 1 klik jika akun Google Anda sudah memiliki properti ini, plus saran kueri teratas di langkah berikutnya.",
+      "gscDescription": "Verifikasi 1 klik jika akun Google kamu sudah memiliki properti ini, plus saran kueri teratas di langkah berikutnya.",
       "dnsTitle": "Atau verifikasi dengan data DNS TXT",
-      "dnsDescription": "Tambahkan satu data TXT di penyedia DNS Anda dan cek verifikasinya di sini.",
+      "dnsDescription": "Tambahkan satu data TXT di penyedia DNS kamu dan cek verifikasinya di sini.",
       "haveOwnKey": "Punya kunci API SERP sendiri?",
       "connectOwnKey": "Hubungkan kunci API",
       "skipForNow": "Lewati dulu",
@@ -522,7 +522,7 @@
     },
     "quickCreate": {
       "title": "Buat proyek",
-      "description": "Masukkan URL situs web Anda — Anda dapat mengatur lainnya nanti di dalam aplikasi.",
+      "description": "Masukkan URL situs web kamu. Kamu dapat mengatur semua hal lainnya nanti di dalam aplikasi.",
       "submit": "Buat proyek",
       "freeCheckNote": "Setelah membuat proyek, verifikasi domain Anda di Memulai untuk membuka 1 pemeriksaan gratis hingga 25 kata kunci ($0)."
     }

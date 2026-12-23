@@ -25,6 +25,7 @@ const claim = {
   firstSyncStartedAt: new Date("2026-09-04T10:00:01.000Z"),
   id: "connection_1",
   projectId: "project_1",
+  provider: "ga4",
   reclaimed: false,
 };
 

@@ -266,7 +266,8 @@
           "write": "Modificare i dati di progetto",
           "admin": "Gestire progetti e accessi",
           "tokens": "Creare token API",
-          "other": "Autorizzazione aggiuntiva: {scope}"
+          "other": "Autorizzazione aggiuntiva: {scope}",
+          "assistant": "Usare l'assistente IA"
         }
       }
     },

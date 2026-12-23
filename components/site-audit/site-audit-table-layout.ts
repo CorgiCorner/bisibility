@@ -30,7 +30,11 @@ export type SiteAuditWorkspaceProps = {
   allowance?: SiteAuditAllowance | null;
   allowanceAction?: (input: { projectId: string }) => Promise<SiteAuditAllowance | null>;
   activeAuditsAction?: (input: { projectId: string }) => Promise<ActiveSiteAudit[]>;
-  verification?: { initial: ReturnType<typeof verificationResource> };
+  verification?: {
+    initial: ReturnType<typeof verificationResource>;
+    gscInstallHref?: string | null;
+    providersHref?: string;
+  };
   initial: SavedSiteAudit | null;
   history: { id: string; title: string; createdAt: string }[];
   healthTrend?: readonly HealthTrendPoint[];

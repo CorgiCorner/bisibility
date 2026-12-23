@@ -1,5 +1,6 @@
 import "server-only";
 import type { Prisma } from "@/lib/generated/prisma/client";
+import { closeAppRun } from "./app-run-close";
 
 /** The decision path executes and resumes within one request; past this its request is gone. */
 export const APPROVAL_SETTLE_MS = 120_000;
@@ -65,5 +66,6 @@ export async function expireAssistantApprovals(
     where: { activeRunId: runId },
     data: { activeRunId: null },
   });
+  await closeAppRun(tx, runId, now);
   return true;
 }

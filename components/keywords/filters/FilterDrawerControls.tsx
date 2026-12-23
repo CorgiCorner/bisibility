@@ -70,10 +70,10 @@ export function FilterCheckTile({
           active ? "border-accent" : "border-border-control"
         }`}
         style={{
-          backgroundColor: active ? "var(--accent)" : "var(--bg-elev)",
+          backgroundColor: active ? "var(--accent-solid)" : "var(--bg-elev)",
         }}
       >
-        {active ? <Check className="text-white" size={11} weight="regular" /> : null}
+        {active ? <Check className="text-accent-on-solid" size={11} weight="regular" /> : null}
       </span>
       {Icon ? <Icon className="shrink-0 text-fg-muted" size={14} /> : null}
       <span className="min-w-0 flex-1 break-words text-[12.5px] font-medium leading-tight text-fg">

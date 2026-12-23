@@ -32,11 +32,7 @@ const kpis = [
 ] as const;
 
 export type NoDataBannerState =
-  | "migration_hold"
-  | "missing"
-  | "needs_attention"
-  | "ready"
-  | "running";
+  "migration_hold" | "missing" | "needs_attention" | "ready" | "running";
 
 function bannerText(
   state: Exclude<NoDataBannerState, "ready">,

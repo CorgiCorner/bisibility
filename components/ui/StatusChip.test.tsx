@@ -29,7 +29,7 @@ describe("StatusChip", () => {
     expect(chip.getAttribute("style")).toContain(
       "border-color: color-mix(in srgb, var(--green) 28%, var(--bg-elev))",
     );
-    expect(chip.querySelector("[data-status-chip-dot]")).toHaveStyle({
+    expect(chip.querySelector("[data-status-chip-dot]")).toHaveInlineStyle({
       backgroundColor: "var(--green)",
     });
   });

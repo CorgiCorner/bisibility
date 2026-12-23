@@ -27,6 +27,18 @@ describe("action payment cache window", () => {
     });
   });
 
+  it.each([604_800, null])("prefers an explicit reuse window of %s", (reuseWindowSeconds) => {
+    const input = {
+      feature: "keyword_research",
+      lookupCacheTtlSeconds: 2_592_000,
+      reuseWindowSeconds,
+    };
+    expect(actionPaymentCache({ ...input, children: [child(false)] }).windowSeconds).toBe(
+      reuseWindowSeconds,
+    );
+    expect(actionPaymentCache({ ...input, children: [child(true)] }).windowSeconds).toBeNull();
+  });
+
   it("carries the effective window for a miss and a mixed quote", () => {
     vi.stubEnv("BACKLINKS_CACHE_TTL_SECONDS", "");
     expect(

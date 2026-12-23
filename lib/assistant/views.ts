@@ -9,8 +9,8 @@ import { findAssistantTool } from "./tool-policy";
 import {
   ASSISTANT_ERROR_CODES,
   ASSISTANT_PROVIDERS,
-  FUNDING_MODES,
   type MessageView,
+  RUN_FUNDING_MODES,
   RUN_STATUSES,
   type RunView,
   TOOL_CALL_STATUSES,
@@ -46,7 +46,7 @@ export function assistantRunView(
     status: z.enum(RUN_STATUSES).parse(run.status),
     modelId: run.modelId,
     provider: z.enum(ASSISTANT_PROVIDERS).parse(run.provider),
-    funding: z.enum(FUNDING_MODES).parse(run.funding),
+    funding: z.enum(RUN_FUNDING_MODES).parse(run.funding),
     startedAt: run.createdAt.toISOString(),
     finishedAt: run.finishedAt?.toISOString() ?? null,
     error: errorCode.success ? { code: errorCode.data, message: errorCode.data } : null,

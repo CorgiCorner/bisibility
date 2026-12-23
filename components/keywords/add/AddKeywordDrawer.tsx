@@ -46,6 +46,7 @@ function csvParseErrorMessage(
 
 export function AddKeywordDrawer({
   addKeywordsAction,
+  addReturnHref,
   costContext,
   consumeSavedIds,
   defaultDevice = DEFAULT_SERP_DEVICE,
@@ -209,6 +210,7 @@ export function AddKeywordDrawer({
     projectId,
     activeTab,
     addKeywordsAction,
+    addReturnHref,
     checkScheduleId: markets.scheduleId,
     consumeSavedIds,
     csvRows,

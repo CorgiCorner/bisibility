@@ -43,6 +43,13 @@
     "history": "Historik",
     "emptyHistory": "Inga konversationer ännu.",
     "empty": "Ställ en fråga om det här projektet.",
+    "starters": {
+      "rankings": "Förklara de senaste placeringsändringarna",
+      "visibility": "Sammanfatta synligheten",
+      "competitors": "Undersök konkurrenterna",
+      "keywords": "Föreslå sökord",
+      "tracking": "Förbered spårning"
+    },
     "input": "Skriv till assistenten",
     "send": "Skicka",
     "stop": "Stoppa",
@@ -106,7 +113,11 @@
       "assistant_paused": "AI-assistenten är pausad just nu. Försök igen senare.",
       "team_daily_limit": "Ditt team har nått dagens gräns för betalda AI-krediter. Den nollställs vid midnatt UTC; svar med din egen nyckel fungerar fortfarande.",
       "team_concurrency_limit": "Ditt team har redan maximalt antal betalda AI-svar igång. Vänta tills ett är klart och försök igen.",
-      "activation_required": "Aktivera en betald plan för att köra den här åtgärden."
+      "activation_required": "Aktivera en betald plan för att köra den här åtgärden.",
+      "consent_required": "Godkänn att data skickas till AI-leverantören innan du frågar.",
+      "free_questions_used": "Du har använt alla dina kostnadsfria frågor.",
+      "free_budget_exhausted": "Månadens kostnadsfria frågor är slut. Försök igen nästa månad.",
+      "free_paused": "Kostnadsfria frågor är pausade just nu. Försök igen senare."
     },
     "statuses": {
       "proposed": "Föreslagen",

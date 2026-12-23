@@ -2,11 +2,7 @@ import type { StoredResultsIndexEntry } from "@/lib/checks/contract";
 
 export type PickerRole = "one" | "from" | "to";
 export type PickerDisabledReason =
-  | "earlier_than_from"
-  | "later_than_to"
-  | "purged"
-  | "selected_as_from"
-  | "selected_as_to";
+  "earlier_than_from" | "later_than_to" | "purged" | "selected_as_from" | "selected_as_to";
 export type PickerRow = {
   entry: StoredResultsIndexEntry;
   disabledReason: PickerDisabledReason | null;

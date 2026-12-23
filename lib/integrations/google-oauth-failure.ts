@@ -47,7 +47,7 @@ export type GoogleOAuthFailure = {
   returnPath: string | null;
 };
 
-type FailureContext = {
+export type GoogleOAuthFailureContext = {
   projectId?: string | null;
   provider?: string | null;
   returnPath?: string | null;
@@ -59,7 +59,11 @@ export class GoogleOAuthInstallError extends Error {
   readonly reason: GoogleOAuthFailureReason;
   readonly returnPath: string | null;
 
-  constructor(reason: GoogleOAuthFailureReason, message: string, context: FailureContext = {}) {
+  constructor(
+    reason: GoogleOAuthFailureReason,
+    message: string,
+    context: GoogleOAuthFailureContext = {},
+  ) {
     super(message);
     this.name = "GoogleOAuthInstallError";
     this.projectId = context.projectId ?? null;
@@ -133,7 +137,7 @@ export function googleOAuthFailureFrom(error: unknown): GoogleOAuthFailure {
  */
 export function googleDeniedFailure(
   googleError: string | null,
-  context: FailureContext = {},
+  context: GoogleOAuthFailureContext = {},
 ): GoogleOAuthFailure {
   return {
     googleError: googleError && /^[a-z_]{1,64}$/.test(googleError) ? googleError : "unrecognized",

@@ -145,6 +145,7 @@
             "pages": [
               "api/keyword-research",
               "api/keyword-metrics",
+              "api/keyword-weak-spots",
               "api/ranked-keyword-suggestions",
               "api/saved-keywords",
               "api/backlinks",
@@ -207,6 +208,19 @@
               "POST /projects/{project_id}/schedules/preview",
               "POST /projects/{project_id}/schedules",
               "PATCH /projects/{project_id}/schedules/{schedule_id}"
+            ]
+          },
+          {
+            "group": "Assistant",
+            "pages": [
+              "GET /projects/{project_id}/assistant/config",
+              "GET /projects/{project_id}/assistant/conversations",
+              "GET /projects/{project_id}/assistant/conversations/{conversation_id}",
+              "POST /projects/{project_id}/assistant/turns",
+              "GET /projects/{project_id}/assistant/runs/{run_id}/events",
+              "POST /projects/{project_id}/assistant/runs/{run_id}/stop",
+              "POST /projects/{project_id}/assistant/tool-calls/{tool_call_id}/decision",
+              "PUT /projects/{project_id}/assistant/funding"
             ]
           },
           {
@@ -288,6 +302,10 @@
             "group": "Projects",
             "pages": [
               "GET /projects",
+              "GET /me/project-summaries",
+              "GET /projects/{project_id}/data-sources",
+              "GET /projects/{project_id}/rank-movers",
+              "POST /projects/{project_id}/refresh",
               "POST /projects",
               "GET /projects/{project_id}",
               "PATCH /projects/{project_id}",
@@ -344,6 +362,7 @@
             "pages": [
               "GET /locations/search",
               "POST /projects/{project_id}/keyword-metrics",
+              "POST /projects/{project_id}/keyword-weak-spots",
               "GET /projects/{project_id}/keyword-research",
               "GET /projects/{project_id}/ranked-keyword-suggestions"
             ]
@@ -510,7 +529,12 @@
         "groups": [
           {
             "group": "Install",
-            "pages": ["self-hosting", "self-hosting/docker", "self-hosting/railway"]
+            "pages": [
+              "self-hosting",
+              "self-hosting/docker",
+              "self-hosting/railway",
+              "self-hosting/neon"
+            ]
           },
           {
             "group": "Configure",

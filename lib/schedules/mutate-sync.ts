@@ -68,7 +68,7 @@ export async function setDataSyncState(
       syncKind === "search_console" ? await countUserPausedSearchImports(client, projectId) : 0;
     if (enabled && importPauses > 0) {
       // Resumed imports queue provider requests, so they need the same check as the sync.
-      await assertRequestAccessInTransaction(client, projectId);
+      await assertRequestAccessInTransaction(client, projectId, { dataSource: "gsc" });
       await resumeUserPausedSearchImports(client, projectId);
     }
     const previous = pauseRowAbsent && importPauses === 0;

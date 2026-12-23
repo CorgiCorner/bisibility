@@ -35,8 +35,7 @@ export type SearchEngineUpdateStore = {
 };
 
 export type SyncSearchEngineUpdatesResult =
-  | { reason: "http" | "invalid" | "network"; status: "error" }
-  | { status: "ok"; upserted: number };
+  { reason: "http" | "invalid" | "network"; status: "error" } | { status: "ok"; upserted: number };
 
 const FEED_TIMEOUT_MS = 10_000;
 

@@ -20,7 +20,7 @@ describe("ImportStepper", () => {
     expect(screen.queryByText("1")).not.toBeInTheDocument();
     expect(screen.queryByText("2")).not.toBeInTheDocument();
     expect(screen.getByText("3")).toBeInTheDocument();
-    expect(container.querySelector("svg")?.parentElement).toHaveStyle({
+    expect(container.querySelector("svg")?.parentElement).toHaveInlineStyle({
       backgroundColor: "var(--accent-soft)",
       color: "var(--accent-text)",
     });

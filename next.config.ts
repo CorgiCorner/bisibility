@@ -1,5 +1,5 @@
 import { resolveSentryBuild } from "@/lib/observability/build-identity";
-import { withSentryConfig } from "@sentry/nextjs";
+import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 import packageJson from "./package.json";
@@ -114,7 +114,8 @@ const nextConfig: NextConfig = {
     "/api/achievements/badge/*": ["./public/achievements/badge-characters-clean.png"],
     "/CLA.md": ["./.github/CLA.md"],
     "/CONTRIBUTING.md": ["./.github/CONTRIBUTING.md"],
-    // Middleware and instrumentation entry names have no leading slash.
+    // Applied to route entries only. The proxy and instrumentation bundles get none of these
+    // files, so code that runs there must not need them (the database certificate included).
     "**/*": [
       "./lib/serp/generated/shared-location-catalog.json.gz",
       "./prisma/migrations/**/*",
@@ -198,7 +199,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/blog/how-to-choose-first-keywords-to-track",
-        destination: "https://medium.com/bisibility",
+        destination: "/blog",
         permanent: true,
       },
       {
@@ -282,8 +283,9 @@ export default withSentryConfig(withNextIntl(nextConfig), {
   useRunAfterProductionCompileHook: canUploadSentrySourceMaps,
   silent: !process.env.CI,
   sourcemaps: {
-    disable: !canUploadSentrySourceMaps,
-    deleteSourcemapsAfterUpload: true,
+    injectDebugIds: canUploadSentrySourceMaps,
+    // Also removes them when the upload fails, so a build never serves its source maps.
+    delete: true,
   },
   webpack: {
     treeshake: {

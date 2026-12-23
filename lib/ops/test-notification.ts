@@ -2,9 +2,7 @@ import type { OpsConfig } from "./config.ts";
 import { type OpsEventInput, postOpsSlackWebhook, redactOpsText } from "./slack.ts";
 
 export type OpsTestNotificationResult =
-  | { status: "delivered" }
-  | { status: "failed"; error: string }
-  | { status: "not_configured" };
+  { status: "delivered" } | { status: "failed"; error: string } | { status: "not_configured" };
 
 export const opsTestNotificationEvent: OpsEventInput = {
   fields: { Source: "instance operator" },

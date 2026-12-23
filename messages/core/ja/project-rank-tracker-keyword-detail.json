@@ -824,7 +824,7 @@
         "reportChanged": "読み込み中にデータが変更されました。保存済みデータを更新して、新しいスナップショットを開いてください。",
         "measurementDetails": "順位チェックの詳細",
         "measurementEmptyTitle": "確認済みの結果なし",
-        "measurementEmptyDescription": "この市場とデバイスの確認済みの結果が記録されると、チェック結果が表示されます。",
+        "measurementEmptyDescription": "この市場とデバイスでチェックが成功すると、確認済みの結果がここに表示されます。",
         "bestSummary": "記録上の最高順位：{position, number}位",
         "historicalBestSummary": "以前の最高順位：{position, number}位",
         "checked": "チェック日時"

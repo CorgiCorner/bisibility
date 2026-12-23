@@ -231,6 +231,36 @@
       "difficultyUnavailable": "KD yok",
       "cpcUnavailable": "CPC yok",
       "trendAria": "{keyword} için aylık hacim trendi"
+    },
+    "weakSpots": {
+      "column": "Zayıf siteler",
+      "count": "{count, plural, one {# zayıf} other {# zayıf}}",
+      "from": "{position}. sıradan itibaren",
+      "none": "Zayıf site yok",
+      "unchecked": "Kontrol edilmedi",
+      "unknown": "Güç bilinmiyor",
+      "find": "Zayıf siteleri bul ({count, number})",
+      "limit": "Tek seferde en fazla {limit, number} anahtar kelime",
+      "title": "Bugün Google'da kimler var",
+      "hint": "İlk 10'da geçebileceğiniz küçük siteler olup olmadığını kontrol edin.",
+      "check": "Bu kelimeyi kontrol et",
+      "again": "Şimdi yenile",
+      "hard": "Hiç zayıf site yok. Burada öne çıkmak daha zor.",
+      "verdict": "İlk 10'da {count, plural, one {# zayıf site} other {# zayıf site}} var, en üstteki {position}. sırada.",
+      "verdictUnknown": "{count, plural, one {# sitenin} other {# sitenin}} gücü bilinmiyor, bu yüzden burada yine de zayıf siteler olabilir.",
+      "weak": "Zayıf",
+      "own": "Sizin siteniz",
+      "address": "Adres mevcut değil",
+      "caption": "Sayı, bağlantılara dayalı olarak 0 ile 1000 arasındaki alan adı gücüdür. Kaynak: DataForSEO. Kontrol tarihi: {date}.",
+      "filters": "Google'daki zayıf siteler",
+      "top": "İlk {top} içinde zayıf site",
+      "threshold": "Zayıf sayılan alan adı gücü üst sınırı",
+      "quote": "{count, plural, one {# anahtar kelime} other {# anahtar kelime}} için Google sonuçları ve alan adı gücü",
+      "confirm": "Kontrol et",
+      "running": "Zayıf siteler aranıyor",
+      "partial": "{total, plural, one {# anahtar kelimeden} other {# anahtar kelimeden}} {failed, number} tanesi kontrol edilemedi. Yeniden deneyebilirsiniz.",
+      "unavailable": "Sıralamalar kaydedildi ancak DataForSEO alan adı gücünü göndermedi. DataForSEO hesabınızın Backlinks API erişimi olduğunu kontrol edin.",
+      "inProgress": "Bu anahtar kelimeler zaten kontrol ediliyor. Birazdan yeniden deneyin."
     }
   }
 }

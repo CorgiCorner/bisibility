@@ -17,6 +17,7 @@ import { trackServerEvent } from "@/lib/analytics/server";
 import { resolveServerAnalyticsUser } from "@/lib/analytics/server-user";
 import { reconcileWebConsent } from "@/lib/analytics/web-consent";
 import { getOptionalAvailableSession as getSession } from "@/lib/auth/session";
+import { demoModeDeclared } from "@/lib/demo/config";
 import { cookies } from "next/headers";
 
 export async function saveAnalyticsConsent(
@@ -32,7 +33,8 @@ export async function saveAnalyticsConsent(
     status: "decided",
   };
   const store = await cookies();
-  const session = await getSession();
+  const isDemo = demoModeDeclared();
+  const session = isDemo ? null : await getSession();
   let committed = false;
   try {
     if (session) {
@@ -83,6 +85,7 @@ export async function saveAnalyticsConsent(
 }
 
 export async function syncAccountAnalyticsConsent(expectedPublicId: string): Promise<ConsentState> {
+  if (demoModeDeclared()) return pendingConsent();
   const session = await getSession();
   const store = await cookies();
   const raw = store.get(CONSENT_COOKIE)?.value;

@@ -68,7 +68,9 @@
       "costHelp": "Valikuline ühe positsioonikontrolli kulu USD-des sinu seadistatud sügavusel – DataForSEO Live’i puhul maksab Top 10 umbes 0,004 kuni 0,008 ja Top 100 umbes 0,022 kuni 0,044, sest tulemusi võidakse pärida kaks korda. Projekti seadetes saab taastatud tulemused välja lülitada, et kontrolli kohta päritaks üks leht.",
       "testPassedUnsavedMessage": "Test õnnestus. Ühenduse salvestamiseks klõpsa nupul „{action}“.",
       "connectionSaved": "Teenusepakkuja {provider} ühendus salvestatud.",
-      "connectionSavedTraffic": "Teenusepakkuja {provider} ühendus salvestatud. Liikluse sünkroonimine on järjekorras."
+      "connectionSavedTraffic": "Teenusepakkuja {provider} ühendus salvestatud. Liikluse sünkroonimine on järjekorras.",
+      "pagespeedIncludedHelp": "Kontrollid töötavad juba ilma võtmeta. Lisa oma võti, et kasutada oma Google'i kvooti.",
+      "pagespeedGetKey": "Hangi API-võti Google'ist"
     },
     "oauth": {
       "gscSyncSchedule": "Search Console’i impordid ja lehtede indekseerimise kontrollid käivituvad lubamisel iga päev. Saad need peatada jaotises „Ajakavad“.",
@@ -200,7 +202,10 @@
       "ahrefsDescription": "Sinu domeeni igapäevane Domain Rating. See lõpp-punkt on tasuta.",
       "notConnected": "Ühendamata",
       "dataforseoDescription": "Positsioonide jälgimine, märksõnauuring ja tagasilinkide andmed. Arveldab DataForSEO.",
-      "connectionPaused": "Ühendus peatatud"
+      "connectionPaused": "Ühendus peatatud",
+      "included": "Kaasatud",
+      "useOwnKey": "Kasuta oma võtit",
+      "pagespeedIncludedDescription": "Core Web Vitalsi kontrollid on kaasatud. Seadistada pole vaja."
     },
     "meta": {
       "labels": {

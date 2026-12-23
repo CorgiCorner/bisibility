@@ -34,14 +34,14 @@
         "tripReasonUnknown": "không được ghi lại"
       },
       "domainVerification": "Domain verification",
-      "domainVerificationDescription": "Allow projects to prove domain ownership through DNS TXT records or Google Search Console.",
+      "domainVerificationDescription": "Cho phép các dự án chứng minh quyền sở hữu tên miền qua bản ghi DNS TXT hoặc Google Search Console.",
       "overviewRefresh": {
         "title": "Project cards refresh schedule",
-        "description": "Configure default plan-included Domain Overview refreshes and optional per-project schedules.",
+        "description": "Cấu hình làm mới Domain Overview mặc định có trong gói và lịch trình tùy chọn cho từng dự án.",
         "enabled": "Enable scheduled project card refreshes",
-        "enabledDescription": "Controls whether background workers execute Domain Overview, Backlinks, and Site Audit schedules.",
+        "enabledDescription": "Kiểm soát việc worker nền có thực thi lịch trình Domain Overview, Backlinks và Site Audit hay không.",
         "allowProjectOptIn": "Allow per-project opt-in schedules",
-        "allowProjectOptInDescription": "Let project members schedule paid provider refreshes or automated Site Audits.",
+        "allowProjectOptInDescription": "Cho phép thành viên dự án lên lịch làm mới trả phí từ nhà cung cấp hoặc Site Audit tự động.",
         "cloudFreeVerifiedCadence": "Cloud Free verified cadence",
         "cloudPaidVerifiedCadence": "Cloud Paid verified cadence",
         "cloudOwnerDailyCap": "Daily verified domain snapshots per owner",
@@ -203,7 +203,7 @@
         "failed": "Thất bại"
       },
       "title": "Đánh giá cảnh báo",
-      "description": "Xem kết quả AI Search, độ mới của tài sản và kích thước dữ liệu cảnh báo đã lưu.",
+      "description": "Xem kết quả đánh giá AI Search, độ mới của tài sản và kích thước dữ liệu cảnh báo đã lưu.",
       "unavailable": "Không có dữ liệu chẩn đoán đánh giá cảnh báo.",
       "capHits": "Đạt giới hạn mục",
       "evidence": "Kích thước dữ liệu cảnh báo (7 ngày)",
@@ -315,7 +315,7 @@
       },
       "stats": {
         "title": "Thống kê instance",
-        "description": "Số liệu tổng hợp của hệ thống và mức sử dụng theo nhà cung cấp, tính trên tất cả dự án và loại thao tác. Chọn khoảng thời gian thống kê bên dưới.",
+        "description": "Tổng số liệu của instance và mức sử dụng theo nhà cung cấp, tính trên tất cả dự án và loại thao tác. Chọn khoảng thời gian sử dụng bên dưới.",
         "unavailable": "Không có thống kê instance.",
         "providerUsageTitle": "Tham chiếu mức sử dụng nhà cung cấp",
         "users": "Người dùng",

@@ -113,7 +113,9 @@
         "invalid_key": "PageSpeed Insights API raktas buvo atmestas.",
         "no_sample": "Pasirinkite šiam projektui priklausančius puslapius.",
         "not_connected": "Prieš tikrindami prijunkite PageSpeed Insights.",
-        "quota": "Pasiekta PageSpeed Insights kvota. Bandykite dar kartą vėliau."
+        "quota": "Pasiekta PageSpeed Insights kvota. Bandykite dar kartą vėliau.",
+        "included_project_limit": "Šis projektas pasiekė įtrauktų patikrų dienos limitą. Pabandykite rytoj arba pridėkite savo PageSpeed Insights API raktą.",
+        "included_unavailable": "Įtrauktos patikros šiuo metu nepasiekiamos. Pabandykite vėliau arba pridėkite savo PageSpeed Insights API raktą."
       },
       "milliseconds": "{value} ms",
       "needsWork": "Reikia tobulinti",

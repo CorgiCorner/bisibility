@@ -21,6 +21,7 @@ describe("researchResultsColumns", () => {
           trendUnavailable: "Search trend unavailable",
           volume: "Volume",
           volumeUnavailable: "Search volume unavailable",
+          weakSpots: "Weak spots",
         },
         formatNumber: (value) => String(value),
       },
@@ -35,6 +36,7 @@ describe("researchResultsColumns", () => {
     expect(columns.map((column) => column.id)).toEqual([
       "keyword",
       "searchVolume",
+      "weakSpots",
       "trend",
       "difficulty",
       "cpcCents",

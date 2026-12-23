@@ -30,6 +30,8 @@ import type {
   RelevantPagesInput,
   RelevantPagesResult,
 } from "./domain-overview-types";
+import type { RankedKeywordsPage } from "./ranked-keyword-types";
+import type { WeakSpotMethods } from "./weak-spot-types";
 
 export type {
   BacklinkFlag,
@@ -70,6 +72,7 @@ export type {
   RelevantPagesInput,
   RelevantPagesResult,
 } from "./domain-overview-types";
+export type { RankedKeywordRow, RankedKeywordsPage } from "./ranked-keyword-types";
 
 export type ProviderCredentials = {
   captureResponse?: (status: number, body: unknown, url?: string) => Promise<void>;
@@ -149,28 +152,6 @@ export type SerpRankResult = {
   observation?: ObservationRunInput | null;
 };
 
-export type RankedKeywordRow = {
-  keyword: string;
-  position: number | null;
-  searchVolume: number | null;
-  estimatedTraffic: number | null;
-  cpcCents: number | null;
-  difficulty: number | null;
-  intent: "informational" | "navigational" | "commercial" | "transactional" | null;
-  rankingUrl: string | null;
-  serpFeatures: string[];
-  rankAbsoluteDelta: number | null; // previous rankAbsolute minus current rankAbsolute
-  rankAbsolute: number | null;
-};
-
-export type RankedKeywordsPage = {
-  /** Raw provider items consumed by this offset page, before malformed rows are dropped. */
-  consumedCount: number;
-  rows: RankedKeywordRow[];
-  totalCount: number | null;
-  costCents: number;
-};
-
 export type KeywordMetrics = {
   searchVolume: number | null;
   cpcCents: number | null;
@@ -192,7 +173,7 @@ export type KeywordResearchInput = {
   tag?: string;
 };
 
-export type SerpProvider = {
+export type SerpProvider = WeakSpotMethods & {
   payment?: import("@/lib/action-payment/provider-descriptor").ProviderPaymentDescriptor;
   paymentFor?(
     feature: string,
@@ -211,6 +192,8 @@ export type SerpProvider = {
       location: SerpRankLocation;
       locationCode?: number;
       offset: number;
+      /** Leaves paid ads out of the rows and the total. */
+      organicOnly?: boolean;
       tag?: string;
     },
   ): Promise<RankedKeywordsPage>;

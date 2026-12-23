@@ -4,41 +4,22 @@ import {
   requireProjectScope,
   revalidateProviderViews,
 } from "@/lib/actions/_shared";
-import { verifyProviderConnectionBeforeSave } from "@/lib/api/provider-verification";
-import { requiredPublicAuditId, writeAudit } from "@/lib/auth/audit";
-import { prisma } from "@/lib/db/prisma";
-import { makePublicId } from "@/lib/db/public-id";
-import {
-  activateSearchInsightsPropertyAndVerifyDomain,
-  notifySearchConsoleDomainVerified,
-  type syncSearchConsoleDomainVerification,
-} from "@/lib/domain-verification/sync-search-console";
 import type { GoogleOAuthSetup, GooglePropertySelectionResult } from "@/lib/integrations/types";
 import { isOperationAccessDeniedError } from "@/lib/operations/access-error";
 import { assertRequestAccess } from "@/lib/operations/access-extension";
-import { lockProjectForProviderMutation } from "@/lib/provider-allocations/project-lock";
-import { decryptProviderCredentials, decryptSecret, encryptSecret } from "@/lib/providers/crypto";
+import { decryptSecret, encryptSecret } from "@/lib/providers/crypto";
 import {
   classifyProviderFailure,
   type ProviderFailureClass,
   ProviderHttpError,
 } from "@/lib/providers/failure-class";
-import { PROVIDER_CATALOG } from "@/lib/providers/registry";
-import { searchInsightsPropertyKey } from "@/lib/search-insights/keys";
-import { queueSearchInsightsImport } from "@/lib/search-insights/sync/ensure-import";
-import { firstSyncIntentOnConnect } from "@/lib/traffic/first-sync-intent-state";
-import { publishWorkerIntent } from "@/lib/worker-intents/realtime";
 import { cookies } from "next/headers";
 import { z } from "zod";
 import { listGa4Properties, listGoogleSites, refreshGoogleAccessToken } from "./google-client";
-import {
-  googlePropertyFailure,
-  googlePropertyFailureCopy,
-  googlePropertySaveFailure,
-} from "./google-failure";
+import { googlePropertyFailure, googlePropertyFailureCopy } from "./google-failure";
 import { pendingGscContext } from "./google-oauth-pending-gsc-context";
 import { ga4PropertyOptions, gscPropertyOptions } from "./google-property-options";
-import { normalizeGa4PropertyId, normalizeGscProperty } from "./property-id";
+import { saveGooglePropertySelection } from "./google-property-selection";
 
 const GOOGLE_OAUTH_PENDING_COOKIE = "google_oauth_pending";
 export const GOOGLE_OAUTH_PENDING_TTL_MS = 10 * 60 * 1000;
@@ -183,116 +164,20 @@ export async function completePendingGooglePropertySelection(
   if (!context) return { status: "reauth_required" };
   await assertRequestAccess(context.project.id, { provider: context.pending.provider });
 
-  let property: string;
-  let permissionLevel: string | undefined;
-  if (context.pending.provider === "ga4") {
-    const normalized = normalizeGa4PropertyId(input.property);
-    if (!normalized.ok) throw new Error(normalized.error.message);
-    property = normalized.value;
-  } else {
-    const normalized = normalizeGscProperty(input.property);
-    if (!normalized.ok) throw new Error(normalized.error.message);
-    let sites: Awaited<ReturnType<typeof listGoogleSites>>;
-    try {
-      const accessToken = await refreshGoogleAccessToken(context.pending.refreshToken);
-      sites = await listGoogleSites(accessToken);
-    } catch (error) {
-      return googlePropertySaveFailure(context.pending.provider, error);
-    }
-    const selected = gscPropertyOptions(sites).find((site) => site.value === normalized.value);
-    if (!selected) {
-      throw new Error("Select a verified Search Console property from the connected account.");
-    }
-    property = selected.value;
-    permissionLevel = selected.permissionLevel;
-  }
-  const provider = context.pending.provider;
-  const providerDefinition = PROVIDER_CATALOG.find((item) => item.id === provider);
-  if (!providerDefinition) throw new Error(`Unknown provider: ${provider}`);
-  const credentials = {
-    ...(context.pending.accountEmail ? { accountEmail: context.pending.accountEmail } : {}),
-    apiKey: context.pending.refreshToken,
-    login: property,
-  };
-  try {
-    await verifyProviderConnectionBeforeSave({
-      credentials,
-      hasStoredCredentials: false,
+  const result = await saveGooglePropertySelection(
+    {
+      ...(context.pending.accountEmail ? { accountEmail: context.pending.accountEmail } : {}),
+      actorId: context.actor.id,
       projectId: context.project.id,
-      provider: providerDefinition,
-    });
-  } catch (error) {
-    if (isOperationAccessDeniedError(error) && error.reason === "activation_required") throw error;
-    return googlePropertySaveFailure(provider, error);
-  }
-  const where = { projectId_provider: { projectId: context.project.id, provider } };
-  const savedConnection = await prisma.$transaction(async (tx) => {
-    await lockProjectForProviderMutation(tx, context.project.id);
-    const before = await tx.providerConnection.findUnique({ where });
-    const previousProperty = decryptProviderCredentials(before?.credentialsEncrypted).login ?? null;
-    const after = { enabled: true, kind: "analytics", status: "connected" };
-    const firstSyncIntent = firstSyncIntentOnConnect(before, after);
-    const data = {
-      credentialsEncrypted: encryptSecret(JSON.stringify(credentials)),
-      enabled: true,
-      ...firstSyncIntent,
-      kind: "analytics" as const,
-      publicId: before?.publicId ?? makePublicId("conn"),
-      status: "connected" as const,
-    };
-    const saved = await tx.providerConnection.upsert({
-      create: { ...data, priority: 100, projectId: context.project.id, provider },
-      select: { id: true, publicId: true },
-      update: data,
-      where,
-    });
-    let gscVerificationSync:
-      | Awaited<ReturnType<typeof syncSearchConsoleDomainVerification>>
-      | undefined;
-    if (provider === "gsc") {
-      const key = searchInsightsPropertyKey(property);
-      gscVerificationSync = await activateSearchInsightsPropertyAndVerifyDomain(tx, {
-        projectId: context.project.id,
-        actorId: context.actor.id,
-        propertyKey: key ?? "",
-        fallbackProperty: property,
-        permissionLevel,
-      });
-    }
-    await writeAudit(
-      {
-        action: before ? "provider.update" : "provider.connect",
-        actorId: context.actor.id,
-        after: {
-          hasCredentials: true,
-          ...(permissionLevel ? { permissionLevel } : {}),
-          property,
-          provider,
-        },
-        before: before
-          ? {
-              hasCredentials: Boolean(before.credentialsEncrypted),
-              property: previousProperty,
-              provider,
-            }
-          : null,
-        projectId: context.project.id,
-        targetId: requiredPublicAuditId(saved.publicId, "conn", "Provider connection"),
-        targetType: "provider_connection",
-      },
-      tx,
-    );
-    return { saved, shouldWake: "firstSyncRequestedAt" in firstSyncIntent, gscVerificationSync };
-  });
-  if (savedConnection.gscVerificationSync)
-    notifySearchConsoleDomainVerified(savedConnection.gscVerificationSync);
-  onCommitted?.(context.actor);
-  if (savedConnection.shouldWake)
-    void publishWorkerIntent("traffic_first_sync").catch(() => undefined);
-  context.cookieStore.delete(GOOGLE_OAUTH_PENDING_COOKIE);
-  if (provider === "gsc" || provider === "ga4") {
-    await queueSearchInsightsImport({ projectId: context.project.id, property, source: provider });
-  }
-  revalidateProviderViews();
-  return { property };
+      provider: context.pending.provider,
+      refreshToken: context.pending.refreshToken,
+    },
+    input.property,
+    () => {
+      onCommitted?.(context.actor);
+      context.cookieStore.delete(GOOGLE_OAUTH_PENDING_COOKIE);
+    },
+  );
+  if ("property" in result) revalidateProviderViews();
+  return result;
 }

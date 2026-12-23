@@ -231,6 +231,36 @@
       "difficultyUnavailable": "KD nie je k dispozícii",
       "cpcUnavailable": "CPC nie je k dispozícii",
       "trendAria": "Mesačný trend hľadanosti pre {keyword}"
+    },
+    "weakSpots": {
+      "column": "Slabé weby",
+      "count": "{count, plural, one {# slabý} few {# slabé} many {# slabého} other {# slabých}}",
+      "from": "od {position}. miesta",
+      "none": "Žiadne slabé",
+      "unchecked": "Neskontrolované",
+      "unknown": "Sila neznáma",
+      "find": "Nájsť slabé weby ({count, number})",
+      "limit": "Najviac {limit, number} kľúčových slov naraz",
+      "title": "Kto je dnes na Googli",
+      "hint": "Zisti, či sú v prvej desiatke malé weby, ktoré môžeš predbehnúť.",
+      "check": "Skontrolovať toto slovo",
+      "again": "Obnoviť teraz",
+      "hard": "Ani jeden slabý web. Presadiť sa tu bude ťažšie.",
+      "verdict": "{count, plural, one {# slabý web} few {# slabé weby} many {# slabého webu} other {# slabých webov}} v top 10, najvyššie na {position}. mieste.",
+      "verdictUnknown": "Nepoznáme silu {count, plural, one {# webu} few {# webov} many {# webu} other {# webov}}, takže slabé weby tu predsa môžu byť.",
+      "weak": "Slabý",
+      "own": "Tvoj web",
+      "address": "Adresa nie je dostupná",
+      "caption": "Číslo je sila domény od 0 do 1000 podľa odkazov, z DataForSEO. Skontrolované {date}.",
+      "filters": "Slabé weby na Googli",
+      "top": "Slabý web v top {top}",
+      "threshold": "Slabý web má silu domény pod",
+      "quote": "Výsledky Googlu a sila domén pre {count, plural, one {# kľúčové slovo} few {# kľúčové slová} many {# kľúčového slova} other {# kľúčových slov}}",
+      "confirm": "Skontrolovať",
+      "running": "Hľadáme slabé weby",
+      "partial": "Nepodarilo sa skontrolovať {failed, number} z {total, plural, one {# kľúčového slova} few {# kľúčových slov} many {# kľúčového slova} other {# kľúčových slov}}. Môžeš to skúsiť znova.",
+      "unavailable": "Pozície sú uložené, ale DataForSEO nevrátilo silu domén. Over, či má tvoj účet DataForSEO prístup k Backlinks API.",
+      "inProgress": "Tieto kľúčové slová sa už kontrolujú. Skús to o chvíľu znova."
     }
   }
 }

@@ -9,6 +9,7 @@ const mocks = vi.hoisted(() => ({
   exploreDemo: vi.fn(),
   getGitHubStars: vi.fn(),
   getSession: vi.fn(),
+  listWorkspaces: vi.fn(),
   readTestAuthIdentity: vi.fn(),
   isEmailConfigured: vi.fn(),
   isFirstRun: vi.fn(),
@@ -31,6 +32,7 @@ vi.mock("@/lib/auth/signin-capacity", () => ({
 }));
 vi.mock("@/lib/site/github-stars", () => ({ getGitHubStars: mocks.getGitHubStars }));
 vi.mock("@/lib/auth/session", () => ({ getSession: mocks.getSession }));
+vi.mock("@/lib/queries/workspaces", () => ({ listWorkspaces: mocks.listWorkspaces }));
 vi.mock("@/lib/auth/test-auth-extension", () => ({
   readTestAuthIdentity: mocks.readTestAuthIdentity,
 }));
@@ -121,6 +123,7 @@ async function renderLoginPage(
 beforeEach(() => {
   mocks.readTestAuthIdentity.mockResolvedValue(null);
   mocks.getSession.mockResolvedValue(null);
+  mocks.listWorkspaces.mockResolvedValue([{ id: "prj_1", isSample: false }]);
   mocks.isEmailConfigured.mockReturnValue(true);
   mocks.isFirstRun.mockResolvedValue(false);
 });
@@ -502,6 +505,14 @@ describe("session-aware sign in", () => {
       expect(mocks.loginForm).not.toHaveBeenCalled();
     },
   );
+
+  it("preserves ?website= when a signed-in user arrives on /login?next=/onboarding?website=... with 0 projects", async () => {
+    mocks.getSession.mockResolvedValue({ user: { id: "usr_1" } });
+    mocks.listWorkspaces.mockResolvedValue([]);
+    await renderLoginPage({}, { next: "/onboarding?website=example.com" });
+    expect(redirect).toHaveBeenCalledWith("/onboarding?website=example.com");
+    expect(mocks.loginForm).not.toHaveBeenCalled();
+  });
 
   it("rejects an off-origin next destination", async () => {
     mocks.getSession.mockResolvedValue({ user: { id: "usr_1" } });

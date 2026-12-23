@@ -138,7 +138,9 @@
         "invalid_key": "API-nyckeln för PageSpeed Insights avvisades.",
         "no_sample": "Kör en site audit för att välja sidor att kontrollera.",
         "not_connected": "Anslut PageSpeed Insights innan du kontrollerar.",
-        "quota": "Kvoten för PageSpeed Insights är nådd. Försök igen senare."
+        "quota": "Kvoten för PageSpeed Insights är nådd. Försök igen senare.",
+        "included_project_limit": "Projektet har nått dagsgränsen för inkluderade kontroller. Försök igen i morgon eller lägg till din egen API-nyckel för PageSpeed Insights.",
+        "included_unavailable": "Inkluderade kontroller är inte tillgängliga just nu. Försök igen senare eller lägg till din egen API-nyckel för PageSpeed Insights."
       },
       "goodHint": "Bra: LCP under 2,5 s, INP under 200 ms, CLS under 0,1",
       "milliseconds": "{value} ms",

@@ -47,6 +47,7 @@ export type KeywordsGridProps = KeywordActions.KeywordWorkspaceActions & {
   initialAction?: RankTrackerAction | null;
   initialDensity?: DataTableDensity;
   initialAddOpen?: boolean;
+  addReturnHref?: string | null;
   initialViewConfig?: SavedViewConfig;
   importTopQueriesAction?: ImportTopQueriesAction;
   keywordDefaults?: ProjectDefaultMarket;

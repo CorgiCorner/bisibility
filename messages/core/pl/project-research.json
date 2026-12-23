@@ -231,6 +231,36 @@
       "difficultyUnavailable": "KD niedostępne",
       "cpcUnavailable": "CPC niedostępne",
       "trendAria": "Miesięczny trend wolumenu dla słowa kluczowego {keyword}"
+    },
+    "weakSpots": {
+      "column": "Słabe strony",
+      "count": "{count, plural, one {# słaba} few {# słabe} many {# słabych} other {# słabych}}",
+      "from": "od {position}. miejsca",
+      "none": "Brak słabych",
+      "unchecked": "Nie sprawdzono",
+      "unknown": "Siła nieznana",
+      "find": "Znajdź słabe strony ({count, number})",
+      "limit": "Do {limit, number} słów naraz",
+      "title": "Kto dziś jest w Google",
+      "hint": "Sprawdź, czy w pierwszej dziesiątce są małe strony, które da się wyprzedzić.",
+      "check": "Sprawdź to słowo",
+      "again": "Odśwież teraz",
+      "hard": "Ani jednej słabej strony. Trudniej się przebić.",
+      "verdict": "{count, plural, one {# słaba strona} few {# słabe strony} many {# słabych stron} other {# słabych stron}} w top 10, najwyżej na {position}. miejscu.",
+      "verdictUnknown": "Nie znamy siły {count, plural, one {# strony} few {# stron} many {# stron} other {# strony}}, więc słabe strony mogą tu jednak być.",
+      "weak": "Słaba",
+      "own": "Twoja strona",
+      "address": "Adres niedostępny",
+      "caption": "Liczba to siła domeny od 0 do 1000, liczona z linków (DataForSEO). Sprawdzono {date}.",
+      "filters": "Słabe strony w Google",
+      "top": "Słaba strona w top {top}",
+      "threshold": "Słaba, gdy siła domeny jest poniżej",
+      "quote": "Wyniki Google i siła domen dla {count, plural, one {# słowa} few {# słów} many {# słów} other {# słowa}}",
+      "confirm": "Sprawdź",
+      "running": "Sprawdzamy słabe strony",
+      "partial": "Nie udało się sprawdzić {failed, number} z {total, plural, one {# słowa} few {# słów} many {# słów} other {# słowa}}. Możesz spróbować ponownie.",
+      "unavailable": "Pozycje zapisano, ale DataForSEO nie zwróciło siły domen. Sprawdź, czy Twoje konto DataForSEO ma dostęp do Backlinks API.",
+      "inProgress": "Te słowa są już sprawdzane. Spróbuj ponownie za chwilę."
     }
   }
 }

@@ -113,7 +113,9 @@
         "invalid_key": "PageSpeed Insights API atslēga tika noraidīta.",
         "no_sample": "Atlasiet šim projektam piederošas lapas.",
         "not_connected": "Pirms pārbaudes pieslēdziet PageSpeed Insights.",
-        "quota": "Sasniegta PageSpeed Insights kvota. Mēģiniet vēlreiz vēlāk."
+        "quota": "Sasniegta PageSpeed Insights kvota. Mēģiniet vēlreiz vēlāk.",
+        "included_project_limit": "Šis projekts ir sasniedzis iekļauto pārbaužu dienas limitu. Mēģiniet vēlreiz rīt vai pievienojiet savu PageSpeed Insights API atslēgu.",
+        "included_unavailable": "Iekļautās pārbaudes pašlaik nav pieejamas. Mēģiniet vēlāk vai pievienojiet savu PageSpeed Insights API atslēgu."
       },
       "milliseconds": "{value} ms",
       "needsWork": "Jāuzlabo",

@@ -59,7 +59,7 @@ describe("DimensionSwitcher", () => {
 
     const menu = screen.getByRole("menu");
     const paper = menu.closest("[data-ui-overlay]");
-    expect(paper).toHaveStyle({ maxWidth: "calc(100vw - 24px)", width: "290px" });
+    expect(paper).toHaveInlineStyle({ maxWidth: "calc(100vw - 24px)", width: "290px" });
 
     fireEvent.keyDown(menu, { key: "Escape" });
     await waitFor(() => expect(trigger).toHaveFocus());

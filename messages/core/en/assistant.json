@@ -43,6 +43,13 @@
     "history": "History",
     "emptyHistory": "No conversations yet.",
     "empty": "Ask a question about this project.",
+    "starters": {
+      "rankings": "Explain recent ranking changes",
+      "visibility": "Summarize visibility",
+      "competitors": "Investigate competitors",
+      "keywords": "Propose keywords",
+      "tracking": "Prepare tracking"
+    },
     "input": "Message assistant",
     "send": "Send",
     "stop": "Stop",
@@ -106,7 +113,11 @@
       "assistant_paused": "The AI assistant is paused for now. Please try again later.",
       "team_daily_limit": "Your team has reached today's limit for paid AI credits. It resets at midnight UTC; answers with your own key still work.",
       "team_concurrency_limit": "Your team already has the maximum number of paid AI answers running. Wait for one to finish and try again.",
-      "activation_required": "Activate a paid plan to run this action."
+      "activation_required": "Activate a paid plan to run this action.",
+      "consent_required": "Agree to sending data to the AI provider before you ask.",
+      "free_questions_used": "You have used all your free questions.",
+      "free_budget_exhausted": "Free questions are used up for this month. Try again next month.",
+      "free_paused": "Free questions are paused for now. Please try again later."
     },
     "statuses": {
       "proposed": "Proposed",

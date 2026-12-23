@@ -49,6 +49,11 @@ vi.mock("./auth", () => ({
   ApiAuthError: class ApiAuthError extends Error {},
   authenticateBearer: mocks.authenticateBearer,
 }));
+const trackApiEvent = vi.hoisted(() => vi.fn(async () => undefined));
+vi.mock("@/lib/analytics/api-server", async (original) => ({
+  ...(await original<typeof import("@/lib/analytics/api-server")>()),
+  trackApiEvent,
+}));
 vi.mock("./ratelimit", () => ({
   checkRateLimit: vi.fn(() => Promise.resolve({ headers: new Headers(), success: true })),
   envInt: (name: string, fallback: number) => {
@@ -497,6 +502,11 @@ describe("project write API routes", () => {
     );
 
     expect(response.status).toBe(201);
+    expect(trackApiEvent).toHaveBeenCalledOnce();
+    // Only a yes or no leaves the server, never the domain or the name.
+    expect(trackApiEvent).toHaveBeenCalledWith(expect.anything(), "project_created", {
+      has_domain: expect.any(Boolean),
+    });
     expect(mocks.prisma.project.create).toHaveBeenCalledOnce();
     expect(mocks.prisma.project.count).toHaveBeenCalledWith({
       where: { isSample: false, ownerId: "user_1" },
@@ -519,6 +529,7 @@ describe("project write API routes", () => {
       title: "Forbidden",
       type: "https://bisibility.com/problems/forbidden",
     });
+    expect(trackApiEvent).not.toHaveBeenCalled();
     expect(mocks.prisma.project.create).not.toHaveBeenCalled();
   });
 

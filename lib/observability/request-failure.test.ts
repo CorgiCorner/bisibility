@@ -51,6 +51,16 @@ describe("request failure diagnostics", () => {
     expect(redactRequestSecrets(context)).toEqual(context);
   });
 
+  it("names a signing key timeout instead of reporting a bare error", () => {
+    const timeout = Object.assign(new Error("request timed out"), {
+      code: "ERR_JWKS_TIMEOUT",
+      name: "JWKSTimeout",
+    });
+    expect(safeFailureCauses(timeout)).toEqual([
+      expect.objectContaining({ code: "ERR_JWKS_TIMEOUT", errorClass: "JWKSTimeout" }),
+    ]);
+  });
+
   it.each([400, 401, 403, 404, 422, 429])(
     "does not report expected HTTP %s at error level",
     async (status) => {

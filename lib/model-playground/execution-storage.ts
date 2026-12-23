@@ -141,10 +141,12 @@ export async function claimModelDispatch(
 ) {
   try {
     await modelPaymentTransaction(db, async (tx) => {
+      // Exclusive from the start: claim and fence lock this row FOR UPDATE, and two claims that
+      // both hold a shared lock deadlock on that upgrade.
       const [run] = await tx.$queryRaw<
         { recoveryStoppedAt: Date | null }[]
       >`SELECT "recoveryStoppedAt"
-        FROM model_playground_runs WHERE id=${identity.runId} AND "projectId"=${identity.projectId} FOR SHARE`;
+        FROM model_playground_runs WHERE id=${identity.runId} AND "projectId"=${identity.projectId} FOR UPDATE`;
       if (run?.recoveryStoppedAt) throw new ModelDispatchRefusal("reservation_unavailable");
       const bound = transactionDatabase(tx);
       const store = createModelPlaygroundStore(bound);

@@ -2,10 +2,11 @@ import "server-only";
 import { Prisma } from "@/lib/generated/prisma/client";
 
 /**
- * Hosted (Credits) spend in provider micro-USD for attempts created since a moment: the settled
- * cost of a settled attempt, nothing for a released one, and the full reservation for one that is
- * still open, pending or unknown (it may still cost that much). Only Credits attempts carry a
- * wallet hold, so your-key spend never counts.
+ * Hosted (Credits and free question) spend in provider micro-USD for attempts created since a
+ * moment: the settled cost of a settled attempt, nothing for a released one, and the full
+ * reservation for one that is still open, pending or unknown (it may still cost that much). Only
+ * Credits attempts carry a wallet hold and free runs name their funding, so your-key spend never
+ * counts.
  */
 export async function hostedSpendMicroUsd(
   tx: Prisma.TransactionClient,
@@ -22,7 +23,7 @@ export async function hostedSpendMicroUsd(
     FROM (
       SELECT COALESCE(a."settledMicroUsd", a."reservedMicroUsd") AS micro
       FROM assistant_attempts a JOIN assistant_runs r ON r.id = a."runId"
-      WHERE a."creditHoldId" IS NOT NULL AND a."createdAt" >= ${input.since}
+      WHERE (a."creditHoldId" IS NOT NULL OR r.funding = 'free') AND a."createdAt" >= ${input.since}
         AND a.status <> 'released' ${assistantProject}
       UNION ALL
       SELECT CASE
@@ -58,7 +59,8 @@ export async function unsettledHostedAttempts(
   const stale = new Date(input.now.getTime() - UNSETTLED_GRACE_MS);
   const [row] = await tx.$queryRaw<{ count: bigint }[]>`
     SELECT count(*) AS count FROM assistant_attempts a
-    WHERE a."creditHoldId" IS NOT NULL AND a."createdAt" >= ${input.since}
+    JOIN assistant_runs r ON r.id = a."runId"
+    WHERE (a."creditHoldId" IS NOT NULL OR r.funding = 'free') AND a."createdAt" >= ${input.since}
       AND (a.status = 'unknown'
         OR (a.status IN ('reserved', 'dispatched', 'pending_settlement')
           AND a."updatedAt" < ${stale}))`;

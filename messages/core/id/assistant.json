@@ -43,6 +43,13 @@
     "history": "Riwayat",
     "emptyHistory": "Belum ada percakapan.",
     "empty": "Ajukan pertanyaan tentang proyek ini.",
+    "starters": {
+      "rankings": "Jelaskan perubahan peringkat terbaru",
+      "visibility": "Ringkas visibilitas",
+      "competitors": "Selidiki pesaing",
+      "keywords": "Usulkan kata kunci",
+      "tracking": "Siapkan pelacakan"
+    },
     "input": "Kirim pesan ke asisten",
     "send": "Kirim",
     "stop": "Hentikan",
@@ -106,7 +113,11 @@
       "assistant_paused": "Asisten AI sementara dijeda. Coba lagi nanti.",
       "team_daily_limit": "Timmu sudah mencapai batas kredit AI berbayar hari ini. Batas direset tengah malam UTC; jawaban dengan kuncimu sendiri tetap berfungsi.",
       "team_concurrency_limit": "Timmu sudah menjalankan jumlah maksimum jawaban AI berbayar. Tunggu salah satu selesai, lalu coba lagi.",
-      "activation_required": "Aktifkan paket berbayar untuk menjalankan tindakan ini."
+      "activation_required": "Aktifkan paket berbayar untuk menjalankan tindakan ini.",
+      "consent_required": "Setujui pengiriman data ke penyedia AI sebelum bertanya.",
+      "free_questions_used": "Anda telah memakai semua pertanyaan gratis.",
+      "free_budget_exhausted": "Pertanyaan gratis untuk bulan ini sudah habis. Coba lagi bulan depan.",
+      "free_paused": "Pertanyaan gratis sedang dijeda. Coba lagi nanti."
     },
     "statuses": {
       "proposed": "Diusulkan",

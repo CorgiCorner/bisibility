@@ -215,7 +215,7 @@
         "previousResult": "Hasil sukses sebelumnya. Analisis yang gagal tidak menggantikannya."
       },
       "referringDomainsPanel": {
-        "promptDescription": "Showing referring domains grouped from fetched link rows. Load the full referring domains list directly from the index (estimated {count, number} total).",
+        "promptDescription": "Menampilkan referring domain yang dikelompokkan dari baris tautan yang sudah diambil. Muat daftar referring domain lengkap langsung dari indeks (estimasi total {count, number}).",
         "loadButton": "Load referring domains",
         "loading": "Loading referring domains...",
         "loadNext": "Load next 100 domains",

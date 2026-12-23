@@ -68,7 +68,9 @@
       "costHelp": "Neobavezni trošak jedne provjere pozicije u USD pri dubini koju ste postavili - za DataForSEO Live Top 10 iznosi od oko 0,004 do 0,008, a Top 100 od oko 0,022 do 0,044, jer se provjera može čitati dvaput. Projekt u postavkama može isključiti vraćene rezultate pa se po provjeri čita samo jedna stranica.",
       "testPassedUnsavedMessage": "Test je uspio. Kliknite {action} da biste spremili vezu.",
       "connectionSaved": "Veza {provider} je spremljena.",
-      "connectionSavedTraffic": "Veza {provider} je spremljena. Sinkronizacija prometa je u redu čekanja."
+      "connectionSavedTraffic": "Veza {provider} je spremljena. Sinkronizacija prometa je u redu čekanja.",
+      "pagespeedIncludedHelp": "Provjere već rade bez ključa. Dodajte vlastiti da biste koristili svoju Google kvotu.",
+      "pagespeedGetKey": "Nabavi API ključ od Googlea"
     },
     "oauth": {
       "gscSyncSchedule": "Uvozi iz Search Consolea i provjere indeksiranja stranica izvode se dnevno kada su omogućeni. Možete ih pauzirati u sekciji Rasporedi.",
@@ -200,7 +202,10 @@
       "ahrefsDescription": "Dnevni Domain Rating za Vašu domenu. Ovaj je endpoint besplatan.",
       "notConnected": "Nije povezano",
       "dataforseoDescription": "Podaci o praćenju pozicija, istraživanju ključnih riječi i backlinkovima. Naplaćuje DataForSEO.",
-      "connectionPaused": "Veza pauzirana"
+      "connectionPaused": "Veza pauzirana",
+      "included": "Uključeno",
+      "useOwnKey": "Koristi vlastiti ključ",
+      "pagespeedIncludedDescription": "Provjere Core Web Vitals su uključene. Postavljanje nije potrebno."
     },
     "meta": {
       "labels": {

@@ -1,0 +1,387 @@
+{
+  "captures": [
+    {
+      "body": null,
+      "contentType": "application/x-ndjson",
+      "method": "GET",
+      "operationId": "streamAssistantRunEvents",
+      "path": "/projects/{project_id}/assistant/runs/{run_id}/events",
+      "status": 200
+    },
+    {
+      "body": {
+        "data": [
+          {
+            "id": "conversation-1",
+            "pending_approvals": 1,
+            "status": "completed",
+            "title": "Drops",
+            "updated_at": "2026-12-22T05:00:00.000Z"
+          }
+        ]
+      },
+      "contentType": "application/json",
+      "method": "GET",
+      "operationId": "listAssistantConversations",
+      "path": "/projects/{project_id}/assistant/conversations",
+      "status": 200
+    },
+    {
+      "body": {
+        "data": {
+          "active_run_id": null,
+          "id": "conversation-1",
+          "messages": [
+            {
+              "created_at": "2026-12-22T05:00:00.000Z",
+              "id": "message-1",
+              "parts": [
+                {
+                  "text": "Two keywords dropped.",
+                  "type": "text"
+                },
+                {
+                  "call": {
+                    "id": "call-1",
+                    "tool_name": "add_keywords",
+                    "title": "Add keywords",
+                    "category": "mutation",
+                    "status": "proposed",
+                    "summary": "Add keywords requires approval.",
+                    "target": null,
+                    "args_preview": [
+                      {
+                        "label": "Keywords",
+                        "value": "example"
+                      }
+                    ],
+                    "max_cost_cents": null,
+                    "estimated_cost_cents": null,
+                    "tool_funding": null,
+                    "expires_at": "2026-12-22T05:00:00.000Z",
+                    "args_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "result": null,
+                    "error": null
+                  },
+                  "type": "tool"
+                }
+              ],
+              "partial": false,
+              "role": "assistant",
+              "run_id": "run-1",
+              "seq": 1
+            }
+          ],
+          "project_public_id": "prj_a00000000000000000000000",
+          "runs": [
+            {
+              "id": "run-1",
+              "status": "completed",
+              "model_id": "model",
+              "provider": "openai",
+              "funding": "credits",
+              "started_at": "2026-12-22T05:00:00.000Z",
+              "finished_at": "2026-12-22T05:00:00.000Z",
+              "error": null,
+              "usage": {
+                "input_tokens": 1000,
+                "output_tokens": 100,
+                "cost_cents": 0.1234,
+                "certainty": "measured",
+                "charged_cents": 1.25
+              },
+              "usage_uncertain": false,
+              "last_seq": 7
+            }
+          ],
+          "title": "Drops"
+        }
+      },
+      "contentType": "application/json",
+      "method": "GET",
+      "operationId": "getAssistantConversation",
+      "path": "/projects/{project_id}/assistant/conversations/{conversation_id}",
+      "status": 200
+    },
+    {
+      "body": {
+        "data": {
+          "consent": {
+            "granted": false,
+            "required": true
+          },
+          "credits_enabled": true,
+          "defaults": {
+            "funding": {
+              "mode": "credits",
+              "provider": "openai"
+            },
+            "model_id": "model"
+          },
+          "enabled": true,
+          "free": {
+            "remaining": 4,
+            "resets_at": null,
+            "total": 5,
+            "used": 1
+          },
+          "funding": [
+            {
+              "available": true,
+              "credential": {
+                "id": "key-1",
+                "last4": "1234",
+                "status": "active"
+              },
+              "mode": "credits",
+              "provider": "openai",
+              "reason": null,
+              "usage": {
+                "held_cents": 0.5,
+                "limit_cents": null,
+                "used_cents": 12.25
+              }
+            }
+          ],
+          "funding_preference": [
+            {
+              "mode": "credits",
+              "provider": "openai"
+            }
+          ],
+          "limits": {
+            "max_steps": 6,
+            "max_user_text_chars": 8000
+          },
+          "models": [
+            {
+              "default_effort": "low",
+              "efforts": ["low", "medium"],
+              "id": "model",
+              "label": "Model",
+              "max_output_tokens": 4096,
+              "provider": "openai",
+              "tool_use": true
+            }
+          ],
+          "project": {
+            "name": "Example",
+            "public_id": "prj_a00000000000000000000000",
+            "read_only": false,
+            "role": "owner"
+          },
+          "reason": null,
+          "starters": [
+            {
+              "id": "drops",
+              "label": "Drops",
+              "prompt": "Which keywords dropped?"
+            }
+          ]
+        }
+      },
+      "contentType": "application/json",
+      "method": "GET",
+      "operationId": "getAssistantConfig",
+      "path": "/projects/{project_id}/assistant/config",
+      "status": 200
+    },
+    {
+      "body": {
+        "data": {
+          "conversation_id": "conversation-1",
+          "replayed": false,
+          "run": {
+            "id": "run-1",
+            "status": "completed",
+            "model_id": "model",
+            "provider": "openai",
+            "funding": "credits",
+            "started_at": "2026-12-22T05:00:00.000Z",
+            "finished_at": "2026-12-22T05:00:00.000Z",
+            "error": null,
+            "usage": {
+              "input_tokens": 1000,
+              "output_tokens": 100,
+              "cost_cents": 0.1234,
+              "certainty": "measured",
+              "charged_cents": 1.25
+            },
+            "usage_uncertain": false,
+            "last_seq": 7
+          }
+        }
+      },
+      "contentType": "application/json",
+      "method": "POST",
+      "operationId": "createAssistantTurn",
+      "path": "/projects/{project_id}/assistant/turns",
+      "status": 202
+    },
+    {
+      "body": {
+        "data": {
+          "mode": "byok",
+          "provider": "openai"
+        }
+      },
+      "contentType": "application/json",
+      "method": "PUT",
+      "operationId": "setAssistantFunding",
+      "path": "/projects/{project_id}/assistant/funding",
+      "status": 200
+    },
+    {
+      "body": {
+        "data": {
+          "run": {
+            "id": "run-1",
+            "status": "completed",
+            "model_id": "model",
+            "provider": "openai",
+            "funding": "credits",
+            "started_at": "2026-12-22T05:00:00.000Z",
+            "finished_at": "2026-12-22T05:00:00.000Z",
+            "error": null,
+            "usage": {
+              "input_tokens": 1000,
+              "output_tokens": 100,
+              "cost_cents": 0.1234,
+              "certainty": "measured",
+              "charged_cents": 1.25
+            },
+            "usage_uncertain": false,
+            "last_seq": 7
+          },
+          "tool_call": {
+            "id": "call-1",
+            "tool_name": "add_keywords",
+            "title": "Add keywords",
+            "category": "mutation",
+            "status": "proposed",
+            "summary": "Add keywords requires approval.",
+            "target": null,
+            "args_preview": [
+              {
+                "label": "Keywords",
+                "value": "example"
+              }
+            ],
+            "max_cost_cents": null,
+            "estimated_cost_cents": null,
+            "tool_funding": null,
+            "expires_at": "2026-12-22T05:00:00.000Z",
+            "args_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "result": null,
+            "error": null
+          }
+        }
+      },
+      "contentType": "application/json",
+      "method": "POST",
+      "operationId": "decideAssistantToolCall",
+      "path": "/projects/{project_id}/assistant/tool-calls/{tool_call_id}/decision",
+      "status": 202
+    },
+    {
+      "body": {
+        "data": {
+          "run": {
+            "id": "run-1",
+            "status": "completed",
+            "model_id": "model",
+            "provider": "openai",
+            "funding": "credits",
+            "started_at": "2026-12-22T05:00:00.000Z",
+            "finished_at": "2026-12-22T05:00:00.000Z",
+            "error": null,
+            "usage": {
+              "input_tokens": 1000,
+              "output_tokens": 100,
+              "cost_cents": 0.1234,
+              "certainty": "measured",
+              "charged_cents": 1.25
+            },
+            "usage_uncertain": false,
+            "last_seq": 7
+          }
+        }
+      },
+      "contentType": "application/json",
+      "method": "POST",
+      "operationId": "stopAssistantRun",
+      "path": "/projects/{project_id}/assistant/runs/{run_id}/stop",
+      "status": 200
+    },
+    {
+      "body": {
+        "detail": "API key scope does not allow this operation.",
+        "docs_url": "https://bisibility.com/docs/api/errors#forbidden",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/assistant/funding",
+        "status": 403,
+        "title": "Forbidden",
+        "type": "https://bisibility.com/problems/forbidden"
+      },
+      "contentType": "application/problem+json",
+      "method": "PUT",
+      "operationId": "setAssistantFunding",
+      "path": "/projects/{project_id}/assistant/funding",
+      "status": 403
+    },
+    {
+      "body": {
+        "detail": "Sign in to the app again to use the assistant.",
+        "docs_url": "https://bisibility.com/docs/api/errors#forbidden",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/assistant/config",
+        "status": 403,
+        "title": "Forbidden",
+        "type": "https://bisibility.com/problems/forbidden",
+        "details": {
+          "assistant_code": "scope_required"
+        }
+      },
+      "contentType": "application/problem+json",
+      "method": "GET",
+      "operationId": "getAssistantConfig",
+      "path": "/projects/{project_id}/assistant/config",
+      "status": 403
+    },
+    {
+      "body": {
+        "detail": "The assistant cannot answer this request.",
+        "docs_url": "https://bisibility.com/docs/api/errors#forbidden",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/assistant/turns",
+        "status": 403,
+        "title": "Forbidden",
+        "type": "https://bisibility.com/problems/forbidden",
+        "details": {
+          "assistant_code": "consent_required"
+        }
+      },
+      "contentType": "application/problem+json",
+      "method": "POST",
+      "operationId": "createAssistantTurn",
+      "path": "/projects/{project_id}/assistant/turns",
+      "status": 403
+    },
+    {
+      "body": {
+        "detail": "The assistant request is not valid.",
+        "docs_url": "https://bisibility.com/docs/api/errors#bad_request",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/assistant/runs/run-1/events",
+        "status": 400,
+        "title": "Bad request",
+        "type": "https://bisibility.com/problems/bad_request",
+        "details": {
+          "assistant_code": "invalid_request"
+        }
+      },
+      "contentType": "application/problem+json",
+      "method": "GET",
+      "operationId": "streamAssistantRunEvents",
+      "path": "/projects/{project_id}/assistant/runs/{run_id}/events",
+      "status": 400
+    }
+  ],
+  "source": "lib/api/assistant-router.test.ts"
+}

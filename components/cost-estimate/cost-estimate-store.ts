@@ -1,8 +1,7 @@
 import { type CostEstimateData, costEstimateDataSchema } from "@/lib/cost-estimate/api-contract";
 
 export type CostEstimateSnapshot =
-  | { status: "loading" | "error"; data: null }
-  | { status: "ready"; data: CostEstimateData };
+  { status: "loading" | "error"; data: null } | { status: "ready"; data: CostEstimateData };
 const loading: CostEstimateSnapshot = { status: "loading", data: null };
 const failed: CostEstimateSnapshot = { status: "error", data: null };
 const cache = new Map<string, { data: CostEstimateData; expiresAt: number }>();

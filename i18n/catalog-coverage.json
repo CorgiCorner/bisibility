@@ -736,6 +736,7 @@
     "components/integrations/IntegrationsTabs.tsx",
     "components/integrations/IntegrationUsagePanel.tsx",
     "components/integrations/OwnUsageDetails.tsx",
+    "components/integrations/PageSpeedKeyHelp.tsx",
     "components/integrations/project-chain-labels.ts",
     "components/integrations/ProjectSerpChain.tsx",
     "components/integrations/provider-auth.ts",
@@ -1311,6 +1312,7 @@
     "components/research/research-tab-identity.ts",
     "components/research/research-tracking-cost.ts",
     "components/research/research-workspace-model.ts",
+    "components/research/ResearchActiveResults.tsx",
     "components/research/ResearchDetailPanel.tsx",
     "components/research/ResearchDetailSaveAction.tsx",
     "components/research/ResearchFiltersDrawer.tsx",
@@ -1324,19 +1326,24 @@
     "components/research/ResearchScopePicker.tsx",
     "components/research/ResearchSearchCard.tsx",
     "components/research/ResearchSeedTabs.tsx",
+    "components/research/ResearchSelectionToolbar.tsx",
     "components/research/ResearchStatePanel.tsx",
     "components/research/ResearchTextFilter.tsx",
     "components/research/ResearchTrackingCostLine.tsx",
     "components/research/ResearchTrackingDrawer.tsx",
     "components/research/ResearchUnavailableMetric.tsx",
+    "components/research/ResearchWeakSpots.tsx",
+    "components/research/ResearchWeakSpotsNotice.tsx",
     "components/research/ResearchWorkspace.tsx",
     "components/research/ResearchWorkspaceOutcome.tsx",
+    "components/research/useKeywordWeakSpots.ts",
     "components/research/useResearchEstimate.ts",
     "components/research/useResearchPaymentReview.ts",
     "components/research/useResearchRequestInput.ts",
     "components/research/useResearchRuns.ts",
     "components/research/useResearchSavedKeywords.tsx",
     "components/research/useResearchWorkspaceCopy.ts",
+    "components/research/weak-spot-controls.ts",
     "components/sample-data/SampleDataButton.tsx",
     "components/sample-data/SampleProjectBanner.tsx",
     "components/saved-views/PersonalSavedViewsControl.tsx",
@@ -2957,6 +2964,11 @@
       },
       {
         "arguments": [],
+        "key": "account.security.connectedApps.scopes.assistant",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "account.security.connectedApps.scopes.email",
         "tags": []
       },
@@ -4169,6 +4181,11 @@
       },
       {
         "arguments": [],
+        "key": "assistant.errors.consent_required",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "assistant.errors.conversation_busy",
         "tags": []
       },
@@ -4195,6 +4212,21 @@
       {
         "arguments": [],
         "key": "assistant.errors.duplicate_request",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "assistant.errors.free_budget_exhausted",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "assistant.errors.free_paused",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "assistant.errors.free_questions_used",
         "tags": []
       },
       {
@@ -4634,6 +4666,31 @@
       {
         "arguments": [],
         "key": "assistant.sourceTitle",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "assistant.starters.competitors",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "assistant.starters.keywords",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "assistant.starters.rankings",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "assistant.starters.tracking",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "assistant.starters.visibility",
         "tags": []
       },
       {
@@ -5430,6 +5487,11 @@
       {
         "arguments": [],
         "key": "auth.oauthConsent.revokeLocation",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "auth.oauthConsent.scopes.assistant",
         "tags": []
       },
       {
@@ -33957,6 +34019,16 @@
       },
       {
         "arguments": [],
+        "key": "projectIntegrations.drawer.pagespeedGetKey",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectIntegrations.drawer.pagespeedIncludedHelp",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectIntegrations.drawer.providerActionFailed",
         "tags": []
       },
@@ -34773,6 +34845,11 @@
       },
       {
         "arguments": [],
+        "key": "projectIntegrations.provider.included",
+        "tags": []
+      },
+      {
+        "arguments": [],
         "key": "projectIntegrations.provider.localDescription",
         "tags": []
       },
@@ -34819,6 +34896,11 @@
       {
         "arguments": [],
         "key": "projectIntegrations.provider.openSearchConsole",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectIntegrations.provider.pagespeedIncludedDescription",
         "tags": []
       },
       {
@@ -34963,6 +35045,11 @@
       {
         "arguments": [],
         "key": "projectIntegrations.provider.unknownTime",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectIntegrations.provider.useOwnKey",
         "tags": []
       },
       {
@@ -37237,6 +37324,16 @@
           ]
         ],
         "key": "projectPages.cwv.checked",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectPages.cwv.error.included_project_limit",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectPages.cwv.error.included_unavailable",
         "tags": []
       },
       {
@@ -53596,6 +53693,204 @@
       {
         "arguments": [],
         "key": "projectResearch.unavailable.value",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectResearch.weakSpots.address",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectResearch.weakSpots.again",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "date",
+            1
+          ]
+        ],
+        "key": "projectResearch.weakSpots.caption",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectResearch.weakSpots.check",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectResearch.weakSpots.column",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectResearch.weakSpots.confirm",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "count",
+            6
+          ]
+        ],
+        "key": "projectResearch.weakSpots.count",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectResearch.weakSpots.filters",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "count",
+            2
+          ]
+        ],
+        "key": "projectResearch.weakSpots.find",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "position",
+            1
+          ]
+        ],
+        "key": "projectResearch.weakSpots.from",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectResearch.weakSpots.hard",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectResearch.weakSpots.hint",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectResearch.weakSpots.inProgress",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "limit",
+            2
+          ]
+        ],
+        "key": "projectResearch.weakSpots.limit",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectResearch.weakSpots.none",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectResearch.weakSpots.own",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "failed",
+            2
+          ],
+          [
+            "total",
+            6
+          ]
+        ],
+        "key": "projectResearch.weakSpots.partial",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "count",
+            6
+          ]
+        ],
+        "key": "projectResearch.weakSpots.quote",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectResearch.weakSpots.running",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectResearch.weakSpots.threshold",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectResearch.weakSpots.title",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "top",
+            1
+          ]
+        ],
+        "key": "projectResearch.weakSpots.top",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectResearch.weakSpots.unavailable",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectResearch.weakSpots.unchecked",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectResearch.weakSpots.unknown",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "count",
+            6
+          ],
+          [
+            "position",
+            1
+          ]
+        ],
+        "key": "projectResearch.weakSpots.verdict",
+        "tags": []
+      },
+      {
+        "arguments": [
+          [
+            "count",
+            6
+          ]
+        ],
+        "key": "projectResearch.weakSpots.verdictUnknown",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectResearch.weakSpots.weak",
         "tags": []
       },
       {
@@ -72536,6 +72831,16 @@
       {
         "arguments": [],
         "key": "projectSiteAudit.vitals.desktop",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.vitals.error.included_project_limit",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSiteAudit.vitals.error.included_unavailable",
         "tags": []
       },
       {

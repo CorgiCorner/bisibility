@@ -1,7 +1,9 @@
 import "server-only";
+import { liveAppSignInScopes } from "@/lib/api/app-sign-in-scopes";
 import { liveApiKeyScopes } from "@/lib/api/key-creator";
 import { grantedApiScopes, hasApiScope, parseStoredApiScopes } from "@/lib/api/scope-policy";
 import { AuthorizationError } from "@/lib/auth/authorize";
+import { isFirstPartyApiOAuthClient } from "@/lib/auth/oauth-policy";
 import type { RankReportContext } from "@/lib/rank-reports/access";
 import { snapshotRankReportContext } from "@/lib/rank-reports/access";
 import type { RetainedCredentialReadPort } from "./retained-credential-port";
@@ -73,6 +75,11 @@ export async function assertHistoryExportCredential(
       !canRead(token.scopes)
     )
       deny();
+    return;
+  }
+  if (credential.kind === "oauth_client" && isFirstPartyApiOAuthClient(credential.id)) {
+    const app = { clientId: credential.id, userId: context.actor.id };
+    if (!hasApiScope(await liveAppSignInScopes(tx, app, now), "read")) deny();
     return;
   }
   if (credential.kind === "oauth_client") {

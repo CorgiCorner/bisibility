@@ -18,6 +18,8 @@ export type ProviderFeatureRate = {
     | "competitors_domain"
     | "domain_rank_overview"
     | "historical_rank_overview"
+    | "keyword_serp_top"
+    | "keyword_domain_ranks"
     | "keyword_metrics"
     | "keyword_research_ideas"
     | "keyword_research_related"
@@ -42,6 +44,8 @@ const featureOperations = {
   keyword_research_related: "dataforseo_labs.google.related_keywords.live",
   keyword_research_suggestions: "dataforseo_labs.google.keyword_suggestions.live",
   keyword_research_ideas: "dataforseo_labs.google.keyword_ideas.live",
+  keyword_serp_top: "serp.google.organic.live.advanced",
+  keyword_domain_ranks: "backlinks.bulk_ranks.live",
   keyword_metrics: "dataforseo_labs.google.keyword_overview.live",
 } as const;
 type CatalogFeature = keyof typeof featureOperations;
@@ -71,8 +75,7 @@ function featurePrice(feature: CatalogFeature) {
   const price = dataForSeoProviderModule.descriptor.prices.find(
     (row) => row.operation === operation,
   );
-  if (price?.unit !== "cents" || price.calculation?.kind !== "base_plus_items")
-    throw new Error("Feature catalog price is unavailable");
+  if (price?.unit !== "cents") throw new Error("Feature catalog price is unavailable");
   return price;
 }
 
@@ -91,6 +94,8 @@ function catalogFeatureAmount(
   if (!operation) return null;
   const price = featurePrice(feature);
   const calculation = price.calculation;
+  if (feature === "keyword_serp_top")
+    return Number(((itemPrice ?? Number(price.perUnit)) * count).toFixed(6));
   if (calculation?.kind !== "base_plus_items") return null;
   const quantities = dataForSeoProviderModule.extractors.estimate({
     operation,
@@ -114,6 +119,15 @@ export const PROVIDER_FEATURE_RATES: ProviderFeatureRate[] = (
 ).map((feature) => {
   const row = featurePrice(feature);
   const calculation = row.calculation;
+  if (feature === "keyword_serp_top" && calculation?.kind === "additional_pages")
+    return {
+      checkedAt: row.checkedAt,
+      costCents: Number(row.perUnit),
+      feature,
+      providerId: dataForSeoProviderModule.descriptor.id,
+      sourceUrl: row.source,
+      unitCostCents: Number(row.perUnit),
+    };
   if (calculation?.kind !== "base_plus_items") throw new Error("Missing item formula");
   const referenceCount =
     feature === "historical_rank_overview"

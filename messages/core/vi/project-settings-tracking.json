@@ -2,7 +2,7 @@
   "projectSettingsTracking": {
     "checkDefaults": {
       "title": "Cài đặt kiểm tra mặc định",
-      "description": "Cách kiểm tra mọi từ khóa, trừ khi từ khóa có cài đặt riêng.",
+      "description": "Cài đặt dùng để kiểm tra mọi từ khóa, trừ khi từ khóa có cài đặt riêng.",
       "frequency": "Tần suất",
       "timezone": "Múi giờ",
       "depth": "Độ sâu",
@@ -51,7 +51,7 @@
       "positionOnlyDescription": "Dừng khi tìm thấy {domain}. Kết quả của đối thủ cạnh tranh có thể chưa đầy đủ.",
       "fullResultsDescription": "Thu thập kết quả đến Top {depth, number} để so sánh với đối thủ cạnh tranh. Có thể dùng nhiều credit hoặc yêu cầu nhà cung cấp hơn.",
       "visibilityDepthWarning": "Các lần kiểm tra dưới Top 20 không cập nhật mức độ hiển thị.",
-      "fullTop20Description": "Thu thập đủ Top 20 được yêu cầu ngay cả khi trang của bạn được tìm thấy sớm. Có thể dùng nhiều credit hoặc yêu cầu nhà cung cấp hơn."
+      "fullTop20Description": "Thu thập đủ Top 20 được yêu cầu ngay cả khi trang của bạn được tìm thấy sớm. Có thể dùng nhiều credit hoặc gửi nhiều yêu cầu đến nhà cung cấp hơn."
     },
     "matchScope": {
       "title": "Phạm vi khớp",

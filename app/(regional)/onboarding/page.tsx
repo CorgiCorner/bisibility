@@ -101,8 +101,7 @@ export default async function OnboardingPage({ searchParams }: Readonly<Onboardi
   const currentStep = normalizeOnboardingStep(params?.step);
   const workspaces = await listWorkspaces();
   const isChallenge = paramValue(params?.challenge) === "1";
-  const isExplicitWizardStep =
-    requestedStep === "2" || requestedStep === "3" || requestedStep === "4";
+  const isExplicitWizardStep = ["2", "3", "4"].includes(requestedStep ?? "");
 
   if (!isExplicitWizardStep) {
     return renderQuickCreateOnboarding({
@@ -112,9 +111,10 @@ export default async function OnboardingPage({ searchParams }: Readonly<Onboardi
         ? t("onboarding.residency.message", { region: dataRegion })
         : "",
       description: t("onboarding.quickCreate.description"),
-      existingProjectCount: workspaces.length,
+      existingProjectCount: workspaces.filter((workspace) => !workspace.isSample).length,
       initialWebsite: websitePrefill,
       locale: runtime.locale,
+      resultProjectRef: paramValue(params?.result)?.slice(0, 120),
       title: t("onboarding.quickCreate.title"),
     });
   }

@@ -38,5 +38,4 @@ export type LaunchRankCheckRunActionFailure = {
   status: "not_started";
 };
 export type LaunchRankCheckRunActionResult =
-  | LaunchRankCheckRunActionFailure
-  | LaunchRankCheckRunResult;
+  LaunchRankCheckRunActionFailure | LaunchRankCheckRunResult;

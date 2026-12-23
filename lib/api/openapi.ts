@@ -6,6 +6,7 @@ import {
 } from "./openapi-analytics-consent";
 import { apiKeyPaths } from "./openapi-api-keys";
 import { withAppOAuth } from "./openapi-app-oauth";
+import { assistantPaths, assistantSchemas } from "./openapi-assistant";
 import { backlinksPaths, backlinksSchemas } from "./openapi-backlinks";
 import { ref, schemas } from "./openapi-components";
 import { reviewedDefaultsPaths } from "./openapi-defaults-review";
@@ -32,9 +33,11 @@ import {
 import * as personalAccess from "./openapi-pat";
 import { withDeclaredPathParameters } from "./openapi-path-parameters";
 import { problemResponse, problemResponses } from "./openapi-problem";
+import { projectDataPaths, projectDataSchemas } from "./openapi-project-data";
 import { projectOverviewPaths } from "./openapi-project-overview";
 import { publicPaths, publicSchemas } from "./openapi-public";
 import { publicIdSchema } from "./openapi-public-id";
+import { rankMoverPaths, rankMoverSchemas } from "./openapi-rank-movers";
 import { rankedKeywordSuggestionPaths } from "./openapi-ranked-keywords";
 import { researchReportsPaths, researchReportsSchemas } from "./openapi-research-reports";
 import { researchWorkspacePaths } from "./openapi-research-workspace";
@@ -116,7 +119,10 @@ export function getOpenApiDocument() {
           schemas: {
             AccountAnalyticsConsent: accountAnalyticsConsentSchema,
             ...schemas,
+            ...projectDataSchemas,
+            ...rankMoverSchemas,
             ...scheduleSchemas,
+            ...assistantSchemas,
             ...modelPlaygroundSchemas,
             ...backlinksSchemas,
             ...domainOverviewSchemas,
@@ -162,6 +168,7 @@ export function getOpenApiDocument() {
                   }),
                   ...publicPaths,
                   ...schedulePaths(bearerOperation, list, createdBearerOperation),
+                  ...assistantPaths(),
                   ...modelPlaygroundPaths(),
                   ...researchWorkspacePaths(),
                   ...promptTrackerPaths(),
@@ -229,6 +236,12 @@ export function getOpenApiDocument() {
                     keywordListParameters,
                     list,
                     ref,
+                  }),
+                  ...rankMoverPaths(bearerOperation, (name) => ref(name as keyof typeof schemas)),
+                  ...projectDataPaths({
+                    bearer: bearerOperation,
+                    list,
+                    ref: (name) => ref(name as keyof typeof schemas),
                   }),
                   ...projectOverviewPaths({ bearer: bearerOperation, ref }),
                   ...rankedKeywordSuggestionPaths({ bearer: bearerOperation, ref }),

@@ -34,6 +34,8 @@ const instanceOnlyActions = new Set([
   "account.two_factor_replaced",
   "account.two_factor_replacement_started",
   "account.two_factor_step_up_failed",
+  "assistant.consent.granted",
+  "assistant.consent.withdrawn",
   "assistant.spend_breaker.tripped",
   "audit_log.purge",
   "instance_admin.account_deactivate_blocked",

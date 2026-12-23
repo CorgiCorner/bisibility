@@ -18,6 +18,7 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("@/lib/db/prisma", () => ({ prisma: mocks.prisma }));
 vi.mock("@/lib/notifications/events", () => ({
+  notifyFirstResultsReady: vi.fn(async () => undefined),
   notifyRankCheckFailed: mocks.notifyRankCheckFailed,
 }));
 

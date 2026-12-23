@@ -62,6 +62,17 @@ describe("DataForSEO ranked-keyword payload", () => {
     expect(page.rows[0]?.position).toBe(2);
   });
 
+  it("counts page 1 and the top 3 for the whole domain only when the split is there", () => {
+    const page = (metrics?: object) =>
+      dataForSeoRankedKeywordsPage({
+        tasks: [{ result: [{ items: [], metrics } as { items: unknown[] }] }],
+      });
+    const organic = { count: 40, pos_1: 2, pos_2_3: 3, pos_4_10: 7, pos_11_20: 28 };
+    expect(page({ organic })).toMatchObject({ pageOneCount: 12, topThreeCount: 5 });
+    expect(page()).not.toHaveProperty("pageOneCount");
+    expect(page()).not.toHaveProperty("topThreeCount");
+  });
+
   it("maps rows, total count, nullable metrics, and provider cost", () => {
     expect(
       dataForSeoRankedKeywordsPage({

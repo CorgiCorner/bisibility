@@ -26,6 +26,14 @@ const titles = {
   resumeSiteAuditRun: "Resume site audit run",
 } as const;
 
+const auditDescriptions: Partial<Record<keyof typeof titles, string>> = {
+  getSiteAudit:
+    "While the audit runs, result holds the pages crawled so far with state partial, and run carries the live progress. Poll getSiteAuditRun until its state is neither queued nor running, then read this operation again. run is absent for an audit that finished inside its request.",
+  getSiteAuditRun:
+    "Live progress without page data, safe to poll. Returns 404 for an audit that finished inside its request.",
+  listSiteAuditPages: "Pages crawled so far, also while the audit is still running.",
+};
+
 const json = (schema: object) => ({ "application/json": { schema } });
 const problem = problemResponse;
 
@@ -103,7 +111,8 @@ export function researchWorkspacePaths() {
           : "Requires an explicit cost cap. estimate_only makes no paid request. Observed AI datasets and synthetic prompt tests remain distinct."
         : operationId === "createAgentReport"
           ? "Save external analysis. Producer kinds site_audit, ai_visibility, prompt_explorer, prompt_research and challenge_report are reserved. Access follows existing project membership and token scopes."
-          : "Access follows existing project membership and token scopes.",
+          : (auditDescriptions[operationId] ??
+            "Access follows existing project membership and token scopes."),
       security: apiCredentialSecurity,
       responses,
       parameters: mutation

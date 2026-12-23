@@ -1,4 +1,10 @@
 import type { GroupedResearchRow } from "./grouping";
+import {
+  DEFAULT_WEAK_SPOT_THRESHOLD,
+  hasWeakSpotInTop,
+  type WeakSpotThreshold,
+  type WeakSpotTop,
+} from "./weak-spots";
 
 export type DifficultyBucket = "easy" | "hard" | "medium";
 export type ResearchFilters = {
@@ -8,6 +14,8 @@ export type ResearchFilters = {
   minVolume: number;
   query?: string;
   sources: string[];
+  weakSpotTop?: WeakSpotTop | null;
+  weakSpotThreshold?: WeakSpotThreshold;
 };
 
 export const emptyResearchFilters: ResearchFilters = {
@@ -16,6 +24,8 @@ export const emptyResearchFilters: ResearchFilters = {
   intents: [],
   minVolume: 0,
   sources: [],
+  weakSpotTop: null,
+  weakSpotThreshold: DEFAULT_WEAK_SPOT_THRESHOLD,
 };
 
 export function difficultyBucket(value: number | null): DifficultyBucket | null {
@@ -27,6 +37,7 @@ export function difficultyBucket(value: number | null): DifficultyBucket | null 
 
 export function activeResearchFilterCount(filters: ResearchFilters) {
   return (
+    (filters.weakSpotTop ? 1 : 0) +
     filters.difficulty.length +
     filters.intents.length +
     filters.sources.length +
@@ -42,6 +53,15 @@ export function applyResearchFilters(
 ) {
   const query = filters.query?.normalize("NFKC").trim().toLowerCase() ?? "";
   return rows.filter((row) => {
+    if (
+      filters.weakSpotTop &&
+      !hasWeakSpotInTop(
+        row.serpStrength,
+        filters.weakSpotThreshold ?? DEFAULT_WEAK_SPOT_THRESHOLD,
+        filters.weakSpotTop,
+      )
+    )
+      return false;
     if (query && !row.keyword.normalize("NFKC").toLowerCase().includes(query)) return false;
     if (filters.hideTracked && row.alreadyTracked) return false;
     if ((row.searchVolume ?? 0) < filters.minVolume) return false;

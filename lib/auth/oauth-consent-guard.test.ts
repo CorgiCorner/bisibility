@@ -152,7 +152,13 @@ describe("OAuth consent scope guard", () => {
   it("keeps api scopes for the first-party app only and caps the app to its fixed scopes", async () => {
     mocks.getPolicy.mockResolvedValue({ name: "Custom", redirectUris: [] });
     await expect(
-      allowedOAuthTokenScopes("registered-client", ["openid", "read", "api:read", "api:write"]),
+      allowedOAuthTokenScopes("registered-client", [
+        "openid",
+        "read",
+        "api:read",
+        "api:write",
+        "api:assistant",
+      ]),
     ).resolves.toEqual(["openid", "read"]);
     await expect(
       allowedOAuthTokenScopes("bisibility-ios", [
@@ -160,11 +166,12 @@ describe("OAuth consent scope guard", () => {
         "offline_access",
         "api:read",
         "api:write",
+        "api:assistant",
         "read",
         "admin",
         "tokens:write",
       ]),
-    ).resolves.toEqual(["openid", "offline_access", "api:read", "api:write"]);
+    ).resolves.toEqual(["openid", "offline_access", "api:read", "api:write", "api:assistant"]);
   });
 
   it("defaults a registered client to read and write without API tokens", async () => {

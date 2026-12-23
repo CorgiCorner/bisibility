@@ -41,9 +41,7 @@ export type AppleIdentity = {
 };
 
 export type AppleIdentityFailure =
-  | "identity_token_invalid"
-  | "nonce_mismatch"
-  | "apple_unavailable";
+  "identity_token_invalid" | "nonce_mismatch" | "apple_unavailable";
 
 export class AppleIdentityError extends Error {
   constructor(

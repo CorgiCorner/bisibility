@@ -270,3 +270,51 @@ export async function notifyScheduleBlocked(projectId: string, reason: string, e
     idempotencyKey: `schedule-block:${projectId}:${episode}:${reasonKey}`,
   });
 }
+
+export async function notifyFirstResultsReady(input: { projectId: string; rankCheckId?: string }) {
+  try {
+    const [project, earliestCompleted] = await Promise.all([
+      prisma.project.findUnique({
+        select: {
+          isSample: true,
+          members: { select: { userId: true } },
+          ownerId: true,
+          publicId: true,
+        },
+        where: { id: input.projectId },
+      }),
+      prisma.rankCheck.findMany({
+        orderBy: [{ terminalPersistedAt: "asc" }, { createdAt: "asc" }, { id: "asc" }],
+        select: { id: true },
+        take: 2,
+        where: { keyword: { projectId: input.projectId }, status: "completed" },
+      }),
+    ]);
+    if (!project || project.isSample || earliestCompleted.length === 0) return;
+    if (
+      input.rankCheckId
+        ? earliestCompleted[0]?.id !== input.rankCheckId
+        : earliestCompleted.length !== 1
+    ) {
+      return;
+    }
+
+    const idempotencyKey = `first_results_ready:${input.projectId}`;
+    const userIds = [
+      ...new Set([project.ownerId, ...project.members.map((member) => member.userId)]),
+    ];
+    const notifInput: ProjectMemberNotificationInput = {
+      body: "View your keyword rankings and visibility on your project dashboard.",
+      hrefSegments: ["dashboard"],
+      idempotencyKey,
+      projectId: input.projectId,
+      title: "Your first rank check results are ready",
+      type: NotificationType.system,
+    };
+    for (const userId of userIds) {
+      await createProjectNotificationForUser(userId, notifInput, project.publicId);
+    }
+  } catch {
+    return;
+  }
+}

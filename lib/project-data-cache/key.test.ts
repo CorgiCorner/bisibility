@@ -69,6 +69,10 @@ it("resolves Postgres lookupCacheScope for project, catalog, and global cache ke
     projectId: "projectA",
     module: "ai_catalog",
   });
+  expect(lookupCacheScope("dr:v1:projectA:conn_1:example.com")).toEqual({
+    projectId: "projectA",
+    module: "domain_ranks",
+  });
   expect(lookupCacheScope(`ai:prompt-research-v2:${hash}`)).toEqual({
     projectId: null,
     module: "prompt_research_shared",

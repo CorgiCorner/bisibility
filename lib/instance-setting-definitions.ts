@@ -1,8 +1,17 @@
 export const INSTANCE_SETTING_DEFAULTS = {
   email_daily_send_cap: 100,
   email_monthly_send_cap: 3_000,
+  free_check_review_budget_cents: 500,
   free_first_check_enabled: 0,
-  free_first_check_monthly_budget_cents: 2_000,
+  free_first_check_hourly_budget_cents: 100,
+  free_first_check_monthly_budget_cents: 4_000,
+  free_first_result_enabled: 0,
+  free_search_console_live_reads_per_hour: 60,
+  free_search_console_max_projects: 3,
+  free_search_console_sync_interval_minutes: 720,
+  free_start_check_enabled: 0,
+  free_start_check_ip_daily_limit: 10,
+  free_start_check_max_keywords: 5,
   google_signup_cap: 100,
 } as const;
 
@@ -16,8 +25,17 @@ export const INSTANCE_SETTING_KEYS = Object.keys(INSTANCE_SETTING_DEFAULTS) as I
 const parsers: Record<InstanceSettingKey, (value: string) => number | null> = {
   email_daily_send_cap: positiveInteger,
   email_monthly_send_cap: positiveInteger,
+  free_check_review_budget_cents: nonNegativeInteger,
   free_first_check_enabled: binaryFlag,
+  free_first_check_hourly_budget_cents: nonNegativeInteger,
   free_first_check_monthly_budget_cents: nonNegativeInteger,
+  free_first_result_enabled: binaryFlag,
+  free_search_console_live_reads_per_hour: nonNegativeInteger,
+  free_search_console_max_projects: nonNegativeInteger,
+  free_search_console_sync_interval_minutes: positiveInteger,
+  free_start_check_enabled: binaryFlag,
+  free_start_check_ip_daily_limit: positiveInteger,
+  free_start_check_max_keywords: positiveInteger,
   google_signup_cap: positiveInteger,
 };
 

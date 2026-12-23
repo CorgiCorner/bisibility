@@ -60,26 +60,35 @@ export async function assistantProject(publicId: string, userId: string) {
     readOnly: assistantReadOnly(project.writeMode, member.role),
   };
 }
-export function assistantErrorResponse(error: unknown) {
-  if (error instanceof ZodError)
-    return Response.json({ code: "invalid_request", message: "Invalid request." }, { status: 400 });
-  if (error instanceof AssistantRequestError)
-    return Response.json({ code: error.code, message: error.code }, { status: error.status });
+/** Code and status of a failure the caller may know about; null for an unexpected one. */
+export function assistantFailure(
+  error: unknown,
+): { code: AssistantErrorCode; status: number } | null {
+  if (error instanceof ZodError) return { code: "invalid_request", status: 400 };
+  if (error instanceof AssistantRequestError) return { code: error.code, status: error.status };
   const parsed =
     error && typeof error === "object" && "code" in error
       ? z.enum(ASSISTANT_ERROR_CODES).safeParse(error.code)
       : null;
-  if (parsed?.success) {
-    const status = ["approval_conflict", "conversation_busy", "duplicate_request"].includes(
-      parsed.data,
-    )
-      ? 409
-      : parsed.data === "approval_expired"
-        ? 410
-        : parsed.data === "accounting_unavailable"
-          ? 503
-          : 403;
-    return Response.json({ code: parsed.data, message: parsed.data }, { status });
-  }
-  return Response.json({ code: "internal", message: "Assistant request failed." }, { status: 500 });
+  if (!parsed?.success) return null;
+  const status = ["approval_conflict", "conversation_busy", "duplicate_request"].includes(
+    parsed.data,
+  )
+    ? 409
+    : parsed.data === "approval_expired"
+      ? 410
+      : parsed.data === "accounting_unavailable"
+        ? 503
+        : 403;
+  return { code: parsed.data, status };
+}
+export function assistantErrorResponse(error: unknown) {
+  const failure = assistantFailure(error);
+  if (!failure)
+    return Response.json(
+      { code: "internal", message: "Assistant request failed." },
+      { status: 500 },
+    );
+  const message = error instanceof ZodError ? "Invalid request." : failure.code;
+  return Response.json({ code: failure.code, message }, { status: failure.status });
 }

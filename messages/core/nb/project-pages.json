@@ -113,7 +113,9 @@
         "invalid_key": "API-nøkkelen for PageSpeed Insights ble avvist.",
         "no_sample": "Velg sider som tilhører dette prosjektet.",
         "not_connected": "Koble til PageSpeed Insights før du sjekker.",
-        "quota": "Kvoten for PageSpeed Insights er nådd. Prøv igjen senere."
+        "quota": "Kvoten for PageSpeed Insights er nådd. Prøv igjen senere.",
+        "included_project_limit": "Dette prosjektet har nådd dagsgrensen for inkluderte sjekker. Prøv igjen i morgen, eller legg til din egen API-nøkkel for PageSpeed Insights.",
+        "included_unavailable": "Inkluderte sjekker er ikke tilgjengelige akkurat nå. Prøv igjen senere, eller legg til din egen API-nøkkel for PageSpeed Insights."
       },
       "milliseconds": "{value} ms",
       "needsWork": "Trenger forbedring",

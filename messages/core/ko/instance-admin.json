@@ -34,14 +34,14 @@
         "tripReasonUnknown": "기록되지 않음"
       },
       "domainVerification": "Domain verification",
-      "domainVerificationDescription": "Allow projects to prove domain ownership through DNS TXT records or Google Search Console.",
+      "domainVerificationDescription": "DNS TXT 레코드 또는 Google Search Console을 통해 프로젝트가 도메인 소유권을 인증하도록 허용해요.",
       "overviewRefresh": {
         "title": "Project cards refresh schedule",
-        "description": "Configure default plan-included Domain Overview refreshes and optional per-project schedules.",
+        "description": "요금제에 포함된 기본 Domain Overview 새로고침과 선택적 프로젝트별 스케줄을 설정해요.",
         "enabled": "Enable scheduled project card refreshes",
-        "enabledDescription": "Controls whether background workers execute Domain Overview, Backlinks, and Site Audit schedules.",
+        "enabledDescription": "백그라운드 워커가 Domain Overview, Backlinks, 사이트 감사 스케줄을 실행할지 제어해요.",
         "allowProjectOptIn": "Allow per-project opt-in schedules",
-        "allowProjectOptInDescription": "Let project members schedule paid provider refreshes or automated Site Audits.",
+        "allowProjectOptInDescription": "프로젝트 멤버가 유료 프로바이더 새로고침 또는 자동 사이트 감사를 예약할 수 있도록 허용해요.",
         "cloudFreeVerifiedCadence": "Cloud Free verified cadence",
         "cloudPaidVerifiedCadence": "Cloud Paid verified cadence",
         "cloudOwnerDailyCap": "Daily verified domain snapshots per owner",

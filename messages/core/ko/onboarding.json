@@ -449,7 +449,7 @@
         "title": "웹사이트"
       },
       "verifyAndRun": {
-        "description": "Confirm domain and run free check",
+        "description": "도메인 인증 및 무료 체크 실행",
         "title": "Verify & run"
       },
       "verifyDomain": {

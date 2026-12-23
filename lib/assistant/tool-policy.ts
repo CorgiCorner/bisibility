@@ -1,6 +1,7 @@
 import { aiSearchPerformanceTool } from "@/lib/mcp/ai-search-contract";
 import canonicalTools from "@/lib/mcp/canonical-contract.json";
 import { PHASE_C_PENDING_TOOL_NAMES } from "@/lib/mcp/canonical-tools";
+import { keywordWeakSpotsTool } from "@/lib/mcp/keyword-weak-spots-contract";
 import type { ToolCategory } from "./wire";
 
 /** These routes are outside the assistant's project-scoped, native-session authority. */
@@ -13,6 +14,7 @@ export const EXCLUDED_ASSISTANT_TOOLS = [
   "get_me",
   "update_me",
   "list_projects",
+  "list_project_summaries",
   "create_project",
   "update_project",
   "delete_project",
@@ -76,6 +78,7 @@ const paid = new Set([
   "load_domain_overview_keywords",
   "load_domain_overview_pages",
   "get_keyword_metrics",
+  "find_keyword_weak_spots",
   "run_rank_check",
   "analyze_brand_visibility",
   "compare_ai_prompts",
@@ -85,10 +88,13 @@ const paid = new Set([
   "prompt_research_suggestions_generate",
 ]);
 
-// Include the hosted AI Search read while the standalone contract catches up.
-const assistantTools = canonicalTools.some(({ name }) => name === aiSearchPerformanceTool.name)
-  ? canonicalTools
-  : [...canonicalTools, aiSearchPerformanceTool];
+// Include the hosted additions while the standalone contract catches up.
+const assistantTools = [
+  ...canonicalTools,
+  ...[aiSearchPerformanceTool, keywordWeakSpotsTool].filter(
+    (addition) => !canonicalTools.some(({ name }) => name === addition.name),
+  ),
+];
 
 export type AssistantCanonicalTool = (typeof assistantTools)[number];
 export function assistantToolCategory(tool: AssistantCanonicalTool): ToolCategory {

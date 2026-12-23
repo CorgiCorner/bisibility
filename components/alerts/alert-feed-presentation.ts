@@ -7,11 +7,7 @@ import type { useTranslations } from "next-intl";
 type FeedTranslations = ReturnType<typeof useTranslations<"projectAlerts.feed">>;
 
 export type AlertFeedCta =
-  | "compare_serp"
-  | "open_keyword"
-  | "set_target_url"
-  | "set_winner_url"
-  | "view_serp";
+  "compare_serp" | "open_keyword" | "set_target_url" | "set_winner_url" | "view_serp";
 
 export type PresentedAlertFeedView = {
   action: string;

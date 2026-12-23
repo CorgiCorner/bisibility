@@ -43,6 +43,13 @@
     "history": "Histórico",
     "emptyHistory": "Nenhuma conversa ainda.",
     "empty": "Faça uma pergunta sobre este projeto.",
+    "starters": {
+      "rankings": "Explique as mudanças recentes de posição",
+      "visibility": "Resuma a visibilidade",
+      "competitors": "Investigue os concorrentes",
+      "keywords": "Sugira palavras-chave",
+      "tracking": "Prepare o monitoramento"
+    },
     "input": "Mensagem para o assistente",
     "send": "Enviar",
     "stop": "Parar",
@@ -106,7 +113,11 @@
       "assistant_paused": "O assistente de IA está pausado por enquanto. Tente de novo mais tarde.",
       "team_daily_limit": "Sua equipe atingiu o limite de hoje para créditos pagos de IA. O limite zera à meia-noite UTC; as respostas com a sua própria chave continuam funcionando.",
       "team_concurrency_limit": "Sua equipe já está no máximo de respostas pagas de IA em execução. Espere uma terminar e tente de novo.",
-      "activation_required": "Ative um plano pago para executar esta ação."
+      "activation_required": "Ative um plano pago para executar esta ação.",
+      "consent_required": "Aceite o envio de dados ao provedor de IA antes de perguntar.",
+      "free_questions_used": "Você usou todas as suas perguntas gratuitas.",
+      "free_budget_exhausted": "As perguntas gratuitas deste mês acabaram. Tente novamente no próximo mês.",
+      "free_paused": "As perguntas gratuitas estão pausadas no momento. Tente novamente mais tarde."
     },
     "statuses": {
       "proposed": "Proposto",

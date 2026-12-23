@@ -3,6 +3,7 @@ import { emptyKeywordFilters } from "@/lib/keywords/keyword-filter-model";
 import { generalPreference } from "@/lib/project-surface-preferences/model";
 import { AppRealtimeContext } from "@/lib/realtime/useAppRealtime";
 import { emptyTablePresentation } from "@/lib/saved-views/presentation-model";
+import { stubElementSize } from "@/tests/element-size";
 import { setNavigationState } from "@/tests/next-navigation";
 import { stubResizeObserver } from "@/tests/observers";
 import { fireEvent, screen, within } from "@testing-library/react";
@@ -83,9 +84,7 @@ beforeEach(() => {
   localStorage.clear();
   setNavigationState({ pathname: "/app/prj_1/rank-tracker" });
   stubResizeObserver();
-  vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(1200);
-  vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(1200);
-  vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(650);
+  stubElementSize({ height: 650, width: 1200 });
 });
 afterEach(() => vi.restoreAllMocks());
 describe("keyword realtime banner", () => {

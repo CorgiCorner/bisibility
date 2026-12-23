@@ -40,8 +40,7 @@ export type KeywordCreateTransaction = Pick<
   | "tag"
 >;
 export type KeywordCreateClient =
-  | KeywordCreateTransaction
-  | (KeywordCreateTransaction & Pick<typeof prisma, "$transaction">);
+  KeywordCreateTransaction | (KeywordCreateTransaction & Pick<typeof prisma, "$transaction">);
 
 export async function loadCreateDefaultMarket(projectId: string, client: KeywordCreateClient) {
   const [defaults, keywords] = await Promise.all([

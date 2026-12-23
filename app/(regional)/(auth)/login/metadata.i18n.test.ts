@@ -17,10 +17,10 @@ describe("the sign-in document title", () => {
   });
 
   it.each([
-    ["pl", "Zaloguj się"],
-    ["ja", "サインイン"],
-    ["es-ES", "Iniciar sesión"],
-    ["en", "Sign in"],
+    ["pl", "Zaloguj się lub utwórz konto"],
+    ["ja", "サインインまたはアカウント作成"],
+    ["es-ES", "Iniciar sesión o crear una cuenta"],
+    ["en", "Sign in or create an account"],
   ] as const)("follows the resolved request locale (%s)", async (locale, title) => {
     mocks.resolveRegionalDocumentLocale.mockResolvedValue({ locale, timeZone: "UTC" });
 

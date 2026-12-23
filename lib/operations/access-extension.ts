@@ -6,6 +6,8 @@ export function withRequestAccessScope<T>(run: () => Promise<T>): Promise<T> {
 
 export type RequestAccessOptions = {
   provider?: string;
+  dataSource?: string;
+  live?: boolean;
 };
 
 export type OperationAccessScope = {
@@ -22,7 +24,16 @@ export async function assertRequestAccess(
 export async function assertRequestAccessInTransaction(
   _tx: import("@/lib/generated/prisma/client").Prisma.TransactionClient,
   _projectId: string,
+  _options?: Pick<RequestAccessOptions, "dataSource">,
 ): Promise<void> {}
+
+export async function syncRequestCooldownMs(
+  _projectId: string,
+  _dataSource: string,
+  defaultMs: number,
+): Promise<number> {
+  return defaultMs;
+}
 
 export async function assertOperationAccess(
   _projectId: string,
@@ -33,6 +44,7 @@ export async function assertOperationAccess(
 export async function assertOperationAccessInTransaction(
   _tx: import("@/lib/generated/prisma/client").Prisma.TransactionClient,
   _projectId: string,
+  _scope?: { rankCheckId: string },
 ): Promise<void> {}
 
 export async function resolveOwnersPaidCoverage(
@@ -40,4 +52,18 @@ export async function resolveOwnersPaidCoverage(
   _now?: Date,
 ): Promise<Set<string>> {
   return new Set(ownerIds);
+}
+
+export async function resolveOwnersWithoutRequestAccess(
+  _ownerIds: readonly string[],
+  _now?: Date,
+): Promise<Set<string>> {
+  return new Set();
+}
+
+export async function resolveFreeSearchConsoleProjects(
+  _projectIds: readonly string[],
+  _now?: Date,
+): Promise<Set<string>> {
+  return new Set();
 }

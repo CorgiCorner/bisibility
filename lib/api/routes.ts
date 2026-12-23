@@ -1,5 +1,6 @@
 import "server-only";
 
+import { dispatchProjectRouteExtension } from "./account-route-extension";
 import {
   createApiKey,
   createProjectApiKey,
@@ -68,6 +69,14 @@ const handlers = {
       routes.configureProjectMeasurementPolicy(ctx, ctx.path[1]),
     ),
   getProjectOverview: (ctx) => getProjectOverview(ctx, ctx.path[1]),
+  getProjectDataSources: (ctx) =>
+    import("./project-data-sources").then((routes) =>
+      routes.getProjectDataSources(ctx, ctx.path[1]),
+    ),
+  listRankMovers: (ctx) =>
+    import("./rank-movers").then((routes) => routes.listRankMovers(ctx, ctx.path[1])),
+  refreshProjectData: (ctx) =>
+    import("./project-data-sources").then((routes) => routes.refreshProjectData(ctx, ctx.path[1])),
   createSignal: (ctx) => import("./signals").then((routes) => routes.createSignalForProject(ctx)),
   listSignals: (ctx) =>
     import("./signals").then((routes) => routes.listProjectSignals(ctx, ctx.path[1])),
@@ -271,7 +280,9 @@ function searchIndex(ctx: ApiContext) {
 /** Internal: operationId must be the policy result for this request, after authorization. */
 export function dispatchRoute(ctx: ApiContext, operationId: string) {
   requireApiPathPublicIds(ctx.path);
-  if (!Object.hasOwn(operationPolicy, operationId)) return null;
+  if (!Object.hasOwn(operationPolicy, operationId)) {
+    return dispatchProjectRouteExtension(ctx, operationId);
+  }
   // The static bulk route shadows member routes even for unsupported methods.
   if (
     ctx.path[0] === "keywords" &&

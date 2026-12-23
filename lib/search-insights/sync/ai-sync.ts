@@ -202,7 +202,9 @@ function runAiSearchSurface(
   return withRequestAccessScope(async () => {
     input.signal?.throwIfAborted();
     const searchType = input.searchType ?? "web";
-    const refused = await activationRefusalOf(assertRequestAccess(input.projectId));
+    const refused = await activationRefusalOf(
+      assertRequestAccess(input.projectId, { dataSource: "gsc" }),
+    );
     if (refused) {
       return { daysProcessed: 0, projectId: input.projectId, searchType, status: refused.reason };
     }

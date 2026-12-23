@@ -32,12 +32,7 @@ export type ProviderUsageObserver = {
 };
 
 export type ProviderUsageFailurePhase =
-  | "admission"
-  | "request"
-  | "response_body"
-  | "measurement"
-  | "settlement"
-  | "unknown";
+  "admission" | "request" | "response_body" | "measurement" | "settlement" | "unknown";
 
 /** Accounting failures must never trigger another paid provider request. */
 export class ProviderUsagePersistenceError extends Error {

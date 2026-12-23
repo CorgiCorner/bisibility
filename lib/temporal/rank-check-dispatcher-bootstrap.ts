@@ -14,7 +14,7 @@ import {
   type BootstrapScheduleClient,
   type EnsureScheduleResult,
   ensureSingletonSchedule,
-  envValue,
+  envDuration,
 } from "./bootstrap";
 
 const DEFAULT_DISPATCHER_INTERVAL = "1 minute";
@@ -22,7 +22,7 @@ const DEFAULT_DISPATCHER_INTERVAL = "1 minute";
 export { isRankCheckDispatcherEnabled };
 
 function dispatcherInterval() {
-  return envValue(process.env.RANK_CHECK_DISPATCHER_INTERVAL) ?? DEFAULT_DISPATCHER_INTERVAL;
+  return envDuration(process.env.RANK_CHECK_DISPATCHER_INTERVAL, DEFAULT_DISPATCHER_INTERVAL);
 }
 
 export async function ensureRankCheckDispatcherSchedule(

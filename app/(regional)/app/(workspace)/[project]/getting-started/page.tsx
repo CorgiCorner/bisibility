@@ -5,7 +5,7 @@ import { GettingStartedHeaderProgress } from "@/components/getting-started/Getti
 import { GoFurtherCards } from "@/components/getting-started/GoFurtherCards";
 import { setupProgressSummary } from "@/components/getting-started/getting-started-header-progress";
 import { FeatureMessagesProvider } from "@/components/i18n/FeatureMessagesProvider";
-import { renderFirstCheckOfferSlot } from "@/components/onboarding/FirstCheckOfferExtension";
+import { resolveFirstCheckOfferSlot } from "@/components/onboarding/FirstCheckOfferExtension";
 import { PageContent } from "@/components/shell/PageContent";
 import { loadCoreMessages } from "@/i18n/catalog-loader.server";
 import { resolveRegionalDocumentLocale } from "@/i18n/document-locale.server";
@@ -45,18 +45,21 @@ export default async function GettingStartedPage({ params }: Readonly<GettingSta
     loadSetupAcknowledgedAt(session.user.id, project),
   ]);
   const baseProgress = resolveSetupProgress(context);
-  const freeCheckOfferSlot = baseProgress.completed
-    ? null
-    : await renderFirstCheckOfferSlot({
-        locale: runtime.locale,
-        projectRef: project,
-        returnPath: `/app/${project}/getting-started`,
-        surface: "getting_started",
-      });
-  const effectiveContext = freeCheckOfferSlot
+  const firstCheckOffer =
+    baseProgress.completed || context.completedCheckCount > 0
+      ? { offerActive: false, slot: null }
+      : await resolveFirstCheckOfferSlot({
+          locale: runtime.locale,
+          projectRef: project,
+          returnPath: `/app/${project}/getting-started`,
+          surface: "getting_started",
+        });
+  const effectiveContext = firstCheckOffer.offerActive
     ? { ...context, freeFirstCheckAvailable: true }
     : context;
-  const progress = freeCheckOfferSlot ? resolveSetupProgress(effectiveContext) : baseProgress;
+  const progress = firstCheckOffer.offerActive
+    ? resolveSetupProgress(effectiveContext)
+    : baseProgress;
   const completed = progress.completed;
   const acknowledged = completed && isSetupAcknowledgedAt(setupAcknowledgedAt);
 
@@ -89,10 +92,10 @@ export default async function GettingStartedPage({ params }: Readonly<GettingSta
           </>
         ) : (
           <>
-            {freeCheckOfferSlot}
+            {firstCheckOffer.slot}
             <GettingStartedFirstCheckController
               context={effectiveContext}
-              hideOrdinaryRunCta={Boolean(freeCheckOfferSlot)}
+              hideOrdinaryRunCta={firstCheckOffer.offerActive}
               now={new Date()}
               providerRate={checkHealth.providerRate}
               rows={rows}

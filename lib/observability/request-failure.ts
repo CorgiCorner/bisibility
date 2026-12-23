@@ -42,6 +42,7 @@ const errorNames = new Set([
   "SyntaxError",
   "AbortError",
   "TimeoutError",
+  "JWKSTimeout",
   "PrismaClientKnownRequestError",
   "PrismaClientUnknownRequestError",
   "PrismaClientInitializationError",
@@ -65,7 +66,15 @@ const transientCodes = new Set([
   "57P03",
   "53300",
 ]);
-const knownCodes = new Set([...transientCodes, "P2021", "P2022", "P2002", "42P01", "42703"]);
+const knownCodes = new Set([
+  ...transientCodes,
+  "P2021",
+  "P2022",
+  "P2002",
+  "42P01",
+  "42703",
+  "ERR_JWKS_TIMEOUT",
+]);
 const sourceFiles = [
   "lib/mcp/transport.ts",
   "lib/mcp/oauth-auth.ts",

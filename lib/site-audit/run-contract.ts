@@ -1,13 +1,7 @@
 import type { SiteAuditPage } from "./schema";
 
 export type CrawlState =
-  | "queued"
-  | "running"
-  | "paused"
-  | "complete"
-  | "stopped"
-  | "failed"
-  | "cancelled";
+  "queued" | "running" | "paused" | "complete" | "stopped" | "failed" | "cancelled";
 export type CrawlStopReason =
   | "finished"
   | "page_budget"

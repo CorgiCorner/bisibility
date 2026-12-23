@@ -52,6 +52,28 @@ describe("page vitals check", () => {
     expect(result.checked).toBe(1);
   });
 
+  it("asks for admission before every request and sends nothing once refused", async () => {
+    const store = {
+      pageVitals: { upsert: vi.fn(async () => ({})) },
+      projectPage: { upsert: vi.fn(async () => ({ id: "page_1" })) },
+    };
+    const fetchMock = vi.fn(async () => response(fieldPayload));
+    const acquire = vi
+      .fn(async () => "included_project_limit" as "allowed" | "included_project_limit")
+      .mockResolvedValueOnce("allowed");
+    const result = await checkPageVitals({
+      acquire,
+      apiKey: "test-key",
+      fetch: fetchMock as typeof fetch,
+      projectId: "project_1",
+      store,
+      targets: [{ pageId: "page_1", path: "/", url: "https://example.com/" }],
+    });
+    expect(result).toEqual({ checked: 1, code: "included_project_limit" });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(acquire).toHaveBeenCalledTimes(2);
+  });
+
   it("keeps the audit sample at 15 and the page selection at 25", () => {
     const pages = Array.from({ length: 20 }, (_, index) => ({
       url: `https://example.com/p-${index}`,

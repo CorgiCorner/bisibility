@@ -3,9 +3,16 @@ import { assistantEnabled, assistantProject } from "./access";
 import { assistantFundingState, fundingForModel } from "./funding-preference";
 import { assistantMaxSteps } from "./limits";
 import { parseAssistantModels } from "./model-config";
-import { type AssistantConfigView, MAX_USER_TEXT_CHARS } from "./wire";
+import { type AssistantConfigView, MAX_USER_TEXT_CHARS, type StarterView } from "./wire";
 
-const starters = [
+/** Starters that stored project data answers, without a paid or a writing tool. */
+const READ_STARTER_IDS = new Set(["rankings", "visibility", "competitors"]);
+
+export function readOnlyStarters(items: readonly StarterView[]) {
+  return items.filter((item) => READ_STARTER_IDS.has(item.id));
+}
+
+const starters: StarterView[] = [
   {
     id: "rankings",
     label: "Explain recent ranking changes",

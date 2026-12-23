@@ -78,6 +78,11 @@ describe("postgres lookup data cache store", () => {
     }));
     mocks.findMany.mockResolvedValueOnce(rows);
     const result = await listLookupDataCache("projectA", "0", 3600);
+    // Rows without a module predate the column and must stay listed.
+    expect(mocks.findMany.mock.calls[0][0].where).toMatchObject({
+      OR: [{ module: null }, { module: { not: "domain_ranks" } }],
+      projectId: "projectA",
+    });
     expect(result).toMatchObject({
       available: true,
       cursor: "row_24",

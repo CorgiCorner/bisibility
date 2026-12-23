@@ -21,6 +21,7 @@ describe("iOS OAuth client registration", () => {
       "offline_access",
       "api:read",
       "api:write",
+      "api:assistant",
     ]);
     for (const scope of ["admin", "read", "write", "tokens:write"]) {
       expect(client.scopes).not.toContain(scope);

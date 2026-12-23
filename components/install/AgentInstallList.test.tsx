@@ -157,10 +157,10 @@ describe("AgentInstallList", () => {
 
     const claudeCommand = commandBlock(EXPECTED_COMMANDS["claude-code"]);
     expect(claudeCommand.textContent).toBe(EXPECTED_COMMANDS["claude-code"]);
-    expect(screen.getByText("claude", { selector: "span" })).toHaveStyle({
+    expect(screen.getByText("claude", { selector: "span" })).toHaveInlineStyle({
       color: "var(--blue)",
     });
-    expect(screen.getByText("--scope", { selector: "span" })).toHaveStyle({
+    expect(screen.getByText("--scope", { selector: "span" })).toHaveInlineStyle({
       color: "var(--blue)",
     });
     expect(
@@ -183,7 +183,7 @@ describe("AgentInstallList", () => {
       label: "Copy Cursor command",
       text: EXPECTED_COMMANDS.cursor,
     });
-    expect(screen.getByText('"mcpServers"', { selector: "span" })).toHaveStyle({
+    expect(screen.getByText('"mcpServers"', { selector: "span" })).toHaveInlineStyle({
       color: "var(--blue)",
     });
     expect(

@@ -74,10 +74,7 @@ export const LEGACY_XLS_IMPORT_MESSAGE =
   "Legacy .xls files are not supported. Save the workbook as .xlsx and try again.";
 
 export type CsvParseErrorCode =
-  | "malformed_csv"
-  | "invalid_encoding"
-  | "missing_required_column"
-  | "unsupported_delimiter";
+  "malformed_csv" | "invalid_encoding" | "missing_required_column" | "unsupported_delimiter";
 
 export class CsvParseError extends Error {
   readonly code: CsvParseErrorCode;

@@ -11,13 +11,7 @@ import { useTranslations } from "next-intl";
 import { statusMessage } from "./status-chip-mapping";
 
 export type StatusChipTone =
-  | "neutral"
-  | "info"
-  | "positive"
-  | "attention"
-  | "critical"
-  | "accent"
-  | "planned";
+  "neutral" | "info" | "positive" | "attention" | "critical" | "accent" | "planned";
 export type StatusChipVariant = "soft" | "outline" | "solid";
 export type StatusChipSize = "sm" | "md";
 export type StatusChipShape = "pill" | "square";

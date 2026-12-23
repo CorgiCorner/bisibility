@@ -13,11 +13,12 @@ import { sdkWave2Operations, sdkWave2ReadyOperationIds } from "./openapi-sdk-wav
 import { sdkWave3Operations, sdkWave3ReadyOperationIds } from "./openapi-sdk-wave3";
 import { sdkWave4Operations, sdkWave4ReadyOperationIds } from "./openapi-sdk-wave4";
 import { sdkWave5Operations, sdkWave5ReadyOperationIds } from "./openapi-sdk-wave5";
+import { sdkWave6Operations, sdkWave6ReadyOperationIds } from "./openapi-sdk-wave6";
+import { sdkWave7Operations, sdkWave7ReadyOperationIds } from "./openapi-sdk-wave7";
 
 type Legacy = { go: string[]; python: string[]; ts: string[] };
 type Pagination =
-  | { style: "none" }
-  | { items: string; max_limit: number; next: string; style: "cursor" };
+  { style: "none" } | { items: string; max_limit: number; next: string; style: "cursor" };
 
 /** `x-bisibility-cost` is not set here: `openapi-sdk-cost.ts` generates it for every operation. */
 export type SdkOperationExtensions = {
@@ -55,6 +56,7 @@ const legacy = (ts: string, python: string, go: string): Legacy => ({
 });
 
 export const openApiSdkOperations: Partial<Record<string, SdkOperationExtensions>> = {
+  ...sdkWave7Operations,
   ...modelPlaygroundSdkOperations,
   getDomainVerification: read("projects.domainVerification", "get", { go: [], python: [], ts: [] }),
   issueDomainVerification: read("projects.domainVerification", "start", {
@@ -101,6 +103,7 @@ export const openApiSdkOperations: Partial<Record<string, SdkOperationExtensions
   ...sdkWave3Operations,
   ...sdkWave4Operations,
   ...sdkWave5Operations,
+  ...sdkWave6Operations,
   acceptPromptResearchSuggestions: {
     "x-bisibility-idempotency": "optional",
     "x-bisibility-pagination": single,
@@ -248,6 +251,8 @@ export const sdkFirstWaveOperationIds = [
   ...sdkWave3ReadyOperationIds,
   ...sdkWave4ReadyOperationIds,
   ...sdkWave5ReadyOperationIds,
+  ...sdkWave6ReadyOperationIds,
+  ...sdkWave7ReadyOperationIds,
   "analyzeBacklinks",
   "analyzeDomainOverview",
   "getPromptTrackerHistory",

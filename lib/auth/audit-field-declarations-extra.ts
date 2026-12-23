@@ -291,7 +291,10 @@ export function registerAdditionalAuditDeclarations(
     before: f.booleans("enabled"),
   });
   declare(["traffic.sync_now"], {
-    after: f.numbers("connections", "keywordSnapshots", "pageSnapshots", "skipped"),
+    after: {
+      ...f.numbers("connections", "keywordSnapshots", "pageSnapshots", "skipped"),
+      providers: ["string"],
+    },
   });
   registerConversionAuditDeclarations(declare);
 }

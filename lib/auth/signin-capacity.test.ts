@@ -1,3 +1,4 @@
+import { INSTANCE_SETTING_DEFAULTS } from "@/lib/instance-setting-definitions";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -25,10 +26,13 @@ import { capacityUtcDay, enforceGoogleSignupCapacity, readSignInCapacity } from 
 import { GOOGLE_CAPACITY_EXHAUSTED } from "./signin-capacity-types";
 
 const settings = {
+  ...INSTANCE_SETTING_DEFAULTS,
   email_daily_send_cap: 100,
   email_monthly_send_cap: 3_000,
   free_first_check_enabled: 0 as const,
+  free_first_check_hourly_budget_cents: 100,
   free_first_check_monthly_budget_cents: 2_000,
+  free_first_result_enabled: 0 as const,
   google_signup_cap: 125,
 };
 

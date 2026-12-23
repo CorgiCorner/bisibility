@@ -48,7 +48,11 @@ export async function writeProjectSyncPause(
   const wasEnabled = project.syncPauses.length === 0;
   if (enabled && !wasEnabled) {
     // A resume lets the sync send requests again; pausing never needs this check.
-    await assertRequestAccessInTransaction(tx, projectId);
+    await assertRequestAccessInTransaction(
+      tx,
+      projectId,
+      kind === "search_console_import" ? { dataSource: "gsc" } : undefined,
+    );
     await tx.projectSyncPause.deleteMany({ where: { projectId, kind } });
   }
   if (!enabled && wasEnabled) {

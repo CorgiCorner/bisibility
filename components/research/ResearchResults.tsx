@@ -23,9 +23,11 @@ import { ResearchDetailPanel } from "./ResearchDetailPanel";
 import { ResearchFiltersDrawer } from "./ResearchFiltersDrawer";
 import { ResearchResultsTable } from "./ResearchResultsTable";
 import { ResearchTextFilter } from "./ResearchTextFilter";
+import { ResearchWeakSpotsNotice } from "./ResearchWeakSpotsNotice";
 import { DiagnosticsBanner, skipNote, warningLabel } from "./research-diagnostics";
 import { rowsForResearchScope } from "./research-scope-capability";
 import type { ResearchAddDraft, ResearchSaveDraft } from "./research-workspace-model";
+import { noticeBelongsToKeyword, type WeakSpotControls } from "./weak-spot-controls";
 
 type ResearchResultsProps = {
   costContext?: ProjectCostContext;
@@ -46,6 +48,7 @@ type ResearchResultsProps = {
   seed: string;
   storedFreshness?: StoredResultFreshness;
   trackingMarketCount?: number;
+  weakSpots?: WeakSpotControls;
 };
 function isInfoSkip(source: KeywordResearchSourceDiagnostic) {
   return (
@@ -70,8 +73,11 @@ export function ResearchResults({
   seed,
   storedFreshness,
   trackingMarketCount = 1,
+  weakSpots,
 }: Readonly<ResearchResultsProps>) {
   const t = useTranslations("projectResearch.diagnostics");
+  const weakSpotsT = useTranslations("projectResearch.weakSpots");
+  const weakSpotControls = readOnly ? undefined : weakSpots;
   const format = useFormatter();
   const sourceLabels: Record<KeywordResearchSource, string> = {
     idea: t("ideas"),
@@ -169,6 +175,19 @@ export function ResearchResults({
           ))}
         </DiagnosticsBanner>
       ) : null}
+      {weakSpotControls ? (
+        <p className="sr-only m-0" role="status">
+          {weakSpotControls.running ? weakSpotsT("running") : ""}
+        </p>
+      ) : null}
+      {weakSpotControls?.notice &&
+      !noticeBelongsToKeyword(weakSpotControls.notice, active?.keyword) ? (
+        <ResearchWeakSpotsNotice
+          notice={weakSpotControls.notice}
+          onDismiss={weakSpotControls.dismissNotice}
+          projectId={projectId}
+        />
+      ) : null}
       <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1.65fr)_minmax(300px,1fr)]">
         <ResearchResultsTable
           search={
@@ -226,7 +245,9 @@ export function ResearchResults({
           selectedKeywords={selectedKeywords}
           totalCount={result.rows.length}
           storedFreshness={storedFreshness}
+          threshold={filters.weakSpotThreshold}
           trackingMarketCount={trackingMarketCount}
+          weakSpots={weakSpotControls}
         />
         <ResearchDetailPanel
           active={active}
@@ -245,7 +266,9 @@ export function ResearchResults({
           projectId={projectId}
           readOnly={readOnly}
           seed={seed}
+          threshold={filters.weakSpotThreshold}
           trackingMarketCount={trackingMarketCount}
+          weakSpots={weakSpotControls}
         />
       </div>
       {!metricsAvailable ? (
@@ -261,6 +284,7 @@ export function ResearchResults({
         onClose={() => setFiltersOpen(false)}
         open={filtersOpen}
         resultCount={rows.length}
+        rows={grouped}
       />
     </section>
   );

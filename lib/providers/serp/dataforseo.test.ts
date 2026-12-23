@@ -1062,6 +1062,25 @@ describe("dataForSeoProvider", () => {
     );
   });
 
+  it("asks only for organic positions when paid ones must not be bought", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      jsonResponse({
+        cost: 0.01,
+        status_code: 20000,
+        tasks: [{ result: [{ items: [] }], status_code: 20000 }],
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    await dataForSeoProvider.fetchRankedKeywords?.(
+      { login: "login", password: "secret", usageObserver: testUsageObserver },
+      { domain: "example.com", limit: 20, location: location(), offset: 0, organicOnly: true },
+    );
+    expect(JSON.parse(String(fetchMock.mock.calls[0][1]?.body))[0]).toMatchObject({
+      item_types: ["organic"],
+      limit: 20,
+    });
+  });
+
   it.each([40102, 40501])("maps Labs no-data status %i through the real adapter", async (code) => {
     const fetchMock = vi
       .fn()
@@ -1798,7 +1817,7 @@ it("retains an incomplete SERP after a free conversion without inventing missing
   expect(result.raw?.normalization).toBeUndefined();
   expect(result.raw?.serp_features).toContain("ai overview");
   expect(result.raw?.organic_results?.[0].url).toBe("https://other.example/");
-  expect(fetch).toHaveBeenCalledTimes(5);
+  expect(fetch).toHaveBeenCalledTimes(3);
   for (const [url] of fetch.mock.calls.slice(1)) {
     expect(String(url)).toContain("/appendix/goto_url_converter");
   }

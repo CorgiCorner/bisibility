@@ -209,13 +209,13 @@
       },
       "failedSummary": {
         "title": "Phân tích backlink thất bại",
-        "description": "Chỉ có dữ liệu tóm tắt cho {target}. Tải lịch sử thất bại và chưa yêu cầu các dòng backlink.",
+        "description": "Chỉ có dữ liệu tóm tắt cho {target}. Việc tải lịch sử đã thất bại và các dòng backlink chưa được yêu cầu.",
         "costUnknown": "Chưa rõ tổng chi phí.",
         "knownSummaryCost": "Chi phí tóm tắt đã biết: {cost}",
         "previousResult": "Kết quả thành công trước đó. Phân tích thất bại không thay thế kết quả này."
       },
       "referringDomainsPanel": {
-        "promptDescription": "Showing referring domains grouped from fetched link rows. Load the full referring domains list directly from the index (estimated {count, number} total).",
+        "promptDescription": "Hiển thị các tên miền giới thiệu được nhóm từ các hàng liên kết đã tải. Tải danh sách tên miền giới thiệu đầy đủ trực tiếp từ chỉ mục (ước tính tổng {count, number}).",
         "loadButton": "Load referring domains",
         "loading": "Loading referring domains...",
         "loadNext": "Load next 100 domains",

@@ -7,6 +7,7 @@ import type {
   ResearchKeywordsAction,
   ResearchKeywordsActionInput,
 } from "@/lib/actions/keyword-research";
+import type { FindKeywordWeakSpotsAction } from "@/lib/actions/keyword-weak-spots";
 import type { removeSavedKeywords, saveKeywords } from "@/lib/actions/saved-keyword";
 import { formatDateTime } from "@/lib/dates/format";
 import type { GroupedResearchRow } from "@/lib/keyword-research/grouping";
@@ -30,6 +31,8 @@ export type ResearchWorkspaceProps = {
   checkHealth: { budget: { exhausted: boolean } };
   context: PageContext;
   costContext: ProjectCostContext;
+  /** Absent where weak spots cannot be checked, so nothing that spends money is shown. */
+  findWeakSpotsAction?: FindKeywordWeakSpotsAction;
   prefill?: { locationKey?: string; seed: string };
   projectMarkets?: ProjectMarketsView;
   removeSavedKeywordsAction: typeof removeSavedKeywords;
@@ -44,9 +47,7 @@ export const EMPTY_RESEARCH_ESTIMATE: ResearchEstimateView = {
 };
 
 export type ResearchRetryPresentation =
-  | { kind: "cached" }
-  | { kind: "plain" }
-  | { costCents: number; kind: "cost" };
+  { kind: "cached" } | { kind: "plain" } | { costCents: number; kind: "cost" };
 
 export function researchRetryPresentation(
   estimate: ResearchEstimateView,

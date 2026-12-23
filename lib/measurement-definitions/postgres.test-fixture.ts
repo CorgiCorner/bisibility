@@ -1,5 +1,7 @@
 import { randomUUID } from "node:crypto";
+import { readFile } from "node:fs/promises";
 import {
+  type BusinessPgFixture,
   businessLocationDatabase,
   seedBusinessProject,
   seedRetainedObservation,
@@ -9,10 +11,27 @@ import { DefinitionUnavailableError } from "./errors";
 import { definitionSourceFixture } from "./fixtures";
 import type { CaptureDefinitionInput, DefinitionProducerPorts } from "./model";
 
+/**
+ * The current client and compiler run against a historical schema only with the additive changes
+ * made since: every user column the client writes, and the SQL side of the request compiler.
+ */
+async function adaptHistoricalSchema(client: BusinessPgFixture["client"]) {
+  await client.query(
+    'ALTER TABLE "users" ADD COLUMN IF NOT EXISTS "siteAuditEmailUnsubscribedAt" TIMESTAMP(3)',
+  );
+  await client.query(
+    await readFile(
+      "prisma/migrations/20261213200000_measurement_request_compiler_v3/migration.sql",
+      "utf8",
+    ),
+  );
+}
+
 /** Existing full-schema owned fixture. Proposed SQL must first be materialized into the host migration chain. */
 export async function definitionDatabaseFixture(beforeMigration?: string) {
   const fixture = await businessLocationDatabase(undefined, beforeMigration);
   try {
+    if (beforeMigration) await adaptHistoricalSchema(fixture.client);
     const intact = await fixture.client.query(
       "SELECT measurement_definition_authority_intact() AS intact",
     );
@@ -26,6 +45,8 @@ export async function definitionDatabaseFixture(beforeMigration?: string) {
     if (!rankCheckId) throw new Error("Definition fixture requires its persisted rank check.");
     const observation = { ...retained, run: { ...retained.run, rankCheckId } };
     const config = definitionSourceFixture().policy.config!;
+    // A real provider: the SQL authority and the compiler agree on stop-on-match only for these.
+    config.adapters[0].providerId = "serpapi";
     const host: DefinitionProducerPorts = {
       assertOwnExecution: async (tx, owner, input) => {
         const check = await tx.rankCheck.findFirst({
@@ -61,7 +82,7 @@ export async function definitionDatabaseFixture(beforeMigration?: string) {
     const input: CaptureDefinitionInput = {
       projectId: project.project.id,
       keywordId: observation.keyword.id,
-      providerId: "synthetic",
+      providerId: "serpapi",
       owner: {
         rankCheckId: observation.run.rankCheckId,
         executionKey: randomUUID(),

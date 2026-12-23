@@ -266,7 +266,8 @@
           "write": "Modifier les données du projet",
           "admin": "Gérer les projets et les accès",
           "tokens": "Créer des jetons API",
-          "other": "Autorisation supplémentaire : {scope}"
+          "other": "Autorisation supplémentaire : {scope}",
+          "assistant": "Utiliser l'assistant IA"
         }
       }
     },

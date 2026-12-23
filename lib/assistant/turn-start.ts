@@ -4,17 +4,68 @@ import type { Prisma } from "@/lib/generated/prisma/client";
 import { activationRefusalOf } from "@/lib/operations/access-error";
 import { assertRequestAccessInTransaction } from "@/lib/operations/access-extension";
 import { AssistantRequestError, assistantEnabled, assistantProject } from "./access";
+import {
+  type AppTurn,
+  assertAppConsent,
+  assistantQuestionText,
+  freeTurn,
+  reserveFreeTurn,
+  storeAppRun,
+} from "./app-turn";
 import { expireAssistantApprovals } from "./approval-expiry";
 import { resolveAssistantEffort } from "./effort";
 import { resolveTurnFunding } from "./funding-preference";
 import { assertAssistantNotKilled } from "./kill-switch";
 import { resolveAssistantOutputLimit } from "./limits";
-import { parseAssistantModels } from "./model-config";
+import { type AssistantModel, parseAssistantModels } from "./model-config";
 import { assertTeamTurnAllowed } from "./team-limits";
 import { turnRequestSchema } from "./wire";
 
+/** Funding of a turn the plan covers: Credits or the team's own key. */
+async function planTurn(
+  tx: Prisma.TransactionClient,
+  userId: string,
+  project: Awaited<ReturnType<typeof assistantProject>>,
+  model: AssistantModel,
+  models: readonly AssistantModel[],
+) {
+  const { choice, credential } = await resolveTurnFunding(tx, userId, project, model, models);
+  // Before any run, reservation or provider call: a paused path is refused with no charge.
+  await assertAssistantNotKilled(choice.mode, tx);
+  // Credits only: the team's daily hosted spend and simultaneous-turn caps.
+  if (choice.mode === "credits") await assertTeamTurnAllowed(tx, project.id);
+  return { credential, funding: choice.mode, model };
+}
+
+/** The question a failed or stopped run was answering. */
+async function retriedQuestion(
+  tx: Prisma.TransactionClient,
+  input: { conversationId: string; runId: string; userId: string },
+) {
+  const { conversationId, runId, userId } = input;
+  const old = await tx.assistantRun.findFirst({
+    where: { id: runId, conversationId, userId, status: { in: ["failed", "cancelled"] } },
+    select: { id: true },
+  });
+  const answer = old
+    ? await tx.assistantMessage.findFirst({
+        where: { conversationId, runId: old.id, role: "assistant" },
+        select: { seq: true },
+      })
+    : null;
+  const message = answer
+    ? await tx.assistantMessage.findFirst({
+        where: { conversationId, role: "user", seq: { lt: answer.seq } },
+        orderBy: { seq: "desc" },
+      })
+    : null;
+  const text = message ? assistantQuestionText(message) : "";
+  if (!message || !text) throw new AssistantRequestError("invalid_request", 400);
+  return { id: message.id, text };
+}
+
 /** Serializes new-conversation request IDs and claims one active run per conversation. */
-export async function startAssistantTurn(userId: string, input: unknown) {
+export async function startAssistantTurn(userId: string, input: unknown, app?: AppTurn) {
   const request = turnRequestSchema.parse(input);
   if (!assistantEnabled()) throw new AssistantRequestError("not_configured", 503);
   const models = parseAssistantModels(process.env.ASSISTANT_MODELS_JSON);
@@ -48,8 +99,10 @@ export async function startAssistantTurn(userId: string, input: unknown) {
       });
       if (!membership) throw new AssistantRequestError("permission_denied", 404);
       // Before any run, reservation or model call, whatever funds the turn.
-      if (await activationRefusalOf(assertRequestAccessInTransaction(tx, project.id)))
-        throw new AssistantRequestError("activation_required", 403);
+      const refused = Boolean(
+        await activationRefusalOf(assertRequestAccessInTransaction(tx, project.id)),
+      );
+      if (refused && !app) throw new AssistantRequestError("activation_required", 403);
       if (!request.conversationId) {
         const existing = await tx.assistantRun.findFirst({
           where: { userId, projectId: project.id, requestId: request.requestId },
@@ -89,60 +142,31 @@ export async function startAssistantTurn(userId: string, input: unknown) {
       if (existing)
         return { duplicate: true as const, runId: existing.id, conversationId: conversation.id };
       if (conversation.activeRunId) throw new AssistantRequestError("conversation_busy", 409);
-      let userText = request.text;
-      if (request.retryOfRunId) {
-        const old = await tx.assistantRun.findFirst({
-          where: {
-            id: request.retryOfRunId,
+      const retried = request.retryOfRunId
+        ? await retriedQuestion(tx, {
             conversationId: conversation.id,
+            runId: request.retryOfRunId,
             userId,
-            status: { in: ["failed", "cancelled"] },
-          },
-        });
-        if (!old) throw new AssistantRequestError("invalid_request", 400);
-        const oldAnswer = await tx.assistantMessage.findFirst({
-          where: { conversationId: conversation.id, runId: old.id, role: "assistant" },
-          select: { seq: true },
-        });
-        const message = oldAnswer
-          ? await tx.assistantMessage.findFirst({
-              where: { conversationId: conversation.id, role: "user", seq: { lt: oldAnswer.seq } },
-              orderBy: { seq: "desc" },
-            })
-          : null;
-        if (!message || !Array.isArray(message.parts))
-          throw new AssistantRequestError("invalid_request", 400);
-        const part = message.parts.find(
-          (item): item is Prisma.JsonObject =>
-            typeof item === "object" &&
-            item !== null &&
-            !Array.isArray(item) &&
-            item.type === "text" &&
-            typeof item.text === "string",
-        );
-        if (!part || typeof part.text !== "string")
-          throw new AssistantRequestError("invalid_request", 400);
-        userText = part.text;
-      }
+          })
+        : null;
+      const userText = retried?.text ?? request.text;
       if (!userText) throw new AssistantRequestError("invalid_request", 400);
-      const { choice, credential } = await resolveTurnFunding(tx, userId, project, model, models);
-      // Before any run, reservation or provider call: a paused path is refused with no charge.
-      await assertAssistantNotKilled(choice.mode, tx);
-      // Credits only: the team's daily hosted spend and simultaneous-turn caps.
-      if (choice.mode === "credits") await assertTeamTurnAllowed(tx, project.id);
+      const free = refused ? await freeTurn(tx, userId, project.ownerId) : null;
+      const funded = free ?? (await planTurn(tx, userId, project, model, models));
+      if (app) await assertAppConsent(tx, userId, funded.model.provider);
       const run = await tx.assistantRun.create({
         data: {
           conversationId: conversation.id,
           projectId: project.id,
           userId,
           status: "pending",
-          provider: model.provider,
-          modelId: model.id,
-          reasoningEffort: effort,
-          maxOutputTokens: outputLimit,
-          funding: choice.mode,
-          credentialId: credential?.id,
-          credentialVersion: credential?.versionHash,
+          provider: funded.model.provider,
+          modelId: funded.model.id,
+          reasoningEffort: free ? free.effort : effort,
+          maxOutputTokens: free ? free.maxOutputTokens : outputLimit,
+          funding: funded.funding,
+          credentialId: funded.credential?.id,
+          credentialVersion: funded.credential?.versionHash,
           requestId: request.requestId,
         },
       });
@@ -170,11 +194,14 @@ export async function startAssistantTurn(userId: string, input: unknown) {
       const assistantMessage = await tx.assistantMessage.create({
         data: { conversationId: conversation.id, seq, role: "assistant", parts: [], runId: run.id },
       });
+      if (free)
+        await reserveFreeTurn(tx, { projectOwnerId: project.ownerId, runId: run.id, userId });
+      if (app) await storeAppRun(tx, app, run.id, userMessage?.id ?? retried?.id ?? "");
       return {
         duplicate: false as const,
         run,
         conversation,
-        model,
+        model: funded.model,
         userText,
         userMessage,
         assistantMessage,

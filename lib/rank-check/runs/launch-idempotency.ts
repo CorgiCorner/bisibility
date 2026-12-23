@@ -5,8 +5,7 @@ import type { Prisma } from "@/lib/generated/prisma/client";
 import type { RunStatus } from "./contract";
 
 type IdempotencyClient =
-  | Pick<typeof prisma, "rankCheckRun">
-  | Pick<Prisma.TransactionClient, "rankCheckRun">;
+  Pick<typeof prisma, "rankCheckRun"> | Pick<Prisma.TransactionClient, "rankCheckRun">;
 
 export function apiIdempotencyKey(value: string | undefined) {
   return value ? `api:${value}` : undefined;

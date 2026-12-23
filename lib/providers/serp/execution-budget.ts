@@ -1,6 +1,11 @@
 export const SERP_ACTIVITY_BUDGET_MS = 14 * 60_000;
 export const SERP_INLINE_BUDGET_MS = 245_000;
 
+/** One conversion request takes 40 to 50 seconds and one price, for 5 links as for 10. */
+export const LIVE_REDIRECT_BATCH_SIZE = 10;
+/** Conversions of one paid read: the first, and one more for the links it left unresolved. */
+export const LIVE_REDIRECT_ATTEMPTS = 2;
+
 /** Scale DataForSEO live wait budget by requested SERP depth (30s at 10-20, 75s at 50, 150s at 100). */
 export function dataForSeoLiveTimeoutMs(depth: number): number {
   return Math.max(30_000, Math.ceil(depth / 10) * 15_000);

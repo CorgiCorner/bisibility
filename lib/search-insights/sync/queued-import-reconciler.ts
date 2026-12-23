@@ -70,13 +70,13 @@ async function matchesActiveConnection(row: {
 async function releaseActivationHolds(limit: number, result: QueuedImportReconciliationResult) {
   const held = await prisma.searchAnalyticsImport.findMany({
     orderBy: [{ updatedAt: "asc" }, { id: "asc" }],
-    select: { id: true, projectId: true },
+    select: { id: true, projectId: true, source: true },
     take: limit,
     where: { lastErrorClass: ACTIVATION_HOLD, pausedReason: null, state: "queued" },
   });
   for (const row of held) {
     try {
-      await assertRequestAccess(row.projectId);
+      await assertRequestAccess(row.projectId, { dataSource: row.source });
     } catch (error) {
       if (!isActivationRequiredError(error)) {
         result.failed += 1;
@@ -144,7 +144,7 @@ export async function reconcileQueuedSearchInsightsImports(options: { batchSize?
           result.skipped += 1;
           continue;
         }
-        await assertRequestAccess(row.projectId);
+        await assertRequestAccess(row.projectId, { dataSource: row.source });
         result.attempted += 1;
         // A queued row with history left is a backfill. A queued row with none is a sync the user
         // asked for on an import that already finished, which is what the Sync now button now

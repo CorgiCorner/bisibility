@@ -449,12 +449,12 @@
         "title": "ウェブサイト"
       },
       "verifyAndRun": {
-        "description": "Confirm domain and run free check",
+        "description": "ドメインを確認して無料チェックを実行",
         "title": "Verify & run"
       },
       "verifyDomain": {
         "title": "ドメインを確認",
-        "description": "任意 - 無料チェックを解除"
+        "description": "任意 - 無料チェックを有効にする"
       }
     },
     "stepper": {

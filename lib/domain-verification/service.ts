@@ -163,10 +163,6 @@ export async function checkStoredVerification(
         where: { id: row.projectId },
         select: { publicId: true, ownerId: true },
       });
-      await tx.project.update({
-        where: { id: row.projectId },
-        data: { domainVerifiedAt: revoked ? null : now },
-      });
       if (granted && !revoked) {
         verifiedOwnerId = project.ownerId;
         const schedule = await tx.projectOverviewSchedule.findUnique({

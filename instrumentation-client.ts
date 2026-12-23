@@ -1,6 +1,7 @@
 import { registerErrorReportSink } from "@/lib/observability/error-reporting";
 import { isInjectedScriptEvent } from "@/lib/observability/injected-script-event";
 import { sentryNextBuildIdentity } from "@/lib/observability/next-build-identity";
+import { sentryPrivacyOptions } from "@/lib/observability/sentry-privacy";
 import {
   scrubBreadcrumb,
   scrubErrorEvent,
@@ -38,12 +39,13 @@ async function initializeSentry() {
     dsn,
     environment: process.env.NEXT_PUBLIC_SENTRY_ENVIRONMENT || process.env.NODE_ENV,
     ...sentryNextBuildIdentity("browser"),
-    sendDefaultPii: false,
+    ...sentryPrivacyOptions,
     beforeSend: (event) => (isInjectedScriptEvent(event) ? null : scrubErrorEvent(event)),
     // URL fragments and token-shaped query values never leave the browser in a report.
     beforeBreadcrumb: (breadcrumb) => scrubBreadcrumb(breadcrumb),
     beforeSendTransaction: (event) => scrubTransactionEvent(event),
-    beforeSendSpan: (span) => scrubSpan(span),
+    // The SDK never calls an unwrapped span hook while traces are sent as transactions.
+    beforeSendSpan: sentry.withStaticSpan((span) => scrubSpan(span)),
     tracesSampleRate: parseSampleRate(
       process.env.NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE,
       process.env.NODE_ENV === "production" ? 0.05 : 1,

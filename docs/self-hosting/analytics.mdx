@@ -48,15 +48,22 @@ for project events, the project's public ID.
 | `seo_challenge_card_ready` | The Day 1 challenge card loads. | `elapsed_ms` |
 | `seo_challenge_card_download_clicked` | The Day 1 card is downloaded. | None |
 | `seo_cost_calculator_changed` | A user pauses after changing the cost calculator settings. | `surface`, `selection`, `frequency`, `funding_mode`, bucketed volumes |
+| `seo_tool_opened` | A free SEO tool is opened from the site menu. | `tool`, `source` |
+| `seo_tool_used` | A visitor changes a free SEO tool for the first time on a page. | `tool` |
 | `language_switched` | The site language changes. | `from`, `to`, `surface` |
-| `marketing_cta_clicked` | A marketing page call to action is chosen. | `page`, `cta`, `slot`, `page_version` |
+| `marketing_cta_clicked` | A marketing page call to action is chosen. | `page`, `cta`, `slot`, `page_version`, `tool` |
 | `user_signed_up` | An account is created. | `method` |
+| `login_started` | A user starts signing in. | `method` |
+| `login_succeeded` | A sign-in completes. | `method` |
+| `login_failed` | A sign-in attempt fails. | `method`, `reason` |
 | `onboarding_project_created` | The onboarding project is created. | `frequency` |
+| `project_created` | A project is created through the API or the mobile app. | `has_domain` |
 | `provider_connection_tested` | A provider connection test finishes. | `provider`, `ok`, `error_category` |
 | `provider_connected` | A provider is connected. | `provider`, `surface` |
 | `free_request_used` | A free provider request succeeds. | `provider`, `feature`, `trigger` |
 | `paid_request_used` | A paid provider request succeeds. | `provider`, `feature`, `trigger`, `payment` |
 | `analytics_data_synced` | A connection stores analytics data for the first time. | `provider`, `trigger` |
+| `assistant_first_question` | A person asked the assistant their first question from the app; never carries the question. | `funding` |
 | `keywords_added` | Keywords are added or imported. | `keyword_count`, `market_count`, `source`, `surface` |
 | `rank_check_preview_completed` | A first rank check preview is queued, completes, or fails. | `provider`, `status`, `duration_ms`, `surface` |
 | `onboarding_step_skipped` | An onboarding step is skipped. | `step`, `reason` |

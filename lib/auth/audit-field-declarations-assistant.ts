@@ -10,7 +10,9 @@ export function registerAssistantAuditDeclarations(declare: Declare) {
     "assistant.tool.approved",
     "assistant.tool.denied",
     "assistant.tool.executed",
+    "assistant.consent.withdrawn",
   ]);
+  declare(["assistant.consent.granted"], { after: f.strings("providers", "version") });
   declare(["assistant.funding.updated"], {
     before: f.strings("mode", "provider"),
     after: f.strings("mode", "provider"),

@@ -1,3 +1,4 @@
+import { withIntegrationMessages } from "@/.storybook/with-integration-messages";
 import { ConnectDrawer } from "@/components/integrations/ConnectDrawer";
 import { integrationCategories } from "@/components/integrations/integrations-fixtures";
 import type { Meta, StoryObj } from "@storybook/react";
@@ -7,6 +8,7 @@ const meta = {
   component: ConnectDrawer,
   args: { searchSyncPlan: { daysTotal: 93, pace: "gentle", retentionMonths: 3 } },
   parameters: { layout: "fullscreen", nextjs: { appDirectory: true } },
+  decorators: [withIntegrationMessages],
 } satisfies Meta<typeof ConnectDrawer>;
 
 export default meta;
@@ -155,5 +157,20 @@ export const Plausible: Story = {
     onClose: () => undefined,
     open: true,
     provider: analyticsProviders[2],
+  },
+};
+
+export const PageSpeedOwnKeyOnly: Story = {
+  ...DataForSeo,
+  args: { onClose: () => undefined, open: true, provider: analyticsProviders[3] },
+};
+
+export const PageSpeedIncluded: Story = {
+  ...DataForSeo,
+  args: {
+    deploymentMode: "cloud",
+    onClose: () => undefined,
+    open: true,
+    provider: { ...analyticsProviders[3], included: true },
   },
 };

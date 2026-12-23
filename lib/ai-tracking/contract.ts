@@ -40,12 +40,7 @@ export type DispatchState = (typeof DISPATCH_STATES)[number];
 export type MeasurementState = (typeof MEASUREMENT_STATES)[number];
 export type RunState = (typeof RUN_STATES)[number];
 export type JsonValue =
-  | string
-  | number
-  | boolean
-  | null
-  | JsonValue[]
-  | { [key: string]: JsonValue };
+  string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
 export interface TrackingActorCredential {
   id: string;
   kind: "project_key" | "personal_token" | "oauth_client";

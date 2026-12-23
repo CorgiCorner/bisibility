@@ -112,11 +112,14 @@ export function welcomeEmail(input: WelcomeEmailInput) {
       sigHtml,
     ].join("");
   } else {
+    const resumeUrl = input.projectRef
+      ? absoluteUrl(input.origin, appPath(input.projectRef, "getting-started"))
+      : absoluteUrl(input.origin, "/onboarding");
     subject = "need a hand finishing bisibility setup?";
     text = [
       `Hey ${greeting},`,
       "",
-      `Thanks for signing up. Looks like setup did not get all the way through - all good, nothing is lost. Pick it up here: ${appUrl}`,
+      `Thanks for signing up. Looks like setup did not get all the way through - all good, nothing is lost. Pick it up here: ${resumeUrl}`,
       "",
       "If the provider step held you up, you can connect your own provider account and pay them directly.",
       "",
@@ -130,7 +133,7 @@ export function welcomeEmail(input: WelcomeEmailInput) {
     html = [
       paragraph(`Hey ${safeGreeting},`),
       paragraph(
-        `Thanks for signing up. Looks like setup did not get all the way through - all good, nothing is lost. Pick it up here: ${anchor(appUrl, appUrl)}`,
+        `Thanks for signing up. Looks like setup did not get all the way through - all good, nothing is lost. Pick it up here: ${anchor(resumeUrl, resumeUrl)}`,
       ),
       paragraph(
         "If the provider step held you up, you can connect your own provider account and pay them directly.",

@@ -51,6 +51,15 @@ A completed bootstrap job is not a crashed service.
 Give a public domain only to `web`. Never add a public domain or TCP proxy to the
 databases, Valkey, Temporal, the worker, or the jobs.
 
+## Use Neon for PostgreSQL (recommended)
+
+For a new installation, switch to Neon before completing `/setup`. For an
+existing instance, back up and restore your application database before
+switching. Changing connection strings does not transfer data.
+
+Follow [Neon PostgreSQL](/self-hosting/neon) for connection strings and
+[Railway deployment steps](/self-hosting/neon#railway).
+
 ## Verify
 
 For [health details](/self-hosting/security#health-endpoint-exposure), send
@@ -60,7 +69,7 @@ use an API credential as the Bearer token. Anonymous requests show only status.
 - `/api/v1/readiness` returns `200`.
 - `/api/v1/health` reports healthy services and a recent `services.lastHeartbeatAt`.
 
-Back up `app-postgres` and `temporal-postgres` separately: a backup of one does
+Back up the application database (`app-postgres` or Neon) and `temporal-postgres` separately: a backup of one does
 not protect the other (see [Backup and restore](/self-hosting/backup-restore)).
 
 ## Upgrade
@@ -69,7 +78,7 @@ Railway does not update existing projects. Watch
 [bisibility releases](https://github.com/CorgiCorner/bisibility/releases), read
 the release notes, then:
 
-1. Back up `app-postgres` and `temporal-postgres`.
+1. Back up the application database (`app-postgres` or Neon) and `temporal-postgres`.
 2. Set the `web` image to `corgicorner/bisibility:X.Y.Z` and deploy. Wait for its
    migrations and `/api/v1/readiness` to succeed.
 3. Set the `worker` image to `corgicorner/bisibility-worker:X.Y.Z` and deploy.

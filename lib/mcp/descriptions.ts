@@ -5,6 +5,7 @@ import {
   rankedKeywordPageRate,
 } from "@/lib/cost-estimate/provider-rates";
 import { LIST_PROVIDER_RATE_CONTEXT } from "@/lib/provider-rates/resolver";
+import { keywordWeakSpotsTool } from "./keyword-weak-spots-contract";
 import { pageIndexingDescriptions } from "./page-indexing-contract";
 import { searchIndexDescriptions } from "./search-index-contract";
 
@@ -60,6 +61,7 @@ export const descriptions: Record<string, string> = {
   getHealth: "Read composite API, database, migration, worker, and Temporal diagnostics.",
   getKeyword: "Get one keyword and its latest rank position by keyword id.",
   get_keyword_metrics: `Write scope is required. Paid metrics lookup on the project's own DataForSEO account, ${metricsCost}. Batches contain up to 700 keywords and cache each keyword for 12 hours, shared with the API and future UI. Clickstream-refined volumes double provider cost. When cost matters, call with estimate_only first, then use max_cost_cents as a best-effort guard. 0 = cached result only; a cache miss returns cost_limit_exceeded with estimated_cost_cents before paid work.`,
+  find_keyword_weak_spots: keywordWeakSpotsTool.description,
   getMe: "Get the authenticated user and their project memberships (personal-token auth only).",
   getProject: "Get one project by project id.",
   getRankHistory: "List historical rank checks for a keyword.",

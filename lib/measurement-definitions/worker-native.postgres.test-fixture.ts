@@ -173,7 +173,11 @@ export async function workerNativeFixture(
       };
       const { host, withinNativeFence } = definitionWorkerHost(scope, {
         ...f.host,
-        assertEntitlement: async () => undefined,
+        // Access is decided for this check, so a pass granted to one run cannot admit another.
+        assertEntitlement: async (_tx, projectId, { rankCheckId }) => {
+          if (projectId !== keyword.projectId || rankCheckId !== check.id)
+            throw new Error("Entitlement was checked for another rank check.");
+        },
       });
       const binding = await f.db.$transaction((tx) =>
         captureDefinitionBeforeIo(

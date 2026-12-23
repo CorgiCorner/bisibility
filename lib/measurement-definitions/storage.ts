@@ -42,7 +42,9 @@ export async function lockDefinitionSource(
   projectId: string,
   keywordId: string,
 ) {
-  await tx.$queryRaw`SELECT id FROM projects WHERE id=${projectId} FOR UPDATE`;
+  // Same-project sends still queue here. NO KEY leaves rows that only reference the project, such
+  // as audit entries written under a run lock, free to commit instead of deadlocking with this one.
+  await tx.$queryRaw`SELECT id FROM projects WHERE id=${projectId} FOR NO KEY UPDATE`;
   const locked = await tx.$queryRaw<
     Array<{ id: string }>
   >`SELECT id FROM keywords WHERE id=${keywordId} AND "projectId"=${projectId} FOR SHARE`;

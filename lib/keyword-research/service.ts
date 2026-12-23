@@ -27,10 +27,10 @@ import {
   keywordResearchSourceKey,
   remainingResearchDiagnostics,
 } from "./execution";
+import { storeResearchOutcome } from "./outcome-storage";
 import { prepareResearchPayment } from "./payment";
 import { normalizeResearchKeyword } from "./request-key";
 import { annotateResearchResult } from "./result-annotation";
-import { maybePersistKeywordResearchSnapshot } from "./snapshot";
 
 export { fetchKeywordMetrics } from "./metrics";
 
@@ -276,24 +276,18 @@ async function researchKeywordsImpl(
         connectionResources(eligible),
         location.key,
       );
-      try {
-        await maybePersistKeywordResearchSnapshot({
-          connectionPublicId: requestedConnectionId,
-          includeClickstream: input.includeClickstream,
-          location: location.value,
-          mode: input.mode,
-          outcome,
-          project,
-          resultLimit: input.resultLimit,
-          seed: input.seed,
-          successfulFetchedAts,
-          seedResult,
-        });
-      } catch (error) {
-        console.error("[keyword-research] Failed to persist a Research snapshot.", error);
-        return Object.assign({}, outcome, { storageWarning: true });
-      }
-      return outcome;
+      return storeResearchOutcome({
+        connectionPublicId: requestedConnectionId,
+        includeClickstream: input.includeClickstream,
+        location: location.value,
+        mode: input.mode,
+        outcome,
+        project,
+        resultLimit: input.resultLimit,
+        seed: input.seed,
+        successfulFetchedAts,
+        seedResult,
+      });
     },
   ).catch((error: unknown) => {
     const failure = paymentFailure(error);

@@ -13,7 +13,7 @@ vi.mock("@/lib/db/prisma", () => ({
   prisma: {
     $transaction: mocks.transaction,
     instanceSetting: { findUnique: async () => ({ value: "1" }) },
-    project: { findUniqueOrThrow: mocks.project, update: vi.fn(async () => ({})) },
+    project: { findUniqueOrThrow: mocks.project },
     projectOverviewSchedule: {
       findUnique: vi.fn(async () => null),
       create: vi.fn(async () => ({})),

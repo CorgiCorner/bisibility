@@ -1,4 +1,5 @@
 import { pagePathForProject, pagePathHash, projectPageUrl } from "@/lib/pages/page-path";
+import type { PageSpeedAdmission } from "@/lib/pagespeed/admission";
 import { fetchPageSpeed, PageSpeedError } from "@/lib/pagespeed/client";
 import type { PageVitalsStrategy } from "@/lib/pagespeed/view";
 import { storedStatus } from "@/lib/pagespeed/view";
@@ -46,7 +47,8 @@ type VitalsWrite = {
   strategy: PageVitalsStrategy;
 };
 
-export type VitalsCheckCode = "invalid_key" | "ok" | "quota";
+type VitalsStopCode = "invalid_key" | "quota" | Exclude<PageSpeedAdmission, "allowed">;
+export type VitalsCheckCode = "ok" | VitalsStopCode;
 
 export function auditTargets(
   domain: string,
@@ -122,6 +124,8 @@ async function storeReading(
 }
 
 export async function checkPageVitals(input: {
+  /** Asked before every request when the key is shared between projects. */
+  acquire?: () => Promise<PageSpeedAdmission>;
   apiKey: string;
   fetch?: typeof fetch;
   now?: Date;
@@ -133,7 +137,7 @@ export async function checkPageVitals(input: {
   const now = input.now ?? new Date();
   let checked = 0;
   let cursor = 0;
-  let stop: "invalid_key" | "quota" | null = null;
+  let stop: VitalsStopCode | null = null;
 
   async function worker() {
     while (!stop) {
@@ -143,6 +147,11 @@ export async function checkPageVitals(input: {
       if (!target) return;
       for (const strategy of STRATEGIES) {
         if (stop) return;
+        const admission = (await input.acquire?.()) ?? "allowed";
+        if (admission !== "allowed") {
+          stop = admission;
+          return;
+        }
         try {
           const reading = await fetchPageSpeed(target.url, strategy, {
             apiKey: input.apiKey,

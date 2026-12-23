@@ -138,7 +138,9 @@
         "invalid_key": "PageSpeed Insights API anahtarı reddedildi.",
         "no_sample": "Kontrol edilecek sayfaları seçmek için bir site denetimi çalıştırın.",
         "not_connected": "Kontrolden önce PageSpeed Insights’ı bağlayın.",
-        "quota": "PageSpeed Insights kotası doldu. Daha sonra yeniden deneyin."
+        "quota": "PageSpeed Insights kotası doldu. Daha sonra yeniden deneyin.",
+        "included_project_limit": "Bu proje, dahil olan kontrollerin günlük sınırına ulaştı. Yarın yeniden deneyin veya kendi PageSpeed Insights API anahtarınızı ekleyin.",
+        "included_unavailable": "Dahil olan kontroller şu anda kullanılamıyor. Daha sonra yeniden deneyin veya kendi PageSpeed Insights API anahtarınızı ekleyin."
       },
       "goodHint": "İyi: LCP 2,5 s altında, INP 200 ms altında, CLS 0,1 altında",
       "milliseconds": "{value} ms",

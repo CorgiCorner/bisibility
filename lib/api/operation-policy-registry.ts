@@ -1,9 +1,11 @@
+import { assistantPolicies } from "./assistant-registry";
 import { domainVerificationPolicies } from "./domain-verification-policy";
 import { modelPlaygroundPolicies } from "./model-playground-registry";
 import * as caps from "./operation-capabilities";
 import { promptResearchPolicies, promptTrackerPolicies } from "./operation-policy-ai-tracking";
 import { type OperationPolicy, policy } from "./operation-policy-helpers";
 import { localMonitorReadPolicies } from "./operation-policy-local-monitors";
+import { projectDataPolicies } from "./operation-policy-project-data";
 import { rankRunOperationPolicies } from "./operation-policy-rank-runs";
 import { researchWorkspaceOperationPolicy } from "./research-workspace-policy";
 
@@ -13,9 +15,11 @@ export const operationPolicy = {
   updateSchedule: policy("PATCH", "/projects/{project_id}/schedules/{schedule_id}", "write"),
   listSchedules: policy("GET", "/projects/{project_id}/schedules", "read"),
   getSchedule: policy("GET", "/projects/{project_id}/schedules/{schedule_id}", "read"),
+  ...assistantPolicies,
   ...modelPlaygroundPolicies,
   ...domainVerificationPolicies,
   ...localMonitorReadPolicies,
+  ...projectDataPolicies,
   ...rankRunOperationPolicies,
   ...promptResearchPolicies,
   ...promptTrackerPolicies,
@@ -84,6 +88,12 @@ export const operationPolicy = {
   exportRankHistory: policy("GET", "/projects/{project_id}/exports/rank-history", "read"),
   getKeyword: policy("GET", "/keywords/{keyword_id}", "read"),
   getKeywordMetrics: policy("POST", "/projects/{project_id}/keyword-metrics", "write", "read"),
+  findKeywordWeakSpots: policy(
+    "POST",
+    "/projects/{project_id}/keyword-weak-spots",
+    "write",
+    "read",
+  ),
   deleteMe: policy("DELETE", "/me", "admin"),
   getMe: policy("GET", "/me", "read"),
   getAnalyticsConsent: policy("GET", "/me/analytics-consent", "read"),

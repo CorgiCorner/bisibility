@@ -26,13 +26,19 @@ export async function sendWelcomeEmailActivity({ userId }: { userId: string }) {
       name: true,
       _count: { select: { memberships: true, projects: true } },
       // One row decides both the email variant and its project links, so the "completed"
-      // copy can never point at a different project than the one it describes. A real
-      // project wins over a sample one, then the earliest completed onboarding.
+      // copy can never point at a different project than the one it describes. Only
+      // non-sample projects count, and "completed" requires at least one completed check.
       projects: {
-        orderBy: [{ isSample: "asc" }, { onboardingCompletedAt: "asc" }],
-        select: { publicId: true },
-        take: 1,
-        where: { onboardingCompletedAt: { not: null } },
+        orderBy: [{ createdAt: "asc" }],
+        select: {
+          keywords: {
+            select: { id: true },
+            take: 1,
+            where: { rankChecks: { some: { status: "completed" } } },
+          },
+          publicId: true,
+        },
+        where: { isSample: false },
       },
     },
     where: { id: userId },
@@ -45,14 +51,15 @@ export async function sendWelcomeEmailActivity({ userId }: { userId: string }) {
   }
 
   const origin = resolveCanonicalOrigin();
-  const completedProject = user.projects[0] ?? null;
+  const completedProject = user.projects.find((project) => project.keywords.length > 0) ?? null;
+  const targetProject = completedProject ?? user.projects[0] ?? null;
   const variant = completedProject ? "completed" : "incomplete";
   const prepared = prepareWelcomeEmail(
     {
       email: user.email,
       name: user.name,
       profileNameTrusted: user.accounts.some(({ providerId }) => OAUTH_PROVIDERS.has(providerId)),
-      projectRef: completedProject?.publicId ?? null,
+      projectRef: targetProject?.publicId ?? null,
       variant,
     },
     origin,

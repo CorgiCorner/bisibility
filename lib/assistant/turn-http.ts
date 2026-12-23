@@ -1,6 +1,5 @@
 import "server-only";
 import { prisma } from "@/lib/db/prisma";
-import { z } from "zod";
 import {
   AssistantRequestError,
   assertAssistantOrigin,
@@ -8,12 +7,11 @@ import {
   assistantErrorResponse,
   assistantOpaqueId,
   assistantPrincipal,
-  assistantProject,
   recordAssistantAction,
 } from "./access";
 import { expireAssistantApprovals } from "./approval-expiry";
 import { assistantJson } from "./http";
-import { parseAssistantModels } from "./model-config";
+import { assistantRunInput } from "./run-input";
 import { assistantRunStream } from "./run-stream";
 import { decideAssistantTool } from "./tool-approval";
 import { executeApprovedAssistantTool } from "./tool-execution";
@@ -98,29 +96,7 @@ export async function postAssistantDecision(req: Request, id: string) {
     });
     if (pending) return Response.json(view);
     const run = await prisma.assistantRun.findUniqueOrThrow({ where: { id: call.runId } });
-    const projectRef = await prisma.project.findUnique({
-      where: { id: run.projectId },
-      select: { publicId: true },
-    });
-    if (!projectRef) throw new AssistantRequestError("permission_denied", 404);
-    const project = await assistantProject(projectRef.publicId, principal.userId);
-    const model = parseAssistantModels(process.env.ASSISTANT_MODELS_JSON)?.find(
-      (item) => item.id === run.modelId && item.provider === run.provider,
-    );
-    if (!model) throw new AssistantRequestError("model_unavailable", 503);
-    const assistantMessage = await prisma.assistantMessage.findFirst({
-      where: { runId: run.id, role: "assistant" },
-      orderBy: { seq: "asc" },
-    });
-    const userMessage = await prisma.assistantMessage.findFirst({
-      where: { conversationId: run.conversationId, role: "user" },
-      orderBy: { seq: "desc" },
-    });
-    const parts = z
-      .array(z.object({ type: z.literal("text"), text: z.string() }))
-      .safeParse(userMessage?.parts);
-    const userText = parts.success ? parts.data.map((part) => part.text).join("") : "";
-    if (!assistantMessage || !userText) throw new AssistantRequestError("invalid_request", 400);
+    const resumed = await assistantRunInput(run, principal.userId);
     const claim = await prisma.assistantRun.updateMany({
       where: { id: call.runId, userId: principal.userId, status: "awaiting_approval" },
       data: { status: "running_tool" },
@@ -128,13 +104,10 @@ export async function postAssistantDecision(req: Request, id: string) {
     if (claim.count !== 1) return Response.json(view);
     return assistantRunStream(
       {
+        ...resumed,
         run: { ...run, status: "running_tool" },
-        assistantMessage,
         userMessage: null,
-        project,
-        model,
         principal,
-        userText,
         retry: false,
         initialToolCall: view,
       },

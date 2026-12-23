@@ -5,7 +5,7 @@ import { ApiAuthError, type PersonalTokenAuth } from "@/lib/api/auth";
 import { errorResponse } from "@/lib/api/responses";
 import { grantedApiScopes } from "@/lib/api/scope-policy";
 import { awaitWithSignal } from "@/lib/async/abort";
-import { AUTH_URL, AUTH_URL_CONFIGURED, MCP_RESOURCE_URL } from "@/lib/auth/auth";
+import { AUTH_URL, AUTH_URL_CONFIGURED, auth, MCP_RESOURCE_URL } from "@/lib/auth/auth";
 import { allowedOAuthTokenScopes } from "@/lib/auth/oauth-consent-guard";
 import { isFirstPartyApiOAuthClient } from "@/lib/auth/oauth-policy";
 import { prisma } from "@/lib/db/prisma";
@@ -15,7 +15,7 @@ import {
   requestFailureContext,
   setRequestFailureStage,
 } from "@/lib/observability/request-failure";
-import { verifyBearerToken } from "better-auth/oauth2";
+import { oauthProviderResourceClient } from "@better-auth/oauth-provider/resource-client";
 import { APIError } from "better-call";
 
 type OAuthAuthentication = { auth: PersonalTokenAuth } | { response: Response };
@@ -62,10 +62,16 @@ function oauthVerificationOptions() {
     throw new Error("MCP OAuth token verification requires BETTER_AUTH_URL to be configured.");
   }
 
-  return {
-    jwksUrl: new URL("/api/auth/jwks", AUTH_URL).toString(),
-    verifyOptions: { audience: MCP_RESOURCE_URL, issuer: AUTH_URL },
-  };
+  return { verifyOptions: { audience: MCP_RESOURCE_URL, issuer: AUTH_URL } };
+}
+
+/**
+ * Reads the signing keys in this process. An HTTP request to this server's own
+ * `/api/auth/jwks` can start a second cold instance and outlast the verifier's
+ * 5 second key set timeout, which turned valid tokens into 503 responses.
+ */
+function verifyAccessToken(token: string, options: ReturnType<typeof oauthVerificationOptions>) {
+  return oauthProviderResourceClient(auth).getActions().verifyBearerToken(token, options);
 }
 
 export async function authenticateMcpOAuthRequest(req: Request): Promise<OAuthAuthentication> {
@@ -77,9 +83,9 @@ export async function authenticateMcpOAuthRequest(req: Request): Promise<OAuthAu
 
   setRequestFailureStage("oauth_verify");
   const verificationOptions = oauthVerificationOptions();
-  let payload: Awaited<ReturnType<typeof verifyBearerToken>>;
+  let payload: Awaited<ReturnType<typeof verifyAccessToken>>;
   try {
-    payload = await awaitWithSignal(() => verifyBearerToken(rawToken, verificationOptions), signal);
+    payload = await awaitWithSignal(() => verifyAccessToken(rawToken, verificationOptions), signal);
   } catch (error) {
     signal?.throwIfAborted();
     if (error instanceof APIError && (error.statusCode === 401 || error.statusCode === 403)) {

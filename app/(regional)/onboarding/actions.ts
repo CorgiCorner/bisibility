@@ -47,6 +47,8 @@ const onboardingMarketsSchema = z.object({
 // The public website schema stays unchanged; the timezone is UI-action plumbing
 // only and is normalized server-side before it reaches createProject.
 const createOnboardingProjectSchema = onboardingWebsiteSchema.extend({
+  /** The screen still has steps to show and completes onboarding itself. */
+  deferCompletion: z.boolean().optional(),
   timezone: z.unknown().optional(),
 });
 
@@ -75,7 +77,7 @@ export async function createOnboardingProject(
       if (!(error instanceof ProjectLimitExceededError)) throw error;
       return { ok: false, error: { code: "PROJECT_LIMIT_REACHED", limit: error.limit } };
     }
-    await completeProjectOnboarding({ projectId: project.publicId });
+    if (!data.deferCompletion) await completeProjectOnboarding({ projectId: project.publicId });
     await trackServerEvent("onboarding_project_created", {
       consent: await readConsentFromCookies(),
       userId: actor.id,

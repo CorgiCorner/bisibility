@@ -8,6 +8,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AssistantPanel } from "./AssistantPanel";
 
 const showToast = vi.hoisted(() => vi.fn());
+const send = vi.hoisted(() => vi.fn());
 vi.mock("@/components/ui/toast-context", () => ({ useToast: () => ({ showToast }) }));
 
 vi.mock("next-intl", () => ({
@@ -62,7 +63,7 @@ const conversation = {
       fundingPreference: [{ provider: "openai" as const, mode: "byok" as const }],
       creditsEnabled: false,
       defaults: { modelId: "m", funding: { mode: "byok" as const, provider: "openai" as const } },
-      starters: [],
+      starters: [] as { id: string; label: string; prompt: string }[],
       limits: { maxUserTextChars: 100, maxSteps: 6 },
     },
   },
@@ -79,7 +80,7 @@ vi.mock("@/components/assistant/useAssistantConversation", () => ({
     error: null,
     networkError: false,
     canResubmit: false,
-    send: vi.fn(),
+    send,
     stop: vi.fn(),
     select: vi.fn(),
     decide: vi.fn(),
@@ -101,6 +102,26 @@ beforeEach(() => {
 });
 
 describe("AssistantPanel", () => {
+  it("asks known starters in the interface language and an unknown one as the server sent it", async () => {
+    const user = userEvent.setup();
+    const byok = conversation.config.data.funding[0];
+    Object.assign(byok, { available: true, reason: null });
+    conversation.config.data.starters = [
+      { id: "rankings", label: "Explain recent ranking changes", prompt: "Explain them." },
+      { id: "drops", label: "Drops", prompt: "Which keywords dropped?" },
+    ];
+    try {
+      render(<AssistantPanel close={() => undefined} open project="prj_test" />);
+      expect(screen.queryByRole("button", { name: "Explain recent ranking changes" })).toBeNull();
+      await user.click(screen.getByRole("button", { name: "starters.rankings" }));
+      expect(send).toHaveBeenLastCalledWith("starters.rankings", null, "m", null, null);
+      await user.click(screen.getByRole("button", { name: "Drops" }));
+      expect(send).toHaveBeenLastCalledWith("Which keywords dropped?", null, "m", null, null);
+    } finally {
+      conversation.config.data.starters = [];
+    }
+  });
+
   it("keeps History in the header and the model and effort selects inside the composer field", () => {
     const model = conversation.config.data.models[0];
     if (!model) throw new Error("missing model");

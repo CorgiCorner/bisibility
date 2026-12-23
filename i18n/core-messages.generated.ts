@@ -247,6 +247,7 @@ export type CoreMessages = {
         readonly revoking: "Revoking";
         readonly scopes: {
           readonly admin: "Manage projects and access";
+          readonly assistant: "Use the AI assistant";
           readonly email: "Read your email address";
           readonly identity: "Confirm your identity";
           readonly other: "Additional permission: {scope}";
@@ -514,12 +515,16 @@ export type CoreMessages = {
       readonly byok_invalid: "The API key for this provider is invalid.";
       readonly byok_missing: "Add an API key for this provider.";
       readonly cancelled: "The run was stopped.";
+      readonly consent_required: "Agree to sending data to the AI provider before you ask.";
       readonly conversation_busy: "A run is already active in this conversation.";
       readonly credits_insufficient: "There are not enough credits for this request.";
       readonly credits_not_permitted: "Paid AI credits need member access in this project. Answers with your own key still work.";
       readonly credits_paused: "Paid AI credits are paused for now. Answers with your own key still work.";
       readonly credits_unavailable: "AI credits are unavailable for this provider.";
       readonly duplicate_request: "This request has already been submitted.";
+      readonly free_budget_exhausted: "Free questions are used up for this month. Try again next month.";
+      readonly free_paused: "Free questions are paused for now. Please try again later.";
+      readonly free_questions_used: "You have used all your free questions.";
       readonly internal: "Something went wrong. Try again.";
       readonly invalid_request: "The request could not be processed.";
       readonly limit_exceeded: "The AI usage limit has been reached.";
@@ -604,6 +609,13 @@ export type CoreMessages = {
     readonly sourceCreditsUnavailable: "Credits are unavailable for this provider or account right now.";
     readonly sourceOwn: "Your own keys";
     readonly sourceTitle: "Provider source";
+    readonly starters: {
+      readonly competitors: "Investigate competitors";
+      readonly keywords: "Propose keywords";
+      readonly rankings: "Explain recent ranking changes";
+      readonly tracking: "Prepare tracking";
+      readonly visibility: "Summarize visibility";
+    };
     readonly statuses: {
       readonly approved: "Approved";
       readonly awaiting_approval: "Awaiting approval";
@@ -675,11 +687,11 @@ export type CoreMessages = {
     readonly login: {
       readonly brand: {
         readonly creditsOrKeys: "Credits or own keys";
-        readonly description: "Daily Google positions for every keyword that matters, in a dashboard your whole team can read.";
+        readonly description: "Research keywords, track Google positions and compare competitors in one workspace.";
         readonly kicker: "Open-source SEO platform";
         readonly ownKeys: "Bring your own keys";
         readonly stars: "{count, plural, one {# star} other {# stars}}";
-        readonly title: "Know exactly where you rank, and why.";
+        readonly title: "See where you rank and what changed.";
       };
       readonly dataResidency: "Your data is stored and processed in the {region}.";
       readonly editDemo: "Explore demo";
@@ -688,7 +700,7 @@ export type CoreMessages = {
         readonly placeholder: "you@company.com";
       };
       readonly form: {
-        readonly description: "Use your work email. We'll send a one-time code, no password to remember. Make sure you can open that inbox.";
+        readonly description: "Use an email you can open now. We'll send a 6-digit code, no password needed.";
         readonly heading: "Sign in or create an account";
         readonly or: "OR";
         readonly sendCode: "Send login code";
@@ -702,10 +714,10 @@ export type CoreMessages = {
         readonly withTermsAndPrivacy: "By continuing you agree to the <terms>Terms</terms> and <privacy>Privacy Policy</privacy>.";
       };
       readonly metadata: {
-        readonly description: "Sign in to bisibility with a one-time email code to manage self-hosted SEO observability projects.";
-        readonly socialDescription: "Access your bisibility projects and manage self-hosted SEO observability.";
+        readonly description: "Sign in to bisibility or create an account with a one-time email code. Research keywords, track Google positions and compare competitors.";
+        readonly socialDescription: "Research keywords, track Google positions and compare competitors in one workspace.";
         readonly socialTitle: "Sign in to bisibility";
-        readonly title: "Sign in";
+        readonly title: "Sign in or create an account";
       };
       readonly oauth: {
         readonly github: "Continue with GitHub";
@@ -772,6 +784,7 @@ export type CoreMessages = {
       readonly retryCommand: "Start a fresh login with the command below.";
       readonly revokeLocation: "Revoke access in Account > Security > Connected apps.";
       readonly scopes: {
+        readonly assistant: "Ask the AI assistant about your projects";
         readonly credentials: "<strong>Create API tokens</strong> - the app sets their expiry, at most <strong>90 days</strong>. They keep working after disconnection; revoke them separately.";
         readonly credentialsReviewed: "<strong>Create API tokens</strong> - the app sets their expiry, including <strong>never</strong>. They keep working after disconnection; revoke them separately.";
         readonly identity: {
@@ -6159,6 +6172,8 @@ export type CoreMessages = {
       readonly keyTitle: "Use your own provider account. Credentials are stored encrypted in your instance.";
       readonly oauthTitleCloud: "Sign in with Google, read-only. Tokens are stored encrypted in your workspace.";
       readonly oauthTitleSelfHost: "Sign in with Google, read-only. Tokens are stored encrypted in your instance.";
+      readonly pagespeedGetKey: "Get an API key from Google";
+      readonly pagespeedIncludedHelp: "Checks already work without a key. Add your own to use your own Google quota.";
       readonly providerActionFailed: "Provider action failed";
       readonly providerActionFailedMessage: "Provider action failed.";
       readonly recentActivity: "Recent activity";
@@ -6319,6 +6334,7 @@ export type CoreMessages = {
       readonly failingSince: "Failing since {value}";
       readonly failureUnknown: "unclassified (recorded before error-class upgrade)";
       readonly gscDescription: "One read-only Google connection for Search Insights and traffic enrichment.";
+      readonly included: "Included";
       readonly localDescription: "Add [seq:5,15,15,4] to choose the ranks returned for a keyword.";
       readonly logo: "{provider} logo";
       readonly manage: "Manage";
@@ -6328,6 +6344,7 @@ export type CoreMessages = {
       readonly notConnected: "Not connected";
       readonly notSynced: "Not synced yet";
       readonly openSearchConsole: "Open Search Console";
+      readonly pagespeedIncludedDescription: "Core Web Vitals checks are included. No setup is needed.";
       readonly property: "Property";
       readonly reauthGa4: "Google authorization is no longer valid. Reconnect to resume traffic syncs.";
       readonly reauthGeneric: "Authorization is no longer valid. Reconnect to resume traffic syncs.";
@@ -6353,6 +6370,7 @@ export type CoreMessages = {
       readonly trafficNoSource: "No analytics source completed. Check the provider credentials and worker logs.";
       readonly trafficUpdated: "{keywords, plural, one {# keyword} other {# keyword}} and {pages, plural, one {# page} other {# page}} snapshots updated.";
       readonly unknownTime: "unknown time";
+      readonly useOwnKey: "Use your own key";
     };
     readonly providerManagement: {
       readonly ambiguous: "The save could not be confirmed. Check its status before making another change.";
@@ -6775,6 +6793,8 @@ export type CoreMessages = {
     readonly cwv: {
       readonly checked: "Checked {count, plural, one {# page} other {# pages}}.";
       readonly error: {
+        readonly included_project_limit: "This project reached its daily limit of included checks. Try again tomorrow, or add your own PageSpeed Insights API key.";
+        readonly included_unavailable: "Included checks are not available right now. Try again later, or add your own PageSpeed Insights API key.";
         readonly invalid_key: "The PageSpeed Insights API key was rejected.";
         readonly no_sample: "Select pages that belong to this project.";
         readonly not_connected: "Connect PageSpeed Insights before checking.";
@@ -9686,6 +9706,36 @@ export type CoreMessages = {
     readonly unavailable: {
       readonly tooltip: "No search volume or difficulty data for this country and language. Rank tracking is unaffected.";
       readonly value: "n/a";
+    };
+    readonly weakSpots: {
+      readonly address: "Address not available";
+      readonly again: "Refresh now";
+      readonly caption: "The number is domain strength from 0 to 1000 based on links, from DataForSEO. Checked {date}.";
+      readonly check: "Check this keyword";
+      readonly column: "Weak spots";
+      readonly confirm: "Check";
+      readonly count: "{count, plural, one {# weak} other {# weak}}";
+      readonly filters: "Weak spots on Google";
+      readonly find: "Find weak spots ({count, number})";
+      readonly from: "from #{position}";
+      readonly hard: "No weak sites. It's harder to break through.";
+      readonly hint: "Check whether the top 10 includes small sites you could outrank.";
+      readonly inProgress: "These keywords are already being checked. Try again in a moment.";
+      readonly limit: "Up to {limit, number} keywords at a time";
+      readonly none: "No weak spots";
+      readonly own: "Your site";
+      readonly partial: "{failed, number} of {total, plural, one {# keyword} other {# keywords}} could not be checked. You can try again.";
+      readonly quote: "Google results and domain strength for {count, plural, one {# keyword} other {# keywords}}";
+      readonly running: "Checking weak spots";
+      readonly threshold: "Weak means domain strength below";
+      readonly title: "Who ranks on Google today";
+      readonly top: "Weak site in top {top}";
+      readonly unavailable: "Positions are saved, but DataForSEO did not return domain strength. Check that your DataForSEO account has access to the Backlinks API.";
+      readonly unchecked: "Not checked";
+      readonly unknown: "Rank unknown";
+      readonly verdict: "{count, plural, one {# weak site} other {# weak sites}} in the top 10, starting at #{position}.";
+      readonly verdictUnknown: "Strength is unknown for {count, plural, one {# site} other {# sites}}, so this keyword may still have weak spots.";
+      readonly weak: "Weak";
     };
   };
   readonly projectRuns: {
@@ -13436,6 +13486,8 @@ export type CoreMessages = {
       readonly connectBody: "Connect PageSpeed Insights to see field data for the pages in this audit.";
       readonly desktop: "Desktop";
       readonly error: {
+        readonly included_project_limit: "This project reached its daily limit of included checks. Try again tomorrow, or add your own PageSpeed Insights API key.";
+        readonly included_unavailable: "Included checks are not available right now. Try again later, or add your own PageSpeed Insights API key.";
         readonly invalid_key: "The PageSpeed Insights API key was rejected.";
         readonly no_sample: "Run a site audit to choose the pages to check.";
         readonly not_connected: "Connect PageSpeed Insights before checking.";

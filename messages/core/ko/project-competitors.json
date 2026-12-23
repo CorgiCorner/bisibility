@@ -29,7 +29,7 @@
       "manageInSettings": "설정",
       "overviewEmptyCta": "경쟁사 찾기",
       "discoverIntroTitle": "오가닉 검색 경쟁사 찾기",
-      "discoverIntroDescription": "추적 중인 SERP에서 자동 감지된 도메인을 무료로 확인하거나 키워드를 추가하기 전에도 DataForSEO 오가닉 DB를 검색하세요."
+      "discoverIntroDescription": "추적 중인 SERP에서 자동 감지된 도메인을 무료로 확인하거나 키워드를 추가하기 전에도 DataForSEO 오가닉 인덱스를 검색하세요."
     },
     "ui": {
       "actions": "작업",
@@ -286,7 +286,7 @@
       "serpTitle": "추적 중인 SERP에서 감지된 도메인",
       "serpSubtitle": "프로젝트에 저장된 SERP 스냅샷에서 무료로 자동 추출됩니다.",
       "serpNoChecksTitle": "아직 SERP 감지 결과가 없습니다",
-      "serpNoChecksDescription": "순위 체크를 실행하여 경쟁사를 자동 감지하거나 지금 바로 DataForSEO 오가닉 인덱스를 검색하세요.",
+      "serpNoChecksDescription": "순위 조회를 실행하여 SERP에서 경쟁하는 도메인을 자동 감지하거나 지금 바로 DataForSEO 오가닉 인덱스를 검색하세요.",
       "serpOpenRankTracker": "Rank Tracker 열기",
       "serpOpenOrganic": "오가닉 DB 검색",
       "searchDomains": "도메인 필터링...",

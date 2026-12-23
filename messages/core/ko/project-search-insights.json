@@ -239,7 +239,7 @@
       "clicksPerDayChartAria": "일별 클릭 수",
       "clicksSeries": "클릭 수",
       "clicksPerDayEmptyTitle": "이 기간에 클릭 없음",
-      "clicksPerDayEmptyDescription": "Google에서 이 기간의 확정된 날짜에 이 속성의 클릭을 보고하지 않았어요.",
+      "clicksPerDayEmptyDescription": "Google은 이 기간의 확정된 날짜에 이 속성의 클릭이 없다고 보고했어요.",
       "clicksPerDayLoading": "일별 클릭 수를 불러오는 중",
       "signalBandSub": "이미 노출되고 있지만 상위 3위에는 없음",
       "signalFailed": "집계하지 못함",

@@ -138,7 +138,9 @@
         "invalid_key": "API klíč PageSpeed Insights byl odmítnut.",
         "no_sample": "Spusťte audit webu, aby se vybraly stránky ke kontrole.",
         "not_connected": "Před kontrolou připojte PageSpeed Insights.",
-        "quota": "Kvóta PageSpeed Insights je vyčerpaná. Zkuste to později."
+        "quota": "Kvóta PageSpeed Insights je vyčerpaná. Zkuste to později.",
+        "included_project_limit": "Tento projekt dosáhl denního limitu zahrnutých kontrol. Zkuste to zítra nebo přidejte vlastní API klíč PageSpeed Insights.",
+        "included_unavailable": "Zahrnuté kontroly teď nejsou dostupné. Zkuste to později nebo přidejte vlastní API klíč PageSpeed Insights."
       },
       "goodHint": "Dobré: LCP pod 2,5 s, INP pod 200 ms, CLS pod 0,1",
       "milliseconds": "{value} ms",

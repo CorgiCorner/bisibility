@@ -53,6 +53,7 @@ const connectionUse = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/providers/connection-usage", () => ({ recordProviderConnectionUse: connectionUse }));
 vi.mock("@/lib/db/prisma", () => ({ prisma: mocks.prisma }));
 vi.mock("@/lib/notifications/events", () => ({
+  notifyFirstResultsReady: vi.fn(async () => undefined),
   notifyRankCheckCompleted: mocks.notifyRankCheckCompleted,
 }));
 

@@ -7,10 +7,7 @@ import type { UnrunnableReason } from "@/lib/rank-check/runnable-reasons";
  * claim loop all name a paused market the same way.
  */
 export type RunCheckNowBlockedCode =
-  | "check_in_progress"
-  | "no_provider"
-  | "sample_project"
-  | UnrunnableReason;
+  "check_in_progress" | "no_provider" | "sample_project" | UnrunnableReason;
 
 export type RunCheckNowResult =
   | BudgetExhaustedResult

@@ -43,6 +43,13 @@
     "history": "Ajalugu",
     "emptyHistory": "Vestlusi veel pole.",
     "empty": "Esita küsimus selle projekti kohta.",
+    "starters": {
+      "rankings": "Selgita hiljutisi positsioonimuutusi",
+      "visibility": "Võta nähtavus kokku",
+      "competitors": "Uuri konkurente",
+      "keywords": "Paku märksõnu",
+      "tracking": "Valmista jälgimine ette"
+    },
     "input": "Sõnum assistendile",
     "send": "Saada",
     "stop": "Peata",
@@ -106,7 +113,11 @@
       "assistant_paused": "AI-assistent on praegu peatatud. Proovi hiljem uuesti.",
       "team_daily_limit": "Su meeskond on jõudnud tänase tasulise AI-krediidi piirini. See lähtestub UTC keskööl; oma võtmega vastused töötavad endiselt.",
       "team_concurrency_limit": "Su meeskonnal töötab juba maksimaalne arv tasulisi AI-vastuseid. Oota, kuni üks lõpeb, ja proovi uuesti.",
-      "activation_required": "Selle toimingu käivitamiseks aktiveeri tasuline pakett."
+      "activation_required": "Selle toimingu käivitamiseks aktiveeri tasuline pakett.",
+      "consent_required": "Enne küsimist nõustu andmete saatmisega tehisintellekti pakkujale.",
+      "free_questions_used": "Oled kõik tasuta küsimused ära kasutanud.",
+      "free_budget_exhausted": "Selle kuu tasuta küsimused on otsas. Proovi uuesti järgmisel kuul.",
+      "free_paused": "Tasuta küsimused on praegu peatatud. Proovi hiljem uuesti."
     },
     "statuses": {
       "proposed": "Pakutud",

@@ -1,0 +1,113 @@
+---
+title: "Keyword weak spots"
+description: "Find keywords where a small site already ranks in Google's top 10."
+---
+
+A weak spot is a site in Google's top 10 with few links behind it. If one
+already ranks for a keyword, that keyword is easier to win. This operation reads
+today's Google results for up to 100 keywords and the domain rank of every site
+in them.
+
+You need a DataForSEO provider connection that can use the SERP API and the
+Backlinks API. No other provider supports this check. It does not create rank
+checks or change tracked keywords.
+
+## Find weak spots
+
+```http
+POST /api/v1/projects/{project_id}/keyword-weak-spots
+Authorization: Bearer <api_key>
+Content-Type: application/json
+
+{
+  "keywords": ["rank tracker", "seo api"],
+  "estimate_only": true
+}
+```
+
+1. Send `estimate_only: true` first. The free estimate returns no rows and
+   reports `cached_count`, `checked_count_estimate`, and `estimated_cost_cents`,
+   the most the check can cost.
+2. Send the same keywords with `max_cost_cents` set to the amount you accept. A
+   higher estimate returns `cost_limit_exceeded` before any provider call.
+   `max_cost_cents: 0` returns results only when every keyword was checked in
+   the last 7 days.
+
+Every request needs the `write` scope, including estimates. AI agents using the
+MCP server call `find_keyword_weak_spots` (see
+[Paid MCP tools](/agents/paid-tools)).
+
+| Field | Description |
+| - | - |
+| `keywords` | 1 to 100 keywords, up to 80 characters each. |
+| `location_key` | Market to check, for example `US` or `ES@en`. Results are read for its country and language. Defaults to the project's research market. |
+| `connection_id` | DataForSEO connection to use. |
+| `fresh` | Pay for new Google results even when a recent check is stored. |
+
+## Read the result
+
+Each row has the `keyword`, its `serp_strength`, and a `weak_spots` summary:
+
+```json
+{
+  "keyword": "rank tracker",
+  "serp_strength": {
+    "checked_at": "2026-12-21T12:00:00.000Z",
+    "results": [
+      {
+        "position": 1,
+        "domain": "example.com",
+        "url": "https://example.com/rank-tracker",
+        "title": "Rank tracker",
+        "domain_rank": 42,
+        "own": false
+      }
+    ]
+  },
+  "weak_spots": {
+    "threshold": 100,
+    "count": 1,
+    "first_position": 1,
+    "unknown_count": 0
+  }
+}
+```
+
+`domain_rank` runs from 0 to 1000. A site below 100 counts as weak.
+
+| `domain_rank` | Meaning |
+| - | - |
+| `0` | The site has no known links. It counts as weak. |
+| `1` to `99` | Weak. |
+| `100` or more | Not weak. |
+| `null` | The rank is unknown. It never counts as weak. |
+
+- A subdomain with no links of its own takes the rank of its main domain.
+- `own` marks your project's site. It never counts as a weak spot.
+- `unknown_count` is the number of sites with an unknown rank. If it is above 0,
+  a `count` of 0 is not a complete answer.
+- `serp_strength` and `weak_spots` are `null` for a keyword that could not be
+  checked. `failed_count` counts these keywords. Send them again to retry.
+- A keyword with a Google search operator, such as `site:`, always counts as failed.
+  It is never priced or requested.
+- `ranks_unavailable: true` means the positions were stored but some ranks could
+  not be read. Send the request again to pay for the missing ranks only.
+
+## Caching and cost
+
+Each check is stored for your project and reused for 7 days at no cost. The app
+and MCP share the same checks. A new check pays for one Google result page per
+keyword, plus the ranks of the sites in it. The response reports `cached_count`,
+`checked_count`, and `cost_cents` for this request.
+
+[Keyword Research](/api/keyword-research) rows include `serp_strength` for
+keywords you already checked. Reading it there is free.
+
+Budget, connection, and provider errors return the standard
+[problem response](/api/errors).
+
+## Related operations
+
+- [`POST /projects/{project_id}/keyword-weak-spots`](/api-reference/keyword-research/find-keyword-weak-spots) (`findKeywordWeakSpots`)
+
+Exact request and response schemas live in the generated API Reference.

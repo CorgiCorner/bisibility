@@ -3,7 +3,7 @@ import "server-only";
 import { writeAudit } from "@/lib/auth/audit";
 import { prisma } from "@/lib/db/prisma";
 import { isActivationRequiredError } from "@/lib/operations/access-error";
-import { assertRequestAccess } from "@/lib/operations/access-extension";
+import { assertRequestAccess, syncRequestCooldownMs } from "@/lib/operations/access-extension";
 import { SchedulerDisabledError, schedulerDriver } from "@/lib/scheduler/driver";
 import { SYNC_NOW_COOLDOWN_MS } from "@/lib/search-insights/constants";
 import { publishWorkerIntent } from "@/lib/worker-intents/realtime";
@@ -42,7 +42,7 @@ export async function requestSearchInsightsSync(input: SyncNowInput): Promise<Sy
   if (!project) return { status: "no_connection" };
 
   try {
-    await assertRequestAccess(project.id);
+    await assertRequestAccess(project.id, { dataSource: "gsc" });
   } catch (error) {
     if (!isActivationRequiredError(error)) throw error;
     return { status: "activation_required" };
@@ -54,18 +54,29 @@ export async function requestSearchInsightsSync(input: SyncNowInput): Promise<Sy
   const row = await loadImportRow(project.id, connection.property);
   const now = new Date();
   const lastStartedAt = row?.lastSyncStartedAt?.getTime();
-  if (lastStartedAt !== undefined && now.getTime() - lastStartedAt < SYNC_NOW_COOLDOWN_MS) {
+  const cooldownMs = await syncRequestCooldownMs(
+    project.id,
+    SEARCH_INSIGHTS_SOURCE,
+    SYNC_NOW_COOLDOWN_MS,
+  );
+  if (lastStartedAt !== undefined && now.getTime() - lastStartedAt < cooldownMs) {
     return {
-      nextAllowedAt: new Date(lastStartedAt + SYNC_NOW_COOLDOWN_MS).toISOString(),
+      nextAllowedAt: new Date(lastStartedAt + cooldownMs).toISOString(),
       status: "cooldown",
     };
   }
 
+  // An import parked on an error has no execution behind it, so nothing but a request restarts
+  // it. A user or quota pause is different: it ends on its own terms.
+  const stopped =
+    row?.state === "failed" || (row?.state === "paused" && row.pausedReason === "error");
+
   // The sixteen-month backfill already holds the load quota; a manual sync queued behind
   // it would spend that quota twice for the same days.
   if (
-    row?.state === "paused" ||
-    (row?.workflowId && (row.state === "running" || row.state === "queued"))
+    !stopped &&
+    (row?.state === "paused" ||
+      (row?.workflowId && (row.state === "running" || row.state === "queued")))
   ) {
     return { status: "already_running" };
   }
@@ -78,7 +89,7 @@ export async function requestSearchInsightsSync(input: SyncNowInput): Promise<Sy
   }
 
   // A queued or running row belongs to the backfill, which already owns the provider quota.
-  // A failed import is requeued for that same backfill instead of starting an incremental run
+  // A stopped import is requeued for that same backfill instead of starting an incremental run
   // without a completed history. Only settled imports can carry incremental sync intent.
   const requestsIncremental = row?.state === "completed" || row?.state === "waiting_for_first_data";
 
@@ -95,7 +106,7 @@ export async function requestSearchInsightsSync(input: SyncNowInput): Promise<Sy
     },
     update: requestsIncremental
       ? { lastSyncStartedAt: now, syncRequestedAt: now, syncStartedAt: null }
-      : row?.state === "failed"
+      : stopped
         ? {
             lastSyncStartedAt: now,
             pausedReason: null,

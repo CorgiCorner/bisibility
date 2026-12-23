@@ -57,6 +57,7 @@ vi.mock("@/lib/alerts/evaluate", () => ({
   evaluateKeywordAlerts: vi.fn(async () => [{ id: "alert-fixture" }]),
 }));
 vi.mock("@/lib/notifications/events", () => ({
+  notifyFirstResultsReady: vi.fn(async () => {}),
   notifyRankCheckCompleted: vi.fn(async () => {}),
   notifyRankCheckFailed: vi.fn(async () => {}),
 }));

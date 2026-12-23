@@ -28,6 +28,7 @@ type Story = StoryObj<typeof meta>;
 
 const serpProviders = integrationCategories[0].providers;
 const analyticsProviders = integrationCategories[1].providers;
+const pageSpeed = analyticsProviders[3];
 const searchImportProgress = { qualifyingDays: 5, targetDays: 28 };
 
 export const ConnectedPrimary: Story = {
@@ -36,6 +37,18 @@ export const ConnectedPrimary: Story = {
 
 export const Ready: Story = {
   args: { canManageProviders: true, canUpdateProject: true, provider: analyticsProviders[1] },
+};
+
+export const PageSpeedIncluded: Story = {
+  args: {
+    canManageProviders: true,
+    canUpdateProject: true,
+    provider: { ...pageSpeed, included: true },
+  },
+};
+
+export const PageSpeedOwnKeyOnly: Story = {
+  args: { canManageProviders: true, canUpdateProject: true, provider: pageSpeed },
 };
 
 export const UnreadableCredentials: Story = {

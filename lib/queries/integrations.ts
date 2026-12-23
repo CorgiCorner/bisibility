@@ -18,6 +18,7 @@ import type {
   IntegrationCategoryData as IntegrationCategory,
   IntegrationProviderData as IntegrationProvider,
 } from "@/lib/integrations/types";
+import { resolvePageSpeedCredentials } from "@/lib/pagespeed/credentials";
 import { rankCheckRateSelection, withRankCheckManualRate } from "@/lib/provider-rates/manual-rate";
 import { accountHealthProviders } from "@/lib/providers/account-health/registry";
 import { isModelProviderRegistered } from "@/lib/providers/model/registry";
@@ -202,13 +203,14 @@ async function categoriesForProject(
         ),
     ),
   );
-  const [runs, gscConsumerStatuses] = await Promise.all([
+  const [runs, gscConsumerStatuses, pageSpeed] = await Promise.all([
     prisma.operationalRun.findMany({
       orderBy: { startedAt: "desc" },
       select: { connectionId: true, errorClass: true, meta: true, startedAt: true, status: true },
       where: { kind: "traffic_sync", projectId },
     }),
     loadGscConsumerStatuses(projectId, connections, now, dateFormat),
+    resolvePageSpeedCredentials(projectId, now),
   ]);
   const runStateByConnection = new Map<string, TrafficRunState>();
   for (const connection of connections) {
@@ -254,6 +256,9 @@ async function categoriesForProject(
             row.connection ? runStateByConnection.get(row.connection.id) : undefined,
             row.item.id === "gsc" ? gscConsumerStatuses : undefined,
           ),
+          ...(row.item.id === "pagespeed" && pageSpeed?.source === "hosted"
+            ? { included: true }
+            : {}),
           ...(view && row.connection
             ? { recovery: integrationRecoveryView(view, row.connection.id, connections, recovery) }
             : {}),

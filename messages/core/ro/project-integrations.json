@@ -68,7 +68,9 @@
       "costHelp": "Cost opțional în USD pentru o verificare de poziții la adâncimea configurată de tine - pentru DataForSEO Live, Top 10 costă de la aproximativ 0,004 până la 0,008, iar Top 100 de la aproximativ 0,022 până la 0,044, deoarece rezultatul unei verificări poate fi citit de două ori. Un proiect poate dezactiva rezultatele restaurate din setări, pentru o singură pagină per verificare.",
       "testPassedUnsavedMessage": "Testul a reușit. Apasă „{action}” pentru a salva conexiunea.",
       "connectionSaved": "Conexiunea {provider} a fost salvată.",
-      "connectionSavedTraffic": "Conexiunea {provider} a fost salvată. Sincronizarea traficului este în coada de așteptare."
+      "connectionSavedTraffic": "Conexiunea {provider} a fost salvată. Sincronizarea traficului este în coada de așteptare.",
+      "pagespeedIncludedHelp": "Verificările funcționează deja fără cheie. Adaugă propria cheie ca să folosești cota ta Google.",
+      "pagespeedGetKey": "Obține o cheie API de la Google"
     },
     "oauth": {
       "gscSyncSchedule": "Importurile din Search Console și verificările de indexare a paginilor rulează zilnic când sunt activate. Le poți pune în pauză din Programări.",
@@ -200,7 +202,10 @@
       "ahrefsDescription": "Domain Rating zilnic pentru domeniul tău. Acest endpoint este gratuit.",
       "notConnected": "Neconectat",
       "dataforseoDescription": "Monitorizarea pozițiilor, cercetarea cuvintelor-cheie și date de backlink-uri. Facturarea se face prin DataForSEO.",
-      "connectionPaused": "Conexiune în pauză"
+      "connectionPaused": "Conexiune în pauză",
+      "included": "Inclus",
+      "useOwnKey": "Folosește propria cheie",
+      "pagespeedIncludedDescription": "Verificările Core Web Vitals sunt incluse. Nu este nevoie de configurare."
     },
     "meta": {
       "labels": {

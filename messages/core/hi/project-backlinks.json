@@ -215,7 +215,7 @@
         "previousResult": "पिछला सफल नतीजा। विफल विश्लेषण ने उसे नहीं बदला।"
       },
       "referringDomainsPanel": {
-        "promptDescription": "Showing referring domains grouped from fetched link rows. Load the full referring domains list directly from the index (estimated {count, number} total).",
+        "promptDescription": "प्राप्त लिंक पंक्तियों से समूहित रेफ़रिंग डोमेन दिख रहे हैं। पूरी रेफ़रिंग डोमेन सूची सीधे इंडेक्स से लोड करें (अनुमानित कुल {count, number})।",
         "loadButton": "Load referring domains",
         "loading": "Loading referring domains...",
         "loadNext": "Load next 100 domains",

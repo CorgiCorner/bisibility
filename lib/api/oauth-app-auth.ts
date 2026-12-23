@@ -1,7 +1,7 @@
 import "server-only";
 
 import { createHash } from "node:crypto";
-import { isFirstPartyApiOAuthClient } from "@/lib/auth/oauth-policy";
+import { ASSISTANT_OAUTH_SCOPE, isFirstPartyApiOAuthClient } from "@/lib/auth/oauth-policy";
 import { prisma } from "@/lib/db/prisma";
 import type { PersonalTokenAuth } from "./auth";
 import { firstPartyAppApiScopes } from "./scope-policy";
@@ -29,7 +29,10 @@ export async function authenticateAppOAuthToken(raw: string): Promise<PersonalTo
       client: { select: { disabled: true } },
       clientId: true,
       expiresAt: true,
-      refreshToken: { select: { authTime: true } },
+      refreshToken: {
+        select: { authorizationCodeId: true, authTime: true, revoked: true, rotatedAt: true },
+      },
+      revoked: true,
       scopes: true,
       user: {
         select: {
@@ -48,11 +51,20 @@ export async function authenticateAppOAuthToken(raw: string): Promise<PersonalTo
   if (!row?.user || row.user.deactivatedAt) return null;
   if (!isFirstPartyApiOAuthClient(row.clientId) || row.client.disabled) return null;
   if (row.expiresAt <= new Date()) return null;
+  // Rotation marks the used refresh token revoked too; only a revocation without it is a sign-out.
+  if (row.revoked || (row.refreshToken?.revoked && !row.refreshToken.rotatedAt)) return null;
   const scopes = firstPartyAppApiScopes(row.scopes);
   if (scopes.length === 0) return null;
 
   const { user } = row;
   return {
+    appGrant: row.refreshToken?.authTime
+      ? {
+          assistant: row.scopes.includes(ASSISTANT_OAUTH_SCOPE),
+          authorizationCodeId: row.refreshToken.authorizationCodeId,
+          authTime: row.refreshToken.authTime,
+        }
+      : null,
     authTime: row.refreshToken?.authTime ?? null,
     kind: "personal_token",
     memberships: user.memberships,

@@ -266,7 +266,8 @@
           "write": "Ubah data proyek",
           "admin": "Kelola proyek dan akses",
           "tokens": "Buat token API",
-          "other": "Izin tambahan: {scope}"
+          "other": "Izin tambahan: {scope}",
+          "assistant": "Menggunakan asisten AI"
         }
       }
     },

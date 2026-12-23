@@ -38,9 +38,7 @@ type ProjectRunsCursorFilters<View extends ProjectRunsView> = ProjectRunsFilters
   Readonly<{ view: View }>;
 
 export type ProjectRunsCursorSortTuple =
-  | ProjectRunsSortTuple
-  | ProjectRunsPlannedSortTuple
-  | ProjectRunsTimelineSortTuple;
+  ProjectRunsSortTuple | ProjectRunsPlannedSortTuple | ProjectRunsTimelineSortTuple;
 
 export type ProjectRunsCursorSortTupleForView<View extends ProjectRunsView> = View extends "planned"
   ? ProjectRunsPlannedSortTuple

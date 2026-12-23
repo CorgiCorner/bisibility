@@ -128,6 +128,59 @@ export async function writeProviderLookupCache<T>(key: string, value: T, ttlSeco
   }
 }
 
+/** One read for many keys. Missing and expired keys are absent; undefined means no store. */
+export async function readProviderLookupCacheEntries<T>(
+  keys: readonly string[],
+): Promise<Map<string, T> | undefined> {
+  if (!keys.length) return new Map();
+  try {
+    const rows = await prisma.providerLookupCache.findMany({
+      where: { key: { in: [...keys] } },
+      select: { key: true, value: true, storedAt: true, expiresAt: true },
+    });
+    const now = Date.now();
+    return new Map(
+      rows
+        .filter(
+          (row) =>
+            row.expiresAt.getTime() > now &&
+            projectCacheEntryCurrent(row.key, row.value, now, row.storedAt.getTime()),
+        )
+        .map((row) => [row.key, row.value as T]),
+    );
+  } catch {
+    return undefined;
+  }
+}
+
+/** Replaces many entries that share one lifetime in one transaction. */
+export async function writeProviderLookupCacheEntries<T>(
+  entries: ReadonlyMap<string, T>,
+  ttlSeconds: number,
+) {
+  if (!entries.size) return true;
+  const storedAt = new Date();
+  const expiresAt = new Date(storedAt.getTime() + ttlSeconds * 1000);
+  try {
+    await prisma.$transaction([
+      prisma.providerLookupCache.deleteMany({ where: { key: { in: [...entries.keys()] } } }),
+      prisma.providerLookupCache.createMany({
+        data: [...entries].map(([key, value]) => ({
+          key,
+          ...lookupCacheScope(key),
+          value: value as Prisma.InputJsonValue,
+          storedAt,
+          expiresAt,
+        })),
+        skipDuplicates: true,
+      }),
+    ]);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function wait(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -152,8 +205,7 @@ export async function providerLookupContentionResetAt(key: string) {
 }
 
 export type ProviderLookupCacheResult<T> =
-  | { cached: boolean; status: "success"; value: T }
-  | { resetAt: number; status: "contended" };
+  { cached: boolean; status: "success"; value: T } | { resetAt: number; status: "contended" };
 
 export async function withProviderLookupCache<T>(input: {
   fresh?: boolean;

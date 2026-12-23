@@ -7,13 +7,7 @@ import { gscDimensionFilterGroups } from "./gsc-query-pagination";
 
 // Search Console never mixes surfaces in one response, so a request names exactly one.
 export type GscSearchType =
-  | "discover"
-  | "googleNews"
-  | "image"
-  | "news"
-  | "video"
-  | "web"
-  | "webMultimodal";
+  "discover" | "googleNews" | "image" | "news" | "video" | "web" | "webMultimodal";
 
 // Omitting `scope` or passing "overall" returns total Search Console data (which already includes
 // AI Overviews and AI Mode). "generativeAi" isolates supported generative AI search features only.

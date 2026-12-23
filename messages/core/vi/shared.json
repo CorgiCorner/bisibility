@@ -1981,7 +1981,7 @@
           "description": "Lần chạy đang chờ đến giờ đã lên lịch."
         },
         "blocked": {
-          "description": "Một sự cố, như ngân sách đã dùng hết hoặc thiếu nhà cung cấp, đã dừng lần chạy."
+          "description": "Một sự cố, như ngân sách đã dùng hết hoặc thiếu nhà cung cấp, sẽ dừng lần chạy."
         },
         "queued": {
           "description": "Lần chạy đã được chấp nhận và đang chờ lần kiểm tra đầu tiên."

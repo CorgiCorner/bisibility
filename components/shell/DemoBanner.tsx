@@ -4,6 +4,7 @@
 // resolves it on the client: the shell renders it from a Server Component.
 
 import { Button } from "@/components/ui/Button";
+import { track } from "@/lib/analytics/client";
 import { CLOUD_BETA_SIGNUP_HREF, MARKETING_URL } from "@/lib/site/site";
 import { EyeIcon } from "@phosphor-icons/react/dist/ssr/Eye";
 import { useTranslations } from "next-intl";
@@ -37,7 +38,18 @@ export function DemoBanner({ actor, capturedAt, mode }: Readonly<DemoBannerProps
       {!isEditable && capturedAt ? (
         <time dateTime={capturedAt}>{t("snapshot", { date: capturedAt.slice(0, 10) })}</time>
       ) : null}
-      <Button className="shrink-0" href={`${MARKETING_URL}${CLOUD_BETA_SIGNUP_HREF}`} size="xs">
+      <Button
+        className="shrink-0"
+        href={`${MARKETING_URL}${CLOUD_BETA_SIGNUP_HREF}`}
+        onClick={() =>
+          track("marketing_cta_clicked", {
+            cta: "signup",
+            page: "demo",
+            slot: "strip",
+          })
+        }
+        size="xs"
+      >
         {t("createAccount")}
       </Button>
     </div>

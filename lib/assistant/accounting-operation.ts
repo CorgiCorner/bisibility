@@ -25,6 +25,7 @@ export async function reserveAssistantAttempt(
       operationId: request.operationId,
       runId: binding.runId,
       step,
+      keyAttempt: binding.keyAttempt ?? 0,
       status: "reserved",
       reservedMicroUsd: amount.value.toString(),
     },

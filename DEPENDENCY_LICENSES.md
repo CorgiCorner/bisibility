@@ -5,7 +5,7 @@ This report includes root production dependencies and installed transitive runti
 Optional dependencies that are not installed on this platform are skipped.
 
 Root production dependencies: 69
-Installed packages listed: 664
+Installed packages listed: 660
 
 | Package | Version | Scope | License | Source |
 | --- | --- | --- | --- | --- |
@@ -384,7 +384,7 @@ Installed packages listed: 664
 | `es-module-lexer` | 2.3.2 | transitive | MIT | git+https://github.com/guybedford/es-module-lexer.git |
 | `es-module-lexer` | 3.0.4 | transitive | MIT | git+https://github.com/guybedford/es-module-lexer.git |
 | `es-object-atoms` | 1.1.2 | transitive | MIT | git+https://github.com/ljharb/es-object-atoms.git |
-| `es-toolkit` | 1.52.0 | transitive | MIT | https://github.com/toss/es-toolkit.git |
+| `es-toolkit` | 1.54.0 | transitive | MIT | https://github.com/toss/es-toolkit.git |
 | `escalade` | 3.2.0 | transitive | MIT | lukeed/escalade |
 | `escape-html` | 1.0.3 | transitive | MIT | component/escape-html |
 | `eslint-scope` | 5.1.1 | transitive | BSD-2-Clause | eslint/eslint-scope |
@@ -513,7 +513,6 @@ Installed packages listed: 664
 | `next-intl-swc-plugin-extractor` | 4.14.4 | transitive | MIT | git+https://github.com/amannn/next-intl.git |
 | `nexus-rpc` | 0.0.2 | transitive | MIT | git+https://github.com/nexus-rpc/sdk-typescript.git |
 | `node-addon-api` | 7.1.1 | transitive | MIT | git://github.com/nodejs/node-addon-api.git |
-| `node-fetch` | 2.7.0 | transitive | MIT | https://github.com/bitinn/node-fetch.git |
 | `node-int64` | 0.4.0 | transitive | MIT | https://github.com/broofa/node-int64 |
 | `node-releases` | 2.0.54 | transitive | MIT | https://github.com/chicoxyzzy/node-releases.git |
 | `nodemailer` | 10.1.4 | direct | MIT-0 | https://github.com/nodemailer/nodemailer.git |
@@ -633,7 +632,6 @@ Installed packages listed: 664
 | `tldts-core` | 7.4.10 | transitive | MIT | git+ssh://git@github.com/remusao/tldts.git |
 | `tmp` | 0.2.7 | transitive | MIT | https://github.com/raszi/node-tmp.git |
 | `toidentifier` | 1.0.1 | transitive | MIT | component/toidentifier |
-| `tr46` | 0.0.3 | transitive | MIT | git+https://github.com/Sebmaster/tr46.js.git |
 | `tree-dump` | 1.1.0 | transitive | Apache-2.0 | streamich/tree-dump |
 | `tslib` | 2.8.1 | transitive | 0BSD | https://github.com/Microsoft/tslib.git |
 | `type-fest` | 0.7.1 | transitive | (MIT OR CC0-1.0) | sindresorhus/type-fest |
@@ -656,10 +654,8 @@ Installed packages listed: 664
 | `victory-vendor` | 37.3.6 | transitive | MIT AND ISC | https://github.com/FormidableLabs/victory |
 | `watchpack` | 2.5.2 | transitive | MIT | https://github.com/webpack/watchpack.git |
 | `web-vitals` | 6.2.1 | transitive | Apache-2.0 | https://github.com/GoogleChrome/web-vitals.git |
-| `webidl-conversions` | 3.0.1 | transitive | BSD-2-Clause | jsdom/webidl-conversions |
 | `webpack` | 5.109.0 | transitive | MIT | https://github.com/webpack/webpack.git |
 | `webpack-sources` | 3.5.1 | transitive | MIT | git+https://github.com/webpack/webpack-sources.git |
-| `whatwg-url` | 5.0.0 | transitive | MIT | jsdom/whatwg-url |
 | `which` | 2.0.2 | transitive | ISC | git://github.com/isaacs/node-which.git |
 | `wrap-ansi` | 7.0.0 | transitive | MIT | chalk/wrap-ansi |
 | `wrappy` | 1.0.2 | transitive | ISC | https://github.com/npm/wrappy |

@@ -209,3 +209,11 @@ export function domainOverviewListEstimate(
 }
 
 export const SERP_RATES_CHECKED_AT = livePrice.checkedAt;
+
+export function keywordWeakSpotRates(providerId: string) {
+  const rate = (feature: ProviderFeatureRate["feature"]) =>
+    PROVIDER_FEATURE_RATES.find(
+      (candidate) => candidate.providerId === providerId && candidate.feature === feature,
+    ) ?? null;
+  return { serp: rate("keyword_serp_top"), ranks: rate("keyword_domain_ranks") };
+}

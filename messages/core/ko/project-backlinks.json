@@ -215,7 +215,7 @@
         "previousResult": "이전에 성공한 결과예요. 실패한 분석으로 덮어쓰지 않았어요."
       },
       "referringDomainsPanel": {
-        "promptDescription": "Showing referring domains grouped from fetched link rows. Load the full referring domains list directly from the index (estimated {count, number} total).",
+        "promptDescription": "가져온 링크 행에서 그룹화한 참조 도메인을 표시하고 있어요. 전체 참조 도메인 목록을 인덱스에서 직접 불러오세요(총 {count, number}개로 추정).",
         "loadButton": "Load referring domains",
         "loading": "Loading referring domains...",
         "loadNext": "Load next 100 domains",

@@ -1,7 +1,10 @@
 import "server-only";
 
 import { prisma } from "@/lib/db/prisma";
-import { firstTrafficSyncClaimStaleBefore } from "./first-sync-intent-state";
+import {
+  firstTrafficSyncClaimStaleBefore,
+  SUCCESSFUL_TRAFFIC_RUN_STATUSES,
+} from "./first-sync-intent-state";
 
 export type FirstSyncIntentClient = Pick<
   typeof prisma,
@@ -22,9 +25,12 @@ export type FirstTrafficSyncIntentClaim = {
   reclaimed: boolean;
 };
 
+/** A fresh claim also names its source, which decides the access check before dispatch. */
+export type ClaimedFirstTrafficSyncIntent = FirstTrafficSyncIntentClaim & { provider: string };
+
 export async function claimFirstTrafficSyncIntent(
   options: ClaimFirstTrafficSyncIntentOptions = {},
-): Promise<FirstTrafficSyncIntentClaim | null> {
+): Promise<ClaimedFirstTrafficSyncIntent | null> {
   const client = options.client ?? prisma;
   const now = options.now ?? new Date();
   const staleBefore = firstTrafficSyncClaimStaleBefore(now);
@@ -38,6 +44,7 @@ export async function claimFirstTrafficSyncIntent(
         firstSyncStartedAt: true,
         id: true,
         projectId: true,
+        provider: true,
       },
       where: {
         ...(options.connectionId ? { id: options.connectionId } : {}),
@@ -58,6 +65,9 @@ export async function claimFirstTrafficSyncIntent(
         connectionId: candidate.id,
         kind: "traffic_sync",
         startedAt: { gte: utcDayStart },
+        // Only a stored answer settles the day. A failed or rate limited run stored nothing, so it
+        // must not cancel the retry a person asked for.
+        status: { in: [...SUCCESSFUL_TRAFFIC_RUN_STATUSES] },
       },
     });
     if (syncedToday) {
@@ -88,6 +98,7 @@ export async function claimFirstTrafficSyncIntent(
       firstSyncStartedAt: now,
       id: candidate.id,
       projectId: candidate.projectId,
+      provider: candidate.provider,
       reclaimed: candidate.firstSyncStartedAt !== null,
     };
   });

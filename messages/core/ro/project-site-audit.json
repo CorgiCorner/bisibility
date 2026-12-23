@@ -138,7 +138,9 @@
         "invalid_key": "Cheia API PageSpeed Insights a fost respinsă.",
         "no_sample": "Rulează un audit de site ca să alegi paginile de verificat.",
         "not_connected": "Conectează PageSpeed Insights înainte de verificare.",
-        "quota": "Cota PageSpeed Insights a fost atinsă. Încearcă din nou mai târziu."
+        "quota": "Cota PageSpeed Insights a fost atinsă. Încearcă din nou mai târziu.",
+        "included_project_limit": "Acest proiect a atins limita zilnică de verificări incluse. Încearcă din nou mâine sau adaugă propria cheie API PageSpeed Insights.",
+        "included_unavailable": "Verificările incluse nu sunt disponibile acum. Încearcă din nou mai târziu sau adaugă propria cheie API PageSpeed Insights."
       },
       "goodHint": "Bine: LCP sub 2,5 s, INP sub 200 ms, CLS sub 0,1",
       "milliseconds": "{value} ms",

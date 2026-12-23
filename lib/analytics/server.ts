@@ -20,15 +20,19 @@ import { cookies, headers } from "next/headers";
 
 export interface ServerAnalyticsEventRegistry {
   analytics_data_synced: true;
+  assistant_first_question: true;
   consent_updated: true;
   free_check_granted: true;
   free_check_offered: true;
   free_check_refused: true;
   free_request_used: true;
   keywords_added: true;
+  login_failed: true;
+  login_succeeded: true;
   onboarding_completed: true;
   onboarding_project_created: true;
   paid_request_used: true;
+  project_created: true;
   provider_connected: true;
   provider_connection_tested: true;
   rank_check_preview_completed: true;
@@ -36,7 +40,8 @@ export interface ServerAnalyticsEventRegistry {
 }
 
 export type ServerAnalyticsEvent = keyof ServerAnalyticsEventRegistry;
-export type ServerAnalyticsSurface = "getting_started" | "onboarding" | "settings";
+export type ServerAnalyticsSurface =
+  "dashboard" | "getting_started" | "onboarding" | "rank_tracker" | "settings";
 
 type TrackServerEventOptions = {
   attribution?: ClientAttribution;
@@ -67,6 +72,8 @@ export async function readAnalyticsSurfaceFromHeaders(): Promise<ServerAnalytics
     const pathname = requestUrl.startsWith("/") ? requestUrl : new URL(requestUrl).pathname;
     if (pathname === "/onboarding" || pathname.startsWith("/onboarding/")) return "onboarding";
     if (pathname.includes("/getting-started")) return "getting_started";
+    if (pathname.includes("/rank-tracker")) return "rank_tracker";
+    if (pathname.includes("/dashboard")) return "dashboard";
     if (pathname.includes("/settings")) return "settings";
     return null;
   } catch {

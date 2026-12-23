@@ -38,6 +38,8 @@ export type PaymentChild = {
   costCents: number;
   quantity: number;
   cached: boolean;
+  /** Equal provider requests that together make up `quantity`. Omitted for a single request. */
+  requests?: number;
   freeUntil?: string;
   payableItems?: string[];
 };
@@ -48,6 +50,8 @@ type Input = ActionPaymentInput & {
   source: string;
   feature: string;
   lookupCacheTtlSeconds?: number | null;
+  /** For results that are kept for a fixed time, whatever the project lookup cache says. */
+  reuseWindowSeconds?: number | null;
   request: unknown;
   connection: Connection;
   provider: SerpProvider;
@@ -136,6 +140,7 @@ export async function prepareActionPayment(requestInput: Input) {
             operationKey: operationKey(child.key),
             estimatedCostCents: new Prisma.Decimal(child.costCents).toFixed(),
             quantity: String(child.quantity),
+            ...(child.requests === undefined ? {} : { requests: child.requests }),
           })
         : null;
     const native =

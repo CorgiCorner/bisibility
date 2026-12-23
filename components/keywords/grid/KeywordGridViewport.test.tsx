@@ -42,7 +42,7 @@ describe("KeywordGridViewport", () => {
       const frame = screen.getByTestId("keywords-grid-viewport");
       const tableTop = () => frame.style.getPropertyValue("--rank-tracker-table-top");
       expect(tableTop()).toBe("248px");
-      expect(frame).toHaveStyle({ minHeight: "calc(298px + 2rem)" });
+      expect(frame).toHaveInlineStyle({ minHeight: "calc(298px + 2rem)" });
       top = 286;
       for (const observer of observers) observer.trigger([]);
       expect(tableTop()).toBe("286px");

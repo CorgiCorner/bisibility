@@ -266,7 +266,8 @@
           "write": "Endre prosjektdata",
           "admin": "Administrere prosjekter og tilgang",
           "tokens": "Opprette API-tokener",
-          "other": "Ekstra tillatelse: {scope}"
+          "other": "Ekstra tillatelse: {scope}",
+          "assistant": "Bruke AI-assistenten"
         }
       }
     },

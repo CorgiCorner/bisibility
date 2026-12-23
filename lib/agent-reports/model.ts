@@ -5,12 +5,7 @@ import { z } from "zod";
 import { boundedJson } from "./json-budget";
 
 export type ReportJson =
-  | null
-  | boolean
-  | number
-  | string
-  | ReportJson[]
-  | { [key: string]: ReportJson };
+  null | boolean | number | string | ReportJson[] | { [key: string]: ReportJson };
 
 const jsonObject = (bytes: number) =>
   z.custom<Record<string, ReportJson>>(

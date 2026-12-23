@@ -12,6 +12,9 @@ export type AssistantProvider = (typeof ASSISTANT_PROVIDERS)[number];
 
 export const FUNDING_MODES = ["credits", "byok"] as const;
 export type FundingMode = (typeof FUNDING_MODES)[number];
+/** "free" is never a stored choice: the server gives it to a run the plan does not cover. */
+export const RUN_FUNDING_MODES = [...FUNDING_MODES, "free"] as const;
+export type RunFundingMode = (typeof RUN_FUNDING_MODES)[number];
 
 export const RUN_STATUSES = [
   "pending",
@@ -73,6 +76,10 @@ export const ASSISTANT_ERROR_CODES = [
   "cancelled",
   "internal",
   "activation_required",
+  "consent_required",
+  "free_questions_used",
+  "free_budget_exhausted",
+  "free_paused",
 ] as const;
 export type AssistantErrorCode = (typeof ASSISTANT_ERROR_CODES)[number];
 
@@ -250,7 +257,7 @@ export type RunView = {
   status: RunStatus;
   modelId: string;
   provider: AssistantProvider;
-  funding: FundingMode;
+  funding: RunFundingMode;
   startedAt: string;
   finishedAt: string | null;
   error: AssistantErrorView | null;

@@ -13,13 +13,7 @@ export type RankCheckStatus = "running" | "completed" | "failed" | "deferred";
 export type CheckRange = "24h" | "7d" | "30d";
 
 export type CheckRunFilter =
-  | "all"
-  | "completed"
-  | "failed"
-  | "running"
-  | "deferred"
-  | "fallback"
-  | ProjectionKey;
+  "all" | "completed" | "failed" | "running" | "deferred" | "fallback" | ProjectionKey;
 
 export type CheckRunProviderOption = {
   label: string;
@@ -31,11 +25,7 @@ export type CheckRunTriggerFilter = "all" | "manual" | "scheduled" | "programmat
 export type DeferredReason = "rate_limited" | "no_provider" | "budget_exhausted" | "migration_hold";
 
 export type CheckAttemptOutcome =
-  | "account_blocked"
-  | "ok"
-  | "rate_limited"
-  | "provider_failed"
-  | "credentials_unavailable";
+  "account_blocked" | "ok" | "rate_limited" | "provider_failed" | "credentials_unavailable";
 
 export type CheckAttempt = {
   provider: string;

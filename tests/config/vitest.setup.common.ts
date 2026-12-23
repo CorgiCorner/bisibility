@@ -72,6 +72,8 @@ vi.mock("@electric-sql/pglite", async (importOriginal) => {
   const snapshotFile = join(cacheDir, `initdb-${version}.tar`);
   if (!existsSync(snapshotFile)) {
     const fresh = new actual.PGlite();
+    // Since PGlite 0.6 a dump requested before startup finishes never settles.
+    await fresh.waitReady;
     const dump = Buffer.from(await (await fresh.dumpDataDir("none")).arrayBuffer());
     await fresh.close();
     mkdirSync(cacheDir, { recursive: true });

@@ -2,9 +2,16 @@ import { Sparkline } from "@/components/charts/Sparkline";
 import type { DataTableColumn } from "@/components/ui/data-table/data-table-types";
 import { formatEstimateCents } from "@/lib/cost-estimate/project-estimate";
 import type { GroupedResearchRow } from "@/lib/keyword-research/grouping";
+import {
+  DEFAULT_WEAK_SPOT_THRESHOLD,
+  type WeakSpotSummary,
+  type WeakSpotThreshold,
+  weakSpotSummary,
+} from "@/lib/keyword-research/weak-spots";
 import { ResearchIntentChip } from "./ResearchIntentChip";
 import { ResearchKeywordCell } from "./ResearchKeywordCell";
 import { ResearchUnavailableMetric } from "./ResearchUnavailableMetric";
+import { WeakSpotCell } from "./ResearchWeakSpots";
 import { chronologicalTrend, difficultyPillStyle } from "./research-results-model";
 import type { ResearchResultsTableRow } from "./research-results-table-state";
 
@@ -24,6 +31,7 @@ type ResearchResultsColumnMessages = {
     trendUnavailable: string;
     volume: string;
     volumeUnavailable: string;
+    weakSpots: string;
   };
   formatNumber: (value: number) => string;
 };
@@ -33,7 +41,17 @@ export function researchResultsColumns(input: {
   messages: ResearchResultsColumnMessages;
   metricsAvailable: boolean;
   onToggleSave?: (row: GroupedResearchRow) => void;
+  threshold?: WeakSpotThreshold;
+  weakSpotsRunning?: ReadonlySet<string> | null;
 }): DataTableColumn<ResearchResultsTableRow>[] {
+  const threshold = input.threshold ?? DEFAULT_WEAK_SPOT_THRESHOLD;
+  const weakSpotCell = (row: GroupedResearchRow) => (
+    <WeakSpotCell
+      running={input.weakSpotsRunning?.has(row.keyword)}
+      serpStrength={row.serpStrength}
+      threshold={threshold}
+    />
+  );
   return [
     {
       accessorKey: "keyword",
@@ -42,6 +60,7 @@ export function researchResultsColumns(input: {
           canRemoveSaved={input.canRemoveSaved}
           onToggleSave={input.onToggleSave}
           row={row.original}
+          weakSpots={weakSpotCell(row.original)}
         />
       ),
       header: input.messages.columns.keyword,
@@ -74,6 +93,22 @@ export function researchResultsColumns(input: {
       minSize: 92,
       size: 92,
       sortDescFirst: true,
+    },
+    {
+      id: "weakSpots",
+      header: input.messages.columns.weakSpots,
+      accessorFn: (row) => weakSpotSummary(row.serpStrength, threshold) ?? undefined,
+      sortUndefined: "last",
+      sortDescFirst: true,
+      sortingFn: (left, right, id) => {
+        const a = left.getValue<WeakSpotSummary>(id);
+        const b = right.getValue<WeakSpotSummary>(id);
+        return a.count - b.count || (b.firstPosition ?? 0) - (a.firstPosition ?? 0);
+      },
+      cell: ({ row }) => weakSpotCell(row.original),
+      meta: { sortable: true, title: input.messages.columns.weakSpots },
+      minSize: 172,
+      size: 172,
     },
     {
       cell: ({ row }) =>

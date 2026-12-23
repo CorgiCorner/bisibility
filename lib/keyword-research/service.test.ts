@@ -14,6 +14,7 @@ const mocks = vi.hoisted(() => ({
   rateContext: vi.fn(),
   related: vi.fn(),
   readCache: vi.fn(),
+  checks: vi.fn(),
   snapshot: vi.fn(),
   suggestions: vi.fn(),
   withCache: vi.fn(),
@@ -37,6 +38,7 @@ vi.mock("@/lib/db/prisma", () => ({
       })),
     },
     $queryRaw: vi.fn(async () => []),
+    keywordSerpCheck: { findMany: mocks.checks },
   },
 }));
 vi.mock("@/lib/provider-rates/connection-context", () => ({
@@ -220,6 +222,7 @@ describe("keyword research service", () => {
     mocks.related.mockResolvedValue({ costCents: 1, rows: [row("seed"), row("Alpha")] });
     mocks.suggestions.mockResolvedValue({ costCents: 2, rows: [row("alpha"), row("Beta")] });
     mocks.ideas.mockResolvedValue({ costCents: 3, rows: [row("Gamma")] });
+    mocks.checks.mockResolvedValue([]);
   });
 
   it("reports a storage failure without discarding a completed Research result or replaying payment", async () => {
@@ -230,6 +233,24 @@ describe("keyword research service", () => {
       rows: [{ keyword: "Alpha" }],
     });
     expect(mocks.paidCall).toHaveBeenCalledTimes(1);
+  });
+
+  it("adds stored result pages with one query and never saves them in the snapshot", async () => {
+    mocks.checks.mockResolvedValue([
+      { checkedAt: new Date("2026-12-20T00:00:00Z"), normalizedKeyword: "alpha", results: [] },
+    ]);
+    const outcome = await run();
+    if (!outcome.ok || !("rows" in outcome)) throw new Error("Expected rows");
+    expect(outcome.rows.map((item) => item.serpStrength)).toEqual([
+      { checkedAt: "2026-12-20T00:00:00.000Z", results: [] },
+      undefined,
+    ]);
+    expect(mocks.checks).toHaveBeenCalledOnce();
+    expect(mocks.checks.mock.calls[0][0].where).toMatchObject({
+      countryCode: "US",
+      projectId: "project_1",
+    });
+    expect(JSON.stringify(mocks.snapshot.mock.calls)).not.toContain("serpStrength");
   });
 
   it("retains the provider-returned seed for tracked metrics without adding a provider call", async () => {

@@ -43,6 +43,13 @@
     "history": "Historikk",
     "emptyHistory": "Ingen samtaler ennå.",
     "empty": "Still et spørsmål om dette prosjektet.",
+    "starters": {
+      "rankings": "Forklar nylige endringer i rangeringen",
+      "visibility": "Oppsummer synligheten",
+      "competitors": "Undersøk konkurrentene",
+      "keywords": "Foreslå søkeord",
+      "tracking": "Forbered sporing"
+    },
     "input": "Melding til assistenten",
     "send": "Send",
     "stop": "Stopp",
@@ -106,7 +113,11 @@
       "assistant_paused": "AI-assistenten er satt på pause inntil videre. Prøv igjen senere.",
       "team_daily_limit": "Teamet ditt har nådd dagens grense for betalte AI-kreditter. Den nullstilles ved midnatt UTC. Svar med din egen nøkkel virker fortsatt.",
       "team_concurrency_limit": "Teamet ditt har allerede maksimalt antall betalte AI-svar i gang. Vent til ett er ferdig, og prøv igjen.",
-      "activation_required": "Aktiver en betalt plan for å utføre denne handlingen."
+      "activation_required": "Aktiver en betalt plan for å utføre denne handlingen.",
+      "consent_required": "Godta at data sendes til AI-leverandøren før du spør.",
+      "free_questions_used": "Du har brukt alle gratisspørsmålene dine.",
+      "free_budget_exhausted": "Gratisspørsmålene for denne måneden er brukt opp. Prøv igjen neste måned.",
+      "free_paused": "Gratisspørsmål er satt på pause for øyeblikket. Prøv igjen senere."
     },
     "statuses": {
       "proposed": "Foreslått",

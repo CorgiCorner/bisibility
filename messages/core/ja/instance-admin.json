@@ -34,14 +34,14 @@
         "tripReasonUnknown": "記録なし"
       },
       "domainVerification": "Domain verification",
-      "domainVerificationDescription": "Allow projects to prove domain ownership through DNS TXT records or Google Search Console.",
+      "domainVerificationDescription": "プロジェクトがDNS TXTレコードまたはGoogle Search Consoleでドメインの所有権を証明できるようにします。",
       "overviewRefresh": {
         "title": "Project cards refresh schedule",
-        "description": "Configure default plan-included Domain Overview refreshes and optional per-project schedules.",
+        "description": "プランに含まれるドメイン概要のデフォルト更新と、プロジェクトごとの任意のスケジュールを設定します。",
         "enabled": "Enable scheduled project card refreshes",
-        "enabledDescription": "Controls whether background workers execute Domain Overview, Backlinks, and Site Audit schedules.",
+        "enabledDescription": "バックグラウンドワーカーがドメイン概要、被リンク、サイト監査のスケジュールを実行するかどうかを制御します。",
         "allowProjectOptIn": "Allow per-project opt-in schedules",
-        "allowProjectOptInDescription": "Let project members schedule paid provider refreshes or automated Site Audits.",
+        "allowProjectOptInDescription": "プロジェクトメンバーが有料のプロバイダー更新や自動サイト監査をスケジュールできるようにします。",
         "cloudFreeVerifiedCadence": "Cloud Free verified cadence",
         "cloudPaidVerifiedCadence": "Cloud Paid verified cadence",
         "cloudOwnerDailyCap": "Daily verified domain snapshots per owner",
@@ -91,7 +91,7 @@
       "context": "インスタンス管理",
       "backToApp": "アプリに戻る",
       "title": "管理",
-      "description": "インスタンス全体の運用診断情報です。テナントのデータは識別子のみで表示されます。",
+      "description": "インスタンス横断の運用診断情報です。テナントのデータは識別子のみで表示されます。",
       "settings": "設定",
       "sendingToday": "本日の送信",
       "worker": "ワーカー",
@@ -255,7 +255,7 @@
       },
       "temporal": {
         "title": "Temporal",
-        "description": "バックグラウンドタスク、記録済みカウンター、起動時の診断です。",
+        "description": "スケジュールされたバックグラウンドタスク、記録済みカウンター、起動時の診断です。",
         "asOf": "{time}時点",
         "schedules": "スケジュール",
         "recentActions": "最近のアクション",
@@ -618,7 +618,7 @@
     },
     "recovery": {
       "heading": "タスクの復旧",
-      "description": "送信状況、結果の保存状況、未確認の会計情報を確認します。",
+      "description": "送信された内容、完了した内容、未確認のまま残っている内容を確認します。",
       "namespace": "名前空間",
       "refresh": "更新",
       "category": "表示",
@@ -932,7 +932,7 @@
       }
     },
     "pages": {
-      "description": "インスタンスの稼働状況、運用、管理を行います。",
+      "description": "インスタンスの稼働状況、運用、管理。",
       "unavailable": "インスタンスのデータを取得できません。",
       "retry": "再試行",
       "saved": "対応状況を保存しました。",

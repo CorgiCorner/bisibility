@@ -3,6 +3,7 @@ import "server-only";
 // Must run before the process.env reads in this module - fills runtime env on
 // platforms that omit it at request time (no-op where the platform injects env).
 import "@/lib/deployment/runtime-env.generated";
+import { readConsentFromCookies, trackServerEvent } from "@/lib/analytics/server";
 import { appleNativeSignInPlugin } from "@/lib/auth/apple-native-sign-in";
 import { authDatabase } from "@/lib/auth/auth-database";
 import { AUTH_IP_ADDRESS_OPTIONS } from "@/lib/auth/client-ip";
@@ -130,29 +131,50 @@ const authAuditPlugin = {
   hooks: {
     after: [
       {
-        matcher(context) {
-          return context.path === "/sign-in/email-otp";
-        },
+        matcher: (ctx) =>
+          ctx.path === "/sign-in/email-otp" ||
+          (typeof ctx.path === "string" && ctx.path.startsWith("/callback/")),
         handler: createAuthMiddleware(async (ctx) => {
           // First-run setup writes its completion audit when it promotes the signed-in user.
-          if (firstRunCreationState()) {
+          if (firstRunCreationState()) return;
+          if (ctx.path.startsWith("/callback/")) {
+            const provider = ctx.path.slice("/callback/".length);
+            const userId = ctx.context.newSession?.user?.id;
+            if (
+              (provider === "google" || provider === "github") &&
+              userId &&
+              readDemoConfig().kind === "disabled"
+            ) {
+              await trackServerEvent("login_succeeded", {
+                consent: await readConsentFromCookies(),
+                userId,
+                properties: { method: provider },
+              }).catch(() => {});
+            }
             return;
           }
-
-          const payload = await getReturnedPayload(ctx.context.returned);
-          const userId = getSignedInUserId(payload);
+          const userId = getSignedInUserId(await getReturnedPayload(ctx.context.returned));
           const email = attemptedEmail(ctx.body);
-
           if (!userId) {
             await recordSignInAudit({
               email,
               status: "failed",
               statusReason: "invalid_or_expired_code",
             });
+            await trackServerEvent("login_failed", {
+              consent: await readConsentFromCookies(),
+              properties: { method: "otp", reason: "invalid_code" },
+            }).catch(() => {});
             return;
           }
-
           await recordSignInAudit({ email, status: "success", userId });
+          if (readDemoConfig().kind === "disabled") {
+            await trackServerEvent("login_succeeded", {
+              consent: await readConsentFromCookies(),
+              userId,
+              properties: { method: "otp" },
+            }).catch(() => {});
+          }
         }),
       },
     ],
@@ -195,22 +217,14 @@ export const auth = betterAuth({
   socialProviders,
   session: {
     additionalFields: {
-      publicId: {
-        input: false,
-        required: false,
-        returned: false,
-        type: "string",
-      },
+      publicId: { input: false, required: false, returned: false, type: "string" },
     },
     expiresIn: SESSION_TTL_SECONDS,
     updateAge: 60 * 60 * 24,
     ...(readDemoConfig().kind === "editable" ? { disableSessionRefresh: true } : {}),
     // Cache sessions in a signed cookie for 60s to reduce RSC database reads while
     // keeping revocation latency low.
-    cookieCache: {
-      enabled: true,
-      maxAge: 60,
-    },
+    cookieCache: { enabled: true, maxAge: 60 },
   },
   user: {
     additionalFields: {
@@ -221,30 +235,10 @@ export const auth = betterAuth({
         returned: false,
         type: "boolean",
       },
-      publicId: {
-        input: false,
-        required: false,
-        returned: false,
-        type: "string",
-      },
-      uiLocale: {
-        input: false,
-        required: false,
-        returned: true,
-        type: "string",
-      },
-      uiLocaleSelectedAt: {
-        input: false,
-        required: false,
-        returned: false,
-        type: "date",
-      },
-      welcomeFollowupRequestedAt: {
-        input: false,
-        required: false,
-        returned: false,
-        type: "date",
-      },
+      publicId: { input: false, required: false, returned: false, type: "string" },
+      uiLocale: { input: false, required: false, returned: true, type: "string" },
+      uiLocaleSelectedAt: { input: false, required: false, returned: false, type: "date" },
+      welcomeFollowupRequestedAt: { input: false, required: false, returned: false, type: "date" },
     },
   },
   plugins: [

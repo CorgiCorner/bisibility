@@ -79,8 +79,12 @@ export function ModelPlaygroundColumnSettings({
   const tokensError = errors?.maxOutputTokens?.message;
   const temperatureError = errors?.temperature?.message;
   const callsError = errors?.search?.maxCalls?.message;
-  const update = (settings: ModelColumn["settings"]) =>
-    form.setValue("settings", settings, { shouldDirty: true, shouldValidate: true });
+  const update = (settings: ModelColumn["settings"]) => {
+    form.setValue("settings", settings, { shouldDirty: true });
+    // These inputs are controlled, not registered. Validating "settings" alone would drop the
+    // errors of the fields inside it, so validate the whole column.
+    void form.trigger();
+  };
   const submit = form.handleSubmit((value) => {
     if (!disabled && !issues.length) onApply(value);
   });

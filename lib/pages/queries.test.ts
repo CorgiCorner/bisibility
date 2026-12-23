@@ -7,6 +7,7 @@ const mocks = vi.hoisted(() => ({
   findMany: vi.fn(),
   ga4: vi.fn(),
   gsc: vi.fn(),
+  pageSpeed: vi.fn(),
   queryRaw: vi.fn(),
 }));
 
@@ -24,6 +25,9 @@ vi.mock("@/lib/db/prisma", () => ({
     projectDefaults: { findUnique: vi.fn(async () => null) },
     providerConnection: { findFirst: mocks.findFirst, findMany: mocks.findMany },
   },
+}));
+vi.mock("@/lib/pagespeed/credentials", () => ({
+  resolvePageSpeedCredentials: mocks.pageSpeed,
 }));
 vi.mock("@/lib/search-insights/sync/credentials", () => ({
   readSearchInsightsConnection: mocks.gsc,
@@ -170,6 +174,23 @@ describe("project page reads", () => {
       state: "beta",
     });
     expect(sources.find((source) => source.kind === "rank_tracker")?.state).toBe("connected");
+  });
+
+  it.each([
+    [{ source: "hosted" }, "connected"],
+    [{ source: "own" }, "connected"],
+    [null, "not_connected"],
+  ])("reads the PageSpeed state from the credential resolver: %o", async (credentials, state) => {
+    mocks.findFirst.mockResolvedValue({ id: "project_1", syncPauses: [] });
+    mocks.findMany.mockResolvedValue([]);
+    mocks.queryRaw.mockResolvedValue([]);
+    mocks.gsc.mockResolvedValue({ connection: null, problem: null });
+    mocks.ga4.mockResolvedValue({ connection: null, problem: null });
+    mocks.pageSpeed.mockResolvedValue(credentials);
+
+    const sources = await getProjectPageSources("project_1");
+    expect(mocks.pageSpeed).toHaveBeenCalledWith("project_1", expect.any(Date));
+    expect(sources.find((source) => source.kind === "pagespeed")?.state).toBe(state);
   });
 
   it("filters by tag and attaches that page's tags in one extra query", async () => {

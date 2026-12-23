@@ -113,7 +113,9 @@
         "invalid_key": "PageSpeed InsightsのAPIキーが拒否されました。",
         "no_sample": "このプロジェクトのページを選択してください。",
         "not_connected": "チェックする前にPageSpeed Insightsを連携してください。",
-        "quota": "PageSpeed Insightsの利用上限に達しました。しばらくしてから再試行してください。"
+        "quota": "PageSpeed Insightsの利用上限に達しました。しばらくしてから再試行してください。",
+        "included_project_limit": "このプロジェクトは、付属チェックの1日の上限に達しました。明日もう一度お試しいただくか、ご自身のPageSpeed Insights APIキーを追加してください。",
+        "included_unavailable": "付属チェックは現在ご利用いただけません。後でもう一度お試しいただくか、ご自身のPageSpeed Insights APIキーを追加してください。"
       },
       "milliseconds": "{value} ms",
       "needsWork": "改善が必要",

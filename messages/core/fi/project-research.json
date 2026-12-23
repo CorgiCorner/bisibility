@@ -231,6 +231,36 @@
       "difficultyUnavailable": "KD ei ole saatavilla",
       "cpcUnavailable": "CPC ei ole saatavilla",
       "trendAria": "Kuukausittainen hakuvolyymitrendi avainsanalle {keyword}"
+    },
+    "weakSpots": {
+      "column": "Heikot sivustot",
+      "count": "{count, plural, one {# heikko} other {# heikkoa}}",
+      "from": "sijalta {position} alkaen",
+      "none": "Ei heikkoja",
+      "unchecked": "Ei tarkistettu",
+      "unknown": "Vahvuus tuntematon",
+      "find": "Etsi heikot sivustot ({count, number})",
+      "limit": "Enintään {limit, number} avainsanaa kerralla",
+      "title": "Ketkä ovat Googlessa tänään",
+      "hint": "Tarkista, onko kymmenen kärjessä pieniä sivustoja, jotka voit ohittaa.",
+      "check": "Tarkista tämä avainsana",
+      "again": "Päivitä nyt",
+      "hard": "Ei yhtään heikkoa sivustoa. Läpimurto on tässä vaikeampi.",
+      "verdict": "{count, plural, one {# heikko sivusto} other {# heikkoa sivustoa}} kymmenen kärjessä, korkein sijalla {position}.",
+      "verdictUnknown": "{count, plural, one {# sivuston} other {# sivuston}} vahvuutta ei tiedetä, joten heikkoja sivustoja voi silti olla.",
+      "weak": "Heikko",
+      "own": "Oma sivustosi",
+      "address": "Osoite ei ole saatavilla",
+      "caption": "Luku on verkkotunnuksen vahvuus asteikolla 0-1000 linkkien perusteella, lähteenä DataForSEO. Tarkistettu {date}.",
+      "filters": "Heikot sivustot Googlessa",
+      "top": "Heikko sivusto {top} parhaan joukossa",
+      "threshold": "Heikko, kun verkkotunnuksen vahvuus on alle",
+      "quote": "Google-tulokset ja verkkotunnusten vahvuus: {count, plural, one {# avainsana} other {# avainsanaa}}",
+      "confirm": "Tarkista",
+      "running": "Etsitään heikkoja sivustoja",
+      "partial": "Tarkistamatta jäi {failed, number}, kun mukana oli {total, plural, one {# avainsana} other {# avainsanaa}}. Voit yrittää uudelleen.",
+      "unavailable": "Sijoitukset on tallennettu, mutta DataForSEO ei palauttanut verkkotunnusten vahvuutta. Varmista, että DataForSEO-tililläsi on pääsy Backlinks API:iin.",
+      "inProgress": "Näitä avainsanoja tarkistetaan jo. Yritä hetken kuluttua uudelleen."
     }
   }
 }

@@ -96,7 +96,7 @@ describe("KeywordsScopeLocationSelect", () => {
 
     const menu = screen.getByRole("menu", { name: "Location scope" });
     const paper = menu.closest<HTMLElement>("[data-ui-overlay]");
-    expect(paper).toHaveStyle({
+    expect(paper).toHaveInlineStyle({
       maxWidth: "calc(100vw - 32px)",
       minWidth: "min(280px, calc(100vw - 32px))",
       width: "max-content",

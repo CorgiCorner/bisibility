@@ -138,7 +138,9 @@
         "invalid_key": "A PageSpeed Insights elutasította az API-kulcsot.",
         "no_sample": "Futtass webhelyauditot az ellenőrizendő oldalak kiválasztásához.",
         "not_connected": "Ellenőrzés előtt csatlakoztasd a PageSpeed Insightsot.",
-        "quota": "A PageSpeed Insights kvótája kimerült. Próbáld újra később."
+        "quota": "A PageSpeed Insights kvótája kimerült. Próbáld újra később.",
+        "included_project_limit": "Ez a projekt elérte a benne foglalt ellenőrzések napi korlátját. Próbáld újra holnap, vagy add meg a saját PageSpeed Insights API-kulcsodat.",
+        "included_unavailable": "A benne foglalt ellenőrzések most nem érhetők el. Próbáld újra később, vagy add meg a saját PageSpeed Insights API-kulcsodat."
       },
       "goodHint": "Jó: LCP 2,5 s alatt, INP 200 ms alatt, CLS 0,1 alatt",
       "milliseconds": "{value} ms",

@@ -1,4 +1,5 @@
 import "server-only";
+import { databaseErrorReason } from "@/lib/db/transient-read";
 import { ModelColumnTransitionError } from "./column-state";
 import { isModelStorageBusy } from "./storage-busy";
 
@@ -13,6 +14,7 @@ export class ModelPlaygroundStoreError extends Error {
   constructor(
     readonly code: "invalid_snapshot" | "conflict" | "not_found" | "stale_lease" | "storage",
     readonly storageBusy = false,
+    readonly databaseReason = "unknown",
   ) {
     super(`Model Playground storage: ${code}.`);
   }
@@ -29,7 +31,11 @@ export async function storeTransaction<T>(
     if (error instanceof ModelPlaygroundStoreError) throw error;
     if (error instanceof ModelColumnTransitionError)
       throw new ModelPlaygroundStoreError("stale_lease");
-    throw new ModelPlaygroundStoreError("storage", isModelStorageBusy(error));
+    throw new ModelPlaygroundStoreError(
+      "storage",
+      isModelStorageBusy(error),
+      databaseErrorReason(error),
+    );
   }
 }
 

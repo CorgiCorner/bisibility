@@ -95,7 +95,7 @@ describe("DataTableHeader", () => {
 
     expect(headerGroup).toHaveClass("sticky", "bg-bg-elev");
     expect(headerRow).toHaveClass("bg-table-header-bg", "font-semibold");
-    expect(pinnedHeader).toHaveStyle({ backgroundColor: "var(--bg-elev)" });
+    expect(pinnedHeader).toHaveInlineStyle({ backgroundColor: "var(--bg-elev)" });
     expect(pinnedHeader).toHaveClass(
       "group-data-[scrolled=true]/table:shadow-[inset_-1px_0_0_var(--border)]",
     );

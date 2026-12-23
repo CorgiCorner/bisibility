@@ -231,6 +231,36 @@
       "difficultyUnavailable": "KD indisponibil",
       "cpcUnavailable": "CPC indisponibil",
       "trendAria": "Tendința lunară a volumului pentru {keyword}"
+    },
+    "weakSpots": {
+      "column": "Site-uri slabe",
+      "count": "{count, plural, one {# slab} few {# slabe} other {# slabe}}",
+      "from": "de pe locul {position}",
+      "none": "Niciunul slab",
+      "unchecked": "Neverificat",
+      "unknown": "Putere necunoscută",
+      "find": "Găsește site-uri slabe ({count, number})",
+      "limit": "Cel mult {limit, number} de cuvinte-cheie odată",
+      "title": "Cine este azi pe Google",
+      "hint": "Verifică dacă în primele 10 există site-uri mici pe care le poți depăși.",
+      "check": "Verifică acest cuvânt-cheie",
+      "again": "Actualizează acum",
+      "hard": "Niciun site slab. Aici este mai greu să te impui.",
+      "verdict": "{count, plural, one {# site slab} few {# site-uri slabe} other {# de site-uri slabe}} în top 10, cel mai sus pe locul {position}.",
+      "verdictUnknown": "Puterea este necunoscută pentru {count, plural, one {# site} few {# site-uri} other {# de site-uri}}, așa că pot exista totuși site-uri slabe.",
+      "weak": "Slab",
+      "own": "Site-ul tău",
+      "address": "Adresă indisponibilă",
+      "caption": "Numărul este puterea domeniului de la 0 la 1000, pe baza linkurilor, de la DataForSEO. Verificat pe {date}.",
+      "filters": "Site-uri slabe pe Google",
+      "top": "Site slab în top {top}",
+      "threshold": "Slab înseamnă putere a domeniului sub",
+      "quote": "Rezultate Google și puterea domeniilor pentru {count, plural, one {# cuvânt-cheie} few {# cuvinte-cheie} other {# de cuvinte-cheie}}",
+      "confirm": "Verifică",
+      "running": "Se caută site-uri slabe",
+      "partial": "Nu am putut verifica {failed, number} din {total, plural, one {# cuvânt-cheie} few {# cuvinte-cheie} other {# de cuvinte-cheie}}. Poți încerca din nou.",
+      "unavailable": "Pozițiile au fost salvate, dar DataForSEO nu a returnat puterea domeniilor. Verifică dacă ai acces la Backlinks API în contul tău DataForSEO.",
+      "inProgress": "Aceste cuvinte-cheie sunt deja în curs de verificare. Încearcă din nou imediat."
     }
   }
 }

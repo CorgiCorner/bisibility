@@ -93,7 +93,7 @@ describe("sitemap monitor core", () => {
     await expect(updateSitemapMonitor({ ...context, enabled: true })).rejects.toMatchObject({
       reason: "activation_required",
     });
-    expect(requestAccess).toHaveBeenCalledExactlyOnceWith(mocks.prisma, project.id);
+    expect(requestAccess).toHaveBeenCalledExactlyOnceWith(mocks.prisma, project.id, undefined);
     expect(mocks.prisma.projectSyncPause.deleteMany).toHaveBeenCalledTimes(0);
     expect(mocks.prisma.project.update).toHaveBeenCalledTimes(0);
     expect(mocks.writeAudit).toHaveBeenCalledTimes(0);

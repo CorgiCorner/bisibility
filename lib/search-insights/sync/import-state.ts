@@ -105,7 +105,8 @@ export async function markImportFailed(
       projectId,
       property,
       source,
-      pausedReason: { not: USER_PAUSE_REASON },
+      // SQL never matches a null reason with "not", and a running import has no reason.
+      OR: [{ pausedReason: null }, { pausedReason: { not: USER_PAUSE_REASON } }],
       state: { not: "failed" },
     },
   });

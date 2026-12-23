@@ -68,7 +68,9 @@
       "costHelp": "Costo facoltativo in USD di un controllo del posizionamento alla profondità configurata - per DataForSEO Live, la Top 10 va da circa 0,004 a 0,008 e la Top 100 da circa 0,022 a 0,044, perché un controllo può essere letto due volte. Nelle impostazioni del progetto puoi disattivare i risultati ripristinati per pagare una sola pagina per controllo.",
       "testPassedUnsavedMessage": "Verifica superata. Fai clic su {action} per salvare la connessione.",
       "connectionSaved": "Connessione a {provider} salvata.",
-      "connectionSavedTraffic": "Connessione a {provider} salvata. La sincronizzazione del traffico è in coda."
+      "connectionSavedTraffic": "Connessione a {provider} salvata. La sincronizzazione del traffico è in coda.",
+      "pagespeedIncludedHelp": "I controlli funzionano già senza chiave. Aggiungi la tua per usare la tua quota Google.",
+      "pagespeedGetKey": "Ottieni una chiave API da Google"
     },
     "oauth": {
       "gscSyncSchedule": "Se attive, le importazioni da Search Console e i controlli di indicizzazione delle pagine partono ogni giorno. Puoi metterli in pausa in Pianificazioni.",
@@ -200,7 +202,10 @@
       "ahrefsDescription": "Domain Rating giornaliero del tuo dominio. Questo endpoint è gratuito.",
       "notConnected": "Non connesso",
       "dataforseoDescription": "Monitoraggio del posizionamento, ricerca keyword e dati sui backlink. Fatturato da DataForSEO.",
-      "connectionPaused": "Connessione in pausa"
+      "connectionPaused": "Connessione in pausa",
+      "included": "Incluso",
+      "useOwnKey": "Usa la tua chiave",
+      "pagespeedIncludedDescription": "I controlli dei Core Web Vitals sono inclusi. Non serve alcuna configurazione."
     },
     "meta": {
       "labels": {

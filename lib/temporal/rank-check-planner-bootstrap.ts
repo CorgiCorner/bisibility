@@ -10,7 +10,7 @@ import {
   type BootstrapScheduleClient,
   type EnsureScheduleResult,
   ensureSingletonSchedule,
-  envValue,
+  envDuration,
 } from "./bootstrap";
 
 export const RANK_CHECK_PLANNER_SCHEDULE_ID = "planner-rank-check-runs";
@@ -21,7 +21,7 @@ export function isRankCheckPlannerEnabled() {
 }
 
 function plannerInterval() {
-  return envValue(process.env.RANK_CHECK_PLANNER_INTERVAL) ?? DEFAULT_RANK_CHECK_PLANNER_INTERVAL;
+  return envDuration(process.env.RANK_CHECK_PLANNER_INTERVAL, DEFAULT_RANK_CHECK_PLANNER_INTERVAL);
 }
 
 export function ensureRankCheckPlannerSchedule(

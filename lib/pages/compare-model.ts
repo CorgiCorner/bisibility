@@ -93,9 +93,7 @@ export type CompareGroupMath = {
 };
 
 export type CompareVerdict =
-  | { kind: "monitoring" }
-  | { kind: "not_enough" }
-  | { kind: "points"; points: number };
+  { kind: "monitoring" } | { kind: "not_enough" } | { kind: "points"; points: number };
 
 function sumDays(days: readonly string[], values: ReadonlyMap<string, number>) {
   return days.reduce((total, day) => total + (values.get(day) ?? 0), 0);

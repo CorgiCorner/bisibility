@@ -68,7 +68,9 @@
       "costHelp": "설정한 조회 범위에서 순위 조회 1회의 USD 비용이에요(선택). DataForSEO Live의 경우 조회 결과를 두 번 불러올 수 있어 상위 10위는 약 0.004~0.008, 상위 100위는 약 0.022~0.044예요. 조회당 한 페이지만 불러오도록 프로젝트 설정에서 복원된 결과 기능을 끌 수 있어요.",
       "testPassedUnsavedMessage": "테스트에 성공했어요. {action} 버튼을 눌러 연결을 저장하세요.",
       "connectionSaved": "{provider} 연결을 저장했어요.",
-      "connectionSavedTraffic": "{provider} 연결을 저장했어요. 트래픽 동기화가 대기 중이에요."
+      "connectionSavedTraffic": "{provider} 연결을 저장했어요. 트래픽 동기화가 대기 중이에요.",
+      "pagespeedIncludedHelp": "키가 없어도 이미 조회할 수 있어요. 내 Google 할당량을 사용하려면 키를 추가하세요.",
+      "pagespeedGetKey": "Google에서 API 키 받기"
     },
     "oauth": {
       "gscSyncSchedule": "Search Console 가져오기와 페이지 색인 검사는 켜 두면 매일 실행돼요. 스케줄에서 일시 중지할 수 있어요.",
@@ -200,7 +202,10 @@
       "ahrefsDescription": "내 도메인의 일별 Domain Rating이에요. 이 엔드포인트는 무료예요.",
       "notConnected": "연결되지 않음",
       "dataforseoDescription": "순위 추적, 키워드 리서치, 백링크 데이터를 제공해요. 요금은 DataForSEO가 청구해요.",
-      "connectionPaused": "연결 일시 중지됨"
+      "connectionPaused": "연결 일시 중지됨",
+      "included": "기본 제공",
+      "useOwnKey": "내 키 사용",
+      "pagespeedIncludedDescription": "Core Web Vitals 조회가 기본 제공돼요. 설정할 필요가 없어요."
     },
     "meta": {
       "labels": {

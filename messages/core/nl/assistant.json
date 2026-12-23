@@ -43,6 +43,13 @@
     "history": "Geschiedenis",
     "emptyHistory": "Nog geen gesprekken.",
     "empty": "Stel een vraag over dit project.",
+    "starters": {
+      "rankings": "Leg recente positiewijzigingen uit",
+      "visibility": "Vat de zichtbaarheid samen",
+      "competitors": "Onderzoek concurrenten",
+      "keywords": "Stel zoekwoorden voor",
+      "tracking": "Bereid tracking voor"
+    },
     "input": "Bericht aan de assistent",
     "send": "Verzenden",
     "stop": "Stoppen",
@@ -106,7 +113,11 @@
       "assistant_paused": "De AI-assistent is voorlopig gepauzeerd. Probeer het later opnieuw.",
       "team_daily_limit": "Je team heeft de daglimiet voor betaalde AI-credits bereikt. Die wordt om 00:00 UTC gereset; antwoorden met je eigen sleutel werken nog steeds.",
       "team_concurrency_limit": "Je team heeft al het maximale aantal betaalde AI-antwoorden tegelijk lopen. Wacht tot er een klaar is en probeer het opnieuw.",
-      "activation_required": "Activeer een betaald plan om deze actie uit te voeren."
+      "activation_required": "Activeer een betaald plan om deze actie uit te voeren.",
+      "consent_required": "Ga akkoord met het verzenden van gegevens naar de AI-provider voordat je een vraag stelt.",
+      "free_questions_used": "Je hebt al je gratis vragen gebruikt.",
+      "free_budget_exhausted": "De gratis vragen voor deze maand zijn op. Probeer het volgende maand opnieuw.",
+      "free_paused": "Gratis vragen zijn voorlopig gepauzeerd. Probeer het later opnieuw."
     },
     "statuses": {
       "proposed": "Voorgesteld",

@@ -321,7 +321,8 @@ const FAILED = new Set(["failed", "needs_reauth", "rate_limited", "not_connected
 // One scope for the run: the nested sessions, import and key-events gates reuse this decision.
 export const runIncrementalSync = (input: Parameters<typeof runIncrementalSyncImpl>[0]) =>
   withRequestAccessScope(async () => {
-    const refused = await activationRefusalOf(assertRequestAccess(input.projectId));
+    const access = assertRequestAccess(input.projectId, { dataSource: "gsc" });
+    const refused = await activationRefusalOf(access);
     if (refused) return { daysProcessed: 0, projectId: input.projectId, status: refused.reason };
     return withAnalyticsSyncScope(
       { projectId: input.projectId, provider: "gsc", trigger: input.analyticsTrigger ?? "unknown" },

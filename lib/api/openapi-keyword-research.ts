@@ -25,6 +25,14 @@ function withUnprocessable(operation: object) {
   };
 }
 
+function withProviderFailure(operation: object) {
+  const { responses } = operation as { responses: Record<string, object> };
+  return {
+    ...operation,
+    responses: { ...responses, "502": problemResponse("The provider request failed") },
+  };
+}
+
 export function keywordResearchPaths(input: {
   bearer: Bearer;
   ref: (name: keyof typeof schemas) => object;
@@ -40,6 +48,23 @@ export function keywordResearchPaths(input: {
               input.ref("KeywordMetricsResponse"),
               input.ref("KeywordMetricsRequest"),
               [{ $ref: "#/components/parameters/IdempotencyKey" }],
+            ),
+          ),
+        ),
+      ),
+    },
+    "/projects/{project_id}/keyword-weak-spots": {
+      post: withCreditsExhausted(
+        withProviderFailure(
+          withUnprocessable(
+            withRequiredBody(
+              input.bearer(
+                "Find or estimate weak spots in today's Google top 10 for up to 100 keywords. Requires write scope.",
+                "findKeywordWeakSpots",
+                input.ref("KeywordWeakSpotsResponse"),
+                input.ref("KeywordWeakSpotsRequest"),
+                [{ $ref: "#/components/parameters/IdempotencyKey" }],
+              ),
             ),
           ),
         ),

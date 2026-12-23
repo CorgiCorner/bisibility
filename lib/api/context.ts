@@ -1,5 +1,6 @@
 import type { ApiAnalyticsIdentity } from "@/lib/analytics/api-server";
 import type { Actor } from "@/lib/auth/authorize";
+import type { AppTokenPrincipal } from "./app-principal";
 import type { AuthenticatedApiKey, PersonalTokenAuth } from "./auth";
 import { ApiForbiddenError } from "./errors";
 import type { ApiRequestOrigin } from "./request-origin";
@@ -23,6 +24,8 @@ export type ApiContext = {
   // User id when the request is authenticated by a personal token; null for
   // project keys (which carry no user identity). Used for audit attribution.
   actorId?: string | null;
+  /** Set for a first-party app token: who asks, for work that outlives the request. */
+  appPrincipal?: AppTokenPrincipal | null;
   auth: ApiProjectAuth;
   headers: Headers;
   instance: string;

@@ -5,6 +5,7 @@ import { projectDefaultsPatchSchema } from "@/lib/schemas/project";
 import { testProviderConnectionSchema } from "@/lib/schemas/provider";
 import { alertCreateInput, alertUpdateInput } from "./alert-input";
 import { consentUpdate } from "./analytics-consent";
+import { assistantInputs } from "./assistant-inputs";
 import {
   cloudImportPackageSchema,
   importSessionChunkSchema,
@@ -21,11 +22,13 @@ import { promptTrackerOperationInputs } from "./operation-input-ai-tracking";
 import { noInput, type OperationInput, rawInput, zodInput } from "./operation-input-helpers";
 import { researchOperationInputs } from "./operation-input-research";
 import { pageQuery as sharedPageQuery } from "./pagination";
+import { refreshProjectSchema } from "./project-data-sources";
 import { apiCreateProjectSchema, projectPatchSchema } from "./projects";
 import { providerBudgetsPatchSchema } from "./provider-budgets";
 import { connectProviderActionSchema, providerSettingsSchema } from "./provider-service";
 import { pushTokenRegisterSchema } from "./push-tokens";
 import { rankCheckListQuerySchema } from "./rank-check-list-query";
+import { rankMoversQuerySchema } from "./rank-movers";
 import { createSavedKeywordsSchema } from "./saved-keywords";
 import {
   publicSchedulePreviewBody,
@@ -69,6 +72,7 @@ export const operationInputs = {
   updateSchedule: { body: zodInput(scheduleUpdateBody, { keys: "wire" }) },
   listSchedules: { query: zodInput(scheduleListQuerySchema, { keys: "wire" }) },
   getSchedule: noInput,
+  ...assistantInputs,
   ...modelPlaygroundInputs,
   getDomainVerification: noInput,
   issueDomainVerification: { body: zodInput(verificationInputSchema, { keys: "wire" }) },
@@ -165,6 +169,10 @@ export const operationInputs = {
   listProjectApiKeys: { query: pageQuery },
   // Read on the personal access token path only; project keys get a single project.
   listProjects: { query: zodPage },
+  listProjectSummaries: { query: zodPage },
+  getProjectDataSources: noInput,
+  listRankMovers: { query: zodInput(rankMoversQuerySchema) },
+  refreshProjectData: { body: zodInput(refreshProjectSchema) },
   listProviderBudgets: noInput,
   listProviders: { query: pageQuery },
   listRankChecks: { query: zodInput(rankCheckListQuerySchema, { keys: "wire" }) },

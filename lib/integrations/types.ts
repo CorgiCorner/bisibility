@@ -20,13 +20,7 @@ export type ProviderStatusKind = Extract<
 >;
 
 export type ProviderIconName =
-  | "chart"
-  | "database"
-  | "globe"
-  | "link"
-  | "magnifier"
-  | "table"
-  | "trend";
+  "chart" | "database" | "globe" | "link" | "magnifier" | "table" | "trend";
 
 export type CredentialField = {
   description?: string;
@@ -50,12 +44,7 @@ export type ProviderMetaLabelKey =
   | "state";
 
 export type ProviderMetaValueKey =
-  | "disabled"
-  | "enabled"
-  | "never"
-  | "notConnected"
-  | "notSelected"
-  | "ready";
+  "disabled" | "enabled" | "never" | "notConnected" | "notSelected" | "ready";
 
 /**
  * A meta row never carries display copy. The label is always a catalog key, and the value is
@@ -162,6 +151,8 @@ export type IntegrationProviderData = ProviderConnectionReadState & {
   };
   icon: ProviderIconName;
   id: string;
+  /** Works without a connection because the deployment supplies access; an own key is optional. */
+  included?: boolean;
   kind: ActiveIntegrationKind;
   logoDomain?: string;
   meta: readonly ProviderMetaRow[];

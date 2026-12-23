@@ -87,19 +87,22 @@ export function runBuild({
     if (result.status == null) return 1;
     if (result.status !== 0) return result.status;
   }
-  // prebuild and typegen create files the walk must see, including next-env.d.ts.
-  const generated = projects == null;
-  const typecheckProjects = projects ?? writeProjects();
-  const sliceNames = generated && writeProjects === writeTypecheckProjects
-    ? buildTypecheckSlices().map((slice) => slice.name)
-    : [];
-  const typecheckStatus = runTypecheckProjects({
-    spawn,
-    projects: typecheckProjects,
-    env: prepared,
-    sliceNames,
-  });
-  if (typecheckStatus !== 0) return typecheckStatus;
+  // Private CI sets this when its static job checks the same commit. Every other build checks types here.
+  if (prepared.CI_TYPES_CHECKED_SEPARATELY !== "1") {
+    // prebuild and typegen create files the walk must see, including next-env.d.ts.
+    const generated = projects == null;
+    const typecheckProjects = projects ?? writeProjects();
+    const sliceNames = generated && writeProjects === writeTypecheckProjects
+      ? buildTypecheckSlices().map((slice) => slice.name)
+      : [];
+    const typecheckStatus = runTypecheckProjects({
+      spawn,
+      projects: typecheckProjects,
+      env: prepared,
+      sliceNames,
+    });
+    if (typecheckStatus !== 0) return typecheckStatus;
+  }
   const buildEnv = { ...prepared, NEXT_TYPES_CHECKED_BEFORE_BUILD: "1" };
   // Exit the compiler before loading the compiled app for static generation.
   // Managed adapters expect both outputs in a single build invocation.

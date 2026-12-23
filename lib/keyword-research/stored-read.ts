@@ -6,6 +6,7 @@ import { demoResearchStorageState } from "@/lib/demo/research-storage";
 import { z } from "zod";
 import { annotateResearchRows, researchAnnotationScope } from "./result-annotation";
 import type { KeywordResearchRow, KeywordResearchSourceDiagnostic } from "./types";
+import { serpScope, withStoredSerpStrength } from "./weak-spots-store";
 
 const sourceSchema = z.enum(["idea", "related", "suggestion"]);
 const sourceDiagnosticSchema = z.object({
@@ -104,6 +105,7 @@ export async function findStoredKeywordResearch(input: {
     include: {
       project: {
         select: {
+          domain: true,
           keywords: { select: { locationRef: { select: { canonicalKey: true } }, text: true } },
           savedKeywords: {
             select: { countryCode: true, languageCode: true, normalizedText: true },
@@ -129,10 +131,17 @@ export async function findStoredKeywordResearch(input: {
     provider: snapshot.provider,
     requestKey: snapshot.requestKey,
     resultLimit: snapshot.resultLimit,
-    rows: annotateResearchRows(
-      parsed.rows,
-      snapshot.project,
-      researchAnnotationScope(snapshot.countryCode, snapshot.languageCode),
+    rows: await withStoredSerpStrength(
+      annotateResearchRows(
+        parsed.rows,
+        snapshot.project,
+        researchAnnotationScope(snapshot.countryCode, snapshot.languageCode),
+      ),
+      {
+        scope: serpScope(snapshot.countryCode, snapshot.languageCode),
+        projectDomain: snapshot.project.domain,
+        projectId: input.projectId,
+      },
     ),
     seed: snapshot.seed,
     sources: parsed.sources,

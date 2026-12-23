@@ -68,7 +68,9 @@
       "costHelp": "Voliteľné náklady v USD za jednu kontrolu pozície pri nastavenej hĺbke - pri DataForSEO Live je Top 10 približne od 0,004 do 0,008 a Top 100 približne od 0,022 do 0,044, pretože sa kontrola môže načítať dvakrát. V nastaveniach projektu môžeš obnovené výsledky vypnúť a načítať tak len jednu stránku na kontrolu.",
       "testPassedUnsavedMessage": "Test prebehol úspešne. Pripojenie uložíš kliknutím na {action}.",
       "connectionSaved": "Pripojenie {provider} je uložené.",
-      "connectionSavedTraffic": "Pripojenie {provider} je uložené. Synchronizácia návštevnosti je zaradená do radu."
+      "connectionSavedTraffic": "Pripojenie {provider} je uložené. Synchronizácia návštevnosti je zaradená do radu.",
+      "pagespeedIncludedHelp": "Kontroly fungujú aj bez kľúča. Pridaj vlastný, ak chceš využívať svoju kvótu Google.",
+      "pagespeedGetKey": "Získať API kľúč od Googlu"
     },
     "oauth": {
       "gscSyncSchedule": "Importy zo Search Console a kontroly indexovania stránok bežia denne, keď sú zapnuté. Pozastaviť ich môžeš v Harmonogramoch.",
@@ -200,7 +202,10 @@
       "ahrefsDescription": "Denný Domain Rating pre tvoju doménu. Tento koncový bod je bezplatný.",
       "notConnected": "Nepripojené",
       "dataforseoDescription": "Sledovanie pozícií, analýza kľúčových slov a údaje o spätných odkazoch. Účtuje to DataForSEO.",
-      "connectionPaused": "Pripojenie je pozastavené"
+      "connectionPaused": "Pripojenie je pozastavené",
+      "included": "Zahrnuté",
+      "useOwnKey": "Použiť vlastný kľúč",
+      "pagespeedIncludedDescription": "Kontroly Core Web Vitals sú zahrnuté. Netreba nič nastavovať."
     },
     "meta": {
       "labels": {

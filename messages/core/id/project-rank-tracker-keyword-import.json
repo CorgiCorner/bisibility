@@ -712,7 +712,7 @@
           "intent": "Intent",
           "urls": "URL",
           "wrongUrl": "Peringkat di URL yang salah",
-          "wrongUrlDescription": "URL yang mendapat peringkat berbeda dari URL target",
+          "wrongUrlDescription": "URL berperingkat berbeda dari URL target",
           "urlChanged": "URL berperingkat berubah",
           "urlChangedDescription": "Lebih dari satu URL pernah mendapat peringkat dalam riwayat pelacakan",
           "aiOverviewShown": "AI Overview tersimpan",

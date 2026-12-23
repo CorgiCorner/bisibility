@@ -1,15 +1,13 @@
 import { renderWithSearchInsightsMessages as render } from "@/i18n/test-support/render-with-feature-messages";
+import { stubElementSize } from "@/tests/element-size";
 import { screen, within } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { SearchInsightsQueriesTable } from "./SearchInsightsRowsTable";
 import { queryRows } from "./search-insights-row-test-fixtures";
 
 // The fill layout virtualizes its body; jsdom needs a non-zero scroll height to resolve the range.
-Object.defineProperty(HTMLElement.prototype, "offsetHeight", {
-  configurable: true,
-  get() {
-    return 1200;
-  },
+beforeAll(() => {
+  stubElementSize({ height: 1200 });
 });
 
 const HEADER = 42;

@@ -138,7 +138,9 @@
         "invalid_key": "PageSpeed Insights API ključ je odbijen.",
         "no_sample": "Pokrenite audit stranice da biste odabrali stranice za provjeru.",
         "not_connected": "Povežite PageSpeed Insights prije provjere.",
-        "quota": "Dosegnuta je kvota za PageSpeed Insights. Pokušajte kasnije."
+        "quota": "Dosegnuta je kvota za PageSpeed Insights. Pokušajte kasnije.",
+        "included_project_limit": "Ovaj je projekt dosegnuo dnevno ograničenje uključenih provjera. Pokušajte ponovno sutra ili dodajte vlastiti PageSpeed Insights API ključ.",
+        "included_unavailable": "Uključene provjere trenutačno nisu dostupne. Pokušajte kasnije ili dodajte vlastiti PageSpeed Insights API ključ."
       },
       "goodHint": "Dobro: LCP ispod 2,5 s, INP ispod 200 ms, CLS ispod 0,1",
       "milliseconds": "{value} ms",

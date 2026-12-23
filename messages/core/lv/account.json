@@ -266,7 +266,8 @@
           "write": "Mainīt projektu datus",
           "admin": "Pārvaldīt projektus un piekļuvi",
           "tokens": "Izveidot API marķierus",
-          "other": "Papildu atļauja: {scope}"
+          "other": "Papildu atļauja: {scope}",
+          "assistant": "Izmantot MI asistentu"
         }
       }
     },

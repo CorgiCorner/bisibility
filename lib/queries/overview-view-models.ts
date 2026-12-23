@@ -32,8 +32,7 @@ export type OverviewMetrics = {
   visibilityDelta: number | null;
 };
 export type RelativeTime =
-  | { kind: "justNow" | "yesterday" }
-  | { kind: "minutes" | "hours" | "days"; value: number };
+  { kind: "justNow" | "yesterday" } | { kind: "minutes" | "hours" | "days"; value: number };
 export type HighlightPositionState = "awaitingFirstCheck" | "noData" | "notRanked" | "ranked";
 export type HighlightNote =
   | { kind: "rankingUrl"; url: string | null }

@@ -239,7 +239,7 @@
       "clicksPerDayChartAria": "Klik per hari",
       "clicksSeries": "Klik",
       "clicksPerDayEmptyTitle": "Tidak ada klik pada periode ini",
-      "clicksPerDayEmptyDescription": "Google tidak melaporkan klik apa pun untuk properti ini pada hari final di periode ini.",
+      "clicksPerDayEmptyDescription": "Google tidak melaporkan klik apa pun untuk properti ini pada hari yang sudah final di periode ini.",
       "clicksPerDayLoading": "Memuat klik per hari",
       "signalBandSub": "Sudah mendapat tayangan, belum ada di tiga besar",
       "signalFailed": "Tidak dapat dihitung",

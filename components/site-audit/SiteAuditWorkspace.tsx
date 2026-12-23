@@ -138,7 +138,14 @@ function Workspace({
       readActiveAudits={activeAuditsAction ? () => activeAuditsAction({ projectId }) : undefined}
       verification={
         verification
-          ? { ...verification, projectId, onVerified: () => void allowanceQuery.refetch() }
+          ? {
+              ...verification,
+              projectId,
+              onVerified: () => {
+                void allowanceQuery.refetch();
+                router.refresh();
+              },
+            }
           : undefined
       }
     />

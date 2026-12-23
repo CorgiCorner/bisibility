@@ -17,7 +17,7 @@ import {
 import { keywordInclude, keywordResources } from "./resources";
 import { listResponse } from "./responses";
 
-function locationKeyParam(raw: string | undefined) {
+export function locationKeyParam(raw: string | undefined) {
   if (!raw) {
     return null;
   }

@@ -8,6 +8,7 @@ import {
 } from "@/components/auth/LoginEmailStep";
 import { OtpStep } from "@/components/auth/OtpStep";
 import { useSharedErrorMessages } from "@/components/i18n/useSharedErrorMessages";
+import { track } from "@/lib/analytics/client";
 import { authClient } from "@/lib/auth/client";
 import { emptyOtpDigits, type LoginFormValues, loginSchema } from "@/lib/auth/login-schema";
 import { resendSignInOtp } from "@/lib/auth/otp-resend";
@@ -22,7 +23,12 @@ import { presentWaitlistFailure } from "@/lib/ui/action-error";
 import { useHumanVerification } from "@/lib/verification/human-verification-client";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
-import { authErrorMessage, isEmailCapacityError, isSessionCreationBlocked } from "./login-errors";
+import {
+  authErrorMessage,
+  classifyOtpRequestFailure,
+  isSessionCreationBlocked,
+  resendOtpErrorMessage,
+} from "./login-errors";
 import { useAuthErrorMessages } from "./use-auth-error-messages";
 
 type LoginStep = "email" | "otp";
@@ -74,14 +80,19 @@ export function LoginForm({
   const [capacityMiss, setCapacityMiss] = useState<SignInCapacityMiss>(initialCapacityMiss);
   const cooldownTimer = useRef<ReturnType<typeof setInterval> | null>(null);
   const mounted = useRef(true);
+  const trackedInitialError = useRef(false);
   useEffect(() => {
     mounted.current = true;
+    if (initialErrorCode && !trackedInitialError.current) {
+      trackedInitialError.current = true;
+      track("login_failed", { method: "google", reason: "oauth_error" });
+    }
     return () => {
       mounted.current = false;
       if (cooldownTimer.current) clearInterval(cooldownTimer.current);
       cooldownTimer.current = null;
     };
-  }, []);
+  }, [initialErrorCode]);
   const form = useZodForm<LoginFormValues>(loginSchema, {
     defaultValues: { email: demoEmail ?? "", otp: emptyOtpDigits(), verificationToken: undefined },
     mode: "onSubmit",
@@ -94,22 +105,14 @@ export function LoginForm({
     cooldownTimer.current = null;
     setCooldownRemaining(0);
   }
-
   function startCooldown(seconds = resendCooldownSeconds) {
     clearCooldown();
     setCooldownRemaining(seconds);
     cooldownTimer.current = setInterval(() => {
-      setCooldownRemaining((current) => {
-        if (current <= 1) {
-          if (cooldownTimer.current) {
-            clearInterval(cooldownTimer.current);
-            cooldownTimer.current = null;
-          }
-
-          return 0;
-        }
-
-        return current - 1;
+      setCooldownRemaining((c) => {
+        if (c > 1) return c - 1;
+        clearCooldown();
+        return 0;
       });
     }, 1000);
   }
@@ -124,6 +127,7 @@ export function LoginForm({
 
   function handleOtpFailure(error: unknown) {
     const blocked = isSessionCreationBlocked(error);
+    track("login_failed", { method: "otp", reason: blocked ? "blocked" : "invalid_code" });
     setFormError(blocked ? authErrorMessage(error, errorMessages) : null);
     setAuthStatus(blocked ? "idle" : "error");
     if (blocked) return;
@@ -142,6 +146,7 @@ export function LoginForm({
 
   async function requestCode(values: LoginFormValues) {
     setFormError(null);
+    track("login_started", { method: "otp" });
     const result = await requestLoginCode({
       email: values.email,
       verificationToken: humanVerificationRequired ? (verification.token ?? undefined) : undefined,
@@ -156,15 +161,15 @@ export function LoginForm({
       startCooldown();
       return;
     }
-    if (isEmailCapacityError({ code: result.code })) {
-      setCapacityMiss("email");
-    } else if (result.code === "verification_failed" || result.code === "rate_limited") {
-      setFormError(presentWaitlistFailure(result.code, sharedErrors));
-    } else if (result.code === "EMAIL_NOT_CONFIGURED") {
-      setFormError(t("emailUnavailable.description"));
-    } else {
-      setFormError(t("login.status.codeSendFailed"));
-    }
+    const failure = classifyOtpRequestFailure(result.code, {
+      deliveryFailed: t("login.status.codeSendFailed"),
+      emailUnavailable: t("emailUnavailable.description"),
+      rateLimited: presentWaitlistFailure("rate_limited", sharedErrors),
+      verificationFailed: presentWaitlistFailure("verification_failed", sharedErrors),
+    });
+    track("login_failed", { method: "otp", reason: failure.reason });
+    if (failure.capacityMiss) setCapacityMiss(failure.capacityMiss);
+    if (failure.formError) setFormError(failure.formError);
     setEmailStepKey((key) => key + 1);
   }
 
@@ -176,6 +181,7 @@ export function LoginForm({
       return;
     }
 
+    track("login_started", { method: provider });
     setSocialProvider(provider);
     setFormError(null);
 
@@ -189,9 +195,11 @@ export function LoginForm({
       if (!mounted.current) return;
 
       if (response.error) {
+        track("login_failed", { method: provider, reason: "oauth_error" });
         setFormError(authErrorMessage(response.error, errorMessages));
       }
     } catch (error) {
+      track("login_failed", { method: provider, reason: "oauth_error" });
       if (mounted.current) setFormError(authErrorMessage(error, errorMessages));
     } finally {
       if (mounted.current) setSocialProvider(null);
@@ -201,36 +209,19 @@ export function LoginForm({
   async function verifyCode(values: LoginFormValues) {
     setFormError(null);
     const parsed = loginSchema.safeParse(values);
-
     if (!parsed.success) {
       for (const issue of parsed.error.issues) {
         const field = issue.path[0];
-
-        if (field === "email" || field === "otp") {
-          form.setError(field, { message: issue.message });
-        }
+        if (field === "email" || field === "otp") form.setError(field, { message: issue.message });
       }
       return;
     }
-
     const otp = parsed.data.otp.join("");
-
-    if (!/^\d{6}$/.test(otp)) {
-      form.setError("otp", { message: t("login.validation.otp") });
-      return;
-    }
-
+    if (!/^\d{6}$/.test(otp)) return form.setError("otp", { message: t("login.validation.otp") });
     setAuthStatus("verifying");
-    const response = await authClient.signIn.emailOtp({
-      email: parsed.data.email,
-      otp,
-    });
+    const response = await authClient.signIn.emailOtp({ email: parsed.data.email, otp });
     if (!mounted.current) return;
-
-    if (response.error) {
-      handleOtpFailure(response.error);
-      return;
-    }
+    if (response.error) return handleOtpFailure(response.error);
 
     setAuthStatus("idle");
     setResentCode(false);
@@ -260,20 +251,16 @@ export function LoginForm({
 
     if (!result.ok) {
       setResentCode(false);
-      if (result.retryAfter > 0) {
-        startCooldown(result.retryAfter);
-      }
-      if (result.code === "verification_failed") {
-        setFormError(t("login.status.verificationFailed"));
-      } else if (result.code === "rate_limited") {
-        setFormError(t("login.status.resendRateLimited"));
-      } else if (result.code === "capacity_exhausted") {
-        setFormError(t("login.status.emailCapacity"));
-      } else if (result.code === "EMAIL_NOT_CONFIGURED") {
-        setFormError(t("emailUnavailable.description"));
-      } else {
-        setFormError(t("login.status.resendFailed"));
-      }
+      if (result.retryAfter > 0) startCooldown(result.retryAfter);
+      setFormError(
+        resendOtpErrorMessage(result.code, {
+          capacity: t("login.status.emailCapacity"),
+          emailUnavailable: t("emailUnavailable.description"),
+          failed: t("login.status.resendFailed"),
+          rateLimited: t("login.status.resendRateLimited"),
+          verificationFailed: t("login.status.verificationFailed"),
+        }),
+      );
       return;
     }
 

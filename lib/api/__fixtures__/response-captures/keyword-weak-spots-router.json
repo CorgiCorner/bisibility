@@ -1,0 +1,683 @@
+{
+  "captures": [
+    {
+      "body": {
+        "cached_count": 0,
+        "checked_count": 0,
+        "checked_count_estimate": 2,
+        "cost_cents": 0,
+        "estimate": true,
+        "estimated_cost_cents": 2.944,
+        "failed_count": 0,
+        "payment": {
+          "id": "00000000-0000-4000-8000-000000000000",
+          "quote_token": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.0000000000000000000000000000000000000000000",
+          "expires_at": "2026-12-21T12:10:00.000Z",
+          "option": {
+            "id": "0000000000000000000000000000000000000000000000000000000000000000",
+            "connection_id": "conn_a00000000000000000000000",
+            "provider_id": "dataforseo",
+            "provider_label": "DataForSEO",
+            "funding_source": "byok",
+            "payable_unit": {
+              "kind": "currency",
+              "code": "USD"
+            }
+          },
+          "charge": {
+            "value": "0.02944",
+            "unit": {
+              "kind": "currency",
+              "code": "USD"
+            },
+            "certainty": "estimate"
+          },
+          "cache": {
+            "state": "mixed",
+            "free_until": null,
+            "window_seconds": 604800
+          },
+          "availability": {
+            "allowed": true,
+            "reason": null
+          },
+          "kind": "quote"
+        },
+        "payment_options": [
+          {
+            "id": "0000000000000000000000000000000000000000000000000000000000000000",
+            "connection_id": "conn_a00000000000000000000000",
+            "provider_id": "dataforseo",
+            "provider_label": "DataForSEO",
+            "funding_source": "byok",
+            "payable_unit": {
+              "kind": "currency",
+              "code": "USD"
+            }
+          }
+        ],
+        "provider": "DataForSEO",
+        "ranks_unavailable": false,
+        "rows": []
+      },
+      "contentType": "application/json",
+      "method": "POST",
+      "operationId": "findKeywordWeakSpots",
+      "path": "/projects/{project_id}/keyword-weak-spots",
+      "status": 200
+    },
+    {
+      "body": {
+        "cached_count": 0,
+        "checked_count": 1,
+        "cost_cents": 0.2,
+        "failed_count": 0,
+        "payment": {
+          "action_id": "00000000-0000-4000-8000-000000000000",
+          "quote_id": "00000000-0000-4000-8000-000000000000",
+          "option": {
+            "id": "0000000000000000000000000000000000000000000000000000000000000000",
+            "connection_id": "conn_a00000000000000000000000",
+            "provider_id": "dataforseo",
+            "provider_label": "DataForSEO",
+            "funding_source": "byok",
+            "payable_unit": {
+              "kind": "currency",
+              "code": "USD"
+            }
+          },
+          "state": "settled",
+          "charge": {
+            "value": "0",
+            "unit": {
+              "kind": "currency",
+              "code": "USD"
+            },
+            "certainty": "measured"
+          },
+          "kind": "receipt"
+        },
+        "provider": "DataForSEO",
+        "ranks_unavailable": true,
+        "rows": [
+          {
+            "keyword": "red shoes",
+            "serp_strength": {
+              "checked_at": "2026-12-21T12:00:00.000Z",
+              "results": [
+                {
+                  "domain": "red-shoes.example.org",
+                  "domain_rank": null,
+                  "own": false,
+                  "position": 1,
+                  "title": "Result 1",
+                  "url": "https://red-shoes.example.org/page"
+                }
+              ]
+            },
+            "weak_spots": {
+              "count": 0,
+              "first_position": null,
+              "threshold": 100,
+              "unknown_count": 1
+            }
+          }
+        ]
+      },
+      "contentType": "application/json",
+      "method": "POST",
+      "operationId": "findKeywordWeakSpots",
+      "path": "/projects/{project_id}/keyword-weak-spots",
+      "status": 200
+    },
+    {
+      "body": {
+        "cached_count": 0,
+        "checked_count": 1,
+        "cost_cents": 2.6,
+        "failed_count": 0,
+        "payment": {
+          "action_id": "00000000-0000-4000-8000-000000000000",
+          "quote_id": "00000000-0000-4000-8000-000000000000",
+          "option": {
+            "id": "0000000000000000000000000000000000000000000000000000000000000000",
+            "connection_id": "conn_a00000000000000000000000",
+            "provider_id": "dataforseo",
+            "provider_label": "DataForSEO",
+            "funding_source": "byok",
+            "payable_unit": {
+              "kind": "currency",
+              "code": "USD"
+            }
+          },
+          "state": "settled",
+          "charge": {
+            "value": "0",
+            "unit": {
+              "kind": "currency",
+              "code": "USD"
+            },
+            "certainty": "measured"
+          },
+          "kind": "receipt"
+        },
+        "provider": "DataForSEO",
+        "ranks_unavailable": false,
+        "rows": [
+          {
+            "keyword": "red shoes",
+            "serp_strength": {
+              "checked_at": "2026-12-21T12:00:00.000Z",
+              "results": [
+                {
+                  "domain": "example.com",
+                  "domain_rank": 5,
+                  "own": true,
+                  "position": 1,
+                  "title": "Result 1",
+                  "url": "https://example.com/page"
+                },
+                {
+                  "domain": "strong.org",
+                  "domain_rank": 100,
+                  "own": false,
+                  "position": 2,
+                  "title": "Result 2",
+                  "url": "https://strong.org/page"
+                },
+                {
+                  "domain": "unknown.org",
+                  "domain_rank": null,
+                  "own": false,
+                  "position": 3,
+                  "title": "Result 3",
+                  "url": "https://unknown.org/page"
+                },
+                {
+                  "domain": "zero.org",
+                  "domain_rank": 0,
+                  "own": false,
+                  "position": 4,
+                  "title": "Result 4",
+                  "url": "https://zero.org/page"
+                }
+              ]
+            },
+            "weak_spots": {
+              "count": 1,
+              "first_position": 4,
+              "threshold": 100,
+              "unknown_count": 1
+            }
+          }
+        ]
+      },
+      "contentType": "application/json",
+      "method": "POST",
+      "operationId": "findKeywordWeakSpots",
+      "path": "/projects/{project_id}/keyword-weak-spots",
+      "status": 200
+    },
+    {
+      "body": {
+        "cached_count": 0,
+        "checked_count": 1,
+        "cost_cents": 2.6036,
+        "failed_count": 1,
+        "payment": {
+          "action_id": "00000000-0000-4000-8000-000000000000",
+          "quote_id": "00000000-0000-4000-8000-000000000000",
+          "option": {
+            "id": "0000000000000000000000000000000000000000000000000000000000000000",
+            "connection_id": "conn_a00000000000000000000000",
+            "provider_id": "dataforseo",
+            "provider_label": "DataForSEO",
+            "funding_source": "byok",
+            "payable_unit": {
+              "kind": "currency",
+              "code": "USD"
+            }
+          },
+          "state": "settled",
+          "charge": {
+            "value": "0",
+            "unit": {
+              "kind": "currency",
+              "code": "USD"
+            },
+            "certainty": "measured"
+          },
+          "kind": "receipt"
+        },
+        "provider": "DataForSEO",
+        "ranks_unavailable": false,
+        "rows": [
+          {
+            "keyword": "red shoes",
+            "serp_strength": null,
+            "weak_spots": null
+          },
+          {
+            "keyword": "blue shoes",
+            "serp_strength": {
+              "checked_at": "2026-12-21T12:00:00.000Z",
+              "results": [
+                {
+                  "domain": "example.org",
+                  "domain_rank": 500,
+                  "own": false,
+                  "position": 1,
+                  "title": "Result 1",
+                  "url": "https://example.org/page"
+                }
+              ]
+            },
+            "weak_spots": {
+              "count": 0,
+              "first_position": null,
+              "threshold": 100,
+              "unknown_count": 0
+            }
+          }
+        ]
+      },
+      "contentType": "application/json",
+      "method": "POST",
+      "operationId": "findKeywordWeakSpots",
+      "path": "/projects/{project_id}/keyword-weak-spots",
+      "status": 200
+    },
+    {
+      "body": {
+        "cached_count": 0,
+        "checked_count": 2,
+        "cost_cents": 2.8108,
+        "failed_count": 0,
+        "payment": {
+          "action_id": "00000000-0000-4000-8000-000000000000",
+          "quote_id": "00000000-0000-4000-8000-000000000000",
+          "option": {
+            "id": "0000000000000000000000000000000000000000000000000000000000000000",
+            "connection_id": "conn_a00000000000000000000000",
+            "provider_id": "dataforseo",
+            "provider_label": "DataForSEO",
+            "funding_source": "byok",
+            "payable_unit": {
+              "kind": "currency",
+              "code": "USD"
+            }
+          },
+          "state": "settled",
+          "charge": {
+            "value": "0",
+            "unit": {
+              "kind": "currency",
+              "code": "USD"
+            },
+            "certainty": "measured"
+          },
+          "kind": "receipt"
+        },
+        "provider": "DataForSEO",
+        "ranks_unavailable": false,
+        "rows": [
+          {
+            "keyword": "red shoes",
+            "serp_strength": {
+              "checked_at": "2026-12-21T12:00:00.000Z",
+              "results": [
+                {
+                  "domain": "red-shoes.example.org",
+                  "domain_rank": 500,
+                  "own": false,
+                  "position": 1,
+                  "title": "Result 1",
+                  "url": "https://red-shoes.example.org/page"
+                }
+              ]
+            },
+            "weak_spots": {
+              "count": 0,
+              "first_position": null,
+              "threshold": 100,
+              "unknown_count": 0
+            }
+          },
+          {
+            "keyword": "blue shoes",
+            "serp_strength": {
+              "checked_at": "2026-12-21T12:00:00.000Z",
+              "results": [
+                {
+                  "domain": "blue-shoes.example.org",
+                  "domain_rank": 500,
+                  "own": false,
+                  "position": 1,
+                  "title": "Result 1",
+                  "url": "https://blue-shoes.example.org/page"
+                }
+              ]
+            },
+            "weak_spots": {
+              "count": 0,
+              "first_position": null,
+              "threshold": 100,
+              "unknown_count": 0
+            }
+          }
+        ]
+      },
+      "contentType": "application/json",
+      "method": "POST",
+      "operationId": "findKeywordWeakSpots",
+      "path": "/projects/{project_id}/keyword-weak-spots",
+      "status": 200
+    },
+    {
+      "body": {
+        "cached_count": 2,
+        "checked_count": 0,
+        "cost_cents": 0,
+        "failed_count": 0,
+        "payment": {
+          "action_id": "00000000-0000-4000-8000-000000000000",
+          "quote_id": "00000000-0000-4000-8000-000000000000",
+          "option": {
+            "id": "0000000000000000000000000000000000000000000000000000000000000000",
+            "connection_id": "conn_a00000000000000000000000",
+            "provider_id": "dataforseo",
+            "provider_label": "DataForSEO",
+            "funding_source": "byok",
+            "payable_unit": {
+              "kind": "currency",
+              "code": "USD"
+            }
+          },
+          "state": "free",
+          "charge": {
+            "value": "0",
+            "unit": {
+              "kind": "currency",
+              "code": "USD"
+            },
+            "certainty": "free"
+          },
+          "kind": "receipt"
+        },
+        "provider": "DataForSEO",
+        "ranks_unavailable": false,
+        "rows": [
+          {
+            "keyword": "red shoes",
+            "serp_strength": {
+              "checked_at": "2026-12-21T12:00:00.000Z",
+              "results": [
+                {
+                  "domain": "red-shoes.example.org",
+                  "domain_rank": 500,
+                  "own": false,
+                  "position": 1,
+                  "title": "Result 1",
+                  "url": "https://red-shoes.example.org/page"
+                }
+              ]
+            },
+            "weak_spots": {
+              "count": 0,
+              "first_position": null,
+              "threshold": 100,
+              "unknown_count": 0
+            }
+          },
+          {
+            "keyword": "blue shoes",
+            "serp_strength": {
+              "checked_at": "2026-12-21T12:00:00.000Z",
+              "results": [
+                {
+                  "domain": "blue-shoes.example.org",
+                  "domain_rank": 500,
+                  "own": false,
+                  "position": 1,
+                  "title": "Result 1",
+                  "url": "https://blue-shoes.example.org/page"
+                }
+              ]
+            },
+            "weak_spots": {
+              "count": 0,
+              "first_position": null,
+              "threshold": 100,
+              "unknown_count": 0
+            }
+          }
+        ]
+      },
+      "contentType": "application/json",
+      "method": "POST",
+      "operationId": "findKeywordWeakSpots",
+      "path": "/projects/{project_id}/keyword-weak-spots",
+      "status": 200
+    },
+    {
+      "body": {
+        "detail": "API key is not scoped to this project.",
+        "docs_url": "https://bisibility.com/docs/api/errors#forbidden",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/keyword-weak-spots",
+        "status": 403,
+        "title": "Forbidden",
+        "type": "https://bisibility.com/problems/forbidden"
+      },
+      "contentType": "application/problem+json",
+      "method": "POST",
+      "operationId": "findKeywordWeakSpots",
+      "path": "/projects/{project_id}/keyword-weak-spots",
+      "status": 403
+    },
+    {
+      "body": {
+        "detail": "Expected a v3 public resource ID.",
+        "docs_url": "https://bisibility.com/docs/api/errors#invalid_public_id",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/keyword-weak-spots",
+        "status": 400,
+        "title": "Invalid public ID",
+        "type": "https://bisibility.com/problems/invalid_public_id"
+      },
+      "contentType": "application/problem+json",
+      "method": "POST",
+      "operationId": "findKeywordWeakSpots",
+      "path": "/projects/{project_id}/keyword-weak-spots",
+      "status": 400
+    },
+    {
+      "body": {
+        "detail": "Missing bearer token.",
+        "docs_url": "https://bisibility.com/docs/api/errors#unauthorized",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/keyword-weak-spots",
+        "status": 401,
+        "title": "Unauthorized",
+        "type": "https://bisibility.com/problems/unauthorized"
+      },
+      "contentType": "application/problem+json",
+      "method": "POST",
+      "operationId": "findKeywordWeakSpots",
+      "path": "/projects/{project_id}/keyword-weak-spots",
+      "status": 401
+    },
+    {
+      "body": {
+        "detail": "No eligible keyword research source is connected. Reason: provider_not_connected.",
+        "docs_url": "https://bisibility.com/docs/api/errors#not_found",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/keyword-weak-spots",
+        "status": 404,
+        "title": "Not found",
+        "type": "https://bisibility.com/problems/not_found"
+      },
+      "contentType": "application/problem+json",
+      "method": "POST",
+      "operationId": "findKeywordWeakSpots",
+      "path": "/projects/{project_id}/keyword-weak-spots",
+      "status": 404
+    },
+    {
+      "body": {
+        "detail": "Request input failed validation.",
+        "docs_url": "https://bisibility.com/docs/api/errors#validation_failed",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/keyword-weak-spots",
+        "status": 400,
+        "title": "Validation failed",
+        "type": "https://bisibility.com/problems/validation_failed",
+        "errors": {
+          "formErrors": [],
+          "fieldErrors": {
+            "keywords": ["Too big: expected array to have <=100 items"]
+          }
+        }
+      },
+      "contentType": "application/problem+json",
+      "method": "POST",
+      "operationId": "findKeywordWeakSpots",
+      "path": "/projects/{project_id}/keyword-weak-spots",
+      "status": 400
+    },
+    {
+      "body": {
+        "detail": "Request input failed validation.",
+        "docs_url": "https://bisibility.com/docs/api/errors#validation_failed",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/keyword-weak-spots",
+        "status": 400,
+        "title": "Validation failed",
+        "type": "https://bisibility.com/problems/validation_failed",
+        "errors": {
+          "formErrors": [],
+          "fieldErrors": {
+            "location_key": ["Choose a supported location."]
+          }
+        }
+      },
+      "contentType": "application/problem+json",
+      "method": "POST",
+      "operationId": "findKeywordWeakSpots",
+      "path": "/projects/{project_id}/keyword-weak-spots",
+      "status": 400
+    },
+    {
+      "body": {
+        "detail": "Request input failed validation.",
+        "docs_url": "https://bisibility.com/docs/api/errors#validation_failed",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/keyword-weak-spots",
+        "status": 400,
+        "title": "Validation failed",
+        "type": "https://bisibility.com/problems/validation_failed",
+        "errors": {
+          "formErrors": [],
+          "fieldErrors": {
+            "max_cost_cents": ["Too small: expected number to be >=0"]
+          }
+        }
+      },
+      "contentType": "application/problem+json",
+      "method": "POST",
+      "operationId": "findKeywordWeakSpots",
+      "path": "/projects/{project_id}/keyword-weak-spots",
+      "status": 400
+    },
+    {
+      "body": {
+        "detail": "Review a current payment quote before running this action.",
+        "docs_url": "https://bisibility.com/docs/api/errors#conflict",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/keyword-weak-spots",
+        "status": 409,
+        "title": "Conflict",
+        "type": "https://bisibility.com/problems/conflict",
+        "details": {
+          "reason": "payment_quote_required"
+        }
+      },
+      "contentType": "application/problem+json",
+      "method": "POST",
+      "operationId": "findKeywordWeakSpots",
+      "path": "/projects/{project_id}/keyword-weak-spots",
+      "status": 409
+    },
+    {
+      "body": {
+        "detail": "The estimated provider cost exceeds max_cost_cents.",
+        "docs_url": "https://bisibility.com/docs/api/errors#cost_limit_exceeded",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/keyword-weak-spots",
+        "status": 422,
+        "title": "Cost limit exceeded",
+        "type": "https://bisibility.com/problems/cost_limit_exceeded",
+        "details": {
+          "estimated_cost_cents": 2.944
+        }
+      },
+      "contentType": "application/problem+json",
+      "method": "POST",
+      "operationId": "findKeywordWeakSpots",
+      "path": "/projects/{project_id}/keyword-weak-spots",
+      "status": 422
+    },
+    {
+      "body": {
+        "detail": "The provider account is restricted. Resolve the restriction with the provider before retrying.",
+        "docs_url": "https://bisibility.com/docs/api/errors#provider_unavailable",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/keyword-weak-spots",
+        "status": 422,
+        "title": "Provider unavailable",
+        "type": "https://bisibility.com/problems/provider_unavailable",
+        "details": {
+          "cost_cents": 0
+        }
+      },
+      "contentType": "application/problem+json",
+      "method": "POST",
+      "operationId": "findKeywordWeakSpots",
+      "path": "/projects/{project_id}/keyword-weak-spots",
+      "status": 422
+    },
+    {
+      "body": {
+        "detail": "The provider request failed. Review its retained payment status before retrying.",
+        "docs_url": "https://bisibility.com/docs/api/errors#provider_unavailable",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/keyword-weak-spots",
+        "status": 502,
+        "title": "Provider unavailable",
+        "type": "https://bisibility.com/problems/provider_unavailable",
+        "details": {
+          "payment": {
+            "action_id": "00000000-0000-4000-8000-000000000000",
+            "quote_id": "00000000-0000-4000-8000-000000000000",
+            "option": {
+              "id": "0000000000000000000000000000000000000000000000000000000000000000",
+              "connection_id": "conn_a00000000000000000000000",
+              "provider_id": "dataforseo",
+              "provider_label": "DataForSEO",
+              "funding_source": "byok",
+              "payable_unit": {
+                "kind": "currency",
+                "code": "USD"
+              }
+            },
+            "state": "settled",
+            "charge": {
+              "value": "0",
+              "unit": {
+                "kind": "currency",
+                "code": "USD"
+              },
+              "certainty": "measured"
+            },
+            "kind": "receipt"
+          }
+        }
+      },
+      "contentType": "application/problem+json",
+      "method": "POST",
+      "operationId": "findKeywordWeakSpots",
+      "path": "/projects/{project_id}/keyword-weak-spots",
+      "status": 502
+    }
+  ],
+  "source": "lib/api/keyword-weak-spots-router.test.ts"
+}

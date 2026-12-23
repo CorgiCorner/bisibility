@@ -18,7 +18,7 @@ describe("WorkspaceTile", () => {
       naturalWidth: { configurable: true, value: 32 },
     });
     fireEvent.load(probe);
-    expect(screen.getByTestId("workspace-tile-favicon")).toHaveStyle({
+    expect(screen.getByTestId("workspace-tile-favicon")).toHaveInlineStyle({
       backgroundImage: 'url("https://www.google.com/s2/favicons?domain=example.com&sz=32")',
       backgroundSize: "cover",
     });
@@ -39,7 +39,7 @@ describe("WorkspaceTile", () => {
 
     const layer = screen.getByTestId("workspace-tile-favicon");
     expect(layer).toHaveClass("bg-white");
-    expect(layer).toHaveStyle({
+    expect(layer).toHaveInlineStyle({
       backgroundImage: 'url("https://www.google.com/s2/favicons?domain=example.com&sz=32")',
       backgroundSize: "cover",
     });

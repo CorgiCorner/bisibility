@@ -55,15 +55,17 @@ describe("MCP tool dispatch", () => {
     vi.clearAllMocks();
   });
 
-  it("publishes the 156-tool standalone mirror and the hosted AI Search read", () => {
+  it("publishes the 162-tool standalone mirror and the hosted additions", () => {
     const definitions = getMcpToolDefinitions();
 
     expect(canonicalContract.map((tool) => tool.name)).toEqual(
-      MCP_TOOL_NAMES.filter((name) => name !== "get_ai_search_performance"),
+      MCP_TOOL_NAMES.filter(
+        (name) => !["get_ai_search_performance", "find_keyword_weak_spots"].includes(name),
+      ),
     );
-    expect(canonicalContract.length).toBe(156);
+    expect(canonicalContract.length).toBe(162);
     expect(definitions.map((tool) => tool.name)).toEqual(MCP_TOOL_NAMES);
-    expect(definitions).toHaveLength(157);
+    expect(definitions).toHaveLength(164);
     expect(definitions.some((tool) => tool.name === "preview_project_defaults")).toBe(true);
     expect(definitions.every((tool) => /^[a-z][a-z0-9_]*$/.test(tool.name))).toBe(true);
     expect(definitions.some((tool) => tool.name.startsWith("bisibility_"))).toBe(false);

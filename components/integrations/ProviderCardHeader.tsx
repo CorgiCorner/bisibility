@@ -13,7 +13,15 @@ export function ProviderCardHeader({
 }: Readonly<{
   provider: Pick<
     IntegrationProviderData,
-    "enabled" | "icon" | "logoDomain" | "name" | "primary" | "recovery" | "status" | "tint"
+    | "enabled"
+    | "icon"
+    | "included"
+    | "logoDomain"
+    | "name"
+    | "primary"
+    | "recovery"
+    | "status"
+    | "tint"
   >;
   canManageProviders: boolean;
 }>) {
@@ -34,6 +42,8 @@ export function ProviderCardHeader({
         <div className="mt-1 flex min-h-5 flex-wrap items-center gap-1.5">
           {provider.recovery?.paused ? (
             <StatusChip label={t("connectionPaused")} size="sm" tone="attention" />
+          ) : provider.included ? (
+            <StatusChip label={t("included")} size="sm" tone="positive" />
           ) : provider.status === "ready" || provider.status === "optional" ? (
             <StatusChip label={t("notConnected")} size="sm" tone="neutral" />
           ) : provider.status === "connected" && provider.enabled === false ? null : (

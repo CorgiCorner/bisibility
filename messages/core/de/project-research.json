@@ -231,6 +231,36 @@
       "difficultyUnavailable": "KD nicht verfügbar",
       "cpcUnavailable": "CPC nicht verfügbar",
       "trendAria": "Monatlicher Suchvolumen-Verlauf für {keyword}"
+    },
+    "weakSpots": {
+      "column": "Schwache Websites",
+      "count": "{count, plural, one {# schwache} other {# schwache}}",
+      "from": "ab Platz {position}",
+      "none": "Keine schwachen",
+      "unchecked": "Nicht geprüft",
+      "unknown": "Stärke unbekannt",
+      "find": "Schwache Websites finden ({count, number})",
+      "limit": "Bis zu {limit, number} Keywords auf einmal",
+      "title": "Wer heute bei Google rankt",
+      "hint": "Prüfe, ob in den Top 10 kleine Websites stehen, die du überholen kannst.",
+      "check": "Dieses Keyword prüfen",
+      "again": "Jetzt aktualisieren",
+      "hard": "Keine einzige schwache Website. Hier kommst du schwerer nach vorn.",
+      "verdict": "{count, plural, one {# schwache Website} other {# schwache Websites}} in den Top 10, die beste auf Platz {position}.",
+      "verdictUnknown": "Die Stärke von {count, plural, one {# Website} other {# Websites}} ist unbekannt. Schwache Websites sind hier also trotzdem möglich.",
+      "weak": "Schwach",
+      "own": "Deine Website",
+      "address": "Adresse nicht verfügbar",
+      "caption": "Die Zahl ist die Domainstärke von 0 bis 1000 auf Basis von Links, von DataForSEO. Geprüft am {date}.",
+      "filters": "Schwache Websites bei Google",
+      "top": "Schwache Website in den Top {top}",
+      "threshold": "Schwach heißt: Domainstärke unter",
+      "quote": "Google-Ergebnisse und Domainstärke für {count, plural, one {# Keyword} other {# Keywords}}",
+      "confirm": "Prüfen",
+      "running": "Schwache Websites werden gesucht",
+      "partial": "{failed, number} von {total, plural, one {# Keyword} other {# Keywords}} konnten nicht geprüft werden. Du kannst es erneut versuchen.",
+      "unavailable": "Die Positionen sind gespeichert, aber DataForSEO hat keine Domainstärke geliefert. Prüfe, ob dein DataForSEO-Konto Zugriff auf die Backlinks API hat.",
+      "inProgress": "Diese Keywords werden bereits geprüft. Versuche es gleich noch einmal."
     }
   }
 }

@@ -43,6 +43,13 @@
     "history": "Istorija",
     "emptyHistory": "Pokalbių dar nėra.",
     "empty": "Užduokite klausimą apie šį projektą.",
+    "starters": {
+      "rankings": "Paaiškink naujausius pozicijų pokyčius",
+      "visibility": "Apibendrink matomumą",
+      "competitors": "Ištirk konkurentus",
+      "keywords": "Pasiūlyk raktažodžių",
+      "tracking": "Paruošk stebėjimą"
+    },
     "input": "Rašyti padėjėjui",
     "send": "Siųsti",
     "stop": "Stabdyti",
@@ -106,7 +113,11 @@
       "assistant_paused": "AI padėjėjas šiuo metu pristabdytas. Pabandykite vėliau.",
       "team_daily_limit": "Jūsų komanda pasiekė šiandienos mokamų AI kreditų limitą. Jis atsinaujina vidurnaktį UTC laiku; atsakymai naudojant savą raktą toliau veikia.",
       "team_concurrency_limit": "Jūsų komanda jau vykdo maksimalų mokamų AI atsakymų skaičių. Palaukite, kol vienas baigsis, ir pabandykite dar kartą.",
-      "activation_required": "Šiam veiksmui atlikti reikia aktyvuoti mokamą planą."
+      "activation_required": "Šiam veiksmui atlikti reikia aktyvuoti mokamą planą.",
+      "consent_required": "Prieš klausdami sutikite, kad duomenys būtų siunčiami DI teikėjui.",
+      "free_questions_used": "Išnaudojote visus nemokamus klausimus.",
+      "free_budget_exhausted": "Šio mėnesio nemokami klausimai išnaudoti. Bandykite dar kartą kitą mėnesį.",
+      "free_paused": "Nemokami klausimai šiuo metu pristabdyti. Bandykite vėliau."
     },
     "statuses": {
       "proposed": "Pasiūlytas",

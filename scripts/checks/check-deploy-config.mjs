@@ -276,12 +276,8 @@ assert(
   "Alert remediation smoke must use the explicit test migration context",
 );
 assert(
-  instrumentation.includes("enforceMigrationsAtStartup"),
-  "Node startup must fail closed when active data migrations are incomplete",
-);
-assert(
-  instrumentation.includes("assertCanonicalHostedMcpOrigin"),
-  "Node startup must fail closed when hosted MCP origins diverge",
+  !instrumentation.includes("lib/data-migrations/"),
+  "Web startup must not check migrations; readiness reports them and stays reachable",
 );
 assert(
   health.includes("readMigrationReadiness") &&

@@ -12,12 +12,11 @@ import type { DataTableSort } from "@/components/ui/data-table/data-table-types"
 import type { ActionPaymentQuote } from "@/lib/action-payment/contract";
 import { formatPaymentAmount } from "@/lib/action-payment/format";
 import type { GroupedResearchRow } from "@/lib/keyword-research/grouping";
-import { BookmarkSimpleIcon as BookmarkSimple } from "@phosphor-icons/react/dist/csr/BookmarkSimple";
+import type { WeakSpotThreshold } from "@/lib/keyword-research/weak-spots";
 import { FunnelIcon as Funnel } from "@phosphor-icons/react/dist/csr/Funnel";
-import { PlusIcon as Plus } from "@phosphor-icons/react/dist/csr/Plus";
-import { XIcon as X } from "@phosphor-icons/react/dist/csr/X";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { type ReactNode, useMemo, useState } from "react";
+import { ResearchSelectionToolbar } from "./ResearchSelectionToolbar";
 import { researchResultsColumns } from "./research-results-columns";
 import {
   RESEARCH_RESULTS_DEFAULT_PAGE_SIZE,
@@ -28,6 +27,7 @@ import {
   researchResultsTableRows,
 } from "./research-results-table-state";
 import { ResearchExportMenu } from "./research-results-view";
+import type { WeakSpotControls } from "./weak-spot-controls";
 
 export type ResearchDeeperOffer = {
   cached: boolean;
@@ -59,7 +59,9 @@ type ResearchResultsTableProps = {
   selectedKeywords: string[];
   totalCount: number;
   storedFreshness?: StoredResultFreshnessData;
+  threshold?: WeakSpotThreshold;
   trackingMarketCount?: number;
+  weakSpots?: WeakSpotControls;
 };
 
 export function ResearchResultsTable({
@@ -81,12 +83,16 @@ export function ResearchResultsTable({
   seed,
   selectedKeywords,
   storedFreshness,
+  threshold,
   trackingMarketCount = 1,
+  weakSpots,
   metricsAvailable = true,
 }: Readonly<ResearchResultsTableProps>) {
   const locale = useLocale();
   const t = useTranslations("projectResearch.results");
   const columnsT = useTranslations("projectResearch.columns");
+  const weakSpotsT = useTranslations("projectResearch.weakSpots");
+  const weakSpotsRunning = weakSpots?.running;
   const format = useFormatter();
   const columnMessages = useMemo(
     () => ({
@@ -105,10 +111,11 @@ export function ResearchResultsTable({
         trendUnavailable: columnsT("trendUnavailable"),
         volume: columnsT("volume"),
         volumeUnavailable: columnsT("volumeUnavailable"),
+        weakSpots: weakSpotsT("column"),
       },
       formatNumber: (value: number) => format.number(value),
     }),
-    [columnsT, format],
+    [columnsT, format, weakSpotsT],
   );
   const [pagination, setPagination] = useState({
     page: 1,
@@ -125,8 +132,10 @@ export function ResearchResultsTable({
         messages: columnMessages,
         metricsAvailable,
         onToggleSave,
+        threshold,
+        weakSpotsRunning,
       }),
-    [canRemoveSaved, columnMessages, metricsAvailable, onToggleSave],
+    [canRemoveSaved, columnMessages, metricsAvailable, onToggleSave, threshold, weakSpotsRunning],
   );
   const tableRows = useMemo(() => researchResultsTableRows(rows), [rows]);
   const exportRows = useMemo(
@@ -137,65 +146,21 @@ export function ResearchResultsTable({
     () => researchResultsSelectionIds(tableRows, selectedKeywords),
     [selectedKeywords, tableRows],
   );
-  const checksPerRun = selectedKeywords.length * trackingMarketCount;
 
   return (
     <Card className="min-w-0 overflow-hidden p-0" size="md">
       {!readOnly && selectedKeywords.length > 0 ? (
-        <div
-          className="@container grid gap-2 border-b border-border bg-accent-soft px-4 py-2.5 @4xl:grid-cols-[minmax(0,1fr)_auto] @4xl:items-center"
-          data-testid="research-selection-toolbar"
-        >
-          <div
-            className="flex min-w-0 items-center justify-between gap-2 @4xl:justify-start"
-            data-testid="research-selection-summary"
-          >
-            <strong className="text-[12.5px] text-fg">
-              {t("selected", { count: selectedKeywords.length })}
-            </strong>
-            <Button
-              onClick={() => onSelectionChange?.([])}
-              size="sm"
-              startIcon={<X weight="regular" size={13} />}
-              variant="ghost"
-            >
-              {t("clear")}
-            </Button>
-          </div>
-          <div
-            className="grid grid-cols-1 gap-2 @lg:grid-cols-2 @4xl:flex @4xl:items-center"
-            data-testid="research-selection-actions"
-          >
-            <Button
-              className="w-full @4xl:w-auto"
-              onClick={() => {
-                const selected = new Set(selectedKeywords);
-                onSaveSelected?.(rows.filter((row) => selected.has(row.keyword)));
-              }}
-              size="sm"
-              startIcon={<BookmarkSimple weight="regular" size={14} />}
-              style={{
-                "--control-background-color": "var(--bg-sidebar)",
-                "--control-border": "1px solid var(--accent)",
-                "--control-color": "var(--accent-hover)",
-                "--control-hover-background-color": "var(--bg-sidebar)",
-                "--control-hover-border": "1px solid var(--accent-hover)",
-              }}
-              variant="secondary"
-            >
-              {t("saveForLater", { count: selectedKeywords.length })}
-            </Button>
-            <Button
-              className="w-full @4xl:w-auto"
-              onClick={onAddSelected}
-              size="sm"
-              startIcon={<Plus weight="regular" size={14} />}
-            >
-              {t("addToTracking", { count: selectedKeywords.length })}
-              {` ${t("checksPerRun", { count: checksPerRun })}`}
-            </Button>
-          </div>
-        </div>
+        <ResearchSelectionToolbar
+          onAdd={onAddSelected}
+          onClear={() => onSelectionChange?.([])}
+          onSave={() => {
+            const selected = new Set(selectedKeywords);
+            onSaveSelected?.(rows.filter((row) => selected.has(row.keyword)));
+          }}
+          selectedKeywords={selectedKeywords}
+          trackingMarketCount={trackingMarketCount}
+          weakSpots={weakSpots}
+        />
       ) : null}
       <div className="flex flex-wrap items-center gap-2.5 px-4 py-3">
         {search}
@@ -216,12 +181,12 @@ export function ResearchResultsTable({
               </span>
             ) : null}
           </Button>
-          <ResearchExportMenu rows={exportRows} seed={seed} />
+          <ResearchExportMenu rows={exportRows} seed={seed} threshold={threshold} />
         </div>
         {storedFreshness ? <StoredResultFreshness {...storedFreshness} /> : null}
       </div>
       <div
-        className="h-[620px] min-w-0 [&_.bv-research-save-toggle]:opacity-0 [&_.bv-research-save-toggle]:transition-[opacity,color] [&_[role=row]:hover_.bv-research-save-toggle]:opacity-100 [&_.bv-research-save-toggle:focus-visible]:opacity-100"
+        className="@container/results h-[620px] min-w-0 [&_.bv-research-save-toggle]:opacity-0 [&_.bv-research-save-toggle]:transition-[opacity,color] [&_[role=row]:hover_.bv-research-save-toggle]:opacity-100 [&_.bv-research-save-toggle:focus-visible]:opacity-100"
         data-testid="research-results-viewport"
       >
         <DataTable
@@ -250,7 +215,7 @@ export function ResearchResultsTable({
           paginationMode="client"
           rowClassName={(row) =>
             row.keyword === activeKeyword
-              ? "!bg-accent-soft ![--dt-row-background:var(--accent-soft)] shadow-[inset_2px_0_0_var(--accent)] [&_[data-column-id=selection]]:shadow-[inset_2px_0_0_var(--accent)]"
+              ? "!bg-accent-soft ![--dt-row-background:var(--accent-soft)]"
               : undefined
           }
           rows={tableRows}

@@ -106,7 +106,7 @@ describe("search-performance operation deadline", () => {
     await expect(listSearchPerformanceQueryStats(context(), projectId)).rejects.toMatchObject({
       reason: "activation_required",
     });
-    expect(access).toHaveBeenCalledWith("project");
+    expect(access).toHaveBeenCalledWith("project", { dataSource: "gsc", live: true });
     expect(mocks.fetchQueryStats).toHaveBeenCalledTimes(0);
     access.mockRestore();
   });

@@ -231,6 +231,36 @@
       "difficultyUnavailable": "Không có KD",
       "cpcUnavailable": "Không có CPC",
       "trendAria": "Xu hướng lượng tìm kiếm hằng tháng của {keyword}"
+    },
+    "weakSpots": {
+      "column": "Trang web yếu",
+      "count": "{count, plural, other {# yếu}}",
+      "from": "từ hạng {position}",
+      "none": "Không có trang yếu",
+      "unchecked": "Chưa kiểm tra",
+      "unknown": "Chưa rõ độ mạnh",
+      "find": "Tìm trang web yếu ({count, number})",
+      "limit": "Tối đa {limit, number} từ khóa mỗi lần",
+      "title": "Hôm nay ai đang có mặt trên Google",
+      "hint": "Kiểm tra xem trong top 10 có trang web nhỏ nào bạn có thể vượt qua không.",
+      "check": "Kiểm tra từ khóa này",
+      "again": "Làm mới ngay",
+      "hard": "Không có trang web yếu nào. Từ khóa này khó chen chân hơn.",
+      "verdict": "{count, plural, other {# trang web yếu}} trong top 10, cao nhất ở hạng {position}.",
+      "verdictUnknown": "Chưa rõ độ mạnh của {count, plural, other {# trang web}}, nên ở đây vẫn có thể có trang web yếu.",
+      "weak": "Yếu",
+      "own": "Trang web của bạn",
+      "address": "Không có địa chỉ",
+      "caption": "Con số là độ mạnh tên miền từ 0 đến 1000 dựa trên liên kết, theo DataForSEO. Đã kiểm tra {date}.",
+      "filters": "Trang web yếu trên Google",
+      "top": "Có trang web yếu trong top {top}",
+      "threshold": "Yếu khi độ mạnh tên miền dưới",
+      "quote": "Kết quả Google và độ mạnh tên miền cho {count, plural, other {# từ khóa}}",
+      "confirm": "Kiểm tra",
+      "running": "Đang tìm trang web yếu",
+      "partial": "Không thể kiểm tra {failed, number} trong số {total, plural, other {# từ khóa}}. Bạn có thể thử lại.",
+      "unavailable": "Đã lưu thứ hạng, nhưng DataForSEO không trả về độ mạnh tên miền. Hãy kiểm tra xem tài khoản DataForSEO của bạn có quyền truy cập Backlinks API không.",
+      "inProgress": "Các từ khóa này đang được kiểm tra. Hãy thử lại sau giây lát."
     }
   }
 }

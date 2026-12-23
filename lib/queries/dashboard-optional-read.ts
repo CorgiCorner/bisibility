@@ -1,8 +1,7 @@
 import { AuthorizationError } from "@/lib/auth/authorize";
 
 export type OptionalDashboardRead<T> =
-  | { state: "ready"; value: T }
-  | { state: "error"; value: null };
+  { state: "ready"; value: T } | { state: "error"; value: null };
 
 /** Reauthorization keeps denied or expired access outside optional widget failure handling. */
 export async function optionalDashboardRead<T>(

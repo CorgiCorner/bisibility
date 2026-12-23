@@ -14,6 +14,7 @@ function render(ui: ReactElement) {
   return renderWithFeatureMessages(ui, { messages: testMessages });
 }
 
+import { routerMock } from "@/tests/next-navigation";
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { useAddKeywordDrawerSave } from "./useAddKeywordDrawerSave";
@@ -55,11 +56,18 @@ const values = {
     cronExpression: null,
   },
 };
-function Harness({ mode }: { mode: "manual" | "csv" }) {
+function Harness({
+  mode,
+  addReturnHref,
+}: {
+  mode: "manual" | "csv";
+  addReturnHref?: string | null;
+}) {
   const { save, dialog } = useAddKeywordDrawerSave({
     projectId: "project",
     activeTab: mode,
     addKeywordsAction: mocks.batch,
+    addReturnHref,
     checkScheduleId: null,
     csvText: "keyword\nrank tracker",
     devices: ["desktop"],
@@ -101,6 +109,7 @@ for (const mode of ["manual", "csv"] as const)
       await waitFor(() => expect(action()).toHaveBeenCalledOnce());
       expect(screen.queryByRole("dialog")).toBeNull();
       expect(mocks.close).toHaveBeenCalledOnce();
+      expect(routerMock.push).not.toHaveBeenCalled();
     });
     it("confirms with the signed token", async () => {
       render(<Harness mode={mode} />);
@@ -151,3 +160,12 @@ for (const mode of ["manual", "csv"] as const)
       },
     );
   });
+
+it("redirects back to addReturnHref after saving keywords when provided", async () => {
+  mocks.preview.mockResolvedValue({ ...preview, requires_review: false, preview_token: null });
+  render(<Harness addReturnHref="/app/prj_1/getting-started" mode="manual" />);
+  fireEvent.click(screen.getByText("Save"));
+  await waitFor(() => expect(mocks.matrix).toHaveBeenCalledOnce());
+  expect(mocks.close).toHaveBeenCalledOnce();
+  expect(routerMock.push).toHaveBeenCalledWith("/app/prj_1/getting-started");
+});

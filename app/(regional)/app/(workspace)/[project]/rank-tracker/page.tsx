@@ -50,6 +50,7 @@ import {
   loadRankTrackerPageList,
   rankTrackerParamValue as paramValue,
   resolveRankTrackerPageQuery,
+  resolveRankTrackerReturnHref,
   rankTrackerUrlSearchParams as urlSearchParams,
 } from "./rank-tracker-page-data";
 import { SavedTab } from "./rank-tracker-saved-tab";
@@ -92,6 +93,9 @@ export default async function KeywordsPage({
     return SavedTab({ projectRef: publicId });
   }
   const openAddDrawer = paramValue(params?.add) === "1";
+  const addReturnHref = openAddDrawer
+    ? resolveRankTrackerReturnHref(publicId, paramValue(params?.returnTo))
+    : null;
   // A notification links to one run. The value is echoed into the page, so it is narrowed here:
   // anything that is not a rank-check run id names no run and gets no status row.
   const runParam = paramValue(params?.run);
@@ -265,6 +269,7 @@ export default async function KeywordsPage({
                 getFirstCheckRunPlanAction={getFirstCheckRunPlan}
                 initialAction={requestedAction}
                 initialAddOpen={openAddDrawer}
+                addReturnHref={addReturnHref}
                 initialViewConfig={keywordSavedViewConfig(query)}
                 importTopQueriesAction={importTopQueries}
                 initialDensity={density}

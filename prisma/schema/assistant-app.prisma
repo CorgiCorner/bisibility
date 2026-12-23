@@ -1,0 +1,44 @@
+/// A question asked from the first-party app. The run is stored first and a worker answers it, so
+/// no HTTP connection owns the model call. One row per run; a tool decision queues it again.
+model AssistantAppRun {
+  runId               String       @id
+  userId              String
+  clientId            String
+  /// Refresh token family of the sign-in that asked: client, user, sign-in time and, for the
+  /// browser flow, the authorization code. Native sign-in has no code and no consent row.
+  authTime            DateTime
+  authorizationCodeId String?
+  /// API scopes of the token that asked. Later steps never exceed them.
+  scopes              String[]
+  /// Screen the question came from: type and public ID only.
+  context             Json?
+  /// The question being answered: an earlier message when the run is a retry.
+  userMessageId       String
+  /// queued, running, waiting (for a tool decision) or done.
+  state               String       @default("queued")
+  /// Increases with every queued continuation, so each one runs at most once.
+  phase               Int          @default(1)
+  lastSeq             Int          @default(0)
+  requestedAt         DateTime     @default(now())
+  probeAt             DateTime     @default(now())
+  leaseUntil          DateTime?
+  finishedAt          DateTime?
+  run                 AssistantRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  events              AssistantRunEvent[]
+
+  @@index([state, probeAt])
+  @@map("assistant_app_runs")
+}
+
+/// Stored stream of an app run. Readers resume after the last sequence number they saw.
+model AssistantRunEvent {
+  runId     String
+  seq       Int
+  payload   Json
+  createdAt DateTime        @default(now())
+  appRun    AssistantAppRun @relation(fields: [runId], references: [runId], onDelete: Cascade)
+
+  @@id([runId, seq])
+  @@index([createdAt])
+  @@map("assistant_run_events")
+}

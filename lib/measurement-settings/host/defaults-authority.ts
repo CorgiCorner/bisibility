@@ -1,7 +1,9 @@
 import "server-only";
+import { liveAppSignInScopes } from "@/lib/api/app-sign-in-scopes";
 import { grantedApiScopes, hasApiScope, parseStoredApiScopes } from "@/lib/api/scope-policy";
 import { AuthorizationError } from "@/lib/auth/authorize";
 import { canProjectAction } from "@/lib/auth/capabilities";
+import { isFirstPartyApiOAuthClient } from "@/lib/auth/oauth-policy";
 import { isPublicIdOfType } from "@/lib/db/public-id-resources";
 import { definitionProjectScope } from "@/lib/measurement-definitions/access";
 import { DefinitionUnavailableError } from "@/lib/measurement-definitions/errors";
@@ -41,6 +43,14 @@ export async function assertDefaultsAuthority(
     if (!project) throw new AuthorizationError("forbidden");
     const scopes = await assertDefaultsProjectKey(tx, credential.id, project, write, now);
     return settingsHash("defaults-project-key", { projectId, keyId: credential.id, scopes });
+  }
+  if (credential.kind === "oauth_client" && isFirstPartyApiOAuthClient(credential.id)) {
+    if (write)
+      await tx.$queryRaw`SELECT id FROM "oauthClient" WHERE "clientId"=${credential.id} FOR SHARE`;
+    const app = { clientId: credential.id, userId: context.actor.id };
+    const scopes = await liveAppSignInScopes(tx, app, now);
+    if (!hasApiScope(scopes, "write")) throw new AuthorizationError("forbidden");
+    return settingsHash("defaults-app", { actorId: app.userId, clientId: app.clientId, scopes });
   }
   if (credential.kind === "oauth_client") {
     if (write) {

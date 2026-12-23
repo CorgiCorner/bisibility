@@ -15,6 +15,8 @@ import { useId, useState, useTransition } from "react";
 export type SiteAuditVerification = {
   projectId: string;
   initial: ReturnType<typeof verificationResource>;
+  gscInstallHref?: string | null;
+  providersHref?: string;
   onVerified: () => void;
 };
 
@@ -31,7 +33,9 @@ export function SiteAuditAllowancePanel({
 }>) {
   const t = useTranslations("projectSiteAudit");
   const format = useFormatter();
-  const [showVerification, setShowVerification] = useState(false);
+  const [showVerification, setShowVerification] = useState(
+    () => allowance.verification === "unverified" && allowance.maxPages === 0,
+  );
   const concurrent = atSiteAuditConcurrencyLimit(allowance);
   const selectedPlan =
     !concurrent && requested > allowance.maxPages
@@ -104,6 +108,8 @@ export function SiteAuditAllowancePanel({
         <DomainVerificationCard
           projectId={verification.projectId}
           initial={verification.initial}
+          gscInstallHref={verification.gscInstallHref ?? undefined}
+          providersHref={verification.providersHref}
           canEdit
           onVerified={verification.onVerified}
         />

@@ -58,15 +58,15 @@ describe("schedule member removal", () => {
     expect(cell).toHaveAttribute("data-column-id", "actions");
     expect(within(screen.getAllByRole("row").at(-1)!).getAllByRole("cell").at(-1)).toBe(cell);
     expect(table.style.getPropertyValue("--dt-col-actions")).toBe("64px");
-    expect(cell).toHaveStyle({ position: "sticky", right: "var(--dt-pin-actions)" });
+    expect(cell).toHaveInlineStyle({ position: "sticky", right: "var(--dt-pin-actions)" });
     expect(table.style.getPropertyValue("--dt-pin-actions")).toBe("0px");
-    expect(screen.getByRole("columnheader", { name: "Actions" })).toHaveStyle({
+    expect(screen.getByRole("columnheader", { name: "Actions" })).toHaveInlineStyle({
       position: "sticky",
       right: "var(--dt-pin-actions)",
     });
     table.scrollLeft = 160;
     fireEvent.scroll(table);
-    expect(cell).toHaveStyle({ position: "sticky", right: "var(--dt-pin-actions)" });
+    expect(cell).toHaveInlineStyle({ position: "sticky", right: "var(--dt-pin-actions)" });
     expect(menu).toBeVisible();
   });
   it("ignores stale hidden and undersized action preferences", () => {
@@ -85,7 +85,7 @@ describe("schedule member removal", () => {
     try {
       const menu = screen.getByRole("button", { name: "Actions for retained keyword" });
       expect(menu).toBeVisible();
-      expect(menu.closest('[role="cell"]')).toHaveStyle({
+      expect(menu.closest('[role="cell"]')).toHaveInlineStyle({
         position: "sticky",
         right: "var(--dt-pin-actions)",
       });
@@ -115,7 +115,7 @@ describe("schedule member removal", () => {
     expect(fetch).not.toHaveBeenCalled();
     expect(
       screen.getByRole("button", { name: "Actions for retained keyword" }).closest('[role="cell"]'),
-    ).toHaveStyle({ position: "sticky", right: "var(--dt-pin-actions)" });
+    ).toHaveInlineStyle({ position: "sticky", right: "var(--dt-pin-actions)" });
     expect(
       screen.getByTestId("schedule-editor-members").style.getPropertyValue("--dt-pin-actions"),
     ).toBe("0px");

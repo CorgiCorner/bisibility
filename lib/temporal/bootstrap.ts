@@ -9,7 +9,7 @@ import {
   ScheduleOverlapPolicy,
   type ScheduleSpec,
 } from "@temporalio/client";
-import { msToNumber } from "@temporalio/common";
+import { type Duration, msToNumber } from "@temporalio/common";
 import { TEMPORAL_TASK_QUEUE } from "./client";
 import { getSchedulerTemporalClient } from "./scheduler-client";
 
@@ -31,7 +31,7 @@ const DEFAULT_CATCHUP_WINDOW = "1 hour";
  * Overlap SKIP collapses buffered catch-up actions, making a wide window safe.
  */
 export function catchupWindow() {
-  return envValue(process.env.TEMPORAL_SCHEDULE_CATCHUP_WINDOW) ?? DEFAULT_CATCHUP_WINDOW;
+  return envDuration(process.env.TEMPORAL_SCHEDULE_CATCHUP_WINDOW, DEFAULT_CATCHUP_WINDOW);
 }
 
 // `getHandle` is optional for create-only test mocks; existing schedule convergence
@@ -72,6 +72,15 @@ export function isFalseyFlag(raw: string | undefined) {
 export function envValue(value: string | undefined) {
   const raw = value?.trim();
   return raw && raw.length > 0 ? raw : undefined;
+}
+
+/**
+ * Duration overridable by an env var. The text is not checked here: the SDK rejects an invalid
+ * duration when the Schedule is written, where the failure is logged for that Schedule alone
+ * instead of stopping the worker.
+ */
+export function envDuration(value: string | undefined, fallback: Duration): Duration {
+  return (envValue(value) as Duration | undefined) ?? fallback;
 }
 
 /** Calendar spec, overridable by a single cron expression env var. */
@@ -190,7 +199,7 @@ async function convergeExistingSchedule(
       ? description.spec.intervals?.[0]?.every
       : undefined;
     const specChanged =
-      Boolean(config.convergeSpec && desiredInterval !== undefined) &&
+      desiredInterval !== undefined &&
       msToNumber(desiredInterval) !== msToNumber(currentInterval ?? 0);
     const policyChanged = description.policies.catchupWindow !== desiredMs;
     const stateChanged = description.state?.paused === true;
