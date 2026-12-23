@@ -8,6 +8,7 @@ const {
   createSiteAuditRunMock,
   deploymentModeMock,
   ensureVerifiedMock,
+  isProjectDomainVerifiedMock,
   projectFindUniqueMock,
   readPolicyMock,
   readSiteAuditPageLimitMock,
@@ -23,6 +24,7 @@ const {
   createSiteAuditRunMock: vi.fn(),
   deploymentModeMock: vi.fn(),
   ensureVerifiedMock: vi.fn(),
+  isProjectDomainVerifiedMock: vi.fn(),
   projectFindUniqueMock: vi.fn(),
   readPolicyMock: vi.fn(),
   readSiteAuditPageLimitMock: vi.fn(),
@@ -47,6 +49,9 @@ vi.mock("@/lib/site-audit/budget-extension", () => ({
 }));
 vi.mock("@/lib/deployment/deployment", () => ({
   deploymentMode: deploymentModeMock,
+}));
+vi.mock("@/lib/domain-verification/status", () => ({
+  isProjectDomainVerified: isProjectDomainVerifiedMock,
 }));
 vi.mock("./policy", () => ({
   readOverviewRefreshPolicy: readPolicyMock,
@@ -82,6 +87,7 @@ describe("refreshProjectOverview", () => {
     vi.clearAllMocks();
     readPolicyMock.mockResolvedValue(DEFAULT_OVERVIEW_REFRESH_POLICY);
     deploymentModeMock.mockReturnValue("cloud");
+    isProjectDomainVerifiedMock.mockResolvedValue(false);
     resolveOwnersPaidMock.mockResolvedValue(new Set<string>());
     siteAuditWorkerAvailableMock.mockResolvedValue(true);
     ensureVerifiedMock.mockResolvedValue({ status: "fetched" });
@@ -96,23 +102,24 @@ describe("refreshProjectOverview", () => {
   });
 
   it("uses plan-included snapshot refresh for Cloud verified domain with inherit schedule", async () => {
+    isProjectDomainVerifiedMock.mockResolvedValue(true);
     projectFindUniqueMock.mockResolvedValue({
       id: "prj_1",
       publicId: "prj_pub_1",
       name: "Example",
       domain: "example.com",
-      domainVerifiedAt: new Date("2026-11-01T00:00:00Z"),
       ownerId: "usr_1",
       isSample: false,
       writeMode: "active",
       updatedAt: NOW,
       owner: { deactivatedAt: null },
       overviewSchedule: null,
-      locations: [],
+      markets: [],
     });
 
     const result = await refreshProjectOverview("prj_1", NOW);
     expect(result).toEqual({ status: "succeeded" });
+    expect(isProjectDomainVerifiedMock).toHaveBeenCalledWith("prj_1", "example.com");
     expect(ensureVerifiedMock).toHaveBeenCalledWith({
       projectId: "prj_1",
       method: "scheduled",
@@ -129,7 +136,6 @@ describe("refreshProjectOverview", () => {
       publicId: "prj_pub_u",
       name: "Unverified Free",
       domain: "free.example.com",
-      domainVerifiedAt: null,
       ownerId: "usr_free",
       isSample: false,
       writeMode: "active",
@@ -147,7 +153,7 @@ describe("refreshProjectOverview", () => {
         lastBacklinksAt: null,
         lastSiteAuditAt: null,
       },
-      locations: [],
+      markets: [],
     });
     await expect(refreshProjectOverview("prj_free_unverified", NOW)).resolves.toEqual({
       status: "skipped",
@@ -155,6 +161,7 @@ describe("refreshProjectOverview", () => {
     });
     expect(createSiteAuditRunMock).not.toHaveBeenCalled();
 
+    isProjectDomainVerifiedMock.mockResolvedValue(true);
     const ninetyDaysAgo = new Date(NOW.getTime() - 90 * 24 * 60 * 60 * 1000);
     sessionFindFirstMock.mockResolvedValue({ updatedAt: ninetyDaysAgo });
     auditLogFindFirstMock.mockResolvedValue(null);
@@ -163,7 +170,6 @@ describe("refreshProjectOverview", () => {
       publicId: "prj_pub_d",
       name: "Dormant Free",
       domain: "dormant.example.com",
-      domainVerifiedAt: ninetyDaysAgo,
       ownerId: "usr_free",
       isSample: false,
       writeMode: "active",
@@ -181,7 +187,7 @@ describe("refreshProjectOverview", () => {
         lastBacklinksAt: null,
         lastSiteAuditAt: null,
       },
-      locations: [],
+      markets: [],
     });
     await expect(refreshProjectOverview("prj_free_dormant", NOW)).resolves.toEqual({
       status: "skipped",
@@ -205,7 +211,6 @@ describe("refreshProjectOverview", () => {
       publicId: "prj_pub_2",
       name: "OSS Example",
       domain: "example.org",
-      domainVerifiedAt: null,
       ownerId: "usr_2",
       isSample: false,
       writeMode: "active",
@@ -223,7 +228,16 @@ describe("refreshProjectOverview", () => {
         lastBacklinksAt: null,
         lastSiteAuditAt: null,
       },
-      locations: [{ countryCode: "PL", kind: "country", primaryGeoCode: 2616, languageCode: "pl" }],
+      markets: [
+        {
+          location: {
+            countryCode: "PL",
+            kind: "country",
+            primaryGeoCode: 2616,
+            languageCode: "pl",
+          },
+        },
+      ],
     });
 
     const result = await refreshProjectOverview("prj_2", NOW);
@@ -262,7 +276,6 @@ describe("refreshProjectOverview", () => {
       publicId: "prj_pub_3",
       name: "Net Example",
       domain: "example.net",
-      domainVerifiedAt: null,
       ownerId: "usr_3",
       isSample: false,
       writeMode: "active",
@@ -280,7 +293,7 @@ describe("refreshProjectOverview", () => {
         lastBacklinksAt: null,
         lastSiteAuditAt: null,
       },
-      locations: [],
+      markets: [],
     });
 
     const result = await refreshProjectOverview("prj_3", NOW);

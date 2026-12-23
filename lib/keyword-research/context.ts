@@ -17,6 +17,7 @@ export async function keywordResearchProject(projectId: string) {
   return prisma.project.findFirst({
     select: {
       defaults: { include: { locationRef: true } },
+      domain: true,
       id: true,
       ownerId: true,
       lookupCacheTtlSeconds: true,
@@ -87,7 +88,7 @@ export function hasResearchCapabilities(provider: SerpProvider, mode?: KeywordRe
 
 export function eligibleResearchConnections(
   project: Pick<KeywordResearchProject, "providerConnections">,
-  capability: "metrics" | "research",
+  capability: "metrics" | "research" | "weak-spots",
   mode?: KeywordResearchMode,
 ) {
   return project.providerConnections.flatMap((connection) => {
@@ -95,7 +96,10 @@ export function eligibleResearchConnections(
     const eligible =
       capability === "metrics"
         ? typeof provider.fetchKeywordMetrics === "function"
-        : hasResearchCapabilities(provider, mode);
+        : capability === "weak-spots"
+          ? typeof provider.fetchOrganicTop === "function" &&
+            typeof provider.fetchDomainRanks === "function"
+          : hasResearchCapabilities(provider, mode);
     return eligible ? [{ connection, provider }] : [];
   });
 }

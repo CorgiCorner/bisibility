@@ -266,7 +266,8 @@
           "write": "Projectgegevens wijzigen",
           "admin": "Projecten en toegang beheren",
           "tokens": "API-tokens maken",
-          "other": "Extra recht: {scope}"
+          "other": "Extra recht: {scope}",
+          "assistant": "De AI-assistent gebruiken"
         }
       }
     },

@@ -348,7 +348,7 @@
     },
     "dataCache": {
       "title": "Penggunaan ulang hasil",
-      "description": "Dalam rentang ini, pemeriksaan ulang mengembalikan hasil tersimpan seharga $0 alih-alih mengirim permintaan penyedia baru.",
+      "description": "Dalam rentang ini, pemeriksaan ulang mengembalikan hasil tersimpan seharga $0 alih-alih mengirim permintaan baru ke provider.",
       "help": "Dipakai bersama oleh semua modul di proyek ini. Masa pakai yang lebih singkat juga membatasi hasil yang sudah ada; masa pakai yang lebih lama berlaku untuk hasil yang baru diambil. Laporan tersimpan, riwayat pengukuran, dan kuitansi pembayaran tetap disimpan.",
       "lifetime": "Pakai ulang hasil selama",
       "default": "Default",

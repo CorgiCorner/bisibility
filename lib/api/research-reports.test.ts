@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { getStoredResearchReport } from "./research-reports";
 import { handleApiRequest } from "./router";
 
 const mocks = vi.hoisted(() => ({
@@ -328,5 +329,24 @@ describe("stored research reports reads", () => {
       seed: "rank tracker",
       state: "fresh",
     });
+  });
+
+  it("keeps the stored result pages of the app out of the documented report", async () => {
+    mocks.findKeywordResearch.mockResolvedValue({
+      ...keywordResearchReport,
+      rows: [{ keyword: "red shoes", serpStrength: { checkedAt: "2026-08-13", results: [] } }],
+    });
+    const url = `https://example.com/api?seed=rank%20tracker`;
+    const response = await getStoredResearchReport(
+      {
+        auth: { project },
+        headers: new Headers(),
+        request: new Request(url),
+        url: new URL(url),
+      } as unknown as Parameters<typeof getStoredResearchReport>[0],
+      projectPublicId,
+      "keyword_research",
+    );
+    expect((await response.json()).data.rows).toEqual([{ keyword: "red shoes" }]);
   });
 });

@@ -12,6 +12,8 @@ const bakedRuntimeEnv = vi.hoisted(() => ({ sentryDsn: undefined as string | und
 // A real sweep would keep an interval alive in the shared unit worker and later resolve another
 // file's database mock, so startup is observed without starting it.
 const startModelPlaygroundRecoverySweep = vi.hoisted(() => vi.fn(() => ({ close() {} })));
+const assertMigrationsReady = vi.hoisted(() => vi.fn());
+const readMigrationReadiness = vi.hoisted(() => vi.fn());
 
 vi.mock("@sentry/nextjs", () => {
   sdkModuleLoaded();
@@ -25,9 +27,6 @@ vi.mock("../../sentry.edge.config", () => {
   edgeConfigLoaded();
   return {};
 });
-vi.mock("../../lib/deployment/canonical-mcp-origin", () => ({
-  assertCanonicalHostedMcpOrigin: vi.fn(),
-}));
 vi.mock("../../lib/deployment/deprecated-inspection-budget", () => ({
   warnDeprecatedInspectionDailyBudget: vi.fn(),
 }));
@@ -35,8 +34,9 @@ vi.mock("../../lib/deployment/runtime-env.generated", () => {
   if (bakedRuntimeEnv.sentryDsn) process.env.SENTRY_DSN = bakedRuntimeEnv.sentryDsn;
   return {};
 });
-vi.mock("../../lib/data-migrations/startup", () => ({
-  enforceMigrationsAtStartup: vi.fn(async () => {}),
+vi.mock("../../lib/data-migrations/readiness", () => ({
+  assertMigrationsReady,
+  readMigrationReadiness,
 }));
 vi.mock("../../lib/model-playground/recovery-schedule", () => ({
   startModelPlaygroundRecoverySweep,
@@ -50,6 +50,9 @@ const ENV_KEYS = [
   "RANK_CHECK_SCHEDULER_MODE",
   "RANK_CHECK_RECONCILER_ENABLED",
   "RANK_CHECK_DISPATCHER_ENABLED",
+  "BETTER_AUTH_URL",
+  "DEPLOYMENT_MODE",
+  "SITE_URL",
 ] as const;
 
 // vi.doMock inside a test replaces the registry entry for the rest of the file, and a
@@ -91,6 +94,8 @@ describe("server instrumentation", () => {
     sentry.captureRequestError.mockReset();
     sentry.getActiveSpan.mockReset();
     sdkModuleLoaded.mockReset();
+    assertMigrationsReady.mockReset();
+    readMigrationReadiness.mockReset();
   });
 
   afterEach(async () => {
@@ -109,12 +114,9 @@ describe("server instrumentation", () => {
     process.env.NEXT_RUNTIME = "nodejs";
     process.env.RANK_CHECK_SCHEDULER_MODE = "legacy";
     const instrumentation = await import("../../instrumentation");
-    const { enforceMigrationsAtStartup } = await import("../data-migrations/startup");
-    vi.mocked(enforceMigrationsAtStartup).mockClear();
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     try {
       await expect(instrumentation.register()).resolves.toBeUndefined();
-      expect(enforceMigrationsAtStartup).toHaveBeenCalledOnce();
       expect(startModelPlaygroundRecoverySweep).toHaveBeenCalled();
       expect(warn).toHaveBeenCalledWith(
         expect.stringContaining("Retired configuration is ignored"),
@@ -122,6 +124,29 @@ describe("server instrumentation", () => {
     } finally {
       warn.mockRestore();
     }
+  });
+
+  it("starts the web server without a migration check, so readiness can report it", async () => {
+    process.env.NEXT_RUNTIME = "nodejs";
+    assertMigrationsReady.mockRejectedValue(new Error("Prisma schema migrations are pending"));
+    readMigrationReadiness.mockResolvedValue("incomplete");
+
+    const instrumentation = await import("../../instrumentation");
+
+    await expect(instrumentation.register()).resolves.toBeUndefined();
+    expect(assertMigrationsReady).not.toHaveBeenCalled();
+    expect(readMigrationReadiness).not.toHaveBeenCalled();
+  });
+
+  it("starts the web server when its public origins differ", async () => {
+    process.env.NEXT_RUNTIME = "nodejs";
+    process.env.DEPLOYMENT_MODE = "self-host";
+    process.env.SITE_URL = "https://app.example.com";
+    process.env.BETTER_AUTH_URL = "https://auth.example.com";
+
+    const instrumentation = await import("../../instrumentation");
+
+    await expect(instrumentation.register()).resolves.toBeUndefined();
   });
 
   it("does not load the reporting SDK on the server when no DSN is configured", async () => {

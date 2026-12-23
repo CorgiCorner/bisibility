@@ -147,7 +147,7 @@
       "credits": "크레딧",
       "creditsScope": "이 프로젝트에서 사용한 Bisibility 크레딧",
       "providersTitle": "프로바이더 한도",
-      "providersDescription": "프로바이더별 월 한도(선택)예요. 앱과 API 및 에이전트를 따로 설정해요.",
+      "providersDescription": "프로바이더별 월 한도(선택)예요. 앱용과 API 및 에이전트용으로 따로 설정해요.",
       "ownKeyTag": "내 키",
       "creditsTag": "크레딧",
       "usedOf": "{limit} 중 {used}",

@@ -14,13 +14,16 @@ vi.mock("@/lib/api/auth", () => ({
   authenticateBearer: mocks.bearer,
 }));
 vi.mock("@/lib/auth/auth", () => ({
+  auth: {},
   AUTH_URL: "https://example.org",
   AUTH_URL_CONFIGURED: true,
   MCP_RESOURCE_URL: "https://example.com/api/mcp",
 }));
 vi.mock("@/lib/db/prisma", () => ({ prisma: { user: { findUnique: mocks.user } } }));
 vi.mock("@/lib/queries/oauth-consent", () => ({ getOAuthClientScopePolicy: mocks.policy }));
-vi.mock("better-auth/oauth2", () => ({ verifyBearerToken: mocks.verify }));
+vi.mock("@better-auth/oauth-provider/resource-client", () => ({
+  oauthProviderResourceClient: () => ({ getActions: () => ({ verifyBearerToken: mocks.verify }) }),
+}));
 vi.mock("@/lib/redis/redis", () => ({ redisConfigured: () => true, getRedisClient: mocks.redis }));
 vi.mock("./server", () => ({ createBisibilityMcpServer: mocks.server }));
 

@@ -1,3 +1,4 @@
+import { assertKnownWeakSpotsInput } from "./keyword-weak-spots-contract";
 import { operationPath } from "./operation-path";
 import type { JsonObject } from "./types";
 
@@ -48,10 +49,12 @@ export function dispatchKeywordResearchTool(
   if (
     name !== "research_keywords" &&
     name !== "estimateKeywordResearchCost" &&
-    name !== "get_keyword_metrics"
+    name !== "get_keyword_metrics" &&
+    name !== "find_keyword_weak_spots"
   ) {
     return null;
   }
+  if (name === "find_keyword_weak_spots") assertKnownWeakSpotsInput(input);
   const id = projectId(input);
   const selection = { project_id: id };
   if (name === "research_keywords") {
@@ -68,13 +71,13 @@ export function dispatchKeywordResearchTool(
       projectId: id,
     };
   }
-  if (name === "get_keyword_metrics") {
-    return {
-      body: Object.fromEntries(Object.entries(input).filter(([key]) => key !== "project_id")),
-      method: "POST",
-      path: `${operationPath("getKeywordMetrics", selection)}`,
-      projectId: id,
-    };
-  }
-  return null;
+  return {
+    body: Object.fromEntries(Object.entries(input).filter(([key]) => key !== "project_id")),
+    method: "POST",
+    path: operationPath(
+      name === "get_keyword_metrics" ? "getKeywordMetrics" : "findKeywordWeakSpots",
+      selection,
+    ),
+    projectId: id,
+  };
 }

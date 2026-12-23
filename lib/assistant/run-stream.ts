@@ -1,6 +1,5 @@
 import "server-only";
-import { prisma } from "@/lib/db/prisma";
-import { registerAssistantRun, unregisterAssistantRun } from "./run-control";
+import { assistantRunLifetime } from "./run-control";
 import {
   type EngineInput,
   executeAssistantRun,
@@ -13,32 +12,9 @@ export function assistantRunStream(
   input: Omit<EngineInput, "signal" | "timedOut" | "emit">,
   request: Request,
 ) {
-  const controller = new AbortController();
-  registerAssistantRun(input.run.id, controller);
-  let timedOut = false,
-    sequence = 0,
-    closed = false,
-    polling = false;
-  const stop = () => controller.abort();
-  request.signal.addEventListener("abort", stop, { once: true });
-  if (request.signal.aborted) stop();
-  const timer = setTimeout(() => {
-    timedOut = true;
-    controller.abort();
-  }, 120000);
-  const poll = setInterval(() => {
-    if (polling || controller.signal.aborted) return;
-    polling = true;
-    void prisma.assistantRun
-      .findUnique({ where: { id: input.run.id }, select: { status: true } })
-      .then((run) => {
-        if (!run || run.status === "cancelled") controller.abort();
-      })
-      .catch(() => controller.abort())
-      .finally(() => {
-        polling = false;
-      });
-  }, 2000);
+  const lifetime = assistantRunLifetime(input.run.id, request.signal);
+  let sequence = 0,
+    closed = false;
   const encoder = new TextEncoder();
   const stream = new ReadableStream<Uint8Array>({
     start(output) {
@@ -48,13 +24,13 @@ export function assistantRunStream(
           output.enqueue(encoder.encode(`${JSON.stringify({ ...event, seq: ++sequence })}\n`));
         } catch {
           closed = true;
-          controller.abort();
+          lifetime.abort();
         }
       };
       void executeAssistantRun({
         ...input,
-        signal: controller.signal,
-        timedOut: () => timedOut,
+        signal: lifetime.signal,
+        timedOut: lifetime.timedOut,
         emit,
       })
         .catch(() =>
@@ -64,10 +40,7 @@ export function assistantRunStream(
           }),
         )
         .finally(() => {
-          clearTimeout(timer);
-          clearInterval(poll);
-          request.signal.removeEventListener("abort", stop);
-          unregisterAssistantRun(input.run.id, controller);
+          lifetime.dispose();
           if (!closed) {
             closed = true;
             try {
@@ -78,7 +51,7 @@ export function assistantRunStream(
     },
     cancel() {
       closed = true;
-      controller.abort();
+      lifetime.abort();
     },
   });
   return new Response(stream, {

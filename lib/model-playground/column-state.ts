@@ -3,15 +3,7 @@ import type { ModelAttemptState } from "./admission-state";
 export type AttemptPhase = Exclude<ModelAttemptState, "acknowledged_unknown">;
 export type ColumnPhase = "queued" | "claimed" | "fenced" | "completed" | "failed" | "expired";
 export type ColumnEvent =
-  | "cancel"
-  | "claim"
-  | "fence"
-  | "dispatch"
-  | "observe"
-  | "complete"
-  | "fail"
-  | "expire"
-  | "refuse";
+  "cancel" | "claim" | "fence" | "dispatch" | "observe" | "complete" | "fail" | "expire" | "refuse";
 type Pair = `${AttemptPhase}/${ColumnPhase}`;
 export type ModelWorkerAction = "execute" | "wait" | "expire" | "observe" | "refuse" | "done";
 type Rule = {

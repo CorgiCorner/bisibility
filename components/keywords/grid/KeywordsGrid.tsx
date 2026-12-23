@@ -53,7 +53,11 @@ export function KeywordsGrid(props: KeywordsGridProps) {
   const marketContext = useMarketContext();
   const marketScope = resolveMarketScope(marketContext, props.projectMarkets?.markets);
   const [addDraft, setAddDraft] = useState(() =>
-    initialAddKeywordDraft(props.canCreateKeyword, props.initialAddOpen ?? false),
+    initialAddKeywordDraft(
+      props.canCreateKeyword,
+      props.initialAddOpen ?? false,
+      props.addReturnHref,
+    ),
   );
   const [draftFilters, setDraftFilters] = useState(query.filters);
   const [exportTarget, setExportTarget] = useState<KeywordExportTarget | null>(null);

@@ -40,9 +40,7 @@ export type LegacyRollbackCheckpoint = {
 };
 
 export type LegacyRollbackCheckpointInput =
-  | LegacyRollbackCheckpoint
-  | LegacyRollbackCheckpointV1
-  | LegacyRollbackCheckpointV2;
+  LegacyRollbackCheckpoint | LegacyRollbackCheckpointV1 | LegacyRollbackCheckpointV2;
 
 export type LegacyRollbackInventory = {
   ambiguousIds?: string[];

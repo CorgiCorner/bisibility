@@ -4,7 +4,7 @@ import {
   calendarSpec,
   type EnsureScheduleResult,
   ensureSingletonSchedule,
-  envValue,
+  envDuration,
   isFalseyFlag,
   isTruthyFlag,
 } from "@/lib/temporal/bootstrap";
@@ -71,19 +71,19 @@ export function isAlertDigestFlushEnabled() {
 }
 
 function staleChecksInterval() {
-  return envValue(process.env.STALE_CHECKS_INTERVAL) ?? DEFAULT_STALE_CHECKS_INTERVAL;
+  return envDuration(process.env.STALE_CHECKS_INTERVAL, DEFAULT_STALE_CHECKS_INTERVAL);
 }
 
 function staleImportJobsInterval() {
-  return envValue(process.env.STALE_IMPORT_JOBS_INTERVAL) ?? DEFAULT_STALE_IMPORT_JOBS_INTERVAL;
+  return envDuration(process.env.STALE_IMPORT_JOBS_INTERVAL, DEFAULT_STALE_IMPORT_JOBS_INTERVAL);
 }
 
 function alertDigestFlushInterval() {
-  return envValue(process.env.ALERT_DIGEST_FLUSH_INTERVAL) ?? DEFAULT_ALERT_DIGEST_FLUSH_INTERVAL;
+  return envDuration(process.env.ALERT_DIGEST_FLUSH_INTERVAL, DEFAULT_ALERT_DIGEST_FLUSH_INTERVAL);
 }
 
 function alertHealthInterval() {
-  return envValue(process.env.ALERT_HEALTH_INTERVAL) ?? DEFAULT_ALERT_HEALTH_INTERVAL;
+  return envDuration(process.env.ALERT_HEALTH_INTERVAL, DEFAULT_ALERT_HEALTH_INTERVAL);
 }
 
 export async function ensureAlertHealthSchedule(

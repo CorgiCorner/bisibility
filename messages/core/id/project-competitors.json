@@ -29,7 +29,7 @@
       "manageInSettings": "Pengaturan",
       "overviewEmptyCta": "Temukan kompetitor",
       "discoverIntroTitle": "Temukan kompetitor pencarian organik Anda",
-      "discoverIntroDescription": "Tinjau gratis domain yang terdeteksi otomatis di SERP Anda atau telusuri indeks organik DataForSEO bahkan sebelum menambah kata kunci."
+      "discoverIntroDescription": "Tinjau gratis domain yang terdeteksi otomatis di SERP yang kamu lacak atau telusuri indeks organik DataForSEO bahkan sebelum menambah kata kunci."
     },
     "ui": {
       "actions": "Aksi",
@@ -286,7 +286,7 @@
       "serpTitle": "Domain terdeteksi di SERP terlacak Anda",
       "serpSubtitle": "Penemuan gratis yang diekstrak otomatis dari cuplikan SERP tersimpan di proyek ini.",
       "serpNoChecksTitle": "Belum ada deteksi SERP",
-      "serpNoChecksDescription": "Jalankan pemeriksaan peringkat untuk mendeteksi pesaing secara otomatis atau telusuri indeks organik DataForSEO sekarang.",
+      "serpNoChecksDescription": "Jalankan pemeriksaan peringkat untuk mendeteksi secara otomatis domain yang bersaing di SERP-mu, atau telusuri indeks organik DataForSEO sekarang.",
       "serpOpenRankTracker": "Buka Rank Tracker",
       "serpOpenOrganic": "Cari di basis data organik",
       "searchDomains": "Filter domain...",

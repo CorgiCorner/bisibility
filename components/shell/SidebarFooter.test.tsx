@@ -40,7 +40,7 @@ describe("SidebarFooter", () => {
     const expanded = render(<SidebarFooter showBrand version="1.2.3" />);
 
     expect(expanded.getByText("bisibility")).toBeVisible();
-    expect(expanded.getByText("bisibility").closest("span")).toHaveStyle({
+    expect(expanded.getByText("bisibility").parentElement).toHaveInlineStyle({
       color: "var(--fg-muted)",
     });
     expect(

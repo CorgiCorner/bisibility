@@ -19,6 +19,7 @@ const paidTools = [
   "research_keywords",
   "analyze_backlinks",
   "get_keyword_metrics",
+  "find_keyword_weak_spots",
   "estimate_backlinks_cost",
   "estimate_keyword_research_cost",
   "list_ranked_keyword_suggestions",

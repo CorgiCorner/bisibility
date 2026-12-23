@@ -68,7 +68,9 @@
       "costHelp": "設定した取得深度での順位チェック1回あたりの費用（USD、任意）です。DataForSEO Liveでは、上位10位が約0.004〜0.008、上位100位が約0.022〜0.044になります（1回のチェックで結果が2回取得される場合があるため）。プロジェクト設定で結果の復元を無効にすると、チェック1回あたり1ページ分のみの課金になります。",
       "testPassedUnsavedMessage": "テストに成功しました。「{action}」をクリックして連携を保存してください。",
       "connectionSaved": "{provider}との連携を保存しました。",
-      "connectionSavedTraffic": "{provider}との連携を保存しました。トラフィック同期は待機中です。"
+      "connectionSavedTraffic": "{provider}との連携を保存しました。トラフィック同期は待機中です。",
+      "pagespeedIncludedHelp": "チェックはキーなしですでに利用できます。ご自身のGoogleの割り当てを使うには、キーを追加してください。",
+      "pagespeedGetKey": "GoogleでAPIキーを取得"
     },
     "oauth": {
       "gscSyncSchedule": "Search Consoleのインポートとページのインデックス登録状況チェックは、有効な場合に毎日実行されます。「スケジュール」で一時停止できます。",
@@ -200,7 +202,10 @@
       "ahrefsDescription": "ドメインのDomain Ratingを毎日トラッキングします。このエンドポイントは無料です。",
       "notConnected": "未連携",
       "dataforseoDescription": "順位トラッキング、キーワード調査、被リンクデータを提供します。料金はDataForSEOから直接請求されます。",
-      "connectionPaused": "連携を一時停止中"
+      "connectionPaused": "連携を一時停止中",
+      "included": "付属",
+      "useOwnKey": "ご自身のキーを使用",
+      "pagespeedIncludedDescription": "コアウェブバイタルのチェックが付属しています。設定は不要です。"
     },
     "meta": {
       "labels": {

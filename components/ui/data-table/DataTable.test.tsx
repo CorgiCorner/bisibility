@@ -2,6 +2,7 @@ import {
   renderWithFeatureMessages,
   sharedControlTestMessages,
 } from "@/i18n/test-support/render-with-feature-messages";
+import { stubElementSize } from "@/tests/element-size";
 import { fireEvent, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { DataTable } from "./DataTable";
@@ -207,8 +208,10 @@ describe("DataTable", () => {
     expect(root.style.getPropertyValue("--dt-pin-actions")).toBe("0px");
     const firstCell = root.querySelector<HTMLElement>('[role="cell"][data-column-id="first"]');
     expect(firstCell?.style.getPropertyValue("--dt-pin-first")).toBe("");
-    expect(firstCell).toHaveStyle({ left: "var(--dt-pin-first)" });
-    expect(firstCell?.closest('[role="row"]')).toHaveStyle({ width: "var(--dt-table-width)" });
+    expect(firstCell).toHaveInlineStyle({ left: "var(--dt-pin-first)" });
+    expect(firstCell?.closest('[role="row"]')).toHaveInlineStyle({
+      width: "var(--dt-table-width)",
+    });
 
     fireEvent.mouseDown(handle, { clientX: 100 });
     fireEvent.mouseMove(document, { clientX: 132 });
@@ -282,9 +285,7 @@ describe("DataTable", () => {
   });
 
   it("virtualizes fill rows from below the sticky header through the final record", () => {
-    vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(320);
-    vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(320);
-    vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(200);
+    stubElementSize({ height: 200, width: 320 });
     const rows = Array.from({ length: 100 }, (_, index) => ({
       id: `virtual-${index}`,
       label: `Virtual row ${index}`,
@@ -297,7 +298,7 @@ describe("DataTable", () => {
     expect(screen.getByText("Virtual row 0")).toBeInTheDocument();
     expect(screen.queryByText("Virtual row 99")).not.toBeInTheDocument();
     expect(body.childElementCount).toBe(11);
-    expect(body).toHaveStyle({ minWidth: "var(--dt-table-width)" });
+    expect(body).toHaveInlineStyle({ minWidth: "var(--dt-table-width)" });
 
     root.scrollTop = 6_642;
     fireEvent.scroll(root);
@@ -307,7 +308,7 @@ describe("DataTable", () => {
     expect(body).toHaveStyle({ height: "6800px" });
   });
   it("keeps the responsive footer viewport-bound and hover groups row-local", () => {
-    vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(200);
+    stubElementSize({ height: 200 });
     renderTable({
       footerStart: "Summary",
       layout: "fill",

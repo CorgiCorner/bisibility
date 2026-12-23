@@ -138,7 +138,9 @@
         "invalid_key": "La clave de API de PageSpeed Insights ha sido rechazada.",
         "no_sample": "Ejecuta una auditoría del sitio web para elegir las páginas.",
         "not_connected": "Conecta PageSpeed Insights antes de comprobar.",
-        "quota": "Se ha alcanzado la cuota de PageSpeed Insights. Inténtalo más tarde."
+        "quota": "Se ha alcanzado la cuota de PageSpeed Insights. Inténtalo más tarde.",
+        "included_project_limit": "Este proyecto ha alcanzado el límite diario de comprobaciones incluidas. Inténtalo mañana o añade tu propia clave de API de PageSpeed Insights.",
+        "included_unavailable": "Las comprobaciones incluidas no están disponibles ahora mismo. Inténtalo más tarde o añade tu propia clave de API de PageSpeed Insights."
       },
       "goodHint": "Bueno: LCP por debajo de 2,5 s, INP por debajo de 200 ms, CLS por debajo de 0,1",
       "milliseconds": "{value} ms",

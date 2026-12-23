@@ -68,7 +68,9 @@
       "costHelp": "Valinnainen yhden sijoitustarkistuksen USD-hinta valitulla syvyydellä - DataForSEO Livessä Top 10 maksaa noin 0,004-0,008 ja Top 100 noin 0,022-0,044, koska tarkistus voidaan lukea kahdesti. Voit poistaa palautetut tulokset käytöstä projektin asetuksissa, jolloin jokainen tarkistus hakee yhden sivun.",
       "testPassedUnsavedMessage": "Testi onnistui. Tallenna yhteys valitsemalla {action}.",
       "connectionSaved": "{provider}: yhteys tallennettu.",
-      "connectionSavedTraffic": "{provider}: yhteys tallennettu. Liikenteen synkronointi on jonossa."
+      "connectionSavedTraffic": "{provider}: yhteys tallennettu. Liikenteen synkronointi on jonossa.",
+      "pagespeedIncludedHelp": "Tarkistukset toimivat jo ilman avainta. Lisää oma avain, jos haluat käyttää omaa Google-kiintiötäsi.",
+      "pagespeedGetKey": "Hanki API-avain Googlelta"
     },
     "oauth": {
       "gscSyncSchedule": "Search Console -tuonnit ja sivujen indeksoinnin tarkistukset ajetaan päivittäin, kun ne ovat käytössä. Voit keskeyttää ne Ajastuksissa.",
@@ -200,7 +202,10 @@
       "ahrefsDescription": "Päivittäinen Domain Rating domainillesi. Tämä päätepiste on maksuton.",
       "notConnected": "Ei yhdistetty",
       "dataforseoDescription": "Sijoitusten seuranta, avainsanatutkimus ja backlink-data. DataForSEO laskuttaa.",
-      "connectionPaused": "Yhteys keskeytetty"
+      "connectionPaused": "Yhteys keskeytetty",
+      "included": "Sisältyy",
+      "useOwnKey": "Käytä omaa avainta",
+      "pagespeedIncludedDescription": "Core Web Vitals -tarkistukset sisältyvät palveluun. Käyttöönottoa ei tarvita."
     },
     "meta": {
       "labels": {

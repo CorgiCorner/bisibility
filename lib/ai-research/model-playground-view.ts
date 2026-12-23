@@ -36,9 +36,7 @@ export type PlaygroundMention = {
 };
 
 export type MatrixCell =
-  | { kind: "no" }
-  | { kind: "not_named" }
-  | { cited: boolean; kind: "position"; position: number };
+  { kind: "no" } | { kind: "not_named" } | { cited: boolean; kind: "position"; position: number };
 
 export type PlaygroundAnswer = {
   citations: readonly PlaygroundCitation[];

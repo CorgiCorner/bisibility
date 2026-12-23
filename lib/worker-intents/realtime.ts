@@ -22,6 +22,7 @@ export const WORKER_INTENT_KINDS = [
   "local_monitor",
   "provider_comparison",
   "model_playground",
+  "assistant_app_run",
 ] as const;
 
 export type WorkerIntentKind = (typeof WORKER_INTENT_KINDS)[number];

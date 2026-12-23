@@ -113,7 +113,9 @@
         "invalid_key": "คีย์ API ของ PageSpeed Insights ถูกปฏิเสธ",
         "no_sample": "เลือกหน้าที่อยู่ในโปรเจกต์นี้",
         "not_connected": "เชื่อมต่อ PageSpeed Insights ก่อนตรวจสอบ",
-        "quota": "โควตา PageSpeed Insights เต็มแล้ว ลองอีกครั้งภายหลัง"
+        "quota": "โควตา PageSpeed Insights เต็มแล้ว ลองอีกครั้งภายหลัง",
+        "included_project_limit": "โปรเจกต์นี้ใช้การตรวจสอบที่รวมให้ครบขีดจำกัดรายวันแล้ว ลองอีกครั้งพรุ่งนี้ หรือเพิ่มคีย์ API ของ PageSpeed Insights ของคุณเอง",
+        "included_unavailable": "การตรวจสอบที่รวมให้ยังไม่พร้อมใช้งานในขณะนี้ ลองอีกครั้งภายหลัง หรือเพิ่มคีย์ API ของ PageSpeed Insights ของคุณเอง"
       },
       "milliseconds": "{value} ms",
       "needsWork": "ต้องปรับปรุง",

@@ -35,9 +35,7 @@ export type SetAccountStateResult =
   | { accountStatus: "active" | "deactivated"; message: string; status: "completed" };
 
 export type ResetAccountLimitsResult =
-  | FailedResult
-  | LimitedResult
-  | { clearedBuckets: number; message: string; status: "completed" };
+  FailedResult | LimitedResult | { clearedBuckets: number; message: string; status: "completed" };
 
 function actorBucket(actorId: string, action: string) {
   const actorHash = createHash("sha256").update(actorId).digest("hex");

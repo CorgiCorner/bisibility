@@ -1,3 +1,2 @@
 export type AcknowledgeGettingStartedResult =
-  | { ok: true }
-  | { ok: false; reason: "incomplete" | "write_failed" };
+  { ok: true } | { ok: false; reason: "incomplete" | "write_failed" };

@@ -56,12 +56,7 @@ export type RankingUrlEvent = {
 export type LastCheckStatus = "completed" | "failed" | "running" | null;
 export type LatestAttemptHealth = "failed" | "ok" | "running";
 export type KeywordCheckState =
-  | "failed"
-  | "never_checked"
-  | "not_ranked"
-  | "ranked"
-  | "running"
-  | "unknown";
+  "failed" | "never_checked" | "not_ranked" | "ranked" | "running" | "unknown";
 type ScheduleOrigin = "fallback" | "keyword" | "project";
 export type KeywordTrafficSummary = {
   clicks: number;

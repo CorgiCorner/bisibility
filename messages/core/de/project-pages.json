@@ -113,7 +113,9 @@
         "invalid_key": "Der API-Schlüssel für PageSpeed Insights wurde abgelehnt.",
         "no_sample": "Wähle Seiten, die zu diesem Projekt gehören.",
         "not_connected": "Verbinde PageSpeed Insights vor der Prüfung.",
-        "quota": "Das Kontingent von PageSpeed Insights ist erreicht. Versuche es später erneut."
+        "quota": "Das Kontingent von PageSpeed Insights ist erreicht. Versuche es später erneut.",
+        "included_project_limit": "Dieses Projekt hat das Tageslimit der enthaltenen Prüfungen erreicht. Versuche es morgen erneut oder füge deinen eigenen API-Schlüssel für PageSpeed Insights hinzu.",
+        "included_unavailable": "Die enthaltenen Prüfungen sind gerade nicht verfügbar. Versuche es später erneut oder füge deinen eigenen API-Schlüssel für PageSpeed Insights hinzu."
       },
       "milliseconds": "{value} ms",
       "needsWork": "Verbesserungsbedarf",

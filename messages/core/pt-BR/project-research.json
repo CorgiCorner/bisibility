@@ -231,6 +231,36 @@
       "difficultyUnavailable": "KD indisponível",
       "cpcUnavailable": "CPC indisponível",
       "trendAria": "Tendência mensal de volume para {keyword}"
+    },
+    "weakSpots": {
+      "column": "Sites fracos",
+      "count": "{count, plural, one {# fraco} many {# fracos} other {# fracos}}",
+      "from": "desde a posição {position}",
+      "none": "Nenhum fraco",
+      "unchecked": "Não verificado",
+      "unknown": "Força desconhecida",
+      "find": "Encontrar sites fracos ({count, number})",
+      "limit": "Até {limit, number} palavras-chave por vez",
+      "title": "Quem está no Google hoje",
+      "hint": "Veja se há sites pequenos no top 10 que você pode ultrapassar.",
+      "check": "Verificar esta palavra-chave",
+      "again": "Atualizar agora",
+      "hard": "Nenhum site fraco. É mais difícil conquistar espaço aqui.",
+      "verdict": "{count, plural, one {# site fraco} many {# de sites fracos} other {# sites fracos}} no top 10, o melhor na posição {position}.",
+      "verdictUnknown": "A força de {count, plural, one {# site} many {# de sites} other {# sites}} é desconhecida, então ainda pode haver sites fracos aqui.",
+      "weak": "Fraco",
+      "own": "Seu site",
+      "address": "Endereço indisponível",
+      "caption": "O número é a força do domínio de 0 a 1000 com base em links, do DataForSEO. Verificado em {date}.",
+      "filters": "Sites fracos no Google",
+      "top": "Site fraco no top {top}",
+      "threshold": "Fraco quando a força do domínio é menor que",
+      "quote": "Resultados do Google e força dos domínios para {count, plural, one {# palavra-chave} many {# de palavras-chave} other {# palavras-chave}}",
+      "confirm": "Verificar",
+      "running": "Procurando sites fracos",
+      "partial": "Não foi possível verificar {failed, number} de {total, plural, one {# palavra-chave} many {# de palavras-chave} other {# palavras-chave}}. Você pode tentar de novo.",
+      "unavailable": "As posições foram salvas, mas o DataForSEO não retornou a força dos domínios. Confira se a sua conta do DataForSEO tem acesso à Backlinks API.",
+      "inProgress": "Estas palavras-chave já estão sendo verificadas. Tente de novo em instantes."
     }
   }
 }

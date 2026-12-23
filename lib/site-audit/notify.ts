@@ -45,7 +45,6 @@ export async function notifySiteAuditCompletion(runId: string) {
           name: true,
           domain: true,
           ownerId: true,
-          domainVerifiedAt: true,
           isSample: true,
           writeMode: true,
         },
@@ -78,12 +77,7 @@ export async function notifySiteAuditCompletion(runId: string) {
   const origin = resolveCanonicalOrigin();
   const [recipients, context] = await Promise.all([
     loadSiteAuditRecipients(run.projectId, run.project.ownerId),
-    resolveSiteAuditEmailContext(
-      run.projectId,
-      run.project.ownerId,
-      run.project.domainVerifiedAt,
-      pages,
-    ),
+    resolveSiteAuditEmailContext(run.projectId, run.project.ownerId, domain, pages),
   ]);
   const emailDisabled = skipEmailNotification("site-audit");
   if (!emailDisabled) await refreshInstanceMailRuntime();

@@ -100,5 +100,4 @@ export function historyRunRecord(
   };
 }
 export type HistoryRunRecord =
-  | ReturnType<typeof historyRunRecord>
-  | ReturnType<typeof historyRunItemRecord>;
+  ReturnType<typeof historyRunRecord> | ReturnType<typeof historyRunItemRecord>;

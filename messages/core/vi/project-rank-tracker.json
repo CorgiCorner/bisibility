@@ -303,7 +303,7 @@
         "timeZone": "Múi giờ: {timeZone}",
         "dateTime": "Ngày và giờ",
         "costUnknown": "Chưa rõ chi phí",
-        "deferredDescription": "Các lần hoãn và trạng thái đối chiếu đã ghi nhận, {range}. Yêu cầu tới nhà cung cấp có thể đã được gửi đi. Các lần kiểm tra đang xem xét không tự động chạy lại.",
+        "deferredDescription": "Các lần hoãn và trạng thái đối chiếu đã ghi nhận, {range}. Yêu cầu tới nhà cung cấp có thể đã được gửi đi. Các lần kiểm tra đang được xem xét đã không được tự động chạy lại.",
         "customRangeCaption": "khoảng đã chọn",
         "customRangeWindow": "trong khoảng đã chọn"
       },

@@ -12,6 +12,9 @@ import {
 import { getDemoResearchAccess } from "@/lib/queries/demo-research";
 import Link from "next/link";
 
+// Checking weak spots reads up to 100 live result pages inside one server action.
+export const maxDuration = 300;
+
 type ResearchPageProps = {
   params: Promise<{ project: string }>;
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
@@ -91,6 +94,7 @@ export default async function ResearchPage({
     { ResearchWorkspace },
     { addKeywords },
     { researchKeywordsAction },
+    { findKeywordWeakSpotsAction },
     { removeSavedKeywords, saveKeywords },
     { getProjectRole },
     { canProjectAction },
@@ -102,6 +106,7 @@ export default async function ResearchPage({
     import("@/components/research/ResearchWorkspace"),
     import("@/lib/actions/keyword"),
     import("@/lib/actions/keyword-research"),
+    import("@/lib/actions/keyword-weak-spots"),
     import("@/lib/actions/saved-keyword"),
     import("@/lib/auth/authorize"),
     import("@/lib/auth/capabilities"),
@@ -142,6 +147,7 @@ export default async function ResearchPage({
           checkHealth={{ budget: { exhausted: budgetExhausted } }}
           context={context}
           costContext={costContext}
+          findWeakSpotsAction={findKeywordWeakSpotsAction}
           prefill={seed ? { locationKey: locationKey || undefined, seed } : undefined}
           projectMarkets={projectMarkets}
           removeSavedKeywordsAction={removeSavedKeywords}

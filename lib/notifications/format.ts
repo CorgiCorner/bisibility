@@ -4,12 +4,7 @@ import { appRootPath, projectScopedHref } from "@/lib/routing/app-path";
 import { notificationTypePresentation } from "./notification-types";
 
 export type NotificationPayload =
-  | null
-  | boolean
-  | number
-  | string
-  | NotificationPayload[]
-  | { [key: string]: NotificationPayload };
+  null | boolean | number | string | NotificationPayload[] | { [key: string]: NotificationPayload };
 
 export type NotificationProject = {
   domain: string | null;

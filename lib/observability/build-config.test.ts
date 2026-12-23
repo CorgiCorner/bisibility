@@ -2,7 +2,7 @@ import packageJson from "@/package.json";
 import { afterEach, expect, it, vi } from "vitest";
 
 const wrappers = vi.hoisted(() => ({ sentry: vi.fn((config, _options) => config) }));
-vi.mock("@sentry/nextjs", () => ({ withSentryConfig: wrappers.sentry }));
+vi.mock("@sentry/nextjs/config", () => ({ withSentryConfig: wrappers.sentry }));
 vi.mock("next-intl/plugin", () => ({ default: () => (config: unknown) => config }));
 afterEach(() => vi.unstubAllEnvs());
 

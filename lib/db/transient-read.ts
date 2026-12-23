@@ -37,31 +37,58 @@ function ownValue(value: object, key: string): unknown {
   }
 }
 
-/** Recognizes connection failures, not authorization, schema or transaction conflicts. */
-export function isTransientDatabaseReadError(error: unknown): boolean {
+/** The error and what it wraps. Prisma keeps the driver failure under `meta`. */
+function* errorChain(error: unknown): Generator<object> {
   const pending: unknown[] = [error];
   const seen = new Set<object>();
   for (let index = 0; index < pending.length && index < 16; index += 1) {
     const candidate = pending[index];
     if (candidate === null || typeof candidate !== "object" || seen.has(candidate)) continue;
     seen.add(candidate);
-    if (
-      [ownValue(candidate, "code"), ownValue(candidate, "originalCode")].some(
-        (code) => typeof code === "string" && CONNECTION_CODES.has(code.toUpperCase()),
-      )
-    )
-      return true;
-    const message = ownValue(candidate, "message");
-    if (
-      typeof message === "string" &&
-      message.split("\n").some((line) => CONNECTION_MESSAGES.has(line.trim().toLowerCase()))
-    )
-      return true;
+    yield candidate;
     for (const key of ["cause", "meta", "driverAdapterError"]) {
       pending.push(ownValue(candidate, key));
     }
   }
+}
+
+function errorCodes(candidate: object): string[] {
+  return [ownValue(candidate, "code"), ownValue(candidate, "originalCode")].filter(
+    (code) => typeof code === "string",
+  );
+}
+
+/** The pool reports these without a code, and Prisma may prepend query context. */
+function connectionMessage(candidate: object): string | undefined {
+  const message = ownValue(candidate, "message");
+  if (typeof message !== "string") return undefined;
+  return message
+    .split("\n")
+    .map((line) => line.trim().toLowerCase())
+    .find((line) => CONNECTION_MESSAGES.has(line));
+}
+
+/** Recognizes connection failures, not authorization, schema or transaction conflicts. */
+export function isTransientDatabaseReadError(error: unknown): boolean {
+  for (const candidate of errorChain(error)) {
+    if (errorCodes(candidate).some((code) => CONNECTION_CODES.has(code.toUpperCase()))) return true;
+    if (connectionMessage(candidate)) return true;
+  }
   return false;
+}
+
+// Prisma codes, SQLSTATE and Node system errors.
+const PUBLISHED_CODE = /^(?:P\d{4}|(?=\D*\d)[0-9A-Z]{5}|E[A-Z0-9_]{2,40})$/;
+
+/** Names a storage failure for a log line. Error text can hold query values, so it never leaves. */
+export function databaseErrorReason(error: unknown): string {
+  const reasons = new Set<string>();
+  for (const candidate of errorChain(error)) {
+    for (const code of errorCodes(candidate)) if (PUBLISHED_CODE.test(code)) reasons.add(code);
+    const message = connectionMessage(candidate);
+    if (message) reasons.add(message);
+  }
+  return [...reasons].join(", ") || "unknown";
 }
 
 export type DatabaseRead<T> = { ok: true; value: T } | { ok: false };

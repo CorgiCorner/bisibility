@@ -149,7 +149,7 @@ async function runBackfillBatchImpl(
   }
 
   try {
-    await assertRequestAccess(row.projectId);
+    await assertRequestAccess(row.projectId, { dataSource: "gsc" });
   } catch (error) {
     if (!isActivationRequiredError(error)) throw error;
     await holdRefusedBackfillForActivation(row.id);

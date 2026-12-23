@@ -43,6 +43,13 @@
     "history": "Előzmények",
     "emptyHistory": "Még nincsenek beszélgetések.",
     "empty": "Tegyél fel egy kérdést erről a projektről.",
+    "starters": {
+      "rankings": "Magyarázd el a legutóbbi helyezésváltozásokat",
+      "visibility": "Foglald össze a láthatóságot",
+      "competitors": "Vizsgáld meg a versenytársakat",
+      "keywords": "Javasolj kulcsszavakat",
+      "tracking": "Készítsd elő a követést"
+    },
     "input": "Írj az asszisztensnek",
     "send": "Küldés",
     "stop": "Leállítás",
@@ -106,7 +113,11 @@
       "assistant_paused": "Az AI-asszisztens egyelőre szünetel. Próbáld újra később.",
       "team_daily_limit": "A csapatod elérte a napi fizetős AI-kreditkeretet. UTC szerint éjfélkor nullázódik; saját kulccsal továbbra is kérhetsz válaszokat.",
       "team_concurrency_limit": "A csapatodnál már a maximális számú fizetős AI-kérés fut. Várj, amíg az egyik befejeződik, majd próbáld újra.",
-      "activation_required": "A művelet futtatásához aktiválj egy fizetős csomagot."
+      "activation_required": "A művelet futtatásához aktiválj egy fizetős csomagot.",
+      "consent_required": "Kérdezés előtt járulj hozzá, hogy adatokat küldjünk az AI-szolgáltatónak.",
+      "free_questions_used": "Az összes ingyenes kérdésedet felhasználtad.",
+      "free_budget_exhausted": "Az e havi ingyenes kérdések elfogytak. Próbáld újra a jövő hónapban.",
+      "free_paused": "Az ingyenes kérdések jelenleg szünetelnek. Próbáld újra később."
     },
     "statuses": {
       "proposed": "Javasolt",

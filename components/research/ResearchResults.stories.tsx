@@ -1,19 +1,25 @@
+import { DateDisplayProvider } from "@/components/dates/DateFormatProvider";
+import { FeatureMessagesProvider } from "@/components/i18n/FeatureMessagesProvider";
+import { researchFeatureTestMessages } from "@/i18n/test-support/feature-test-messages";
 import { type GroupedResearchRow, groupResearchRows } from "@/lib/keyword-research/grouping";
 import type { KeywordResearchSuccess } from "@/lib/keyword-research/types";
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
-import { expect } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 import { ResearchResults } from "./ResearchResults";
 import { ResearchResultsTable } from "./ResearchResultsTable";
+import { WeakSpotsStory } from "./weak-spots-story.test-fixtures";
 
 const meta = {
   component: ResearchResults,
   decorators: [
     (Story) => (
       <FeatureMessagesProvider locale="en" messages={researchFeatureTestMessages} timeZone="UTC">
-        <div className="min-h-screen bg-bg p-6 text-fg">
-          <Story />
-        </div>
+        <DateDisplayProvider>
+          <div className="min-h-screen bg-bg p-4 text-fg sm:p-6">
+            <Story />
+          </div>
+        </DateDisplayProvider>
       </FeatureMessagesProvider>
     ),
   ],
@@ -223,5 +229,83 @@ export const StoredResultsToolbar: Story = {
   },
 };
 
-import { FeatureMessagesProvider } from "@/components/i18n/FeatureMessagesProvider";
-import { researchFeatureTestMessages } from "@/i18n/test-support/feature-test-messages";
+type PlayContext = Parameters<NonNullable<Story["play"]>>[0];
+
+async function selectFirstRows({ canvasElement }: Pick<PlayContext, "canvasElement">) {
+  const boxes = await within(canvasElement).findAllByRole("checkbox");
+  for (const box of boxes.slice(1, 5)) await userEvent.click(box);
+}
+
+async function openRow({ canvasElement }: Pick<PlayContext, "canvasElement">, name: RegExp) {
+  await userEvent.click(await within(canvasElement).findByRole("row", { name }));
+}
+
+async function confirmSelectedCheck(context: PlayContext, name: RegExp, confirm: string) {
+  await selectFirstRows(context);
+  await userEvent.click(await within(context.canvasElement).findByRole("button", { name }));
+  const dialog = within(await within(document.body).findByRole("dialog"));
+  const button = await dialog.findByRole("button", { name: confirm });
+  await waitFor(() => expect(button).toBeEnabled());
+  await userEvent.click(button);
+}
+
+export const WeakSpotsUnselected: Story = {
+  args: CachedPartialResult.args,
+  render: () => <WeakSpotsStory />,
+};
+
+export const WeakSpotsSelected: Story = {
+  ...WeakSpotsUnselected,
+  play: selectFirstRows,
+};
+
+export const WeakSpotsChecked: Story = {
+  args: CachedPartialResult.args,
+  play: (context) => openRow(context, /mortgage calculator/),
+  render: () => <WeakSpotsStory state="checked" />,
+};
+
+export const WeakSpotsRunning: Story = {
+  args: CachedPartialResult.args,
+  play: (context) => confirmSelectedCheck(context, /Find weak spots/, "Check"),
+  render: () => <WeakSpotsStory run="pending" />,
+};
+
+export const WeakSpotsPartialFailure: Story = {
+  args: CachedPartialResult.args,
+  play: (context) => confirmSelectedCheck(context, /Find weak spots/, "Check"),
+  render: () => <WeakSpotsStory run="partial" />,
+};
+
+export const WeakSpotsHardKeyword: Story = {
+  ...WeakSpotsChecked,
+  play: (context) => openRow(context, /fixed rate home loan/),
+};
+
+export const WeakSpotsUnknownRanks: Story = {
+  ...WeakSpotsChecked,
+  play: (context) => openRow(context, /refinance a home loan/),
+};
+
+export const WeakSpotsFiltered: Story = {
+  ...WeakSpotsChecked,
+  play: async ({ canvasElement }) => {
+    await userEvent.click(await within(canvasElement).findByRole("button", { name: "Filters" }));
+    const drawer = within(await within(document.body).findByRole("dialog"));
+    await userEvent.click(await drawer.findByRole("button", { name: /top 3/ }));
+  },
+};
+
+export const WeakSpotsLongGermanLabels: Story = {
+  args: CachedPartialResult.args,
+  play: async (context) => {
+    await selectFirstRows(context);
+    await openRow(context, /mortgage calculator/);
+  },
+  render: () => <WeakSpotsStory locale="de" state="checked" />,
+};
+
+export const WeakSpotsPolish: Story = {
+  ...WeakSpotsLongGermanLabels,
+  render: () => <WeakSpotsStory locale="pl" state="checked" />,
+};

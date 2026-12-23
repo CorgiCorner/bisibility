@@ -2,6 +2,7 @@ import "server-only";
 
 import { parseLocale } from "@/i18n/config";
 import { prisma } from "@/lib/db/prisma";
+import { isProjectDomainVerified } from "@/lib/domain-verification/status";
 import { alertsEmailFrom } from "@/lib/email/from";
 import { skipEmailNotification } from "@/lib/email/notification-policy";
 import {
@@ -71,13 +72,16 @@ export async function loadSiteAuditRecipients(
 export async function resolveSiteAuditEmailContext(
   projectId: string,
   ownerId: string,
-  domainVerifiedAt: Date | null,
+  domain: string,
   pagesCrawled: number,
 ): Promise<SiteAuditEmailContext> {
   const paidOwners = await resolveOwnersPaidCoverage([ownerId]);
   if (paidOwners.has(ownerId)) return { kind: "paid" };
   const allowance = await readSiteAuditAllowance(projectId).catch(() => null);
-  if (domainVerifiedAt === null && allowance?.verification === "unverified") {
+  if (
+    allowance?.verification === "unverified" &&
+    !(await isProjectDomainVerified(projectId, domain))
+  ) {
     return { kind: "unverified", limit: allowance.verifiedMaxPages || 250 };
   }
   const cap = allowance?.perAudit ?? 250;

@@ -8,6 +8,7 @@ import { getIntegrationCategories, getIntegrationsView, isProviderConnected } fr
 const mocks = vi.hoisted(() => ({
   recovery: vi.fn(),
   compareIdentity: vi.fn(),
+  pageSpeed: vi.fn(),
   deploymentConfig: vi.fn(),
   liveness: vi.fn(),
   observability: vi.fn(),
@@ -41,6 +42,9 @@ vi.mock("server-only", () => ({}));
 vi.mock("@/lib/db/prisma", () => ({ prisma: mocks.prisma }));
 vi.mock("@/lib/integrations/provider-recovery/read", () => ({
   readConnectionRecovery: mocks.recovery,
+}));
+vi.mock("@/lib/pagespeed/credentials", () => ({
+  resolvePageSpeedCredentials: mocks.pageSpeed,
 }));
 vi.mock("@/lib/ops/liveness", () => ({ getWorkerLivenessDetails: mocks.liveness }));
 vi.mock("@/lib/ops/worker-temporal-identity", () => ({
@@ -299,6 +303,22 @@ describe("integration queries", () => {
     expect(categories.find((category) => category.id === "enrichment")?.providers).toEqual([
       expect.objectContaining({ id: "ahrefs", status: "ready" }),
     ]);
+  });
+
+  it.each([
+    ["included when the deployment supplies access", { source: "hosted" }, true],
+    ["not included with an own key", { source: "own" }, undefined],
+    ["not included without any access", null, undefined],
+  ])("shows PageSpeed as %s", async (_case, credentials, included) => {
+    mocks.prisma.providerConnection.findMany.mockResolvedValue([]);
+    mocks.pageSpeed.mockResolvedValueOnce(credentials);
+
+    const providers = (await getIntegrationCategories("prj_1", { now })).flatMap(
+      (category) => category.providers,
+    );
+
+    expect(providers.find((item) => item.id === "pagespeed")?.included).toBe(included);
+    expect(providers.filter((item) => item.id !== "pagespeed" && item.included)).toEqual([]);
   });
 
   it("does not assign an own-key source to an unconfigured provider catalog entry", async () => {

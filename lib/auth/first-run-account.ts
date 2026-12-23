@@ -7,10 +7,7 @@ import { prisma } from "@/lib/db/prisma";
 const MAX_TRANSACTION_ATTEMPTS = 3;
 
 export type FirstRunPromotionResult =
-  | "administrator_exists"
-  | "already_administrator"
-  | "promoted"
-  | "retry";
+  "administrator_exists" | "already_administrator" | "promoted" | "retry";
 
 function isTransactionConflict(error: unknown) {
   return typeof error === "object" && error !== null && "code" in error && error.code === "P2034";

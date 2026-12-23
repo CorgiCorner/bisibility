@@ -1,8 +1,8 @@
 import "server-only";
-
 import { prisma } from "@/lib/db/prisma";
 import type { ProviderStatus } from "@/lib/providers/types";
 import { providerChainOrderBy, providerChainWhere } from "@/lib/rank-check/provider-chain-order";
+import type { TrafficKeyword } from "./match";
 
 export type TrafficConnection = {
   credentialsEncrypted: string | null;
@@ -50,5 +50,22 @@ export async function loadTrafficConnections(
       projectId,
       status: { in: ["connected", "needs_reauth"] },
     },
+  });
+}
+
+export async function loadTrafficKeywords(projectId: string): Promise<TrafficKeyword[]> {
+  return prisma.keyword.findMany({
+    select: {
+      id: true,
+      rankChecks: {
+        orderBy: { checkedAt: "desc" },
+        select: { rankingUrl: true },
+        take: 1,
+        where: { rankingUrl: { not: null }, status: "completed" },
+      },
+      targetUrl: true,
+      text: true,
+    },
+    where: { projectId },
   });
 }

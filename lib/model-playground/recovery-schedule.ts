@@ -1,19 +1,30 @@
 import "server-only";
+import { databaseErrorReason } from "@/lib/db/transient-read";
 import type { ModelPaymentDatabase } from "./admission-storage";
 import { REPORT_STORAGE_BACKOFF_MS } from "./report-bookkeeping";
 import { recoverModelPlaygroundReports } from "./report-recovery";
 import { modelPlaygroundRuntimeBindings } from "./runtime-bindings";
 import type { ModelPlaygroundRuntime } from "./runtime-contract";
 import { recoverStoppedModelPlaygroundRuns } from "./stopped-recovery";
-import type { ModelPlaygroundDatabase } from "./store-db";
+import { type ModelPlaygroundDatabase, ModelPlaygroundStoreError } from "./store-db";
 import { recoverModelPlaygroundTerminalHooks } from "./terminal";
 
 let started = false;
 
-function sweepStepError(error: unknown) {
-  console.error("[model-playground] recovery sweep step failed", {
+type SweepStep = "probe" | "stopped_runs" | "terminal_hooks" | "reports";
+
+function sweepFailure(error: unknown) {
+  return {
     name: error instanceof Error ? error.name : "Error",
-  });
+    reason:
+      error instanceof ModelPlaygroundStoreError
+        ? error.databaseReason
+        : databaseErrorReason(error),
+  };
+}
+
+function sweepStepError(step: SweepStep, error: unknown) {
+  console.error("[model-playground] recovery sweep step failed", { step, ...sweepFailure(error) });
 }
 
 async function repairSavedModelPlaygroundReports(db: ModelPaymentDatabase) {
@@ -21,7 +32,12 @@ async function repairSavedModelPlaygroundReports(db: ModelPaymentDatabase) {
   let after: { createdAt: string; id: string } | undefined;
   for (let page = 0; page < 20; page++) {
     const result = await recoverModelPlaygroundReports(database, after ? { after } : {});
-    if (!result.ok) throw new Error("Report repair storage");
+    if (!result.ok)
+      throw new ModelPlaygroundStoreError(
+        "storage",
+        false,
+        result.reason === "storage" ? result.databaseReason : result.reason,
+      );
     if (!result.next) return;
     after = result.next;
   }
@@ -50,7 +66,7 @@ export async function sweepModelPlaygroundRecovery(db?: ModelPaymentDatabase) {
     );
     if (work?.pending === false) return;
   } catch (error) {
-    sweepStepError(error);
+    sweepStepError("probe", error);
   }
   const runtime: ModelPlaygroundRuntime = {
     db: database,
@@ -64,16 +80,16 @@ export async function sweepModelPlaygroundRecovery(db?: ModelPaymentDatabase) {
       return modelPlaygroundRuntimeBindings.onTerminal;
     },
   };
-  const steps = [
-    () => recoverStoppedModelPlaygroundRuns(database),
-    () => recoverModelPlaygroundTerminalHooks(runtime),
-    () => repairSavedModelPlaygroundReports(database),
+  const steps: [SweepStep, () => Promise<void>][] = [
+    ["stopped_runs", () => recoverStoppedModelPlaygroundRuns(database)],
+    ["terminal_hooks", () => recoverModelPlaygroundTerminalHooks(runtime)],
+    ["reports", () => repairSavedModelPlaygroundReports(database)],
   ];
-  for (const step of steps) {
+  for (const [step, run] of steps) {
     try {
-      await step();
+      await run();
     } catch (error) {
-      sweepStepError(error);
+      sweepStepError(step, error);
     }
   }
 }
@@ -83,13 +99,14 @@ export function startModelPlaygroundRecoverySweep() {
   // A local review of a live database must not become another recovery owner.
   if (process.env.NODE_ENV === "development" && process.env.SCHEDULED_MAINTENANCE_ENABLED === "0")
     return { close() {} };
+  // A serverless instance is frozen between requests, so its timer resumes in the middle of a
+  // query, and the proxy bundle has no database certificate. The worker sweeps for these.
+  if (process.env.VERCEL) return { close() {} };
   if (started) return { close() {} };
   started = true;
   const timer = setInterval(() => {
     void sweepModelPlaygroundRecovery().catch((error: unknown) => {
-      console.error("[model-playground] recovery sweep failed", {
-        name: error instanceof Error ? error.name : "Error",
-      });
+      console.error("[model-playground] recovery sweep failed", sweepFailure(error));
     });
   }, 30_000);
   timer.unref();

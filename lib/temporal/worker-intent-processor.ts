@@ -11,6 +11,7 @@ import { hasPendingWorkerIntent } from "../worker-intents/pending-probe";
 import { subscribeToWorkerIntents, workerIntentPollIntervalMs } from "../worker-intents/realtime";
 import { dispatchAiTrackingIntents } from "./ai-tracking-intent-dispatch";
 import { enqueueAlertDeliveries } from "./alert-delivery-client";
+import { startAssistantAppProcessor } from "./assistant-app-processor";
 import { dispatchLocalMonitorIntents } from "./local-monitor-intent-dispatch";
 import { startModelPlaygroundWorkflow } from "./model-playground-client";
 import { dispatchProviderComparisonIntents } from "./provider-comparison-intents";
@@ -99,7 +100,10 @@ export function startWorkerIntentProcessor() {
       console.error("[worker-intents] pending probe failed");
     }
   };
-  const subscription = subscribeToWorkerIntents(() => runSweep());
+  const assistant = startAssistantAppProcessor();
+  const subscription = subscribeToWorkerIntents((kind) =>
+    kind === "assistant_app_run" ? assistant.wake() : runSweep(),
+  );
   const timer = setInterval(() => void poll(), workerIntentPollIntervalMs());
   timer.unref();
   void poll();
@@ -109,7 +113,7 @@ export function startWorkerIntentProcessor() {
       closed = true;
       clearInterval(timer);
       subscription?.close();
-      await active;
+      await Promise.all([active, assistant.close()]);
     },
   };
 }

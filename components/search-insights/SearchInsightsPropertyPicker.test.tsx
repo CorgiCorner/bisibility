@@ -261,7 +261,7 @@ describe("SearchInsightsPropertyPicker", () => {
       expect(header).toHaveClass("uppercase");
       expect(header).not.toHaveClass("font-mono");
       expect((header as HTMLElement).style.position).not.toBe("sticky");
-      expect(header).toHaveStyle({
+      expect(header).toHaveInlineStyle({
         backgroundColor: "var(--bg-sunken)",
         marginBottom: "4px",
         marginInline: "-6px",

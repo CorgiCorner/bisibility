@@ -1,4 +1,8 @@
 import { paymentRequestFields, paymentResponseFields } from "./openapi-action-payment";
+import {
+  keywordWeakSpotsSchemas,
+  serpStrengthSchema,
+} from "./openapi-keyword-weak-spots-components";
 import { openEnum, sdkName, taggedUnion, usdCents } from "./openapi-sdk-schema";
 
 const sourceSchema = {
@@ -46,6 +50,7 @@ const connection = {
 };
 
 export const keywordResearchSchemas = {
+  ...keywordWeakSpotsSchemas,
   KeywordMetricsRequest: {
     properties: {
       ...paymentRequestFields,
@@ -157,6 +162,7 @@ export const keywordResearchSchemas = {
           properties: {
             already_tracked: { type: "boolean" },
             keyword: { type: "string" },
+            serp_strength: serpStrengthSchema,
             source: sourceSchema,
             ...metrics,
           },

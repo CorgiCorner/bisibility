@@ -73,8 +73,8 @@ export function ProviderCardActions(props: Readonly<Props>) {
             disabled={readOnly && !connected}
             onClick={props.onManage}
             size="sm"
-            style={connected ? outlineActionStyle : undefined}
-            variant={connected ? "secondary" : "primary"}
+            style={connected || provider.included ? outlineActionStyle : undefined}
+            variant={connected || provider.included ? "secondary" : "primary"}
           >
             {connected
               ? {
@@ -84,7 +84,9 @@ export function ProviderCardActions(props: Readonly<Props>) {
                 }[managementActionKey]
               : provider.status === "needs_reauth"
                 ? t("reconnect")
-                : t("connect")}
+                : provider.included
+                  ? t("useOwnKey")
+                  : t("connect")}
           </Button>
         </ProjectReadOnlyTooltip>
       ) : null}

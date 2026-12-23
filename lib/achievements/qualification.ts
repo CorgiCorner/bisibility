@@ -4,6 +4,7 @@ const operations = new Set([
   "getProject",
   "listProjects",
   "getKeywordMetrics",
+  "findKeywordWeakSpots",
   "createProject",
   "addKeywords",
   "researchKeywords",

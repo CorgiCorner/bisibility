@@ -71,10 +71,10 @@ export async function dispatchAssistantTransport(
       throw new Error("Credential changed before dispatch");
     const secret = credential?.encryptedSecret ?? null;
     const hosted =
-      binding.funding === "credits"
+      binding.funding !== "byok"
         ? await hostedAssistantProviderKey(binding.model.provider, { exclude, client: tx })
         : null;
-    if (binding.funding === "credits" && !hosted) throw new Error("Hosted funding unavailable");
+    if (binding.funding !== "byok" && !hosted) throw new Error("Hosted funding unavailable");
     // The key is frozen on the attempt in the same transaction that authorizes the send.
     if (hosted)
       await tx.assistantAttempt.update({

@@ -27,7 +27,7 @@ describe.skipIf(!process.env.PROVIDER_UI_TEST_DATABASE_URL)(
 
     async function configure(
       native: "none" | "with_subdomains_on_match" = "none",
-      providerId = "synthetic",
+      providerId = "serpapi",
     ) {
       const epoch = await f.client.query(
         'SELECT "measurementPolicyEpoch"::text AS epoch FROM projects WHERE id=$1',
@@ -115,9 +115,16 @@ describe.skipIf(!process.env.PROVIDER_UI_TEST_DATABASE_URL)(
           "utf8",
         ),
       );
+      await expect(capture()).rejects.toThrow("definition_request_compiler_unavailable");
+      await f.client.query(
+        await readFile(
+          "prisma/migrations/20261213200000_measurement_request_compiler_v3/migration.sql",
+          "utf8",
+        ),
+      );
       const { binding } = await capture();
       expect(binding.request).toMatchObject({
-        compilerVersion: 2,
+        compilerVersion: 3,
         depth: 20,
         stopOnMatch: false,
         findTargetsIn: null,
@@ -128,7 +135,7 @@ describe.skipIf(!process.env.PROVIDER_UI_TEST_DATABASE_URL)(
       expect(defaults.serpStopOnMatch).toBe(true);
     });
 
-    it("accepts exact legacy and v2 shapes across all depths, preferences and native target capabilities", async () => {
+    it("accepts exact legacy, v2 and v3 shapes across all depths, preferences and native target capabilities", async () => {
       for (const native of ["none", "with_subdomains_on_match"] as const) {
         await configure(native);
         for (const stored of [null, true, false]) {
@@ -139,11 +146,14 @@ describe.skipIf(!process.env.PROVIDER_UI_TEST_DATABASE_URL)(
             const expectedTarget =
               native === "with_subdomains_on_match" && effectiveStop ? "with_subdomains" : null;
             expect(binding.request).toMatchObject({
-              compilerVersion: 2,
+              compilerVersion: 3,
               depth,
               stopOnMatch: effectiveStop,
               findTargetsIn: expectedTarget,
             });
+            await expect(
+              insertRequest(binding, { ...binding.request, compilerVersion: 2 }),
+            ).resolves.toHaveProperty("id");
             const legacy: Record<string, unknown> = {
               ...binding.request,
               stopOnMatch: stored ?? true,
@@ -163,7 +173,7 @@ describe.skipIf(!process.env.PROVIDER_UI_TEST_DATABASE_URL)(
       await configure("with_subdomains_on_match");
       await preference(true);
       const { binding } = await capture();
-      for (const compilerVersion of [undefined, 2]) {
+      for (const compilerVersion of [undefined, 2, 3]) {
         for (const depth of [undefined, null]) {
           const request: Record<string, unknown> = {
             ...binding.request,
@@ -177,7 +187,7 @@ describe.skipIf(!process.env.PROVIDER_UI_TEST_DATABASE_URL)(
           );
         }
       }
-      for (const compilerVersion of [1, 3, null, "2", true]) {
+      for (const compilerVersion of [1, 4, null, "3", true]) {
         await expect(
           insertRequest(binding, { ...binding.request, compilerVersion }),
         ).rejects.toThrow("definition_request_compiler_unavailable");

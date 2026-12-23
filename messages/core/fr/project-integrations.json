@@ -68,7 +68,9 @@
       "costHelp": "Coût facultatif en USD d’une vérification de positionnement à la profondeur configurée - pour DataForSEO Live, le Top 10 varie d’environ 0,004 à 0,008 et le Top 100 d’environ 0,022 à 0,044, car une vérification peut être lue deux fois. Tu peux désactiver les résultats restaurés dans les paramètres du projet pour limiter chaque vérification à une seule page.",
       "testPassedUnsavedMessage": "Test réussi. Clique sur « {action} » pour enregistrer la connexion.",
       "connectionSaved": "Connexion {provider} enregistrée.",
-      "connectionSavedTraffic": "Connexion {provider} enregistrée. La synchronisation du trafic est en file d’attente."
+      "connectionSavedTraffic": "Connexion {provider} enregistrée. La synchronisation du trafic est en file d’attente.",
+      "pagespeedIncludedHelp": "Les vérifications fonctionnent déjà sans clé. Ajoute la tienne pour utiliser ton propre quota Google.",
+      "pagespeedGetKey": "Obtenir une clé API auprès de Google"
     },
     "oauth": {
       "gscSyncSchedule": "Les imports Search Console et les vérifications d’indexation des pages s’exécutent chaque jour lorsqu’ils sont activés. Tu peux les mettre en pause dans « Planifications ».",
@@ -200,7 +202,10 @@
       "ahrefsDescription": "Domain Rating quotidien pour ton domaine. Ce point de terminaison est gratuit.",
       "notConnected": "Non connecté",
       "dataforseoDescription": "Suivi de positionnement, recherche de mots-clés et données de backlinks. Facturé par DataForSEO.",
-      "connectionPaused": "Connexion en pause"
+      "connectionPaused": "Connexion en pause",
+      "included": "Inclus",
+      "useOwnKey": "Utiliser ta propre clé",
+      "pagespeedIncludedDescription": "Les vérifications des Core Web Vitals sont incluses. Aucune configuration n'est nécessaire."
     },
     "meta": {
       "labels": {

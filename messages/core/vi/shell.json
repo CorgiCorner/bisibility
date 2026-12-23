@@ -603,7 +603,7 @@
       },
       "schedule": {
         "title": "Refresh schedule",
-        "description": "Set automatic background refreshes for {domain}.",
+        "description": "Đặt làm mới tự động trong nền cho {domain}.",
         "cancel": "Cancel",
         "save": "Save schedule",
         "saving": "Saving…",

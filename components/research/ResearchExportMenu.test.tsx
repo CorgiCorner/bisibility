@@ -109,7 +109,7 @@ describe("research export menu", () => {
     await screen.findByRole("menu");
     await user.keyboard("{ArrowDown}{Enter}");
     expect(downloadTextFile).toHaveBeenCalledWith(
-      "keyword,volume,kd,cpc_usd,intent,source,tracked,variants",
+      "keyword,volume,kd,cpc_usd,intent,source,tracked,variants,weak_spot_count,best_weak_position,weak_spots_unknown_count,weak_spots_checked_at",
       "keyword-research-fixture.csv",
       "text/csv;charset=utf-8",
     );

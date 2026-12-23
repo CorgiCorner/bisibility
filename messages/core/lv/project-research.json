@@ -231,6 +231,36 @@
       "difficultyUnavailable": "KD nav pieejams",
       "cpcUnavailable": "CPC nav pieejams",
       "trendAria": "Mēneša apjoma tendence atslēgvārdam {keyword}"
+    },
+    "weakSpots": {
+      "column": "Vājas vietnes",
+      "count": "{count, plural, zero {# vāju} one {# vāja} other {# vājas}}",
+      "from": "no {position}. vietas",
+      "none": "Nav vāju",
+      "unchecked": "Nav pārbaudīts",
+      "unknown": "Spēks nav zināms",
+      "find": "Atrast vājas vietnes ({count, number})",
+      "limit": "Līdz {limit, number} atslēgvārdiem vienā reizē",
+      "title": "Kas šodien ir Google",
+      "hint": "Pārbaudiet, vai pirmajā desmitā ir mazas vietnes, kuras varat apsteigt.",
+      "check": "Pārbaudīt šo atslēgvārdu",
+      "again": "Atsvaidzināt tagad",
+      "hard": "Nevienas vājas vietnes. Šeit izlauzties ir grūtāk.",
+      "verdict": "{count, plural, zero {# vāju vietņu} one {# vāja vietne} other {# vājas vietnes}} pirmajā desmitā, augstākā {position}. vietā.",
+      "verdictUnknown": "Nav zināms {count, plural, zero {# vietņu} one {# vietnes} other {# vietņu}} spēks, tāpēc vājas vietnes šeit tomēr var būt.",
+      "weak": "Vāja",
+      "own": "Jūsu vietne",
+      "address": "Adrese nav pieejama",
+      "caption": "Skaitlis ir domēna spēks no 0 līdz 1000 pēc saitēm, DataForSEO dati. Pārbaudīts {date}.",
+      "filters": "Vājas vietnes Google",
+      "top": "Vāja vietne pirmajā {top}",
+      "threshold": "Vāja, ja domēna spēks ir zem",
+      "quote": "Google rezultāti un domēnu spēks {count, plural, zero {# atslēgvārdiem} one {# atslēgvārdam} other {# atslēgvārdiem}}",
+      "confirm": "Pārbaudīt",
+      "running": "Meklējam vājas vietnes",
+      "partial": "Neizdevās pārbaudīt {failed, number} no {total, plural, zero {# atslēgvārdiem} one {# atslēgvārda} other {# atslēgvārdiem}}. Varat mēģināt vēlreiz.",
+      "unavailable": "Pozīcijas ir saglabātas, bet DataForSEO neatgrieza domēnu spēku. Pārbaudiet, vai jūsu DataForSEO kontam ir piekļuve Backlinks API.",
+      "inProgress": "Šie atslēgvārdi jau tiek pārbaudīti. Pēc brīža mēģiniet vēlreiz."
     }
   }
 }

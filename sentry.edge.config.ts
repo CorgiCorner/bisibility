@@ -1,4 +1,5 @@
 import { sentryNextBuildIdentity } from "@/lib/observability/next-build-identity";
+import { sentryPrivacyOptions } from "@/lib/observability/sentry-privacy";
 import * as Sentry from "@sentry/nextjs";
 
 function parseSampleRate(value: string | undefined, fallback: number) {
@@ -20,7 +21,7 @@ Sentry.init({
     process.env.NEXT_PUBLIC_SENTRY_ENVIRONMENT ||
     process.env.NODE_ENV,
   ...sentryNextBuildIdentity("edge"),
-  sendDefaultPii: false,
+  ...sentryPrivacyOptions,
   tracesSampleRate: parseSampleRate(
     process.env.SENTRY_TRACES_SAMPLE_RATE || process.env.NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE,
     process.env.NODE_ENV === "production" ? 0.05 : 1,

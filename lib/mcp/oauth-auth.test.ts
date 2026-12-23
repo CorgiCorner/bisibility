@@ -13,6 +13,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("@/lib/auth/auth", () => ({
+  auth: {},
   get AUTH_URL() {
     return mocks.authUrl;
   },
@@ -32,8 +33,10 @@ vi.mock("@/lib/queries/oauth-consent", () => ({
   getOAuthClientScopePolicy: mocks.getOAuthClientScopePolicy,
 }));
 
-vi.mock("better-auth/oauth2", () => ({
-  verifyBearerToken: mocks.verifyBearerToken,
+vi.mock("@better-auth/oauth-provider/resource-client", () => ({
+  oauthProviderResourceClient: () => ({
+    getActions: () => ({ verifyBearerToken: mocks.verifyBearerToken }),
+  }),
 }));
 
 function request(token?: string, host = "rank.example.com") {
@@ -83,7 +86,6 @@ describe("MCP OAuth authentication", () => {
     );
 
     expect(mocks.verifyBearerToken).toHaveBeenCalledWith("oauth-access-token", {
-      jwksUrl: "https://auth.example.com/api/auth/jwks",
       verifyOptions: {
         audience: "https://resource.example.com/api/mcp",
         issuer: "https://auth.example.com",
@@ -116,7 +118,7 @@ describe("MCP OAuth authentication", () => {
     await authenticateMcpOAuthRequest(request("oauth-access-token"));
 
     const verificationOptions = mocks.verifyBearerToken.mock.calls[0]?.[1];
-    expect(verificationOptions?.jwksUrl).not.toContain("rank.example.com");
+    expect(verificationOptions).not.toHaveProperty("jwksUrl");
     expect(verificationOptions?.verifyOptions.audience).not.toContain("rank.example.com");
     expect(verificationOptions?.verifyOptions.issuer).not.toContain("rank.example.com");
   });
@@ -138,7 +140,6 @@ describe("MCP OAuth authentication", () => {
     await authenticateMcpOAuthRequest(request("oauth-access-token", "attacker.example.com"));
 
     expect(mocks.verifyBearerToken).toHaveBeenCalledWith("oauth-access-token", {
-      jwksUrl: "https://auth.example.com/api/auth/jwks",
       verifyOptions: {
         audience: "https://resource.example.com/api/mcp",
         issuer: "https://auth.example.com",
@@ -200,7 +201,6 @@ describe("MCP OAuth authentication", () => {
 
     expect(result.response.status).toBe(401);
     expect(mocks.verifyBearerToken).toHaveBeenCalledWith("oauth-access-token", {
-      jwksUrl: "https://auth.example.com/api/auth/jwks",
       verifyOptions: {
         audience: "https://resource.example.com/api/mcp",
         issuer: "https://auth.example.com",

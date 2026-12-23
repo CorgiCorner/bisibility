@@ -4,12 +4,7 @@ import type { KeywordTrafficDetail } from "@/lib/queries/keyword-traffic";
 import { hasIncompleteObservation } from "@/lib/serp/rank-depth";
 
 export type KeywordDetailRankState =
-  | "normal"
-  | "never_checked"
-  | "not_ranked"
-  | "unknown"
-  | "failed"
-  | "running";
+  "normal" | "never_checked" | "not_ranked" | "unknown" | "failed" | "running";
 export type KeywordDetailChartState = "normal" | "one_check";
 export type KeywordDetailWhatChanged = "diff" | "no_change" | "first_check" | "unknown";
 export type KeywordDetailKeywordContext = "full" | "partial" | "unavailable";

@@ -215,7 +215,7 @@
         "previousResult": "前回成功した結果です。今回の分析失敗によって置き換えられていません。"
       },
       "referringDomainsPanel": {
-        "promptDescription": "Showing referring domains grouped from fetched link rows. Load the full referring domains list directly from the index (estimated {count, number} total).",
+        "promptDescription": "取得済みのリンク行からグループ化した参照ドメインを表示しています。参照ドメインの完全なリストをインデックスから直接読み込めます（推定合計{count, number}件）。",
         "loadButton": "Load referring domains",
         "loading": "Loading referring domains...",
         "loadNext": "Load next 100 domains",

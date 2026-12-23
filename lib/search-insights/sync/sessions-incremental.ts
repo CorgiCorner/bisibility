@@ -23,12 +23,7 @@ import {
 import { isProjectGscUserPaused } from "./user-pause";
 
 export type SessionsIncrementalStatus =
-  | "activation_required"
-  | "failed"
-  | "needs_reauth"
-  | "not_connected"
-  | "rate_limited"
-  | "synced";
+  "activation_required" | "failed" | "needs_reauth" | "not_connected" | "rate_limited" | "synced";
 export type SessionsIncrementalResult = {
   daysProcessed: number;
   projectId: string;

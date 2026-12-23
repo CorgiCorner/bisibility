@@ -1,5 +1,5 @@
 import { operationPolicy } from "./operation-policy-registry";
-import type { ApiScope } from "./scope-policy";
+import { APP_WRITE_OPERATIONS, type ApiScope } from "./scope-policy";
 
 const APP_OAUTH_SCOPE: Partial<Record<ApiScope, string>> = {
   read: "api:read",
@@ -18,6 +18,8 @@ const appOAuthSecuritySchemes = {
         scopes: {
           "api:read": "Read the account and projects visible to the user.",
           "api:write": "Read, and change projects within the user's role. Implies api:read.",
+          "api:assistant":
+            "Ask the AI assistant. Its tools stay within the user's role and the other scopes.",
         },
         tokenUrl: "/api/auth/oauth2/token",
       },
@@ -30,6 +32,7 @@ type Operation = { operationId?: string; security?: Record<string, string[]>[] }
 
 type ScopeForOperation = (operationId: string) => ApiScope | undefined;
 
+/** Assistant operations declare the app scheme themselves; no personal token reaches them. */
 function withAppScope(value: unknown, scopeForOperation: ScopeForOperation) {
   const operation = value as Operation;
   const requiredScope = operation.operationId && scopeForOperation(operation.operationId);
@@ -45,7 +48,7 @@ type Paths = Record<string, Record<string, unknown>>;
 export function withAppOAuth<T extends { components: { securitySchemes: object }; paths: Paths }>(
   document: T,
   scopeForOperation: ScopeForOperation = (operationId) =>
-    operationId === "deleteMe"
+    APP_WRITE_OPERATIONS.has(operationId)
       ? "write"
       : operationPolicy[operationId as keyof typeof operationPolicy]?.requiredScope,
 ): T {

@@ -21,6 +21,7 @@ import type {
   sweepAlertDeliveriesActivity as sweepActivity,
   deliverAlertWebhookActivity as webhookActivity,
 } from "@/lib/temporal/alert-delivery-activities";
+import type { RetryPolicy } from "@temporalio/common";
 import { patched, proxyActivities, uuid4 } from "@temporalio/workflow";
 
 type LifecycleActivities = {
@@ -45,7 +46,7 @@ const channelRetry = {
   initialInterval: "10 seconds",
   maximumAttempts: 5,
   maximumInterval: "10 minutes",
-};
+} satisfies RetryPolicy;
 const { deliverAlertEmailActivity, deliverAlertWebhookActivity } = proxyActivities<{
   deliverAlertEmailActivity: typeof emailActivity;
   deliverAlertWebhookActivity: typeof webhookActivity;

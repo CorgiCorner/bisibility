@@ -17,8 +17,6 @@ export type MonitorLaunchState = Awaited<ReturnType<typeof readMonitorLaunchStat
 export type MonitorRun = NonNullable<MonitorLaunchState["run"]>;
 export type PreviewMonitorResult = MonitorLaunchPreview | MonitorLaunchFailure;
 export type LaunchMonitorResult =
-  | { kind: "queued"; receipt: MonitorLaunchReceipt }
-  | MonitorLaunchFailure;
+  { kind: "queued"; receipt: MonitorLaunchReceipt } | MonitorLaunchFailure;
 export type ReadMonitorLaunchResult =
-  | { kind: "ready"; state: MonitorLaunchState }
-  | MonitorLaunchFailure;
+  { kind: "ready"; state: MonitorLaunchState } | MonitorLaunchFailure;

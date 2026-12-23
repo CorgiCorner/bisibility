@@ -1,5 +1,6 @@
 import { renderWithAuditMessages as render } from "@/i18n/test-support/render-with-feature-messages";
 import type { AuditEntry } from "@/lib/queries/audit";
+import { stubElementSize } from "@/tests/element-size";
 import { setNavigationState } from "@/tests/next-navigation";
 import { fireEvent, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -61,8 +62,7 @@ function renderAudit(entries: readonly AuditEntry[] = []) {
 beforeEach(() => {
   mocks.downloadAuditEntries.mockClear();
   setNavigationState({ pathname: "/app/settings/audit" });
-  vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(614);
-  vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(1_000);
+  stubElementSize({ height: 614, width: 1_000 });
 });
 
 afterEach(() => vi.restoreAllMocks());

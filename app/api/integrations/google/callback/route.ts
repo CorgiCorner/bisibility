@@ -1,5 +1,6 @@
 import "server-only";
 
+import { handleGoogleCallbackExtension } from "@/lib/integrations/google-callback-extension";
 import {
   type GoogleOAuthFailure,
   type GoogleOAuthFailureCause,
@@ -68,6 +69,8 @@ function errorResultUrl(
 }
 
 export async function GET(request: NextRequest) {
+  const extended = await handleGoogleCallbackExtension(request);
+  if (extended) return extended;
   const url = new URL(request.url);
   const googleError = url.searchParams.get("error");
   if (googleError) {

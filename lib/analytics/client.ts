@@ -2,12 +2,17 @@
 // closed to arbitrary strings.
 export interface AnalyticsEventRegistry {
   seo_cost_calculator_changed: true;
+  seo_tool_opened: true;
+  seo_tool_used: true;
   seo_challenge_joined: true;
   seo_challenge_card_ready: true;
   seo_challenge_card_download_clicked: true;
   module_navigation_clicked: true;
   product_action_clicked: true;
   getting_started_cta_clicked: true;
+  login_failed: true;
+  login_started: true;
+  marketing_cta_clicked: true;
   onboarding_step_skipped: true;
   search_insights_chip_opened: true;
   search_insights_comparison_changed: true;

@@ -266,7 +266,8 @@
           "write": "Keisti projekto duomenis",
           "admin": "Tvarkyti projektus ir prieigą",
           "tokens": "Kurti API prieigos raktus",
-          "other": "Papildomas leidimas: {scope}"
+          "other": "Papildomas leidimas: {scope}",
+          "assistant": "Naudoti DI asistentą"
         }
       }
     },

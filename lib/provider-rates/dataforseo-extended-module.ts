@@ -1,5 +1,7 @@
 import type { ProviderModule, ProviderRequest } from "@usagekit/providers";
 
+export const BULK_RANKS_OPERATION = "backlinks.bulk_ranks.live";
+export const BULK_RANKS_LIMIT = 1000;
 export const REFERRING_DOMAINS_OPERATION = "backlinks.referring_domains.live";
 export const COMPETITORS_DOMAIN_OPERATION = "dataforseo_labs.google.competitors_domain.live";
 
@@ -32,6 +34,8 @@ const COMPETITORS_DOMAIN_NEUTRAL = [
   "tag",
 ] as const;
 
+const BULK_RANKS_NEUTRAL = ["rank_scale", "tag"] as const;
+const BULK_RANKS_ALLOWED = new Set<string>(["targets", ...BULK_RANKS_NEUTRAL]);
 const REFERRING_DOMAINS_ALLOWED = new Set<string>(["limit", ...REFERRING_DOMAINS_NEUTRAL]);
 const COMPETITORS_DOMAIN_ALLOWED = new Set<string>([
   "limit",
@@ -65,6 +69,17 @@ function extractExtendedOptions(
 ): Record<string, string> {
   const task = parseSingleTask(request.body);
   if (!task) return { pricingUnknown: "true" };
+  if (operationId === BULK_RANKS_OPERATION) {
+    const targets = task.targets;
+    if (
+      !Array.isArray(targets) ||
+      targets.length < 1 ||
+      targets.length > BULK_RANKS_LIMIT ||
+      Object.keys(task).some((key) => !BULK_RANKS_ALLOWED.has(key))
+    )
+      return { pricingUnknown: "true" };
+    return { itemCount: String(targets.length) };
+  }
   const allowed =
     operationId === REFERRING_DOMAINS_OPERATION
       ? REFERRING_DOMAINS_ALLOWED
@@ -95,6 +110,20 @@ export function withExtendedDataForSeoPricing(base: ProviderModule): ProviderMod
       ...base.descriptor,
       operations: [
         ...base.descriptor.operations,
+        {
+          id: BULK_RANKS_OPERATION,
+          label: "Bulk domain ranks live",
+          billable: true,
+          requestPricing: {
+            source: "https://dataforseo.com/pricing/backlinks/backlinks",
+            formula: "2.4 + 0.0036 * targets.length cents",
+            priceFields: { targets: { formula: "1..1000 targets per request" } },
+            neutralFields: BULK_RANKS_NEUTRAL,
+          },
+          match: [{ method: "POST", path: "/v3/backlinks/bulk_ranks/live" }],
+          costEvidence: "response",
+          optionKeys: ["itemCount"],
+        },
         {
           id: REFERRING_DOMAINS_OPERATION,
           label: "Referring domains live",
@@ -139,6 +168,15 @@ export function withExtendedDataForSeoPricing(base: ProviderModule): ProviderMod
       prices: [
         ...base.descriptor.prices,
         {
+          validFrom: "2026-12-21",
+          operation: BULK_RANKS_OPERATION,
+          unit: "cents",
+          perUnit: "2.4",
+          calculation: { kind: "base_plus_items", itemCountOption: "itemCount", perItem: "0.0036" },
+          source: "https://dataforseo.com/pricing/backlinks/backlinks",
+          checkedAt: "2026-12-21",
+        },
+        {
           validFrom: "2026-09-25",
           operation: REFERRING_DOMAINS_OPERATION,
           unit: "cents",
@@ -175,6 +213,7 @@ export function withExtendedDataForSeoPricing(base: ProviderModule): ProviderMod
       ...base.extractors,
       options: (operation, request) => {
         if (
+          operation.id === BULK_RANKS_OPERATION ||
           operation.id === REFERRING_DOMAINS_OPERATION ||
           operation.id === COMPETITORS_DOMAIN_OPERATION
         ) {

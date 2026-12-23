@@ -16,11 +16,7 @@ import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 
 export type DiscoverySortKey =
-  | "avgPosition"
-  | "domain"
-  | "estimatedTraffic"
-  | "intersections"
-  | "organicKeywords";
+  "avgPosition" | "domain" | "estimatedTraffic" | "intersections" | "organicKeywords";
 
 export function normalizeDiscoveryHost(value: string) {
   return value

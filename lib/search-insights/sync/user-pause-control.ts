@@ -168,7 +168,11 @@ export async function transitionExactSearchImport(
 
     const data = transitionData(row, input);
     if (!data) return unavailable();
-    if (data.state === "queued") await assertRequestAccessInTransaction(tx, project.id);
+    if (data.state === "queued") {
+      await assertRequestAccessInTransaction(tx, project.id, {
+        dataSource: SEARCH_INSIGHTS_SOURCE,
+      });
+    }
     const updated = await tx.searchAnalyticsImport.updateMany({
       data,
       where: {

@@ -2,6 +2,7 @@ import { paymentQuote } from "@/components/action-payment/payment-test-fixture";
 import { renderWithResearchMessages as render } from "@/i18n/test-support/render-with-feature-messages";
 import type { GroupedResearchRow } from "@/lib/keyword-research/grouping";
 import { downloadTextFile } from "@/lib/ui/download";
+import { stubElementSize } from "@/tests/element-size";
 import { fireEvent, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ResearchResultsTable } from "./ResearchResultsTable";
@@ -10,6 +11,8 @@ import {
   researchResultsSelectionIds,
   researchResultsTableRows,
 } from "./research-results-table-state";
+import type { WeakSpotControls } from "./weak-spot-controls";
+import { weakSpotStrengths } from "./weak-spots.test-fixtures";
 
 vi.mock("@/lib/ui/download", () => ({ downloadTextFile: vi.fn() }));
 
@@ -19,7 +22,7 @@ afterEach(() => {
 });
 
 beforeEach(() => {
-  vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(620);
+  stubElementSize({ height: 620 });
 });
 
 function row(
@@ -224,12 +227,8 @@ describe("ResearchResultsTable", () => {
       />,
     );
     const activeRow = screen.getByRole("row", { name: /seo tool/i });
-    expect(activeRow).toHaveClass(
-      "!bg-accent-soft",
-      "![--dt-row-background:var(--accent-soft)]",
-      "shadow-[inset_2px_0_0_var(--accent)]",
-      "[&_[data-column-id=selection]]:shadow-[inset_2px_0_0_var(--accent)]",
-    );
+    expect(activeRow).toHaveClass("!bg-accent-soft", "![--dt-row-background:var(--accent-soft)]");
+    expect(activeRow.className).not.toContain("shadow-[inset");
     const selectionCell = within(activeRow)
       .getByRole("checkbox", { name: "Select seo tool" })
       .closest('[data-column-id="selection"]');
@@ -323,4 +322,48 @@ it("exports the same ascending CPC order as the filtered table, with missing met
       .slice(1)
       .map((line) => line.split(",")[0]),
   ).toEqual(["low", "high", "missing"]);
+});
+
+function weakSpotControls(): WeakSpotControls {
+  return { busy: false, check: vi.fn(), dismissNotice: vi.fn(), notice: null, running: null };
+}
+
+it("checks the selection for weak spots and explains the limit when it is exceeded", () => {
+  const weakSpots = weakSpotControls();
+  renderTable({ selectedKeywords: ["seo tool"], weakSpots });
+  fireEvent.click(screen.getByRole("button", { name: "Find weak spots (1)" }));
+  expect(weakSpots.check).toHaveBeenCalledWith(["seo tool"]);
+  expect(screen.queryByText("Up to 100 keywords at a time")).not.toBeInTheDocument();
+});
+
+it.each([
+  [100, true],
+  [101, false],
+])("allows %i selected keywords: %s", (count, allowed) => {
+  renderTable({
+    selectedKeywords: Array.from({ length: count }, (_, index) => `keyword ${index}`),
+    weakSpots: weakSpotControls(),
+  });
+  const button = screen.getByRole("button", { name: `Find weak spots (${count})` });
+  expect(button.hasAttribute("disabled")).toBe(!allowed);
+  if (!allowed) expect(button).toHaveAccessibleDescription("Up to 100 keywords at a time");
+});
+
+it("offers no weak spot check without an action", () => {
+  renderTable({ selectedKeywords: ["seo tool"] });
+  expect(screen.queryByRole("button", { name: /Find weak spots/ })).not.toBeInTheDocument();
+});
+
+it("sorts by weak spots, then best position, and keeps unchecked keywords last both ways", () => {
+  const firstPlace = { ...row("first place"), serpStrength: weakSpotStrengths.easy };
+  const secondPlace = { ...row("second place"), serpStrength: weakSpotStrengths.few };
+  const hard = { ...row("hard"), serpStrength: weakSpotStrengths.hard };
+  renderTable({ rows: [row("unchecked"), hard, secondPlace, firstPlace] });
+  const order = () =>
+    resultRows().map((item) => item.textContent?.match(/first|second|hard|unch/)?.[0]);
+
+  fireEvent.click(screen.getByRole("button", { name: "Sort Weak spots descending" }));
+  expect(order()).toEqual(["first", "second", "hard", "unch"]);
+  fireEvent.click(screen.getByRole("button", { name: "Sort Weak spots ascending" }));
+  expect(order()).toEqual(["hard", "second", "first", "unch"]);
 });

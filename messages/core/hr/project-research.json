@@ -231,6 +231,36 @@
       "difficultyUnavailable": "KD nije dostupna",
       "cpcUnavailable": "CPC nije dostupan",
       "trendAria": "Mjesečni trend volumena za {keyword}"
+    },
+    "weakSpots": {
+      "column": "Slabe stranice",
+      "count": "{count, plural, one {# slaba} few {# slabe} other {# slabih}}",
+      "from": "od {position}. mjesta",
+      "none": "Nema slabih",
+      "unchecked": "Nije provjereno",
+      "unknown": "Snaga nepoznata",
+      "find": "Pronađi slabe stranice ({count, number})",
+      "limit": "Najviše {limit, number} ključnih riječi odjednom",
+      "title": "Tko je danas na Googleu",
+      "hint": "Provjerite ima li među prvih 10 malih stranica koje možete prestići.",
+      "check": "Provjeri ovu ključnu riječ",
+      "again": "Osvježi sada",
+      "hard": "Nijedna slaba stranica. Ovdje se teže probiti.",
+      "verdict": "{count, plural, one {# slaba stranica} few {# slabe stranice} other {# slabih stranica}} u top 10, najviše na {position}. mjestu.",
+      "verdictUnknown": "Nije poznata snaga {count, plural, one {# stranice} few {# stranice} other {# stranica}}, pa ovdje ipak može biti slabih stranica.",
+      "weak": "Slaba",
+      "own": "Vaša stranica",
+      "address": "Adresa nije dostupna",
+      "caption": "Broj je snaga domene od 0 do 1000 na temelju poveznica, iz DataForSEO-a. Provjereno {date}.",
+      "filters": "Slabe stranice na Googleu",
+      "top": "Slaba stranica u top {top}",
+      "threshold": "Slaba je kad je snaga domene ispod",
+      "quote": "Google rezultati i snaga domena za {count, plural, one {# ključnu riječ} few {# ključne riječi} other {# ključnih riječi}}",
+      "confirm": "Provjeri",
+      "running": "Tražimo slabe stranice",
+      "partial": "Nije uspjela provjera za {failed, number} od {total, plural, one {# ključne riječi} few {# ključne riječi} other {# ključnih riječi}}. Možete pokušati ponovno.",
+      "unavailable": "Pozicije su spremljene, ali DataForSEO nije vratio snagu domena. Provjerite ima li vaš DataForSEO račun pristup Backlinks API-ju.",
+      "inProgress": "Ove se ključne riječi već provjeravaju. Pokušajte ponovno za koji trenutak."
     }
   }
 }

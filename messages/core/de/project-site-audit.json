@@ -138,7 +138,9 @@
         "invalid_key": "Der API-Schlüssel für PageSpeed Insights wurde abgelehnt.",
         "no_sample": "Führe ein Site-Audit aus, um die Seiten für die Prüfung zu wählen.",
         "not_connected": "Verbinde PageSpeed Insights, bevor du prüfst.",
-        "quota": "Das Kontingent von PageSpeed Insights ist erreicht. Versuche es später erneut."
+        "quota": "Das Kontingent von PageSpeed Insights ist erreicht. Versuche es später erneut.",
+        "included_project_limit": "Dieses Projekt hat das Tageslimit der enthaltenen Prüfungen erreicht. Versuche es morgen erneut oder füge deinen eigenen API-Schlüssel für PageSpeed Insights hinzu.",
+        "included_unavailable": "Die enthaltenen Prüfungen sind gerade nicht verfügbar. Versuche es später erneut oder füge deinen eigenen API-Schlüssel für PageSpeed Insights hinzu."
       },
       "goodHint": "Gut: LCP unter 2,5 s, INP unter 200 ms, CLS unter 0,1",
       "milliseconds": "{value} ms",

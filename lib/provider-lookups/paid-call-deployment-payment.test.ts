@@ -72,3 +72,28 @@ it("marks invalid estimates before starting admission or dispatch", async () => 
   expect(mocks.start).not.toHaveBeenCalled();
   expect(call).not.toHaveBeenCalled();
 });
+
+it("reserves one request at a time when a call covers several equal requests", async () => {
+  const finish = vi.fn().mockResolvedValue(undefined);
+  mocks.start.mockResolvedValue({ credentials: {}, started: true, costCents: 0.6, finish });
+  const run = (requests?: number, estimatedCostCents = 0.2 * 3) =>
+    runDeploymentPaidCall({
+      attribution: { context: { projectId: "project" } } as ProviderRequestAttribution,
+      call: vi.fn().mockResolvedValue({ costCents: 0.6 }),
+      connectionId: "connection",
+      estimatedCostCents,
+      estimatedQuantity: 3,
+      provider: "future",
+      requests,
+    });
+  await run(3);
+  expect(mocks.start.mock.calls[0][0]).toMatchObject({
+    attemptEstimate: { costCents: "0.2", quantity: "1" },
+    estimatedCostCents: "0.6",
+    estimatedQuantity: "3",
+  });
+  await run();
+  expect(mocks.start.mock.calls[1][0].attemptEstimate).toBeUndefined();
+  await expect(run(3, 1)).rejects.toBeInstanceOf(RangeError);
+  await expect(run(1.5)).rejects.toBeInstanceOf(RangeError);
+});

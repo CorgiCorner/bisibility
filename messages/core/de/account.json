@@ -266,7 +266,8 @@
           "write": "Projektdaten ändern",
           "admin": "Projekte und Zugriff verwalten",
           "tokens": "API-Token erstellen",
-          "other": "Zusätzliche Berechtigung: {scope}"
+          "other": "Zusätzliche Berechtigung: {scope}",
+          "assistant": "Den KI-Assistenten verwenden"
         }
       }
     },

@@ -603,7 +603,7 @@
       },
       "schedule": {
         "title": "Refresh schedule",
-        "description": "Set automatic background refreshes for {domain}.",
+        "description": "{domain}の自動バックグラウンド更新を設定します。",
         "cancel": "Cancel",
         "save": "Save schedule",
         "saving": "Saving…",

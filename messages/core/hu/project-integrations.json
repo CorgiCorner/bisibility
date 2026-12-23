@@ -68,7 +68,9 @@
       "costHelp": "Egy pozícióellenőrzés opcionális USD-költsége a beállított mélység mellett - DataForSEO Live esetén a Top 10 kb. 0,004 és 0,008, a Top 100 kb. 0,022 és 0,044 között van, mert egy ellenőrzést kétszer is lekérhetünk. A projekt beállításaiban kikapcsolhatod a helyreállított eredményeket, így ellenőrzésenként csak egy oldalt kérünk le.",
       "testPassedUnsavedMessage": "A teszt sikeres. Kattints a(z) {action} gombra a kapcsolat mentéséhez.",
       "connectionSaved": "A(z) {provider} kapcsolat elmentve.",
-      "connectionSavedTraffic": "A(z) {provider} kapcsolat elmentve. A forgalomszinkronizálás sorba került."
+      "connectionSavedTraffic": "A(z) {provider} kapcsolat elmentve. A forgalomszinkronizálás sorba került.",
+      "pagespeedIncludedHelp": "Az ellenőrzések kulcs nélkül is működnek. Add meg a sajátodat, ha a saját Google-kvótádat használnád.",
+      "pagespeedGetKey": "API-kulcs kérése a Google-tól"
     },
     "oauth": {
       "gscSyncSchedule": "Bekapcsolás esetén a Search Console-ból végzett importálások és az oldalindexelési ellenőrzések naponta futnak. Szüneteltetheted őket az „Ütemezések” részben.",
@@ -200,7 +202,10 @@
       "ahrefsDescription": "A domained napi Domain Rating értéke. Ez a végpont ingyenes.",
       "notConnected": "Nincs csatlakoztatva",
       "dataforseoDescription": "Pozíciókövetési, kulcsszókutatási és backlink adatok. A számlázást a DataForSEO végzi.",
-      "connectionPaused": "A kapcsolat szüneteltetve"
+      "connectionPaused": "A kapcsolat szüneteltetve",
+      "included": "Benne foglalt",
+      "useOwnKey": "Saját kulcs használata",
+      "pagespeedIncludedDescription": "A Core Web Vitals ellenőrzései benne vannak a szolgáltatásban. Nincs szükség beállításra."
     },
     "meta": {
       "labels": {

@@ -39,7 +39,9 @@ exceed the remaining amount and marks that source `skipped` with reason
 
 Rows are deduplicated case-insensitively and exclude the seed. Each row has
 nullable volume, 12-month trend, CPC in cents, competition, difficulty, and
-intent, plus `source` and `already_tracked`. Each source in the response reports
+intent, plus `source` and `already_tracked`. `serp_strength` holds the stored
+Google results of a keyword you checked for [weak spots](/api/keyword-weak-spots),
+and is `null` otherwise. Each source in the response reports
 `ok`, `failed`, or `skipped`. Successful sources are cached for 12 hours on
 their own, so retrying a partial response does not pay again for completed
 sources. The app and MCP share the same cache. AI agents using the MCP server

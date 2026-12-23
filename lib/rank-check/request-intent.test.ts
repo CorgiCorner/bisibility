@@ -135,6 +135,7 @@ vi.mock("@/lib/auth/audit", async () => ({
 vi.mock("@/lib/db/prisma", () => ({ prisma: mocks.prisma }));
 vi.mock("@/lib/provider-usage/admission-extension", () => ({ ownAdmission: testOwnAdmission }));
 vi.mock("@/lib/notifications/events", () => ({
+  notifyFirstResultsReady: vi.fn(async () => undefined),
   notifyRankCheckCompleted: mocks.notifyRankCheckCompleted,
 }));
 vi.mock("@/lib/notifications/realtime", () => ({

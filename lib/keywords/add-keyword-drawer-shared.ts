@@ -52,8 +52,7 @@ export function appendKeywordSuggestions(current: string, suggestions: readonly 
 }
 
 export type KeywordTargetLineError =
-  | { code: "invalid_target_url"; target: string }
-  | { code: "missing_keyword" };
+  { code: "invalid_target_url"; target: string } | { code: "missing_keyword" };
 
 export type ParsedKeywordTarget = {
   error: KeywordTargetLineError | null;

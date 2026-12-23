@@ -17,7 +17,7 @@
       "notificationDescription": "Kamu tidak akan lagi menerima email jenis ini untuk proyek ini. Preferensi email lain tetap tidak berubah.",
       "notificationSuccess": "Kamu tidak akan lagi menerima email jenis ini untuk proyek ini.",
       "siteAuditAllTitle": "Stop all Site Audit emails?",
-      "siteAuditAllDescription": "You will stop receiving scheduled and manual Site Audit summary emails across all your projects.",
+      "siteAuditAllDescription": "Kamu tidak akan lagi menerima email ringkasan Site Audit terjadwal dan manual untuk semua proyekmu.",
       "siteAuditAllSuccess": "You are unsubscribed from all Site Audit notification emails."
     },
     "button": {

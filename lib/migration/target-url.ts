@@ -1,6 +1,5 @@
 export type MigrationTargetValidation =
-  | { ok: true; origin: string }
-  | { ok: false; reason: string };
+  { ok: true; origin: string } | { ok: false; reason: string };
 
 const ALLOWED_PORTS = new Set(["", "80", "443", "8443"]);
 const PRIVATE_HOST_REASON = "Target URL host must not be localhost or a private network address.";

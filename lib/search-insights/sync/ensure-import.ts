@@ -150,7 +150,7 @@ export async function ensureSearchInsightsImport(
   const input = importProperty(rawInput);
   let status: "exists" | "queued";
   try {
-    await assertRequestAccess(input.projectId);
+    await assertRequestAccess(input.projectId, { dataSource: input.source });
     await prisma.searchAnalyticsImport.create({
       data: {
         projectId: input.projectId,

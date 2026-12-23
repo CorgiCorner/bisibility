@@ -165,7 +165,7 @@ describe("LoginEmailStep", () => {
   it("reminds users to keep the submitted inbox available", () => {
     renderStep(disabledProviders);
 
-    expect(screen.getByText(/Make sure you can open that inbox\./)).toBeInTheDocument();
+    expect(screen.getByText(/Use an email you can open now\./)).toBeInTheDocument();
   });
 
   it("keeps both consent links and their spacing unchanged in cloud mode", () => {

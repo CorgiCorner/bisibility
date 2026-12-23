@@ -1,10 +1,5 @@
 export type RankCheckFrequency =
-  | "paused"
-  | "manual"
-  | "daily"
-  | "weekly"
-  | "monthly"
-  | "custom_cron";
+  "paused" | "manual" | "daily" | "weekly" | "monthly" | "custom_cron";
 
 export const SCHEDULED_FREQUENCIES = [
   "daily",

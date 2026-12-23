@@ -11,7 +11,6 @@ import { resolveProviderSerpStopOnMatch } from "@/lib/serp/constants";
 import { createDataForSeoBacklinksMethods } from "./dataforseo-backlinks";
 import {
   DATA_FOR_SEO_OK_STATUS,
-  dataForSeoBillingStatusCode,
   dataForSeoLabsLocationParams,
   envelopeMessage,
   envelopeOk,
@@ -21,19 +20,10 @@ import {
   requireDataForSeoLogin,
 } from "./dataforseo-client";
 import { createDataForSeoDomainMethods } from "./dataforseo-domain";
-import {
-  DataForSeoBillingError,
-  DataForSeoError,
-  DataForSeoUnsupportedLocationError,
-  DataForSeoValidationError,
-  messageWithSentParameters,
-  redactedMessage,
-  validationFailure,
-  withProviderErrorCode,
-} from "./dataforseo-errors";
+import { DataForSeoUnsupportedLocationError, withProviderErrorCode } from "./dataforseo-errors";
 import { createDataForSeoLabsClient } from "./dataforseo-labs-client";
+import { requestOrganicLive, resolveOrganicRedirects } from "./dataforseo-organic-live";
 import {
-  DATA_FOR_SEO_NO_SEARCH_RESULTS_STATUS,
   dataForSeoOrganicCandidates,
   dataForSeoOrganicDecision,
   dataForSeoRankedKeywordsPage,
@@ -41,29 +31,16 @@ import {
   dataForSeoResponseCostCents,
 } from "./dataforseo-payload";
 import { dataForSeoRankRequest, dataForSeoRankTask } from "./dataforseo-rank-request";
-import { dataForSeoRedirectTransport } from "./dataforseo-redirect-transport";
 import { createDataForSeoResearchMethods } from "./dataforseo-research";
-import {
-  createTimedAbortSignal,
-  dataForSeoLiveTimeoutMs,
-  remainingBudgetMs,
-} from "./execution-budget";
+import { createDataForSeoWeakSpotMethods } from "./dataforseo-weak-spots";
 import { dataForSeoObservationRun } from "./observation-extract-dataforseo";
 import { resolveDataForSeoCoverageDecision } from "./organic-coverage";
-import { isRedirectRow, resolveRedirectRows, unresolvedRows } from "./redirect-resolution";
 import { dataForSeoSentScope } from "./web-local-proof";
 
 const USER_DATA_URL = "https://api.dataforseo.com/v3/appendix/user_data";
 const RANKED_KEYWORDS_URL =
   "https://api.dataforseo.com/v3/dataforseo_labs/google/ranked_keywords/live";
 const LABS_STATUS_URL = "https://api.dataforseo.com/v3/dataforseo_labs/status";
-// Full rank checks run inside Temporal; fresh Google /goto URLs can take ~35-55s server-side.
-const LIVE_REDIRECT_TIMEOUT_MS = 120_000;
-const LIVE_REDIRECT_BATCH_TIMEOUT_MS = 65_000;
-const PREVIEW_REDIRECT_TIMEOUT_MS = 20_000;
-const PREVIEW_REDIRECT_BATCH_TIMEOUT_MS = 15_000;
-const LIVE_REDIRECT_BATCH_SIZE = 6;
-const LIVE_REDIRECT_CONCURRENCY = 8;
 
 export { DataForSeoUnsupportedLocationError } from "./dataforseo-errors";
 
@@ -93,89 +70,16 @@ async function fetchDataForSeoRank(input: SerpRankInput) {
   );
   const native = dataForSeoRankRequest(input);
   const sentScope = dataForSeoSentScope(payload, input.location);
-  const requestTimeoutMs = remainingBudgetMs(
-    input.deadlineAtMs,
-    dataForSeoLiveTimeoutMs(payload.depth),
-  );
-  const data = await requestEnvelope(
-    native.url,
-    {
-      ...native,
-      headers: { ...native.headers, Authorization: requireDataForSeoLogin(credentials) },
-    },
-    credentials,
-    requestTimeoutMs,
-    input.signal,
-  );
-  const task = data.tasks?.[0];
-
-  const noSearchResults =
-    data.status_code === DATA_FOR_SEO_OK_STATUS &&
-    task?.status_code === DATA_FOR_SEO_NO_SEARCH_RESULTS_STATUS;
-  const partial =
-    data.status_code === DATA_FOR_SEO_OK_STATUS &&
-    data.tasks?.length === 1 &&
-    task?.status_code === 40106 &&
-    Array.isArray(task.result) &&
-    task.result.some((result) => Array.isArray(result.items) && result.items.length > 0);
-  if (!task || (!envelopeOk(data) && !noSearchResults && !partial)) {
-    const billingStatusCode = dataForSeoBillingStatusCode(data);
-    const rawMessage =
-      !task && data.status_code === DATA_FOR_SEO_OK_STATUS
-        ? "DataForSEO SERP response did not include a task."
-        : envelopeMessage(data);
-    const message = validationFailure(rawMessage)
-      ? messageWithSentParameters(rawMessage, payload, credentials)
-      : redactedMessage(rawMessage, credentials);
-    const costCents = dataForSeoResponseCostCents(data);
-    if (data.status_code === 40201 || task?.status_code === 40201) {
-      throw new ProviderCallError(message, costCents, "provider_account_restricted");
-    }
-    if (billingStatusCode !== undefined) throw new DataForSeoBillingError(message, costCents);
-    const statusCode =
-      task?.status_code !== undefined && task.status_code !== DATA_FOR_SEO_OK_STATUS
-        ? task.status_code
-        : data.status_code !== DATA_FOR_SEO_OK_STATUS
-          ? data.status_code
-          : undefined;
-    throw new DataForSeoError(message, false, undefined, costCents, {
-      statusCode,
-      statusMessage: rawMessage,
-    });
-  }
-
-  const items = noSearchResults
-    ? []
-    : Array.isArray(task.result)
-      ? task.result.flatMap((result) => result.items ?? [])
-      : [null];
+  const { data, items, partial, task } = await requestOrganicLive(input, payload, native);
   const sourceDecision = dataForSeoOrganicDecision(items, input.domain, payload.depth);
-  const redirectTimeoutMs = remainingBudgetMs(
-    input.deadlineAtMs,
-    input.allowIncompleteResults ? PREVIEW_REDIRECT_TIMEOUT_MS : LIVE_REDIRECT_TIMEOUT_MS,
-  );
-  const redirectBatchTimeoutMs = Math.min(
-    redirectTimeoutMs,
-    input.allowIncompleteResults
-      ? PREVIEW_REDIRECT_BATCH_TIMEOUT_MS
-      : LIVE_REDIRECT_BATCH_TIMEOUT_MS,
-  );
-  let resolution: Awaited<ReturnType<typeof resolveRedirectRows>>;
-  if (items.some(isRedirectRow)) {
-    const redirectAbort = createTimedAbortSignal(redirectTimeoutMs, input.signal);
-    try {
-      resolution = await resolveRedirectRows(
-        items,
-        dataForSeoRedirectTransport(credentials, redirectBatchTimeoutMs, redirectAbort.signal),
-        {},
-        { batchSize: LIVE_REDIRECT_BATCH_SIZE, concurrency: LIVE_REDIRECT_CONCURRENCY },
-      );
-    } finally {
-      redirectAbort.cleanup();
-    }
-  } else {
-    resolution = unresolvedRows(items);
-  }
+  const resolution = await resolveOrganicRedirects(items, credentials, {
+    deadlineAtMs: input.deadlineAtMs,
+    isDecided: (candidates) =>
+      dataForSeoOrganicDecision(candidates, input.domain, payload.depth).outcome !==
+      "indeterminate",
+    preview: input.allowIncompleteResults,
+    signal: input.signal,
+  });
   const candidateDecision =
     resolution.candidates === items
       ? sourceDecision
@@ -283,11 +187,13 @@ export const dataForSeoProvider: SerpProvider = {
       limit: Math.min(input.limit, 1_000),
       offset: input.offset,
       order_by: ["ranked_serp_element.serp_item.etv,desc"],
+      ...(input.organicOnly ? { item_types: ["organic"] } : {}),
       ...(input.tag ? { tag: input.tag } : {}),
       target: domain,
     });
     return dataForSeoRankedKeywordsPage(data);
   },
+  ...createDataForSeoWeakSpotMethods({ request: requestLabs }),
   ...createDataForSeoBacklinksMethods({ request: requestLabs }),
   ...researchMethods,
   ...domainMethods,

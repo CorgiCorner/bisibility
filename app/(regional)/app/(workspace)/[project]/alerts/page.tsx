@@ -20,6 +20,7 @@ import { resolveProjectAccess } from "@/lib/queries/_auth";
 import { getAlertsView } from "@/lib/queries/alerts";
 import { isProviderConnected } from "@/lib/queries/integrations";
 import { listWorkspaces } from "@/lib/queries/workspaces";
+import { appPath } from "@/lib/routing/app-path";
 import { notFound } from "next/navigation";
 
 const alertActions = {
@@ -106,7 +107,7 @@ export default async function AlertsPage({ params, searchParams }: Readonly<Aler
           facets={view.facets}
           firedInWindowCount={feedStats.firedInWindowCount}
           gscConnected={gscConnected}
-          gscInstallHref={gscInstallUrl(active.id)}
+          gscInstallHref={gscInstallUrl(active.publicId, appPath(active.publicId, "alerts"))}
           hasTrackedKeywords={active.keywordCount > 0}
           initialNewRule={initialNewRule}
           projectDomain={view.project.domain}

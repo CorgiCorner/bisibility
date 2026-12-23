@@ -11,25 +11,22 @@ import { ProjectRankTrackerMessages } from "@/components/rank-tracker/ProjectRan
 import { emptyKeywordFilters } from "@/lib/keywords/keyword-filter-model";
 import { aggregateMarketGridRows, groupRow } from "@/lib/keywords/market-grid-model";
 import type { MarketContextValue } from "@/lib/markets/market-context-value";
+import { stubElementSize } from "@/tests/element-size";
 import { render } from "@testing-library/react";
 import type { ComponentProps } from "react";
 import { afterEach, vi } from "vitest";
 import { KeywordsGrid } from "./KeywordsGrid";
 
 type KeywordsGridProps = ComponentProps<typeof KeywordsGrid>;
-const viewportSpies: Array<{ mockRestore: () => void }> = [];
+let viewport: ReturnType<typeof stubElementSize> | undefined;
 
 function stubKeywordTableViewport() {
-  if (viewportSpies.length > 0) return;
-  viewportSpies.push(
-    vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(1200),
-    vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(1200),
-    vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(650),
-  );
+  viewport ??= stubElementSize({ height: 650, width: 1200 });
 }
 
 afterEach(() => {
-  for (const spy of viewportSpies.splice(0)) spy.mockRestore();
+  viewport?.restore();
+  viewport = undefined;
 });
 
 export function SessionSpendProbe() {

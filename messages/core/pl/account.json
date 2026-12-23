@@ -266,7 +266,8 @@
           "write": "Zmiana danych projektów",
           "admin": "Zarządzanie projektami i dostępem",
           "tokens": "Tworzenie tokenów API",
-          "other": "Dodatkowe uprawnienie: {scope}"
+          "other": "Dodatkowe uprawnienie: {scope}",
+          "assistant": "Korzystanie z asystenta AI"
         }
       }
     },

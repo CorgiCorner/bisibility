@@ -6,17 +6,26 @@ import {
   toggleFilterValue,
 } from "@/components/keywords/filters/FilterDrawerControls";
 import { Button } from "@/components/ui/Button";
+import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { Sheet } from "@/components/ui/Sheet";
 import { Slider } from "@/components/ui/Slider";
 import { Switch } from "@/components/ui/Switch";
+import type { GroupedResearchRow } from "@/lib/keyword-research/grouping";
 import {
   activeResearchFilterCount,
   emptyResearchFilters,
   type ResearchFilters,
 } from "@/lib/keyword-research/view-model";
+import {
+  DEFAULT_WEAK_SPOT_THRESHOLD,
+  hasWeakSpotInTop,
+  WEAK_SPOT_THRESHOLDS,
+  WEAK_SPOT_TOPS,
+} from "@/lib/keyword-research/weak-spots";
 import { ChartBarIcon as ChartBar } from "@phosphor-icons/react/dist/csr/ChartBar";
 import { CompassIcon as Compass } from "@phosphor-icons/react/dist/csr/Compass";
 import { FunnelIcon as Funnel } from "@phosphor-icons/react/dist/csr/Funnel";
+import { GlobeIcon as Globe } from "@phosphor-icons/react/dist/csr/Globe";
 import { useFormatter, useTranslations } from "next-intl";
 
 type ResearchFiltersDrawerProps = {
@@ -26,7 +35,55 @@ type ResearchFiltersDrawerProps = {
   onClose: () => void;
   open: boolean;
   resultCount: number;
+  rows?: readonly GroupedResearchRow[];
 };
+
+/** Tiles match the `field` segmented control, so every choice in the drawer has one height. */
+const tileGridClassName = "grid gap-2 [&>button]:min-h-10 max-sm:[&>button]:min-h-11";
+
+function WeakSpotFilters({
+  filters,
+  onChange,
+  rows,
+}: Readonly<{
+  filters: ResearchFilters;
+  onChange: (value: Partial<ResearchFilters>) => void;
+  rows: readonly GroupedResearchRow[];
+}>) {
+  const t = useTranslations("projectResearch.weakSpots");
+  const threshold = filters.weakSpotThreshold ?? DEFAULT_WEAK_SPOT_THRESHOLD;
+  return (
+    <FilterSection icon={Globe} title={t("filters")}>
+      <div className={`mt-3 grid-cols-1 ${tileGridClassName}`}>
+        {WEAK_SPOT_TOPS.map((top) => (
+          <FilterCheckTile
+            active={filters.weakSpotTop === top}
+            count={rows.filter((row) => hasWeakSpotInTop(row.serpStrength, threshold, top)).length}
+            key={top}
+            label={t("top", { top: String(top) })}
+            onClick={() => onChange({ weakSpotTop: filters.weakSpotTop === top ? null : top })}
+          />
+        ))}
+      </div>
+      <SegmentedControl
+        className="mt-3"
+        label={t("threshold")}
+        labelClassName="text-[12px] text-fg-muted"
+        onChange={(value) =>
+          onChange({
+            weakSpotThreshold: WEAK_SPOT_THRESHOLDS.find((option) => String(option) === value),
+          })
+        }
+        options={WEAK_SPOT_THRESHOLDS.map((option) => ({
+          label: String(option),
+          value: String(option),
+        }))}
+        size="field"
+        value={String(threshold)}
+      />
+    </FilterSection>
+  );
+}
 
 export function ResearchFiltersDrawer({
   filters,
@@ -35,6 +92,7 @@ export function ResearchFiltersDrawer({
   onClose,
   open,
   resultCount,
+  rows = [],
 }: Readonly<ResearchFiltersDrawerProps>) {
   const t = useTranslations("projectResearch.filters");
   const format = useFormatter();
@@ -83,8 +141,9 @@ export function ResearchFiltersDrawer({
       }
       widthVariant="filters"
     >
+      <WeakSpotFilters filters={filters} onChange={patch} rows={rows} />
       <FilterSection icon={Compass} title={t("intent")}>
-        <div className="mt-3 grid grid-cols-2 gap-2">
+        <div className={`mt-3 grid-cols-2 ${tileGridClassName}`}>
           {intents.map((intent) => (
             <FilterCheckTile
               active={filters.intents.includes(intent.id)}
@@ -112,7 +171,7 @@ export function ResearchFiltersDrawer({
           value={filters.minVolume}
         />
         <div className="mb-2 mt-3 text-[12px] text-fg-muted">{t("difficulty")}</div>
-        <div className="grid grid-cols-1 gap-2">
+        <div className={`grid-cols-1 ${tileGridClassName}`}>
           {difficulties.map((item) => (
             <FilterCheckTile
               active={filters.difficulty.includes(item.id)}
@@ -124,7 +183,7 @@ export function ResearchFiltersDrawer({
         </div>
       </FilterSection>
       <FilterSection icon={Funnel} title={t("sourceTracking")}>
-        <div className="mt-3 grid grid-cols-1 gap-2">
+        <div className={`mt-3 grid-cols-1 ${tileGridClassName}`}>
           {sources.map((source) => (
             <FilterCheckTile
               active={filters.sources.includes(source.id)}

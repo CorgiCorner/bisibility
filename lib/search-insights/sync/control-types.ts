@@ -25,8 +25,7 @@ type LegacyImportStatusTitle =
   | "Waiting on worker";
 
 export type SearchSyncStatusTitle =
-  | (typeof SEARCH_SYNC_STATUS_VOCABULARY)[number]
-  | LegacyImportStatusTitle;
+  (typeof SEARCH_SYNC_STATUS_VOCABULARY)[number] | LegacyImportStatusTitle;
 export type SearchBackfillKind =
   | "complete"
   | "needs_reauth"
@@ -41,13 +40,7 @@ export type SearchBackfillKind =
 export type SearchSyncControlAction = "pause" | "reconnect" | "resume" | "retry" | null;
 export type SearchSyncQueueReason = "no_worker" | "behind_import" | "worker_pickup" | null;
 export type SearchSyncActionLabelKey =
-  | "choose_property"
-  | "connect"
-  | "pause"
-  | "reconnect"
-  | "resume"
-  | "retry"
-  | null;
+  "choose_property" | "connect" | "pause" | "reconnect" | "resume" | "retry" | null;
 export type SearchSyncSupportingTextFact =
   | { kind: "all_imported_running" }
   | { kind: "connection_required" }

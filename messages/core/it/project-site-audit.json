@@ -138,7 +138,9 @@
         "invalid_key": "La chiave API di PageSpeed Insights è stata rifiutata.",
         "no_sample": "Esegui un audit del sito per scegliere le pagine da controllare.",
         "not_connected": "Connetti PageSpeed Insights prima del controllo.",
-        "quota": "Quota di PageSpeed Insights esaurita. Riprova più tardi."
+        "quota": "Quota di PageSpeed Insights esaurita. Riprova più tardi.",
+        "included_project_limit": "Questo progetto ha raggiunto il limite giornaliero di controlli inclusi. Riprova domani o aggiungi la tua chiave API di PageSpeed Insights.",
+        "included_unavailable": "I controlli inclusi non sono disponibili al momento. Riprova più tardi o aggiungi la tua chiave API di PageSpeed Insights."
       },
       "goodHint": "Buono: LCP sotto 2,5 s, INP sotto 200 ms, CLS sotto 0,1",
       "milliseconds": "{value} ms",

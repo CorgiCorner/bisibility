@@ -113,7 +113,9 @@
         "invalid_key": "A PageSpeed Insights elutasította az API-kulcsot.",
         "no_sample": "Válassz a projekthez tartozó oldalakat.",
         "not_connected": "Az ellenőrzés előtt csatlakoztasd a PageSpeed Insights szolgáltatást.",
-        "quota": "A PageSpeed Insights kvótája betelt. Próbáld újra később."
+        "quota": "A PageSpeed Insights kvótája betelt. Próbáld újra később.",
+        "included_project_limit": "Ez a projekt elérte a benne foglalt ellenőrzések napi korlátját. Próbáld újra holnap, vagy add meg a saját PageSpeed Insights API-kulcsodat.",
+        "included_unavailable": "A benne foglalt ellenőrzések most nem érhetők el. Próbáld újra később, vagy add meg a saját PageSpeed Insights API-kulcsodat."
       },
       "milliseconds": "{value} ms",
       "needsWork": "Javítandó",

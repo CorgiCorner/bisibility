@@ -1,6 +1,7 @@
 import { resolveCurrentRankTrackerTargets } from "@/lib/queries/rank-tracker-report-resolve";
 import { recordedMeasurement } from "@/lib/rank-measurements/recorded-check";
 import { describe, expect, it } from "vitest";
+import { hostOrganicReportPolicy } from "./host-policy";
 import { reportCheck, reportPolicy, reportProject, reportTarget } from "./report-test-fixture";
 import { resolveRankReportTargets, summarizeRankReport } from "./summary";
 
@@ -51,6 +52,20 @@ describe("target comparison tolerance", () => {
       resolveCurrentRankTrackerTargets([{ ...input, expectedScope }], policy(), reportProject.id)[0]
         .resolution.baseline,
     ).toBeNull();
+  });
+  it("shows the position a page 1 check found and claims nothing about a miss", () => {
+    const current = (position: number | null) => {
+      const check = { ...reportCheck(position), requestedDepth: 10 };
+      const input = { ...reportTarget(), checks: [check] };
+      const { effectiveScope } = recordedMeasurement(check, input.id, reportProject.id);
+      return resolveCurrentRankTrackerTargets(
+        [{ ...input, expectedScope: effectiveScope }],
+        { ...hostOrganicReportPolicy(reportPolicy().asOf) },
+        reportProject.id,
+      )[0].resolution.current;
+    };
+    expect(current(9)).toMatchObject({ evidence: "positive", position: 9, reason: null });
+    expect(current(null)).toMatchObject({ evidence: "unknown", reason: "insufficient_depth" });
   });
   it("qualifies the same observation for a wider target window and excludes it for a narrow one", () => {
     const inputs = [

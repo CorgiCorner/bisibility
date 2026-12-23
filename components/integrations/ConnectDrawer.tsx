@@ -20,6 +20,7 @@ import {
   testInput,
   testNotice,
 } from "@/components/integrations/ConnectDrawerSchema";
+import { PageSpeedKeyHelp } from "@/components/integrations/PageSpeedKeyHelp";
 import {
   oauthScopes,
   providerAuthMode,
@@ -247,6 +248,7 @@ export function ConnectDrawer({
         {!isManage && provider.id === "ahrefs" ? (
           <p className="m-0 text-[12px] leading-5 text-fg-muted">{t("ahrefsSyncSchedule")}</p>
         ) : null}
+        {!isManage && provider.id === "pagespeed" ? <PageSpeedKeyHelp provider={provider} /> : null}
         {unavailable ? (
           <p className="m-0 text-[12px] leading-5 text-fg-muted">{provider.description}</p>
         ) : (

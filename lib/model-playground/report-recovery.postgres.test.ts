@@ -149,8 +149,13 @@ test.each([0, 101, 1.5])(
 );
 
 test("discovery failure returns typed storage without dispatching", async () => {
-  const db = { $transaction: vi.fn().mockRejectedValue(new Error("storage")) };
-  expect(await recoverModelPlaygroundReports(db)).toEqual({ ok: false, reason: "storage" });
+  const failure = Object.assign(new Error("retained prompt text"), { code: "P2028" });
+  const db = { $transaction: vi.fn().mockRejectedValue(failure) };
+  expect(await recoverModelPlaygroundReports(db)).toEqual({
+    ok: false,
+    reason: "storage",
+    databaseReason: "P2028",
+  });
   expect(db.$transaction).toHaveBeenCalledOnce();
 });
 

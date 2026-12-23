@@ -34,6 +34,7 @@ vi.mock("@/lib/notifications/realtime", () => ({
   publishNotificationCreated: vi.fn(),
 }));
 vi.mock("@/lib/notifications/events", () => ({
+  notifyFirstResultsReady: vi.fn(async () => undefined),
   notifyRankCheckCompleted: vi.fn(),
   notifyRankCheckFailed: vi.fn(),
 }));

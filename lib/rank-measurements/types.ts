@@ -1,15 +1,8 @@
 export type EvidenceState =
-  | "positive"
-  | "known_absent"
-  | "unknown"
-  | "unsupported"
-  | "not_observed";
+  "positive" | "known_absent" | "unknown" | "unsupported" | "not_observed";
 export type FreshnessState = "fresh" | "stale" | "unknown";
 export type FreshnessReason =
-  | "policy_unavailable"
-  | "missing_observation_time"
-  | "invalid_policy"
-  | null;
+  "policy_unavailable" | "missing_observation_time" | "invalid_policy" | null;
 export type MeasurementScope = {
   projectId: string;
   targetId: string;
@@ -80,13 +73,7 @@ export type QualifiedMeasurement = {
   reason: MeasurementReason | null;
 };
 export type MovementEvent =
-  | "first"
-  | "entered"
-  | "exited"
-  | "re_entered"
-  | "moved"
-  | "steady"
-  | "unknown";
+  "first" | "entered" | "exited" | "re_entered" | "moved" | "steady" | "unknown";
 export type ResolvedMeasurement = {
   latestAttempt: MeasurementEvidence | null;
   current: QualifiedMeasurement | null;

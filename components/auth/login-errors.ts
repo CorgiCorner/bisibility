@@ -63,3 +63,47 @@ export function isEmailCapacityError(error: unknown) {
     (value) => typeof value === "string" && value.toLowerCase() === EMAIL_CAPACITY_EXHAUSTED,
   );
 }
+
+export type OtpRequestFailureReason =
+  | "delivery_failed"
+  | "email_capacity"
+  | "email_not_configured"
+  | "rate_limited"
+  | "verification_failed";
+
+export function classifyOtpRequestFailure(
+  code: string | undefined,
+  messages: {
+    deliveryFailed: string;
+    emailUnavailable: string;
+    rateLimited: string;
+    verificationFailed: string;
+  },
+): { capacityMiss?: "email"; formError?: string; reason: OtpRequestFailureReason } {
+  if (isEmailCapacityError({ code })) return { capacityMiss: "email", reason: "email_capacity" };
+  if (code === "verification_failed") {
+    return { formError: messages.verificationFailed, reason: "verification_failed" };
+  }
+  if (code === "rate_limited") return { formError: messages.rateLimited, reason: "rate_limited" };
+  if (code === "EMAIL_NOT_CONFIGURED") {
+    return { formError: messages.emailUnavailable, reason: "email_not_configured" };
+  }
+  return { formError: messages.deliveryFailed, reason: "delivery_failed" };
+}
+
+export function resendOtpErrorMessage(
+  code: string | undefined,
+  messages: {
+    capacity: string;
+    emailUnavailable: string;
+    failed: string;
+    rateLimited: string;
+    verificationFailed: string;
+  },
+) {
+  if (code === "verification_failed") return messages.verificationFailed;
+  if (code === "rate_limited") return messages.rateLimited;
+  if (code === "capacity_exhausted") return messages.capacity;
+  if (code === "EMAIL_NOT_CONFIGURED") return messages.emailUnavailable;
+  return messages.failed;
+}

@@ -58,10 +58,14 @@ function referenceVariants(provider: string, restoreAlteredSerpResults?: boolean
   }
   for (const rate of PROVIDER_FEATURE_RATES) {
     if (rate.providerId !== provider) continue;
-    const single = ["domain_rank_overview", "backlinks_summary"].includes(rate.feature);
+    const single = ["domain_rank_overview", "backlinks_summary", "keyword_serp_top"].includes(
+      rate.feature,
+    );
     const history = rate.feature.endsWith("history") || rate.feature === "historical_rank_overview";
     const count = single || history ? 1 : 100;
-    const clickstreamVariants = rate.feature.startsWith("keyword_") ? [false, true] : [false];
+    const weakSpots = ["keyword_serp_top", "keyword_domain_ranks"].includes(rate.feature);
+    const clickstreamVariants =
+      rate.feature.startsWith("keyword_") && !weakSpots ? [false, true] : [false];
     for (const clickstream of clickstreamVariants) {
       const options = nativeFeatureOptions(rate, count, clickstream);
       const operationId = providerFeatureOperation(rate);
@@ -69,18 +73,19 @@ function referenceVariants(provider: string, restoreAlteredSerpResults?: boolean
         .operationsOf(provider)
         .find((entry) => entry.id === operationId);
       if (!descriptor) continue;
-      const feature = rate.feature.startsWith("keyword_research_")
-        ? "keyword_research"
-        : rate.feature.startsWith("backlinks_")
-          ? "backlinks"
-          : [
-                "competitors_domain",
-                "domain_rank_overview",
-                "historical_rank_overview",
-                "relevant_pages",
-              ].includes(rate.feature)
-            ? "domain_overview"
-            : rate.feature;
+      const feature =
+        weakSpots || rate.feature.startsWith("keyword_research_")
+          ? "keyword_research"
+          : rate.feature.startsWith("backlinks_")
+            ? "backlinks"
+            : [
+                  "competitors_domain",
+                  "domain_rank_overview",
+                  "historical_rank_overview",
+                  "relevant_pages",
+                ].includes(rate.feature)
+              ? "domain_overview"
+              : rate.feature;
       variants.push({
         id: `request:${rate.feature}:${clickstream ? "clickstream" : "standard"}`,
         feature,

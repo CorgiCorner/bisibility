@@ -68,7 +68,9 @@
       "costHelp": "Neobvezni strošek v USD za eno preverjanje pozicij pri vaši nastavljeni globini - pri storitvi DataForSEO Live znaša za Top 10 od približno 0,004 do 0,008 in za Top 100 od približno 0,022 do 0,044, ker se preverjanje lahko prebere dvakrat. V nastavitvah projekta lahko izklopite obnovljene rezultate za eno stran na preverjanje.",
       "testPassedUnsavedMessage": "Preizkus je uspel. Kliknite {action}, da shranite povezavo.",
       "connectionSaved": "Povezava za {provider} je shranjena.",
-      "connectionSavedTraffic": "Povezava za {provider} je shranjena. Sinhronizacija prometa je v čakalni vrsti."
+      "connectionSavedTraffic": "Povezava za {provider} je shranjena. Sinhronizacija prometa je v čakalni vrsti.",
+      "pagespeedIncludedHelp": "Preverjanja že delujejo brez ključa. Dodajte svojega, če želite uporabljati svojo Googlovo kvoto.",
+      "pagespeedGetKey": "Pridobite API-ključ pri Googlu"
     },
     "oauth": {
       "gscSyncSchedule": "Če so omogočeni, se uvozi iz storitve Search Console in preverjanja indeksiranja strani izvajajo vsak dan. Začasno jih lahko ustavite v razdelku »Urniki«.",
@@ -200,7 +202,10 @@
       "ahrefsDescription": "Dnevna ocena domene (Domain Rating) za vašo domeno. Ta končna točka je brezplačna.",
       "notConnected": "Ni povezano",
       "dataforseoDescription": "Spremljanje pozicij, raziskovanje ključnih besed in podatki o povratnih povezavah. Obračun izvede DataForSEO.",
-      "connectionPaused": "Povezava je zaustavljena"
+      "connectionPaused": "Povezava je zaustavljena",
+      "included": "Vključeno",
+      "useOwnKey": "Uporabite svoj ključ",
+      "pagespeedIncludedDescription": "Preverjanja Core Web Vitals so vključena. Nastavitev ni potrebna."
     },
     "meta": {
       "labels": {

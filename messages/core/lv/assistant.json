@@ -43,6 +43,13 @@
     "history": "Vēsture",
     "emptyHistory": "Vēl nav sarunu.",
     "empty": "Uzdodiet jautājumu par šo projektu.",
+    "starters": {
+      "rankings": "Izskaidro nesenās pozīciju izmaiņas",
+      "visibility": "Apkopo redzamību",
+      "competitors": "Izpēti konkurentus",
+      "keywords": "Iesaki atslēgvārdus",
+      "tracking": "Sagatavo izsekošanu"
+    },
     "input": "Ziņojums asistentam",
     "send": "Nosūtīt",
     "stop": "Apturēt",
@@ -106,7 +113,11 @@
       "assistant_paused": "AI asistents ir uz laiku apturēts. Mēģiniet vēlāk vēlreiz.",
       "team_daily_limit": "Jūsu komanda ir sasniegusi šodienas maksas AI kredītu limitu. Tas tiek atiestatīts pulksten 24:00 pēc UTC; atbildes ar savu atslēgu joprojām darbojas.",
       "team_concurrency_limit": "Jūsu komandā jau darbojas maksimālais maksas AI atbilžu skaits. Uzgaidiet, kamēr kāda tiks pabeigta, un mēģiniet vēlreiz.",
-      "activation_required": "Lai veiktu šo darbību, aktivizējiet maksas plānu."
+      "activation_required": "Lai veiktu šo darbību, aktivizējiet maksas plānu.",
+      "consent_required": "Pirms jautājat, piekrītiet datu nosūtīšanai MI nodrošinātājam.",
+      "free_questions_used": "Jūs esat izmantojis visus bezmaksas jautājumus.",
+      "free_budget_exhausted": "Šī mēneša bezmaksas jautājumi ir izlietoti. Mēģiniet vēlreiz nākamajā mēnesī.",
+      "free_paused": "Bezmaksas jautājumi pašlaik ir apturēti. Mēģiniet vēlreiz vēlāk."
     },
     "statuses": {
       "proposed": "Ierosināts",

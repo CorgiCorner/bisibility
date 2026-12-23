@@ -19,12 +19,7 @@ export type WindowSessionsPair = {
 export type DeltaDirection = "down" | "flat" | "up";
 
 export type SearchInsightsKpiMetric =
-  | "clicks"
-  | "clicks_to_sessions"
-  | "conversions"
-  | "ctr"
-  | "impressions"
-  | "position";
+  "clicks" | "clicks_to_sessions" | "conversions" | "ctr" | "impressions" | "position";
 
 export type SearchInsightsKpiValueKind = "count" | "percentage" | "position";
 

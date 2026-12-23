@@ -266,7 +266,8 @@
           "write": "Izmjena podataka projekta",
           "admin": "Upravljanje projektima i pristupom",
           "tokens": "Stvaranje API tokena",
-          "other": "Dodatno dopuštenje: {scope}"
+          "other": "Dodatno dopuštenje: {scope}",
+          "assistant": "Koristiti AI asistenta"
         }
       }
     },

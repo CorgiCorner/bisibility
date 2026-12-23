@@ -3,7 +3,12 @@ import { z } from "zod";
 import { reportRecoveryEligibleSql } from "./report-bookkeeping";
 import { finalizeModelPlaygroundReport } from "./report-finalize";
 import { reportColumnPendingSql } from "./report-readiness";
-import { type ModelPlaygroundDatabase, queryRows, storeTransaction } from "./store-db";
+import {
+  type ModelPlaygroundDatabase,
+  ModelPlaygroundStoreError,
+  queryRows,
+  storeTransaction,
+} from "./store-db";
 
 const cursorSchema = z.object({ createdAt: z.iso.datetime(), id: z.uuid() }).strict();
 const optionsSchema = z
@@ -15,7 +20,8 @@ const optionsSchema = z
 type Cursor = z.infer<typeof cursorSchema>;
 export type ReportRecoveryResult =
   | { ok: true; attempted: number; saved: number; failed: number; next: Cursor | null }
-  | { ok: false; reason: "invalid_input" | "storage" };
+  | { ok: false; reason: "invalid_input" }
+  | { ok: false; reason: "storage"; databaseReason: string };
 
 /** Repairs saved_stale storage and retries failed storage creation. It does not create a none row or refresh a current saved report. */
 export async function recoverModelPlaygroundReports(
@@ -66,7 +72,9 @@ export async function recoverModelPlaygroundReports(
       failed: runs.length - saved,
       next: runs.length === limit && last ? { id: last.id, createdAt: last.createdAt } : null,
     };
-  } catch {
-    return { ok: false, reason: "storage" };
+  } catch (error) {
+    const databaseReason =
+      error instanceof ModelPlaygroundStoreError ? error.databaseReason : "unknown";
+    return { ok: false, reason: "storage", databaseReason };
   }
 }

@@ -113,7 +113,9 @@
         "invalid_key": "API-nyckeln för PageSpeed Insights avvisades.",
         "no_sample": "Välj sidor som hör till det här projektet.",
         "not_connected": "Anslut PageSpeed Insights innan du kontrollerar.",
-        "quota": "Kvoten för PageSpeed Insights har uppnåtts. Försök igen senare."
+        "quota": "Kvoten för PageSpeed Insights har uppnåtts. Försök igen senare.",
+        "included_project_limit": "Projektet har nått dagsgränsen för inkluderade kontroller. Försök igen i morgon eller lägg till din egen API-nyckel för PageSpeed Insights.",
+        "included_unavailable": "Inkluderade kontroller är inte tillgängliga just nu. Försök igen senare eller lägg till din egen API-nyckel för PageSpeed Insights."
       },
       "milliseconds": "{value} ms",
       "needsWork": "Behöver förbättras",

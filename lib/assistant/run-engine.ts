@@ -1,5 +1,5 @@
 import "server-only";
-import type { NativeSessionPrincipal } from "@/lib/api/native-session";
+import type { ProjectPrincipal } from "@/lib/api/app-principal";
 import { hasProjectCapability } from "@/lib/auth/capabilities";
 import { prisma } from "@/lib/db/prisma";
 import type { AssistantMessage, AssistantRun } from "@/lib/generated/prisma/client";
@@ -11,17 +11,17 @@ import { assistantMaxSteps, remainingAssistantOutput, runAssistantOutputLimit } 
 import type { AssistantModel } from "./model-config";
 import { assistantPromptBody, assistantSystemPrompt } from "./provider-prompt";
 import { assistantRunContext } from "./run-context";
+import { finishAssistantRun } from "./run-finish";
 import { runAssistantStep } from "./run-step";
 import { discoverAssistantTools } from "./tool-discovery";
 import { processAssistantToolCalls } from "./tool-steps";
-import { assistantTransaction } from "./transaction";
 import { assistantMessageView, assistantRunView } from "./views";
 import {
   ASSISTANT_ERROR_CODES,
   type AssistantErrorCode,
   type AssistantStreamEvent,
-  FUNDING_MODES,
   type PageContext,
+  RUN_FUNDING_MODES,
   type RunStatus,
 } from "./wire";
 
@@ -35,9 +35,15 @@ export type EngineInput = {
   userMessage: AssistantMessage | null;
   project: { id: string; publicId: string; ownerId: string; name: string; domain: string | null };
   model: AssistantModel;
-  principal: NativeSessionPrincipal;
+  principal: ProjectPrincipal;
   userText: string;
   context?: PageContext;
+  /** Stored data of the app screen the question came from, read under the caller's permissions. */
+  screen?: unknown;
+  /** Step limit below the default, for a run with its own allowance. */
+  maxSteps?: number;
+  /** Checked before every step: throws when the run may not continue, or narrows it to reading. */
+  guard?: () => Promise<{ readOnly: boolean }>;
   retry: boolean;
   initialToolCall?: import("./wire").ToolCallView;
   signal: AbortSignal;
@@ -53,52 +59,6 @@ const callsSchema = z
     }),
   )
   .max(8);
-
-async function finish(
-  input: EngineInput,
-  status: RunStatus,
-  error: AssistantErrorCode | null,
-  text: string,
-  partial: boolean,
-  usageUnknown = false,
-) {
-  return assistantTransaction(async (tx) => {
-    const current = await tx.assistantRun.findUniqueOrThrow({ where: { id: input.run.id } });
-    // Only the stop endpoint marks the run cancelled; a dropped connection stays unknown.
-    const explicitStop = current.status === "cancelled";
-    const finalStatus =
-      explicitStop && (status !== "unknown" || usageUnknown) ? "cancelled" : status;
-    const finalError = finalStatus === "cancelled" ? "cancelled" : error;
-    const generated =
-      text.length > 0 || (await tx.assistantToolCall.count({ where: { runId: input.run.id } })) > 0;
-    await tx.assistantMessage.update({
-      where: { id: input.assistantMessage.id },
-      data: {
-        parts: text ? [{ type: "text", text }] : [],
-        partial: generated && (partial || finalStatus === "cancelled"),
-      },
-    });
-    const run = await tx.assistantRun.update({
-      where: { id: input.run.id },
-      data: {
-        status: finalStatus,
-        errorCode: finalError,
-        finishedAt: finalStatus === "awaiting_approval" ? null : new Date(),
-        ...(finalStatus === "unknown" || usageUnknown ? { costCertainty: "unknown" } : {}),
-      },
-    });
-    if (finalStatus !== "awaiting_approval")
-      await tx.assistantConversation.updateMany({
-        where: {
-          id: input.run.conversationId,
-          userId: input.principal.userId,
-          activeRunId: input.run.id,
-        },
-        data: { activeRunId: null },
-      });
-    return run;
-  });
-}
 
 export async function executeAssistantRun(input: EngineInput) {
   const textParts = z
@@ -126,7 +86,7 @@ export async function executeAssistantRun(input: EngineInput) {
   try {
     const project = await assistantProject(input.project.publicId, input.principal.userId);
     const { aiSearch, loaded } = await assistantRunContext(project.id, input);
-    const funding = z.enum(FUNDING_MODES).parse(input.run.funding);
+    const funding = z.enum(RUN_FUNDING_MODES).parse(input.run.funding);
     const history = loaded.history,
       groups = loaded.groups;
     let callCount = loaded.callCount;
@@ -134,14 +94,16 @@ export async function executeAssistantRun(input: EngineInput) {
     // The run's output cap bounds the whole turn: each step gets what earlier steps left of it,
     // which bounds that step's request, reservation and any stop estimate alike.
     const maxOutputTokens = runAssistantOutputLimit(input.model, input.run.maxOutputTokens);
+    const maxSteps = Math.min(input.maxSteps ?? assistantMaxSteps(), assistantMaxSteps());
     const deadline = Date.now() + 120000;
-    for (let step = input.run.stepCount + 1; step <= assistantMaxSteps(); step++) {
+    for (let step = input.run.stepCount + 1; step <= maxSteps; step++) {
       if (input.signal.aborted) {
         finalStatus = input.timedOut() ? "failed" : "cancelled";
         finalError = input.timedOut() ? "timeout" : "cancelled";
         break;
       }
       const access = await assistantProject(input.project.publicId, input.principal.userId);
+      const readOnly = access.readOnly || Boolean((await input.guard?.())?.readOnly);
       // A role lowered mid-run stops paid Credits use at the next step.
       if (funding === "credits" && !hasProjectCapability(access.role, "assistant.use")) {
         finalStatus = "failed";
@@ -174,11 +136,11 @@ export async function executeAssistantRun(input: EngineInput) {
         input.userText,
         input.context?.path ?? "",
         groups,
-        access.readOnly,
+        readOnly,
       );
       const body = assistantPromptBody(
         model,
-        assistantSystemPrompt(input.project, funding, input.context, aiSearch),
+        assistantSystemPrompt(input.project, funding, input.context, aiSearch, input.screen),
         history,
         tools,
       );
@@ -257,7 +219,7 @@ export async function executeAssistantRun(input: EngineInput) {
         projectId: input.project.id,
         projectPublicId: input.project.publicId,
         principal: input.principal,
-        readOnly: access.readOnly,
+        readOnly,
         signal: input.signal,
         turn: { step, reasoning: result.reasoning },
         onUpdate: (call) =>
@@ -297,7 +259,7 @@ export async function executeAssistantRun(input: EngineInput) {
           ? code.data
           : "accounting_unavailable";
   }
-  const run = await finish(input, finalStatus, finalError, text, partial, usageUnknown);
+  const run = await finishAssistantRun(input, finalStatus, finalError, text, partial, usageUnknown);
   if (finalError) input.emit({ type: "error", error: { code: finalError, message: finalError } });
   input.emit({ type: "run.finished", run: assistantRunView(run) });
 }

@@ -92,7 +92,7 @@
   {
     "name": "get_cost_estimate",
     "title": "Get cost estimate",
-    "description": "Estimate rank checks, result pages, and monthly provider cost for a keyword portfolio. Provide keywords, markets (locations), devices (1-2), and depth (10, 20, 50, or 100; default 100). Frequency supports daily, weekly, monthly, manual, paused, and custom_cron with cron_expression. Missing or invalid custom cron leaves monthly quantities and costs unknown. Pick a provider (default dataforseo) and optionally an option or plan key; see get_provider_rates. Anonymous endpoint.",
+    "description": "Estimate rank checks, result pages, and monthly provider cost for a keyword portfolio. Provide keywords, markets (locations), devices (1-2), and depth (10, 20, 50, or 100; default 100). Frequency supports daily, weekly, monthly, manual, paused, and custom_cron with cron_expression. Missing or invalid custom cron leaves monthly quantities and costs unknown. Pick a provider (default dataforseo) and optionally an option or plan key; see get_provider_rates. Anonymous endpoint. Monthly costs price one read per check. A DataForSEO check that finds an altered Google page may be read once more (selected_option.max_reads); then the result also carries max_reads_per_check and monthly_cost_range_usd {from, max}, and the price should be quoted as from/maximum.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "type": "object",
@@ -10089,48 +10089,38 @@
     "name": "get_measurement_policy",
     "title": "Read project measurement policy",
     "description": "Read the project's current measurement policy state, CAS policy_epoch, manual TTL, and cadence grace settings. Call before configure_measurement_policy to obtain expected_policy_epoch.",
-    "annotations": {
-      "readOnlyHint": true,
-      "destructiveHint": false,
-      "openWorldHint": false
-    },
-    "execution": {
-      "taskSupport": "forbidden"
-    },
     "inputSchema": {
-      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
       "properties": {
         "project_id": {
+          "description": "Project public identifier (prj_...).",
           "type": "string",
-          "pattern": "^prj_[a-z][a-z0-9]{23}$",
-          "description": "Project public identifier (prj_...)."
+          "pattern": "^prj_[a-z][a-z0-9]{23}$"
         }
       },
       "required": ["project_id"],
       "additionalProperties": false
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "execution": {
+      "taskSupport": "forbidden"
     }
   },
   {
     "name": "configure_measurement_policy",
     "title": "Configure project measurement policy",
     "description": "Configure or update the project's measurement policy over REST using optimistic CAS on expected_policy_epoch. Required before launching rank checks when a project is unconfigured or unsupported.",
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": false
-    },
-    "execution": {
-      "taskSupport": "forbidden"
-    },
     "inputSchema": {
-      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
       "properties": {
         "project_id": {
+          "description": "Project public identifier (prj_...).",
           "type": "string",
-          "pattern": "^prj_[a-z][a-z0-9]{23}$",
-          "description": "Project public identifier (prj_...)."
+          "pattern": "^prj_[a-z][a-z0-9]{23}$"
         },
         "expected_policy_epoch": {
           "type": "string",
@@ -10177,6 +10167,227 @@
         "confirmed"
       ],
       "additionalProperties": false
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "list_project_summaries",
+    "title": "List project summaries",
+    "description": "Compare every project of the account in one call (personal-token auth only): rankings, Google Search totals of the last 28 days, site audit health, unread alerts, and when each data source last updated. Reads stored data only and never starts an update.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "description": "Maximum number of projects to return, 1 to 50. Defaults to 50.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "cursor": {
+          "description": "Cursor returned by the previous page. Omit it for the first page.",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "refresh_project_data",
+    "title": "Refresh free project data",
+    "description": "Update the project's Google Search Console and analytics data at no cost. It never runs rank checks, site audits or anything else that is charged. Returns queued, fresh or skipped for each source, with the reason and the next allowed time. The update runs in the background: read the stored data again later instead of repeating this call.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "description": "Project public identifier (prj_...).",
+          "type": "string",
+          "pattern": "^prj_[a-z][a-z0-9]{23}$"
+        },
+        "sources": {
+          "description": "Free sources to update. Omit it to update both.",
+          "minItems": 1,
+          "maxItems": 10,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["search_console", "analytics"]
+          }
+        }
+      },
+      "required": ["project_id"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_project_overview",
+    "title": "Get project overview",
+    "description": "Read one project's headline numbers for a period: visibility, average position and how many keywords rank in the top 3, 10 and 100. Reads stored checks only and costs nothing.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "description": "Project public identifier (prj_...).",
+          "type": "string",
+          "pattern": "^prj_[a-z][a-z0-9]{23}$"
+        },
+        "range": {
+          "description": "Period to summarize. Defaults to 28d.",
+          "type": "string",
+          "enum": ["7d", "28d", "90d"]
+        },
+        "device": {
+          "description": "Device to include. Defaults to all.",
+          "type": "string",
+          "enum": ["all", "desktop", "mobile"]
+        },
+        "tag": {
+          "description": "Only keywords with this tag.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48
+        }
+      },
+      "required": ["project_id"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "list_rank_movers",
+    "title": "List biggest rank moves",
+    "description": "List the keywords whose Google position changed most over 7, 28 or 90 days: drops and gains, each largest first, with the positions compared. A keyword that entered or left the results is reported as such, without a number of places. Reads stored checks only and costs nothing.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "description": "Project public identifier (prj_...).",
+          "type": "string",
+          "pattern": "^prj_[a-z][a-z0-9]{23}$"
+        },
+        "period": {
+          "description": "How many days back to compare with. Defaults to 7.",
+          "type": "string",
+          "enum": ["7", "28", "90"]
+        },
+        "device": {
+          "description": "Only keywords tracked on this device.",
+          "type": "string",
+          "enum": ["desktop", "mobile"]
+        },
+        "location_key": {
+          "description": "Only keywords tracked in this location, for example US@en.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "limit": {
+          "description": "Maximum number of gains and of drops, 1 to 50. Defaults to 10.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        }
+      },
+      "required": ["project_id"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_site_audit_run",
+    "title": "Get site audit progress",
+    "description": "Read how far a running site audit is: its state and how many pages were crawled. Wait a few seconds between calls. Read the finished result with get_site_audit.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "description": "Project public identifier (prj_...).",
+          "type": "string",
+          "pattern": "^prj_[a-z][a-z0-9]{23}$"
+        },
+        "report_id": {
+          "description": "Site audit report identifier (agr_...).",
+          "type": "string",
+          "pattern": "^agr_[a-z][a-z0-9]{23}$"
+        }
+      },
+      "required": ["project_id", "report_id"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "cancel_site_audit_run",
+    "title": "Cancel site audit",
+    "description": "Stop a running site audit. Returns the state of the run after the request.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "description": "Project public identifier (prj_...).",
+          "type": "string",
+          "pattern": "^prj_[a-z][a-z0-9]{23}$"
+        },
+        "report_id": {
+          "description": "Site audit report identifier (agr_...).",
+          "type": "string",
+          "pattern": "^agr_[a-z][a-z0-9]{23}$"
+        }
+      },
+      "required": ["project_id", "report_id"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
     }
   }
 ]

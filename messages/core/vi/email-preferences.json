@@ -17,7 +17,7 @@
       "notificationDescription": "Bạn sẽ ngừng nhận loại email này cho dự án này. Các tùy chọn email khác được giữ nguyên.",
       "notificationSuccess": "Bạn sẽ không còn nhận loại email này cho dự án này.",
       "siteAuditAllTitle": "Stop all Site Audit emails?",
-      "siteAuditAllDescription": "You will stop receiving scheduled and manual Site Audit summary emails across all your projects.",
+      "siteAuditAllDescription": "Bạn sẽ ngừng nhận email tổng kết Site Audit theo lịch trình và thủ công cho tất cả dự án của bạn.",
       "siteAuditAllSuccess": "You are unsubscribed from all Site Audit notification emails."
     },
     "button": {

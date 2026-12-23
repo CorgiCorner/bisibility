@@ -14,6 +14,7 @@ manage upgrades and backups, and pay providers directly.
 | Production, manual rank checks only | `compose.yaml` | [Production Compose](/self-hosting/docker#production-compose) |
 | Production with schedules | `compose.yaml` plus the worker overlays | [Compose topology commands](/self-hosting/docker#compose-topology-commands) |
 | Managed platform in one click | Railway template | [Railway self-hosting](/self-hosting/railway) |
+| Managed PostgreSQL database | [Neon](https://neon.com) (recommended) | [Neon PostgreSQL](/self-hosting/neon) |
 
 The local demo accepts a fixed sign-in code from anyone who can reach it. Never
 turn a demo into a production installation. Start production with a fresh
@@ -33,6 +34,10 @@ you want schedules; manual rank checks work without them.
 | Valkey | Valkey or a compatible Redis endpoint | Yes |
 | Worker | Repository `Dockerfile.worker` | For schedules |
 | Temporal | Bundled Temporal Server or Temporal Cloud | For schedules |
+
+If you prefer not to manage PostgreSQL yourself, use [Neon](/self-hosting/neon)
+for managed PostgreSQL 16 or newer with automated backups, point-in-time restore, and
+database branching.
 
 Run the app and the worker from the same immutable release. bisibility ships
 with no rank data: you connect a SERP provider and pay it directly (see

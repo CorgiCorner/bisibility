@@ -113,7 +113,9 @@
         "invalid_key": "A chave de API do PageSpeed Insights foi rejeitada.",
         "no_sample": "Seleciona páginas que pertençam a este projeto.",
         "not_connected": "Liga o PageSpeed Insights antes de verificar.",
-        "quota": "A quota do PageSpeed Insights foi atingida. Tenta mais tarde."
+        "quota": "A quota do PageSpeed Insights foi atingida. Tenta mais tarde.",
+        "included_project_limit": "Este projeto atingiu o limite diário de verificações incluídas. Tenta novamente amanhã ou adiciona a tua própria chave de API do PageSpeed Insights.",
+        "included_unavailable": "As verificações incluídas não estão disponíveis neste momento. Tenta novamente mais tarde ou adiciona a tua própria chave de API do PageSpeed Insights."
       },
       "milliseconds": "{value} ms",
       "needsWork": "A melhorar",

@@ -35,6 +35,24 @@ describe("integration credential descriptions", () => {
     },
   );
 
+  it.each(["ahrefs", "pagespeed", "serpapi"])("asks for an API key when connecting %s", (id) => {
+    const fixture = integrationCategories[0].providers[0];
+    const provider: IntegrationProviderData = {
+      ...fixture,
+      id,
+      drawer: {
+        ...fixture.drawer,
+        credentialFields: providerCredentialFieldsFor(id, { connected: false }),
+      },
+      status: "ready",
+    };
+    const { result } = renderHook(() => useForm<ConnectFormValues>());
+    render(<CredentialFields errors={{}} form={result.current} provider={provider} />);
+
+    expect(screen.getByLabelText("API key")).toHaveAttribute("placeholder", "Your private API key");
+    expect(screen.queryByLabelText("Client secret")).not.toBeInTheDocument();
+  });
+
   it.each([false, true])("preserves the API password label when connected=%s", (connected) => {
     const fixture = integrationCategories[0].providers[0];
     const provider: IntegrationProviderData = {

@@ -60,6 +60,7 @@ server cannot enforce your client's confirmation step.
 | `load_domain_overview_pages` | One page of top pages. | Requires `max_cost_cents`; 0 for cache only. |
 | `research_keywords` | Keyword ideas. | `estimate_only`, then `max_cost_cents`. Clickstream volumes double the price. See [Keyword Research](/api/keyword-research). |
 | `get_keyword_metrics` | Keyword metrics. | `estimate_only`, then `max_cost_cents`. Clickstream volumes double the price. See [Keyword metrics](/api/keyword-metrics). |
+| `find_keyword_weak_spots` | Google's top 10 for each keyword and the domain rank of every site in it. | `estimate_only`, then `max_cost_cents`. DataForSEO only. See [Keyword weak spots](/api/keyword-weak-spots). |
 | `list_ranked_keyword_suggestions` | Keywords a domain ranks for. | `max_cost_cents`. See [Ranked keyword suggestions](/api/ranked-keyword-suggestions). |
 | `analyze_brand_visibility` | Brand mentions and citations seen by AI providers. | Include `max_cost_cents` with `estimate_only: true` and again when you run it. |
 | `compare_ai_prompts` | A test run of a prompt across models. | For a hard cap, include `max_cost_cents` with `estimate_only: true` and again when you run it. For actual cost, see below. |

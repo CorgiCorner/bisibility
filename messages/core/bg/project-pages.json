@@ -113,7 +113,9 @@
         "invalid_key": "API ключът за PageSpeed Insights беше отхвърлен.",
         "no_sample": "Изберете страници, които принадлежат на този проект.",
         "not_connected": "Свържете PageSpeed Insights преди проверката.",
-        "quota": "Квотата за PageSpeed Insights е изчерпана. Опитайте отново по-късно."
+        "quota": "Квотата за PageSpeed Insights е изчерпана. Опитайте отново по-късно.",
+        "included_project_limit": "Този проект достигна дневния лимит на включените проверки. Опитайте отново утре или добавете собствен API ключ за PageSpeed Insights.",
+        "included_unavailable": "Включените проверки не са достъпни в момента. Опитайте отново по-късно или добавете собствен API ключ за PageSpeed Insights."
       },
       "milliseconds": "{value} ms",
       "needsWork": "За подобрение",

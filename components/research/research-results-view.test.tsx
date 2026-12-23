@@ -25,7 +25,9 @@ describe("researchExportContent", () => {
       "csv",
     );
     const [header, first, second] = csv.split("\n");
-    expect(header).toBe("keyword,volume,kd,cpc_usd,intent,source,tracked,variants");
+    expect(header).toBe(
+      "keyword,volume,kd,cpc_usd,intent,source,tracked,variants,weak_spot_count,best_weak_position,weak_spots_unknown_count,weak_spots_checked_at",
+    );
     expect(first).toContain('"best ""seo"", tools",500,30,1.25,commercial,related,no');
     expect(second).toContain("plain,500,30,,commercial,related,no");
   });
@@ -42,6 +44,10 @@ describe("researchExportContent", () => {
         source: "related",
         tracked: false,
         variants: ["seo tool"],
+        weakSpotCount: null,
+        bestWeakPosition: null,
+        weakSpotsUnknownCount: null,
+        weakSpotsCheckedAt: null,
       },
     ]);
   });
@@ -55,7 +61,7 @@ it("protects downloaded keyword and variant text, preserves numbers and original
   });
   const before = structuredClone(value);
   expect(researchExportContent([value], "csv")).toBe(
-    "keyword,volume,kd,cpc_usd,intent,source,tracked,variants\n'\uFEFF=1+1,-3,30,1.25,commercial,related,no,\"'\rvariant\"",
+    "keyword,volume,kd,cpc_usd,intent,source,tracked,variants,weak_spot_count,best_weak_position,weak_spots_unknown_count,weak_spots_checked_at\n'\uFEFF=1+1,-3,30,1.25,commercial,related,no,\"'\rvariant\",,,,",
   );
   expect(JSON.parse(researchExportContent([value], "json"))[0]).toMatchObject({
     keyword: value.keyword,
@@ -69,4 +75,54 @@ it("retains fixed CPC precision for a numeric negative value without a text pref
   expect(researchExportContent([row({ cpcCents: -300 })], "csv")).toContain(
     "seo tool,500,30,-3.00,commercial",
   );
+});
+
+it("exports zero, unknown positions and threshold-dependent matches in the appended fields", () => {
+  const checkedAt = "2026-12-07T20:00:00Z";
+  const rows = [
+    row({
+      serpStrength: {
+        checkedAt,
+        results: [
+          {
+            domain: "example.org",
+            domainRank: 100,
+            position: 3,
+            own: false,
+            title: null,
+            url: null,
+          },
+        ],
+      },
+    }),
+    row(),
+  ];
+  expect(researchExportContent(rows, "csv").split("\n")[1]).toMatch(/,0,,0,2026-12-07T20:00:00Z$/);
+  expect(researchExportContent(rows, "csv", 150).split("\n")[1]).toMatch(
+    /,1,3,0,2026-12-07T20:00:00Z$/,
+  );
+  expect(JSON.parse(researchExportContent(rows, "json", 150))[0]).toMatchObject({
+    weakSpotCount: 1,
+    bestWeakPosition: 3,
+    weakSpotsCheckedAt: checkedAt,
+  });
+});
+
+it("does not export zero weak spots while the ranks of some sites are unknown", () => {
+  const site = { domain: "example.org", own: false, title: null, url: null };
+  const checked = (ranks: Array<number | null>) =>
+    row({
+      serpStrength: {
+        checkedAt: "2026-12-07T20:00:00Z",
+        results: ranks.map((domainRank, index) => ({ ...site, domainRank, position: index + 1 })),
+      },
+    });
+  const rows = [checked([null, 500]), checked([null, 40])];
+  const lines = researchExportContent(rows, "csv").split("\n");
+  expect(lines[1]).toMatch(/,,,1,2026-12-07T20:00:00Z$/);
+  expect(lines[2]).toMatch(/,1,2,1,2026-12-07T20:00:00Z$/);
+  expect(JSON.parse(researchExportContent(rows, "json"))[0]).toMatchObject({
+    weakSpotCount: null,
+    weakSpotsUnknownCount: 1,
+  });
 });

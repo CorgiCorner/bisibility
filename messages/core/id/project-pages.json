@@ -113,7 +113,9 @@
         "invalid_key": "Kunci API PageSpeed Insights ditolak.",
         "no_sample": "Pilih halaman yang termasuk dalam proyek ini.",
         "not_connected": "Hubungkan PageSpeed Insights sebelum mengecek.",
-        "quota": "Kuota PageSpeed Insights sudah habis. Coba lagi nanti."
+        "quota": "Kuota PageSpeed Insights sudah habis. Coba lagi nanti.",
+        "included_project_limit": "Proyek ini sudah mencapai batas harian pemeriksaan yang disertakan. Coba lagi besok, atau tambahkan kunci API PageSpeed Insights milikmu.",
+        "included_unavailable": "Pemeriksaan yang disertakan sedang tidak tersedia. Coba lagi nanti, atau tambahkan kunci API PageSpeed Insights milikmu."
       },
       "milliseconds": "{value} ms",
       "needsWork": "Perlu perbaikan",

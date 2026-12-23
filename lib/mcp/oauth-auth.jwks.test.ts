@@ -1,59 +1,132 @@
 // @vitest-environment node
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { oauthProvider } from "@better-auth/oauth-provider";
+import { betterAuth } from "better-auth";
+import { jwt } from "better-auth/plugins";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { authenticateMcpOAuthRequest } from "./oauth-auth";
 
-const mocks = vi.hoisted(() => ({
-  authUrl: "https://auth.example.com",
-  userFindUnique: vi.fn(),
-}));
+const issuer = "https://auth.example.com";
+const resource = "https://resource.example.com/api/mcp";
+const mocks = vi.hoisted(() => ({ auth: undefined as unknown, userFindUnique: vi.fn() }));
 vi.mock("@/lib/auth/auth", () => ({
-  get AUTH_URL() {
-    return mocks.authUrl;
+  // Resolved per call, so every test verifies against its own signing keys.
+  auth: {
+    get $context() {
+      return (mocks.auth as { $context: unknown }).$context;
+    },
   },
+  AUTH_URL: "https://auth.example.com",
   AUTH_URL_CONFIGURED: true,
   MCP_RESOURCE_URL: "https://resource.example.com/api/mcp",
 }));
 vi.mock("@/lib/db/prisma", () => ({
   prisma: { user: { findUnique: mocks.userFindUnique } },
 }));
+vi.mock("@/lib/queries/oauth-consent", () => ({
+  getOAuthClientScopePolicy: async () => ({
+    name: "Example",
+    redirectUris: ["https://callback.example.com/return"],
+  }),
+}));
 
-const syntacticJwt = [
-  Buffer.from(JSON.stringify({ alg: "RS256", kid: "audit-fixture" })).toString("base64url"),
-  Buffer.from(JSON.stringify({ sub: "user_fixture" })).toString("base64url"),
-  Buffer.from("signature").toString("base64url"),
-].join(".");
+function createAuthServer() {
+  const auth = betterAuth({
+    baseURL: issuer,
+    secret: "test-only-mcp-token-secret-at-least-32-characters",
+    plugins: [
+      jwt({ jwt: { issuer, audience: issuer } }),
+      oauthProvider({
+        loginPage: "/login",
+        consentPage: "/oauth/consent",
+        scopes: ["openid", "read"],
+        resources: [resource],
+      }),
+    ],
+  });
+  mocks.auth = auth;
+  return auth;
+}
 
-describe("MCP OAuth verification availability", () => {
+async function accessToken(auth: ReturnType<typeof createAuthServer>, audience = resource) {
+  const { token } = await auth.api.signJWT({
+    body: {
+      payload: { aud: audience, azp: "example-client", scope: "openid read", sub: "user_1" },
+    },
+  });
+  return token;
+}
+
+function mcpRequest(token: string) {
+  return new Request(resource, {
+    headers: { authorization: `Bearer ${token}` },
+    method: "POST",
+  });
+}
+
+describe("MCP OAuth signing keys", () => {
+  const fetchMock = vi.fn(() => new Promise<Response>(() => undefined));
+
+  beforeEach(() => {
+    // The server's own JWKS endpoint never answers, as when it is still cold starting.
+    vi.stubGlobal("fetch", fetchMock);
+    mocks.userFindUnique.mockResolvedValue({
+      deactivatedAt: null,
+      email: "owner@example.com",
+      id: "user_1",
+      memberships: [],
+      name: "Owner",
+      publicId: "usr_a00000000000000000000000",
+      role: "user",
+    });
+  });
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.clearAllMocks();
   });
 
-  it.each([404, 503])(
-    "returns a safe unavailable response for real JWKS HTTP %s failures",
-    async (status) => {
-      const issuer = `https://auth-${status}.example.com`;
-      mocks.authUrl = issuer;
-      const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
-        expect(String(input)).toContain(`${issuer}/api/auth/jwks`);
-        return Response.json({ error: "fixture JWKS unavailable" }, { status });
-      });
-      vi.stubGlobal("fetch", fetchMock);
-      const req = new Request("https://resource.example.com/api/mcp", {
-        headers: { authorization: `Bearer ${syntacticJwt}` },
-        method: "POST",
-      });
-      const result = await authenticateMcpOAuthRequest(req);
-      if (!("response" in result)) throw new Error("Expected the rejected OAuth result.");
-      expect(fetchMock).toHaveBeenCalled();
-      expect(String(fetchMock.mock.calls[0]?.[0])).toContain(`${issuer}/api/auth/jwks`);
-      expect(result.response.status).toBe(503);
-      expect(result.response.headers.get("www-authenticate")).toBeNull();
-      expect(await result.response.json()).toMatchObject({
-        detail:
-          "OAuth token verification is unavailable. Check the authentication server configuration and availability.",
-      });
-      expect(mocks.userFindUnique).not.toHaveBeenCalled();
-    },
-  );
+  it("verifies a signed token without an HTTP request to its own JWKS endpoint", async () => {
+    const auth = createAuthServer();
+    const result = await authenticateMcpOAuthRequest(mcpRequest(await accessToken(auth)));
+
+    expect(result).toMatchObject({
+      auth: { oauthClientId: "example-client", token: { scopes: ["read"], userId: "user_1" } },
+    });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("rejects a token issued for another audience", async () => {
+    const auth = createAuthServer();
+    const token = await accessToken(auth, "https://other.example.com/api/mcp");
+    const result = await authenticateMcpOAuthRequest(mcpRequest(token));
+
+    expect(result).toMatchObject({ response: expect.objectContaining({ status: 401 }) });
+    expect(mocks.userFindUnique).not.toHaveBeenCalled();
+  });
+
+  it("rejects a token signed by another server's key", async () => {
+    const token = await accessToken(createAuthServer());
+    createAuthServer();
+    const result = await authenticateMcpOAuthRequest(mcpRequest(token));
+
+    expect(result).toMatchObject({ response: expect.objectContaining({ status: 401 }) });
+    expect(mocks.userFindUnique).not.toHaveBeenCalled();
+  });
+
+  it("returns a safe unavailable response when the signing keys cannot be read", async () => {
+    const auth = createAuthServer();
+    const token = await accessToken(auth);
+    const { adapter } = await auth.$context;
+    vi.spyOn(adapter, "findMany").mockRejectedValue(new Error("private database address"));
+
+    const result = await authenticateMcpOAuthRequest(mcpRequest(token));
+    if (!("response" in result)) throw new Error("Expected the rejected OAuth result.");
+
+    expect(result.response.status).toBe(503);
+    expect(result.response.headers.get("www-authenticate")).toBeNull();
+    expect(await result.response.json()).toMatchObject({
+      detail:
+        "OAuth token verification is unavailable. Check the authentication server configuration and availability.",
+    });
+    expect(mocks.userFindUnique).not.toHaveBeenCalled();
+  });
 });

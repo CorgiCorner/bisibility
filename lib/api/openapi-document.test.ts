@@ -62,6 +62,7 @@ describe("OpenAPI document", () => {
     const paths = getOpenApiDocument().paths;
     const paid = [
       ["/projects/{project_id}/keyword-metrics", "post"],
+      ["/projects/{project_id}/keyword-weak-spots", "post"],
       ["/projects/{project_id}/keyword-research", "get"],
       ["/projects/{project_id}/ranked-keyword-suggestions", "get"],
       ["/projects/{project_id}/backlinks", "get"],
@@ -96,6 +97,7 @@ describe("OpenAPI document", () => {
       "tags",
       [
         "schedules",
+        "assistant",
         "model-playground",
         "prompt-tracker",
         "prompt-research",
@@ -122,7 +124,7 @@ describe("OpenAPI document", () => {
         "migration",
       ].map((name) => expect.objectContaining({ name })),
     );
-    expect(operations).toHaveLength(182);
+    expect(operations).toHaveLength(195);
     expect(
       Object.entries(doc.paths)
         .filter(([path]) => path.includes("/local-monitors/"))

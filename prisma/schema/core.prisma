@@ -775,6 +775,7 @@ model Project {
   domainOverviewSnapshots          DomainOverviewSnapshot[]
   overviewSchedule                 ProjectOverviewSchedule?
   overviewMetricPoints             ProjectOverviewMetricPoint[]
+  keywordSerpChecks                KeywordSerpCheck[]
   keywordResearchSnapshots         KeywordResearchSnapshot[]
   researchHistoryPins              ResearchHistoryPin[]
   context                          ProjectContext?
@@ -1640,6 +1641,23 @@ model BacklinkSnapshot {
 
   @@index([projectId, target, targetScope, includeSubdomains, fetchedAt])
   @@map("backlink_snapshots")
+}
+
+model KeywordSerpCheck {
+  id                String   @id @default(cuid())
+  projectId         String
+  project           Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  normalizedKeyword String
+  countryCode       String
+  languageCode      String
+  results           Json
+  provider          String
+  checkedAt         DateTime
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@unique([projectId, normalizedKeyword, countryCode, languageCode], map: "keyword_serp_checks_project_keyword_market_key")
+  @@map("keyword_serp_checks")
 }
 
 model KeywordResearchSnapshot {

@@ -1,10 +1,5 @@
 export type SampleRankCheckFrequency =
-  | "paused"
-  | "manual"
-  | "daily"
-  | "weekly"
-  | "monthly"
-  | "custom_cron";
+  "paused" | "manual" | "daily" | "weekly" | "monthly" | "custom_cron";
 
 export type AcmeKeywordFixture = {
   publicId: string;

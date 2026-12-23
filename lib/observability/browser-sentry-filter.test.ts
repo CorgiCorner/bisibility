@@ -1,7 +1,11 @@
 import type { ErrorEvent } from "@sentry/nextjs";
 import { afterEach, expect, it, vi } from "vitest";
 
-const sdk = vi.hoisted(() => ({ init: vi.fn(), captureRouterTransitionStart: vi.fn() }));
+const sdk = vi.hoisted(() => ({
+  init: vi.fn(),
+  captureRouterTransitionStart: vi.fn(),
+  withStaticSpan: vi.fn((hook: unknown) => hook),
+}));
 vi.mock("@sentry/nextjs", () => sdk);
 
 afterEach(() => vi.unstubAllEnvs());

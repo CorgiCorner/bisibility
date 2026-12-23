@@ -18,8 +18,7 @@ export const QUEUED_COST_RETRY_REASONS = [
   "provider_unreachable",
 ] as const;
 export type QueuedCostReason =
-  | (typeof QUEUED_COST_FINAL_REASONS)[number]
-  | (typeof QUEUED_COST_RETRY_REASONS)[number];
+  (typeof QUEUED_COST_FINAL_REASONS)[number] | (typeof QUEUED_COST_RETRY_REASONS)[number];
 
 export type QueuedCostEvidence = {
   v: 1;

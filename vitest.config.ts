@@ -8,10 +8,15 @@ import { testModuleCache } from "./tests/config/vitest.module-cache";
 import {
   isolatedCompilerScanTests,
   isolatedNodeRenderTests,
+  isolatedSdkTests,
   nodeRenderTests,
 } from "./tests/config/vitest.node-render-tests";
 
-const isolatedNodeTests = [...isolatedNodeRenderTests, ...isolatedCompilerScanTests];
+const isolatedNodeTests = [
+  ...isolatedNodeRenderTests,
+  ...isolatedCompilerScanTests,
+  ...isolatedSdkTests,
+];
 
 const emptyModule = fileURLToPath(new URL("./tests/config/vitest.empty.ts", import.meta.url));
 const rootDir = fileURLToPath(new URL("./", import.meta.url));

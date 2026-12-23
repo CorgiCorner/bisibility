@@ -59,6 +59,7 @@ model AssistantRun {
   conversation      AssistantConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
   attempts          AssistantAttempt[]
   toolCalls         AssistantToolCall[]
+  appRun            AssistantAppRun?
 
   @@unique([conversationId, requestId])
   @@index([projectId, userId, createdAt])

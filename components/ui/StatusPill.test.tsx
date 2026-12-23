@@ -47,7 +47,7 @@ describe("StatusPill", () => {
 
     const dot = screen.getByText("Connected").querySelector("span[aria-hidden]");
     expect(dot).not.toBeNull();
-    expect(dot).toHaveStyle({ backgroundColor: "var(--green)" });
+    expect(dot).toHaveInlineStyle({ backgroundColor: "var(--green)" });
     expect(dot).not.toHaveClass("bv-ping");
   });
 
@@ -56,7 +56,7 @@ describe("StatusPill", () => {
 
     const dot = screen.getByText("Ready").querySelector("span[aria-hidden]");
     expect(dot).not.toBeNull();
-    expect(dot).toHaveStyle({ backgroundColor: "var(--green)" });
+    expect(dot).toHaveInlineStyle({ backgroundColor: "var(--green)" });
     expect(dot).not.toHaveClass("bv-ping");
   });
 

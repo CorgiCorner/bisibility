@@ -1,5 +1,6 @@
 import "server-only";
 import { errorReportingRuntime, sentryRuntimeIdentity } from "@/lib/observability/runtime-identity";
+import { sentryPrivacyOptions } from "@/lib/observability/sentry-privacy";
 
 type ServerMessageContext = {
   level: "warning" | "error";
@@ -19,6 +20,7 @@ export async function reportServerMessage(message: string, context: ServerMessag
       if (!sdk.getClient()) {
         sdk.init({
           dsn,
+          ...sentryPrivacyOptions,
           defaultIntegrations: false,
           tracesSampleRate: 0,
           environment:

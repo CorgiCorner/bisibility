@@ -1,6 +1,8 @@
 import type { McpToolDefinition } from "./types";
 
-/** Estimates and POST-based keyword metrics are reads even when tool metadata permits writes. */
+const readShapedPostTools = new Set(["get_keyword_metrics", "find_keyword_weak_spots"]);
+
+/** Estimates and POST-based keyword lookups are reads even when tool metadata permits writes. */
 export function isMcpMutation(tool: McpToolDefinition | undefined, args: Record<string, unknown>) {
   if (!tool || tool.annotations.readOnlyHint) return false;
   const properties = tool.inputSchema.properties;
@@ -11,5 +13,5 @@ export function isMcpMutation(tool: McpToolDefinition | undefined, args: Record<
     "estimate_only" in properties
   )
     return false;
-  return tool.name !== "get_keyword_metrics";
+  return !readShapedPostTools.has(tool.name);
 }

@@ -19,7 +19,7 @@ describe("DomainIconLayer", () => {
       <DomainIconLayer size={64} src="https://icons.example.com/first.png" testId="domain-icon" />,
     );
     loadProbe(screen.getByTestId("domain-icon-probe"), 32, 32);
-    expect(screen.getByTestId("domain-icon")).toHaveStyle({
+    expect(screen.getByTestId("domain-icon")).toHaveInlineStyle({
       backgroundImage: 'url("https://icons.example.com/first.png")',
     });
 
@@ -29,7 +29,7 @@ describe("DomainIconLayer", () => {
 
     expect(screen.queryByTestId("domain-icon")).not.toBeInTheDocument();
     loadProbe(screen.getByTestId("domain-icon-probe"), 32, 32);
-    expect(screen.getByTestId("domain-icon")).toHaveStyle({
+    expect(screen.getByTestId("domain-icon")).toHaveInlineStyle({
       backgroundImage: 'url("https://icons.example.com/second.png")',
     });
   });
@@ -37,7 +37,7 @@ describe("DomainIconLayer", () => {
   it("accepts a real 32px favicon that the old exact-64 rule rejected", () => {
     render(<DomainIconLayer src="https://icons.example.com/favicon.png" testId="domain-icon" />);
     loadProbe(screen.getByTestId("domain-icon-probe"), 32, 32);
-    expect(screen.getByTestId("domain-icon")).toHaveStyle({
+    expect(screen.getByTestId("domain-icon")).toHaveInlineStyle({
       backgroundImage: 'url("https://icons.example.com/favicon.png")',
     });
   });
@@ -47,7 +47,7 @@ describe("DomainIconLayer", () => {
     loadProbe(screen.getByTestId("domain-icon-probe"), 32, 32);
     const layer = screen.getByTestId("domain-icon");
     expect(layer).toHaveClass("bg-white");
-    expect(layer).toHaveStyle({
+    expect(layer).toHaveInlineStyle({
       backgroundImage: 'url("https://icons.example.com/favicon.png")',
       backgroundPosition: "center",
       backgroundSize: "cover",
@@ -135,7 +135,7 @@ describe("DomainIconLayer", () => {
       await act(async () => undefined);
 
       expect(container.querySelector('[data-testid="domain-icon"]')).not.toBeNull();
-      expect(container.querySelector('[data-testid="domain-icon"]')).toHaveStyle({
+      expect(container.querySelector('[data-testid="domain-icon"]')).toHaveInlineStyle({
         backgroundImage: 'url("https://icons.example.com/favicon.png")',
       });
       expect(consoleError).not.toHaveBeenCalled();

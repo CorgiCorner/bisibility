@@ -1,9 +1,9 @@
 import "server-only";
+import { type ProjectPrincipal, principalScopes } from "@/lib/api/app-principal";
 import { ApiAuthError, authenticateBearer } from "@/lib/api/auth";
 import { ApiForbiddenError, ApiNotFoundError } from "@/lib/api/errors";
 import { projectApiKeyRole } from "@/lib/api/key-creator";
-import type { NativeSessionPrincipal } from "@/lib/api/native-session";
-import { resolvePersonalProjectScope, scopesForRole } from "@/lib/api/personal-scope";
+import { resolvePersonalProjectScope } from "@/lib/api/personal-scope";
 import { requireApiPublicId } from "@/lib/api/public-id";
 import { type ApiRequestOrigin, apiRequestOrigin } from "@/lib/api/request-origin";
 import { type ApiScope, hasApiScope } from "@/lib/api/scope-policy";
@@ -13,14 +13,17 @@ import { prisma } from "@/lib/db/prisma";
 import { isProjectReadOnly, ProjectReadOnlyError } from "@/lib/deployment/project-write-mode";
 import type { McpApiAuthorization } from "./rest-call";
 
-export type ScheduleToolAuthorization = McpApiAuthorization | NativeSessionPrincipal;
+export type ScheduleToolAuthorization = McpApiAuthorization | ProjectPrincipal;
 
 async function scheduleIdentity(
   request: Request,
   projectId: string,
   authorization: ScheduleToolAuthorization,
 ) {
-  if (typeof authorization !== "string" && authorization.kind === "native_session") {
+  if (
+    typeof authorization !== "string" &&
+    (authorization.kind === "native_session" || authorization.kind === "app_token")
+  ) {
     const member = await prisma.membership.findFirst({
       where: {
         userId: authorization.userId,
@@ -32,13 +35,14 @@ async function scheduleIdentity(
         project: { select: { id: true, publicId: true, writeMode: true } },
       },
     });
-    if (!member || !authorization.sessionId) throw new ApiNotFoundError("Project not found.");
+    const scopes = member && (await principalScopes(authorization, member.role));
+    if (!member || !scopes) throw new ApiNotFoundError("Project not found.");
     return {
       ...member,
       actorId: authorization.userId,
       credentialId: `assistant:${authorization.userId}`,
       origin: { surface: "app", source: "app", credentialId: null, credentialKind: null } as const,
-      scopes: scopesForRole(member.role),
+      scopes,
     };
   }
   const auth =

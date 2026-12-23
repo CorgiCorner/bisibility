@@ -68,7 +68,9 @@
       "costHelp": "Tùy chọn: chi phí (USD) cho một lần kiểm tra thứ hạng ở độ sâu đã cấu hình - với DataForSEO Live, Top 10 từ khoảng 0.004 đến 0.008 và Top 100 từ khoảng 0.022 đến 0.044, vì một lần kiểm tra có thể cần lấy dữ liệu hai lần. Dự án có thể tắt kết quả khôi phục trong cài đặt để chỉ lấy một trang cho mỗi lần kiểm tra.",
       "testPassedUnsavedMessage": "Kiểm tra thành công. Nhấp {action} để lưu kết nối.",
       "connectionSaved": "Đã lưu kết nối {provider}.",
-      "connectionSavedTraffic": "Đã lưu kết nối {provider}. Tác vụ đồng bộ lưu lượng đã được đưa vào hàng đợi."
+      "connectionSavedTraffic": "Đã lưu kết nối {provider}. Tác vụ đồng bộ lưu lượng đã được đưa vào hàng đợi.",
+      "pagespeedIncludedHelp": "Tính năng kiểm tra đã hoạt động mà không cần khóa. Thêm khóa của bạn để dùng hạn mức Google của riêng bạn.",
+      "pagespeedGetKey": "Lấy khóa API từ Google"
     },
     "oauth": {
       "gscSyncSchedule": "Khi được bật, hệ thống nhập dữ liệu Search Console và kiểm tra lập chỉ mục trang hằng ngày. Bạn có thể tạm dừng trong mục \"Lịch trình\".",
@@ -200,7 +202,10 @@
       "ahrefsDescription": "Domain Rating hằng ngày cho tên miền của bạn. Endpoint này miễn phí.",
       "notConnected": "Chưa kết nối",
       "dataforseoDescription": "Theo dõi thứ hạng, nghiên cứu từ khóa và dữ liệu backlink. DataForSEO tính phí.",
-      "connectionPaused": "Kết nối đã tạm dừng"
+      "connectionPaused": "Kết nối đã tạm dừng",
+      "included": "Có sẵn",
+      "useOwnKey": "Dùng khóa của riêng bạn",
+      "pagespeedIncludedDescription": "Tính năng kiểm tra Core Web Vitals đã có sẵn. Không cần thiết lập."
     },
     "meta": {
       "labels": {

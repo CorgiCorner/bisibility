@@ -47,6 +47,18 @@ export function firstPartyAppApiScopes(scopes: readonly string[]): readonly ApiS
   return [];
 }
 
+/**
+ * Operations the app offers although their declared scope is admin, which app tokens never hold.
+ * The role check still applies: proving a domain needs a project owner or admin. Personal tokens
+ * and project keys keep the declared scope.
+ */
+export const APP_WRITE_OPERATIONS: ReadonlySet<string> = new Set([
+  "checkDomainVerification",
+  "deleteMe",
+  "getDomainVerification",
+  "issueDomainVerification",
+]);
+
 /** Stored credentials must never gain permissions from malformed or missing scopes. */
 export function parseStoredApiScopes(value: unknown): readonly ApiScope[] | null {
   if (!Array.isArray(value) || value.length === 0 || !value.every(isApiScope)) return null;

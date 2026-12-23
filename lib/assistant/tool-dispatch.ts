@@ -1,19 +1,20 @@
 import "server-only";
-import {
-  handleNativeSessionApiRequest,
-  type NativeSessionPrincipal,
-} from "@/lib/api/native-session";
+import type { ProjectPrincipal } from "@/lib/api/app-principal";
+import { handleNativeSessionApiRequest } from "@/lib/api/native-session";
 import { scheduleToolScope } from "@/lib/mcp/schedule-tool-scope";
 import { mcpToolRestCall } from "@/lib/mcp/tools";
 import { bindAssistantToolArgs } from "./tool-arguments";
 import { findAssistantTool } from "./tool-policy";
 import { safeAssistantToolResult } from "./tool-results";
 
+/** Room for 100 keywords with ten ranking sites each. Larger bodies are not read to the end. */
+const MAX_RESPONSE_CHARS = 400_000;
+
 /** Only read tools enter here. Writes require the separate persisted approval path. */
 export async function dispatchAssistantReadTool(
   name: string,
   input: unknown,
-  principal: NativeSessionPrincipal,
+  principal: ProjectPrincipal,
   projectPublicId: string,
   callId: string,
 ) {
@@ -30,7 +31,7 @@ export async function dispatchAssistantReadTool(
 export async function dispatchBoundScheduleTool(
   name: string,
   args: Record<string, unknown>,
-  principal: NativeSessionPrincipal,
+  principal: ProjectPrincipal,
   callId: string,
 ) {
   const { dispatchScheduleTool } = await import("@/lib/mcp/schedule-tools");
@@ -56,7 +57,7 @@ export async function dispatchBoundScheduleTool(
 /** Internal transport: callers must first enforce read policy or claim an approved call. */
 export async function dispatchBoundRestCall(
   rest: import("@/lib/mcp/rest-call").RestCall,
-  principal: NativeSessionPrincipal,
+  principal: ProjectPrincipal,
   projectPublicId: string,
   callId: string,
 ) {
@@ -92,7 +93,7 @@ export async function dispatchBoundRestCall(
         break;
       }
       text += decoder.decode(chunk.value, { stream: true });
-      if (text.length > 100000) {
+      if (text.length > MAX_RESPONSE_CHARS) {
         await reader.cancel();
         return {
           ok: response.ok,

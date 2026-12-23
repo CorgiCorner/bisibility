@@ -45,6 +45,7 @@ export const restGuideOperations = {
   "api/locations.mdx": ["searchLocations"],
   "api/keyword-research.mdx": ["researchKeywords"],
   "api/keyword-metrics.mdx": ["getKeywordMetrics"],
+  "api/keyword-weak-spots.mdx": ["findKeywordWeakSpots"],
   "api/ranked-keyword-suggestions.mdx": ["listRankedKeywordSuggestions"],
   "api/saved-keywords.mdx": ["listSavedKeywords", "createSavedKeywords", "deleteProjectSavedKeyword"],
   "api/competitors.mdx": [

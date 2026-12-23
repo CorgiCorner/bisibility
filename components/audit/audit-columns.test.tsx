@@ -70,7 +70,7 @@ describe("audit-columns", () => {
     renderCell("status");
     const chip = screen.getByText("Success");
     expect(chip).toHaveClass("bg-bg-sunken", "border-border");
-    expect(chip.querySelector("span[aria-hidden]")).toHaveStyle({
+    expect(chip.querySelector("span[aria-hidden]")).toHaveInlineStyle({
       backgroundColor: "var(--green)",
     });
   });
@@ -79,7 +79,9 @@ describe("audit-columns", () => {
     renderCell("status", { ...entry, status: "failed" });
     const chip = screen.getByText("Failed");
     expect(chip).toHaveClass("bg-bg-sunken", "border-border");
-    expect(chip.querySelector("span[aria-hidden]")).toHaveStyle({ backgroundColor: "var(--red)" });
+    expect(chip.querySelector("span[aria-hidden]")).toHaveInlineStyle({
+      backgroundColor: "var(--red)",
+    });
   });
 
   it("makes the actor and event title a focusable detail control", () => {

@@ -1,5 +1,6 @@
 import "server-only";
-import type { NativeSessionPrincipal } from "@/lib/api/native-session";
+import { type ProjectPrincipal, principalTokenScopes } from "@/lib/api/app-principal";
+import { hasApiScope } from "@/lib/api/scope-policy";
 import { writeAudit } from "@/lib/auth/audit";
 import { prisma } from "@/lib/db/prisma";
 import type { Prisma } from "@/lib/generated/prisma/client";
@@ -13,10 +14,8 @@ import { assistantToolHasCostCeiling, findAssistantTool } from "./tool-policy";
 import { assistantTransaction } from "./transaction";
 
 /** Claim is one-shot. A crash after this CAS is unknown, never an automatic replay. */
-export async function executeApprovedAssistantTool(
-  callId: string,
-  principal: NativeSessionPrincipal,
-) {
+export async function executeApprovedAssistantTool(callId: string, principal: ProjectPrincipal) {
+  const tokenScopes = await principalTokenScopes(principal);
   const claimed = await assistantTransaction(async (tx) => {
     const call = await tx.assistantToolCall.findUnique({
       where: { id: callId },
@@ -47,6 +46,9 @@ export async function executeApprovedAssistantTool(
     if (!project || !membership) throw new AssistantApprovalError("permission_denied");
     // The role is read again at execution: a downgrade after approval refuses the write.
     if (assistantReadOnly(project.writeMode, membership.role))
+      throw new AssistantApprovalError("permission_denied");
+    // A signed-out app or a token narrowed to reading cannot run what it approved earlier.
+    if (tokenScopes === null || (tokenScopes && !hasApiScope(tokenScopes, "write")))
       throw new AssistantApprovalError("permission_denied");
     const args = bindAssistantToolArgs(call.args, project.publicId);
     if (assistantArgsHash(args) !== call.argsHash)

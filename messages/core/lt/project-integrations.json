@@ -68,7 +68,9 @@
       "costHelp": "Neprivaloma vienos pozicijų patikros kaina (USD) pagal nustatytą gylį: DataForSEO Live atveju Top 10 kainuoja maždaug nuo 0,004 iki 0,008, o Top 100 - maždaug nuo 0,022 iki 0,044, nes patikra gali būti nuskaityta du kartus. Projekto nustatymuose atkurtus rezultatus galima išjungti ir mokėti tik už vieną patikros puslapį.",
       "testPassedUnsavedMessage": "Patikrinimas sėkmingas. Spustelėkite {action}, kad įrašytumėte ryšį.",
       "connectionSaved": "{provider} ryšys įrašytas.",
-      "connectionSavedTraffic": "{provider} ryšys įrašytas. Lankomumo sinchronizavimas įtrauktas į eilę."
+      "connectionSavedTraffic": "{provider} ryšys įrašytas. Lankomumo sinchronizavimas įtrauktas į eilę.",
+      "pagespeedIncludedHelp": "Patikros jau veikia be rakto. Pridėkite savo, jei norite naudoti savo Google kvotą.",
+      "pagespeedGetKey": "Gauti API raktą iš Google"
     },
     "oauth": {
       "gscSyncSchedule": "Įjungus Search Console importai ir puslapių indeksavimo patikrinimai vykdomi kasdien. Galite juos pristabdyti skiltyje „Grafikai“.",
@@ -200,7 +202,10 @@
       "ahrefsDescription": "Kasdienis Domain Rating jūsų domenui. Šis galinis taškas yra nemokamas.",
       "notConnected": "Neprijungta",
       "dataforseoDescription": "Pozicijų sekimo, raktinių žodžių analizės ir backlinkų duomenys. Apmokama per DataForSEO.",
-      "connectionPaused": "Ryšys pristabdytas"
+      "connectionPaused": "Ryšys pristabdytas",
+      "included": "Įtraukta",
+      "useOwnKey": "Naudoti savo raktą",
+      "pagespeedIncludedDescription": "Core Web Vitals patikros įtrauktos. Nieko nustatyti nereikia."
     },
     "meta": {
       "labels": {

@@ -12,6 +12,7 @@ import type { RankCheckRunResult } from "./runner-result";
 const mocks = vi.hoisted(() => ({
   enqueueAlertDeliveries: vi.fn(() => Promise.resolve()),
   evaluateKeywordAlerts: vi.fn((): Promise<{ id: string }[]> => Promise.resolve([])),
+  notifyFirstResultsReady: vi.fn(() => Promise.resolve()),
   notifyRankCheckCompleted: vi.fn(() => Promise.resolve()),
   notifyRankCheckFailed: vi.fn(() => Promise.resolve()),
   publishOperationChanged: vi.fn(() => Promise.resolve()),
@@ -49,6 +50,7 @@ const connectionUse = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/providers/connection-usage", () => ({ recordProviderConnectionUse: connectionUse }));
 vi.mock("@/lib/db/prisma", () => ({ prisma: mocks.prisma }));
 vi.mock("@/lib/notifications/events", () => ({
+  notifyFirstResultsReady: mocks.notifyFirstResultsReady,
   notifyRankCheckCompleted: mocks.notifyRankCheckCompleted,
   notifyRankCheckFailed: mocks.notifyRankCheckFailed,
 }));
@@ -510,6 +512,10 @@ describe("rank-check persistence update path", () => {
 
     expect(enqueueDeliveries).toHaveBeenCalledWith(["alert_1"]);
     expect(mocks.enqueueAlertDeliveries).not.toHaveBeenCalled();
+    expect(mocks.notifyFirstResultsReady).toHaveBeenCalledWith({
+      projectId: "project_1",
+      rankCheckId: "rank_1",
+    });
   });
 
   it("survives an enqueue failure", async () => {

@@ -1,3 +1,4 @@
+import { validateReturnTo } from "@/lib/auth/return-to";
 import { isPublicIdOfType } from "@/lib/db/public-id";
 import type { MarketGridGroupRow } from "@/lib/keywords/market-grid-model";
 import type { NextSearchParams, RankTrackerQueryState } from "@/lib/keywords/rank-tracker-query";
@@ -19,10 +20,27 @@ import type { RankTrackerLocalPresentation } from "@/lib/queries/rank-tracker-lo
 import { loadRankTrackerPersonalContext } from "@/lib/queries/rank-tracker-personal-context";
 import type { RankTrackerReportOptions } from "@/lib/queries/rank-tracker-report-model";
 import { createSessionRankTrackerReportOptions } from "@/lib/queries/rank-tracker-session-report";
+import { appPath } from "@/lib/routing/app-path";
 import { projectRunRankCheckPath, projectRunsPath } from "@/lib/routing/project-runs-path";
 
 export function rankTrackerParamValue(value: string | string[] | undefined) {
   return Array.isArray(value) ? value[0] : value;
+}
+
+export function resolveRankTrackerReturnHref(
+  projectRef: string,
+  rawReturnTo: string | null | undefined,
+): string | null {
+  if (rawReturnTo === "getting-started") {
+    return appPath(projectRef, "getting-started");
+  }
+  const safe = validateReturnTo(rawReturnTo);
+  if (!safe) return null;
+  const projectBase = appPath(projectRef);
+  if (safe === projectBase || safe.startsWith(`${projectBase}/`)) {
+    return safe;
+  }
+  return null;
 }
 
 export function rankTrackerUrlSearchParams(params: Record<string, string | string[] | undefined>) {

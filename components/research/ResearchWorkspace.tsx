@@ -14,8 +14,8 @@ import {
 import { appPath } from "@/lib/routing/app-path";
 import { useState } from "react";
 import { KeywordResearchHistoryButton, KeywordResearchSuggestions } from "./KeywordResearchHistory";
+import { ResearchActiveResults } from "./ResearchActiveResults";
 import { ResearchPaymentReview } from "./ResearchPaymentReview";
-import { ResearchResults } from "./ResearchResults";
 import { ResearchSearchCard } from "./ResearchSearchCard";
 import { ResearchSeedTabs } from "./ResearchSeedTabs";
 import { ResearchTrackingDrawer } from "./ResearchTrackingDrawer";
@@ -42,6 +42,7 @@ export function ResearchWorkspace({
   checkHealth,
   context,
   costContext,
+  findWeakSpotsAction,
   prefill,
   projectMarkets,
   removeSavedKeywordsAction,
@@ -247,32 +248,24 @@ export function ResearchWorkspace({
           }
         />
       ) : null}
-      {!researching && activeTab?.outcome.ok && activeTab.outcome.rows.length > 0 ? (
-        <ResearchResults
-          costContext={costContext}
-          defaultTracking={{
-            device: context.defaultDevice,
-            location: researchScopeTrackingLocation(activeTab.scope),
-            scheduleFrequency: "project_default",
-          }}
-          deeperEstimate={activeTab.deeperEstimate}
-          key={activeTab.id}
-          metricsAvailable={researchScopeMetricsAvailable(activeTab.scope)}
-          onAdd={setAddDraft}
-          onDeeper={hasProvider ? runDeeper : undefined}
-          onRemoveSaved={
-            canDeleteSavedKeywords ? (draft) => void savedKeywords.remove(draft) : undefined
-          }
-          onSave={(draft) => void savedKeywords.save(draft)}
-          requestedLimit={activeTab.requestedLimit}
-          result={activeTab.outcome}
-          projectId={context.project.id}
-          seed={activeTab.seed}
-          trackingMarketCount={
-            projectMarkets?.markets.filter((entry) => entry.status === "active").length ?? 0
-          }
-        />
-      ) : null}
+      <ResearchActiveResults
+        activeTab={activeTab}
+        assessPaymentsAction={assessPaymentsAction}
+        connectionId={connectionId}
+        context={context}
+        costContext={costContext}
+        findWeakSpotsAction={findWeakSpotsAction}
+        onAdd={setAddDraft}
+        onDeeper={hasProvider ? runDeeper : undefined}
+        onRemoveSaved={
+          canDeleteSavedKeywords ? (draft) => void savedKeywords.remove(draft) : undefined
+        }
+        onSave={(draft) => void savedKeywords.save(draft)}
+        researching={researching}
+        trackingMarketCount={
+          projectMarkets?.markets.filter((entry) => entry.status === "active").length ?? 0
+        }
+      />
       <ResearchTrackingDrawer
         addKeywordsAction={addKeywordsAction}
         costContext={costContext}

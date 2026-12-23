@@ -72,16 +72,16 @@ describe("onboarding ProviderCard", () => {
 
   it("uses a muted status dot for not connected", () => {
     renderCard("idle");
-    expect(statusDot("Not connected")).toHaveStyle({ backgroundColor: "var(--fg-muted)" });
+    expect(statusDot("Not connected")).toHaveInlineStyle({ backgroundColor: "var(--fg-muted)" });
   });
 
   it("uses a yellow status dot for unsaved changes", () => {
     renderCard("dirty");
-    expect(statusDot("Unsaved changes")).toHaveStyle({ backgroundColor: "var(--yellow)" });
+    expect(statusDot("Unsaved changes")).toHaveInlineStyle({ backgroundColor: "var(--yellow)" });
   });
 
   it("uses a green status dot once connected", () => {
     renderCard("connected");
-    expect(statusDot("Connected")).toHaveStyle({ backgroundColor: "var(--green)" });
+    expect(statusDot("Connected")).toHaveInlineStyle({ backgroundColor: "var(--green)" });
   });
 });

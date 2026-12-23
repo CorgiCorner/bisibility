@@ -31,6 +31,8 @@ row says otherwise.
 | `LEGAL_PRIVACY_URL` | No | Your privacy policy. Shows a consent line on sign-in. |
 
 The sign-in screen shows no consent line until you set at least one legal URL.
+Using Neon? See [Neon PostgreSQL](/self-hosting/neon) for pooled
+(`DATABASE_URL`) and direct (`DIRECT_URL`) connection-string requirements.
 
 Generate each secret separately with `openssl rand -base64 32`.
 
@@ -132,7 +134,7 @@ Setup steps for each provider are in [Email delivery](/self-hosting/email).
 | Variable | Purpose |
 | - | - |
 | `DATABASE_POOL_MAX` | App connection pool size. Default `3`. |
-| `DATABASE_CONNECT_TIMEOUT_MS` | Connection timeout. Default `15000`. |
+| `DATABASE_CONNECT_TIMEOUT_MS` | Connection timeout. Default `15000` in the starter environment and application. Compose uses `5000` when unset. |
 | `DATABASE_IDLE_TIMEOUT_MS` | Idle connection timeout. Default `10000`. |
 | `DATABASE_APPLICATION_NAME` | Name shown in PostgreSQL monitoring. Default `bisibility-ssr`. |
 | `BISIBILITY_WORKER_DATABASE_POOL_MAX` | Worker connection pool size. Default `4`. |

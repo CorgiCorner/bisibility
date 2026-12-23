@@ -60,8 +60,8 @@ describe.runIf(enabled)("Model Playground owned Temporal recovery", () => {
       namespace: temporal.namespace,
       taskQueue,
       workflowBundle,
-      shutdownGraceTime: "5 seconds",
-      shutdownForceTime: "10 seconds",
+      shutdownGraceTime: "5 seconds" as const,
+      shutdownForceTime: "10 seconds" as const,
     };
     return { input, taskQueue, workflowId, options };
   }
@@ -148,7 +148,7 @@ describe.runIf(enabled)("Model Playground owned Temporal recovery", () => {
     });
     const options = {
       ...f.options,
-      shutdownGraceTime: "100 milliseconds",
+      shutdownGraceTime: "100 milliseconds" as const,
       activities: {
         executeModelPlaygroundActivity: () => {
           if (++deliveries !== 1) return executeModelPlaygroundRun(h.runtime, f.input);

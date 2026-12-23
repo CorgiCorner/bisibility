@@ -39,6 +39,8 @@ export function resolveCurrentRankTrackerTargets(
           freshForMs: targetReportFreshForMs(target, policy),
           horizon: policy.horizon,
           minimumRequestedDepth: policy.minimumRequestedDepth ?? undefined,
+          // A page 1 check proves the position it found, even though it cannot prove an absence.
+          allowShallowPositive: policy.allowShallowPositive,
           requestedGeo: target.requestedGeo,
           requireCurrentScope: true,
         },

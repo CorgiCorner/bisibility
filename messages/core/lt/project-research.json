@@ -231,6 +231,36 @@
       "difficultyUnavailable": "Sudėtingumas nepasiekiamas",
       "cpcUnavailable": "CPC nepasiekiamas",
       "trendAria": "Mėnesinė paieškos apimties tendencija: {keyword}"
+    },
+    "weakSpots": {
+      "column": "Silpnos svetainės",
+      "count": "{count, plural, one {# silpna} few {# silpnos} many {# silpnos} other {# silpnų}}",
+      "from": "nuo {position} vietos",
+      "none": "Nėra silpnų",
+      "unchecked": "Nepatikrinta",
+      "unknown": "Stiprumas nežinomas",
+      "find": "Rasti silpnas svetaines ({count, number})",
+      "limit": "Ne daugiau kaip {limit, number} raktinių žodžių vienu metu",
+      "title": "Kas šiandien yra „Google“",
+      "hint": "Patikrinkite, ar pirmajame dešimtuke yra mažų svetainių, kurias galite aplenkti.",
+      "check": "Tikrinti šį raktinį žodį",
+      "again": "Atnaujinti dabar",
+      "hard": "Nė vienos silpnos svetainės. Čia prasimušti sunkiau.",
+      "verdict": "{count, plural, one {# silpna svetainė} few {# silpnos svetainės} many {# silpnos svetainės} other {# silpnų svetainių}} pirmajame dešimtuke, aukščiausiai {position} vietoje.",
+      "verdictUnknown": "Nežinomas {count, plural, one {# svetainės} few {# svetainių} many {# svetainės} other {# svetainių}} stiprumas, todėl silpnų svetainių čia vis tiek gali būti.",
+      "weak": "Silpna",
+      "own": "Jūsų svetainė",
+      "address": "Adresas nepasiekiamas",
+      "caption": "Skaičius rodo domeno stiprumą nuo 0 iki 1000 pagal nuorodas, „DataForSEO“ duomenimis. Patikrinta {date}.",
+      "filters": "Silpnos svetainės „Google“",
+      "top": "Silpna svetainė tarp pirmųjų {top}",
+      "threshold": "Silpna, kai domeno stiprumas mažesnis nei",
+      "quote": "„Google“ rezultatai ir domenų stiprumas: {count, plural, one {# raktinis žodis} few {# raktiniai žodžiai} many {# raktinio žodžio} other {# raktinių žodžių}}",
+      "confirm": "Tikrinti",
+      "running": "Ieškoma silpnų svetainių",
+      "partial": "Nepavyko patikrinti {failed, number} iš {total, plural, one {# raktinio žodžio} few {# raktinių žodžių} many {# raktinio žodžio} other {# raktinių žodžių}}. Galite bandyti dar kartą.",
+      "unavailable": "Pozicijos įrašytos, bet „DataForSEO“ negrąžino domenų stiprumo. Patikrinkite, ar jūsų „DataForSEO“ paskyra turi prieigą prie „Backlinks API“.",
+      "inProgress": "Šie raktiniai žodžiai jau tikrinami. Netrukus bandykite dar kartą."
     }
   }
 }

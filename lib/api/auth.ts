@@ -52,11 +52,20 @@ export type ProjectKeyAuth = AuthenticatedProjectKey & { kind: "project_key" };
 
 export type MembershipFact = { projectId: string; role: Role };
 
+/** Refresh token family of an app sign-in, plus the assistant scope of the presented token. */
+export type AppTokenGrant = {
+  assistant: boolean;
+  authTime: Date;
+  authorizationCodeId: string | null;
+};
+
 export type PersonalTokenAuth = {
   /** When the user last signed in for the app OAuth grant behind this token; app tokens only. */
   authTime?: Date | null;
   kind: "personal_token";
   memberships: readonly MembershipFact[];
+  /** Sign-in behind a first-party app token; null when the token has no refresh token family. */
+  appGrant?: AppTokenGrant | null;
   /** OAuth client id: from MCP token claims, or the first-party app client on /api/v1. */
   oauthClientId?: string;
   token: {

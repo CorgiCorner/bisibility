@@ -40,6 +40,11 @@ export const openApiOperationPresentation: Record<string, OperationPresentation>
     description: "Gets or estimates metrics for up to 700 keywords and requires write scope.",
     summary: "Get keyword metrics",
   },
+  findKeywordWeakSpots: {
+    description:
+      "Checks or estimates today's Google top 10 and the domain rank of every site in it for up to 100 keywords. Requires write scope and a DataForSEO connection.",
+    summary: "Find keyword weak spots",
+  },
   getLlmsTxt: { summary: "Get API documentation for LLMs" },
   getOpenApi: { summary: "Get the OpenAPI document" },
   getReadiness: { summary: "Check web traffic readiness" },

@@ -1,7 +1,8 @@
 import "server-only";
 import { operationPolicyForRequest } from "@/lib/api/operation-policy";
-import { scopesForRole } from "@/lib/api/personal-scope";
+import { effectiveScopes, scopesForRole } from "@/lib/api/personal-scope";
 import { hasScope } from "@/lib/api/request-scope";
+import type { ApiScope } from "@/lib/api/scope-policy";
 import { writeAudit } from "@/lib/auth/audit";
 import { canProjectAction } from "@/lib/auth/capabilities";
 import { isProjectReadOnly } from "@/lib/deployment/project-write-mode";
@@ -95,7 +96,13 @@ export async function proposeAssistantTool(
 /** Transaction-owned CAS; callers execute only after a successful, separately claimed approval. */
 export async function decideAssistantTool(
   tx: Prisma.TransactionClient,
-  input: { toolCallId: string; userId: string; decision: unknown },
+  input: {
+    toolCallId: string;
+    userId: string;
+    decision: unknown;
+    /** Scopes of the app token deciding; they narrow what the project role allows. */
+    tokenScopes?: readonly ApiScope[];
+  },
   now = new Date(),
 ) {
   const decision = toolDecisionSchema.parse(input.decision);
@@ -149,10 +156,12 @@ export async function decideAssistantTool(
     throw new AssistantApprovalError("permission_denied");
   if (decision.decision === "approve") {
     if (isProjectReadOnly(project.writeMode)) throw new AssistantApprovalError("project_read_only");
+    const scopes = input.tokenScopes
+      ? effectiveScopes(input.tokenScopes, membership.role)
+      : scopesForRole(membership.role);
     const scope = scheduleToolScope(call.toolName, args);
     if (scope) {
-      if (!hasScope(scopesForRole(membership.role), scope))
-        throw new AssistantApprovalError("permission_denied");
+      if (!hasScope(scopes, scope)) throw new AssistantApprovalError("permission_denied");
     } else {
       const rest = mcpToolRestCall(call.toolName, args);
       const path = new URL(`https://assistant.local/api/v1${rest.path}`).pathname
@@ -163,7 +172,7 @@ export async function decideAssistantTool(
       const policy = operationPolicyForRequest(rest.method, path);
       if (
         !policy ||
-        !hasScope(scopesForRole(membership.role), policy.requiredScope) ||
+        !hasScope(scopes, policy.requiredScope) ||
         (policy.capability &&
           !canProjectAction(
             membership.role,

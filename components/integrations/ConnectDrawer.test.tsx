@@ -134,6 +134,20 @@ function renderDrawer(
 }
 
 describe("ConnectDrawer", () => {
+  it.each([false, true])("links to Google's key page when PageSpeed included=%s", (included) => {
+    const pageSpeed = integrationCategories[1].providers.find((item) => item.id === "pagespeed");
+    if (!pageSpeed) throw new Error("Missing PageSpeed fixture");
+    renderDrawer({ ...pageSpeed, included: included || undefined });
+
+    expect(screen.getByRole("link", { name: /Get an API key from Google/ })).toHaveAttribute(
+      "href",
+      "https://developers.google.com/speed/docs/insights/v5/get-started",
+    );
+    expect(screen.queryAllByText(/^Checks already work without a key\./)).toHaveLength(
+      included ? 1 : 0,
+    );
+  });
+
   beforeEach(() => {
     vi.clearAllMocks();
   });
@@ -156,7 +170,7 @@ describe("ConnectDrawer", () => {
     rerender(
       <ActionNotice notice={{ message: "Credentials failed", ok: false, title: "Failed" }} />,
     );
-    expect(screen.getByText("Failed")).toHaveStyle({ color: "var(--red)" });
+    expect(screen.getByText("Failed")).toHaveInlineStyle({ color: "var(--red)" });
     expect(screen.queryByText(/Balance:/)).not.toBeInTheDocument();
 
     rerender(
@@ -170,7 +184,7 @@ describe("ConnectDrawer", () => {
         }}
       />,
     );
-    expect(screen.getByText("App update required")).toHaveStyle({ color: "var(--yellow)" });
+    expect(screen.getByText("App update required")).toHaveInlineStyle({ color: "var(--yellow)" });
     expect(screen.getByRole("button", { name: "Refresh app" })).toHaveAttribute("type", "button");
   });
 

@@ -18,11 +18,12 @@ export async function emitFirstCheckPreviewResult(input: {
 }): Promise<void> {
   try {
     const surface = await readAnalyticsSurfaceFromHeaders();
-    if (surface !== "onboarding" && surface !== "getting_started") return;
+    if (!surface || surface === "settings") return;
     const connections = await loadSerpProviderChain(input.projectId);
     const provider =
-      input.result.status === "completed" ? input.result.provider : connections[0]?.provider;
-    if (!provider) return;
+      input.result.status === "completed"
+        ? input.result.provider
+        : (connections[0]?.provider ?? "dataforseo");
     await trackServerEvent("rank_check_preview_completed", {
       consent: await readConsentFromCookies(),
       userId: input.actorId,
@@ -47,7 +48,7 @@ export async function emitFirstCheckRunCompletion(input: {
   if (input.runPublicIds.length === 0) return;
   try {
     const surface = await readAnalyticsSurfaceFromHeaders();
-    if (surface !== "onboarding" && surface !== "getting_started") return;
+    if (!surface || surface === "settings") return;
     const consent = await readConsentFromCookies();
     const resolved = consent.analytics
       ? await resolveServerAnalyticsUser(input.actorId, consent)

@@ -7,12 +7,7 @@ import type { RankCheckRunProject } from "./launch-types";
 import type { RankCheckRunOverlap } from "./preview-overlaps";
 import type { RunLaunchTrigger, RunSelectionSpec } from "./selection";
 export type RankCheckRunExclusionReason =
-  | "paused"
-  | "manual"
-  | "in_progress"
-  | "no_provider"
-  | "other_project"
-  | UnrunnableReason;
+  "paused" | "manual" | "in_progress" | "no_provider" | "other_project" | UnrunnableReason;
 
 export type RankCheckRunPreview = {
   payment?: import("@/lib/action-payment/contract").ActionPaymentQuote;

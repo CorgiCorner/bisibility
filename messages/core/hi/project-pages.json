@@ -113,7 +113,9 @@
         "invalid_key": "PageSpeed Insights API कुंजी अस्वीकार कर दी गई।",
         "no_sample": "इस प्रोजेक्ट के पेज चुनें।",
         "not_connected": "जांचने से पहले PageSpeed Insights कनेक्ट करें।",
-        "quota": "PageSpeed Insights कोटा पूरा हो गया। बाद में फिर कोशिश करें।"
+        "quota": "PageSpeed Insights कोटा पूरा हो गया। बाद में फिर कोशिश करें।",
+        "included_project_limit": "इस प्रोजेक्ट में शामिल जांचों की दैनिक सीमा पूरी हो गई है। कल फिर कोशिश करें या अपनी PageSpeed Insights API कुंजी जोड़ें।",
+        "included_unavailable": "शामिल जांचें अभी उपलब्ध नहीं हैं। बाद में फिर कोशिश करें या अपनी PageSpeed Insights API कुंजी जोड़ें।"
       },
       "milliseconds": "{value} ms",
       "needsWork": "सुधार चाहिए",

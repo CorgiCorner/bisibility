@@ -6,9 +6,7 @@ import type { DataForSeoItem } from "@/lib/providers/serp/dataforseo-payload";
 import type { ProviderCredentials } from "@/lib/providers/types";
 
 export type QueuedProviderPollResult<T> =
-  | { status: "deadline_reached" }
-  | { status: "pending" }
-  | { status: "ready"; value: T };
+  { status: "deadline_reached" } | { status: "pending" } | { status: "ready"; value: T };
 
 type QueuedProviderPollOptions = {
   deadlineAt?: Date;

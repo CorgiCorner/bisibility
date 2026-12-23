@@ -7,7 +7,7 @@ import { weeklyDigestQuality } from "./weekly-digest-quality";
 const now = new Date("2026-10-12T12:00:00Z");
 const before = new Date("2026-10-05T12:00:00Z");
 const scope = { ...fixtureScope, projectId: "project-a", targetId: "target-a" };
-function check(id: string, at: Date, position: number): RetainedReportCheck {
+function check(id: string, at: Date, position: number | null): RetainedReportCheck {
   const record = recordedFixture(position, { id, observedAt: at, recordedAt: at, configuredScope: scope, effectiveScope: scope });
   return { ...record, createdAt: at, updatedAt: at, attemptCount: 1, deferredReason: null, errorCode: null,
     expectedUrlAtCheck: null, finishedAt: at, startedAt: at, observationRun: { ...record.observationRun, items: [] } };
@@ -38,15 +38,18 @@ describe("weekly digest uses current authority and shared comparison", () => {
     const old = target(); old.checks = [old.checks[0], check("ancient", new Date("2026-09-01T00:00:00Z"), 80)];
     expect(evaluate([old]).movers).toEqual([]);
   });
-  it("counts a completed check as checked when it is not comparable", () => {
+  it.each([
+    { measured: 1, position: 3 },
+    { measured: 0, position: null },
+  ])("counts a page 1 check that found $position as checked, never as comparable", ({ measured, position }) => {
     const shallow = target();
-    const completed = check("shallow", new Date("2026-10-12T11:00:00Z"), 3);
+    const completed = check("shallow", new Date("2026-10-12T11:00:00Z"), position);
     completed.requestedDepth = 10;
     shallow.checks = [completed];
     shallow.baselineWindow = null;
     const result = evaluate([shallow]);
     expect(result.report.metric.counts.comparable).toBe(0);
-    expect(result.report.metric.counts.measured).toBe(0);
+    expect(result.report.metric.counts.measured).toBe(measured);
     expect(result.checkedKeywords).toBe(1);
   });
   it("includes never checked targets in the denominator and does not create rank101", () => {

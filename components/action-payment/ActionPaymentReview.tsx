@@ -36,6 +36,7 @@ export function ActionPaymentReview({
   loadingLabel,
   confirmLabel,
   confirmDisabled = false,
+  fixedReuseWindow = false,
   failed,
   failureMessage,
   assessment,
@@ -51,6 +52,8 @@ export function ActionPaymentReview({
   loadingLabel?: string;
   confirmLabel?: string;
   confirmDisabled?: boolean;
+  /** The result is kept for a set time, so the project cache setting must not be offered. */
+  fixedReuseWindow?: boolean;
   failed: boolean;
   failureMessage?: string;
   assessment?: ActionPaymentBatchAssessment;
@@ -157,7 +160,7 @@ export function ActionPaymentReview({
                     })}
                   </span>
                 ) : null}
-                <CacheWindowLine onRefresh={onRefresh} quote={quote} />
+                <CacheWindowLine fixed={fixedReuseWindow} onRefresh={onRefresh} quote={quote} />
                 {!assessment && quote.option.fundingSource === "platform" && quote.wallet ? (
                   <span className="text-[12px] tabular-nums">
                     <span title={formatPaymentWallet(quote.wallet.available, locale).exact}>
@@ -217,9 +220,11 @@ export function ActionPaymentReview({
 }
 
 function CacheWindowLine({
+  fixed,
   onRefresh,
   quote,
 }: {
+  fixed: boolean;
   onRefresh?: () => void;
   quote: ActionPaymentQuote;
 }) {
@@ -234,7 +239,7 @@ function CacheWindowLine({
     return null;
   }
   const settingsHref =
-    canEditProject && projectRef
+    !fixed && canEditProject && projectRef
       ? `${appPath(projectRef, "settings", "advanced")}#data-cache`
       : null;
   return (

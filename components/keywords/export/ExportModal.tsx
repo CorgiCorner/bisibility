@@ -247,11 +247,13 @@ export function ExportModal({ onClose, open, projectId, target }: Readonly<Expor
                     <span
                       className="grid h-[17px] w-[17px] place-items-center rounded-control border-[1.5px]"
                       style={{
-                        backgroundColor: active ? "var(--accent)" : "var(--bg-elev)",
-                        borderColor: active ? "var(--accent)" : "var(--border)",
+                        backgroundColor: active ? "var(--accent-solid)" : "var(--bg-elev)",
+                        borderColor: active ? "var(--accent-solid)" : "var(--border)",
                       }}
                     >
-                      {active ? <Check className="text-white" size={11} weight="regular" /> : null}
+                      {active ? (
+                        <Check className="text-accent-on-solid" size={11} weight="regular" />
+                      ) : null}
                     </span>
                     <span className="text-[12.5px] text-fg">{columnLabels[column]}</span>
                   </button>

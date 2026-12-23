@@ -68,7 +68,9 @@
       "costHelp": "Optional USD cost of one rank check at your configured depth - for DataForSEO Live, Top 10 runs from about 0.004 up to 0.008 and Top 100 from about 0.022 up to 0.044, because a check may be read twice. A project can turn restored results off in settings for one page per check.",
       "testPassedUnsavedMessage": "Test passed. Click {action} to save the connection.",
       "connectionSaved": "{provider} connection saved.",
-      "connectionSavedTraffic": "{provider} connection saved. Traffic sync is queued."
+      "connectionSavedTraffic": "{provider} connection saved. Traffic sync is queued.",
+      "pagespeedIncludedHelp": "Checks already work without a key. Add your own to use your own Google quota.",
+      "pagespeedGetKey": "Get an API key from Google"
     },
     "oauth": {
       "gscSyncSchedule": "Search Console imports and page indexing checks run daily when enabled. You can pause them in Schedules.",
@@ -200,7 +202,10 @@
       "ahrefsDescription": "Daily Domain Rating for your domain. This endpoint is free.",
       "notConnected": "Not connected",
       "dataforseoDescription": "Rank tracking, keyword research and backlink data. Billed by DataForSEO.",
-      "connectionPaused": "Connection paused"
+      "connectionPaused": "Connection paused",
+      "included": "Included",
+      "useOwnKey": "Use your own key",
+      "pagespeedIncludedDescription": "Core Web Vitals checks are included. No setup is needed."
     },
     "meta": {
       "labels": {

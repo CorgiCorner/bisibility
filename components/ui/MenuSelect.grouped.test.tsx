@@ -52,7 +52,7 @@ describe("MenuSelect grouped", () => {
     expect(header).toHaveClass("uppercase");
     expect(header).not.toHaveClass("font-mono");
     expect(header.style.position).not.toBe("sticky");
-    expect(header).toHaveStyle({
+    expect(header).toHaveInlineStyle({
       backgroundColor: "var(--bg-sunken)",
       marginBottom: "4px",
       marginInline: "-6px",
@@ -89,7 +89,7 @@ describe("MenuSelect grouped", () => {
 
     const paper = screen.getByRole("menu");
     expect(paper).not.toBeNull();
-    expect(paper).toHaveStyle({
+    expect(paper).toHaveInlineStyle({
       marginTop: "6px",
       maxWidth: "calc(100vw - 32px)",
       minWidth: "min(443px, calc(100vw - 32px))",

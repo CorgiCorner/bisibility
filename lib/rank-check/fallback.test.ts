@@ -144,6 +144,7 @@ vi.mock("@/lib/operations/access-extension", () => ({
 vi.mock("@/lib/queries/_auth", () => ({ requireReadableProject: mocks.requireReadableProject }));
 vi.mock("@/lib/alerts/evaluate", () => ({ evaluateKeywordAlerts: mocks.evaluateKeywordAlerts }));
 vi.mock("@/lib/notifications/events", () => ({
+  notifyFirstResultsReady: vi.fn(async () => undefined),
   notifyRankCheckCompleted: mocks.notifyRankCheckCompleted,
 }));
 vi.mock("./budget", async () => {

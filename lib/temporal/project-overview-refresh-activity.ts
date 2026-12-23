@@ -3,6 +3,7 @@ import "server-only";
 import { setTimeout } from "node:timers/promises";
 import { prisma } from "../db/prisma";
 import { deploymentMode } from "../deployment/deployment";
+import { VERIFICATION_MAX_AGE_MS } from "../domain-verification/model";
 import { readOverviewRefreshPolicy } from "../project-overview-refresh/policy";
 import { refreshProjectOverview } from "../project-overview-refresh/runner";
 
@@ -21,7 +22,13 @@ export async function refreshProjectOverviewBatchActivity(cursor: string | null)
         ...(isCloud
           ? [
               {
-                domainVerifiedAt: { not: null },
+                // The runner applies the exact rule for the current domain. This only narrows the batch.
+                domainVerifications: {
+                  some: {
+                    revokedAt: null,
+                    verifiedAt: { gt: new Date(Date.now() - VERIFICATION_MAX_AGE_MS) },
+                  },
+                },
                 OR: [
                   { overviewSchedule: { is: null } },
                   { overviewSchedule: { is: { domainOverviewCadence: { not: "off" } } } },

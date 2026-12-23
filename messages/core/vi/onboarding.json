@@ -449,7 +449,7 @@
         "title": "Website"
       },
       "verifyAndRun": {
-        "description": "Confirm domain and run free check",
+        "description": "Xác nhận tên miền và chạy lượt kiểm tra miễn phí",
         "title": "Verify & run"
       },
       "verifyDomain": {
@@ -508,7 +508,7 @@
       "description": "Xác nhận bạn sở hữu trang web này để mở khóa 1 lượt kiểm tra thứ hạng miễn phí tối đa 25 từ khóa ($0, trang 1). Bạn cũng có thể xác minh sau trong cài đặt dự án.",
       "verifiedBanner": "Đã xác minh tên miền - lượt kiểm tra miễn phí tối đa 25 từ khóa ($0) đã được mở khóa. Tiếp tục để thêm từ khóa.",
       "gscTitle": "Nhanh nhất: Google Search Console",
-      "gscDescription": "Xác minh chỉ với 1 nhấp chuột nếu tài khoản Google của bạn đã quản lý tài sản này, kèm gợi ý truy vấn hàng đầu ở bước tiếp theo.",
+      "gscDescription": "Xác minh chỉ với 1 nhấp chuột nếu tài khoản Google của bạn đã sở hữu tài sản này, kèm gợi ý truy vấn hàng đầu ở bước tiếp theo.",
       "dnsTitle": "Hoặc xác minh bằng bản ghi DNS TXT",
       "dnsDescription": "Thêm một bản ghi TXT tại nhà cung cấp DNS của bạn và kiểm tra xác minh ngay tại đây.",
       "haveOwnKey": "Bạn có khóa SERP API riêng?",

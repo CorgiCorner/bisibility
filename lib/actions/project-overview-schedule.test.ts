@@ -2,7 +2,9 @@ import { DEFAULT_OVERVIEW_REFRESH_POLICY } from "@/lib/project-overview-refresh/
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const {
+  deploymentModeMock,
   getActionActorMock,
+  isProjectDomainVerifiedMock,
   projectFindUniqueOrThrowMock,
   readPolicyMock,
   recordAppActionMock,
@@ -14,7 +16,9 @@ const {
   upsertMock,
   writeAuditMock,
 } = vi.hoisted(() => ({
+  deploymentModeMock: vi.fn(),
   getActionActorMock: vi.fn(),
+  isProjectDomainVerifiedMock: vi.fn(),
   projectFindUniqueOrThrowMock: vi.fn(),
   readPolicyMock: vi.fn(),
   recordAppActionMock: vi.fn(),
@@ -37,7 +41,10 @@ vi.mock("@/lib/activity/app-mutation", () => ({
 }));
 vi.mock("@/lib/auth/audit", () => ({ writeAudit: writeAuditMock }));
 vi.mock("@/lib/deployment/deployment", () => ({
-  deploymentMode: () => "self-host",
+  deploymentMode: deploymentModeMock,
+}));
+vi.mock("@/lib/domain-verification/status", () => ({
+  isProjectDomainVerified: isProjectDomainVerifiedMock,
 }));
 vi.mock("@/lib/operations/access-extension", () => ({
   resolveOwnersPaidCoverage: resolveOwnersPaidMock,
@@ -63,6 +70,8 @@ import {
 describe("project overview schedule actions", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    deploymentModeMock.mockReturnValue("self-host");
+    isProjectDomainVerifiedMock.mockResolvedValue(false);
     getActionActorMock.mockResolvedValue({ id: "usr_1", email: "demo@acme.dev" });
     requireProjectScopeMock.mockResolvedValue({
       id: "prj_internal_1",
@@ -73,7 +82,6 @@ describe("project overview schedule actions", () => {
       id: "prj_internal_1",
       publicId: "prj_public_1",
       domain: "acme.dev",
-      domainVerifiedAt: null,
       ownerId: "usr_1",
       overviewSchedule: null,
     });
@@ -96,6 +104,14 @@ describe("project overview schedule actions", () => {
       siteAuditMaxPages: null,
     });
     expect(result.siteAuditWorkerReady).toBe(true);
+  });
+
+  it("reports a verified domain on Cloud from its verification record", async () => {
+    deploymentModeMock.mockReturnValue("cloud");
+    isProjectDomainVerifiedMock.mockResolvedValue(true);
+    const result = await readProjectOverviewScheduleAction({ projectId: "prj_public_1" });
+    expect(isProjectDomainVerifiedMock).toHaveBeenCalledWith("prj_internal_1", "acme.dev");
+    expect(result.isVerified).toBe(true);
   });
 
   it("persists schedule and records audit entry on save", async () => {

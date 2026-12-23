@@ -256,7 +256,7 @@ describe("Modal sizes", () => {
     );
 
     const dialog = screen.getByRole("dialog");
-    expect(dialog.style.width).toBe("calc(100vw - 48px)");
+    expect(dialog).toHaveInlineStyle({ width: "calc(100vw - 48px)" });
     expect(dialog.style.height).toBe("calc(100dvh - 48px)");
     expect(within(dialog).getByRole("button", { name: "Close modal" })).toBeVisible();
     expect(within(dialog).getByRole("heading", { name: "Full" })).toBeVisible();

@@ -7,7 +7,7 @@ import { requiredPublicAuditId } from "@/lib/auth/audit";
 import { deriveCheckAttemptSummary } from "@/lib/checks/attempts";
 import { makePublicId } from "@/lib/db/public-id";
 import { Prisma } from "@/lib/generated/prisma/client";
-import { notifyRankCheckCompleted, notifyRankCheckFailed } from "@/lib/notifications/events";
+import * as notificationEvents from "@/lib/notifications/events";
 import { publishOperationChanged } from "@/lib/notifications/realtime";
 import { persistRankCheckObservation } from "@/lib/observation/persist";
 import { captureRecoveryCandidate } from "@/lib/provider-evidence/recovery/capture";
@@ -152,14 +152,22 @@ export async function persistRankCheck(
     // The worker sweep recovers alerts when the best-effort Temporal kick is unavailable.
     await dependencies.enqueueDeliveries(alerts.map((alert) => alert.id)).catch(() => undefined);
   }
-  await notifyRankCheckCompleted({
-    checkedAt: result.rankCheck.checkedAt,
-    keywordId: target.keywordId,
-    position: result.rankCheck.position,
-    previousPosition: result.comparisonAllowed ? result.rankCheck.previousPosition : null,
-    projectId: target.projectId,
-    rankCheckId: rankCheck.id,
-  }).catch(() => undefined);
+  await notificationEvents
+    .notifyRankCheckCompleted({
+      checkedAt: result.rankCheck.checkedAt,
+      keywordId: target.keywordId,
+      position: result.rankCheck.position,
+      previousPosition: result.comparisonAllowed ? result.rankCheck.previousPosition : null,
+      projectId: target.projectId,
+      rankCheckId: rankCheck.id,
+    })
+    .catch(() => undefined);
+  await notificationEvents
+    .notifyFirstResultsReady?.({
+      projectId: target.projectId,
+      rankCheckId: rankCheck.id,
+    })
+    .catch(() => undefined);
   return rankCheck;
 }
 export async function persistFailedRankCheckInTransaction(
@@ -235,17 +243,19 @@ export async function persistFailedRankCheck(target: RankCheckFailureTarget) {
     await publishOperationChanged({ projectId: target.projectId }).catch(() => undefined);
   const checkedAt = target.checkedAt ?? rankCheck.checkedAt;
   if (target.projectId && target.keywordPublicId && target.keywordText && target.projectDomain) {
-    await notifyRankCheckFailed({
-      code: target.errorCode ?? "provider_transient",
-      failedAt: checkedAt,
-      keywordId: target.keywordId,
-      keywordPublicId: target.keywordPublicId,
-      keywordText: target.keywordText,
-      message: target.error,
-      projectDomain: target.projectDomain,
-      projectId: target.projectId,
-      rankCheckId: requiredPublicAuditId(rankCheck.publicId, "check", "Rank-check"),
-    }).catch(() => undefined);
+    await notificationEvents
+      .notifyRankCheckFailed({
+        code: target.errorCode ?? "provider_transient",
+        failedAt: checkedAt,
+        keywordId: target.keywordId,
+        keywordPublicId: target.keywordPublicId,
+        keywordText: target.keywordText,
+        message: target.error,
+        projectDomain: target.projectDomain,
+        projectId: target.projectId,
+        rankCheckId: requiredPublicAuditId(rankCheck.publicId, "check", "Rank-check"),
+      })
+      .catch(() => undefined);
   }
   return rankCheck;
 }

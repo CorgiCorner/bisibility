@@ -84,12 +84,7 @@ export type CompetitorShare = {
 };
 
 export type HeadToHeadOutcome =
-  | "winning"
-  | "tying"
-  | "losing"
-  | "missing"
-  | "only_you"
-  | "unranked";
+  "winning" | "tying" | "losing" | "missing" | "only_you" | "unranked";
 
 export type HeadToHeadRow = {
   gap: number | null;

@@ -53,8 +53,7 @@ export const alertTargetTypes = ["all", "keyword", "tag"] as const;
 export const SEARCH_PROPERTY_TARGET = "search_property";
 
 export type AlertConditionTypeInput =
-  | (typeof alertConditionTypes)[number]
-  | typeof AI_SEARCH_METRIC_CHANGE;
+  (typeof alertConditionTypes)[number] | typeof AI_SEARCH_METRIC_CHANGE;
 export const alertConditionFields = {
   changePct: ["change_pct", "ctr_drop", AI_SEARCH_METRIC_CHANGE],
   competitorDomain: ["competitor_overtake"],
@@ -73,8 +72,7 @@ export function alertConditionUsesField(
 
 export type AlertChannelInput = (typeof alertChannels)[number];
 export type AlertTargetTypeInput =
-  | (typeof alertTargetTypes)[number]
-  | typeof SEARCH_PROPERTY_TARGET;
+  (typeof alertTargetTypes)[number] | typeof SEARCH_PROPERTY_TARGET;
 
 const nullableRankNumber = z.preprocess(
   emptyToNull,

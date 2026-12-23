@@ -149,7 +149,7 @@ describe("runBackfillBatch", () => {
       daysProcessed: 0,
       reason: "activation_required",
     });
-    expect(access).toHaveBeenCalledWith("project_1");
+    expect(access).toHaveBeenCalledWith("project_1", { dataSource: "gsc" });
     expect(mocks.createSession).toHaveBeenCalledTimes(0);
     // The workflow closes on this result, so the row gives up its id and waits in the queue
     // for the reconciler instead of claiming a running backfill nothing is moving.

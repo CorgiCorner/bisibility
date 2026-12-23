@@ -182,6 +182,24 @@ export const integrationCategories = [
           credentialFields: providerCredentialFieldsFor("plausible", { connected: false }),
         }),
       },
+      {
+        id: "pagespeed",
+        kind: "analytics",
+        name: "PageSpeed Insights",
+        icon: "chart",
+        logoDomain: "pagespeed.web.dev",
+        tint: "#4F86E8",
+        description: "Free Core Web Vitals field data with your own PageSpeed Insights API key.",
+        status: "optional",
+        meta: [
+          { labelKey: "lastSync", valueKey: "never" },
+          { labelKey: "state", valueKey: "ready" },
+        ],
+        drawer: makeDrawer({
+          activities: activities("never"),
+          credentialFields: providerCredentialFieldsFor("pagespeed", { connected: false }),
+        }),
+      },
     ],
   },
   {

@@ -25,6 +25,8 @@ export async function listLookupDataCache(
       where: {
         projectId,
         expiresAt: { gt: now },
+        // Domain ranks are never listed, and thousands of them would fill whole pages with nothing.
+        OR: [{ module: null }, { module: { not: "domain_ranks" } }],
         ...(cursor !== "0" ? { id: { gt: cursor } } : {}),
       },
       select: { id: true, key: true, value: true, storedAt: true, expiresAt: true },

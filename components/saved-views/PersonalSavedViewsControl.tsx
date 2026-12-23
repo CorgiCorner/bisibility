@@ -12,8 +12,7 @@ import type {
 } from "./personal-control-types";
 
 type ConflictScope =
-  | { kind: "view"; id: string; revision: number }
-  | { kind: "preference"; revision: number };
+  { kind: "view"; id: string; revision: number } | { kind: "preference"; revision: number };
 
 export function PersonalSavedViewsControl(props: PersonalSavedViewsControlProps) {
   return <PersonalSavedViewsSession key={props.scopeKey} {...props} />;

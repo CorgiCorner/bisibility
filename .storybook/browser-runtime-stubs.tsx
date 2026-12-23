@@ -706,6 +706,18 @@ export async function startCreditsTrial(_input: unknown) {
   return { status: "unavailable" as const };
 }
 
+export async function lookupFirstResultAction(_input: unknown) {
+  return { status: "unavailable" as const };
+}
+
+export async function runFirstResultCheckAction(_input: unknown) {
+  return { reason: "provider_unavailable" as const, status: "refused" as const };
+}
+
+export async function readFirstResultStatusAction(_input: unknown) {
+  return null;
+}
+
 export async function connectOnboardingCredits(_input: unknown) {
   return { connectionId: "conn_preview" };
 }
@@ -746,6 +758,7 @@ export const createAlertRule = asyncNoop;
 export const createCloudMigrationHandoffAction = asyncNoop;
 export const createCloudImportWorkspace = asyncNoop;
 export const createKeywordAlertRule = asyncNoop;
+export const completeProjectOnboarding = asyncNoop;
 export const createProject = asyncNoop;
 export const createSavedView = asyncNoop;
 export const createSlackInstallUrl = asyncNoop;

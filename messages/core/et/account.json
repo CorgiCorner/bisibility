@@ -266,7 +266,8 @@
           "write": "Muuda projekti andmeid",
           "admin": "Projektide ja ligipääsu haldamine",
           "tokens": "Loo API-tokeneid",
-          "other": "Lisaõigus: {scope}"
+          "other": "Lisaõigus: {scope}",
+          "assistant": "Kasutada tehisintellekti assistenti"
         }
       }
     },

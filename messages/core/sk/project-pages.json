@@ -113,7 +113,9 @@
         "invalid_key": "API kľúč PageSpeed Insights bol odmietnutý.",
         "no_sample": "Vyber stránky, ktoré patria do tohto projektu.",
         "not_connected": "Pred kontrolou pripoj PageSpeed Insights.",
-        "quota": "Kvóta PageSpeed Insights je vyčerpaná. Skús to neskôr."
+        "quota": "Kvóta PageSpeed Insights je vyčerpaná. Skús to neskôr.",
+        "included_project_limit": "Tento projekt dosiahol denný limit zahrnutých kontrol. Skús to zajtra alebo pridaj vlastný API kľúč PageSpeed Insights.",
+        "included_unavailable": "Zahrnuté kontroly teraz nie sú dostupné. Skús to neskôr alebo pridaj vlastný API kľúč PageSpeed Insights."
       },
       "milliseconds": "{value} ms",
       "needsWork": "Treba zlepšiť",

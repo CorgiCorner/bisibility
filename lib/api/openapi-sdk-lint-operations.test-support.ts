@@ -1,4 +1,5 @@
 import { providerIdSchema } from "@/lib/schemas/provider";
+import { assistantOpaqueIdParameters } from "./assistant-registry";
 import { modelPlaygroundRunIdContract } from "./model-playground-registry";
 import { documentOperations } from "./openapi-sdk-lint.test-support";
 import {
@@ -209,6 +210,7 @@ export function pathParameterProblems(document: SdkDocument, path: string, opera
         schema?.type === "string" &&
         schema.format === "uuid"
       ) &&
+      assistantOpaqueIdParameters[id] !== name &&
       !(
         name === "provider_id" &&
         path.includes("/providers/{provider_id}") &&

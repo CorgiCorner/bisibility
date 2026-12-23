@@ -4,7 +4,7 @@ import { queueAnalyticsDataSynced } from "@/lib/analytics/analytics-data-synced"
 import { syncPlausibleConversions } from "@/lib/conversions/plausible-sync";
 import { prisma } from "@/lib/db/prisma";
 import { notifyProviderNeedsReauth } from "@/lib/notifications/provider-events";
-import { isActivationRequiredError } from "@/lib/operations/access-error";
+import { activationRefusalOf, isActivationRequiredError } from "@/lib/operations/access-error";
 import { assertRequestAccess } from "@/lib/operations/access-extension";
 import { markProviderNeedsReauth } from "@/lib/providers/auth-state";
 import { recordProviderConnectionUse } from "@/lib/providers/connection-usage";
@@ -16,7 +16,6 @@ import {
   type TrafficFailureDiagnostic,
   trafficReauthReason,
 } from "./failure-policy";
-import type { TrafficKeyword } from "./match";
 import { trafficRuntimeCredentials } from "./runtime-credentials";
 import {
   hasPageStats,
@@ -38,7 +37,11 @@ import {
   trafficFailureDiagnostic,
 } from "./sync-observability";
 import { hasPlatformProperty, type TrafficConnectionSkip } from "./traffic-connection-policy";
-import { loadTrafficConnections, type TrafficConnectionLoadOptions } from "./traffic-connections";
+import {
+  loadTrafficConnections,
+  loadTrafficKeywords,
+  type TrafficConnectionLoadOptions,
+} from "./traffic-connections";
 
 type TrafficSyncOptions = TrafficConnectionLoadOptions & {
   actorId?: string | null;
@@ -81,24 +84,8 @@ function errorMessage(error: unknown) {
   return error instanceof Error ? error.message : "Unknown traffic sync error.";
 }
 
+const SEARCH_CONSOLE = "gsc";
 const REDACTED_PROVIDER_ERROR = "Provider sync failed. See worker logs for details.";
-
-async function loadKeywords(projectId: string): Promise<TrafficKeyword[]> {
-  return prisma.keyword.findMany({
-    select: {
-      id: true,
-      rankChecks: {
-        orderBy: { checkedAt: "desc" },
-        select: { rankingUrl: true },
-        take: 1,
-        where: { rankingUrl: { not: null }, status: "completed" },
-      },
-      targetUrl: true,
-      text: true,
-    },
-    where: { projectId },
-  });
-}
 
 export async function syncTrafficForProject(
   projectId: string,
@@ -106,11 +93,14 @@ export async function syncTrafficForProject(
   scheduledFor: Date | null = null,
   options: TrafficSyncOptions = {},
 ): Promise<ProjectTrafficSyncSummary> {
-  await assertRequestAccess(projectId);
+  const refused = await activationRefusalOf(assertRequestAccess(projectId));
+  // Without a paid plan only Search Console may still sync; every other source is skipped.
+  if (refused) await assertRequestAccess(projectId, { dataSource: SEARCH_CONSOLE });
   const [connections, keywords] = await Promise.all([
     loadTrafficConnections(projectId, options),
-    loadKeywords(projectId),
+    loadTrafficKeywords(projectId),
   ]);
+  if (refused && !connections.some(({ provider }) => provider === SEARCH_CONSOLE)) throw refused;
   const summary: ProjectTrafficSyncSummary = {
     connections: 0,
     keywordSnapshots: 0,
@@ -121,6 +111,10 @@ export async function syncTrafficForProject(
   };
 
   for (const connection of connections) {
+    if (refused && connection.provider !== SEARCH_CONSOLE) {
+      summary.skipped.push({ provider: connection.provider, reason: "activation_required" });
+      continue;
+    }
     const startedAt = new Date();
     const metrics = emptyTrafficMetrics();
     let status: TrafficSyncRunStatus = "failed";

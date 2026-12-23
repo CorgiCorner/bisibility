@@ -3,6 +3,7 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import { ttlOptions } from "@/lib/project-data-cache/schema";
 
 const scope = new AsyncLocalStorage<number | null>();
+export const DOMAIN_RANK_TTL_SECONDS = 30 * 86400;
 export const projectCacheTtlOptions = ttlOptions;
 
 export function withProjectCachePolicy<T>(ttl: number | null | undefined, run: () => T): T {
@@ -12,7 +13,7 @@ export function projectCacheTtl(fallback: number) {
   return scope.getStore() ?? fallback;
 }
 export function isProjectResultKey(key: string) {
-  return /^(kr:v2|km:v1|rk:v2|bl:v3|do:v1|comp:v1|ai:(?:v[12](?:-provider-domain-v1)?|v3-engines|prompt-research-v2)):/.test(
+  return /^(kr:v2|km:v1|dr:v1|rk:v2|bl:v3|do:v1|comp:v1|ai:(?:v[12](?:-provider-domain-v1)?|v3-engines|prompt-research-v2)):/.test(
     key,
   );
 }
@@ -65,6 +66,8 @@ export function instanceLookupTtl(key: string) {
     (process.env.READ_ONLY_DEMO === "1" || process.env.DEMO_MODE === "editable")
   )
     return 30 * 86400;
+  // A domain rank moves slowly, and every weak spots check asks for the same large sites again.
+  if (key.startsWith("dr:")) return DOMAIN_RANK_TTL_SECONDS;
   const [env, fallback] = key.startsWith("bl:")
     ? ([process.env.BACKLINKS_CACHE_TTL_SECONDS, 86400] as const)
     : key.startsWith("do:") || key.startsWith("comp:")

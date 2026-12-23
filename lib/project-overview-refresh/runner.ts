@@ -6,6 +6,7 @@ import { prisma } from "@/lib/db/prisma";
 import { deploymentMode } from "@/lib/deployment/deployment";
 import { analyzeDomainOverview } from "@/lib/domain-overview/service";
 import { domainOverviewLocationCode } from "@/lib/domain-overview/target";
+import { isProjectDomainVerified } from "@/lib/domain-verification/status";
 import { isOperationAccessDeniedError } from "@/lib/operations/access-error";
 import { resolveOwnersPaidCoverage } from "@/lib/operations/access-extension";
 import { ensureVerifiedDomainOverviewSnapshot } from "@/lib/operations/verified-domain-snapshot-extension";
@@ -75,7 +76,6 @@ export async function refreshProjectOverview(
       publicId: true,
       name: true,
       domain: true,
-      domainVerifiedAt: true,
       ownerId: true,
       isSample: true,
       writeMode: true,
@@ -95,10 +95,16 @@ export async function refreshProjectOverview(
           lastSiteAuditAt: true,
         },
       },
-      locations: {
-        where: { isDefault: true },
-        select: { countryCode: true, kind: true, primaryGeoCode: true, languageCode: true },
+      // The same market the verified-domain snapshot uses.
+      markets: {
+        where: { status: "active" },
+        orderBy: { createdAt: "asc" },
         take: 1,
+        select: {
+          location: {
+            select: { countryCode: true, kind: true, primaryGeoCode: true, languageCode: true },
+          },
+        },
       },
     },
   });
@@ -116,7 +122,7 @@ export async function refreshProjectOverview(
   const domain = project.domain.trim();
   const schedule = project.overviewSchedule;
   const isCloud = deploymentMode() === "cloud";
-  const isVerified = isCloud && project.domainVerifiedAt !== null;
+  const isVerified = isCloud && (await isProjectDomainVerified(project.id, domain));
   const hasPaidCoverage = isCloud
     ? (await resolveOwnersPaidCoverage([project.ownerId])).has(project.ownerId)
     : false;
@@ -167,7 +173,7 @@ export async function refreshProjectOverview(
           errorCode = res.reason ?? "domain_overview_failed";
         }
       } else {
-        const scope = resolveScope(project.locations[0]);
+        const scope = resolveScope(project.markets[0]?.location);
         const res = await analyzeDomainOverview(
           { projectId: project.id, origin: { source: "worker" } },
           {

@@ -1,10 +1,7 @@
 import { searchInsightsPropertyKey } from "./keys";
 
 export type SearchInsightsConnectionStatus =
-  | "connected"
-  | "connected_no_property"
-  | "needs_reauth"
-  | "not_connected";
+  "connected" | "connected_no_property" | "needs_reauth" | "not_connected";
 
 export function resolveSearchInsightsConnectionState(input: {
   providerStatus: string | null;

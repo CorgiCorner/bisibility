@@ -109,7 +109,7 @@
         "setSchedule": "스케줄 설정",
         "title": "키워드 수정",
         "section": "섹션 수정",
-        "scheduleDescription": "선택한 대상에 이 키워드의 조회 스케줄을 지정하세요.",
+        "scheduleDescription": "선택한 대상의 조회 스케줄에 이 키워드를 지정하세요.",
         "currentSchedule": "현재 스케줄",
         "scheduleDepth": "상위 {depth, number}위",
         "noSchedule": "조회 스케줄에 지정되지 않았어요.",

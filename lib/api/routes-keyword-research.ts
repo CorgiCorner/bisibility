@@ -11,6 +11,11 @@ export function keywordResearchRoute(ctx: ApiContext) {
   if (resource === "keyword-metrics" && ctx.method === "POST") {
     return import("./keyword-research").then((routes) => routes.postKeywordMetrics(ctx, projectId));
   }
+  if (resource === "keyword-weak-spots" && ctx.method === "POST") {
+    return import("./keyword-weak-spots").then((routes) =>
+      routes.postKeywordWeakSpots(ctx, projectId),
+    );
+  }
   if (resource === "keyword-matches" && ctx.method === "POST") {
     return import("./keyword-matches").then((routes) =>
       routes.matchProjectKeywords(ctx, projectId),

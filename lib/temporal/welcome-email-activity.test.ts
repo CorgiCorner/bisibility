@@ -39,7 +39,7 @@ const baseOwner = {
   email: "ada@example.com",
   name: "Ada",
   _count: { memberships: 1, projects: 1 },
-  projects: [{ publicId: projectRef }],
+  projects: [{ keywords: [{ id: "kw_1" }], publicId: projectRef }],
 };
 
 const invitedMember = {
@@ -94,7 +94,7 @@ describe("sendWelcomeEmailActivity", () => {
     expect(mocks.sendPrepared).not.toHaveBeenCalled();
   });
 
-  it("selects _count for memberships and projects plus one completed project", async () => {
+  it("selects _count for memberships and projects plus non-sample projects with completed check state", async () => {
     await sendWelcomeEmailActivity({ userId: "user_1" });
 
     expect(mocks.findUnique).toHaveBeenCalledWith({
@@ -105,10 +105,16 @@ describe("sendWelcomeEmailActivity", () => {
         name: true,
         _count: { select: { memberships: true, projects: true } },
         projects: {
-          orderBy: [{ isSample: "asc" }, { onboardingCompletedAt: "asc" }],
-          select: { publicId: true },
-          take: 1,
-          where: { onboardingCompletedAt: { not: null } },
+          orderBy: [{ createdAt: "asc" }],
+          select: {
+            keywords: {
+              select: { id: true },
+              take: 1,
+              where: { rankChecks: { some: { status: "completed" } } },
+            },
+            publicId: true,
+          },
+          where: { isSample: false },
         },
       },
       where: { id: "user_1" },
@@ -124,7 +130,48 @@ describe("sendWelcomeEmailActivity", () => {
     );
   });
 
-  it("passes a null projectRef with the incomplete variant when no project is completed", async () => {
+  it("picks the real project with a completed rank check even when an earlier project has none", async () => {
+    const secondRef = "prj_b00000000000000000000000";
+    mocks.findUnique.mockResolvedValue({
+      ...baseOwner,
+      projects: [
+        { keywords: [], publicId: projectRef },
+        { keywords: [{ id: "kw_2" }], publicId: secondRef },
+      ],
+    });
+
+    await sendWelcomeEmailActivity({ userId: "user_1" });
+
+    expect(mocks.prepareWelcome).toHaveBeenCalledWith(
+      expect.objectContaining({ projectRef: secondRef, variant: "completed" }),
+      "https://cloud.example.com",
+    );
+  });
+
+  it("passes the existing projectRef with incomplete variant when no rank check is completed", async () => {
+    mocks.findUnique.mockResolvedValue({
+      ...baseOwner,
+      projects: [{ keywords: [], publicId: projectRef }],
+    });
+
+    await sendWelcomeEmailActivity({ userId: "user_1" });
+
+    expect(mocks.prepareWelcome).toHaveBeenCalledWith(
+      expect.objectContaining({ projectRef, variant: "incomplete" }),
+      "https://cloud.example.com",
+    );
+    expect(mocks.createNotification).toHaveBeenCalledWith(
+      "user_1",
+      null,
+      NotificationType.system,
+      "Welcome to bisibility Cloud",
+      "Setup did not get all the way through, but nothing is lost. Pick it up in bisibility Cloud.",
+      { variant: "incomplete" },
+      "welcome_email",
+    );
+  });
+
+  it("passes a null projectRef with the incomplete variant when no non-sample project exists", async () => {
     mocks.findUnique.mockResolvedValue({ ...baseOwner, projects: [] });
 
     await sendWelcomeEmailActivity({ userId: "user_1" });

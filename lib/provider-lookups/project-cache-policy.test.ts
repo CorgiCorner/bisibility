@@ -95,3 +95,13 @@ it("recognizes comp:v1 discovery cache keys under project policy", () => {
     ),
   ).toBe(true);
 });
+
+it("keeps domain ranks for 30 days unless the project asks for a shorter lifetime", () => {
+  const key = "dr:v1:projectA:connection:example.com";
+  const now = Date.parse("2026-12-21T12:00:00Z");
+  const current = (ttl: number | null, fetchedAt: string) =>
+    withProjectCachePolicy(ttl, () => projectCacheEntryCurrent(key, { fetchedAt, rank: 1 }, now));
+  expect(current(null, "2026-11-22T12:00:00Z")).toBe(true);
+  expect(current(null, "2026-11-20T12:00:00Z")).toBe(false);
+  expect(current(3600, "2026-12-21T10:00:00Z")).toBe(false);
+});

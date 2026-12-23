@@ -231,6 +231,36 @@
       "difficultyUnavailable": "KD unavailable",
       "cpcUnavailable": "CPC unavailable",
       "trendAria": "Monthly volume trend for {keyword}"
+    },
+    "weakSpots": {
+      "column": "Weak spots",
+      "count": "{count, plural, one {# weak} other {# weak}}",
+      "from": "from #{position}",
+      "none": "No weak spots",
+      "unchecked": "Not checked",
+      "unknown": "Rank unknown",
+      "find": "Find weak spots ({count, number})",
+      "limit": "Up to {limit, number} keywords at a time",
+      "title": "Who ranks on Google today",
+      "hint": "Check whether the top 10 includes small sites you could outrank.",
+      "check": "Check this keyword",
+      "again": "Refresh now",
+      "hard": "No weak sites. It's harder to break through.",
+      "verdict": "{count, plural, one {# weak site} other {# weak sites}} in the top 10, starting at #{position}.",
+      "verdictUnknown": "Strength is unknown for {count, plural, one {# site} other {# sites}}, so this keyword may still have weak spots.",
+      "weak": "Weak",
+      "own": "Your site",
+      "address": "Address not available",
+      "caption": "The number is domain strength from 0 to 1000 based on links, from DataForSEO. Checked {date}.",
+      "filters": "Weak spots on Google",
+      "top": "Weak site in top {top}",
+      "threshold": "Weak means domain strength below",
+      "quote": "Google results and domain strength for {count, plural, one {# keyword} other {# keywords}}",
+      "confirm": "Check",
+      "running": "Checking weak spots",
+      "partial": "{failed, number} of {total, plural, one {# keyword} other {# keywords}} could not be checked. You can try again.",
+      "unavailable": "Positions are saved, but DataForSEO did not return domain strength. Check that your DataForSEO account has access to the Backlinks API.",
+      "inProgress": "These keywords are already being checked. Try again in a moment."
     }
   }
 }

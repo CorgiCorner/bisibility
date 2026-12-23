@@ -79,7 +79,8 @@ export async function runAssistantAttempt(
   try {
     reservation = await assistantTransaction(async (tx) => {
       // Every model step, a continuation after a tool included, passes the request gate first.
-      await assertRequestAccessInTransaction(tx, binding.projectId);
+      // A free question is the exception that gate allows; its own reservation bounds it.
+      if (binding.funding !== "free") await assertRequestAccessInTransaction(tx, binding.projectId);
       return admitAssistantAttempt(tx, binding, input.step);
     });
   } catch (error) {

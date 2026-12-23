@@ -113,7 +113,9 @@
         "invalid_key": "Klucz API PageSpeed Insights został odrzucony.",
         "no_sample": "Wybierz strony należące do tego projektu.",
         "not_connected": "Podłącz PageSpeed Insights przed sprawdzeniem.",
-        "quota": "Wyczerpano limit PageSpeed Insights. Spróbuj ponownie później."
+        "quota": "Wyczerpano limit PageSpeed Insights. Spróbuj ponownie później.",
+        "included_project_limit": "Ten projekt wykorzystał dzienny limit sprawdzeń w cenie. Spróbuj ponownie jutro albo dodaj własny klucz API PageSpeed Insights.",
+        "included_unavailable": "Sprawdzenia w cenie są teraz niedostępne. Spróbuj ponownie później albo dodaj własny klucz API PageSpeed Insights."
       },
       "milliseconds": "{value} ms",
       "needsWork": "Do poprawy",

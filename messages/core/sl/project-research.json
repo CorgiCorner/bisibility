@@ -231,6 +231,36 @@
       "difficultyUnavailable": "KD ni na voljo",
       "cpcUnavailable": "CPC ni na voljo",
       "trendAria": "Mesečni trend volumna za {keyword}"
+    },
+    "weakSpots": {
+      "column": "Šibka spletna mesta",
+      "count": "{count, plural, one {# šibko} two {# šibki} few {# šibka} other {# šibkih}}",
+      "from": "od {position}. mesta",
+      "none": "Ni šibkih",
+      "unchecked": "Ni preverjeno",
+      "unknown": "Moč ni znana",
+      "find": "Poišči šibka spletna mesta ({count, number})",
+      "limit": "Največ {limit, number} ključnih besed naenkrat",
+      "title": "Kdo je danes na Googlu",
+      "hint": "Preverite, ali so med prvimi 10 majhna spletna mesta, ki jih lahko prehitite.",
+      "check": "Preveri to ključno besedo",
+      "again": "Osvežite zdaj",
+      "hard": "Nobenega šibkega spletnega mesta. Tu se je težje prebiti.",
+      "verdict": "{count, plural, one {# šibko spletno mesto} two {# šibki spletni mesti} few {# šibka spletna mesta} other {# šibkih spletnih mest}} med prvimi 10, najvišje na {position}. mestu.",
+      "verdictUnknown": "Moč {count, plural, one {# spletnega mesta} two {# spletnih mest} few {# spletnih mest} other {# spletnih mest}} ni znana, zato so tu vseeno lahko šibka spletna mesta.",
+      "weak": "Šibko",
+      "own": "Vaše spletno mesto",
+      "address": "Naslov ni na voljo",
+      "caption": "Številka je moč domene od 0 do 1000 na podlagi povezav, iz DataForSEO. Preverjeno {date}.",
+      "filters": "Šibka spletna mesta na Googlu",
+      "top": "Šibko spletno mesto med prvimi {top}",
+      "threshold": "Šibko pomeni moč domene pod",
+      "quote": "Rezultati Googla in moč domen za {count, plural, one {# ključno besedo} two {# ključni besedi} few {# ključne besede} other {# ključnih besed}}",
+      "confirm": "Preveri",
+      "running": "Iščemo šibka spletna mesta",
+      "partial": "Ni bilo mogoče preveriti {failed, number} od {total, plural, one {# ključne besede} two {# ključnih besed} few {# ključnih besed} other {# ključnih besed}}. Poskusite lahko znova.",
+      "unavailable": "Položaji so shranjeni, vendar DataForSEO ni vrnil moči domen. Preverite, ali ima vaš račun DataForSEO dostop do Backlinks API.",
+      "inProgress": "Te ključne besede se že preverjajo. Čez trenutek poskusite znova."
     }
   }
 }

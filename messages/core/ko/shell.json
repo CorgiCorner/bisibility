@@ -492,7 +492,7 @@
           "label": "프로젝트 정보"
         },
         "rank_checks": {
-          "description": "보존된 모든 순위 및 노출 URL",
+          "description": "보존된 모든 순위 및 순위 URL",
           "label": "순위 기록"
         },
         "saved_views": {
@@ -603,7 +603,7 @@
       },
       "schedule": {
         "title": "Refresh schedule",
-        "description": "Set automatic background refreshes for {domain}.",
+        "description": "{domain}의 자동 백그라운드 새로고침을 설정해요.",
         "cancel": "Cancel",
         "save": "Save schedule",
         "saving": "Saving…",

@@ -11,6 +11,8 @@ import { recordApiAction, recordApiSeen } from "./activity";
 import { apiAdmissionErrorDetails } from "./admission-error-details";
 import { requestAnalyticsIdentity } from "./analytics-context";
 import { unsupportedApiVersionResponse } from "./api-versions";
+import { appTokenPrincipal } from "./app-principal";
+import { assistantAccessRefusal, skipsIdempotencyKey } from "./assistant-access";
 import { type ApiAuth, ApiAuthError, type AuthenticatedApiKey, authenticateBearer } from "./auth";
 import type { ApiContext } from "./context";
 import { handleDiscovery } from "./discovery-router";
@@ -151,6 +153,11 @@ async function dispatchApiRequest(
   if (!declaredOperation) {
     return routeNotFound({ headers: authResult.headers, instance: instance(url) });
   }
+  const assistantRefusal = assistantAccessRefusal(auth, declaredOperation, {
+    headers: authResult.headers,
+    instance: instance(url),
+  });
+  if (assistantRefusal) return assistantRefusal;
   const reauth = recentAppAuthenticationResponse(auth, method, path, authResult.headers, url);
   if (reauth) return reauth;
   const operationScope = await scopeToEnforce(declaredOperation, req, url);
@@ -241,6 +248,7 @@ async function dispatchApiRequest(
 
   const ctx: ApiContext = {
     analyticsIdentity: requestAnalyticsIdentity(auth, projectAuth.project.publicId, req.headers),
+    appPrincipal: auth.kind === "personal_token" ? appTokenPrincipal(auth) : null,
     actor,
     actorId,
     auth: projectAuth,
@@ -269,8 +277,7 @@ async function dispatchApiRequest(
     }
   };
 
-  // A read estimate stores nothing, so an Idempotency-Key never creates a replay entry for it.
-  return method === "GET" || declaredOperation.operationId === "estimateModelPlaygroundRun"
+  return method === "GET" || skipsIdempotencyKey(declaredOperation.operationId)
     ? execute()
     : withIdempotency(
         {

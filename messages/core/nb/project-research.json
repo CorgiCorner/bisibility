@@ -231,6 +231,36 @@
       "difficultyUnavailable": "KD utilgjengelig",
       "cpcUnavailable": "CPC utilgjengelig",
       "trendAria": "Månedlig volumtrend for {keyword}"
+    },
+    "weakSpots": {
+      "column": "Svake nettsteder",
+      "count": "{count, plural, one {# svakt} other {# svake}}",
+      "from": "fra plass {position}",
+      "none": "Ingen svake",
+      "unchecked": "Ikke sjekket",
+      "unknown": "Ukjent styrke",
+      "find": "Finn svake nettsteder ({count, number})",
+      "limit": "Opptil {limit, number} søkeord om gangen",
+      "title": "Hvem er på Google i dag",
+      "hint": "Sjekk om det er små nettsteder i topp 10 som du kan gå forbi.",
+      "check": "Sjekk dette søkeordet",
+      "again": "Oppdater nå",
+      "hard": "Ingen svake nettsteder. Her er det vanskeligere å slå gjennom.",
+      "verdict": "{count, plural, one {# svakt nettsted} other {# svake nettsteder}} i topp 10, det beste på plass {position}.",
+      "verdictUnknown": "Styrken er ukjent for {count, plural, one {# nettsted} other {# nettsteder}}, så det kan likevel finnes svake nettsteder her.",
+      "weak": "Svakt",
+      "own": "Ditt nettsted",
+      "address": "Adressen er ikke tilgjengelig",
+      "caption": "Tallet er domenestyrken fra 0 til 1000 basert på lenker, fra DataForSEO. Sjekket {date}.",
+      "filters": "Svake nettsteder på Google",
+      "top": "Svakt nettsted i topp {top}",
+      "threshold": "Svakt betyr domenestyrke under",
+      "quote": "Google-resultater og domenestyrke for {count, plural, one {# søkeord} other {# søkeord}}",
+      "confirm": "Sjekk",
+      "running": "Leter etter svake nettsteder",
+      "partial": "{failed, number} av {total, plural, one {# søkeord} other {# søkeord}} kunne ikke sjekkes. Du kan prøve på nytt.",
+      "unavailable": "Plasseringene er lagret, men DataForSEO returnerte ikke domenestyrken. Sjekk at DataForSEO-kontoen din har tilgang til Backlinks API.",
+      "inProgress": "Disse søkeordene sjekkes allerede. Prøv igjen om litt."
     }
   }
 }

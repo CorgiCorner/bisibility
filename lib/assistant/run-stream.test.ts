@@ -1,13 +1,10 @@
 import { expect, test, vi } from "vitest";
 import type { EngineInput } from "./run-engine";
 
-const mocks = vi.hoisted(() => ({ execute: vi.fn(), register: vi.fn(), unregister: vi.fn() }));
+const mocks = vi.hoisted(() => ({ execute: vi.fn() }));
 vi.mock("@/lib/db/prisma", () => ({ prisma: { assistantRun: { findUnique: vi.fn() } } }));
 vi.mock("./run-engine", () => ({ executeAssistantRun: mocks.execute }));
-vi.mock("./run-control", () => ({
-  registerAssistantRun: mocks.register,
-  unregisterAssistantRun: mocks.unregister,
-}));
+vi.mock("./app-run-close", () => ({ closeAppRun: vi.fn() }));
 
 import { assistantRunStream } from "./run-stream";
 

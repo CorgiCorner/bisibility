@@ -3,6 +3,7 @@ import { buildOverviewReportHistory } from "@/lib/queries/overview-report-histor
 import type { Keyword } from "@/lib/queries/overview-trend";
 import { recordedFixture } from "@/lib/rank-measurements/recorded-fixtures";
 import sharedMessages from "@/messages/core/en/shared.json";
+import { stubElementSize } from "@/tests/element-size";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { OverviewContributorsCard } from "./OverviewContributorsCard";
@@ -37,8 +38,7 @@ function fixture() {
 
 describe("installed dashboard report widgets", () => {
   beforeEach(() => {
-    vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(322);
-    vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(800);
+    stubElementSize({ height: 322, width: 800 });
   });
   afterEach(() => vi.restoreAllMocks());
   it("keeps historical metric help tied to each stored version instead of assigning the latest definition", () => {

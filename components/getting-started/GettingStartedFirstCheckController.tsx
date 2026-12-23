@@ -81,14 +81,16 @@ function FirstCheckController({
       return;
     }
     if (cta.id === "add_keywords") {
-      router.push(`${appPath(context.project.publicRef ?? "", "rank-tracker")}?add=1`);
+      router.push(
+        `${appPath(context.project.publicRef ?? "", "rank-tracker")}?add=1&returnTo=getting-started`,
+      );
       return;
     }
     if (cta.id === "connect_source") {
       router.push(appPath(context.project.publicRef ?? "", "providers"));
       return;
     }
-    router.push("/setup");
+    router.push("/onboarding");
   }
 
   return (

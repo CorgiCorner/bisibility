@@ -266,7 +266,8 @@
           "write": "Projektadatok módosítása",
           "admin": "Projektek és hozzáférések kezelése",
           "tokens": "API-tokenek létrehozása",
-          "other": "További engedély: {scope}"
+          "other": "További engedély: {scope}",
+          "assistant": "Az AI-asszisztens használata"
         }
       }
     },

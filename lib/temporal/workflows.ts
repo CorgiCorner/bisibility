@@ -266,6 +266,7 @@ export async function rankCheckWorkflow(
   }
 }
 
+export { assistantAppRunWorkflow } from "./assistant-app-workflow";
 export { checkNotificationSummariesWorkflow } from "./check-summary-maintenance-workflow";
 export { collectDomainRatingsWorkflow } from "./domain-rating-workflow";
 export { domainVerificationWorkflow } from "./domain-verification-workflow";

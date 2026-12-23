@@ -1,4 +1,5 @@
 import type { ProviderRequestFeature } from "@/lib/provider-usage/request-features";
+import { assistantFreeOperations } from "./assistant-registry";
 import { deploymentFreeOperationProviderSpend } from "./operation-provider-spend-extension";
 
 /**
@@ -48,6 +49,7 @@ const estimateOnly = (response?: string) => ({
 /** Explicit free classifications for operations added while integrating the contract stack. */
 export const operationProviderFree = {
   ...deploymentFreeOperationProviderSpend,
+  ...assistantFreeOperations,
   getModelPlaygroundCatalog: { handler: "lib/api/model-playground.ts", kind: "free" },
   estimateModelPlaygroundRun: { handler: "lib/api/model-playground.ts", kind: "free" },
   previewModelPlaygroundRun: { handler: "lib/api/model-playground.ts", kind: "free" },
@@ -58,6 +60,10 @@ export const operationProviderFree = {
   registerDevicePushToken: { handler: "lib/api/push-tokens.ts", kind: "free" },
   getAnalyticsConsent: { handler: "lib/api/analytics-consent.ts", kind: "free" },
   updateAnalyticsConsent: { handler: "lib/api/analytics-consent.ts", kind: "free" },
+  listProjectSummaries: { handler: "lib/api/project-summaries.ts", kind: "free" },
+  listRankMovers: { handler: "lib/api/rank-movers.ts", kind: "free" },
+  getProjectDataSources: { handler: "lib/api/project-data-sources.ts", kind: "free" },
+  refreshProjectData: { handler: "lib/api/project-data-sources.ts", kind: "free" },
   getMeasurementPolicy: { handler: "lib/api/measurement-policy.ts", kind: "free" },
   configureMeasurementPolicy: { handler: "lib/api/measurement-policy.ts", kind: "free" },
 } as const;
@@ -90,6 +96,11 @@ export const operationProviderSpend = {
     "lib/api/keyword-research.ts",
     ["keyword_metrics"],
     estimateOnly("KeywordMetricsResponse"),
+  ),
+  findKeywordWeakSpots: inline(
+    "lib/api/keyword-weak-spots.ts",
+    ["keyword_research"],
+    estimateOnly("KeywordWeakSpotsResponse"),
   ),
   listRankedKeywordSuggestions: inline("lib/api/ranked-keywords.ts", ["ranked_keywords"]),
   loadDomainOverviewHistory: inline("lib/api/domain-overview.ts", ["domain_overview"]),

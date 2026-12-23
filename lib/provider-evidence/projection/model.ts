@@ -3,11 +3,7 @@ import { customerDimensions } from "@/lib/provider-evidence/incidents/dimensions
 import { isRestoredCheck } from "@/lib/rank-check/restored-check";
 
 export type ResultProjection =
-  | "under_review"
-  | "recovered"
-  | "partial"
-  | "provider_error"
-  | "missing";
+  "under_review" | "recovered" | "partial" | "provider_error" | "missing";
 export type CostProjection = "measured" | "unknown" | "under_review" | "conflict";
 export type OperationProjectionSource = {
   operationPk: string;

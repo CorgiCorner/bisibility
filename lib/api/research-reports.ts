@@ -148,7 +148,10 @@ async function storedKeywordResearchReport(ctx: ApiContext) {
     projectId: ctx.auth.project.id,
     requestKey,
   });
-  return report ? storedReportResponse(ctx, report) : storedNotFound(ctx);
+  if (!report) return storedNotFound(ctx);
+  // Stored result pages belong to the app view and are not part of the documented report.
+  const rows = report.rows.map(({ serpStrength: _serpStrength, ...row }) => row);
+  return storedReportResponse(ctx, { ...report, rows });
 }
 
 export async function listStoredResearchReports(ctx: ApiContext, projectId: string) {

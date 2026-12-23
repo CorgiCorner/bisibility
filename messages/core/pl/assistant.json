@@ -43,6 +43,13 @@
     "history": "Historia",
     "emptyHistory": "Brak rozmów.",
     "empty": "Zadaj pytanie o ten projekt.",
+    "starters": {
+      "rankings": "Wyjaśnij ostatnie zmiany pozycji",
+      "visibility": "Podsumuj widoczność",
+      "competitors": "Zbadaj konkurencję",
+      "keywords": "Zaproponuj słowa kluczowe",
+      "tracking": "Przygotuj monitorowanie"
+    },
     "input": "Napisz do asystenta",
     "send": "Wyślij",
     "stop": "Zatrzymaj",
@@ -106,7 +113,11 @@
       "assistant_paused": "Asystent AI jest chwilowo wstrzymany. Spróbuj ponownie później.",
       "team_daily_limit": "Twój zespół osiągnął dzisiejszy limit płatnych kredytów AI. Resetuje się o północy UTC; odpowiedzi z własnym kluczem nadal działają.",
       "team_concurrency_limit": "Twój zespół ma już uruchomioną maksymalną liczbę płatnych odpowiedzi AI. Poczekaj, aż jedna się zakończy, i spróbuj ponownie.",
-      "activation_required": "Aktywuj płatny plan, aby wykonać tę operację."
+      "activation_required": "Aktywuj płatny plan, aby wykonać tę operację.",
+      "consent_required": "Zanim zadasz pytanie, wyraź zgodę na wysyłanie danych do dostawcy AI.",
+      "free_questions_used": "Wszystkie darmowe pytania zostały wykorzystane.",
+      "free_budget_exhausted": "Darmowe pytania na ten miesiąc się skończyły. Spróbuj ponownie w przyszłym miesiącu.",
+      "free_paused": "Darmowe pytania są teraz wstrzymane. Spróbuj ponownie później."
     },
     "statuses": {
       "proposed": "Zaproponowane",

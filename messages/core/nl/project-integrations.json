@@ -68,7 +68,9 @@
       "costHelp": "Optionele kosten in USD van één positiecheck op de ingestelde diepte - bij DataForSEO Live kost Top 10 ongeveer 0,004 tot 0,008 en Top 100 ongeveer 0,022 tot 0,044, omdat een positiecheck twee keer kan worden gelezen. Een project kan herstelde resultaten in de instellingen uitzetten voor één pagina per positiecheck.",
       "testPassedUnsavedMessage": "Test geslaagd. Klik op {action} om de verbinding op te slaan.",
       "connectionSaved": "Verbinding met {provider} opgeslagen.",
-      "connectionSavedTraffic": "Verbinding met {provider} opgeslagen. De verkeerssynchronisatie staat in de wachtrij."
+      "connectionSavedTraffic": "Verbinding met {provider} opgeslagen. De verkeerssynchronisatie staat in de wachtrij.",
+      "pagespeedIncludedHelp": "Controles werken al zonder sleutel. Voeg je eigen sleutel toe om je eigen Google-quotum te gebruiken.",
+      "pagespeedGetKey": "API-sleutel bij Google ophalen"
     },
     "oauth": {
       "gscSyncSchedule": "Search Console-imports en indexeringschecks lopen dagelijks wanneer ze aanstaan. Je kunt ze pauzeren bij Planningen.",
@@ -200,7 +202,10 @@
       "ahrefsDescription": "Dagelijkse Domain Rating voor je domein. Dit endpoint is gratis.",
       "notConnected": "Niet verbonden",
       "dataforseoDescription": "Positietracking, zoekwoordenonderzoek en backlinkgegevens. Gefactureerd door DataForSEO.",
-      "connectionPaused": "Verbinding gepauzeerd"
+      "connectionPaused": "Verbinding gepauzeerd",
+      "included": "Inbegrepen",
+      "useOwnKey": "Je eigen sleutel gebruiken",
+      "pagespeedIncludedDescription": "Controles van Core Web Vitals zijn inbegrepen. Je hoeft niets in te stellen."
     },
     "meta": {
       "labels": {

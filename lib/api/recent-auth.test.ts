@@ -3,7 +3,11 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
 
 import type { PersonalTokenAuth } from "./auth";
-import { recentAppAuthenticationResponse, requiresRecentAppAuthentication } from "./recent-auth";
+import {
+  appRequiredScope,
+  recentAppAuthenticationResponse,
+  requiresRecentAppAuthentication,
+} from "./recent-auth";
 
 const NOW = new Date("2026-10-18T12:00:00.000Z");
 
@@ -25,6 +29,21 @@ function personal(overrides: Partial<PersonalTokenAuth> = {}): PersonalTokenAuth
 }
 
 const url = new URL("https://api.example.com/api/v1/me");
+
+it("lets the app prove a domain with its write scope, and nobody else without admin", () => {
+  const app = personal({ oauthClientId: "bisibility-ios" });
+  for (const operationId of [
+    "getDomainVerification",
+    "issueDomainVerification",
+    "checkDomainVerification",
+  ]) {
+    expect(appRequiredScope(app, operationId, "admin")).toBe("write");
+    expect(appRequiredScope(personal(), operationId, "admin")).toBe("admin");
+    const other = personal({ oauthClientId: "custom-client" });
+    expect(appRequiredScope(other, operationId, "admin")).toBe("admin");
+  }
+  expect(appRequiredScope(app, "deleteProject", "admin")).toBe("admin");
+});
 
 describe("recent sign-in for destructive app operations", () => {
   it("applies only to account deletion", () => {

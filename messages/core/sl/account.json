@@ -266,7 +266,8 @@
           "write": "Spreminjanje podatkov projektov",
           "admin": "Upravljanje projektov in dostopa",
           "tokens": "Ustvarjanje API-žetonov",
-          "other": "Dodatno dovoljenje: {scope}"
+          "other": "Dodatno dovoljenje: {scope}",
+          "assistant": "Uporaba pomočnika UI"
         }
       }
     },

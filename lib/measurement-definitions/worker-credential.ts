@@ -1,5 +1,7 @@
 import "server-only";
+import { liveAppSignInScopes } from "@/lib/api/app-sign-in-scopes";
 import { liveApiKeyScopes } from "@/lib/api/key-creator";
+import { isFirstPartyApiOAuthClient } from "@/lib/auth/oauth-policy";
 import { DefinitionUnavailableError } from "./errors";
 import type { DefinitionTransaction } from "./model";
 
@@ -52,6 +54,12 @@ export async function assertDefinitionRunCredential(
       !writable(token.scopes)
     )
       throw new DefinitionUnavailableError();
+    return;
+  }
+  if (run.credentialKind === "oauth_client" && isFirstPartyApiOAuthClient(run.credentialId)) {
+    await tx.$queryRaw`SELECT id FROM "oauthClient" WHERE "clientId"=${run.credentialId} FOR SHARE`;
+    const app = { clientId: run.credentialId, userId: run.requestedById };
+    if (!writable(await liveAppSignInScopes(tx, app, now))) throw new DefinitionUnavailableError();
     return;
   }
   if (run.credentialKind === "oauth_client") {

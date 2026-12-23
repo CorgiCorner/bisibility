@@ -48,6 +48,19 @@ describe("ExportModal", () => {
     expect(screen.queryByText("Export all 1 keyword")).not.toBeInTheDocument();
   });
 
+  it("draws selected column checks in the color paired with the solid accent fill", () => {
+    renderModal("all", 1);
+
+    const selected = screen
+      .getAllByRole("button")
+      .map((button) => button.querySelector<HTMLElement>("span[style*='--accent-solid']"))
+      .filter((checkbox) => checkbox !== null);
+    expect(selected.length).toBeGreaterThan(0);
+    for (const checkbox of selected) {
+      expect(checkbox.querySelector("svg")).toHaveClass("text-accent-on-solid");
+    }
+  });
+
   it("uses the safe localized fallback when export rejects an unknown diagnostic", async () => {
     mocks.exportKeywords.mockRejectedValueOnce(new Error("untrusted upstream diagnostic"));
     renderModal("all", 1);

@@ -22,6 +22,8 @@ export type DeploymentPaymentQuoteInput = {
   operationKey: string;
   estimatedCostCents: string;
   quantity: string;
+  /** Equal requests behind this estimate. Each one is priced on its own, then multiplied. */
+  requests?: number;
 };
 export type DeploymentPaymentQuote = { authority: string; amount: string };
 export type DeploymentPaymentRead = {

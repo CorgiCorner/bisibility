@@ -111,7 +111,13 @@ export const agentSchemas = {
           properties: {
             provider: { type: "string" },
             reason: {
-              enum: ["no_capability", "platform_property", "rate_limited"],
+              enum: [
+                "activation_required",
+                "needs_reauth",
+                "no_capability",
+                "platform_property",
+                "rate_limited",
+              ],
               type: "string",
               ...openEnum("TrafficSyncSkipReason"),
             },

@@ -64,14 +64,22 @@ test.each([0, 1.55])(
   },
 );
 
-test.each(operations)("%s keeps descriptor source and verification date", (feature, operation) => {
-  const row = dataForSeoProviderModule.descriptor.prices.find(
-    (price) => price.operation === operation,
-  );
-  const rate = PROVIDER_FEATURE_RATES.find((entry) => entry.feature === feature);
-  expect(row).toBeDefined();
-  expect(rate).toMatchObject({ checkedAt: row?.checkedAt, sourceUrl: row?.source });
-});
+const weakSpotOperations = [
+  ["keyword_serp_top", "serp.google.organic.live.advanced"],
+  ["keyword_domain_ranks", "backlinks.bulk_ranks.live"],
+] as const;
+
+test.each([...operations, ...weakSpotOperations])(
+  "%s keeps descriptor source and verification date",
+  (feature, operation) => {
+    const row = dataForSeoProviderModule.descriptor.prices.find(
+      (price) => price.operation === operation,
+    );
+    const rate = PROVIDER_FEATURE_RATES.find((entry) => entry.feature === feature);
+    expect(row).toBeDefined();
+    expect(rate).toMatchObject({ checkedAt: row?.checkedAt, sourceUrl: row?.source });
+  },
+);
 
 test("extended operations pass strict PricedRequest BYOK admission", async () => {
   const clock = { now: () => new Date("2026-10-11T12:00:00Z") };

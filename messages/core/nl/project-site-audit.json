@@ -138,7 +138,9 @@
         "invalid_key": "De API-sleutel van PageSpeed Insights is geweigerd.",
         "no_sample": "Voer een site-audit uit om de te controleren pagina’s te kiezen.",
         "not_connected": "Koppel PageSpeed Insights voordat je controleert.",
-        "quota": "Het quotum van PageSpeed Insights is bereikt. Probeer het later opnieuw."
+        "quota": "Het quotum van PageSpeed Insights is bereikt. Probeer het later opnieuw.",
+        "included_project_limit": "Dit project heeft de daglimiet voor inbegrepen controles bereikt. Probeer het morgen opnieuw of voeg je eigen API-sleutel van PageSpeed Insights toe.",
+        "included_unavailable": "De inbegrepen controles zijn nu niet beschikbaar. Probeer het later opnieuw of voeg je eigen API-sleutel van PageSpeed Insights toe."
       },
       "goodHint": "Goed: LCP onder 2,5 s, INP onder 200 ms, CLS onder 0,1",
       "milliseconds": "{value} ms",

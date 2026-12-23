@@ -1,0 +1,104 @@
+---
+title: "Neon PostgreSQL"
+description: "Connect self-hosted bisibility to Neon with Docker Compose or Railway."
+---
+
+Use [Neon](https://neon.com) for the application database. Keep `temporal-postgres`
+for bundled Temporal.
+
+[Production checklist](/self-hosting#production-checklist)
+
+## Before you begin
+
+Configure [Email delivery](/self-hosting/email) for sign-in codes.
+
+## 1. Copy the connection strings
+
+Create a Neon project near your deployment with PostgreSQL 16 or newer. Open
+**Connect**. Select the same branch, database, and owner role for both URLs.
+
+- Turn **Connection pooling** on. Copy the URL with `-pooler` for `DATABASE_URL`
+  (app and worker).
+- Turn it off. Copy the direct URL for `DIRECT_URL`.
+  `npm run db:migrate` needs a direct session for advisory locks.
+  Outside Compose, an unset `DIRECT_URL` falls back to `DATABASE_URL`.
+
+For the `public` schema, replace both query strings with
+`?sslmode=verify-full` for [TLS verification](https://neon.com/docs/connect/connect-securely).
+Omit `channel_binding=require` and `schema=public`.
+
+For a custom schema, use the direct URL for both variables with
+`?sslmode=verify-full&schema=my_schema`. Replace `my_schema` with your schema name.
+
+## 2. Connect your deployment
+
+**Changing URLs does not copy data.** For an existing instance, stop the app
+and worker, then back up the database. Restore the backup to an empty Neon
+database over the direct connection before switching. Keep your existing secrets.
+
+### Docker Compose
+
+For new installs, follow [Docker self-hosting](/self-hosting/docker#install)
+through **Review .env**.
+Replace both URLs in `.env`. Keep `POSTGRES_PASSWORD` set.
+
+Save this override as `compose.neon.yaml` beside `compose.yaml`.
+
+```yaml
+services:
+  db-migrations:
+    depends_on: !reset []
+  postgres:
+    profiles:
+      - local-postgres
+```
+
+For scheduled checks with bundled Temporal, insert
+`-f compose.worker.yaml -f compose.temporal.yaml` before `up -d`.
+
+```bash
+docker compose --env-file .env -f compose.yaml -f compose.neon.yaml up -d
+```
+
+### Railway
+
+1. For new projects, follow [Railway self-hosting](/self-hosting/railway#deploy)
+   through step 3. Stop before `/setup`.
+2. Replace `DATABASE_URL` and `DIRECT_URL` on `web`. Deploy `web`.
+3. Wait for `/api/v1/readiness` to return `200`.
+4. Set both URLs on `worker` and deploy it.
+
+Remove `app-postgres` only after verifying both services and any restored data.
+
+## 3. Backups and upgrades
+
+Test [point-in-time restore](https://neon.com/docs/introduction/point-in-time-restore)
+on a separate [branch](https://neon.com/docs/introduction/branching) before
+upgrading. Back up `BETTER_AUTH_SECRET`, `BISIBILITY_SECRETS_KEY`, and
+any bundled `temporal-postgres` separately.
+
+For Compose, follow [Upgrades](/self-hosting/upgrades). Pass
+`--compose-file compose.yaml --compose-file compose.neon.yaml` before any worker
+and Temporal overlays.
+
+## Verify
+
+Confirm `db-migrations` or the Railway `web` pre-deploy command exited with
+`0`. Check that `/api/v1/readiness` and `/api/v1/health` return `200`.
+For [health details](/self-hosting/security#health-endpoint-exposure), send
+`INTERNAL_PROBE_TOKEN` or an API credential as a Bearer token.
+
+Complete `/setup` on new instances. After a restore, sign in and verify
+your projects and schedules instead.
+
+## Troubleshoot
+
+- For `unsupported startup parameter`, remove `schema` from the
+  [pooled URL](https://neon.com/docs/connect/connection-pooling).
+  Even `schema=public` adds a `search_path` startup option.
+- If a migration lock times out, check for another migration and confirm
+  `DIRECT_URL` omits `-pooler`.
+
+## Next step
+
+Connect a SERP provider in **Providers**. Set a budget in **Usage**.

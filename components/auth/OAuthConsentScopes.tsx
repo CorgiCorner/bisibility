@@ -21,6 +21,7 @@ const knownScopes = new Set([
   "tokens:write",
   "api:read",
   "api:write",
+  "api:assistant",
 ]);
 
 const levelMessageKey = {
@@ -133,6 +134,7 @@ export function OAuthConsentScopes({
             .{access ? ` ${scopesT("withinPermissions")}` : null}
           </li>
         ) : null}
+        {scopes.includes("api:assistant") ? <li>{scopesT("assistant")}.</li> : null}
         {showReviewedTokens ? (
           <li className="text-red-text">
             {scopesT.rich("credentialsReviewed", {

@@ -68,7 +68,9 @@
       "costHelp": "Custo opcional em USD de uma verificação de rankings na profundidade configurada - no DataForSEO Live, o Top 10 fica entre cerca de 0,004 e 0,008 e o Top 100 entre cerca de 0,022 e 0,044, porque uma verificação pode ser lida duas vezes. Um projeto pode desativar os resultados restaurados nas definições para pagar uma página por verificação.",
       "testPassedUnsavedMessage": "Teste bem-sucedido. Clica em {action} para guardar a ligação.",
       "connectionSaved": "Ligação a {provider} guardada.",
-      "connectionSavedTraffic": "Ligação a {provider} guardada. A sincronização de tráfego está em fila."
+      "connectionSavedTraffic": "Ligação a {provider} guardada. A sincronização de tráfego está em fila.",
+      "pagespeedIncludedHelp": "As verificações já funcionam sem chave. Adiciona a tua para usares a tua própria quota da Google.",
+      "pagespeedGetKey": "Obter uma chave de API da Google"
     },
     "oauth": {
       "gscSyncSchedule": "As importações do Search Console e as verificações de indexação de páginas correm todos os dias, quando estão ativas. Podes pausá-las em Agendamentos.",
@@ -200,7 +202,10 @@
       "ahrefsDescription": "Domain Rating diário do teu domínio. Este endpoint é gratuito.",
       "notConnected": "Não ligado",
       "dataforseoDescription": "Monitorização de rankings, pesquisa de palavras-chave e dados de backlinks. Faturado por DataForSEO.",
-      "connectionPaused": "Ligação em pausa"
+      "connectionPaused": "Ligação em pausa",
+      "included": "Incluído",
+      "useOwnKey": "Usar a tua própria chave",
+      "pagespeedIncludedDescription": "As verificações de Core Web Vitals estão incluídas. Não é preciso configurar nada."
     },
     "meta": {
       "labels": {

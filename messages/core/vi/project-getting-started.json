@@ -120,7 +120,7 @@
       },
       "team": {
         "title": "Mời thành viên nhóm",
-        "description": "Mời thành viên nhóm và phân quyền vai trò."
+        "description": "Mời thành viên nhóm và gán vai trò."
       }
     },
     "video": {

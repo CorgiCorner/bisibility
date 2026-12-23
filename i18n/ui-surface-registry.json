@@ -2250,11 +2250,13 @@
       "components/research/research-tab-identity.ts",
       "components/research/research-tracking-cost.ts",
       "components/research/research-workspace-model.ts",
+      "components/research/useKeywordWeakSpots.ts",
       "components/research/useResearchEstimate.ts",
       "components/research/useResearchPaymentReview.ts",
       "components/research/useResearchRequestInput.ts",
       "components/research/useResearchRuns.ts",
       "components/research/useResearchWorkspaceCopy.ts",
+      "components/research/weak-spot-controls.ts",
       "components/saved-views/personal-control-types.ts",
       "components/schedules/ScheduleEditorModel.ts",
       "components/schedules/ai-schedule-rows.ts",
@@ -7207,6 +7209,11 @@
       "status": "migrated"
     },
     {
+      "kind": "render",
+      "path": "components/integrations/PageSpeedKeyHelp.tsx",
+      "status": "migrated"
+    },
+    {
       "kind": "ui-data",
       "path": "components/integrations/project-chain-labels.ts",
       "status": "migrated"
@@ -10516,6 +10523,11 @@
     },
     {
       "kind": "render",
+      "path": "components/research/ResearchActiveResults.tsx",
+      "status": "migrated"
+    },
+    {
+      "kind": "render",
       "path": "components/research/ResearchDetailPanel.tsx",
       "status": "migrated"
     },
@@ -10581,6 +10593,11 @@
     },
     {
       "kind": "render",
+      "path": "components/research/ResearchSelectionToolbar.tsx",
+      "status": "migrated"
+    },
+    {
+      "kind": "render",
       "path": "components/research/ResearchStatePanel.tsx",
       "status": "migrated"
     },
@@ -10606,12 +10623,27 @@
     },
     {
       "kind": "render",
+      "path": "components/research/ResearchWeakSpots.tsx",
+      "status": "migrated"
+    },
+    {
+      "kind": "render",
+      "path": "components/research/ResearchWeakSpotsNotice.tsx",
+      "status": "migrated"
+    },
+    {
+      "kind": "render",
       "path": "components/research/ResearchWorkspace.tsx",
       "status": "migrated"
     },
     {
       "kind": "render",
       "path": "components/research/ResearchWorkspaceOutcome.tsx",
+      "status": "migrated"
+    },
+    {
+      "kind": "ui-data",
+      "path": "components/research/useKeywordWeakSpots.ts",
       "status": "migrated"
     },
     {
@@ -10642,6 +10674,11 @@
     {
       "kind": "ui-data",
       "path": "components/research/useResearchWorkspaceCopy.ts",
+      "status": "migrated"
+    },
+    {
+      "kind": "ui-data",
+      "path": "components/research/weak-spot-controls.ts",
       "status": "migrated"
     },
     {

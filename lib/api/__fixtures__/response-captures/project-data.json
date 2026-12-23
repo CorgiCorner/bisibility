@@ -1,0 +1,362 @@
+{
+  "captures": [
+    {
+      "body": {
+        "compared_count": 5,
+        "down_count": 1,
+        "drops": [
+          {
+            "change": null,
+            "country_code": "US",
+            "device": "desktop",
+            "from_checked_at": "2026-12-22T10:00:00.000Z",
+            "from_position": 9,
+            "keyword": "shoes",
+            "keyword_id": "kw_a00000000000000000000000",
+            "location": "United States",
+            "location_key": "US",
+            "movement": "left",
+            "to_checked_at": "2026-12-22T10:00:00.000Z",
+            "to_position": null
+          }
+        ],
+        "gains": [
+          {
+            "change": 5,
+            "country_code": "US",
+            "device": "desktop",
+            "from_checked_at": "2026-12-22T10:00:00.000Z",
+            "from_position": 9,
+            "keyword": "shoes",
+            "keyword_id": "kw_a00000000000000000000000",
+            "location": "United States",
+            "location_key": "US",
+            "movement": "up",
+            "to_checked_at": "2026-12-22T10:00:00.000Z",
+            "to_position": 4
+          }
+        ],
+        "period_days": 28,
+        "project_id": "prj_a00000000000000000000000",
+        "up_count": 1
+      },
+      "contentType": "application/json",
+      "method": "GET",
+      "operationId": "listRankMovers",
+      "path": "/projects/{project_id}/rank-movers",
+      "status": 200
+    },
+    {
+      "body": {
+        "data": [
+          {
+            "created_at": "2026-12-22T10:00:00.000Z",
+            "data_sources": [
+              {
+                "id": "search_console",
+                "last_success_at": "2026-12-22T10:00:00.000Z",
+                "next_at": "2026-12-22T10:00:00.000Z",
+                "reason": null,
+                "refresh": "free",
+                "refreshing": false,
+                "state": "ok"
+              },
+              {
+                "id": "analytics",
+                "last_success_at": null,
+                "next_at": null,
+                "reason": null,
+                "refresh": "free",
+                "refreshing": false,
+                "state": "not_connected"
+              }
+            ],
+            "domain": "example.com",
+            "domain_verified": true,
+            "id": "prj_a00000000000000000000000",
+            "is_default": true,
+            "is_sample": false,
+            "metrics": {
+              "domain_rating": 41,
+              "rankings": {
+                "average_position": 7.5,
+                "declined_count": 2,
+                "improved_count": 3,
+                "keyword_count": 10,
+                "last_check_at": "2026-12-22T10:00:00.000Z",
+                "ranked_count": 9,
+                "top_3_count": 2,
+                "top_10_count": 6
+              },
+              "search": {
+                "average_position": 8.2,
+                "clicks": 120,
+                "clicks_delta": 12,
+                "clicks_series": [50, 70],
+                "impressions": 4000,
+                "impressions_delta": null
+              },
+              "site_audit": {
+                "errors": 1,
+                "health_score": 96,
+                "pages": 25,
+                "partial": false,
+                "warnings": 4
+              }
+            },
+            "name": "Example",
+            "role": "viewer",
+            "unread_alert_count": 3
+          }
+        ],
+        "meta": {
+          "next_cursor": null
+        }
+      },
+      "contentType": "application/json",
+      "method": "GET",
+      "operationId": "listProjectSummaries",
+      "path": "/me/project-summaries",
+      "status": 200
+    },
+    {
+      "body": {
+        "detail": "API key is not scoped to this project.",
+        "docs_url": "https://bisibility.com/docs/api/errors#forbidden",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/data-sources",
+        "status": 403,
+        "title": "Forbidden",
+        "type": "https://bisibility.com/problems/forbidden"
+      },
+      "contentType": "application/problem+json",
+      "method": "GET",
+      "operationId": "getProjectDataSources",
+      "path": "/projects/{project_id}/data-sources",
+      "status": 403
+    },
+    {
+      "body": {
+        "detail": "API key scope does not allow this operation.",
+        "docs_url": "https://bisibility.com/docs/api/errors#forbidden",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/refresh",
+        "status": 403,
+        "title": "Forbidden",
+        "type": "https://bisibility.com/problems/forbidden"
+      },
+      "contentType": "application/problem+json",
+      "method": "POST",
+      "operationId": "refreshProjectData",
+      "path": "/projects/{project_id}/refresh",
+      "status": 403
+    },
+    {
+      "body": {
+        "detail": "Request input failed validation.",
+        "docs_url": "https://bisibility.com/docs/api/errors#validation_failed",
+        "instance": "urn:bisibility:api:v1:/api/v1/me/project-summaries",
+        "status": 400,
+        "title": "Validation failed",
+        "type": "https://bisibility.com/problems/validation_failed",
+        "errors": {
+          "formErrors": [],
+          "fieldErrors": {
+            "limit": ["Too big: expected number to be <=50"]
+          }
+        }
+      },
+      "contentType": "application/problem+json",
+      "method": "GET",
+      "operationId": "listProjectSummaries",
+      "path": "/me/project-summaries",
+      "status": 400
+    },
+    {
+      "body": {
+        "detail": "Request input failed validation.",
+        "docs_url": "https://bisibility.com/docs/api/errors#validation_failed",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/rank-movers",
+        "status": 400,
+        "title": "Validation failed",
+        "type": "https://bisibility.com/problems/validation_failed",
+        "errors": {
+          "formErrors": [],
+          "fieldErrors": {
+            "device": ["Invalid option: expected one of \"desktop\"|\"mobile\""]
+          }
+        }
+      },
+      "contentType": "application/problem+json",
+      "method": "GET",
+      "operationId": "listRankMovers",
+      "path": "/projects/{project_id}/rank-movers",
+      "status": 400
+    },
+    {
+      "body": {
+        "detail": "Request input failed validation.",
+        "docs_url": "https://bisibility.com/docs/api/errors#validation_failed",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/rank-movers",
+        "status": 400,
+        "title": "Validation failed",
+        "type": "https://bisibility.com/problems/validation_failed",
+        "errors": {
+          "formErrors": [],
+          "fieldErrors": {
+            "limit": ["Too big: expected number to be <=50"]
+          }
+        }
+      },
+      "contentType": "application/problem+json",
+      "method": "GET",
+      "operationId": "listRankMovers",
+      "path": "/projects/{project_id}/rank-movers",
+      "status": 400
+    },
+    {
+      "body": {
+        "detail": "Request input failed validation.",
+        "docs_url": "https://bisibility.com/docs/api/errors#validation_failed",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/rank-movers",
+        "status": 400,
+        "title": "Validation failed",
+        "type": "https://bisibility.com/problems/validation_failed",
+        "errors": {
+          "formErrors": [],
+          "fieldErrors": {
+            "period": ["Invalid option: expected one of \"7\"|\"28\"|\"90\""]
+          }
+        }
+      },
+      "contentType": "application/problem+json",
+      "method": "GET",
+      "operationId": "listRankMovers",
+      "path": "/projects/{project_id}/rank-movers",
+      "status": 400
+    },
+    {
+      "body": {
+        "detail": "Request input failed validation.",
+        "docs_url": "https://bisibility.com/docs/api/errors#validation_failed",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/refresh",
+        "status": 400,
+        "title": "Validation failed",
+        "type": "https://bisibility.com/problems/validation_failed",
+        "errors": {
+          "formErrors": ["Unrecognized key: \"force\""],
+          "fieldErrors": {}
+        }
+      },
+      "contentType": "application/problem+json",
+      "method": "POST",
+      "operationId": "refreshProjectData",
+      "path": "/projects/{project_id}/refresh",
+      "status": 400
+    },
+    {
+      "body": {
+        "detail": "Request input failed validation.",
+        "docs_url": "https://bisibility.com/docs/api/errors#validation_failed",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/refresh",
+        "status": 400,
+        "title": "Validation failed",
+        "type": "https://bisibility.com/problems/validation_failed",
+        "errors": {
+          "formErrors": [],
+          "fieldErrors": {
+            "sources": ["Invalid option: expected one of \"search_console\"|\"analytics\""]
+          }
+        }
+      },
+      "contentType": "application/problem+json",
+      "method": "POST",
+      "operationId": "refreshProjectData",
+      "path": "/projects/{project_id}/refresh",
+      "status": 400
+    },
+    {
+      "body": {
+        "detail": "This route requires a personal access token.",
+        "docs_url": "https://bisibility.com/docs/api/errors#not_found",
+        "instance": "urn:bisibility:api:v1:/api/v1/me/project-summaries",
+        "status": 404,
+        "title": "Not found",
+        "type": "https://bisibility.com/problems/not_found"
+      },
+      "contentType": "application/problem+json",
+      "method": "GET",
+      "operationId": "listProjectSummaries",
+      "path": "/me/project-summaries",
+      "status": 404
+    },
+    {
+      "body": {
+        "detail": "location_key must be a canonical location key such as US or US/Texas/Austin.",
+        "docs_url": "https://bisibility.com/docs/api/errors#bad_request",
+        "instance": "urn:bisibility:api:v1:/api/v1/projects/prj_000000000000000000000000/rank-movers",
+        "status": 400,
+        "title": "Bad request",
+        "type": "https://bisibility.com/problems/bad_request"
+      },
+      "contentType": "application/problem+json",
+      "method": "GET",
+      "operationId": "listRankMovers",
+      "path": "/projects/{project_id}/rank-movers",
+      "status": 400
+    },
+    {
+      "body": {
+        "project_id": "prj_a00000000000000000000000",
+        "sources": [
+          {
+            "id": "search_console",
+            "last_success_at": "2026-12-22T10:00:00.000Z",
+            "next_at": "2026-12-22T10:00:00.000Z",
+            "reason": null,
+            "refresh": "free",
+            "refreshing": false,
+            "state": "ok"
+          },
+          {
+            "id": "analytics",
+            "last_success_at": null,
+            "next_at": null,
+            "reason": null,
+            "refresh": "free",
+            "refreshing": false,
+            "state": "not_connected"
+          }
+        ]
+      },
+      "contentType": "application/json",
+      "method": "GET",
+      "operationId": "getProjectDataSources",
+      "path": "/projects/{project_id}/data-sources",
+      "status": 200
+    },
+    {
+      "body": {
+        "project_id": "prj_a00000000000000000000000",
+        "sources": [
+          {
+            "id": "search_console",
+            "next_allowed_at": null,
+            "reason": null,
+            "status": "queued"
+          },
+          {
+            "id": "analytics",
+            "next_allowed_at": "2026-12-22T10:00:00.000Z",
+            "reason": "cooldown",
+            "status": "skipped"
+          }
+        ]
+      },
+      "contentType": "application/json",
+      "method": "POST",
+      "operationId": "refreshProjectData",
+      "path": "/projects/{project_id}/refresh",
+      "status": 200
+    }
+  ],
+  "source": "lib/api/project-data.test.ts"
+}

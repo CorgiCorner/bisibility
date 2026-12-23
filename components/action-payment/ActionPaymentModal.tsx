@@ -7,8 +7,12 @@ import type { useActionPaymentReview } from "./useActionPaymentReview";
 export function ActionPaymentModal({
   review,
   children,
+  confirmLabel,
+  fixedReuseWindow,
 }: {
   children?: ReactNode;
+  confirmLabel?: string;
+  fixedReuseWindow?: boolean;
   review: ReturnType<typeof useActionPaymentReview>;
 }) {
   const draft = review.draft;
@@ -23,6 +27,8 @@ export function ActionPaymentModal({
       loading={draft.loading}
       failed={draft.failed}
       assessment={draft.assessment}
+      confirmLabel={confirmLabel}
+      fixedReuseWindow={fixedReuseWindow}
       onClose={review.close}
       onConfirm={review.confirm}
       onRefresh={review.refresh}

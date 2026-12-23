@@ -275,7 +275,7 @@ describe("ShareOfVoiceCard no-data semantics", () => {
       naturalWidth: { configurable: true, value: 32 },
     });
     fireEvent.load(probe);
-    expect(screen.getByTestId("competitor-tile-favicon")).toHaveStyle({
+    expect(screen.getByTestId("competitor-tile-favicon")).toHaveInlineStyle({
       backgroundImage: 'url("https://www.google.com/s2/favicons?domain=example.org&sz=32")',
       backgroundSize: "cover",
     });

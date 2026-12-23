@@ -2,6 +2,7 @@ import { NotificationType } from "@/lib/generated/prisma/client";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   notifyCloudImportDone,
+  notifyFirstResultsReady,
   notifyProjectMembers,
   notifyRankCheckCompleted,
   notifyRankCheckFailed,
@@ -15,6 +16,7 @@ const mocks = vi.hoisted(() => ({
     keyword: { findUnique: vi.fn() },
     notification: { findFirst: vi.fn() },
     project: { findUnique: vi.fn() },
+    rankCheck: { findMany: vi.fn() },
   },
 }));
 
@@ -303,4 +305,57 @@ it("sends a new schedule block notice when the same block recurs in a later mont
   expect(mocks.createNotification).toHaveBeenCalledTimes(2);
   const marchKey = mocks.createNotification.mock.calls[1]?.[6];
   expect(marchKey).toMatch(/^schedule-block:project_1:2027-03:[0-9a-f]{64}$/);
+});
+
+it("sends a first-results-ready notification once per project pointing to the dashboard", async () => {
+  vi.clearAllMocks();
+  mocks.prisma.project.findUnique.mockResolvedValue({
+    isSample: false,
+    members: [{ userId: "member_1" }],
+    ownerId: "owner_1",
+    publicId: "prj_1",
+  });
+  mocks.prisma.rankCheck.findMany.mockResolvedValue([{ id: "chk_1" }]);
+  const keys = new Set<string>();
+  mocks.prisma.notification.findFirst.mockImplementation(async ({ where }) =>
+    keys.has(`${where.userId}:${where.idempotencyKey}`) ? { id: "existing" } : null,
+  );
+  mocks.createNotification.mockImplementation(
+    async (user, _project, _type, _title, _body, _payload, key) => {
+      keys.add(`${user}:${key}`);
+      return { id: "notification_1" };
+    },
+  );
+
+  await notifyFirstResultsReady({ projectId: "project_1", rankCheckId: "chk_1" });
+  expect(mocks.createNotification).toHaveBeenCalledTimes(2);
+  expect(mocks.createNotification).toHaveBeenCalledWith(
+    "owner_1",
+    "project_1",
+    NotificationType.system,
+    "Your first rank check results are ready",
+    "View your keyword rankings and visibility on your project dashboard.",
+    { href: "/app/prj_1/dashboard", idempotencyKey: "first_results_ready:project_1" },
+    "first_results_ready:project_1",
+  );
+
+  // Concurrent or subsequent rank checks do not send a second notification.
+  mocks.prisma.rankCheck.findMany.mockResolvedValue([{ id: "chk_1" }, { id: "chk_2" }]);
+  await notifyFirstResultsReady({ projectId: "project_1", rankCheckId: "chk_2" });
+  await notifyFirstResultsReady({ projectId: "project_1", rankCheckId: "chk_1" });
+  expect(mocks.createNotification).toHaveBeenCalledTimes(2);
+});
+
+it("skips first-results-ready notifications for sample projects", async () => {
+  vi.clearAllMocks();
+  mocks.prisma.project.findUnique.mockResolvedValue({
+    isSample: true,
+    members: [],
+    ownerId: "owner_1",
+    publicId: "prj_sample",
+  });
+  mocks.prisma.rankCheck.findMany.mockResolvedValue([{ id: "chk_1" }]);
+
+  await notifyFirstResultsReady({ projectId: "project_sample", rankCheckId: "chk_1" });
+  expect(mocks.createNotification).not.toHaveBeenCalled();
 });

@@ -12,9 +12,7 @@ import { countryLabel } from "./country-label";
 
 type Translate = ReturnType<typeof useTranslations<"projectSearchInsights.aiSearch">>;
 export type AiSearchLiveState =
-  | AiSearchLiveBreakdown
-  | { status: "failed" }
-  | { status: "loading" };
+  AiSearchLiveBreakdown | { status: "failed" } | { status: "loading" };
 
 function deviceLabel(t: Translate, key: string) {
   switch (key.toUpperCase()) {

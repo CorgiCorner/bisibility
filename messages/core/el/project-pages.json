@@ -113,7 +113,9 @@
         "invalid_key": "Το κλειδί API του PageSpeed Insights απορρίφθηκε.",
         "no_sample": "Επίλεξε σελίδες που ανήκουν σε αυτό το έργο.",
         "not_connected": "Σύνδεσε το PageSpeed Insights πριν από τον έλεγχο.",
-        "quota": "Το όριο χρήσης του PageSpeed Insights εξαντλήθηκε. Δοκίμασε ξανά αργότερα."
+        "quota": "Το όριο χρήσης του PageSpeed Insights εξαντλήθηκε. Δοκίμασε ξανά αργότερα.",
+        "included_project_limit": "Αυτό το έργο έφτασε το ημερήσιο όριο των ελέγχων που περιλαμβάνονται. Δοκίμασε ξανά αύριο ή πρόσθεσε το δικό σου κλειδί API του PageSpeed Insights.",
+        "included_unavailable": "Οι έλεγχοι που περιλαμβάνονται δεν είναι διαθέσιμοι αυτή τη στιγμή. Δοκίμασε ξανά αργότερα ή πρόσθεσε το δικό σου κλειδί API του PageSpeed Insights."
       },
       "milliseconds": "{value} ms",
       "needsWork": "Χρειάζεται βελτίωση",

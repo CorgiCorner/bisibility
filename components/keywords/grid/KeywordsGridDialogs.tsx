@@ -26,7 +26,12 @@ const ExportModal = dynamic(
   { ssr: false },
 );
 
-export type AddKeywordDraft = { keyword: string; open: boolean; tab: AddKeywordEntryTab };
+export type AddKeywordDraft = {
+  keyword: string;
+  open: boolean;
+  returnHref?: string | null;
+  tab: AddKeywordEntryTab;
+};
 
 type KeywordsGridDialogsProps = Pick<KeywordWorkspaceActions, "addKeywordsAction"> & {
   addDraft: AddKeywordDraft;
@@ -69,6 +74,7 @@ export function KeywordsGridDialogs({
       {hasOpenedAdd ? (
         <AddKeywordDrawer
           addKeywordsAction={addKeywordsAction}
+          addReturnHref={addDraft.returnHref}
           costContext={costContext}
           defaultDevice={resolvedKeywordDefaults.device}
           defaultLocation={resolvedKeywordDefaults.country}

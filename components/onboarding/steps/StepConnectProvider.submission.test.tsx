@@ -81,7 +81,7 @@ describe("StepConnectProvider submission", () => {
 
     for (const status of screen.getAllByText("Not connected")) {
       expect(status.closest("span")).toHaveClass("h-5");
-      expect(status.querySelector("span[aria-hidden]")).toHaveStyle({
+      expect(status.querySelector("span[aria-hidden]")).toHaveInlineStyle({
         backgroundColor: "var(--fg-muted)",
       });
     }

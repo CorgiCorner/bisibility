@@ -1,3 +1,4 @@
+import type { PageSpeedAdmission } from "./admission";
 import { pageVitalsStatus } from "./thresholds";
 
 export const pageVitalsStrategies = ["mobile", "desktop"] as const;
@@ -29,11 +30,11 @@ export type CoreWebVitalsCardModel = {
   mobile: CoreWebVitalsStrategyView;
 };
 
-export type PageVitalsActionCode = "invalid_key" | "no_sample" | "not_connected" | "quota";
+export type PageVitalsActionCode =
+  "invalid_key" | "no_sample" | "not_connected" | "quota" | Exclude<PageSpeedAdmission, "allowed">;
 
 export type PageVitalsActionResult =
-  | { checked: number; ok: true }
-  | { checked: number; code: PageVitalsActionCode; ok: false };
+  { checked: number; ok: true } | { checked: number; code: PageVitalsActionCode; ok: false };
 
 export function strategyView(rows: CoreWebVitalsRow[]): CoreWebVitalsStrategyView {
   const checked = rows.filter((row) => row.status != null);

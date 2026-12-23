@@ -65,7 +65,9 @@ export async function readAiSyncTarget(projectId: string) {
 }
 
 export async function verifyAiSyncScope(input: { projectId: string; scope: AiSyncRange }) {
-  const refused = await activationRefusalOf(assertRequestAccess(input.projectId));
+  const refused = await activationRefusalOf(
+    assertRequestAccess(input.projectId, { dataSource: "gsc" }),
+  );
   if (refused) return refused.reason;
   const target = await readAiSyncTarget(input.projectId);
   if (target.status !== "ready") return target.status;

@@ -68,7 +68,9 @@
       "costHelp": "Valgfri kostnad i USD for én posisjonssjekk med konfigurert dybde - for DataForSEO Live koster Topp 10 fra omtrent 0,004 til 0,008 og Topp 100 fra omtrent 0,022 til 0,044, fordi en sjekk kan hentes to ganger. Du kan slå av gjenopprettede resultater i prosjektinnstillingene for å hente én side per sjekk.",
       "testPassedUnsavedMessage": "Testen er bestått. Klikk på «{action}» for å lagre tilkoblingen.",
       "connectionSaved": "{provider}-tilkobling lagret.",
-      "connectionSavedTraffic": "{provider}-tilkobling lagret. Trafikksynkronisering er lagt i kø."
+      "connectionSavedTraffic": "{provider}-tilkobling lagret. Trafikksynkronisering er lagt i kø.",
+      "pagespeedIncludedHelp": "Sjekker fungerer allerede uten nøkkel. Legg til din egen for å bruke din egen Google-kvote.",
+      "pagespeedGetKey": "Få en API-nøkkel fra Google"
     },
     "oauth": {
       "gscSyncSchedule": "Search Console-importer og sjekker av sideindeksering kjører daglig når de er slått på. Du kan sette dem på pause i Tidsplaner.",
@@ -200,7 +202,10 @@
       "ahrefsDescription": "Daglig Domain Rating for domenet ditt. Dette endepunktet er gratis.",
       "notConnected": "Ikke tilkoblet",
       "dataforseoDescription": "Posisjonssporing, søkeordanalyse og backlink-data. Faktureres av DataForSEO.",
-      "connectionPaused": "Tilkobling på pause"
+      "connectionPaused": "Tilkobling på pause",
+      "included": "Inkludert",
+      "useOwnKey": "Bruk din egen nøkkel",
+      "pagespeedIncludedDescription": "Sjekker av Core Web Vitals er inkludert. Du trenger ikke å konfigurere noe."
     },
     "meta": {
       "labels": {

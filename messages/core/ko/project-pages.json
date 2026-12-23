@@ -113,7 +113,9 @@
         "invalid_key": "PageSpeed Insights API 키가 거부되었어요.",
         "no_sample": "이 프로젝트에 속한 페이지를 선택하세요.",
         "not_connected": "확인하기 전에 PageSpeed Insights를 연결하세요.",
-        "quota": "PageSpeed Insights 할당량에 도달했어요. 나중에 다시 시도하세요."
+        "quota": "PageSpeed Insights 할당량에 도달했어요. 나중에 다시 시도하세요.",
+        "included_project_limit": "이 프로젝트가 기본 제공 조회의 일일 한도에 도달했어요. 내일 다시 시도하거나 내 PageSpeed Insights API 키를 추가하세요.",
+        "included_unavailable": "지금은 기본 제공 조회를 사용할 수 없어요. 나중에 다시 시도하거나 내 PageSpeed Insights API 키를 추가하세요."
       },
       "milliseconds": "{value}ms",
       "needsWork": "개선 필요",

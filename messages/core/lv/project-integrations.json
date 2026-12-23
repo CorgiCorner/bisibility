@@ -68,7 +68,9 @@
       "costHelp": "Neobligāti: vienas pozīciju pārbaudes izmaksas USD ar Jūsu iestatīto dziļumu - DataForSEO Live gadījumā Top 10 maksā aptuveni no 0,004 līdz 0,008, bet Top 100 - aptuveni no 0,022 līdz 0,044, jo pārbaude var tikt nolasīta divreiz. Projekta iestatījumos var izslēgt atjaunotos rezultātus, lai katrā pārbaudē tiktu nolasīta viena lapa.",
       "testPassedUnsavedMessage": "Tests veiksmīgs. Noklikšķiniet uz {action}, lai saglabātu savienojumu.",
       "connectionSaved": "{provider} savienojums ir saglabāts.",
-      "connectionSavedTraffic": "{provider} savienojums ir saglabāts. Datplūsmas sinhronizācija ir rindā."
+      "connectionSavedTraffic": "{provider} savienojums ir saglabāts. Datplūsmas sinhronizācija ir rindā.",
+      "pagespeedIncludedHelp": "Pārbaudes jau darbojas bez atslēgas. Pievienojiet savu, lai izmantotu savu Google kvotu.",
+      "pagespeedGetKey": "Iegūt API atslēgu no Google"
     },
     "oauth": {
       "gscSyncSchedule": "Ja Search Console datu imports un lapu indeksēšanas pārbaudes ir iespējoti, tie tiek veikti katru dienu. Varat tos apturēt sadaļā „Grafiki“.",
@@ -200,7 +202,10 @@
       "ahrefsDescription": "Jūsu domēna Domain Rating rādītājs tiek atjaunināts katru dienu. Šis galapunkts ir pieejams bez maksas.",
       "notConnected": "Nav savienots",
       "dataforseoDescription": "Pozīciju izsekošana, atslēgvārdu izpēte un atpakaļsaišu dati. Maksājumi tiek veikti DataForSEO.",
-      "connectionPaused": "Savienojums apturēts"
+      "connectionPaused": "Savienojums apturēts",
+      "included": "Iekļauts",
+      "useOwnKey": "Izmantot savu atslēgu",
+      "pagespeedIncludedDescription": "Core Web Vitals pārbaudes ir iekļautas. Iestatīšana nav nepieciešama."
     },
     "meta": {
       "labels": {

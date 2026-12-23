@@ -85,7 +85,7 @@ describe("MarketCombobox", () => {
     );
 
     await user.click(screen.getByRole("button", { name: "Market" }));
-    expect(document.querySelector<HTMLElement>("[data-ui-overlay]")).toHaveStyle({
+    expect(document.querySelector<HTMLElement>("[data-ui-overlay]")).toHaveInlineStyle({
       maxWidth: "calc(100vw - 32px)",
       minWidth: "min(312px, calc(100vw - 32px))",
       width: "312px",

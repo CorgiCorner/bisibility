@@ -231,6 +231,36 @@
       "difficultyUnavailable": "KD indisponible",
       "cpcUnavailable": "CPC indisponible",
       "trendAria": "Tendance du volume mensuel pour {keyword}"
+    },
+    "weakSpots": {
+      "column": "Sites faibles",
+      "count": "{count, plural, one {# faible} many {# faibles} other {# faibles}}",
+      "from": "dès la position {position}",
+      "none": "Aucun site faible",
+      "unchecked": "Non vérifié",
+      "unknown": "Force inconnue",
+      "find": "Trouver les sites faibles ({count, number})",
+      "limit": "Jusqu'à {limit, number} mots-clés à la fois",
+      "title": "Qui est sur Google aujourd'hui",
+      "hint": "Vérifie si le top 10 contient de petits sites que tu peux dépasser.",
+      "check": "Vérifier ce mot-clé",
+      "again": "Actualiser maintenant",
+      "hard": "Aucun site faible. Il est plus difficile de percer ici.",
+      "verdict": "{count, plural, one {# site faible} many {# de sites faibles} other {# sites faibles}} dans le top 10, le mieux placé en position {position}.",
+      "verdictUnknown": "La force de {count, plural, one {# site} many {# de sites} other {# sites}} est inconnue : il peut donc quand même y avoir des sites faibles.",
+      "weak": "Faible",
+      "own": "Ton site",
+      "address": "Adresse non disponible",
+      "caption": "Le nombre indique la force du domaine de 0 à 1000 d'après ses liens, selon DataForSEO. Vérifié le {date}.",
+      "filters": "Sites faibles sur Google",
+      "top": "Site faible dans le top {top}",
+      "threshold": "Faible si la force du domaine est inférieure à",
+      "quote": "Résultats Google et force des domaines pour {count, plural, one {# mot-clé} many {# de mots-clés} other {# mots-clés}}",
+      "confirm": "Vérifier",
+      "running": "Recherche des sites faibles",
+      "partial": "{failed, number} sur {total, plural, one {# mot-clé} many {# de mots-clés} other {# mots-clés}} : vérification impossible. Tu peux réessayer.",
+      "unavailable": "Les positions sont enregistrées, mais DataForSEO n'a pas renvoyé la force des domaines. Vérifie que ton compte DataForSEO a accès à la Backlinks API.",
+      "inProgress": "Ces mots-clés sont déjà en cours de vérification. Réessaie dans un instant."
     }
   }
 }

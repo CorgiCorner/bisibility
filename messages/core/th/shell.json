@@ -603,7 +603,7 @@
       },
       "schedule": {
         "title": "Refresh schedule",
-        "description": "Set automatic background refreshes for {domain}.",
+        "description": "ตั้งการรีเฟรชเบื้องหลังอัตโนมัติสำหรับ {domain}",
         "cancel": "Cancel",
         "save": "Save schedule",
         "saving": "Saving…",

@@ -110,11 +110,7 @@ export type NewMarketCreateResult = {
 };
 
 export type MarketPasteIssue =
-  | "duplicate_keyword"
-  | "empty"
-  | "invalid_target_url"
-  | "keyword_too_long"
-  | "missing_keyword";
+  "duplicate_keyword" | "empty" | "invalid_target_url" | "keyword_too_long" | "missing_keyword";
 
 export class MarketPasteValidationError extends Error {
   readonly code = "market_paste_invalid";

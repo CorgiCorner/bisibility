@@ -29,7 +29,12 @@ export function nativeFeatureOptions(
     task.date_from = historyWindow.dateFrom;
     task.date_to = historyWindow.dateTo;
   }
-  if (rate.feature === "keyword_metrics") {
+  if (rate.feature === "keyword_serp_top") {
+    task.depth = 10;
+  } else if (rate.feature === "keyword_domain_ranks") {
+    task.targets = Array.from({ length: count }, () => "");
+    task.rank_scale = "one_thousand";
+  } else if (rate.feature === "keyword_metrics") {
     if (count > 700) throw new Error("Keyword metrics accepts at most 700 keywords");
     task.keywords = Array.from({ length: count }, () => "");
     task.include_clickstream_data = clickstream ?? false;
@@ -116,5 +121,8 @@ export async function loadNativeFeatureCostCents(
   );
   const amount = quote.quantities.find((q) => q.unit === "cents");
   if (!amount) throw new Error("Provider request has no monetary estimate");
-  return Number(formatQuantity(amount));
+  const cents = Number(formatQuantity(amount));
+  return input.rate.feature === "keyword_serp_top"
+    ? Number((cents * input.itemCount).toFixed(6))
+    : cents;
 }

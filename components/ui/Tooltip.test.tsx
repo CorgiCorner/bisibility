@@ -244,6 +244,15 @@ describe("Tooltip description semantics", () => {
     expect(wrap).toContainElement(desc);
   });
 
+  it("names one description at a time, so it is not read twice while open", () => {
+    const t = renderSingle("More", "description");
+    expect(t).toHaveAccessibleDescription("More");
+    open(t);
+    expect(screen.getByRole("tooltip")).toBeInTheDocument();
+    expect(t.getAttribute("aria-describedby")?.split(" ")).toHaveLength(1);
+    expect(t).toHaveAccessibleDescription("More");
+  });
+
   it("merges an existing description id", () => {
     render(
       <TooltipProvider>

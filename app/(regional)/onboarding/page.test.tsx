@@ -410,6 +410,33 @@ describe("OnboardingPage", () => {
     expect(mocks.getOnboardingProjectMarketKeys).not.toHaveBeenCalled();
   });
 
+  it("excludes sample projects from existingProjectCount so first real project goes to getting-started", async () => {
+    mocks.listWorkspaces.mockResolvedValue([
+      {
+        domain: "sample.example",
+        id: "prj_sample",
+        isDefault: false,
+        isSample: true,
+        keywordCount: 5,
+        latestCompletedRankCheckAt: null,
+        name: "Sample",
+        onboardingCompletedAt: new Date("2026-01-01T00:00:00.000Z"),
+        plan: "free",
+        publicId: "prj_sample",
+        role: "owner",
+        writeMode: "active",
+      },
+    ]);
+    const page = await OnboardingPage({ searchParams: Promise.resolve({}) });
+    render(page);
+
+    expect(mocks.quickCreate).toHaveBeenCalledWith(
+      expect.objectContaining({
+        existingProjectCount: 0,
+      }),
+    );
+  });
+
   it("starts a fresh 1-step flow and passes the first website through with only the safety cap", async () => {
     const firstWebsite = `not valid & still raw ${"x".repeat(2_100)}`;
     const page = await OnboardingPage({

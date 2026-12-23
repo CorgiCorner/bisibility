@@ -23,6 +23,8 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
+const STARTER_IDS = ["rankings", "visibility", "competitors", "keywords", "tracking"] as const;
+
 type PanelProps = { close: () => void; open: boolean; project: string };
 export function AssistantPanel({ close, open, project }: Readonly<PanelProps>) {
   const t = useTranslations("assistant");
@@ -174,17 +176,21 @@ export function AssistantPanel({ close, open, project }: Readonly<PanelProps>) {
           {!data.current?.messages.length && data.pendingText === null ? (
             <div className="flex flex-col items-start gap-2 p-3.5">
               <p className="m-0">{t("empty")}</p>
-              {config.starters.map((starter) => (
-                <Button
-                  disabled={busy || Boolean(disabledReason)}
-                  key={starter.id}
-                  onClick={() => send(starter.prompt)}
-                  size="input"
-                  variant="outline"
-                >
-                  {starter.label}
-                </Button>
-              ))}
+              {config.starters.map((starter) => {
+                // The server names starters in English; the interface asks in the user's language.
+                const text = STARTER_IDS.find((id) => id === starter.id);
+                return (
+                  <Button
+                    disabled={busy || Boolean(disabledReason)}
+                    key={starter.id}
+                    onClick={() => send(text ? t(`starters.${text}`) : starter.prompt)}
+                    size="input"
+                    variant="outline"
+                  >
+                    {text ? t(`starters.${text}`) : starter.label}
+                  </Button>
+                );
+              })}
             </div>
           ) : null}
           <MessageList

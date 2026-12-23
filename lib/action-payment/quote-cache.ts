@@ -11,6 +11,8 @@ export function actionPaymentCache(input: {
   children: CacheChild[];
   feature: string;
   lookupCacheTtlSeconds?: number | null;
+  /** Replaces the lookup cache window. Null means that no window is promised. */
+  reuseWindowSeconds?: number | null;
 }): ActionPaymentQuote["cache"] {
   const allFree = input.children.every((child) => child.cached);
   const state = allFree ? "hit" : input.children.some((child) => child.cached) ? "mixed" : "miss";
@@ -23,10 +25,13 @@ export function actionPaymentCache(input: {
           .filter((value): value is string => Boolean(value))
           .sort()[0] ?? null)
       : null,
-    windowSeconds:
-      kind && (state === "miss" || state === "mixed")
-        ? effectiveProjectLookupTtl(input.lookupCacheTtlSeconds, kind)
-        : null,
+    windowSeconds: allFree
+      ? null
+      : input.reuseWindowSeconds !== undefined
+        ? input.reuseWindowSeconds
+        : kind
+          ? effectiveProjectLookupTtl(input.lookupCacheTtlSeconds, kind)
+          : null,
   };
 }
 

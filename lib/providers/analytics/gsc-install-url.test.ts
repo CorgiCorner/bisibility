@@ -10,10 +10,10 @@ describe("gscInstallUrl", () => {
     expect(url.searchParams.get("provider")).toBe("gsc");
   });
 
-  it("returns to onboarding step 5 by default (not the retired step 3)", () => {
+  it("returns to project providers by default", () => {
     const url = new URL(gscInstallUrl("prj_1"), "https://example.test");
 
-    expect(url.searchParams.get("returnPath")).toBe("/onboarding?step=5&projectId=prj_1");
+    expect(url.searchParams.get("returnPath")).toBe("/app/prj_1/providers");
   });
 
   it("carries the wizard context return path through the roundtrip", () => {

@@ -109,6 +109,8 @@ beforeEach(() => {
   mocks.transaction.mockImplementation(async (fn) =>
     fn({
       assistantRun: { findUniqueOrThrow: mocks.runRead, update: mocks.runUpdate },
+      // These runs were asked in the browser, so no stored event stream has to end.
+      assistantAppRun: { findUnique: async () => null },
       assistantMessage: { update: mocks.messageUpdate },
       assistantToolCall: { count: mocks.toolCount },
       assistantConversation: { updateMany: mocks.conversationUpdate },

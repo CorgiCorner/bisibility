@@ -155,6 +155,8 @@ describe("welcome email variant A (onboarding completed)", () => {
 });
 
 describe("welcome email variant B (onboarding incomplete)", () => {
+  const gettingStartedUrl = `${origin}/app/${projectRef}/getting-started`;
+  const onboardingUrl = `${origin}/onboarding`;
   const message = welcomeEmail({
     email: "owner@example.com",
     name: "owner",
@@ -168,7 +170,7 @@ describe("welcome email variant B (onboarding incomplete)", () => {
   const expectedText = [
     "Hey there,",
     "",
-    `Thanks for signing up. Looks like setup did not get all the way through - all good, nothing is lost. Pick it up here: ${appUrl}`,
+    `Thanks for signing up. Looks like setup did not get all the way through - all good, nothing is lost. Pick it up here: ${gettingStartedUrl}`,
     "",
     "If the provider step held you up, you can connect your own provider account and pay them directly.",
     "",
@@ -197,13 +199,28 @@ describe("welcome email variant B (onboarding incomplete)", () => {
     }
   });
 
-  it("has only the /app absolute URL as a bare link and no step query", () => {
-    expect(message.text).toContain(appUrl);
-    expect(message.html).toContain(appUrl);
-    expect(message.html).toContain(`>${appUrl}</a>`);
+  it("links to the project getting-started page when projectRef is present and no step query", () => {
+    expect(message.text).toContain(gettingStartedUrl);
+    expect(message.html).toContain(gettingStartedUrl);
+    expect(message.html).toContain(`>${gettingStartedUrl}</a>`);
     assertNoStep(message.text, message.html);
     const hrefs = [...message.html.matchAll(/href="([^"]*)"/g)].map((m) => m[1]);
-    expect(hrefs).toEqual([appUrl]);
+    expect(hrefs).toEqual([gettingStartedUrl]);
+  });
+
+  it("falls back to /onboarding when no projectRef exists", () => {
+    const noProject = welcomeEmail({
+      email: "owner@example.com",
+      name: "owner",
+      origin,
+      profileNameTrusted: false,
+      projectRef: null,
+      variant: "incomplete",
+      ...sender,
+    });
+    expect(noProject.text).toContain(onboardingUrl);
+    const hrefs = [...noProject.html.matchAll(/href="([^"]*)"/g)].map((m) => m[1]);
+    expect(hrefs).toEqual([onboardingUrl]);
   });
 
   it("uses minimal plain-style HTML with no self-hosting or em dash", () => {

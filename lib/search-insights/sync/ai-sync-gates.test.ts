@@ -182,7 +182,9 @@ it("rechecks activation before accessing the provider on a continuation", async 
     projectId: "prj_1",
   });
   expect(result.status).toBe("activation_required");
-  expect(mocks.assertRequestAccess).toHaveBeenCalledExactlyOnceWith("prj_1");
+  expect(mocks.assertRequestAccess).toHaveBeenCalledExactlyOnceWith("prj_1", {
+    dataSource: "gsc",
+  });
   expect(mocks.createSession).not.toHaveBeenCalled();
 });
 

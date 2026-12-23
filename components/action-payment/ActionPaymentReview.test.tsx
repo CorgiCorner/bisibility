@@ -179,6 +179,24 @@ describe("action payment presentation", () => {
     expect(onRefresh).toHaveBeenCalledOnce();
   });
 
+  it("does not offer the cache setting when the result is kept for a fixed time", () => {
+    const quote = paymentQuote({
+      cache: { state: "miss", freeUntil: null, windowSeconds: 604_800 },
+    });
+    review(
+      <ActionPaymentReview
+        {...handlers}
+        fixedReuseWindow
+        loading={false}
+        failed={false}
+        items={[{ key: "seed", label: "seed", quote, options: [quote.option] }]}
+      />,
+      true,
+    );
+    expect(screen.getByText("Result stays free to reopen for 7 days")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Change" })).not.toBeInTheDocument();
+  });
+
   it("shows a day window for a mixed quote and hides the settings link without edit permission", () => {
     const quote = paymentQuote({
       cache: { state: "mixed", freeUntil: null, windowSeconds: 2_592_000 },

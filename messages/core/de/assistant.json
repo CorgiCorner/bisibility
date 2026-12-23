@@ -43,6 +43,13 @@
     "history": "Verlauf",
     "emptyHistory": "Noch keine Unterhaltungen.",
     "empty": "Stelle eine Frage zu diesem Projekt.",
+    "starters": {
+      "rankings": "Aktuelle Ranking-Änderungen erklären",
+      "visibility": "Sichtbarkeit zusammenfassen",
+      "competitors": "Wettbewerber untersuchen",
+      "keywords": "Keywords vorschlagen",
+      "tracking": "Tracking vorbereiten"
+    },
     "input": "Nachricht an den Assistenten",
     "send": "Senden",
     "stop": "Stoppen",
@@ -106,7 +113,11 @@
       "assistant_paused": "Der KI-Assistent ist vorerst pausiert. Versuch es später erneut.",
       "team_daily_limit": "Dein Team hat das Tageslimit für kostenpflichtige KI-Credits erreicht. Es setzt sich um Mitternacht UTC zurück. Antworten mit deinem eigenen Schlüssel funktionieren weiterhin.",
       "team_concurrency_limit": "In deinem Team läuft bereits die maximale Anzahl kostenpflichtiger KI-Antworten. Warte, bis eine abgeschlossen ist, und versuch es erneut.",
-      "activation_required": "Aktiviere einen kostenpflichtigen Tarif, um diese Aktion auszuführen."
+      "activation_required": "Aktiviere einen kostenpflichtigen Tarif, um diese Aktion auszuführen.",
+      "consent_required": "Stimmen Sie der Übermittlung von Daten an den KI-Anbieter zu, bevor Sie fragen.",
+      "free_questions_used": "Sie haben alle kostenlosen Fragen verbraucht.",
+      "free_budget_exhausted": "Die kostenlosen Fragen für diesen Monat sind aufgebraucht. Versuchen Sie es nächsten Monat erneut.",
+      "free_paused": "Kostenlose Fragen sind derzeit pausiert. Bitte versuchen Sie es später erneut."
     },
     "statuses": {
       "proposed": "Vorgeschlagen",

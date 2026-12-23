@@ -47,7 +47,8 @@ Sponsored by the [Neon Open Source Program](https://neon.com).
 
 - **Rank Tracker**: positions by market and device, scheduled runs, ranking
   history, alerts, and **Share of voice** against competitors.
-- **Keyword Research**: ideas with search volume, difficulty, trend, and intent.
+- **Keyword Research**: ideas with search volume, difficulty, trend, and intent,
+  plus weak spots in Google's top 10.
 - **Backlinks**: referring domains and new and lost links.
 - Domain Overview shows organic visibility, ranked keywords, and top pages.
   It is metered and requires a bring-your-own DataForSEO connection.

@@ -178,8 +178,7 @@ export async function loadSearchInsightsImportFacts(input: unknown) {
 }
 
 export type SearchImportActionResult =
-  | { ok: true; state: string }
-  | { message: string; ok: false; reason?: "activation_required" };
+  { ok: true; state: string } | { message: string; ok: false; reason?: "activation_required" };
 
 const transitionFailure = (transition: "pause" | "resume" | "retry") =>
   `Search data sync could not be ${transition === "retry" ? "retried" : `${transition}d`}. Refresh the page and try again.`;

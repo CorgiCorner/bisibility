@@ -105,8 +105,7 @@ function uniqueWhere(key: WindowFactsKey) {
 export type WindowFactsMiss = "absent" | "stale" | "unreadable" | "malformed";
 
 export type WindowFactsRead =
-  | { facts: SearchInsightsWindowFacts; kind: "hit" }
-  | { kind: "miss"; reason: WindowFactsMiss };
+  { facts: SearchInsightsWindowFacts; kind: "hit" } | { kind: "miss"; reason: WindowFactsMiss };
 
 /**
  * Read one window's facts. Every failure path is a miss, so the caller computes live: a row that

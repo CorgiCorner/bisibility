@@ -2,6 +2,7 @@ import "server-only";
 
 import { prisma } from "@/lib/db/prisma";
 import { pagePathForProject } from "@/lib/pages/page-path";
+import { resolvePageSpeedCredentials } from "@/lib/pagespeed/credentials";
 import type {
   CoreWebVitalsCardModel,
   CoreWebVitalsRow,
@@ -42,16 +43,8 @@ export async function readCoreWebVitalsCard(input: {
   projectId: string;
 }): Promise<CoreWebVitalsCardModel> {
   const empty = { passCount: 0, rows: [] };
-  const connection = await prisma.providerConnection.findFirst({
-    select: { id: true },
-    where: {
-      enabled: true,
-      projectId: input.projectId,
-      provider: "pagespeed",
-      status: "connected",
-    },
-  });
-  if (!connection) return { connected: false, desktop: empty, mobile: empty };
+  const credentials = await resolvePageSpeedCredentials(input.projectId, new Date());
+  if (!credentials) return { connected: false, desktop: empty, mobile: empty };
 
   const seen = new Set<string>();
   const sample: { path: string }[] = [];

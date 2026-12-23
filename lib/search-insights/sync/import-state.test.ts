@@ -148,7 +148,7 @@ describe("markImportFailed", () => {
     expect(mocks.prisma.searchAnalyticsImport.updateMany).toHaveBeenLastCalledWith({
       data: { state: "failed" },
       where: {
-        pausedReason: { not: "user" },
+        OR: [{ pausedReason: null }, { pausedReason: { not: "user" } }],
         projectId: "project_1",
         property: "sc-domain:example.com",
         source: "gsc",

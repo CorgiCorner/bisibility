@@ -3,12 +3,7 @@ import type { ImportObservabilityFacts } from "@/lib/search-insights/queries/imp
 
 /** None of these is an error: active import work is a limitation, while pauses can retry. */
 export type ImportProgressState =
-  | "done"
-  | "none"
-  | "paused"
-  | "running"
-  | "waiting"
-  | "waiting_for_first_data";
+  "done" | "none" | "paused" | "running" | "waiting" | "waiting_for_first_data";
 
 export type ImportProgress = {
   consecutiveDays: number;

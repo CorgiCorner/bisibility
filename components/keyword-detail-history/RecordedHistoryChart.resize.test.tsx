@@ -35,7 +35,7 @@ describe("recorded chart responsive geometry", () => {
     const svg = container.querySelector("svg");
     if (!svg) throw new Error("Expected plotted history");
     expect(svg.querySelector("polyline")).toHaveAttribute("stroke", "var(--accent)");
-    expect(svg.querySelector("foreignObject button")).toHaveStyle({
+    expect(svg.querySelector("foreignObject button")).toHaveInlineStyle({
       backgroundColor: "var(--accent)",
     });
     let width = 1800;

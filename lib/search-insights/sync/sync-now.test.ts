@@ -14,8 +14,12 @@ const requestAccess = vi.hoisted(() => ({
     async (_tx: unknown, _projectId: string): Promise<void> => {},
   ),
 }));
+const syncCooldown = vi.hoisted(() =>
+  vi.fn(async (_projectId: string, _source: string, defaultMs: number) => defaultMs),
+);
 vi.mock("@/lib/operations/access-extension", () => ({
   ...requestAccess,
+  syncRequestCooldownMs: syncCooldown,
   withRequestAccessScope: <T>(run: () => Promise<T>) => run(),
 }));
 beforeEach(() => {
@@ -236,10 +240,13 @@ describe("requestSearchInsightsSync", () => {
     await expect(requestSearchInsightsSync(input)).resolves.toEqual({ status: "queued" });
   });
 
-  it("requeues a failed import for backfill instead of stamping incremental intent", async () => {
+  it.each([
+    { pausedReason: null, state: "failed" },
+    { pausedReason: "error", state: "paused" },
+  ])("requeues a $state import for backfill instead of incremental intent", async (stopped) => {
     mocks.loadImportRow.mockResolvedValue({
+      ...stopped,
       lastSyncStartedAt: dateFromFrozenNow({ minutes: -6 }),
-      state: "failed",
       workflowId: null,
     });
 

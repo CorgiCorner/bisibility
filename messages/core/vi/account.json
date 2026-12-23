@@ -86,7 +86,7 @@
     },
     "privacy": {
       "action": "Xem lại lựa chọn",
-      "description": "Xem lại hoặc thay đổi các lựa chọn không bắt buộc về phân tích và ghi lại phiên thiết lập được lưu trong trình duyệt này.",
+      "description": "Xem lại hoặc thay đổi các lựa chọn không bắt buộc về phân tích và phát lại phiên thiết lập được lưu trong trình duyệt này.",
       "title": "Lựa chọn quyền riêng tư"
     },
     "security": {
@@ -266,7 +266,8 @@
           "write": "Thay đổi dữ liệu dự án",
           "admin": "Quản lý dự án và quyền truy cập",
           "tokens": "Tạo token API",
-          "other": "Quyền bổ sung: {scope}"
+          "other": "Quyền bổ sung: {scope}",
+          "assistant": "Sử dụng trợ lý AI"
         }
       }
     },

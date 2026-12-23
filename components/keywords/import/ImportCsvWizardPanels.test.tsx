@@ -2,6 +2,7 @@ import { ToastProvider } from "@/components/ui/Toast";
 import { renderWithProjectRankTrackerMessages as render } from "@/i18n/test-support/render-with-feature-messages";
 import { keywordImportTemplateCsv } from "@/lib/keywords/import-csv-template";
 import { stubBlobDownload } from "@/tests/blob-download";
+import { stubElementSize } from "@/tests/element-size";
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
@@ -23,9 +24,7 @@ function renderTemplate() {
 }
 
 function mockPreviewViewport() {
-  vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(320);
-  vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(320);
-  vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(456);
+  stubElementSize({ height: 456, width: 320 });
 }
 
 describe("ImportCsvWizardPanels", () => {

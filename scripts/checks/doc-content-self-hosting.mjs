@@ -19,6 +19,7 @@ export function checkSelfHostingContract(root, docsRoot) {
     "self-hosting/docker.mdx",
     "self-hosting/upgrades.mdx",
     "self-hosting/railway.mdx",
+    "self-hosting/neon.mdx",
     "self-hosting/temporal.mdx",
     "self-hosting/configuration.mdx",
     "self-hosting/google-oauth.mdx",

@@ -5,18 +5,17 @@ import { validateReturnTo } from "@/lib/auth/return-to";
 import { prisma } from "@/lib/db/prisma";
 import { GoogleOAuthInstallError } from "@/lib/integrations/google-oauth-failure";
 import { assertRequestAccess } from "@/lib/operations/access-extension";
-import { decryptProviderCredentials, decryptSecret, encryptSecret } from "@/lib/providers/crypto";
+import { decryptSecret, encryptSecret } from "@/lib/providers/crypto";
 import { cookies } from "next/headers";
 import { z } from "zod";
 import {
-  exchangeGoogleCode,
   GOOGLE_AUTHORIZE_URL,
   type GoogleProviderId,
-  googleAccountEmail,
   googleAnalyticsScopes,
   googleClientId,
   googleRedirectUri,
 } from "./google-client";
+import { exchangeGoogleGrant } from "./google-oauth-exchange";
 import { storePendingGoogleOAuth } from "./google-oauth-pending";
 import { normalizeGa4PropertyId, normalizeGscProperty } from "./property-id";
 
@@ -107,7 +106,7 @@ export function googleOAuthReturnContextFromState(raw: string | null) {
   }
 }
 
-function googleAuthorizeUrl(input: {
+export function googleAuthorizeUrl(input: {
   provider: GoogleProviderId;
   redirectUri: string;
   state: string;
@@ -244,43 +243,12 @@ export async function completeGoogleOAuthInstall(input: {
   const where = { projectId_provider: { projectId: project.id, provider: state.provider } };
   const before = await prisma.providerConnection.findUnique({ where });
   await assertRequestAccess(project.id, { provider: state.provider });
-  let exchanged: Awaited<ReturnType<typeof exchangeGoogleCode>>;
-  try {
-    exchanged = await exchangeGoogleCode(code, state.redirectUri);
-  } catch (error) {
-    throw new GoogleOAuthInstallError(
-      "token_exchange",
-      error instanceof Error ? error.message : "Google token exchange failed.",
-      failureContext,
-    );
-  }
-  // A refresh token already stored for this project/provider is the fallback when Google does
-  // not send a new one; a decryption failure of that stored blob is its own classified reason.
-  let refreshToken = exchanged.refreshToken;
-  if (refreshToken == null) {
-    try {
-      refreshToken = decryptProviderCredentials(before?.credentialsEncrypted).apiKey ?? null;
-    } catch (error) {
-      throw new GoogleOAuthInstallError(
-        "credentials_decrypt",
-        error instanceof Error ? error.message : "Stored Google credentials could not be read.",
-        failureContext,
-      );
-    }
-  }
-  if (!refreshToken) {
-    throw new GoogleOAuthInstallError(
-      "no_refresh_token",
-      "Google did not return a refresh token. Remove app access and reconnect.",
-      failureContext,
-    );
-  }
-  let accountEmail: string | null = null;
-  try {
-    accountEmail = await googleAccountEmail(exchanged.accessToken);
-  } catch {
-    // The profile label is optional; a user-info failure must not discard a valid OAuth grant.
-  }
+  const { accountEmail, refreshToken } = await exchangeGoogleGrant({
+    code,
+    failureContext,
+    redirectUri: state.redirectUri,
+    storedCredentials: before?.credentialsEncrypted,
+  });
   try {
     await storePendingGoogleOAuth({
       ...(accountEmail ? { accountEmail } : {}),

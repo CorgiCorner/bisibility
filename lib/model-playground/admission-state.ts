@@ -7,12 +7,7 @@ export const MODEL_IN_FLIGHT_MS =
   MODEL_TRANSPORT_LIMITS.timeoutMs + MODEL_EVIDENCE_COMMIT_MARGIN_MS;
 
 export type ModelAttemptState =
-  | "admitted"
-  | "in_flight"
-  | "stale_unknown"
-  | "observed"
-  | "refused"
-  | "acknowledged_unknown";
+  "admitted" | "in_flight" | "stale_unknown" | "observed" | "refused" | "acknowledged_unknown";
 export type ModelAttemptLifecycle = {
   dispatchedAt: Date | null;
   observedAt: Date | null;

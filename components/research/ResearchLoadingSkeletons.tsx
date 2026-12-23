@@ -18,6 +18,7 @@ const tableHeaderKeys = [
   "select",
   "keyword",
   "volume",
+  "weak-spots",
   "trend",
   "difficulty",
   "cpc",
@@ -26,7 +27,7 @@ const tableHeaderKeys = [
 ] as const;
 const tableRowKeys = ["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10"] as const;
 const tableGrid =
-  "grid grid-cols-[50px_minmax(210px,1.5fr)_92px_102px_68px_78px_96px_104px] items-center";
+  "grid grid-cols-[50px_minmax(210px,1.5fr)_92px_172px_102px_68px_78px_96px_104px] items-center";
 
 function SearchCardLoading() {
   const t = useTranslations("projectResearch.search");
@@ -75,7 +76,7 @@ function ResultsTableLoading() {
         <Bar className="ml-auto h-8 w-[84px]" />
       </div>
       <div className="min-w-0 overflow-x-auto">
-        <div className="min-w-[930px]">
+        <div className="min-w-[1102px]">
           <div
             className={cn(tableHeaderBorderClassName, tableGrid, "h-[42px] bg-bg-sunken px-2")}
             data-table-header-border="header"
@@ -95,6 +96,7 @@ function ResultsTableLoading() {
               <Bar className="size-4 rounded-control" />
               <Bar className={cn("h-3.5", rowIndex % 2 === 0 ? "w-[72%]" : "w-[58%]")} />
               <Bar className="h-3 w-12" />
+              <Bar className="h-5 w-[118px] rounded-full" />
               <Bar className="h-6 w-[74px]" />
               <Bar className="h-6 w-10 rounded-full" />
               <Bar className="h-3 w-11" />

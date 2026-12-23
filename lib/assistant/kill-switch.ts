@@ -3,7 +3,7 @@ import { type AuditClient, writeAudit } from "@/lib/auth/audit";
 import { prisma } from "@/lib/db/prisma";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import { AssistantRequestError } from "./access";
-import type { FundingMode } from "./wire";
+import type { RunFundingMode } from "./wire";
 
 /**
  * Runtime kill switch for AI provider calls, stored as an instance setting so it changes without a
@@ -42,9 +42,9 @@ export const KILL_SWITCH_RANK: Readonly<Record<AssistantKillSwitch, number>> = {
 export const HOSTED_OFF_LEVEL = "hosted_off" satisfies AssistantKillSwitch;
 
 /**
- * Which paid calls the "hosted_off" level stops. Today: the assistant's calls on the platform's
- * LLM provider keys (funding "credits"). DataForSEO's LLM responses are deliberately not covered
- * (owner decision B5); adding another family later means adding it here and calling
+ * Which paid calls the "hosted_off" level stops. Today: the assistant's calls on the platform's LLM
+ * provider keys (funding "credits" and "free"). DataForSEO's LLM responses are deliberately not
+ * covered (owner decision B5); adding another family later means adding it here and calling
  * killSwitchStops() from that family's dispatch gate.
  */
 export type KillSwitchScope = "platform_llm";
@@ -111,9 +111,9 @@ export type KillSwitchRaiseMeta = {
 
 /**
  * Moves the switch up to `target` and never down: a level already at or above the target (for
- * example "all_off" set by an admin) is left as it is and nothing is audited. Lowering stays an audited
- * admin action. Run it inside the caller's transaction so the read, the write and the audit record
- * commit together.
+ * example "all_off" set by an admin) is left as it is and nothing is audited. Lowering stays an
+ * audited admin action. Run it inside the caller's transaction so the read, the write and the audit
+ * record commit together.
  */
 export async function raiseKillSwitch(
   client: SettingsClient & AuditClient,
@@ -144,16 +144,16 @@ export async function raiseKillSwitch(
 }
 
 /** The refusal a turn on this funding gets at this switch level, or null to proceed. */
-export function killSwitchRefusal(level: AssistantKillSwitch, funding: FundingMode) {
+export function killSwitchRefusal(level: AssistantKillSwitch, funding: RunFundingMode) {
   if (level === "all_off") return "assistant_paused" as const;
-  // Funding "credits" is the only assistant path that runs on platform LLM keys.
-  if (funding === "credits" && killSwitchStops(level, "platform_llm"))
-    return "credits_paused" as const;
+  // Credits and free questions both run on platform LLM keys.
+  if (funding !== "byok" && killSwitchStops(level, "platform_llm"))
+    return funding === "free" ? ("free_paused" as const) : ("credits_paused" as const);
   return null;
 }
 
 /** Throws the user-facing refusal before anything is reserved or sent. */
-export async function assertAssistantNotKilled(funding: FundingMode, client?: SettingsClient) {
+export async function assertAssistantNotKilled(funding: RunFundingMode, client?: SettingsClient) {
   const code = killSwitchRefusal(await readAssistantKillSwitch(client), funding);
   if (code) throw new AssistantRequestError(code, 503);
 }

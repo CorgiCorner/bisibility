@@ -231,6 +231,36 @@
       "difficultyUnavailable": "KD pole saadaval",
       "cpcUnavailable": "CPC pole saadaval",
       "trendAria": "Märksõna {keyword} igakuine mahutrend"
+    },
+    "weakSpots": {
+      "column": "Nõrgad saidid",
+      "count": "{count, plural, one {# nõrk} other {# nõrka}}",
+      "from": "alates {position}. kohast",
+      "none": "Nõrku pole",
+      "unchecked": "Kontrollimata",
+      "unknown": "Tugevus teadmata",
+      "find": "Leia nõrgad saidid ({count, number})",
+      "limit": "Korraga kuni {limit, number} märksõna",
+      "title": "Kes on täna Google'is",
+      "hint": "Kontrolli, kas esikümnes on väikseid saite, millest saad mööduda.",
+      "check": "Kontrolli seda märksõna",
+      "again": "Värskenda kohe",
+      "hard": "Ühtegi nõrka saiti pole. Siin on raskem läbi lüüa.",
+      "verdict": "{count, plural, one {# nõrk sait} other {# nõrka saiti}} esikümnes, kõrgeim {position}. kohal.",
+      "verdictUnknown": "{count, plural, one {# saidi} other {# saidi}} tugevus on teadmata, nii et nõrku saite võib siin siiski olla.",
+      "weak": "Nõrk",
+      "own": "Sinu sait",
+      "address": "Aadress pole saadaval",
+      "caption": "Arv näitab domeeni tugevust vahemikus 0 kuni 1000 linkide põhjal, allikas DataForSEO. Kontrollitud {date}.",
+      "filters": "Nõrgad saidid Google'is",
+      "top": "Nõrk sait esimese {top} seas",
+      "threshold": "Nõrk tähendab domeeni tugevust alla",
+      "quote": "Google'i tulemused ja domeenide tugevus: {count, plural, one {# märksõna} other {# märksõna}}",
+      "confirm": "Kontrolli",
+      "running": "Otsime nõrku saite",
+      "partial": "Kontrollimata jäi {failed, number} märksõna, kokku oli {total, plural, one {# märksõna} other {# märksõna}}. Võid uuesti proovida.",
+      "unavailable": "Positsioonid on salvestatud, kuid DataForSEO ei tagastanud domeenide tugevust. Kontrolli, kas sinu DataForSEO kontol on juurdepääs Backlinks API-le.",
+      "inProgress": "Neid märksõnu juba kontrollitakse. Proovi hetke pärast uuesti."
     }
   }
 }

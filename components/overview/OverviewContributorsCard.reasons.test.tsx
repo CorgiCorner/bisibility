@@ -12,14 +12,14 @@ import ja from "@/messages/core/ja/project-dashboard.json";
 import jaShared from "@/messages/core/ja/shared.json";
 import pl from "@/messages/core/pl/project-dashboard.json";
 import plShared from "@/messages/core/pl/shared.json";
+import { stubElementSize } from "@/tests/element-size";
 import { render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { OverviewContributorsCard } from "./OverviewContributorsCard";
 import { ProjectDashboardMessages } from "./ProjectDashboardMessages";
 
 beforeEach(() => {
-  vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(322);
-  vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(800);
+  stubElementSize({ height: 322, width: 800 });
 });
 afterEach(() => vi.restoreAllMocks());
 

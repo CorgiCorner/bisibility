@@ -231,6 +231,36 @@
       "difficultyUnavailable": "KD no disponible",
       "cpcUnavailable": "CPC no disponible",
       "trendAria": "Tendencia mensual del volumen de {keyword}"
+    },
+    "weakSpots": {
+      "column": "Sitios débiles",
+      "count": "{count, plural, one {# débil} many {# débiles} other {# débiles}}",
+      "from": "desde el puesto {position}",
+      "none": "Ninguno débil",
+      "unchecked": "Sin comprobar",
+      "unknown": "Fuerza desconocida",
+      "find": "Buscar sitios débiles ({count, number})",
+      "limit": "Hasta {limit, number} palabras clave a la vez",
+      "title": "Quién aparece hoy en Google",
+      "hint": "Comprueba si entre los 10 primeros hay sitios pequeños que puedas superar.",
+      "check": "Comprobar esta palabra clave",
+      "again": "Actualizar ahora",
+      "hard": "Ningún sitio débil. Aquí es más difícil abrirse paso.",
+      "verdict": "{count, plural, one {# sitio débil} many {# de sitios débiles} other {# sitios débiles}} en el top 10, el mejor en el puesto {position}.",
+      "verdictUnknown": "No conocemos la fuerza de {count, plural, one {# sitio} many {# de sitios} other {# sitios}}, así que aún puede haber sitios débiles.",
+      "weak": "Débil",
+      "own": "Tu sitio",
+      "address": "Dirección no disponible",
+      "caption": "El número es la fuerza del dominio de 0 a 1000 según sus enlaces, de DataForSEO. Comprobado: {date}.",
+      "filters": "Sitios débiles en Google",
+      "top": "Sitio débil en el top {top}",
+      "threshold": "Débil si la fuerza del dominio es inferior a",
+      "quote": "Resultados de Google y fuerza de dominio para {count, plural, one {# palabra clave} many {# de palabras clave} other {# palabras clave}}",
+      "confirm": "Comprobar",
+      "running": "Buscando sitios débiles",
+      "partial": "No se han podido comprobar {failed, number} de {total, plural, one {# palabra clave} many {# de palabras clave} other {# palabras clave}}. Puedes volver a intentarlo.",
+      "unavailable": "Las posiciones se han guardado, pero DataForSEO no ha devuelto la fuerza de los dominios. Comprueba que tu cuenta de DataForSEO tenga acceso a la Backlinks API.",
+      "inProgress": "Estas palabras clave ya se están comprobando. Vuelve a intentarlo en un momento."
     }
   }
 }

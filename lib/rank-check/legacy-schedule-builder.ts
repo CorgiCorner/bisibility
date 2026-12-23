@@ -59,7 +59,9 @@ export function buildRankCheckScheduleSpec(schedule: RankCheckScheduleInput, key
   if (schedule.frequency === "daily") {
     return {
       ...common,
-      intervals: [{ every: "1 day", offset: stableIntervalPhaseMs(keywordId, DAILY_INTERVAL_MS) }],
+      intervals: [
+        { every: "1 day" as const, offset: stableIntervalPhaseMs(keywordId, DAILY_INTERVAL_MS) },
+      ],
     };
   }
 
@@ -67,7 +69,7 @@ export function buildRankCheckScheduleSpec(schedule: RankCheckScheduleInput, key
     return {
       ...common,
       intervals: [
-        { every: "7 days", offset: stableIntervalPhaseMs(keywordId, WEEKLY_INTERVAL_MS) },
+        { every: "7 days" as const, offset: stableIntervalPhaseMs(keywordId, WEEKLY_INTERVAL_MS) },
       ],
     };
   }

@@ -1,3 +1,4 @@
+import { stubElementSize } from "@/tests/element-size";
 import { view } from "./search-insights-row-test-fixtures";
 
 export { deferred, pageRows, queryRows, view } from "./search-insights-row-test-fixtures";
@@ -9,7 +10,7 @@ import type { SearchInsightsImportState } from "@/lib/search-insights/queries/co
 import type { SearchInsightsFirstView } from "@/lib/search-insights/queries/first-view";
 import type { SearchInsightsSignals } from "@/lib/search-insights/queries/signals";
 import { screen, within } from "@testing-library/react";
-import { vi } from "vitest";
+import { beforeEach, vi } from "vitest";
 import { SearchInsightsBody } from "./SearchInsightsBody";
 import { SearchInsightsSessionsCard } from "./SearchInsightsSessionsCard";
 import { SearchInsightsSignalChips } from "./SearchInsightsSignalChips";
@@ -19,12 +20,9 @@ const mocks = vi.hoisted(() => ({ track: vi.fn() }));
 vi.mock("@/lib/analytics/client", () => ({ track: mocks.track }));
 
 // The cards now hold their tables in `layout="fill"`, whose body is virtualized. jsdom reports a
-// zero-height scroll element, so it renders no rows; a fixed offsetHeight lets the range resolve.
-Object.defineProperty(HTMLElement.prototype, "offsetHeight", {
-  configurable: true,
-  get() {
-    return 1200;
-  },
+// zero-height scroll element, so it renders no rows; a fixed height lets the range resolve.
+beforeEach(() => {
+  stubElementSize({ height: 1200 });
 });
 
 export function analyticsMock() {

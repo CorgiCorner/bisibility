@@ -13,6 +13,7 @@ import {
   type TrendCellProps,
 } from "@/components/projects/ProjectMetricVisuals";
 import { Button } from "@/components/ui/Button";
+import { gscInstallUrl } from "@/lib/providers/analytics/gsc-install-url";
 import type { ProjectOverviewItem } from "@/lib/queries/projects-overview";
 import { appPath } from "@/lib/routing/app-path";
 import { useTranslations } from "next-intl";
@@ -227,9 +228,8 @@ export function SearchConsolePanel({ project }: Readonly<{ project: ProjectOverv
   const t = useTranslations("shell.projectsOverview");
   const { gsc } = project;
   if (!gsc.connected && gsc.clicks === null) {
-    const href = project.domainVerified
-      ? appPath(project.publicId, "search-console")
-      : appPath(project.publicId, "getting-started");
+    const returnTo = appPath(project.publicId, "search-console");
+    const href = project.domainVerified ? returnTo : gscInstallUrl(project.publicId, returnTo);
     return (
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-4">
         <p className="m-0 text-xs text-fg-muted">{t("gscPrompt")}</p>

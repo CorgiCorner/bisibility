@@ -9,8 +9,9 @@ export function ProviderCardDescription({
   const t = useTranslations("projectIntegrations.provider");
   const funding = useTranslations("projectIntegrations.billingSources");
   if (provider.credentialSource === "hosted") return null;
-  const description =
-    provider.kind === "model"
+  const description = provider.included
+    ? t("pagespeedIncludedDescription")
+    : provider.kind === "model"
       ? funding("ownHelp")
       : provider.id === "dataforseo"
         ? t("dataforseoDescription")

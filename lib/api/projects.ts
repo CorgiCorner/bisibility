@@ -2,12 +2,14 @@ import { closeProjectIncidentsSilently } from "@/lib/notifications/close-project
 import { projectScopes } from "./context";
 import "server-only";
 
+import { trackApiEvent } from "@/lib/analytics/api-server";
 import { writeAudit } from "@/lib/auth/audit";
 import { authorize } from "@/lib/auth/authorize";
 import { prisma } from "@/lib/db/prisma";
 import { computeProjectReadiness, type ReadinessConnection } from "@/lib/projects/readiness";
 import { providerChainOrderBy } from "@/lib/rank-check/provider-chain-order";
 import { createProjectSchema, domainSchema } from "@/lib/schemas/project";
+import { requestAnalyticsIdentity } from "./analytics-context";
 import { projectAuditResource } from "./audit-resources";
 import type { ApiContext, PersonalApiContext } from "./context";
 import { forbidden, projectMatches } from "./context";
@@ -96,6 +98,11 @@ export async function createProjectForUser(ctx: PersonalApiContext) {
   const data = parseApiInput(apiCreateProjectSchema, objectBody(body));
   try {
     const project = await createProjectRecord(data, ctx.auth.user.id);
+    await trackApiEvent(
+      requestAnalyticsIdentity(ctx.auth, project.publicId, ctx.req.headers),
+      "project_created",
+      { has_domain: Boolean(project.domain) },
+    );
     return resourceResponse(projectResource(project), { headers: ctx.headers, status: 201 });
   } catch (error) {
     if (!(error instanceof ProjectLimitExceededError)) throw error;

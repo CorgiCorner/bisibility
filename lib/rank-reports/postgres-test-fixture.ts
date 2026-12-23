@@ -95,6 +95,11 @@ export async function rankReportTestDatabase(
         });
       },
     };
+    await db.projectDefaults.upsert({
+      where: { projectId: project.id },
+      create: { projectId: project.id, serpStopOnMatch: false },
+      update: { serpStopOnMatch: false },
+    });
     const epoch = await fixture.client.query(
       'SELECT "measurementPolicyEpoch"::text AS epoch FROM public.projects WHERE id=$1',
       [project.id],

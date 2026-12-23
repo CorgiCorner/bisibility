@@ -4,9 +4,18 @@ import { recordAppAction } from "@/lib/activity/app-mutation";
 import { requiredPublicAuditId, writeAudit } from "@/lib/auth/audit";
 import { prisma } from "@/lib/db/prisma";
 import { assertProjectWritable } from "@/lib/deployment/project-write-mode";
-import { auditTargets, checkPageVitals, selectedTargets } from "@/lib/pagespeed/check";
+import {
+  auditTargets,
+  checkPageVitals,
+  selectedTargets,
+  type VitalsCheckCode,
+  type VitalsTarget,
+} from "@/lib/pagespeed/check";
+import {
+  type PageSpeedCredentials,
+  resolvePageSpeedCredentials,
+} from "@/lib/pagespeed/credentials";
 import type { PageVitalsActionResult } from "@/lib/pagespeed/view";
-import { decryptProviderCredentials } from "@/lib/providers/crypto";
 import { appPath } from "@/lib/routing/app-path";
 import { trackedProjectDomain } from "@/lib/schemas/project";
 import { listSiteAudits, readSiteAudit } from "@/lib/site-audit/service";
@@ -41,13 +50,28 @@ async function authorize(projectId: string) {
   return { actor, project: project as ScopedProject };
 }
 
-async function pageSpeedKey(projectId: string) {
-  const connection = await prisma.providerConnection.findFirst({
-    select: { credentialsEncrypted: true },
-    where: { enabled: true, projectId, provider: "pagespeed", status: "connected" },
+/** A shared key is not the project's to fix, so its failures never read as a key problem. */
+function stopCode(source: PageSpeedCredentials["source"], code: Exclude<VitalsCheckCode, "ok">) {
+  return source === "hosted" && (code === "invalid_key" || code === "quota")
+    ? "included_unavailable"
+    : code;
+}
+
+async function runCheck(
+  projectId: string,
+  credentials: PageSpeedCredentials,
+  targets: readonly VitalsTarget[],
+): Promise<PageVitalsActionResult> {
+  const { checked, code } = await checkPageVitals({
+    acquire: credentials.source === "hosted" ? credentials.acquire : undefined,
+    apiKey: credentials.key,
+    projectId,
+    store: prisma,
+    targets,
   });
-  if (!connection?.credentialsEncrypted) return null;
-  return decryptProviderCredentials(connection.credentialsEncrypted).apiKey ?? null;
+  return code === "ok"
+    ? { checked, ok: true }
+    : { checked, code: stopCode(credentials.source, code), ok: false };
 }
 
 async function finish(
@@ -73,8 +97,8 @@ async function finish(
 export async function checkSiteAuditVitalsAction(input: unknown) {
   const data = parseActionInput(projectSchema, input);
   const { actor, project } = await authorize(data.projectId);
-  const key = await pageSpeedKey(project.id);
-  if (!key)
+  const credentials = await resolvePageSpeedCredentials(project.id, new Date());
+  if (!credentials)
     return finish(actor, project, "audit", { checked: 0, code: "not_connected", ok: false });
   const domain = trackedProjectDomain(project.domain);
   const history = domain ? await listSiteAudits(project.id) : [];
@@ -83,28 +107,15 @@ export async function checkSiteAuditVitalsAction(input: unknown) {
   if (!domain || targets.length === 0) {
     return finish(actor, project, "audit", { checked: 0, code: "no_sample", ok: false });
   }
-  const checked = await checkPageVitals({
-    apiKey: key,
-    projectId: project.id,
-    store: prisma,
-    targets,
-  });
-  return finish(
-    actor,
-    project,
-    "audit",
-    checked.code === "ok"
-      ? { checked: checked.checked, ok: true }
-      : { checked: checked.checked, code: checked.code, ok: false },
-  );
+  return finish(actor, project, "audit", await runCheck(project.id, credentials, targets));
 }
 
 /** Checks Core Web Vitals for selected Pages rows, at most 25 URLs. */
 export async function checkSelectedPageVitalsAction(input: unknown) {
   const data = parseActionInput(selectedSchema, input);
   const { actor, project } = await authorize(data.projectId);
-  const key = await pageSpeedKey(project.id);
-  if (!key)
+  const credentials = await resolvePageSpeedCredentials(project.id, new Date());
+  if (!credentials)
     return finish(actor, project, "pages", { checked: 0, code: "not_connected", ok: false });
   const domain = trackedProjectDomain(project.domain);
   const pages = domain
@@ -117,18 +128,5 @@ export async function checkSelectedPageVitalsAction(input: unknown) {
   if (!domain || targets.length === 0) {
     return finish(actor, project, "pages", { checked: 0, code: "no_sample", ok: false });
   }
-  const checked = await checkPageVitals({
-    apiKey: key,
-    projectId: project.id,
-    store: prisma,
-    targets,
-  });
-  return finish(
-    actor,
-    project,
-    "pages",
-    checked.code === "ok"
-      ? { checked: checked.checked, ok: true }
-      : { checked: checked.checked, code: checked.code, ok: false },
-  );
+  return finish(actor, project, "pages", await runCheck(project.id, credentials, targets));
 }

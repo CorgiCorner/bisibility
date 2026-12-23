@@ -11,6 +11,10 @@ import { Card } from "@/components/ui/Card";
 import { formatEstimateCents } from "@/lib/cost-estimate/project-estimate";
 import { formatDisplayMonthYear } from "@/lib/dates/format";
 import type { GroupedResearchRow } from "@/lib/keyword-research/grouping";
+import {
+  DEFAULT_WEAK_SPOT_THRESHOLD,
+  type WeakSpotThreshold,
+} from "@/lib/keyword-research/weak-spots";
 import type { ProjectCostContext } from "@/lib/queries/cost-calculator";
 import { appPath } from "@/lib/routing/app-path";
 import { PlusIcon as Plus } from "@phosphor-icons/react/dist/csr/Plus";
@@ -21,9 +25,11 @@ import { ResearchDetailSaveAction } from "./ResearchDetailSaveAction";
 import { ResearchIntentChip } from "./ResearchIntentChip";
 import { ResearchTrackingCostLine } from "./ResearchTrackingCostLine";
 import { ResearchUnavailableMetric } from "./ResearchUnavailableMetric";
+import { ResearchWeakSpots } from "./ResearchWeakSpots";
 import { chronologicalTrend, difficultyPillStyle } from "./research-results-model";
 import { researchTrackingCost, researchTrackingCostLine } from "./research-tracking-cost";
 import type { ResearchAddDraft } from "./research-workspace-model";
+import type { WeakSpotControls } from "./weak-spot-controls";
 
 type ResearchDetailPanelProps = {
   active: GroupedResearchRow | null;
@@ -35,7 +41,9 @@ type ResearchDetailPanelProps = {
   readOnly?: boolean;
   seed: string;
   costContext?: ProjectCostContext;
+  threshold?: WeakSpotThreshold;
   trackingMarketCount?: number;
+  weakSpots?: WeakSpotControls;
 };
 
 function metric(value: number | null, formatter = (item: number) => String(item)) {
@@ -60,7 +68,9 @@ export function ResearchDetailPanel({
   projectId,
   readOnly = false,
   seed,
+  threshold = DEFAULT_WEAK_SPOT_THRESHOLD,
   trackingMarketCount = 1,
+  weakSpots,
 }: Readonly<ResearchDetailPanelProps>) {
   const t = useTranslations("projectResearch.detail");
   const format = useFormatter();
@@ -137,6 +147,13 @@ export function ResearchDetailPanel({
               value={metric(active.competition, (value) => value.toFixed(2))}
             />
           </div>
+          <ResearchWeakSpots
+            controls={readOnly ? undefined : weakSpots}
+            keyword={active.keyword}
+            projectId={projectId}
+            serpStrength={active.serpStrength}
+            threshold={threshold}
+          />
           <div className="mt-5">
             <Eyebrow>{t("trend")}</Eyebrow>
             <div className="mt-2 h-[190px] min-w-0">

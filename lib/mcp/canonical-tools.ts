@@ -1,4 +1,5 @@
 import { aiSearchPerformanceTool } from "./ai-search-contract";
+import { keywordWeakSpotsTool } from "./keyword-weak-spots-contract";
 import { scheduleToolNames } from "./schedule-tool-scope";
 import { promptTrackerToolNames } from "./tracking-contract";
 
@@ -129,7 +130,14 @@ export const MCP_TOOL_NAMES = [
   "get_search_performance_totals",
   "get_measurement_policy",
   "configure_measurement_policy",
+  "list_project_summaries",
+  "refresh_project_data",
+  "get_project_overview",
+  "list_rank_movers",
+  "get_site_audit_run",
+  "cancel_site_audit_run",
   aiSearchPerformanceTool.name,
+  keywordWeakSpotsTool.name,
 ] as const;
 
 // Phase C ships list_stored_reports and get_stored_report in the standalone
@@ -148,6 +156,7 @@ const canonicalNames = new Set<string>([
 const internalNameOverrides: Record<string, string> = {
   get_keyword_metrics: "get_keyword_metrics",
   research_keywords: "research_keywords",
+  find_keyword_weak_spots: "find_keyword_weak_spots",
 };
 
 export function internalMcpToolName(name: string) {

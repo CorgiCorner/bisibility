@@ -16,7 +16,11 @@ import {
   TRUNCATED_TEXT_MARKER,
 } from "./telemetry-url-scrub";
 
-const sdk = vi.hoisted(() => ({ init: vi.fn(), captureRouterTransitionStart: vi.fn() }));
+const sdk = vi.hoisted(() => ({
+  init: vi.fn(),
+  captureRouterTransitionStart: vi.fn(),
+  withStaticSpan: vi.fn((hook: unknown) => hook),
+}));
 vi.mock("@sentry/nextjs", () => sdk);
 
 // 43 base64url characters, the shape of a link secret carried in a fragment.
@@ -113,6 +117,9 @@ describe("Sentry payload scrubbing", () => {
     const { errorReportingReady } = await import("@/instrumentation-client");
     await errorReportingReady;
     const options = sdk.init.mock.calls[0][0];
+    // The SDK calls the transaction and span hooks only in this mode, and only a wrapped span hook.
+    expect(options.traceLifecycle).toBe("static");
+    expect(sdk.withStaticSpan).toHaveBeenCalledWith(options.beforeSendSpan);
     const crumb = options.beforeBreadcrumb({ category: "navigation", data: { from: page } });
     const error = options.beforeSend({ type: undefined, request: { url: page } });
     const transaction = options.beforeSendTransaction({

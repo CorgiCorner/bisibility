@@ -231,6 +231,36 @@
       "difficultyUnavailable": "KDは取得できません",
       "cpcUnavailable": "CPCは取得できません",
       "trendAria": "{keyword}の月別ボリュームトレンド"
+    },
+    "weakSpots": {
+      "column": "弱いサイト",
+      "count": "{count, plural, other {弱い #件}}",
+      "from": "{position}位から",
+      "none": "弱いサイトなし",
+      "unchecked": "未チェック",
+      "unknown": "強さ不明",
+      "find": "弱いサイトを探す（{count, number}）",
+      "limit": "一度に{limit, number}件まで",
+      "title": "今日Googleに表示されているサイト",
+      "hint": "上位10件に、追い抜けそうな小さなサイトがあるか確認しましょう。",
+      "check": "このキーワードをチェック",
+      "again": "今すぐ更新",
+      "hard": "弱いサイトは1つもありません。上位に入るのは難しめです。",
+      "verdict": "トップ10に弱いサイトが{count, plural, other {#件}}、最高は{position}位です。",
+      "verdictUnknown": "{count, plural, other {#件}}のサイトの強さが不明なため、弱いサイトが含まれている可能性があります。",
+      "weak": "弱い",
+      "own": "自分のサイト",
+      "address": "アドレスを取得できません",
+      "caption": "数値はリンクに基づくドメインの強さ（0〜1000）で、DataForSEOのデータです。チェック日: {date}",
+      "filters": "Googleの弱いサイト",
+      "top": "トップ{top}に弱いサイト",
+      "threshold": "弱いとみなすドメインの強さ（未満）",
+      "quote": "{count, plural, other {#件}}のキーワードのGoogle検索結果とドメインの強さ",
+      "confirm": "チェック",
+      "running": "弱いサイトを探しています",
+      "partial": "{total, plural, other {#件}}中{failed, number}件のキーワードをチェックできませんでした。もう一度お試しいただけます。",
+      "unavailable": "順位は保存されましたが、DataForSEOからドメインの強さが返されませんでした。DataForSEOアカウントでBacklinks APIを利用できるか確認してください。",
+      "inProgress": "これらのキーワードはすでにチェック中です。少し待ってからもう一度お試しください。"
     }
   }
 }

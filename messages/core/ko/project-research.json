@@ -231,6 +231,36 @@
       "difficultyUnavailable": "KD 확인 불가",
       "cpcUnavailable": "CPC 확인 불가",
       "trendAria": "{keyword}의 월간 검색량 추이"
+    },
+    "weakSpots": {
+      "column": "약한 사이트",
+      "count": "{count, plural, other {약함 #개}}",
+      "from": "{position}위부터",
+      "none": "약한 사이트 없음",
+      "unchecked": "확인 안 함",
+      "unknown": "강도 알 수 없음",
+      "find": "약한 사이트 찾기 ({count, number})",
+      "limit": "한 번에 최대 {limit, number}개 키워드",
+      "title": "오늘 Google에 나오는 사이트",
+      "hint": "상위 10개 안에 앞지를 수 있는 작은 사이트가 있는지 확인해 보세요.",
+      "check": "이 키워드 확인",
+      "again": "지금 새로고침",
+      "hard": "약한 사이트가 하나도 없어요. 상위에 오르기가 더 어려워요.",
+      "verdict": "상위 10개 중 약한 사이트 {count, plural, other {#개}}, 최고 {position}위예요.",
+      "verdictUnknown": "사이트 {count, plural, other {#개}}의 강도를 알 수 없어서, 약한 사이트가 있을 수도 있어요.",
+      "weak": "약함",
+      "own": "내 사이트",
+      "address": "주소를 확인할 수 없음",
+      "caption": "숫자는 링크를 기준으로 한 도메인 강도(0~1000)이며 DataForSEO에서 가져왔어요. 확인 날짜: {date}",
+      "filters": "Google의 약한 사이트",
+      "top": "상위 {top}위 안에 약한 사이트",
+      "threshold": "약함 기준: 도메인 강도가 다음보다 낮을 때",
+      "quote": "키워드 {count, plural, other {#개}}의 Google 검색결과와 도메인 강도",
+      "confirm": "확인",
+      "running": "약한 사이트를 찾는 중",
+      "partial": "키워드 {total, plural, other {#개}} 중 {failed, number}개를 확인하지 못했어요. 다시 시도할 수 있어요.",
+      "unavailable": "순위는 저장했지만 DataForSEO에서 도메인 강도를 받지 못했어요. DataForSEO 계정에서 Backlinks API를 사용할 수 있는지 확인하세요.",
+      "inProgress": "이 키워드는 이미 확인 중이에요. 잠시 후 다시 시도하세요."
     }
   }
 }

@@ -20,6 +20,7 @@ export function buildMcpToolDefinitions(
     tool("listRankedKeywordSuggestions", schemas.listRankedKeywordSuggestions),
     tool("research_keywords", schemas.researchKeywords),
     tool("get_keyword_metrics", schemas.getKeywordMetrics),
+    tool("find_keyword_weak_spots", schemas.findKeywordWeakSpots),
     tool("listTrafficSnapshots", schemas.listTrafficSnapshots),
     tool("listSearchPerformanceQueryStats", schemas.listSearchPerformanceQueryStats),
     tool("listSearchIndexSitemaps", schemas.listSearchIndexSitemaps),

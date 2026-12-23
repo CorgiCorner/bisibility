@@ -43,6 +43,13 @@
     "history": "履歴",
     "emptyHistory": "会話履歴はまだありません。",
     "empty": "このプロジェクトについて質問してください。",
+    "starters": {
+      "rankings": "最近の順位変動を説明",
+      "visibility": "可視性を要約",
+      "competitors": "競合を調査",
+      "keywords": "キーワードを提案",
+      "tracking": "トラッキングを準備"
+    },
     "input": "アシスタントにメッセージを入力",
     "send": "送信",
     "stop": "停止",
@@ -106,7 +113,11 @@
       "assistant_paused": "AIアシスタントは現在一時停止中です。しばらくしてから再度お試しください。",
       "team_daily_limit": "チームの有料AIクレジットの本日の上限に達しました。0:00（UTC）にリセットされます。独自キーでの回答は引き続き利用できます。",
       "team_concurrency_limit": "チームで同時実行できる有料AI回答の上限に達しています。いずれかが完了してからもう一度お試しください。",
-      "activation_required": "この操作を実行するには有料プランを有効にしてください。"
+      "activation_required": "この操作を実行するには有料プランを有効にしてください。",
+      "consent_required": "質問する前に、AI プロバイダーへのデータ送信に同意してください。",
+      "free_questions_used": "無料の質問をすべて使い切りました。",
+      "free_budget_exhausted": "今月の無料の質問は上限に達しました。来月もう一度お試しください。",
+      "free_paused": "無料の質問は現在一時停止中です。後でもう一度お試しください。"
     },
     "statuses": {
       "proposed": "提案済み",

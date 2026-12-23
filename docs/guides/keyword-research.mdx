@@ -9,6 +9,8 @@ per click. It uses your DataForSEO connection and does not start rank checks.
 ## Before you begin
 
 - Connect DataForSEO in [Providers](/integrations).
+- To find weak spots with your own DataForSEO account, make sure it can use the
+  DataForSEO Backlinks API.
 - Read [Research costs](/guides/research-costs) to see how lookups are priced
   and reused.
 
@@ -31,6 +33,35 @@ per click. It uses your DataForSEO connection and does not start rank checks.
 Each row shows **Keyword**, **Volume**, **Trend**, **Keyword difficulty** (**KD**),
 **CPC**, **Intent**, and **Source**. Phrases you already track are marked **Tracked**.
 Use **Export** for CSV or JSON.
+
+## Find weak spots
+
+A weak spot is a site in Google's top 10 with few links behind it. If one already
+ranks, a small site can often compete for the phrase too.
+
+1. Select up to 100 rows.
+2. Choose **Find weak spots**. The dialog shows the price before anything runs.
+3. Select **Check**. The **Weak spots** column shows how many weak sites are in the
+   top 10 and where the first one ranks.
+4. Select a keyword to see **Who ranks on Google today**: each site with its domain
+   strength from 0 to 1000.
+
+A site counts as weak when its strength is below 100. In **Filters**, you can raise
+that limit to 150 or 200 and keep only keywords with a weak site in the top 3, top 5,
+or top 10. Your own site is shown but never counted.
+
+- **Not checked** means nobody has checked the keyword yet. It is not a zero.
+- **Rank unknown** means DataForSEO returned no strength for the sites.
+
+Domain strength comes from links only. Compare the content of the ranking pages too:
+a weak spot is a hint, not a promise that you will rank.
+
+Results stay in the project until a new check replaces them. **Find weak spots** is
+free for keywords checked in the last 7 days. To pay for today's results sooner, open
+the keyword and choose **Refresh now**. The check does not start rank tracking.
+
+A phrase with a Google search operator, such as `site:`, cannot be checked and costs
+nothing.
 
 ## Act on the results
 

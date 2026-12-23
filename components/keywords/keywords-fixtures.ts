@@ -8,12 +8,7 @@ import type { RankingUrlEvent } from "@/lib/queries/keyword-row-types";
 
 export type { KeywordLocation, RankingUrlEvent };
 export type RankCheckFrequency =
-  | "paused"
-  | "manual"
-  | "daily"
-  | "weekly"
-  | "monthly"
-  | "custom_cron";
+  "paused" | "manual" | "daily" | "weekly" | "monthly" | "custom_cron";
 export type LastCheckStatus = "completed" | "failed" | "running" | null;
 export type KeywordCheckState = "failed" | "never_checked" | "not_ranked" | "ranked" | "running";
 

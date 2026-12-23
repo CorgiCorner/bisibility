@@ -1,3 +1,4 @@
+import { assistantPolicies } from "./assistant-registry";
 import { modelPlaygroundPolicies } from "./model-playground-registry";
 import type { openApiTags } from "./openapi-tags";
 import { promptResearchPolicies, promptTrackerPolicies } from "./operation-policy-ai-tracking";
@@ -9,6 +10,7 @@ export const operationGroups: ReadonlyArray<readonly [OpenApiTagName, readonly s
     "schedules",
     ["listSchedules", "getSchedule", "previewSchedule", "createSchedule", "updateSchedule"],
   ],
+  ["assistant", Object.keys(assistantPolicies)],
   ["model-playground", Object.keys(modelPlaygroundPolicies)],
   ["prompt-research", Object.keys(promptResearchPolicies)],
   ["prompt-tracker", Object.keys(promptTrackerPolicies)],
@@ -45,6 +47,10 @@ export const operationGroups: ReadonlyArray<readonly [OpenApiTagName, readonly s
     "projects",
     [
       "listProjects",
+      "listProjectSummaries",
+      "getProjectDataSources",
+      "listRankMovers",
+      "refreshProjectData",
       "createProject",
       "getProject",
       "updateProject",
@@ -92,7 +98,13 @@ export const operationGroups: ReadonlyArray<readonly [OpenApiTagName, readonly s
   ],
   [
     "keyword-research",
-    ["searchLocations", "getKeywordMetrics", "researchKeywords", "listRankedKeywordSuggestions"],
+    [
+      "searchLocations",
+      "getKeywordMetrics",
+      "findKeywordWeakSpots",
+      "researchKeywords",
+      "listRankedKeywordSuggestions",
+    ],
   ],
   ["backlinks", ["analyzeBacklinks", "loadMoreBacklinkRows"]],
   [

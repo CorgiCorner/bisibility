@@ -44,6 +44,10 @@ docker compose --env-file .env -f compose.yaml exec -T postgres \
 Store the dump outside the Compose directory if anything cleans that directory
 automatically.
 
+If you run PostgreSQL on [Neon](/self-hosting/neon#3-backups-and-upgrades),
+Neon provides automated backups and point-in-time restore for the application
+database; still back up your secrets and `temporal-postgres` separately.
+
 ## Restore the application database
 
 Restore with the same bisibility release that created the dump, then upgrade if

@@ -33,5 +33,4 @@ export type SettingsHostRead =
       permissions: MeasurementPermissions;
     }>;
 export type SettingsMutationOperation =
-  | "measurement_settings.intent"
-  | "measurement_settings.schedule";
+  "measurement_settings.intent" | "measurement_settings.schedule";

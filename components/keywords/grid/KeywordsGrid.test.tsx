@@ -53,7 +53,7 @@ describe("KeywordsGrid pending state", () => {
     renderPendingGrid({ providerConnected: true, rows: [keywordRows[0]] });
 
     const viewport = screen.getByTestId("keywords-grid-viewport");
-    expect(viewport).toHaveStyle({ minHeight: "calc(298px + 2rem)" });
+    expect(viewport).toHaveInlineStyle({ minHeight: "calc(298px + 2rem)" });
     expect(viewport).toContainElement(screen.getByTestId("data-table-footer"));
   });
 

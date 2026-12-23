@@ -70,6 +70,7 @@ vi.mock("@/lib/operations/access-extension", () => ({
 }));
 
 vi.mock("@/lib/notifications/events", () => ({
+  notifyFirstResultsReady: vi.fn(async () => undefined),
   notifyRankCheckCompleted: mocks.notifyRankCheckCompleted,
   notifyRankCheckFailed: mocks.notifyRankCheckFailed,
 }));

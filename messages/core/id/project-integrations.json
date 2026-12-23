@@ -68,7 +68,9 @@
       "costHelp": "Biaya USD opsional untuk satu pengecekan peringkat pada kedalaman yang kamu atur - untuk DataForSEO Live, Top 10 mulai dari sekitar 0,004 hingga 0,008 dan Top 100 dari sekitar 0,022 hingga 0,044, karena satu pengecekan bisa dibaca dua kali. Proyek bisa menonaktifkan hasil yang dipulihkan di pengaturan untuk satu halaman per pengecekan.",
       "testPassedUnsavedMessage": "Tes berhasil. Klik {action} untuk menyimpan koneksi.",
       "connectionSaved": "Koneksi {provider} disimpan.",
-      "connectionSavedTraffic": "Koneksi {provider} disimpan. Sinkronisasi trafik sudah masuk antrean."
+      "connectionSavedTraffic": "Koneksi {provider} disimpan. Sinkronisasi trafik sudah masuk antrean.",
+      "pagespeedIncludedHelp": "Pemeriksaan sudah berfungsi tanpa kunci. Tambahkan kuncimu untuk memakai kuota Google milikmu.",
+      "pagespeedGetKey": "Dapatkan kunci API dari Google"
     },
     "oauth": {
       "gscSyncSchedule": "Impor Search Console dan pengecekan pengindeksan halaman berjalan setiap hari saat diaktifkan. Kamu bisa menjedanya di Jadwal.",
@@ -200,7 +202,10 @@
       "ahrefsDescription": "Domain Rating harian untuk domainmu. Endpoint ini gratis.",
       "notConnected": "Belum terhubung",
       "dataforseoDescription": "Data pelacakan peringkat, riset keyword, dan backlink. Ditagih oleh DataForSEO.",
-      "connectionPaused": "Koneksi dijeda"
+      "connectionPaused": "Koneksi dijeda",
+      "included": "Disertakan",
+      "useOwnKey": "Gunakan kuncimu sendiri",
+      "pagespeedIncludedDescription": "Pemeriksaan Core Web Vitals sudah disertakan. Tidak perlu penyiapan."
     },
     "meta": {
       "labels": {

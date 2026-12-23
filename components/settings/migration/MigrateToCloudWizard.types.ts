@@ -41,5 +41,4 @@ export type MigrationCompatibilityResult = {
 };
 
 export type MigrationOutcome =
-  | { completion: MigrationImportCompletion; kind: "completed" }
-  | { kind: "external-pending" };
+  { completion: MigrationImportCompletion; kind: "completed" } | { kind: "external-pending" };

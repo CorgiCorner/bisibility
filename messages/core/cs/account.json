@@ -266,7 +266,8 @@
           "write": "Měnit data projektu",
           "admin": "Spravovat projekty a přístup",
           "tokens": "Vytvářet API tokeny",
-          "other": "Další oprávnění: {scope}"
+          "other": "Další oprávnění: {scope}",
+          "assistant": "Používat AI asistenta"
         }
       }
     },

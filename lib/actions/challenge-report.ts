@@ -30,8 +30,7 @@ import { revalidatePath } from "next/cache";
 import { getActionActor, parseActionInput, requireProjectScope } from "./_shared";
 
 type ChallengeReportResult =
-  | { id: string; ok: true }
-  | { code: "frozen" | "invalid" | "not_found"; ok: false };
+  { id: string; ok: true } | { code: "frozen" | "invalid" | "not_found"; ok: false };
 
 function plainBody(body: ChallengeReportBody) {
   return JSON.parse(JSON.stringify(body)) as Record<string, ReportJson>;

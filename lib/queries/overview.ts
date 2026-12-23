@@ -61,11 +61,7 @@ export type { OverviewFilters } from "./overview-filters";
 export { parseOverviewFilters } from "./overview-filters";
 export type SerpProviderState = "missing" | "needs_attention" | "ready";
 export type DataSourceStatus =
-  | "failed"
-  | "healthy"
-  | "migrationHold"
-  | "needsAttention"
-  | "notConnected";
+  "failed" | "healthy" | "migrationHold" | "needsAttention" | "notConnected";
 
 type OverviewOptions = {
   conversionSource?: string | null;

@@ -23,8 +23,10 @@ describe("AddKeywordApiPanel", () => {
     ).toBeInTheDocument();
     expect(screen.queryByText(/stored as/)).not.toBeInTheDocument();
     expect(screen.getByText("<API_KEY>")).toBeInTheDocument();
-    expect(screen.getByText("<API_KEY>")).toHaveStyle({ color: "var(--accent)" });
-    expect(screen.getByText("curl", { selector: "span" })).toHaveStyle({ color: "var(--blue)" });
+    expect(screen.getByText("<API_KEY>")).toHaveInlineStyle({ color: "var(--accent)" });
+    expect(screen.getByText("curl", { selector: "span" })).toHaveInlineStyle({
+      color: "var(--blue)",
+    });
 
     const header = screen.getByText("curl", { selector: "div" }).parentElement;
     expect(header).toHaveClass("border-code-border");

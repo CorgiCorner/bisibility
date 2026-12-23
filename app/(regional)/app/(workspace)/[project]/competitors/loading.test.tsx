@@ -107,9 +107,14 @@ describe("CompetitorsLoading", () => {
         expect(container.querySelector("[data-competitors-gap-card]")).not.toBeNull();
         expect(container.querySelector("[data-competitors-gap-toolbar]")).not.toBeNull();
         expect(container.querySelector("[data-skeleton-pagination]")).toBeNull();
-        expect(
-          container.querySelector(`[style*="${headToHeadGridTemplate(4, { showActions: true })}"]`),
-        ).not.toBeNull();
+        // The DOM may respace the template, so compare it with the same value read back from a probe.
+        const probe = document.createElement("div");
+        probe.style.gridTemplateColumns = headToHeadGridTemplate(4, { showActions: true });
+        expect(probe.style.gridTemplateColumns).not.toBe("");
+        const templates = [...container.querySelectorAll<HTMLElement>("[style]")].map(
+          (element) => element.style.gridTemplateColumns,
+        );
+        expect(templates).toContain(probe.style.gridTemplateColumns);
       } else if (tab === "discover") {
         expect(container.querySelector("[data-competitors-discover-intro]")).not.toBeNull();
       } else if (tab === "tracked") {

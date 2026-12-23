@@ -89,8 +89,9 @@ function AuditFields({
   });
   const pages = register("maxPages", { valueAsNumber: true });
   const value = watch("maxPages");
-  const outOfRange = !Number.isInteger(value) || value < 1 || value > limit;
-  const disabled = !canRun || busy || atSiteAuditConcurrencyLimit(allowance) || limit <= 0;
+  const zeroCap = limit <= 0;
+  const outOfRange = !zeroCap && (!Number.isInteger(value) || value < 1 || value > limit);
+  const disabled = !canRun || busy || atSiteAuditConcurrencyLimit(allowance) || zeroCap;
   return (
     <form
       className="mt-4 grid gap-3"
@@ -113,6 +114,7 @@ function AuditFields({
               aria-describedby={outOfRange ? "audit-pages-error" : "audit-pages-help"}
               aria-invalid={outOfRange}
               className="min-w-0 flex-1 [appearance:textfield] bg-transparent p-0 text-ui-body font-medium leading-5 tabular-nums text-fg outline-none disabled:cursor-not-allowed disabled:text-fg-muted [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+              disabled={zeroCap}
               id="audit-pages"
               max={allowance ? 100_000 : limit}
               min={1}

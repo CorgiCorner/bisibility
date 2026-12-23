@@ -331,7 +331,7 @@ describe("WorkspaceSwitcher", () => {
     expect(menu.style.backgroundColor).toBe("var(--bg-elev)");
     expect(menu.style.border).toBe("1px solid var(--border-control)");
     expect(menu.style.boxShadow).toBe("none");
-    expect(menu.style.maxWidth).toBe("calc(100vw - 16px)");
+    expect(menu).toHaveInlineStyle({ maxWidth: "calc(100vw - 16px)" });
     expect(menu.style.width).toBe("320px");
     expect(menu).toHaveAttribute("data-instant", "true");
 

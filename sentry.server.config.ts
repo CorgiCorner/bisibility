@@ -3,6 +3,7 @@ import "@/lib/deployment/runtime-env.generated";
 import { isMalformedRequestEvent } from "@/lib/observability/malformed-request-event";
 import { sentryNextBuildIdentity } from "@/lib/observability/next-build-identity";
 import { redactRequestSecrets, secretBearingRequest } from "@/lib/observability/secret-request";
+import { sentryPrivacyOptions } from "@/lib/observability/sentry-privacy";
 import * as Sentry from "@sentry/nextjs";
 
 function parseSampleRate(value: string | undefined, fallback: number) {
@@ -25,7 +26,7 @@ Sentry.init({
   enabled: Boolean(dsn),
   environment: sentryEnvironment,
   ...sentryNextBuildIdentity("server"),
-  sendDefaultPii: false,
+  ...sentryPrivacyOptions,
   integrations: [
     Sentry.nativeNodeFetchIntegration({ ignoreOutgoingRequests: secretBearingRequest }),
   ],

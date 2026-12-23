@@ -34,14 +34,14 @@
         "tripReasonUnknown": "ไม่ได้บันทึกไว้"
       },
       "domainVerification": "Domain verification",
-      "domainVerificationDescription": "Allow projects to prove domain ownership through DNS TXT records or Google Search Console.",
+      "domainVerificationDescription": "อนุญาตให้โปรเจกต์ยืนยันความเป็นเจ้าของโดเมนผ่านระเบียน DNS TXT หรือ Google Search Console",
       "overviewRefresh": {
         "title": "Project cards refresh schedule",
-        "description": "Configure default plan-included Domain Overview refreshes and optional per-project schedules.",
+        "description": "กำหนดค่าการรีเฟรช Domain Overview ที่รวมอยู่ในแพ็กเกจเป็นค่าเริ่มต้น และกำหนดเวลาแยกตามโปรเจกต์แบบเลือกได้",
         "enabled": "Enable scheduled project card refreshes",
-        "enabledDescription": "Controls whether background workers execute Domain Overview, Backlinks, and Site Audit schedules.",
+        "enabledDescription": "ควบคุมว่าเวิร์กเกอร์เบื้องหลังจะทำงานตามกำหนดเวลาของ Domain Overview, Backlinks และ Site Audit หรือไม่",
         "allowProjectOptIn": "Allow per-project opt-in schedules",
-        "allowProjectOptInDescription": "Let project members schedule paid provider refreshes or automated Site Audits.",
+        "allowProjectOptInDescription": "อนุญาตให้สมาชิกโปรเจกต์ตั้งกำหนดเวลาการรีเฟรชจากผู้ให้บริการแบบมีค่าใช้จ่ายหรือ Site Audit อัตโนมัติ",
         "cloudFreeVerifiedCadence": "Cloud Free verified cadence",
         "cloudPaidVerifiedCadence": "Cloud Paid verified cadence",
         "cloudOwnerDailyCap": "Daily verified domain snapshots per owner",
@@ -203,7 +203,7 @@
         "failed": "ล้มเหลว"
       },
       "title": "การประเมินการแจ้งเตือน",
-      "description": "ตรวจสอบผล AI Search ความใหม่ของพร็อพเพอร์ตี้ และขนาดข้อมูลการแจ้งเตือนที่จัดเก็บ",
+      "description": "ตรวจสอบผลการประเมิน AI Search ความใหม่ของพร็อพเพอร์ตี้ และขนาดข้อมูลการแจ้งเตือนที่จัดเก็บ",
       "unavailable": "ไม่สามารถดูข้อมูลวินิจฉัยการประเมินการแจ้งเตือนได้",
       "capHits": "ถึงขีดจำกัดรายการ",
       "evidence": "ขนาดข้อมูลการแจ้งเตือน (7 วัน)",

@@ -73,7 +73,9 @@ export function readAiSearchLiveBreakdown(input: {
   window: DateWindow;
 }): Promise<AiSearchLiveBreakdown> {
   return withRequestAccessScope(async () => {
-    const refused = await activationRefusalOf(assertRequestAccess(input.projectId));
+    const refused = await activationRefusalOf(
+      assertRequestAccess(input.projectId, { dataSource: "gsc" }),
+    );
     if (refused) return { status: "activation_required" };
     const { connection, problem } = await readSearchInsightsConnection(input.projectId);
     if (problem === "needs_reauth") return { status: "needs_reauth" };
@@ -83,6 +85,8 @@ export function readAiSearchLiveBreakdown(input: {
         key: cacheKey(input),
         load: async () => {
           input.signal?.throwIfAborted();
+          // Only a cache miss reaches the provider, so only a miss counts as a live read.
+          await assertRequestAccess(input.projectId, { dataSource: "gsc", live: true });
           const session = accountSearchAnalyticsRequests({
             operation: "dimensional",
             projectId: input.projectId,

@@ -231,6 +231,36 @@
       "difficultyUnavailable": "KD tidak tersedia",
       "cpcUnavailable": "CPC tidak tersedia",
       "trendAria": "Tren volume bulanan untuk {keyword}"
+    },
+    "weakSpots": {
+      "column": "Situs lemah",
+      "count": "{count, plural, other {# lemah}}",
+      "from": "dari posisi {position}",
+      "none": "Tidak ada yang lemah",
+      "unchecked": "Belum dicek",
+      "unknown": "Kekuatan tidak diketahui",
+      "find": "Cari situs lemah ({count, number})",
+      "limit": "Maksimal {limit, number} keyword sekaligus",
+      "title": "Siapa yang tampil di Google hari ini",
+      "hint": "Cek apakah di 10 besar ada situs kecil yang bisa Anda lewati.",
+      "check": "Cek keyword ini",
+      "again": "Refresh sekarang",
+      "hard": "Tidak ada situs lemah. Lebih sulit untuk menembusnya.",
+      "verdict": "{count, plural, other {# situs lemah}} di 10 besar, tertinggi di posisi {position}.",
+      "verdictUnknown": "Kekuatan {count, plural, other {# situs}} tidak diketahui, jadi situs lemah mungkin tetap ada di sini.",
+      "weak": "Lemah",
+      "own": "Situs Anda",
+      "address": "Alamat tidak tersedia",
+      "caption": "Angka ini adalah kekuatan domain dari 0 sampai 1000 berdasarkan tautan, dari DataForSEO. Dicek {date}.",
+      "filters": "Situs lemah di Google",
+      "top": "Situs lemah di {top} besar",
+      "threshold": "Lemah jika kekuatan domain di bawah",
+      "quote": "Hasil Google dan kekuatan domain untuk {count, plural, other {# keyword}}",
+      "confirm": "Cek",
+      "running": "Mencari situs lemah",
+      "partial": "{failed, number} dari {total, plural, other {# keyword}} tidak dapat dicek. Anda bisa mencoba lagi.",
+      "unavailable": "Posisi sudah disimpan, tetapi DataForSEO tidak mengirimkan kekuatan domain. Pastikan akun DataForSEO Anda memiliki akses ke Backlinks API.",
+      "inProgress": "Keyword ini sedang dicek. Coba lagi sebentar lagi."
     }
   }
 }

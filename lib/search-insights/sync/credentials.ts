@@ -20,10 +20,7 @@ export type SearchInsightsConnection = {
 // connection, a missing one and a stored property the normalizer rejects are not, so the
 // import strip must not ask for a reconnect on those.
 export type SearchInsightsConnectionProblem =
-  | "disabled"
-  | "missing"
-  | "needs_reauth"
-  | "unreadable";
+  "disabled" | "missing" | "needs_reauth" | "unreadable";
 
 export type ResolvedSearchInsightsConnection =
   | { connection: SearchInsightsConnection; problem: null }

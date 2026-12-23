@@ -6,25 +6,27 @@ import { isProjectReadOnly, ProjectReadOnlyError } from "@/lib/deployment/projec
 import { isAccountRoute, isPersonalTokenOnlyRoute } from "./account-routes";
 import { apiAdmissionErrorDetails } from "./admission-error-details";
 import { unsupportedApiVersionResponse } from "./api-versions";
+import { type ProjectPrincipal, principalScopes } from "./app-principal";
 import type { ApiContext } from "./context";
 import { errorFromUnknown } from "./error-mapper";
 import { scopeToEnforce } from "./estimate-only-scope";
 import { withIdempotency } from "./idempotency";
 import { operationPolicyForRequest } from "./operation-policy";
-import { PROJECT_HEADER, scopesForRole } from "./personal-scope";
+import { PROJECT_HEADER } from "./personal-scope";
 import { requiresRecentAppAuthentication } from "./recent-auth";
 import { hasScope } from "./request-scope";
 import { type ApiErrorCode, errorResponse, methodNotAllowed, routeNotFound } from "./responses";
 import { dispatchRoute } from "./routes";
 
-export type NativeSessionPrincipal = { kind: "native_session"; userId: string; sessionId: string };
+export type { NativeSessionPrincipal } from "./app-principal";
+
 const methods = ["DELETE", "GET", "PATCH", "POST", "PUT"] as const;
 
-/** Trusted callers must obtain the principal from a verified server-side session. */
+/** Trusted callers must obtain the principal from a verified session or app token. */
 export async function handleNativeSessionApiRequest(
   req: Request,
   path: string[],
-  principal: NativeSessionPrincipal,
+  principal: ProjectPrincipal,
 ) {
   const url = new URL(req.url),
     headers = new Headers();
@@ -38,7 +40,7 @@ export async function handleNativeSessionApiRequest(
     return methodNotAllowed(methods, { instance });
   if (
     !principal.userId ||
-    !principal.sessionId ||
+    (principal.kind === "native_session" && !principal.sessionId) ||
     isAccountRoute(path) ||
     isPersonalTokenOnlyRoute(path) ||
     requiresRecentAppAuthentication(method, path)
@@ -76,7 +78,8 @@ export async function handleNativeSessionApiRequest(
   ]);
   if (!membership || !user || user.deactivatedAt)
     return error("not_found", "Project not found.", 404);
-  const scopes = scopesForRole(membership.role);
+  const scopes = await principalScopes(principal, membership.role);
+  if (!scopes) return error("unauthorized", "The app sign-in has ended.", 401);
   const requiredScope = await scopeToEnforce(policy, req, url);
   if (
     !hasScope(scopes, requiredScope) ||

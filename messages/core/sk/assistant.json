@@ -43,6 +43,13 @@
     "history": "História",
     "emptyHistory": "Zatiaľ žiadne konverzácie.",
     "empty": "Polož otázku o tomto projekte.",
+    "starters": {
+      "rankings": "Vysvetli nedávne zmeny pozícií",
+      "visibility": "Zhrň viditeľnosť",
+      "competitors": "Preskúmaj konkurenciu",
+      "keywords": "Navrhni kľúčové slová",
+      "tracking": "Priprav sledovanie"
+    },
     "input": "Správa pre asistenta",
     "send": "Odoslať",
     "stop": "Zastaviť",
@@ -106,7 +113,11 @@
       "assistant_paused": "AI asistent je zatiaľ pozastavený. Skús to, prosím, neskôr.",
       "team_daily_limit": "Tvoj tím dosiahol dnešný limit platených AI kreditov. Obnoví sa o polnoci UTC. Odpovede s vlastným kľúčom ďalej fungujú.",
       "team_concurrency_limit": "V tvojom tíme už beží maximálny počet platených AI odpovedí. Počkaj, kým sa jedna dokončí, a skús to znova.",
-      "activation_required": "Na spustenie tejto akcie aktivuj platený plán."
+      "activation_required": "Na spustenie tejto akcie aktivuj platený plán.",
+      "consent_required": "Pred položením otázky odsúhlaste odosielanie údajov poskytovateľovi AI.",
+      "free_questions_used": "Využili ste všetky bezplatné otázky.",
+      "free_budget_exhausted": "Bezplatné otázky na tento mesiac sú vyčerpané. Skúste to znova budúci mesiac.",
+      "free_paused": "Bezplatné otázky sú momentálne pozastavené. Skúste to neskôr."
     },
     "statuses": {
       "proposed": "Navrhnuté",

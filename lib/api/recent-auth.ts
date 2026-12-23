@@ -6,7 +6,7 @@ import {
 } from "@/lib/auth/oauth-policy";
 import type { ApiAuth } from "./auth";
 import { errorResponse } from "./responses";
-import type { ApiScope } from "./scope-policy";
+import { APP_WRITE_OPERATIONS, type ApiScope } from "./scope-policy";
 
 const CLOCK_SKEW_MS = 60_000;
 
@@ -58,7 +58,6 @@ export function recentAppAuthenticationResponse(
   });
 }
 
-/** App account deletion uses api:write; personal tokens retain the declared admin scope. */
 export function appRequiredScope(auth: ApiAuth, operationId: string, declared: ApiScope): ApiScope {
-  return isAppOAuthAuth(auth) && operationId === "deleteMe" ? "write" : declared;
+  return isAppOAuthAuth(auth) && APP_WRITE_OPERATIONS.has(operationId) ? "write" : declared;
 }

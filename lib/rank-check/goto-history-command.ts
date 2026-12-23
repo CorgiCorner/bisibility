@@ -1,8 +1,7 @@
 import type { GotoHistoryRepairCounts } from "./goto-history-repair";
 
 export type GotoHistoryCommand =
-  | { apply: boolean; checkIds?: string[]; error?: undefined; limit: number }
-  | { error: string };
+  { apply: boolean; checkIds?: string[]; error?: undefined; limit: number } | { error: string };
 
 export function parseGotoHistoryCommand(argv: readonly string[]): GotoHistoryCommand {
   let apply = false;

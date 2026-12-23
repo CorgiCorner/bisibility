@@ -4,12 +4,7 @@ export const UNKNOWN_EMAIL_RESOLUTION =
   "Confirm this message with the mail provider before any manual resend. Automatic retry is disabled.";
 
 export type PreparedEmailState =
-  | "accepted"
-  | "failed"
-  | "prepared"
-  | "skipped"
-  | "submitting"
-  | "unknown";
+  "accepted" | "failed" | "prepared" | "skipped" | "submitting" | "unknown";
 
 export type PreparedEmailBody = {
   from: string;

@@ -1,10 +1,22 @@
+import { betterAuth } from "better-auth";
+import { jwt } from "better-auth/plugins";
 import { exportJWK, generateKeyPair, SignJWT } from "jose";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { handleMcpHttpRequest } from "./transport";
 
-const mocks = vi.hoisted(() => ({ user: vi.fn(), server: vi.fn(), report: vi.fn() }));
+const mocks = vi.hoisted(() => ({
+  auth: undefined as unknown,
+  user: vi.fn(),
+  server: vi.fn(),
+  report: vi.fn(),
+}));
 vi.mock("@/lib/observability/server-message", () => ({ reportServerMessage: mocks.report }));
 vi.mock("@/lib/auth/auth", () => ({
+  auth: {
+    get $context() {
+      return (mocks.auth as { $context: unknown }).$context;
+    },
+  },
   AUTH_URL: "https://auth.example.com",
   AUTH_URL_CONFIGURED: true,
   MCP_RESOURCE_URL: "https://resource.example.com/api/mcp",
@@ -13,15 +25,25 @@ vi.mock("@/lib/db/prisma", () => ({ prisma: { user: { findUnique: mocks.user } }
 vi.mock("./server", () => ({ createBisibilityMcpServer: mocks.server }));
 
 let keys: Awaited<ReturnType<typeof generateKeyPair>>;
-let jwk: Awaited<ReturnType<typeof exportJWK>>;
 beforeAll(async () => {
   keys = await generateKeyPair("ES256");
-  jwk = { ...(await exportJWK(keys.publicKey)), kid: "rejection-fixture" };
+  const publicKey = JSON.stringify(await exportJWK(keys.publicKey));
+  const key = {
+    alg: "ES256" as const,
+    createdAt: new Date(),
+    id: "rejection-fixture",
+    privateKey: "",
+    publicKey,
+  };
+  mocks.auth = betterAuth({
+    baseURL: "https://auth.example.com",
+    secret: "test-only-mcp-token-secret-at-least-32-characters",
+    plugins: [jwt({ adapter: { getJwks: async () => [key] } })],
+  });
 });
 beforeEach(() => vi.clearAllMocks());
 afterEach(() => {
   vi.restoreAllMocks();
-  vi.unstubAllGlobals();
 });
 
 describe("MCP real verifier token rejection", () => {
@@ -29,10 +51,6 @@ describe("MCP real verifier token rejection", () => {
     "returns an unauthorized envelope without server failure reporting for %s tokens",
     async (invalid) => {
       const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
-      vi.stubGlobal(
-        "fetch",
-        vi.fn(async () => Response.json({ keys: [jwk] })),
-      );
       const token = await new SignJWT({ scope: "read", sub: "user-fixture" })
         .setProtectedHeader({ alg: "ES256", kid: "rejection-fixture" })
         .setAudience(

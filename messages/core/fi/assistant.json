@@ -43,6 +43,13 @@
     "history": "Historia",
     "emptyHistory": "Ei vielä keskusteluja.",
     "empty": "Kysy jotain tästä projektista.",
+    "starters": {
+      "rankings": "Selitä viimeaikaiset sijoitusmuutokset",
+      "visibility": "Tee yhteenveto näkyvyydestä",
+      "competitors": "Tutki kilpailijoita",
+      "keywords": "Ehdota avainsanoja",
+      "tracking": "Valmistele seuranta"
+    },
     "input": "Viesti avustajalle",
     "send": "Lähetä",
     "stop": "Pysäytä",
@@ -106,7 +113,11 @@
       "assistant_paused": "AI-avustaja on toistaiseksi tauolla. Yritä myöhemmin uudelleen.",
       "team_daily_limit": "Tiimi on saavuttanut tämän päivän rajan maksullisille AI-krediiteille. Raja nollautuu keskiyöllä UTC. Vastaukset omalla avaimella toimivat yhä.",
       "team_concurrency_limit": "Tiimillä on jo käynnissä maksullisten AI-vastausten enimmäismäärä. Odota, että yksi valmistuu, ja yritä uudelleen.",
-      "activation_required": "Aktivoi maksullinen paketti, jotta voit suorittaa tämän toiminnon."
+      "activation_required": "Aktivoi maksullinen paketti, jotta voit suorittaa tämän toiminnon.",
+      "consent_required": "Hyväksy tietojen lähettäminen tekoälypalveluntarjoajalle ennen kysymistä.",
+      "free_questions_used": "Olet käyttänyt kaikki maksuttomat kysymyksesi.",
+      "free_budget_exhausted": "Tämän kuun maksuttomat kysymykset on käytetty. Yritä uudelleen ensi kuussa.",
+      "free_paused": "Maksuttomat kysymykset ovat nyt tauolla. Yritä myöhemmin uudelleen."
     },
     "statuses": {
       "proposed": "Ehdotettu",

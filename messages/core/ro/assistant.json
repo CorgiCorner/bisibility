@@ -43,6 +43,13 @@
     "history": "Istoric",
     "emptyHistory": "Nicio conversație deocamdată.",
     "empty": "Pune o întrebare despre acest proiect.",
+    "starters": {
+      "rankings": "Explică schimbările recente de poziție",
+      "visibility": "Rezumă vizibilitatea",
+      "competitors": "Analizează concurenții",
+      "keywords": "Propune cuvinte cheie",
+      "tracking": "Pregătește monitorizarea"
+    },
     "input": "Scrie asistentului",
     "send": "Trimite",
     "stop": "Oprește",
@@ -106,7 +113,11 @@
       "assistant_paused": "Asistentul AI este temporar suspendat. Încearcă din nou mai târziu.",
       "team_daily_limit": "Echipa ta a atins limita de azi pentru creditele AI cu plată. Se resetează la miezul nopții UTC; răspunsurile cu cheia ta proprie funcționează în continuare.",
       "team_concurrency_limit": "Echipa ta are deja numărul maxim de răspunsuri AI cu plată în curs de generare. Așteaptă să se finalizeze unul și încearcă din nou.",
-      "activation_required": "Activează un plan cu plată pentru a rula această acțiune."
+      "activation_required": "Activează un plan cu plată pentru a rula această acțiune.",
+      "consent_required": "Acceptă trimiterea datelor către furnizorul AI înainte de a întreba.",
+      "free_questions_used": "Ai folosit toate întrebările gratuite.",
+      "free_budget_exhausted": "Întrebările gratuite pentru luna aceasta s-au epuizat. Încearcă din nou luna viitoare.",
+      "free_paused": "Întrebările gratuite sunt suspendate momentan. Încearcă din nou mai târziu."
     },
     "statuses": {
       "proposed": "Propus",

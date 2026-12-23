@@ -17,7 +17,7 @@
       "notificationDescription": "このプロジェクトのこの種類のメールを停止します。他のメール設定は変更されません。",
       "notificationSuccess": "このプロジェクトのこの種類のメールは送信されなくなります。",
       "siteAuditAllTitle": "Stop all Site Audit emails?",
-      "siteAuditAllDescription": "You will stop receiving scheduled and manual Site Audit summary emails across all your projects.",
+      "siteAuditAllDescription": "すべてのプロジェクトにおいて、スケジュール実行および手動実行のサイト監査サマリーメールは届かなくなります。",
       "siteAuditAllSuccess": "You are unsubscribed from all Site Audit notification emails."
     },
     "button": {

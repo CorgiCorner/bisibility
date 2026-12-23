@@ -50,6 +50,7 @@ vi.mock("@/lib/alerts/evaluate", () => ({ evaluateKeywordAlerts: m.evaluate }));
 vi.mock("@/lib/auth/audit", () => ({ requiredPublicAuditId: (value: string) => value }));
 vi.mock("@/lib/checks/attempts", () => ({ deriveCheckAttemptSummary: () => ({}) }));
 vi.mock("@/lib/notifications/events", () => ({
+  notifyFirstResultsReady: vi.fn(async () => undefined),
   notifyRankCheckCompleted: m.notify,
   notifyRankCheckFailed: vi.fn(),
 }));

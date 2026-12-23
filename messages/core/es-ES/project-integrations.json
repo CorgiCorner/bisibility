@@ -68,7 +68,9 @@
       "costHelp": "Coste opcional en USD de una comprobación de posiciones con la profundidad configurada: en DataForSEO Live, el Top 10 oscila entre unos 0,004 y 0,008 y el Top 100 entre unos 0,022 y 0,044, ya que una comprobación puede leerse dos veces. Puedes desactivar los resultados restaurados en la configuración del proyecto para limitar cada comprobación a una sola página.",
       "testPassedUnsavedMessage": "Prueba superada. Haz clic en {action} para guardar la conexión.",
       "connectionSaved": "Se ha guardado la conexión con {provider}.",
-      "connectionSavedTraffic": "Se ha guardado la conexión con {provider}. La sincronización de tráfico está en cola."
+      "connectionSavedTraffic": "Se ha guardado la conexión con {provider}. La sincronización de tráfico está en cola.",
+      "pagespeedIncludedHelp": "Las comprobaciones ya funcionan sin clave. Añade la tuya para usar tu propia cuota de Google.",
+      "pagespeedGetKey": "Obtener una clave de API de Google"
     },
     "oauth": {
       "gscSyncSchedule": "Las importaciones de Search Console y las comprobaciones de indexación de páginas se ejecutan a diario cuando están habilitadas. Puedes pausarlas en «Programaciones».",
@@ -200,7 +202,10 @@
       "ahrefsDescription": "Domain Rating diario de tu dominio. Este endpoint es gratuito.",
       "notConnected": "Sin conectar",
       "dataforseoDescription": "Seguimiento de posiciones, análisis de palabras clave y datos de backlinks. Facturado por DataForSEO.",
-      "connectionPaused": "Conexión pausada"
+      "connectionPaused": "Conexión pausada",
+      "included": "Incluido",
+      "useOwnKey": "Usar tu propia clave",
+      "pagespeedIncludedDescription": "Las comprobaciones de las métricas web principales están incluidas. No tienes que configurar nada."
     },
     "meta": {
       "labels": {

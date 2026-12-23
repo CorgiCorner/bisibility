@@ -113,7 +113,9 @@
         "invalid_key": "Cheia API PageSpeed Insights a fost respinsă.",
         "no_sample": "Selectează pagini care aparțin acestui proiect.",
         "not_connected": "Conectează PageSpeed Insights înainte de verificare.",
-        "quota": "Cota PageSpeed Insights a fost atinsă. Încearcă din nou mai târziu."
+        "quota": "Cota PageSpeed Insights a fost atinsă. Încearcă din nou mai târziu.",
+        "included_project_limit": "Acest proiect a atins limita zilnică de verificări incluse. Încearcă din nou mâine sau adaugă propria cheie API PageSpeed Insights.",
+        "included_unavailable": "Verificările incluse nu sunt disponibile acum. Încearcă din nou mai târziu sau adaugă propria cheie API PageSpeed Insights."
       },
       "milliseconds": "{value} ms",
       "needsWork": "Necesită îmbunătățiri",

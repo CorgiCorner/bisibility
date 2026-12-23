@@ -92,7 +92,7 @@ export async function readPerformanceTotals(input: PerformanceTotalsInput) {
     };
   }
   // At most 732 inclusive days fit below the 1000-row cap: date is the only dimension.
-  await assertRequestAccess(input.projectId);
+  await assertRequestAccess(input.projectId, { dataSource: "gsc", live: true });
   input.signal?.throwIfAborted();
   const session = await createGscSearchAnalyticsSession(input.credentials, input.signal);
   const envelope = await session.fetchEnvelope({

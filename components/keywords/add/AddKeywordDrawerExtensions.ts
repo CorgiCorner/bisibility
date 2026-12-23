@@ -15,6 +15,7 @@ import type { UseFormSetValue, UseFormWatch } from "react-hook-form";
 import type { TrackingScheduleSelection } from "./TrackingConfigurationFields";
 
 export type AddKeywordDrawerProps = Pick<KeywordWorkspaceActions, "addKeywordsAction"> & {
+  addReturnHref?: string | null;
   costContext?: ProjectCostContext;
   defaultDevice?: SerpDevice;
   defaultLocation?: string;

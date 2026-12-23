@@ -63,3 +63,6 @@ export const isolatedNodeRenderTests = [
 
 // Compiler scans need a fresh process so their graph does not overlap retained shared-worker state.
 export const isolatedCompilerScanTests = ["i18n/model-playground-catalogs.test.ts"];
+
+// Starting the real error reporting SDK patches console, fetch and process handlers for good.
+export const isolatedSdkTests = ["lib/observability/sentry-privacy.test.ts"];

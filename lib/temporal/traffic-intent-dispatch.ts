@@ -20,7 +20,7 @@ export async function dispatchFirstTrafficSyncIntent(options: DispatchOptions = 
   const claim = await (options.claim ?? claimFirstTrafficSyncIntent)();
   if (!claim) return { status: "idle" as const };
   try {
-    await assertRequestAccess(claim.projectId);
+    await assertRequestAccess(claim.projectId, { dataSource: claim.provider });
     const started = await (options.start ?? startFirstTrafficSyncWorkflow)(claim);
     return { connectionId: claim.id, status: "started" as const, workflowId: started.workflowId };
   } catch (error) {

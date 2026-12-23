@@ -143,10 +143,7 @@ export type BacklinksFailedSummary = {
 };
 
 export type BacklinksOutcome =
-  | BacklinksSnapshot
-  | BacklinksEstimate
-  | BacklinksFailedSummary
-  | ProviderLookupFailure;
+  BacklinksSnapshot | BacklinksEstimate | BacklinksFailedSummary | ProviderLookupFailure;
 
 export function isBacklinksFailedSummary(outcome: {
   ok: boolean;

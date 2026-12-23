@@ -3,7 +3,7 @@ import { keywordRows } from "@/components/keywords/keywords-fixtures";
 import { renderWithGettingStartedMessages as render } from "@/i18n/test-support/render-with-feature-messages";
 import type { SetupContext, SetupCta } from "@/lib/getting-started/setup-steps";
 import { routerMock } from "@/tests/next-navigation";
-import { act, screen, waitFor } from "@testing-library/react";
+import { act, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ComponentProps, ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -28,6 +28,12 @@ vi.mock("@/components/getting-started/GettingStartedChecklist", () => ({
     onCta: (cta: SetupCta) => void;
   }) => (
     <div>
+      <button onClick={() => onCta({ id: "add_keywords" })} type="button">
+        Add keywords
+      </button>
+      <button onClick={() => onCta({ id: "create_project" })} type="button">
+        Create project
+      </button>
       <button onClick={() => onCta({ id: "run_first_check" })} type="button">
         Run first check
       </button>
@@ -192,5 +198,16 @@ describe("GettingStartedFirstCheckController", () => {
     await user.click(screen.getByRole("button", { name: "Run first check" }));
     expect(firstCheckPreflight.request).not.toHaveBeenCalled();
     expect(runCheckNowAction).not.toHaveBeenCalled();
+  });
+
+  it("carries returnTo=getting-started when routing to add keywords and uses /onboarding fallback", async () => {
+    routerMock.push.mockClear();
+    const { user } = setup();
+    await user.click(screen.getByRole("button", { name: "Add keywords" }));
+    expect(routerMock.push).toHaveBeenCalledWith(
+      `/app/${PROJECT_REF}/rank-tracker?add=1&returnTo=getting-started`,
+    );
+    await user.click(screen.getByRole("button", { name: "Create project" }));
+    expect(routerMock.push).toHaveBeenCalledWith("/onboarding");
   });
 });

@@ -10,6 +10,7 @@ import entries06 from "./request-engine-reachability-dispositions-06.mjs";
 import entries07 from "./request-engine-reachability-dispositions-07.mjs";
 import entries08 from "./request-engine-reachability-dispositions-08.mjs";
 import entries09 from "./request-engine-reachability-dispositions-09.mjs";
+import entries10 from "./request-engine-reachability-dispositions-10.mjs";
 import {
   inspectRepository as inspectRequestEngineReachability,
   runGuard,
@@ -57,6 +58,7 @@ export const DISPOSITION_ENTRIES = currentEntries([
   ...entries07,
   ...entries08,
   ...entries09,
+  ...entries10,
 ]);
 
 export function inspectRepository(root = process.cwd(), dispositions = new Map(DISPOSITION_ENTRIES)) {

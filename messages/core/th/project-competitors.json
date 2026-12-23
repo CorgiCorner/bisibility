@@ -286,7 +286,7 @@
       "serpTitle": "โดเมนที่ตรวจพบใน SERP ที่ติดตาม",
       "serpSubtitle": "ค้นหาฟรีโดยดึงอัตโนมัติจากสแนปช็อต SERP ที่บันทึกไว้ในโปรเจกต์นี้",
       "serpNoChecksTitle": "ยังไม่พบโดเมนใน SERP",
-      "serpNoChecksDescription": "รันการเช็กอันดับเพื่อตรวจหาคู่แข่งอัตโนมัติ หรือค้นหาในดัชนีออร์แกนิกของ DataForSEO ได้ทันที",
+      "serpNoChecksDescription": "รันการตรวจสอบอันดับเพื่อตรวจหาโดเมนที่แข่งขันใน SERP ของคุณโดยอัตโนมัติ หรือค้นหาในดัชนีออร์แกนิกของ DataForSEO ได้ทันที",
       "serpOpenRankTracker": "เปิด Rank Tracker",
       "serpOpenOrganic": "ค้นหาในฐานข้อมูลออร์แกนิก",
       "searchDomains": "กรองโดเมน...",

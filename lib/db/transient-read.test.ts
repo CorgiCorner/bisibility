@@ -1,5 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
-import { isTransientDatabaseReadError, retryTransientDatabaseRead } from "./transient-read";
+import {
+  databaseErrorReason,
+  isTransientDatabaseReadError,
+  retryTransientDatabaseRead,
+} from "./transient-read";
 
 describe("connection read recovery boundary", () => {
   it("recovers a nested driver failure without exceeding two reads", async () => {
@@ -65,5 +69,33 @@ describe("connection read recovery boundary", () => {
     failure.cause = failure;
     expect(isTransientDatabaseReadError(failure)).toBe(false);
     expect(getter).not.toHaveBeenCalled();
+  });
+});
+
+describe("log reason of a storage failure", () => {
+  it.each([
+    [Object.assign(new Error("open './prisma/ca.pem'"), { code: "ENOENT" }), "ENOENT"],
+    [
+      { code: "P2010", meta: { driverAdapterError: { cause: { originalCode: "42P01" } } } },
+      "P2010, 42P01",
+    ],
+    [
+      new Error("Invalid invocation:\ntimeout exceeded when trying to connect"),
+      "timeout exceeded when trying to connect",
+    ],
+    [{ code: "EAI_AGAIN" }, "EAI_AGAIN"],
+    [new Error("wrapped", { cause: { ok: false, cause: { code: "P2028" } } }), "P2028"],
+  ])("names %o by its published code or fixed message", (error, reason) => {
+    expect(databaseErrorReason(error)).toBe(reason);
+  });
+
+  it.each([
+    new Error("password authentication failed for user app"),
+    Object.assign(new Error("x"), { code: "customer@example.com" }),
+    Object.assign(new Error("x"), { code: "HELLO" }),
+    "postgresql://app:secret@example.com/app",
+    null,
+  ])("never repeats free text", (error) => {
+    expect(databaseErrorReason(error)).toBe("unknown");
   });
 });

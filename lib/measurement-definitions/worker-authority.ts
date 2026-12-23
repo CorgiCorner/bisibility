@@ -38,7 +38,11 @@ type ExecutionRow = {
 export function definitionWorkerHost(
   scope: WorkerDefinitionScope,
   ports: Pick<DefinitionProducerPorts, "recordMutation" | "assertImplementedAdapter"> & {
-    assertEntitlement: (tx: DefinitionTransaction, projectId: string) => Promise<void>;
+    assertEntitlement: (
+      tx: DefinitionTransaction,
+      projectId: string,
+      scope: { rankCheckId: string },
+    ) => Promise<void>;
   },
 ) {
   assertDefinitionExecutionPermit(scope.permit);
@@ -116,7 +120,9 @@ export function definitionWorkerHost(
       const queuedBatchId = scope.owner.queuedTaskId
         ? await assertQueuedExecution(tx, scope)
         : null;
-      await ports.assertEntitlement(tx, scope.projectId);
+      await ports.assertEntitlement(tx, scope.projectId, {
+        rankCheckId: scope.owner.rankCheckId,
+      });
       await assertDefinitionRunCredential(tx, scope.projectId, row);
       if (row.requestedById !== null) return { kind: "user", actorId: row.requestedById };
       if (row.credentialKind === "project_key" && row.credentialId)

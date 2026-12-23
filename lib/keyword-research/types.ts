@@ -24,6 +24,8 @@ export type KeywordResearchRow = KeywordMetrics & {
   alreadySaved: boolean;
   alreadyTracked: boolean;
   keyword: string;
+  /** The stored top 10 with domain ranks. Absent when this keyword was never checked. */
+  serpStrength?: import("./weak-spots").KeywordSerpStrength;
   source: KeywordResearchSource;
 };
 export type KeywordResearchSourceDiagnostic = {
@@ -74,9 +76,7 @@ export type KeywordResearchEstimate = {
 };
 
 export type KeywordResearchOutcome =
-  | KeywordResearchSuccess
-  | KeywordResearchEstimate
-  | ProviderLookupFailure;
+  KeywordResearchSuccess | KeywordResearchEstimate | ProviderLookupFailure;
 
 export function isKeywordResearchEstimate(
   outcome: KeywordResearchEstimate | KeywordResearchSuccess,

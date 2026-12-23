@@ -7,6 +7,6 @@ export function gscInstallUrl(projectId: string, returnPath?: string) {
   return googleInstallUrl({
     projectId,
     provider: "gsc",
-    returnPath: returnPath ?? `/onboarding?step=5&projectId=${projectId}`,
+    returnPath: returnPath ?? `/app/${projectId}/providers`,
   });
 }

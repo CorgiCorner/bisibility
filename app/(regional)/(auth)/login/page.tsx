@@ -28,6 +28,7 @@ import { explicitDeploymentDataRegionLabel, isCloud } from "@/lib/deployment/dep
 import { legalConsentLinks } from "@/lib/deployment/legal";
 import { refreshInstanceMailRuntime } from "@/lib/email/instance-mail-store";
 import { isEmailConfigured } from "@/lib/email/registry";
+import { listWorkspaces } from "@/lib/queries/workspaces";
 import { getGitHubStars } from "@/lib/site/github-stars";
 import { LICENSE } from "@/lib/site/site";
 import { GithubLogoIcon as GithubLogo } from "@phosphor-icons/react/dist/ssr/GithubLogo";
@@ -91,10 +92,15 @@ export default async function LoginPage({ searchParams }: Readonly<LoginPageProp
   const demoOAuthRequest =
     demo.kind === "editable" && firstParam(params?.client_id) && firstParam(params?.sig);
   if (!switchingAccount && !demoOAuthRequest && (await getSession())) {
-    // Marketing trial links carry a new-project destination. Existing sessions enter their
-    // account instead; the app entry still starts setup when no completed project exists.
+    // Marketing trial links carry a new-project destination. Existing sessions with projects enter
+    // their account instead, while users with zero real projects keep the onboarding ?website= param.
     const destination = new URL(returnTo, "https://return-to.invalid");
-    return redirect(destination.pathname === "/onboarding" ? "/app" : returnTo);
+    if (destination.pathname === "/onboarding") {
+      const workspaces = await listWorkspaces();
+      const hasProject = workspaces.some((workspace) => !workspace.isSample);
+      return redirect(hasProject ? "/app" : returnTo);
+    }
+    return redirect(returnTo);
   }
 
   const editableOwnerSignIn = demo.kind === "editable" && ownerSignIn;

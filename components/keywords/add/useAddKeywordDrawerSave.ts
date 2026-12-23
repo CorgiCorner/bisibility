@@ -26,7 +26,7 @@ import { addKeywordDrawerInput } from "./AddKeywordDrawerSubmit";
 
 type UseAddKeywordDrawerSaveArgs = Pick<
   AddKeywordDrawerProps,
-  "addKeywordsAction" | "consumeSavedIds" | "onAdded"
+  "addKeywordsAction" | "addReturnHref" | "consumeSavedIds" | "onAdded"
 > & {
   projectId: string;
   activeTab: AddKeywordTab;
@@ -46,6 +46,7 @@ export function useAddKeywordDrawerSave({
   projectId,
   activeTab,
   addKeywordsAction,
+  addReturnHref,
   checkScheduleId,
   consumeSavedIds,
   csvRows,
@@ -115,6 +116,10 @@ export function useAddKeywordDrawerSave({
         }
         onAdded?.(addedKeywords, { locationKeys });
         onClose();
+        if (addReturnHref) {
+          router.push(addReturnHref);
+          return;
+        }
         router.refresh();
       } catch (error) {
         if (error instanceof ScheduleReviewCancelled) return;
@@ -124,6 +129,7 @@ export function useAddKeywordDrawerSave({
     [
       activeTab,
       addKeywordsAction,
+      addReturnHref,
       checkScheduleId,
       consumeSavedIds,
       csvRows,

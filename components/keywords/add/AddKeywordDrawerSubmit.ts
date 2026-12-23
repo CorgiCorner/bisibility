@@ -28,14 +28,10 @@ type DrawerInputArgs = {
 };
 
 export type AddKeywordDrawerWarning =
-  | "alreadyTrackedRows"
-  | "invalidCsvRows"
-  | "invalidTargetLine"
-  | "perLineTargetMarkets";
+  "alreadyTrackedRows" | "invalidCsvRows" | "invalidTargetLine" | "perLineTargetMarkets";
 
 type DrawerInputResult =
-  | { input: AddKeywordsInput | AddKeywordsMatrixInput }
-  | { warning: AddKeywordDrawerWarning };
+  { input: AddKeywordsInput | AddKeywordsMatrixInput } | { warning: AddKeywordDrawerWarning };
 
 function scheduleFor(values: AddKeywordDrawerForm, checkScheduleId?: string | null) {
   if (checkScheduleId) return undefined;

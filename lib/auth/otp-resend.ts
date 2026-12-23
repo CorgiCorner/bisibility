@@ -27,8 +27,7 @@ export type ResendOtpFailureCode =
   | "rate_limited"
   | "verification_failed";
 export type ResendOtpResult =
-  | { ok: true; retryAfter: number }
-  | { code: ResendOtpFailureCode; ok: false; retryAfter: number };
+  { ok: true; retryAfter: number } | { code: ResendOtpFailureCode; ok: false; retryAfter: number };
 
 const memoryResetAt = new Map<string, number>();
 function memoryAllow(email: string) {

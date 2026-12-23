@@ -303,7 +303,7 @@
         "timeZone": "タイムゾーン：{timeZone}",
         "dateTime": "日時",
         "costUnknown": "費用不明",
-        "deferredDescription": "記録された延期および証跡の状態を表示しています（{range}）。プロバイダーに送信済みの可能性があります。確認中のチェックは自動で再送信していません。",
+        "deferredDescription": "記録された延期および証跡の状態を表示しています（{range}）。プロバイダーに送信済みの可能性があります。確認中のチェックは自動では再実行されていません。",
         "customRangeCaption": "選択期間",
         "customRangeWindow": "選択した期間内に"
       },

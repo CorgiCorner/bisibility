@@ -68,7 +68,9 @@
       "costHelp": "Valgfri omkostning i USD for ét rank check ved den konfigurerede dybde - for DataForSEO Live koster Top 10 fra ca. 0,004 op til 0,008 og Top 100 fra ca. 0,022 op til 0,044, fordi et tjek kan blive hentet to gange. Et projekt kan slå gendannede resultater fra i indstillingerne og betale for én side pr. tjek.",
       "testPassedUnsavedMessage": "Testen er bestået. Klik på {action} for at gemme forbindelsen.",
       "connectionSaved": "Forbindelsen til {provider} er gemt.",
-      "connectionSavedTraffic": "Forbindelsen til {provider} er gemt. Trafiksynkronisering er sat i kø."
+      "connectionSavedTraffic": "Forbindelsen til {provider} er gemt. Trafiksynkronisering er sat i kø.",
+      "pagespeedIncludedHelp": "Tjek virker allerede uden en nøgle. Tilføj din egen for at bruge din egen Google-kvote.",
+      "pagespeedGetKey": "Få en API-nøgle fra Google"
     },
     "oauth": {
       "gscSyncSchedule": "Search Console-importer og tjek af sideindeksering kører dagligt, når de er slået til. Du kan sætte dem på pause under »Tidsplaner«.",
@@ -200,7 +202,10 @@
       "ahrefsDescription": "Daglig Domain Rating for dit domæne. Dette endepunkt er gratis.",
       "notConnected": "Ikke forbundet",
       "dataforseoDescription": "Rank tracking, keyword research og backlink-data. Faktureret af DataForSEO.",
-      "connectionPaused": "Forbindelse på pause"
+      "connectionPaused": "Forbindelse på pause",
+      "included": "Inkluderet",
+      "useOwnKey": "Brug din egen nøgle",
+      "pagespeedIncludedDescription": "Tjek af Core Web Vitals er inkluderet. Du behøver ikke konfigurere noget."
     },
     "meta": {
       "labels": {

@@ -41,6 +41,7 @@ import {
 } from "@/lib/providers/usage";
 import { requiredConnectionEstimate } from "./connection-estimate";
 import { markProviderFailurePhase, providerFailurePhase } from "./failure-phase";
+import { isListRatedFeature } from "./list-rated-features";
 import { ProviderLookupSignal } from "./lookup-failure";
 import { assertOwnCredentialSnapshot } from "./own-credential-guard";
 import { requiredEstimatedCostCents } from "./paid-call-estimate";
@@ -69,6 +70,8 @@ async function executePaidProviderCall<
   includeClickstream?: boolean;
   historyWindow?: ProviderHistoryWindow;
   itemCount: number;
+  /** Equal provider requests that together make up `itemCount`. Omitted for a single request. */
+  requests?: number;
   maxCostCents?: number;
   costLimit?: RequestCostLimit;
   projectId: string;
@@ -103,12 +106,7 @@ async function executePaidProviderCall<
     (input.provider.id === "dataforseo" && currentConnection.credentialSource === "own"
       ? LIST_PROVIDER_RATE_CONTEXT
       : input.rateContext) ??
-    (input.feature === "backlinks" ||
-    input.feature === "domain_overview" ||
-    input.feature === "ai_visibility" ||
-    input.feature === "prompt_research" ||
-    input.feature === "ai_tracking" ||
-    input.feature === "prompt_explorer"
+    (isListRatedFeature(input.feature)
       ? LIST_PROVIDER_RATE_CONTEXT
       : await loadProviderRateContext(input.connection.id, input.feature));
   if (currentConnection.credentialSource === "hosted") {
@@ -121,6 +119,7 @@ async function executePaidProviderCall<
       onNotDispatched: input.onNotDispatched,
       feature: input.feature,
       itemCount: input.itemCount,
+      requests: input.requests,
       maxCostCents: input.maxCostCents,
       costLimit: input.costLimit,
       projectId: input.projectId,

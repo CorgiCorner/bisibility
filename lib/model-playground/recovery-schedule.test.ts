@@ -1,4 +1,5 @@
-import { afterEach, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import type { ReportRecoveryResult } from "./report-recovery";
 
 const probe = vi.hoisted(() => vi.fn(async () => [{ pending: true }]));
 
@@ -6,13 +7,13 @@ const recoverStoppedModelPlaygroundRuns = vi.hoisted(() => vi.fn(async () => und
 const recoverModelPlaygroundTerminalHooks = vi.hoisted(() => vi.fn(async () => undefined));
 const recoverModelPlaygroundReports = vi.hoisted(() =>
   vi.fn(
-    async (): Promise<{
-      ok: true;
-      attempted: number;
-      saved: number;
-      failed: number;
-      next: { createdAt: string; id: string } | null;
-    }> => ({ ok: true, attempted: 0, saved: 0, failed: 0, next: null }),
+    async (): Promise<ReportRecoveryResult> => ({
+      ok: true,
+      attempted: 0,
+      saved: 0,
+      failed: 0,
+      next: null,
+    }),
   ),
 );
 vi.mock("./stopped-recovery", () => ({ recoverStoppedModelPlaygroundRuns }));
@@ -30,10 +31,26 @@ import {
   sweepModelPlaygroundRecovery,
 } from "./recovery-schedule";
 
+beforeEach(() => vi.stubEnv("VERCEL", ""));
+
 afterEach(() => {
   vi.clearAllMocks();
   vi.useRealTimers();
   vi.unstubAllEnvs();
+});
+
+test("a serverless web instance leaves recovery to the worker", async () => {
+  vi.stubEnv("NODE_ENV", "production");
+  vi.stubEnv("VERCEL", "1");
+  vi.useFakeTimers();
+  const sweep = startModelPlaygroundRecoverySweep();
+  try {
+    expect(vi.getTimerCount()).toBe(0);
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(probe).not.toHaveBeenCalled();
+  } finally {
+    sweep.close();
+  }
 });
 
 test("local review with maintenance disabled never starts recovery", async () => {
@@ -92,8 +109,11 @@ test("report repair follows next until null", async () => {
   });
 });
 
-test("one sweep step failing still runs the other and logs the error name", async () => {
-  const failure = new Error("stopped branch unavailable");
+test("one sweep step failing still runs the other and logs the step with a safe reason", async () => {
+  const failure = Object.assign(
+    new Error("connect ECONNREFUSED postgresql://app:secret@db.example.com/app"),
+    { code: "ECONNREFUSED" },
+  );
   failure.name = "SweepStopError";
   recoverStoppedModelPlaygroundRuns.mockRejectedValueOnce(failure);
   const logged = vi.spyOn(console, "error").mockImplementation(() => undefined);
@@ -101,8 +121,29 @@ test("one sweep step failing still runs the other and logs the error name", asyn
     await sweepModelPlaygroundRecovery();
     expect(recoverModelPlaygroundTerminalHooks).toHaveBeenCalled();
     expect(logged).toHaveBeenCalledWith("[model-playground] recovery sweep step failed", {
+      step: "stopped_runs",
       name: "SweepStopError",
+      reason: "ECONNREFUSED",
     });
+    expect(JSON.stringify(logged.mock.calls)).not.toContain("secret");
+  } finally {
+    logged.mockRestore();
+  }
+});
+
+test("a failed report repair logs the storage reason behind it", async () => {
+  recoverModelPlaygroundReports.mockResolvedValueOnce({
+    ok: false,
+    reason: "storage",
+    databaseReason: "P2028",
+  });
+  const logged = vi.spyOn(console, "error").mockImplementation(() => undefined);
+  try {
+    await sweepModelPlaygroundRecovery();
+    expect(logged).toHaveBeenCalledExactlyOnceWith(
+      "[model-playground] recovery sweep step failed",
+      { step: "reports", name: "Error", reason: "P2028" },
+    );
   } finally {
     logged.mockRestore();
   }
@@ -128,7 +169,9 @@ test("a failed probe still runs all recovery steps", async () => {
     expect(recoverModelPlaygroundTerminalHooks).toHaveBeenCalledTimes(1);
     expect(recoverModelPlaygroundReports).toHaveBeenCalledTimes(1);
     expect(logged).toHaveBeenCalledWith("[model-playground] recovery sweep step failed", {
+      step: "probe",
       name: "ProbeError",
+      reason: "unknown",
     });
   } finally {
     logged.mockRestore();

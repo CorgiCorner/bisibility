@@ -6,12 +6,7 @@ import {
 } from "./backlinks-table-model";
 
 export type BacklinksLinkType =
-  | "dofollow"
-  | "nofollow"
-  | "ugc"
-  | "sponsored"
-  | "image"
-  | "sitewide";
+  "dofollow" | "nofollow" | "ugc" | "sponsored" | "image" | "sitewide";
 type BacklinksFirstSeen = "any" | "30" | "90";
 
 export type BacklinksFilters = {

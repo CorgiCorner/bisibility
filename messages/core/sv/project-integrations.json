@@ -68,7 +68,9 @@
       "costHelp": "Valfri kostnad i USD för en rankningskontroll vid ditt konfigurerade djup - för DataForSEO Live kostar topp 10 från cirka 0,004 upp till 0,008 och topp 100 från cirka 0,022 upp till 0,044, eftersom en kontroll kan läsas in två gånger. Du kan stänga av återställda resultat i projektinställningarna för att bara hämta en sida per kontroll.",
       "testPassedUnsavedMessage": "Testet lyckades. Klicka på {action} för att spara anslutningen.",
       "connectionSaved": "{provider}-anslutningen sparades.",
-      "connectionSavedTraffic": "{provider}-anslutningen sparades. Trafiksynken har lagts i kö."
+      "connectionSavedTraffic": "{provider}-anslutningen sparades. Trafiksynken har lagts i kö.",
+      "pagespeedIncludedHelp": "Kontroller fungerar redan utan nyckel. Lägg till din egen för att använda din egen Google-kvot.",
+      "pagespeedGetKey": "Skaffa en API-nyckel från Google"
     },
     "oauth": {
       "gscSyncSchedule": "Search Console-importer och kontroller av sidindexering körs dagligen när de är aktiverade. Du kan pausa dem i Scheman.",
@@ -200,7 +202,10 @@
       "ahrefsDescription": "Daglig Domain Rating för din domän. Den här endpointen är gratis.",
       "notConnected": "Inte ansluten",
       "dataforseoDescription": "Rankningsspårning, sökordsanalys och backlink-data. Faktureras av DataForSEO.",
-      "connectionPaused": "Anslutning pausad"
+      "connectionPaused": "Anslutning pausad",
+      "included": "Ingår",
+      "useOwnKey": "Använd din egen nyckel",
+      "pagespeedIncludedDescription": "Kontroller av Core Web Vitals ingår. Du behöver inte konfigurera något."
     },
     "meta": {
       "labels": {

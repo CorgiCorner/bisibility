@@ -41,5 +41,5 @@ test("the application image build uses the canonical bounded compiler configurat
   const compose = readFileSync(new URL("../../compose.build.yaml", import.meta.url), "utf8");
   assert.doesNotMatch(compose, /NEXT_TYPES_CHECKED_BEFORE_BUILD/);
   const publication = readFileSync(new URL("../../.github/workflows/container-image.yml", import.meta.url), "utf8");
-  assert.doesNotMatch(publication, /NEXT_TYPES_CHECKED_BEFORE_BUILD/);
+  assert.doesNotMatch(publication, /NEXT_TYPES_CHECKED_BEFORE_BUILD|CI_TYPES_CHECKED_SEPARATELY/);
 });

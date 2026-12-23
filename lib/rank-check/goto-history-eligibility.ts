@@ -36,10 +36,7 @@ export type GotoHistoryClass =
   | "not_eligible_run";
 
 export type GotoHistoryMarker =
-  | "error_token"
-  | "partial_evidence"
-  | "redirect_code"
-  | "stored_anomaly";
+  "error_token" | "partial_evidence" | "redirect_code" | "stored_anomaly";
 
 function tokens(value: string) {
   return value.split(/[^A-Za-z0-9_]+/).filter((token) => token.length > 0);

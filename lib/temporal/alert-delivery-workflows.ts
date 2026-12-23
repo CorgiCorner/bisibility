@@ -1,3 +1,4 @@
+import type { RetryPolicy } from "@temporalio/common";
 import { patched, proxyActivities, uuid4 } from "@temporalio/workflow";
 import { PUSH_NOT_CONFIGURED_TYPE } from "../alerts/delivery-counts";
 import type { AlertDigestJob } from "../alerts/digest-types";
@@ -46,7 +47,7 @@ const channelRetry = {
   initialInterval: "10 seconds",
   maximumAttempts: 5,
   maximumInterval: "10 minutes",
-};
+} satisfies RetryPolicy;
 const { deliverAlertEmailActivity, deliverAlertWebhookActivity } = proxyActivities<{
   deliverAlertEmailActivity: typeof emailActivity;
   deliverAlertWebhookActivity: typeof webhookActivity;

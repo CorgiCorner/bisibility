@@ -591,7 +591,7 @@
         "siteAuditTitle": "Audit situs",
         "siteAuditDescription": "Telusuri halaman untuk memeriksa kesehatan teknis dan masalah SEO.",
         "domainOverviewTitle": "Ikhtisar domain",
-        "domainOverviewDescription": "Tinjau trafik organik, kata kunci, dan riwayat domain.",
+        "domainOverviewDescription": "Tinjau trafik organik, kata kunci yang menempati peringkat, dan riwayat domain.",
         "backlinksTitle": "Backlinks",
         "backlinksDescription": "Tinjau Domain Rating, domain perujuk, dan profil tautan.",
         "allKeywordsTitle": "Periksa semua kata kunci ({count})",
@@ -603,7 +603,7 @@
       },
       "schedule": {
         "title": "Refresh schedule",
-        "description": "Set automatic background refreshes for {domain}.",
+        "description": "Atur refresh latar belakang otomatis untuk {domain}.",
         "cancel": "Cancel",
         "save": "Save schedule",
         "saving": "Saving…",

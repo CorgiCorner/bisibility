@@ -24,6 +24,7 @@ const mocks = vi.hoisted(() => ({
     backlinkSnapshot: { findFirst: vi.fn(), findMany: vi.fn() },
     domainOverviewSnapshot: { findUnique: vi.fn(), findMany: vi.fn() },
     keywordResearchSnapshot: { findUnique: vi.fn(), findMany: vi.fn() },
+    keywordSerpCheck: { findMany: vi.fn(async () => []) },
     $queryRaw: vi.fn(),
   },
 }));

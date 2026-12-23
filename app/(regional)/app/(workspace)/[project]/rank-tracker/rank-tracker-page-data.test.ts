@@ -2,7 +2,7 @@ import { emptyKeywordFilters } from "@/lib/keywords/keyword-filter-model";
 import type { RankTrackerReportOptions } from "@/lib/queries/rank-tracker-report-model";
 import { reportPolicy } from "@/lib/rank-reports/report-test-fixture";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { loadRankTrackerPageList } from "./rank-tracker-page-data";
+import { loadRankTrackerPageList, resolveRankTrackerReturnHref } from "./rank-tracker-page-data";
 
 const mocks = vi.hoisted(() => ({ grouped: vi.fn(), flat: vi.fn(), reportFactory: vi.fn() }));
 
@@ -163,5 +163,20 @@ describe("loadRankTrackerPageList", () => {
     expect(
       (await loadRankTrackerPageList("prj_1", { ...query, grouped: true }, 1, { report })).mode,
     ).toBe("flat-server");
+  });
+});
+
+describe("resolveRankTrackerReturnHref", () => {
+  it("resolves getting-started and validated same-project paths and rejects unsafe targets", () => {
+    expect(resolveRankTrackerReturnHref("prj_1", "getting-started")).toBe(
+      "/app/prj_1/getting-started",
+    );
+    expect(resolveRankTrackerReturnHref("prj_1", "/app/prj_1/getting-started")).toBe(
+      "/app/prj_1/getting-started",
+    );
+    expect(resolveRankTrackerReturnHref("prj_1", "/app/prj_other/getting-started")).toBeNull();
+    expect(resolveRankTrackerReturnHref("prj_1", "//evil.example.com")).toBeNull();
+    expect(resolveRankTrackerReturnHref("prj_1", "https://evil.example.com")).toBeNull();
+    expect(resolveRankTrackerReturnHref("prj_1", undefined)).toBeNull();
   });
 });

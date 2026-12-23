@@ -231,6 +231,36 @@
       "difficultyUnavailable": "KD ikke tilgængelig",
       "cpcUnavailable": "CPC ikke tilgængelig",
       "trendAria": "Månedlig søgevolumentendens for {keyword}"
+    },
+    "weakSpots": {
+      "column": "Svage websites",
+      "count": "{count, plural, one {# svagt} other {# svage}}",
+      "from": "fra plads {position}",
+      "none": "Ingen svage",
+      "unchecked": "Ikke tjekket",
+      "unknown": "Ukendt styrke",
+      "find": "Find svage websites ({count, number})",
+      "limit": "Op til {limit, number} keywords ad gangen",
+      "title": "Hvem ligger på Google i dag",
+      "hint": "Tjek, om der er små websites i top 10, som du kan overhale.",
+      "check": "Tjek dette keyword",
+      "again": "Opdater nu",
+      "hard": "Ingen svage websites. Her er det sværere at bryde igennem.",
+      "verdict": "{count, plural, one {# svagt website} other {# svage websites}} i top 10, det bedste på plads {position}.",
+      "verdictUnknown": "Styrken er ukendt for {count, plural, one {# website} other {# websites}}, så der kan stadig være svage websites her.",
+      "weak": "Svagt",
+      "own": "Dit website",
+      "address": "Adressen er ikke tilgængelig",
+      "caption": "Tallet er domænets styrke fra 0 til 1000 baseret på links, fra DataForSEO. Tjekket {date}.",
+      "filters": "Svage websites på Google",
+      "top": "Svagt website i top {top}",
+      "threshold": "Svagt betyder domænestyrke under",
+      "quote": "Google-resultater og domænestyrke for {count, plural, one {# keyword} other {# keywords}}",
+      "confirm": "Tjek",
+      "running": "Finder svage websites",
+      "partial": "{failed, number} af {total, plural, one {# keyword} other {# keywords}} kunne ikke tjekkes. Du kan prøve igen.",
+      "unavailable": "Placeringerne er gemt, men DataForSEO returnerede ikke domænestyrken. Tjek, at din DataForSEO-konto har adgang til Backlinks API.",
+      "inProgress": "Disse keywords bliver allerede tjekket. Prøv igen om lidt."
     }
   }
 }

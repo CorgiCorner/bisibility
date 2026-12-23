@@ -24,9 +24,6 @@ export async function register() {
       "./lib/model-playground/recovery-schedule"
     );
     startModelPlaygroundRecoverySweep();
-    const { assertCanonicalHostedMcpOrigin } = await import(
-      "./lib/deployment/canonical-mcp-origin"
-    );
     const { warnDeprecatedInspectionDailyBudget } = await import(
       "./lib/deployment/deprecated-inspection-budget"
     );
@@ -35,13 +32,14 @@ export async function register() {
     );
     rankCheckSchedulerMode();
     warnRetiredRankSchedulerConfiguration();
-    assertCanonicalHostedMcpOrigin();
     warnDeprecatedInspectionDailyBudget();
     if (errorSinkDsn) {
       await import("./sentry.server.config");
     }
-    const { enforceMigrationsAtStartup } = await import("./lib/data-migrations/startup");
-    await enforceMigrationsAtStartup();
+    // Migrations and public origins are deliberately not checked here. Next caches a rejected
+    // register(), so one pending migration, one database blip or one wrong URL would turn every
+    // route, liveness included, into a 500. /api/v1/readiness reports pending migrations; the
+    // worker checks them before it starts.
   }
 
   if (process.env.NEXT_RUNTIME === "edge" && errorSinkDsn) {

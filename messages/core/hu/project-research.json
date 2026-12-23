@@ -231,6 +231,36 @@
       "difficultyUnavailable": "KD nem elérhető",
       "cpcUnavailable": "CPC nem elérhető",
       "trendAria": "{keyword} havi volumen-trendje"
+    },
+    "weakSpots": {
+      "column": "Gyenge oldalak",
+      "count": "{count, plural, one {# gyenge} other {# gyenge}}",
+      "from": "a(z) {position}. helytől",
+      "none": "Nincs gyenge",
+      "unchecked": "Nincs ellenőrizve",
+      "unknown": "Ismeretlen erősség",
+      "find": "Gyenge oldalak keresése ({count, number})",
+      "limit": "Egyszerre legfeljebb {limit, number} kulcsszó",
+      "title": "Kik vannak ma a Google-ben",
+      "hint": "Nézd meg, vannak-e az első 10 között kis oldalak, amelyeket megelőzhetsz.",
+      "check": "Kulcsszó ellenőrzése",
+      "again": "Frissítés most",
+      "hard": "Egyetlen gyenge oldal sincs. Itt nehezebb előretörni.",
+      "verdict": "{count, plural, one {# gyenge oldal} other {# gyenge oldal}} az első 10-ben, a legjobb a(z) {position}. helyen.",
+      "verdictUnknown": "{count, plural, one {# oldal} other {# oldal}} erőssége ismeretlen, ezért itt mégis lehetnek gyenge oldalak.",
+      "weak": "Gyenge",
+      "own": "A te oldalad",
+      "address": "A cím nem érhető el",
+      "caption": "A szám a domain erőssége 0 és 1000 között a linkek alapján, a DataForSEO adatai szerint. Ellenőrizve: {date}.",
+      "filters": "Gyenge oldalak a Google-ben",
+      "top": "Gyenge oldal az első {top} között",
+      "threshold": "Gyenge, ha a domain erőssége kisebb, mint",
+      "quote": "Google-találatok és domainerősség: {count, plural, one {# kulcsszó} other {# kulcsszó}}",
+      "confirm": "Ellenőrzés",
+      "running": "Gyenge oldalak keresése folyamatban",
+      "partial": "{total, plural, one {# kulcsszóból} other {# kulcsszóból}} {failed, number} ellenőrzése nem sikerült. Megpróbálhatod újra.",
+      "unavailable": "A helyezéseket elmentettük, de a DataForSEO nem küldte el a domainek erősségét. Ellenőrizd, hogy a DataForSEO-fiókod hozzáfér-e a Backlinks API-hoz.",
+      "inProgress": "Ezeknek a kulcsszavaknak az ellenőrzése már folyamatban van. Próbáld újra egy kicsit később."
     }
   }
 }

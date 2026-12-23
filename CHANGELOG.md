@@ -1,5 +1,31 @@
 # Changelog
 
+## [0.57.0] - 2026-12-23
+
+### Added
+
+- Added weak spots to Keyword Research, the API and MCP: see who ranks in the Google top 10 for selected keywords and which of those sites are small. Requires DataForSEO.
+- Added API operations and MCP tools for all project summaries, the biggest rank moves and free data refreshes, plus MCP progress and cancellation of site audits.
+- Added API operations that let the first-party mobile app use the project assistant; an answer continues after a lost connection.
+
+### Changed
+
+- Changed the sign-in page to describe only what bisibility does and to stop asking for a work email.
+
+### Fixed
+
+- Fixed session cookies being sent to Sentry with server errors when error reporting is on.
+- Fixed `npm start` answering every request with a 500 while a migration is pending; it now starts, and `/api/v1/readiness` returns 503 until migrations finish.
+- Fixed `npm start` answering every request with a 500 when `SITE_URL` and `BETTER_AUTH_URL` use different origins.
+- Fixed MCP requests with a valid sign-in that could fail with a 503 error right after the server started.
+- Fixed rank checks that could fail when several keywords ran at once or Google links resolved slowly, and a missing position after a check that read only page 1 of Google.
+- Fixed domain verification, scheduled overview refreshes and site audit emails that failed because of a missing project field.
+- Fixed Search Console imports shown as running after a failure, and requested Search Console or analytics syncs that did nothing after an earlier error.
+- Fixed Model Playground answers that could stall when several started together, and its repeated recovery errors in the logs of serverless deployments.
+- Fixed the assistant staying off on hosts that expose its settings only at build time.
+- Fixed assistant starter questions ignoring the interface language, and the PageSpeed Insights form asking for an OAuth client secret instead of an API key.
+- Fixed invisible check marks in dark theme menus, and inaccurate descriptions in Japanese, Korean, Hindi, Indonesian, Thai and Vietnamese.
+
 ## [0.56.3] - 2026-12-21
 
 ### Fixed

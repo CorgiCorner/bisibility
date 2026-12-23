@@ -34,14 +34,14 @@
         "tripReasonUnknown": "tidak tercatat"
       },
       "domainVerification": "Domain verification",
-      "domainVerificationDescription": "Allow projects to prove domain ownership through DNS TXT records or Google Search Console.",
+      "domainVerificationDescription": "Izinkan proyek membuktikan kepemilikan domain melalui record DNS TXT atau Google Search Console.",
       "overviewRefresh": {
         "title": "Project cards refresh schedule",
-        "description": "Configure default plan-included Domain Overview refreshes and optional per-project schedules.",
+        "description": "Konfigurasi refresh Domain Overview bawaan yang termasuk dalam paket dan jadwal opsional per proyek.",
         "enabled": "Enable scheduled project card refreshes",
-        "enabledDescription": "Controls whether background workers execute Domain Overview, Backlinks, and Site Audit schedules.",
+        "enabledDescription": "Mengontrol apakah worker latar belakang menjalankan jadwal Domain Overview, Backlinks, dan Site Audit.",
         "allowProjectOptIn": "Allow per-project opt-in schedules",
-        "allowProjectOptInDescription": "Let project members schedule paid provider refreshes or automated Site Audits.",
+        "allowProjectOptInDescription": "Izinkan anggota proyek menjadwalkan refresh provider berbayar atau Site Audit otomatis.",
         "cloudFreeVerifiedCadence": "Cloud Free verified cadence",
         "cloudPaidVerifiedCadence": "Cloud Paid verified cadence",
         "cloudOwnerDailyCap": "Daily verified domain snapshots per owner",
@@ -203,7 +203,7 @@
         "failed": "Gagal"
       },
       "title": "Evaluasi peringatan",
-      "description": "Tinjau hasil AI Search, kebaruan properti, dan ukuran data peringatan tersimpan.",
+      "description": "Tinjau hasil evaluasi AI Search, kebaruan properti, dan ukuran bukti peringatan tersimpan.",
       "unavailable": "Diagnostik evaluasi peringatan tidak tersedia.",
       "capHits": "Batas item tercapai",
       "evidence": "Ukuran data peringatan (7 hari)",
@@ -447,7 +447,7 @@
       },
       "mailer": {
         "title": "Provider email belum dikonfigurasi",
-        "description": "Masuk dengan email tidak tersedia karena instance ini tidak bisa mengirim kode masuk. Set {provider} beserta kredensial yang dibutuhkan untuk memulihkan pengiriman email.",
+        "description": "Masuk dengan email tidak tersedia karena instance ini tidak bisa mengirim kode masuk. Atur {provider} beserta kredensial yang dibutuhkan untuk memulihkan pengiriman email.",
         "descriptionLocked": "Autentikasi dua faktor wajib diaktifkan untuk menyimpan atau mengubah pengaturan email. Pengaturan yang sudah tersimpan tetap mengirim email jika autentikasi ini dinonaktifkan. Variabel environment tetap menimpa pengaturan tersimpan.",
         "descriptionReady": "Masuk dengan email belum tersedia sampai provider disimpan di bawah. Variabel environment tetap menimpa pengaturan tersimpan.",
         "locked": "Form email muncul setelah kamu mengaktifkan autentikasi dua faktor.",

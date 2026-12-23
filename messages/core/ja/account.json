@@ -266,7 +266,8 @@
           "write": "プロジェクトデータの変更",
           "admin": "プロジェクトとアクセスの管理",
           "tokens": "APIトークンの作成",
-          "other": "追加の権限：{scope}"
+          "other": "追加の権限：{scope}",
+          "assistant": "AI アシスタントの使用"
         }
       }
     },

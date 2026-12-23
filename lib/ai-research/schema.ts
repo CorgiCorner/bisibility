@@ -182,6 +182,4 @@ export type VisibilityInput = z.infer<typeof visibilitySchema>;
 export type PromptInput = z.infer<typeof promptSchema>;
 export type AiResearchKind = "ai_visibility" | "prompt_explorer" | "prompt_research";
 export type ResearchInput =
-  | VisibilityInput
-  | PromptInput
-  | import("./prompt-research-schema").PromptResearchInput;
+  VisibilityInput | PromptInput | import("./prompt-research-schema").PromptResearchInput;

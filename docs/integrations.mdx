@@ -15,7 +15,7 @@ bisibility has no built-in rank data. When you connect your own accounts on
 | Ahrefs | Daily Domain Rating for the project domain. | Free. The Domain Rating endpoint works with a free Ahrefs account. |
 | Model providers (OpenAI, Anthropic, OpenRouter, and Vercel AI Gateway) | **Model Playground**. OpenAI, Anthropic, and OpenRouter also work with **Assistant**. | Billed by the model provider. |
 | Google Search Console, Google Analytics 4, and Plausible | Clicks, impressions, sessions, and index status next to your rankings. | No provider usage charge for syncing traffic. |
-| PageSpeed Insights | Core Web Vitals field data in **Pages** and **Site Audit**. | Free, with a Google API key. |
+| PageSpeed Insights | Core Web Vitals field data in **Pages** and **Site Audit**. | Free, with a Google API key. Included on Hosted Cloud. |
 
 Rank positions come only from rank checks. Analytics sources add context; they
 never set a position.
@@ -89,6 +89,20 @@ Missing days stay as gaps. Changing the project domain starts a new history.
 Pause the daily check in **Schedules**. If you self-host, run the Temporal
 worker for daily Domain Rating and scheduled rank checks. See
 [Temporal and scheduled checks](/self-hosting/temporal).
+
+## PageSpeed Insights
+
+On Hosted Cloud, Core Web Vitals checks are included in every plan and need no
+setup. Each project and each account has a daily limit, which is lower on the Free
+plan. To use your own Google quota instead, select **Use your own key** and enter
+an API key.
+
+On a self-hosted instance, create a key on Google's
+[Get started page](https://developers.google.com/speed/docs/insights/v5/get-started)
+and enter it into **API key**. PageSpeed Insights tests public pages, so it needs
+no access to your Google account.
+
+If you save your own key, checks use only that key.
 
 ## Model providers
 

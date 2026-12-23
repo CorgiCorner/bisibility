@@ -237,7 +237,7 @@
       },
       "connectedApps": {
         "title": "연결된 앱",
-        "description": "계정 접근 권한이 있는 앱을 검토하고 해제하세요.",
+        "description": "계정 접근 권한이 있는 앱을 검토하고 권한을 해제하세요.",
         "dynamic": "자동 등록됨",
         "empty": "계정에 연결된 앱이 없어요.",
         "connected": "연결일: {date}",
@@ -266,7 +266,8 @@
           "write": "프로젝트 데이터 변경",
           "admin": "프로젝트 및 권한 관리",
           "tokens": "API 토큰 생성",
-          "other": "추가 권한: {scope}"
+          "other": "추가 권한: {scope}",
+          "assistant": "AI 어시스턴트 사용"
         }
       }
     },

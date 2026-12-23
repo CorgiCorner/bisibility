@@ -1,5 +1,8 @@
 export const FIRST_TRAFFIC_SYNC_STALE_CLAIM_MINUTES = 35;
 
+/** Traffic runs that stored the provider's answer for the day, an empty answer included. */
+export const SUCCESSFUL_TRAFFIC_RUN_STATUSES = ["succeeded_with_data", "succeeded_empty"] as const;
+
 type FirstSyncConnectionState = {
   enabled: boolean;
   kind: string;

@@ -156,7 +156,10 @@ export async function listSearchPerformanceQueryStats(ctx: ApiContext, projectId
         instance: ctx.instance,
       },
     );
-  await assertRequestAccess(ctx.auth.project.id);
+  await assertRequestAccess(ctx.auth.project.id, {
+    dataSource: selected.connection.provider,
+    live: true,
+  });
   try {
     const rows = await withDeadline(ctx.req.signal, analyticsReadDeadlineMs(), (signal) =>
       awaitWithSignal(

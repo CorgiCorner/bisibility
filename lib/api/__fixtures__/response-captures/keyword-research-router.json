@@ -45,6 +45,68 @@
     },
     {
       "body": {
+        "cached": true,
+        "connections": [],
+        "cost_cents": 2,
+        "fetched_at": "2026-07-22T10:00:00.000Z",
+        "provider": "DataForSEO",
+        "rows": [
+          {
+            "competition": null,
+            "cpc_cents": null,
+            "difficulty": null,
+            "intent": null,
+            "monthly_trend": [],
+            "search_volume": null,
+            "already_tracked": false,
+            "keyword": "checked",
+            "serp_strength": {
+              "checked_at": "2026-07-22T10:00:00.000Z",
+              "results": [
+                {
+                  "domain": "example.org",
+                  "domain_rank": 0,
+                  "own": false,
+                  "position": 1,
+                  "title": "Example",
+                  "url": "https://example.org/"
+                },
+                {
+                  "domain": null,
+                  "domain_rank": null,
+                  "own": false,
+                  "position": 2,
+                  "title": null,
+                  "url": null
+                }
+              ]
+            },
+            "source": "related"
+          },
+          {
+            "competition": null,
+            "cpc_cents": null,
+            "difficulty": null,
+            "intent": null,
+            "monthly_trend": [],
+            "search_volume": null,
+            "already_tracked": false,
+            "keyword": "never checked",
+            "serp_strength": null,
+            "source": "related"
+          }
+        ],
+        "sources": [],
+        "total_count": 2
+      },
+      "contentType": "application/json",
+      "method": "GET",
+      "operationId": "researchKeywords",
+      "path": "/projects/{project_id}/keyword-research",
+      "status": 200
+    },
+    {
+      "body": {
         "cached_count": 0,
         "connections": [],
         "cost_cents": 1,

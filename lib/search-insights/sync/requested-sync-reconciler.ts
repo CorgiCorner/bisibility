@@ -49,7 +49,7 @@ export async function reconcileRequestedSearchInsightsSyncs(options: { batchSize
       continue;
     }
     try {
-      await assertRequestAccess(row.projectId);
+      await assertRequestAccess(row.projectId, { dataSource: "gsc" });
     } catch (error) {
       if (!isActivationRequiredError(error)) {
         // A failed check is not a refusal: leave the request untouched for the next sweep and

@@ -51,7 +51,7 @@ describe("OperationPill", () => {
       const { unmount } = render(<OperationPill operation={operation} />);
       const chip = screen.getByText(labels[operation]);
       const dot = chip.querySelector("span[aria-hidden]");
-      expect(dot).toHaveStyle({ backgroundColor: dotColors[operation] });
+      expect(dot).toHaveInlineStyle({ backgroundColor: dotColors[operation] });
       unmount();
     }
   });

@@ -1,4 +1,4 @@
-import type { NativeSessionPrincipal } from "@/lib/api/native-session";
+import type { ProjectPrincipal } from "@/lib/api/app-principal";
 import { dispatchAssistantReadTool } from "./tool-dispatch";
 
 const estimateNames: Record<string, string> = {
@@ -29,7 +29,7 @@ function amount(value: unknown, depth = 0): number | null {
 export async function estimateAssistantTool(
   name: string,
   args: unknown,
-  principal: NativeSessionPrincipal,
+  principal: ProjectPrincipal,
   projectPublicId: string,
   callId: string,
 ) {

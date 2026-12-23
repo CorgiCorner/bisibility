@@ -266,7 +266,8 @@
           "write": "Modifică datele proiectelor",
           "admin": "Gestionează proiectele și accesul",
           "tokens": "Creează tokenuri API",
-          "other": "Permisiune suplimentară: {scope}"
+          "other": "Permisiune suplimentară: {scope}",
+          "assistant": "Utilizarea asistentului AI"
         }
       }
     },

@@ -80,6 +80,37 @@ const researchSuccess = {
   rows: [],
   sources: [],
 };
+const researchRow = {
+  alreadyTracked: false,
+  competition: null,
+  cpcCents: null,
+  difficulty: null,
+  intent: null,
+  monthlyTrend: [],
+  searchVolume: null,
+  source: "related",
+};
+const researchRows = [
+  {
+    ...researchRow,
+    keyword: "checked",
+    serpStrength: {
+      checkedAt: "2026-07-22T10:00:00.000Z",
+      results: [
+        {
+          domain: "example.org",
+          domainRank: 0,
+          own: false,
+          position: 1,
+          title: "Example",
+          url: "https://example.org/",
+        },
+        { domain: null, domainRank: null, own: false, position: 2, title: null, url: null },
+      ],
+    },
+  },
+  { ...researchRow, keyword: "never checked" },
+];
 const metricsSuccess = {
   cachedCount: 0,
   connections: [],
@@ -224,6 +255,7 @@ describe("keyword research router", () => {
   });
 
   it("routes both operations with auth and rate-limit headers", async () => {
+    mocks.research.mockResolvedValue({ ...researchSuccess, rows: researchRows });
     const research = await handleApiRequest(
       request("GET", "/projects/prj_a00000000000000000000000/keyword-research?seed=test"),
       ["projects", "prj_a00000000000000000000000", "keyword-research"],
@@ -236,6 +268,9 @@ describe("keyword research router", () => {
     );
     expect(research.status).toBe(200);
     expect(metrics.status).toBe(200);
+    await expect(research.json()).resolves.toMatchObject({
+      rows: [{ serp_strength: { results: [{ domain_rank: 0 }, {}] } }, { serp_strength: null }],
+    });
     expect(research.headers.get("ratelimit-remaining")).toBe("99");
     expect(metrics.headers.get("ratelimit-limit")).toBe("100");
     expect(mocks.research).toHaveBeenCalledWith(expect.objectContaining({ actorId: null }));

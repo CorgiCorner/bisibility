@@ -1,11 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { findStoredKeywordResearch, listStoredKeywordResearch } from "./stored-read";
 
-const mocks = vi.hoisted(() => ({ findMany: vi.fn(), findUnique: vi.fn() }));
+const mocks = vi.hoisted(() => ({ checks: vi.fn(), findMany: vi.fn(), findUnique: vi.fn() }));
 
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/db/prisma", () => ({
-  prisma: { keywordResearchSnapshot: { findMany: mocks.findMany, findUnique: mocks.findUnique } },
+  prisma: {
+    keywordResearchSnapshot: { findMany: mocks.findMany, findUnique: mocks.findUnique },
+    keywordSerpCheck: { findMany: mocks.checks },
+  },
 }));
 vi.mock("@/lib/providers/registry", () => {
   throw new Error("stored reads must not load providers");
@@ -63,6 +66,7 @@ const snapshot = {
 describe("stored keyword research", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mocks.checks.mockResolvedValue([]);
     mocks.findUnique.mockResolvedValue(snapshot);
     mocks.findMany.mockResolvedValue([snapshot]);
   });
@@ -80,6 +84,53 @@ describe("stored keyword research", () => {
       stale: true,
       rows: [{ alreadySaved: true, alreadyTracked: true }],
     });
+  });
+
+  it("adds stored result pages to matching rows with one query scoped to the project", async () => {
+    mocks.findUnique.mockResolvedValue({
+      ...snapshot,
+      project: { ...snapshot.project, domain: "example.com" },
+      rows: ["Saved  Keyword", "never checked", "third"].map((keyword) => ({
+        ...snapshot.rows[0],
+        keyword,
+      })),
+    });
+    const result = { domainRank: 0, position: 1, title: "Title", url: "https://blog.example.com/" };
+    mocks.checks.mockResolvedValue([
+      {
+        checkedAt: new Date("2026-08-01T12:00:00.000Z"),
+        normalizedKeyword: "saved keyword",
+        results: [{ ...result, domain: "blog.example.com", rankChecked: true }],
+      },
+    ]);
+    const stored = await findStoredKeywordResearch({
+      projectId: "project_1",
+      requestKey: snapshot.requestKey,
+    });
+    expect(stored?.rows.map((row) => row.serpStrength)).toEqual([
+      {
+        checkedAt: "2026-08-01T12:00:00.000Z",
+        results: [{ ...result, domain: "blog.example.com", own: true }],
+      },
+      undefined,
+      undefined,
+    ]);
+    expect(stored?.rows[1]).not.toHaveProperty("serpStrength");
+    expect(mocks.checks).toHaveBeenCalledOnce();
+    expect(mocks.checks.mock.calls[0][0].where).toEqual({
+      countryCode: "US",
+      languageCode: "en",
+      normalizedKeyword: { in: ["saved keyword", "never checked", "third"] },
+      projectId: "project_1",
+    });
+  });
+
+  it("still returns the research when the stored result pages cannot be read", async () => {
+    vi.spyOn(console, "error").mockImplementationOnce(() => {});
+    mocks.checks.mockRejectedValue(new Error("database"));
+    await expect(
+      findStoredKeywordResearch({ projectId: "project_1", requestKey: snapshot.requestKey }),
+    ).resolves.toMatchObject({ rows: [{ keyword: "Saved keyword" }] });
   });
 
   it("keeps the retained tracked seed out of the visible suggestions", async () => {

@@ -17,7 +17,7 @@
       "notificationDescription": "คุณจะไม่ได้รับอีเมลประเภทนี้ของโปรเจกต์นี้อีก ค่ากำหนดอีเมลอื่นจะไม่เปลี่ยน",
       "notificationSuccess": "คุณจะไม่ได้รับอีเมลประเภทนี้ของโปรเจกต์นี้อีกต่อไป",
       "siteAuditAllTitle": "Stop all Site Audit emails?",
-      "siteAuditAllDescription": "You will stop receiving scheduled and manual Site Audit summary emails across all your projects.",
+      "siteAuditAllDescription": "คุณจะไม่ได้รับอีเมลสรุป Site Audit ทั้งแบบตามกำหนดเวลาและแบบรันด้วยตนเองจากทุกโปรเจกต์ของคุณอีก",
       "siteAuditAllSuccess": "You are unsubscribed from all Site Audit notification emails."
     },
     "button": {

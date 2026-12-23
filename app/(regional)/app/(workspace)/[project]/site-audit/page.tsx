@@ -24,7 +24,9 @@ import { parsePublicId } from "@/lib/db/public-id-resources";
 import { isProjectReadOnly } from "@/lib/deployment/project-write-mode";
 import { readDomainVerification, verificationResource } from "@/lib/domain-verification/service";
 import { readCoreWebVitalsCard } from "@/lib/pagespeed/read";
+import { gscInstallUrl } from "@/lib/providers/analytics/gsc-install-url";
 import { requireReadableProject, resolveProjectAccess } from "@/lib/queries/_auth";
+import { appPath } from "@/lib/routing/app-path";
 import { trackedProjectDomain } from "@/lib/schemas/project";
 import { readSiteAuditAllowance } from "@/lib/site-audit/budget-extension";
 import { type SiteAuditSeverity, siteAuditRule } from "@/lib/site-audit/issue-overview";
@@ -120,7 +122,13 @@ export default async function SiteAuditPage({
           initialSeverity={initialSeverity}
           initialTab={initialTab}
           verification={
-            verification === undefined ? undefined : { initial: verificationResource(verification) }
+            verification === undefined
+              ? undefined
+              : {
+                  initial: verificationResource(verification),
+                  gscInstallHref: gscInstallUrl(publicId, appPath(publicId, "site-audit")),
+                  providersHref: appPath(publicId, "providers"),
+                }
           }
           initial={initial}
           history={history}

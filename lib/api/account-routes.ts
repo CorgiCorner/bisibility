@@ -32,6 +32,11 @@ export function dispatchAccountRoute(ctx: PersonalApiContext) {
       return import("./analytics-consent").then((routes) => routes.updateAnalyticsConsent(ctx));
     return null;
   }
+  if (second === "project-summaries" && ctx.path.length === 2) {
+    return ctx.method === "GET"
+      ? import("./project-summaries").then((routes) => routes.listProjectSummaries(ctx))
+      : null;
+  }
   if (ctx.path.length === 1) {
     if (ctx.method === "GET") {
       return import("./me").then((routes) => routes.getMe(ctx));

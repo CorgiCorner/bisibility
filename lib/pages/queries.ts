@@ -5,6 +5,7 @@ import { getConversionSources } from "@/lib/conversions/queries";
 import { disconnectedConversionSource, resolveConversionSource } from "@/lib/conversions/selection";
 import { prisma } from "@/lib/db/prisma";
 import { Prisma } from "@/lib/generated/prisma/client";
+import { resolvePageSpeedCredentials } from "@/lib/pagespeed/credentials";
 import { gscWebsiteProperty } from "@/lib/providers/analytics/gsc-property";
 import { syncPauseSelection } from "@/lib/schedules/sync-pauses";
 import { trackedProjectDomain } from "@/lib/schemas/project";
@@ -234,7 +235,7 @@ export async function getProjectPageSources(projectId: string) {
     where: { OR: [{ id: projectId }, { publicId: projectId }] },
   });
   if (!project) throw new Error("Project not found.");
-  const [search, sessions, connections, sitemapRead] = await Promise.all([
+  const [search, sessions, connections, sitemapRead, pageSpeed] = await Promise.all([
     readSearchInsightsConnection(project.id),
     readOrganicSessionsConnection(project.id),
     prisma.providerConnection.findMany({
@@ -242,6 +243,7 @@ export async function getProjectPageSources(projectId: string) {
       where: { enabled: true, projectId: project.id, status: "connected" },
     }),
     getStoredSitemapRead(project.id),
+    resolvePageSpeedCredentials(project.id, new Date()),
   ]);
   const gscProperty = gscWebsiteProperty(search.connection?.property);
   const facts = await readColumnFacts(
@@ -257,7 +259,7 @@ export async function getProjectPageSources(projectId: string) {
     aiConnected: connections.some((connection) => connection.provider === AI_RESEARCH_PROVIDER_ID),
     ga4Connected: sessions.connection !== null,
     gscConnected: gscProperty !== null,
-    pagespeedConnected: connections.some((connection) => connection.provider === "pagespeed"),
+    pagespeedConnected: pageSpeed !== null,
     plausibleConnected: connections.some((connection) => connection.provider === "plausible"),
     rankConnected: serp || facts.keywords > 0,
     sitemapEnabled: project.syncPauses.length === 0,

@@ -231,6 +231,36 @@
       "difficultyUnavailable": "KD ej tillgänglig",
       "cpcUnavailable": "CPC ej tillgänglig",
       "trendAria": "Månatlig volymtrend för {keyword}"
+    },
+    "weakSpots": {
+      "column": "Svaga webbplatser",
+      "count": "{count, plural, one {# svag} other {# svaga}}",
+      "from": "från plats {position}",
+      "none": "Inga svaga",
+      "unchecked": "Inte kontrollerat",
+      "unknown": "Okänd styrka",
+      "find": "Hitta svaga webbplatser ({count, number})",
+      "limit": "Högst {limit, number} sökord åt gången",
+      "title": "Vilka syns på Google i dag",
+      "hint": "Kontrollera om det finns små webbplatser i topp 10 som du kan gå om.",
+      "check": "Kontrollera det här sökordet",
+      "again": "Uppdatera nu",
+      "hard": "Inte en enda svag webbplats. Här är det svårare att slå sig fram.",
+      "verdict": "{count, plural, one {# svag webbplats} other {# svaga webbplatser}} i topp 10, den bästa på plats {position}.",
+      "verdictUnknown": "Styrkan är okänd för {count, plural, one {# webbplats} other {# webbplatser}}, så det kan ändå finnas svaga webbplatser här.",
+      "weak": "Svag",
+      "own": "Din webbplats",
+      "address": "Adressen är inte tillgänglig",
+      "caption": "Siffran är domänstyrkan från 0 till 1000 baserat på länkar, från DataForSEO. Kontrollerat {date}.",
+      "filters": "Svaga webbplatser på Google",
+      "top": "Svag webbplats i topp {top}",
+      "threshold": "Svag betyder domänstyrka under",
+      "quote": "Google-resultat och domänstyrka för {count, plural, one {# sökord} other {# sökord}}",
+      "confirm": "Kontrollera",
+      "running": "Letar efter svaga webbplatser",
+      "partial": "{failed, number} av {total, plural, one {# sökord} other {# sökord}} kunde inte kontrolleras. Du kan försöka igen.",
+      "unavailable": "Placeringarna är sparade, men DataForSEO returnerade ingen domänstyrka. Kontrollera att ditt DataForSEO-konto har åtkomst till Backlinks API.",
+      "inProgress": "De här sökorden kontrolleras redan. Försök igen om en stund."
     }
   }
 }

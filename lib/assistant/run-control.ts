@@ -1,6 +1,7 @@
 import "server-only";
 import { prisma } from "@/lib/db/prisma";
 import { AssistantRequestError, assistantProject } from "./access";
+import { closeAppRun } from "./app-run-close";
 import { assistantTransaction } from "./transaction";
 
 const active = new Map<string, AbortController>();
@@ -37,7 +38,51 @@ export async function stopAssistantRun(id: string, userId: string) {
         where: { id: run.conversationId, userId, activeRunId: id },
         data: { activeRunId: null },
       });
+    // A run no worker holds ends here; a running one is ended by its worker within seconds.
+    if (changed.count) await closeAppRun(tx, id);
   });
   active.get(id)?.abort();
   return { ok: true };
+}
+
+const RUN_LIMIT_MS = 120_000;
+const CANCEL_POLL_MS = 2_000;
+
+/** Ends one run's work on the time limit, a stored stop, or the caller's own signal. */
+export function assistantRunLifetime(id: string, outer?: AbortSignal) {
+  const controller = new AbortController();
+  registerAssistantRun(id, controller);
+  let timedOut = false,
+    polling = false;
+  const stop = () => controller.abort();
+  outer?.addEventListener("abort", stop, { once: true });
+  if (outer?.aborted) stop();
+  const timer = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, RUN_LIMIT_MS);
+  const poll = setInterval(() => {
+    if (polling || controller.signal.aborted) return;
+    polling = true;
+    void prisma.assistantRun
+      .findUnique({ where: { id }, select: { status: true } })
+      .then((run) => {
+        if (!run || run.status === "cancelled") controller.abort();
+      })
+      .catch(() => controller.abort())
+      .finally(() => {
+        polling = false;
+      });
+  }, CANCEL_POLL_MS);
+  return {
+    abort: stop,
+    signal: controller.signal,
+    timedOut: () => timedOut,
+    dispose() {
+      clearTimeout(timer);
+      clearInterval(poll);
+      outer?.removeEventListener("abort", stop);
+      unregisterAssistantRun(id, controller);
+    },
+  };
 }

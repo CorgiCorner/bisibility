@@ -113,7 +113,9 @@
         "invalid_key": "API-ključ za PageSpeed Insights je bil zavrnjen.",
         "no_sample": "Izberite strani, ki pripadajo temu projektu.",
         "not_connected": "Pred preverjanjem povežite PageSpeed Insights.",
-        "quota": "Kvota za PageSpeed Insights je bila dosežena. Poskusite pozneje."
+        "quota": "Kvota za PageSpeed Insights je bila dosežena. Poskusite pozneje.",
+        "included_project_limit": "Ta projekt je dosegel dnevno omejitev vključenih preverjanj. Poskusite znova jutri ali dodajte svoj API-ključ za PageSpeed Insights.",
+        "included_unavailable": "Vključena preverjanja trenutno niso na voljo. Poskusite znova pozneje ali dodajte svoj API-ključ za PageSpeed Insights."
       },
       "milliseconds": "{value} ms",
       "needsWork": "Potrebuje izboljšave",
