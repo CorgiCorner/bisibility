@@ -1,4 +1,5 @@
 import { scheduleToolNames } from "@/lib/mcp/schedule-tool-scope";
+import type { JSONSchema7 } from "@ai-sdk/provider";
 import { ASSISTANT_TOOL_POLICY, type AssistantCanonicalTool } from "./tool-policy";
 
 export const ASSISTANT_TOOL_GROUPS = [
@@ -63,13 +64,36 @@ export const SELECT_TOOL_GROUPS = {
   },
 };
 
+type OfferedTool = AssistantCanonicalTool | typeof SELECT_TOOL_GROUPS;
+
+/**
+ * What the model receives for one tool. The server binds the project to every call, so the model
+ * is never asked for its ID.
+ */
+export function modelToolDefinition({ name, description, inputSchema }: OfferedTool) {
+  const { properties, required, ...rest } = inputSchema as JSONSchema7;
+  if (!properties || !("project_id" in properties))
+    return { name, description, inputSchema: inputSchema as JSONSchema7 };
+  const { project_id: _bound, ...own } = properties;
+  return {
+    name,
+    description,
+    inputSchema: {
+      ...rest,
+      properties: own,
+      required: (required ?? []).filter((key) => key !== "project_id"),
+    } satisfies JSONSchema7,
+  };
+}
+const sentSize = (tool: OfferedTool) => JSON.stringify(modelToolDefinition(tool)).length;
+
 /** Limits both the number of schemas and the serialized input size without mutating schemas. */
 export function discoverAssistantTools(
   text: string,
   pagePath: string,
   selected: readonly AssistantToolGroup[] = [],
   readOnly = false,
-): (AssistantCanonicalTool | typeof SELECT_TOOL_GROUPS)[] {
+): OfferedTool[] {
   const active = new Set<AssistantToolGroup>(
     selected.filter((group) => ASSISTANT_TOOL_GROUPS.includes(group)),
   );
@@ -83,13 +107,21 @@ export function discoverAssistantTools(
         (category === "read" && tool.name !== scheduleToolNames.previewScheduleChange)) &&
       (core.includes(tool.name) || [...active].some((group) => groups[group].test(tool.name))),
   );
-  candidates.sort(
-    (a, b) => Number(core.includes(b.tool.name)) - Number(core.includes(a.tool.name)),
-  );
-  const result: (AssistantCanonicalTool | typeof SELECT_TOOL_GROUPS)[] = [SELECT_TOOL_GROUPS];
-  let characters = JSON.stringify(SELECT_TOOL_GROUPS).length;
+  // Groups take turns, reads before writes, so a large group cannot use up the whole limit and
+  // leave another requested group without a single tool.
+  const turn = new Map<string, number>(core.map((name) => [name, -1]));
+  for (const group of active) {
+    const own = candidates.filter(({ tool }) => groups[group].test(tool.name));
+    own.sort((a, b) => Number(b.category === "read") - Number(a.category === "read"));
+    own.forEach(({ tool }, index) => {
+      turn.set(tool.name, Math.min(turn.get(tool.name) ?? index, index));
+    });
+  }
+  candidates.sort((a, b) => (turn.get(a.tool.name) ?? 0) - (turn.get(b.tool.name) ?? 0));
+  const result: OfferedTool[] = [SELECT_TOOL_GROUPS];
+  let characters = sentSize(SELECT_TOOL_GROUPS);
   for (const { tool } of candidates) {
-    const size = JSON.stringify(tool).length;
+    const size = sentSize(tool);
     if (result.length >= 24) break;
     if (characters + size > 24000) continue;
     result.push(tool);

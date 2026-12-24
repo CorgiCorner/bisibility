@@ -13,10 +13,7 @@ import { useCallback, useState } from "react";
 import { SavedKeywordsTable, type SavedKeywordsTableProps } from "./SavedKeywordsTable";
 import { SaveKeywordDialog } from "./SaveKeywordDialog";
 
-type SavedKeywordsWorkspaceProps = Omit<
-  SavedKeywordsTableProps,
-  "onCountChange" | "onSaveKeyword" | "total"
-> & {
+type SavedKeywordsWorkspaceProps = Omit<SavedKeywordsTableProps, "onCountChange" | "total"> & {
   defaultMarket: KeywordMarketDefault;
   initialSavedCount: number;
   saveKeywordsAction: typeof saveKeywords;
@@ -56,7 +53,6 @@ export function SavedKeywordsWorkspace({
                 onClick={openSave}
                 size="sm"
                 startIcon={<Plus aria-hidden size={15} weight="regular" />}
-                variant="outline"
               >
                 {t("saveKeyword")}
               </Button>
@@ -67,12 +63,7 @@ export function SavedKeywordsWorkspace({
         savedCount={savedCount}
         trackedCount={trackedCount}
       />
-      <SavedKeywordsTable
-        {...tableProps}
-        onCountChange={handleCount}
-        onSaveKeyword={canSave ? openSave : undefined}
-        total={initialSavedCount}
-      />
+      <SavedKeywordsTable {...tableProps} onCountChange={handleCount} total={initialSavedCount} />
       <SaveKeywordDialog
         defaultMarket={defaultMarket}
         onClose={() => setSaveOpen(false)}

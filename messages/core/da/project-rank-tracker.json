@@ -9,9 +9,8 @@
     },
     "list": {
       "empty": {
-        "addKeywords": "Tilføj keywords",
         "findingQueries": "Finder forespørgsler...",
-        "fromSearchConsole": "Fra Search Console",
+        "fromSearchConsole": "Importér fra Search Console",
         "importCsv": "Importér CSV",
         "importError": "Search Console-forespørgsler kunne ikke importeres. Prøv igen om lidt.",
         "moduleLabel": "Rank Tracker",
@@ -36,7 +35,6 @@
         "searchPlaceholder": "Søg i keywords..."
       },
       "marketEmpty": {
-        "addKeywords": "Tilføj keywords til {market}",
         "copyKeywords": "Kopiér keywords fra et andet marked",
         "description": "Der trackes endnu intet i {market}. Alt, du tilføjer her, tjekkes kun i dette marked.",
         "pausedDescription": "Forbered keywords i {market}. Rank checks starter ikke, før du genoptager dette marked.",

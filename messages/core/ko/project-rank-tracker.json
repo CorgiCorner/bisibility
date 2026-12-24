@@ -9,7 +9,6 @@
     },
     "list": {
       "empty": {
-        "addKeywords": "키워드 추가",
         "findingQueries": "쿼리를 찾는 중...",
         "fromSearchConsole": "Search Console에서 가져오기",
         "importCsv": "CSV 가져오기",
@@ -36,7 +35,6 @@
         "searchPlaceholder": "키워드 검색..."
       },
       "marketEmpty": {
-        "addKeywords": "{market}에 키워드 추가",
         "copyKeywords": "다른 마켓에서 키워드 복사",
         "description": "{market}에서 추적 중인 항목이 아직 없어요. 여기에 추가하는 항목은 이 마켓에서만 조회해요.",
         "pausedDescription": "{market}에서 키워드를 미리 준비하세요. 이 마켓을 재개하기 전에는 순위 조회가 시작되지 않아요.",

@@ -21,11 +21,22 @@ const input = {
   max_cost_cents: 7,
 };
 
-it("is served by the hosted server and not claimed for the standalone contract", () => {
-  expect(getMcpToolDefinitions().filter(({ name }) => name === keywordWeakSpotsTool.name)).toEqual([
-    keywordWeakSpotsTool,
-  ]);
-  expect(canonicalContract.map(({ name }) => name)).not.toContain(keywordWeakSpotsTool.name);
+it("is served once, from the standalone contract, with the same rules", () => {
+  const served = getMcpToolDefinitions().filter(({ name }) => name === keywordWeakSpotsTool.name);
+  expect(served).toEqual(
+    canonicalContract.filter(({ name }) => name === keywordWeakSpotsTool.name),
+  );
+  expect(served).toHaveLength(1);
+  const { annotations, description, inputSchema } = served[0];
+  expect({ annotations, description }).toEqual({
+    annotations: keywordWeakSpotsTool.annotations,
+    description: keywordWeakSpotsTool.description,
+  });
+  // A misspelled estimate_only or max_cost_cents must fail instead of buying a check.
+  expect(inputSchema.additionalProperties).toBe(false);
+  expect(Object.keys(inputSchema.properties as object).sort()).toEqual(
+    Object.keys(keywordWeakSpotsTool.inputSchema.properties).sort(),
+  );
 });
 
 it("tells an agent the cost, the provider and what the numbers mean", () => {

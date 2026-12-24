@@ -3,9 +3,10 @@
 import type { KeywordAction } from "@/components/keywords/action-utils";
 import { AddKeywordDrawer } from "@/components/keywords/add/AddKeywordDrawer";
 import { useProjectWriteMode } from "@/components/shell/ProjectWriteModeProvider";
-import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { DataTableFooter } from "@/components/ui/data-table/DataTableFooter";
 import type { DataTableSort } from "@/components/ui/data-table/data-table-types";
+import { EmptyState } from "@/components/ui/EmptyState";
 import { FloatingSelectionBarSpacer } from "@/components/ui/FloatingSelectionBar";
 import { monthlyNativeUsage } from "@/lib/cost-estimate/project-estimate";
 import type { ProjectCostContext } from "@/lib/queries/cost-calculator";
@@ -15,16 +16,11 @@ import { sortSavedKeywords } from "@/lib/saved-keywords/sort";
 import type { AddKeywordsInput } from "@/lib/schemas/keyword";
 import type { RemoveSavedKeywordsInput } from "@/lib/schemas/saved-keyword";
 import type { SerpDevice } from "@/lib/serp/constants";
-import { PlusIcon as Plus } from "@phosphor-icons/react/dist/csr/Plus";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { SavedKeywordsEmptyState } from "./SavedKeywordsEmptyState";
-import {
-  SavedKeywordsBulkBar,
-  SavedKeywordsFooter,
-  SavedKeywordsToolbar,
-} from "./SavedKeywordsTableChrome";
+import { SavedKeywordsBulkBar, SavedKeywordsToolbar } from "./SavedKeywordsTableChrome";
 import { SavedKeywordsTableRows } from "./SavedKeywordsTableRows";
 import type { SavedKeywordsTableRow } from "./saved-keywords-table-columns";
 import { filterSavedKeywords, savedKeywordLocation } from "./saved-keywords-table-model";
@@ -37,7 +33,6 @@ export type SavedKeywordsTableProps = {
   defaultDevice: SerpDevice;
   domain?: string;
   onCountChange?: (count: number) => void;
-  onSaveKeyword?: () => void;
   projectId: string;
   projectMarkets?: ProjectMarketsView;
   removeSavedKeywordsAction: (input: RemoveSavedKeywordsInput) => Promise<unknown>;
@@ -46,6 +41,7 @@ export type SavedKeywordsTableProps = {
 };
 
 const DEFAULT_PAGE_SIZE = 10;
+const PAGE_SIZE_OPTIONS = [10, 25, 50];
 
 export function SavedKeywordsTable({
   addKeywordsAction,
@@ -55,7 +51,6 @@ export function SavedKeywordsTable({
   defaultDevice,
   domain,
   onCountChange,
-  onSaveKeyword,
   projectId,
   projectMarkets,
   removeSavedKeywordsAction,
@@ -135,27 +130,10 @@ export function SavedKeywordsTable({
   if (rows.length === 0) {
     return (
       <SavedKeywordsEmptyState
-        action={
-          onSaveKeyword ? (
-            <Button
-              onClick={onSaveKeyword}
-              size="md"
-              startIcon={<Plus aria-hidden size={15} weight="regular" />}
-              variant="secondary"
-            >
-              {t("saveKeyword")}
-            </Button>
-          ) : undefined
-        }
         copy={{
           browseResearch: t("browseResearch"),
-          cpc: t("cpc"),
-          difficulty: t("difficulty"),
           emptyDescription: t("emptyDescription"),
           emptyTitle: t("emptyTitle"),
-          intent: t("intent"),
-          keyword: t("keyword"),
-          volume: t("volume"),
         }}
         projectRef={projectId}
       />
@@ -214,22 +192,23 @@ export function SavedKeywordsTable({
             selectedIds={selectedSet}
           />
         ) : (
-          <div className="px-6 py-16 text-center">
-            <h2 className="m-0 text-[15px] font-semibold">{t("noMatchTitle")}</h2>
-            <p className="mb-0 mt-1 text-[12.5px] text-fg-muted">{t("noMatchDescription")}</p>
-          </div>
+          <EmptyState compact description={t("noMatchDescription")} title={t("noMatchTitle")} />
         )}
-        <SavedKeywordsFooter
-          end={Math.min(startIndex + pageRows.length, filtered.length)}
-          onPageChange={setPage}
-          onPageSizeChange={(value) => {
-            setPageSize(value);
-            setPage(0);
+        <DataTableFooter
+          footerStart={t("snapshotNote")}
+          layout="auto"
+          onPaginationChange={(next) => {
+            setPageSize(next.pageSize);
+            setPage(next.page - 1);
           }}
-          page={activePage}
-          pageSize={pageSize}
-          start={filtered.length === 0 ? 0 : startIndex + 1}
-          total={filtered.length}
+          page={activePage + 1}
+          pagination={{
+            page: activePage + 1,
+            pageSize,
+            pageSizeOptions: PAGE_SIZE_OPTIONS,
+            rowCount: filtered.length,
+          }}
+          rowCount={filtered.length}
         />
       </Card>
       <SavedKeywordsBulkBar

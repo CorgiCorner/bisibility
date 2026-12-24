@@ -26,7 +26,6 @@ function renderEmpty(
     canCreateKeyword: true,
     canManageProviders: true,
     importTopQueriesAction: vi.fn(async () => ({ queries: ["rank tracker"] })),
-    onAddKeyword: vi.fn(),
     onImportCsv: vi.fn(),
     onImportQueries: vi.fn(),
     projectId: "prj_1",
@@ -43,30 +42,31 @@ function renderEmpty(
 }
 
 describe("KeywordsEmptyState", () => {
-  it("keeps Add keywords primary and both import paths secondary", () => {
+  it("offers one split import control and leaves adding to the header", () => {
     const props = renderEmpty(true);
 
     expect(screen.getByRole("heading", { name: "No keywords yet" })).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "Rank tracker" })).toBeInTheDocument();
     expect(screen.queryByRole("table")).not.toBeInTheDocument();
-    const findQueries = screen.getByRole("button", { name: "From Search Console" });
-    expect(findQueries).toBeEnabled();
-    expect(findQueries.querySelector("[data-button-start-icon]")).toBeNull();
-    expect(screen.queryByRole("link", { name: "Connect Search Console" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("textbox", { name: "Keyword" })).not.toBeInTheDocument();
-    const addKeywords = screen.getByRole("button", { name: "Add keywords" });
-    const importCsv = screen.getByRole("button", { name: "Import CSV" });
-    expect(addKeywords).toHaveAttribute("data-variant", "primary");
-    expect(importCsv).toHaveAttribute("data-variant", "ghost");
-    expect(
-      importCsv.compareDocumentPosition(addKeywords) & Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
-    expect(findQueries).toHaveAttribute("data-variant", "ghost");
-    expect(addKeywords.querySelector("[data-button-start-icon]")).toBeNull();
-    expect(importCsv.querySelector("[data-button-start-icon]")).toBeNull();
-    fireEvent.click(addKeywords);
-    fireEvent.click(importCsv);
-    expect(props.onAddKeyword).toHaveBeenCalledOnce();
+    expect(screen.queryByRole("button", { name: /^Add keywords?$/ })).not.toBeInTheDocument();
+    expect(screen.getAllByRole("button")).toHaveLength(2);
+    const searchConsole = screen.getByRole("button", { name: "Import from Search Console" });
+    const options = screen.getByRole("button", { name: "Import keywords" });
+    for (const button of [searchConsole, options]) {
+      expect(button).toBeEnabled();
+      expect(button).toHaveAttribute("data-variant", "secondary");
+    }
+    fireEvent.click(options);
+    fireEvent.click(screen.getByRole("menuitem", { name: "Import CSV" }));
+    expect(props.onImportCsv).toHaveBeenCalledOnce();
+    expect(props.importTopQueriesAction).not.toHaveBeenCalled();
+  });
+
+  it("offers CSV directly when Search Console is not connected", () => {
+    const props = renderEmpty(true, { searchConsoleConnected: false });
+
+    expect(screen.getAllByRole("button")).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button", { name: "Import CSV" }));
     expect(props.onImportCsv).toHaveBeenCalledOnce();
   });
 
@@ -112,7 +112,6 @@ describe("KeywordsEmptyState", () => {
           <KeywordsEmptyState
             canCreateKeyword
             canManageProviders
-            onAddKeyword={vi.fn()}
             onImportCsv={vi.fn()}
             onImportQueries={vi.fn()}
             projectId="prj_1"
@@ -130,9 +129,10 @@ describe("KeywordsEmptyState", () => {
   it("hides create paths below member", () => {
     renderEmpty(false, { canCreateKeyword: false, canManageProviders: false });
 
-    expect(screen.queryByRole("button", { name: "From Search Console" })).not.toBeInTheDocument();
-    expect(screen.queryByText("Add keywords")).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Add keywords" })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Import from Search Console" }),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Import keywords" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Import CSV" })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /^Providers$/i })).not.toBeInTheDocument();
   });
@@ -158,7 +158,9 @@ describe("KeywordsEmptyState", () => {
     renderEmpty(true, { searchConsoleConnected: false });
 
     expect(screen.queryByText("Connect Search Console")).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "From Search Console" })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Import from Search Console" }),
+    ).not.toBeInTheDocument();
   });
 
   it("opens the suggestion picker and imports the confirmed queries", async () => {
@@ -176,7 +178,7 @@ describe("KeywordsEmptyState", () => {
       onImportQueries,
     });
 
-    fireEvent.click(screen.getByRole("button", { name: "From Search Console" }));
+    fireEvent.click(screen.getByRole("button", { name: "Import from Search Console" }));
 
     const confirm = await screen.findByRole("button", { name: /Add 2 keywords/i });
     expect(screen.getByText(/\+2 keywords = \+0 checks\/mo/)).toBeVisible();
@@ -190,7 +192,7 @@ describe("KeywordsEmptyState", () => {
       importTopQueriesAction: vi.fn(async () => ({ queries: [], reason: "no_source" as const })),
     });
 
-    fireEvent.click(screen.getByRole("button", { name: "From Search Console" }));
+    fireEvent.click(screen.getByRole("button", { name: "Import from Search Console" }));
 
     expect(await screen.findByText("No Search Console source is connected.")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Open Providers" })).toHaveAttribute(
@@ -207,7 +209,7 @@ describe("KeywordsEmptyState", () => {
       })),
     });
 
-    fireEvent.click(screen.getByRole("button", { name: "From Search Console" }));
+    fireEvent.click(screen.getByRole("button", { name: "Import from Search Console" }));
 
     expect(await screen.findByText("Google authorization has expired.")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Reconnect your Google account" })).toHaveAttribute(
@@ -219,7 +221,7 @@ describe("KeywordsEmptyState", () => {
   it("explains an empty Search Console result", async () => {
     renderEmpty(true, { importTopQueriesAction: vi.fn(async () => ({ queries: [] })) });
 
-    fireEvent.click(screen.getByRole("button", { name: "From Search Console" }));
+    fireEvent.click(screen.getByRole("button", { name: "Import from Search Console" }));
 
     expect(
       await screen.findByText(
@@ -235,7 +237,7 @@ describe("KeywordsEmptyState", () => {
       }),
     });
 
-    fireEvent.click(screen.getByRole("button", { name: "From Search Console" }));
+    fireEvent.click(screen.getByRole("button", { name: "Import from Search Console" }));
 
     expect(
       await screen.findByText("Search Console is busy. Try again shortly."),
@@ -245,10 +247,9 @@ describe("KeywordsEmptyState", () => {
   it("disables all mutation paths in read-only mode", async () => {
     const props = renderEmpty(true, {}, "migration_hold");
 
-    expect(screen.getByRole("button", { name: "From Search Console" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Add keywords" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Import CSV" })).toBeDisabled();
-    fireEvent.click(screen.getByRole("button", { name: "From Search Console" }));
+    expect(screen.getByRole("button", { name: "Import from Search Console" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Import keywords" })).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: "Import from Search Console" }));
     await waitFor(() => expect(props.importTopQueriesAction).not.toHaveBeenCalled());
   });
 });

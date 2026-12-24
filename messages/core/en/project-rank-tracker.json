@@ -9,9 +9,8 @@
     },
     "list": {
       "empty": {
-        "addKeywords": "Add keywords",
         "findingQueries": "Finding queries...",
-        "fromSearchConsole": "From Search Console",
+        "fromSearchConsole": "Import from Search Console",
         "importCsv": "Import CSV",
         "importError": "Could not import Search Console queries. Try again shortly.",
         "moduleLabel": "Rank tracker",
@@ -36,7 +35,6 @@
         "searchPlaceholder": "Search keywords..."
       },
       "marketEmpty": {
-        "addKeywords": "Add keywords to {market}",
         "copyKeywords": "Copy keywords from another market",
         "description": "Nothing is tracked in {market} yet. Everything you add here is checked in this market only.",
         "pausedDescription": "Prepare keywords in {market}. Rank checks will not start until you resume this market.",

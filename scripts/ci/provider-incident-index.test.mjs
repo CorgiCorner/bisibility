@@ -16,6 +16,10 @@ function fixture(rows) {
     run: () => verifyMigrationDiff({ DIRECT_URL: "postgresql://fixture:fixture@127.0.0.1/fixture?schema=owned_fixture" }, {
       createClient: () => ({ connect: async () => {}, end: async () => {}, query: async (sql, values) => { queries.push({ sql, values }); return { rows }; } }),
       verifyAdditional: async () => "",
+      verifyScheduleColumns: async () => {},
+      verifyProjectIndex: async () => {},
+      verifySubjectIndex: async () => {},
+      verifyStorageIndexes: async () => {},
       capture: () => { captured = true; return { status: 0, stdout: "-- This is an empty migration." }; },
     }),
   };

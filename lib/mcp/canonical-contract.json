@@ -10389,5 +10389,285 @@
     "execution": {
       "taskSupport": "forbidden"
     }
+  },
+  {
+    "name": "get_ai_search_performance",
+    "title": "Get AI Search performance",
+    "description": "Read finalized AI Search clicks, impressions and CTR by date, page, country or device. For Web Search, these numbers are a subset of Web Search totals and must not be added to them. Date and page use stored data, and country and device use a quota-accounted live read. Returns site-wide totals, coverage and the next offset.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "description": "Project with a Search Console property.",
+          "type": "string",
+          "pattern": "^prj_[a-z][a-z0-9]{23}$"
+        },
+        "property": {
+          "description": "Search Console property. Defaults to the project's current property. An archived property supports stored dimensions only.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "search_type": {
+          "default": "web",
+          "description": "Search surface.",
+          "type": "string",
+          "enum": ["web", "webMultimodal", "discover"]
+        },
+        "dimension": {
+          "default": "date",
+          "description": "Group by date, page, country or device. Date and page use stored data. Country and device make a quota-accounted, cached live read.",
+          "type": "string",
+          "enum": ["date", "page", "country", "device"]
+        },
+        "period": {
+          "description": "Trailing days ending on the latest finalized AI Search day and clipped to the history floor. Defaults to 28 when no dates are supplied.",
+          "type": "string",
+          "enum": ["7", "28", "90"]
+        },
+        "start_date": {
+          "description": "An inclusive Pacific calendar date. History starts on 2026-05-18. Supply both dates or use period. The window ends on or before the latest finalized AI Search day.",
+          "type": "string",
+          "pattern": "^[1-9]\\d{3}-\\d{2}-\\d{2}$"
+        },
+        "end_date": {
+          "description": "An inclusive Pacific calendar date. History starts on 2026-05-18. Supply both dates or use period. The window ends on or before the latest finalized AI Search day.",
+          "type": "string",
+          "pattern": "^[1-9]\\d{3}-\\d{2}-\\d{2}$"
+        },
+        "limit": {
+          "default": 50,
+          "description": "Maximum number of rows to return.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "offset": {
+          "default": 0,
+          "description": "Number of rows to skip. Use result.next_offset to continue.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        }
+      },
+      "required": ["project_id"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "property": {
+          "type": "string"
+        },
+        "search_type": {
+          "type": "string"
+        },
+        "dimension": {
+          "type": "string"
+        },
+        "start_date": {
+          "type": "string"
+        },
+        "end_date": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string",
+          "description": "stored or live."
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string",
+                "description": "The date, page URL, country code or device value."
+              },
+              "clicks": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "impressions": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "ctr": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Null when there are no impressions."
+              }
+            },
+            "required": ["key", "clicks", "impressions", "ctr"],
+            "additionalProperties": {}
+          }
+        },
+        "totals": {
+          "type": "object",
+          "properties": {
+            "clicks": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "impressions": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "ctr": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Null when there are no impressions."
+            }
+          },
+          "required": ["clicks", "impressions", "ctr"],
+          "additionalProperties": {},
+          "description": "Site-wide totals for the whole window, independent of the breakdown and page."
+        },
+        "coverage": {
+          "type": "object",
+          "properties": {
+            "data_through": {
+              "type": ["string", "null"]
+            },
+            "history_floor": {
+              "type": "string"
+            },
+            "fully_covered": {
+              "type": "boolean"
+            }
+          },
+          "required": ["data_through", "history_floor", "fully_covered"],
+          "additionalProperties": {}
+        },
+        "result": {
+          "type": "object",
+          "properties": {
+            "next_offset": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "row_cap": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "rows_returned": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": ["next_offset", "row_cap", "rows_returned"],
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "property",
+        "search_type",
+        "dimension",
+        "start_date",
+        "end_date",
+        "source",
+        "rows",
+        "totals",
+        "coverage",
+        "result"
+      ],
+      "additionalProperties": {}
+    }
+  },
+  {
+    "name": "find_keyword_weak_spots",
+    "title": "Find keyword weak spots",
+    "description": "Requires API write scope. Paid check of today's Google top 10 for up to 100 keywords on the project's DataForSEO connection; no other provider supports it. Returns every ranking site with its DataForSEO domain rank (0 to 1000). A site is weak when its domain rank is under 100: a small site already ranks there, so the keyword is easier to win. 0 means no known links and counts as weak. Null means the rank is unknown and is never weak, and a null weak_spots means the keyword was not checked. The project's own site never counts. When cost matters, call with estimate_only first for a free dry run, then use max_cost_cents as a best-effort request guard. Checks are stored for 7 days and shared with the API and UI. 0 = cached result only; a keyword without a check from the last 7 days returns cost_limit_exceeded with estimated_cost_cents before provider calls, holds or attempts.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "connection_id": {
+          "description": "DataForSEO connection to use. Defaults to the first eligible connection.",
+          "type": "string",
+          "pattern": "^conn_[a-z][a-z0-9]{23}$"
+        },
+        "estimate_only": {
+          "description": "Return a free cost estimate without calling the provider or spending budget.",
+          "type": "boolean"
+        },
+        "fresh": {
+          "description": "Buy new Google results even when a check from the last 7 days is stored.",
+          "type": "boolean"
+        },
+        "keywords": {
+          "minItems": 1,
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "description": "Keywords to check, supplied as search phrases."
+        },
+        "location_key": {
+          "description": "Canonical country, region, or city key; append @language for a non-default pair. Results are read for its country and language. Defaults to the research market of the project.",
+          "type": "string",
+          "pattern": "^[A-Z]{2}(\\/[^/@]{1,80}){0,2}(@[a-z]{2,3}(-[a-z0-9]{2,8})?)?$"
+        },
+        "max_cost_cents": {
+          "description": "Best-effort maximum provider cost for this request, in cents. 0 = cached result only; a keyword without a check from the last 7 days returns cost_limit_exceeded with estimated_cost_cents before provider calls, holds or attempts.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "project_id": {
+          "description": "Identifier of the bisibility project to operate on; list_projects returns valid project ids.",
+          "type": "string",
+          "pattern": "^prj_[a-z][a-z0-9]{23}$"
+        }
+      },
+      "required": ["keywords", "project_id"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
   }
 ]

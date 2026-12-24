@@ -828,6 +828,7 @@
     "components/keywords/filters/FiltersDrawer.tsx",
     "components/keywords/filters/keyword-filter-facets.ts",
     "components/keywords/filters/keyword-filter-presentation.ts",
+    "components/keywords/grid/KeywordImportActions.tsx",
     "components/keywords/grid/bulk-action-error.ts",
     "components/keywords/grid/bulk-action-styles.ts",
     "components/keywords/grid/bulk-form-chrome.ts",
@@ -49478,11 +49479,6 @@
       },
       {
         "arguments": [],
-        "key": "projectRankTracker.keywordImport.management.saved.nextPage",
-        "tags": []
-      },
-      {
-        "arguments": [],
         "key": "projectRankTracker.keywordImport.management.saved.noMatchDescription",
         "tags": []
       },
@@ -49499,29 +49495,6 @@
       {
         "arguments": [],
         "key": "projectRankTracker.keywordImport.management.saved.openSource",
-        "tags": []
-      },
-      {
-        "arguments": [],
-        "key": "projectRankTracker.keywordImport.management.saved.previousPage",
-        "tags": []
-      },
-      {
-        "arguments": [
-          [
-            "end",
-            2
-          ],
-          [
-            "start",
-            2
-          ],
-          [
-            "total",
-            2
-          ]
-        ],
-        "key": "projectRankTracker.keywordImport.management.saved.range",
         "tags": []
       },
       {
@@ -49662,11 +49635,6 @@
           ]
         ],
         "key": "projectRankTracker.keywordImport.management.saved.rowActions",
-        "tags": []
-      },
-      {
-        "arguments": [],
-        "key": "projectRankTracker.keywordImport.management.saved.rowsPerPage",
         "tags": []
       },
       {
@@ -51052,11 +51020,6 @@
       },
       {
         "arguments": [],
-        "key": "projectRankTracker.list.empty.addKeywords",
-        "tags": []
-      },
-      {
-        "arguments": [],
         "key": "projectRankTracker.list.empty.findingQueries",
         "tags": []
       },
@@ -51170,16 +51133,6 @@
       {
         "arguments": [],
         "key": "projectRankTracker.list.filterBar.searchPlaceholder",
-        "tags": []
-      },
-      {
-        "arguments": [
-          [
-            "market",
-            1
-          ]
-        ],
-        "key": "projectRankTracker.list.marketEmpty.addKeywords",
         "tags": []
       },
       {

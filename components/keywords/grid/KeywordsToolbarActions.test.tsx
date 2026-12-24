@@ -76,8 +76,8 @@ describe("KeywordsToolbarActions", () => {
 
     const add = screen.getByRole("button", { name: "Add keyword" });
     const options = screen.getByRole("button", { name: "Add keyword options" });
-    expect(add).toHaveAttribute("data-variant", "outline");
-    expect(options).toHaveAttribute("data-variant", "outline");
+    expect(add).toHaveAttribute("data-variant", "primary");
+    expect(options).toHaveAttribute("data-variant", "primary");
 
     fireEvent.click(add);
     expect(onAdd).toHaveBeenCalledOnce();

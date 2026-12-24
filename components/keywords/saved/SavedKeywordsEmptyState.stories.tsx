@@ -20,15 +20,9 @@ type Story = StoryObj<typeof meta>;
 export const Empty: Story = {
   args: {
     copy: {
-      browseResearch: "Browse Keyword Research",
-      cpc: "CPC",
-      difficulty: "KD",
-      emptyDescription:
-        "Save ideas from Research to build a shortlist before you commit to tracking. Saving is free and runs no checks.",
+      browseResearch: "Find keyword ideas",
+      emptyDescription: "Keep keyword ideas here until you’re ready to track them.",
       emptyTitle: "Nothing saved yet",
-      intent: "Intent",
-      keyword: "Keyword",
-      volume: "Volume",
     },
     projectRef: "prj_1",
   },

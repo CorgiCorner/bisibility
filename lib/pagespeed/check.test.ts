@@ -74,6 +74,32 @@ describe("page vitals check", () => {
     expect(acquire).toHaveBeenCalledTimes(2);
   });
 
+  it("sends nothing for a turn that arrives after the other worker stopped", async () => {
+    const store = {
+      pageVitals: { upsert: vi.fn(async () => ({})) },
+      projectPage: { upsert: vi.fn(async () => ({ id: "page_1" })) },
+    };
+    let release: (value: "allowed") => void = () => undefined;
+    const waiting = new Promise<"allowed">((resolve) => {
+      release = resolve;
+    });
+    const acquire = vi.fn(() => waiting).mockResolvedValueOnce("allowed");
+    const fetchMock = vi.fn(async () => {
+      setTimeout(() => release("allowed"), 5);
+      return response({ error: { message: "quota" } }, 429);
+    });
+    const result = await checkPageVitals({
+      acquire,
+      apiKey: "test-key",
+      fetch: fetchMock as typeof fetch,
+      projectId: "project_1",
+      store,
+      targets: ["/", "/about"].map((path) => ({ path, url: `https://example.com${path}` })),
+    });
+    expect(result).toEqual({ checked: 0, code: "quota" });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
   it("keeps the audit sample at 15 and the page selection at 25", () => {
     const pages = Array.from({ length: 20 }, (_, index) => ({
       url: `https://example.com/p-${index}`,

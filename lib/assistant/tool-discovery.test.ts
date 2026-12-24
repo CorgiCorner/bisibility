@@ -1,5 +1,9 @@
 import { expect, test } from "vitest";
-import { discoverAssistantTools } from "./tool-discovery";
+import {
+  type AssistantToolGroup,
+  discoverAssistantTools,
+  modelToolDefinition,
+} from "./tool-discovery";
 import { findAssistantTool } from "./tool-policy";
 
 test("discovery bounds schemas, includes core reads and never offers excluded tools", () => {
@@ -8,7 +12,7 @@ test("discovery bounds schemas, includes core reads and never offers excluded to
     "/project",
   );
   expect(tools.length).toBeLessThanOrEqual(24);
-  expect(JSON.stringify(tools).length).toBeLessThan(25000);
+  expect(JSON.stringify(tools.map(modelToolDefinition)).length).toBeLessThan(25000);
   expect(tools.map((tool) => tool.name)).toEqual(
     expect.arrayContaining(["get_project", "list_keywords", "select_tool_groups"]),
   );
@@ -24,6 +28,28 @@ test("requested groups add their relevant tools on the next step", () => {
   expect(
     discoverAssistantTools("hello", "/", ["site_audit"]).map((tool) => tool.name),
   ).not.toContain("run_site_audit");
+});
+test("a large group leaves room for every other requested group", () => {
+  const names = discoverAssistantTools("Ile fraz i jakich konkurentów ma projekt?", "/project", [
+    "competitors",
+    "keywords",
+  ]).map((tool) => tool.name);
+  expect(names).toEqual(expect.arrayContaining(["list_competitors", "add_competitor"]));
+  expect(names).toEqual(expect.arrayContaining(["get_keyword", "add_keywords"]));
+
+  const each: [AssistantToolGroup, string][] = [
+    ["keywords", "get_keyword"],
+    ["rankings", "list_schedules"],
+    ["competitors", "list_competitors"],
+    ["alerts", "list_alert_rules"],
+    ["site_audit", "list_site_audits"],
+  ];
+  const many = discoverAssistantTools(
+    "hello",
+    "/project",
+    each.map(([group]) => group),
+  ).map((tool) => tool.name);
+  expect(many).toEqual(expect.arrayContaining(each.map(([, name]) => name)));
 });
 test("a read-only role is offered read tools only", () => {
   const tools = discoverAssistantTools(

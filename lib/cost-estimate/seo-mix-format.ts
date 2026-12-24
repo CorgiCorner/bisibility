@@ -91,6 +91,13 @@ const LOCALE_DEFAULT_CURRENCY: Readonly<Record<AppLocale, SeoMixCurrency>> = {
   vi: "VND",
 };
 
+/**
+ * Currency symbols that ICU releases disagree on: for uk-UA hryvnia Node 22 prints "₴" and
+ * Chrome 158 prints "грн". A pinned symbol keeps server and client text equal for hydration.
+ */
+const PINNED_CURRENCY_SYMBOLS: Partial<Record<AppLocale, Partial<Record<SeoMixCurrency, string>>>> =
+  { uk: { UAH: "₴" } };
+
 /** Returns the default display currency matching the active document locale. */
 export function defaultSeoMixCurrency(locale: AppLocale): SeoMixCurrency {
   return LOCALE_DEFAULT_CURRENCY[locale] ?? "USD";
@@ -124,12 +131,18 @@ export function seoMixMoney(
   if (!Number.isFinite(Number(cents)) || Number(cents) < 0) return null;
   const zeroDecimal = !precise && ZERO_DECIMAL_CURRENCIES.has(currency);
   const amount = (Number(cents) / 100) * (SEO_MIX_USD_RATES[currency] ?? 1);
-  return new Intl.NumberFormat(intlLocale(locale), {
+  const formatter = new Intl.NumberFormat(intlLocale(locale), {
     style: "currency",
     currency,
     minimumFractionDigits: zeroDecimal ? 0 : 2,
     maximumFractionDigits: precise ? 6 : zeroDecimal ? 0 : 2,
-  }).format(amount);
+  });
+  const symbol = PINNED_CURRENCY_SYMBOLS[locale]?.[currency];
+  if (!symbol) return formatter.format(amount);
+  return formatter
+    .formatToParts(amount)
+    .map((part) => (part.type === "currency" ? symbol : part.value))
+    .join("");
 }
 export function seoMixDate(value: string, locale: AppLocale) {
   if (!Number.isFinite(Date.parse(value))) return null;

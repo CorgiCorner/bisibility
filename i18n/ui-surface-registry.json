@@ -7704,6 +7704,11 @@
       "status": "migrated"
     },
     {
+      "kind": "render",
+      "path": "components/keywords/grid/KeywordImportActions.tsx",
+      "status": "migrated"
+    },
+    {
       "kind": "ui-data",
       "path": "components/keywords/grid/bulk-action-error.ts",
       "status": "migrated"

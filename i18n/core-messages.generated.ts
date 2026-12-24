@@ -8938,13 +8938,10 @@ export type CoreMessages = {
           readonly manualSaved: "Keyword saved";
           readonly monthlyEstimate: "~{cost, number, ::currency/USD}/mo";
           readonly monthlyEstimateUsage: "~{usage}/mo";
-          readonly nextPage: "Next page";
           readonly noMatchDescription: "Try another keyword or clear the filter.";
           readonly noMatchTitle: "No saved keywords match";
           readonly noResearchData: "No Research data";
           readonly openSource: "Open source search";
-          readonly previousPage: "Previous page";
-          readonly range: "{start, number}-{end, number} of {total, number}";
           readonly relative: {
             readonly daysAgo: "{count, plural, other {#d ago}}";
             readonly hoursAgo: "{count, number}h ago";
@@ -8970,7 +8967,6 @@ export type CoreMessages = {
           readonly researchTrend: "Research trend";
           readonly researchVolume: "Research volume";
           readonly rowActions: "Actions for {keyword}";
-          readonly rowsPerPage: "Rows per page";
           readonly saved: "Saved";
           readonly saveKeyword: "Save keyword";
           readonly selected: "{count, plural, one {# selected} other {# selected}}";
@@ -9203,9 +9199,8 @@ export type CoreMessages = {
     };
     readonly list: {
       readonly empty: {
-        readonly addKeywords: "Add keywords";
         readonly findingQueries: "Finding queries...";
-        readonly fromSearchConsole: "From Search Console";
+        readonly fromSearchConsole: "Import from Search Console";
         readonly importCsv: "Import CSV";
         readonly importError: "Could not import Search Console queries. Try again shortly.";
         readonly moduleLabel: "Rank tracker";
@@ -9230,7 +9225,6 @@ export type CoreMessages = {
         readonly searchPlaceholder: "Search keywords...";
       };
       readonly marketEmpty: {
-        readonly addKeywords: "Add keywords to {market}";
         readonly copyKeywords: "Copy keywords from another market";
         readonly description: "Nothing is tracked in {market} yet. Everything you add here is checked in this market only.";
         readonly pausedDescription: "Prepare keywords in {market}. Rank checks will not start until you resume this market.";

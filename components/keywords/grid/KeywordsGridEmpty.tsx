@@ -32,11 +32,9 @@ export function KeywordsGridEmpty(props: Props) {
   if (props.marketScope) {
     return (
       <KeywordsGridMarketEmpty
-        canCreateKeyword={props.canCreateKeyword}
         dialogs={props.dialogs}
         marketLabel={props.marketScope.label}
         paused={props.marketScope.status === "paused"}
-        onAddKeyword={() => props.openAddDrawer()}
         projectRef={props.projectId}
       />
     );
@@ -48,7 +46,6 @@ export function KeywordsGridEmpty(props: Props) {
       costContext={props.costContext}
       dialogs={props.dialogs}
       importTopQueriesAction={props.importTopQueriesAction}
-      onAddKeyword={() => props.openAddDrawer()}
       onImportCsv={props.onImportCsv}
       openAddDrawer={props.openAddDrawer}
       projectId={props.projectId}

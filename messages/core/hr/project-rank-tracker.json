@@ -9,9 +9,8 @@
     },
     "list": {
       "empty": {
-        "addKeywords": "Dodaj ključne riječi",
         "findingQueries": "Traženje upita...",
-        "fromSearchConsole": "Iz Search Consolea",
+        "fromSearchConsole": "Uvoz iz Search Consolea",
         "importCsv": "Uvezi CSV",
         "importError": "Nije moguće uvesti upite iz Search Consolea. Pokušajte ponovno uskoro.",
         "moduleLabel": "Rank Tracker",
@@ -36,7 +35,6 @@
         "searchPlaceholder": "Pretraži ključne riječi..."
       },
       "marketEmpty": {
-        "addKeywords": "Dodaj ključne riječi za {market}",
         "copyKeywords": "Kopiraj ključne riječi s drugog tržišta",
         "description": "Na tržištu {market} još se ništa ne prati. Sve što ovdje dodate provjerava se samo na ovom tržištu.",
         "pausedDescription": "Pripremite ključne riječi za tržište {market}. Provjere pozicija neće početi dok ne nastavite praćenje za ovo tržište.",

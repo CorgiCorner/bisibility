@@ -52,6 +52,7 @@ async function sentDuringRequest(report: (sdk: typeof import("@sentry/nextjs")) 
           authorization: `Bearer ${secret}`,
           cookie: `better-auth.session_token=${secret}; plain=${secret}`,
           "x-forwarded-for": address,
+          "x-vercel-proxied-for": address,
         },
       },
     });
@@ -87,6 +88,29 @@ it("sends a trace as one transaction that went through the redaction hook", asyn
   expect(sent).toContain('"type":"transaction"');
   expect(sent).toContain("https://provider.example.com/");
   expect(sent).not.toContain(secret);
+  expect(sent).not.toContain(address);
+});
+
+it("sends only the command name of a Redis span, because a key can hold an address", async () => {
+  const command = `EVAL \nlocal key = KEYS[1] 1 ratelimit:anonymous:ip:${address} 60`;
+  const sent = await sentDuringRequest((sdk) =>
+    sdk.startSpan({ name: "route", op: "http.server" }, () => {
+      for (const system of ["db.system.name", "db.system"])
+        sdk.startSpan(
+          {
+            name: command,
+            op: "db.redis",
+            attributes: { [system]: "redis", "db.query.text": command, "db.statement": command },
+          },
+          () => undefined,
+        );
+    }),
+  );
+
+  expect(sent).toContain('"db.query.text":"EVAL"');
+  expect(sent).toContain('"db.statement":"EVAL"');
+  expect(sent).toContain('"description":"EVAL"');
+  expect(sent).not.toContain("anonymous");
   expect(sent).not.toContain(address);
 });
 

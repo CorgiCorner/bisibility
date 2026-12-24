@@ -40,6 +40,10 @@ describe("SavedKeywordsWorkspace", () => {
   it("decrements the Saved count when the table consumes tracked rows", () => {
     renderWorkspace();
     expect(screen.getByRole("link", { name: "Saved 3" })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("button", { name: "Save keyword" })).toHaveAttribute(
+      "data-variant",
+      "primary",
+    );
     fireEvent.click(screen.getByRole("button", { name: "Complete tracked promotion" }));
     expect(screen.getByRole("link", { name: "Saved 0" })).toBeInTheDocument();
   });

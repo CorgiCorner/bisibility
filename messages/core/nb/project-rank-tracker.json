@@ -9,9 +9,8 @@
     },
     "list": {
       "empty": {
-        "addKeywords": "Legg til søkeord",
         "findingQueries": "Finner søk…",
-        "fromSearchConsole": "Fra Search Console",
+        "fromSearchConsole": "Importer fra Search Console",
         "importCsv": "Importer CSV",
         "importError": "Kunne ikke importere søk fra Search Console. Prøv igjen om litt.",
         "moduleLabel": "Rank Tracker",
@@ -36,7 +35,6 @@
         "searchPlaceholder": "Søk i søkeord…"
       },
       "marketEmpty": {
-        "addKeywords": "Legg til søkeord i {market}",
         "copyKeywords": "Kopier søkeord fra et annet marked",
         "description": "Ingenting spores i {market} ennå. Alt du legger til her, sjekkes bare i dette markedet.",
         "pausedDescription": "Forbered søkeord i {market}. Posisjonssjekker starter ikke før du gjenopptar dette markedet.",

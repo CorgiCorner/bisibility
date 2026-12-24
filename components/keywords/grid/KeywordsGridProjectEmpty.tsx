@@ -16,7 +16,6 @@ type Props = Pick<
 > & {
   dialogs: ReactNode;
   hasMarkets?: boolean;
-  onAddKeyword: () => void;
   onImportCsv: () => void;
   openAddDrawer: (keyword?: string, tab?: AddKeywordDraft["tab"]) => void;
 };
@@ -28,7 +27,6 @@ export function KeywordsGridProjectEmpty(props: Props) {
         canManageProviders={props.canManageProviders}
         costContext={props.costContext}
         importTopQueriesAction={props.importTopQueriesAction}
-        onAddKeyword={props.onAddKeyword}
         onImportCsv={props.onImportCsv}
         onImportQueries={(queries) => props.openAddDrawer(queries.join("\n"))}
         providerConnected={props.providerConnected}

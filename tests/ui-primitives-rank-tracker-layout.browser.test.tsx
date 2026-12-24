@@ -244,7 +244,6 @@ it.each(
             canCreateKeyword
             canManageProviders={false}
             hasMarkets={hasMarkets}
-            onAddKeyword={vi.fn()}
             onImportCsv={vi.fn()}
             projectId="prj_fixture"
             onImportQueries={vi.fn()}

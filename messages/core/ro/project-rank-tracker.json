@@ -9,9 +9,8 @@
     },
     "list": {
       "empty": {
-        "addKeywords": "Adaugă cuvinte-cheie",
         "findingQueries": "Se caută interogările...",
-        "fromSearchConsole": "Din Search Console",
+        "fromSearchConsole": "Importă din Search Console",
         "importCsv": "Importă CSV",
         "importError": "Interogările din Search Console nu au putut fi importate. Încearcă din nou în scurt timp.",
         "moduleLabel": "Rank Tracker",
@@ -36,7 +35,6 @@
         "searchPlaceholder": "Caută cuvinte-cheie..."
       },
       "marketEmpty": {
-        "addKeywords": "Adaugă cuvinte-cheie în {market}",
         "copyKeywords": "Copiază cuvintele-cheie din altă piață",
         "description": "Încă nu se monitorizează nimic în {market}. Tot ce adaugi aici este verificat doar în această piață.",
         "pausedDescription": "Pregătește cuvintele-cheie în {market}. Verificările pozițiilor nu vor porni până nu reactivezi această piață.",

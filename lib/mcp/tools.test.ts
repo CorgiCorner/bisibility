@@ -55,15 +55,10 @@ describe("MCP tool dispatch", () => {
     vi.clearAllMocks();
   });
 
-  it("publishes the 162-tool standalone mirror and the hosted additions", () => {
+  it("publishes the same 164 tools as the standalone server", () => {
     const definitions = getMcpToolDefinitions();
 
-    expect(canonicalContract.map((tool) => tool.name)).toEqual(
-      MCP_TOOL_NAMES.filter(
-        (name) => !["get_ai_search_performance", "find_keyword_weak_spots"].includes(name),
-      ),
-    );
-    expect(canonicalContract.length).toBe(162);
+    expect(canonicalContract.map((tool) => tool.name)).toEqual(MCP_TOOL_NAMES);
     expect(definitions.map((tool) => tool.name)).toEqual(MCP_TOOL_NAMES);
     expect(definitions).toHaveLength(164);
     expect(definitions.some((tool) => tool.name === "preview_project_defaults")).toBe(true);

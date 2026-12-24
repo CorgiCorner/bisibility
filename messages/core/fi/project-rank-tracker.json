@@ -9,9 +9,8 @@
     },
     "list": {
       "empty": {
-        "addKeywords": "Lisää avainsanoja",
         "findingQueries": "Etsitään kyselyitä...",
-        "fromSearchConsole": "Search Consolesta",
+        "fromSearchConsole": "Tuo Search Consolesta",
         "importCsv": "Tuo CSV",
         "importError": "Search Console -kyselyitä ei voitu tuoda. Yritä pian uudelleen.",
         "moduleLabel": "Rank Tracker",
@@ -36,7 +35,6 @@
         "searchPlaceholder": "Hae avainsanoja..."
       },
       "marketEmpty": {
-        "addKeywords": "Lisää avainsanoja markkinaan {market}",
         "copyKeywords": "Kopioi avainsanat toisesta markkinasta",
         "description": "Markkinalla {market} ei vielä seurata mitään. Kaikki tänne lisäämäsi kohteet tarkistetaan vain tällä markkinalla.",
         "pausedDescription": "Valmistele avainsanat markkinalla {market}. Sijoitustarkistukset eivät käynnisty, ennen kuin jatkat tämän markkinan seurantaa.",

@@ -3,41 +3,26 @@ import { describe, expect, it } from "vitest";
 import { SavedKeywordsEmptyState } from "./SavedKeywordsEmptyState";
 
 describe("SavedKeywordsEmptyState", () => {
-  it("renders the 36C faux header and exact empty-state copy", () => {
-    render(
+  it("uses the shared empty state with one secondary action", () => {
+    const { container } = render(
       <SavedKeywordsEmptyState
         copy={{
-          browseResearch: "Browse Keyword Research",
-          cpc: "CPC",
-          difficulty: "KD",
-          emptyDescription:
-            "Save ideas from Research to build a shortlist before you commit to tracking. Saving is free and runs no checks.",
+          browseResearch: "Find keyword ideas",
+          emptyDescription: "Keep keyword ideas here until you’re ready to track them.",
           emptyTitle: "Nothing saved yet",
-          intent: "Intent",
-          keyword: "Keyword",
-          volume: "Volume",
         }}
         projectRef="prj_1"
       />,
     );
 
-    for (const heading of ["Keyword", "Volume", "KD", "CPC", "Intent"]) {
-      expect(screen.getByText(heading)).toBeInTheDocument();
-    }
+    expect(container.querySelector("[data-empty-state]")).not.toBeNull();
     expect(screen.getByRole("heading", { name: "Nothing saved yet" })).toBeInTheDocument();
     expect(
-      screen.getByText(
-        "Save ideas from Research to build a shortlist before you commit to tracking. Saving is free and runs no checks.",
-      ),
+      screen.getByText("Keep keyword ideas here until you’re ready to track them."),
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Browse Keyword Research" })).toHaveAttribute(
-      "href",
-      "/app/prj_1/keyword-research",
-    );
-    expect(
-      screen.queryByText(
-        "Tracked keywords cost provider budget every month. Save first, track when you are ready.",
-      ),
-    ).not.toBeInTheDocument();
+    const ideas = screen.getByRole("link", { name: "Find keyword ideas" });
+    expect(ideas).toHaveAttribute("href", "/app/prj_1/keyword-research");
+    expect(ideas).toHaveAttribute("data-variant", "secondary");
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 });

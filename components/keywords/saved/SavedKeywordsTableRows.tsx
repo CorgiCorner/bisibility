@@ -88,11 +88,6 @@ export function SavedKeywordsTableRows({
       onRowClick={onToggle}
       onSelectionChange={onSelectionChange}
       onSortingChange={onSortingChange}
-      rowClassName={(row) =>
-        selectedIds.has(row.publicId)
-          ? "shadow-[inset_2px_0_0_var(--accent)] [&>[data-column-id=selection]]:shadow-[inset_2px_0_0_var(--accent)]"
-          : undefined
-      }
       rows={rows}
       selection={selectedIds}
       sorting={sorting}

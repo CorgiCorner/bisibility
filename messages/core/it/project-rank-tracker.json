@@ -9,9 +9,8 @@
     },
     "list": {
       "empty": {
-        "addKeywords": "Aggiungi keyword",
         "findingQueries": "Ricerca delle query...",
-        "fromSearchConsole": "Da Search Console",
+        "fromSearchConsole": "Importazione da Search Console",
         "importCsv": "Importa CSV",
         "importError": "Impossibile importare le query di Search Console. Riprova tra poco.",
         "moduleLabel": "Rank Tracker",
@@ -36,7 +35,6 @@
         "searchPlaceholder": "Cerca keyword..."
       },
       "marketEmpty": {
-        "addKeywords": "Aggiungi keyword a {market}",
         "copyKeywords": "Copia le keyword da un altro mercato",
         "description": "In {market} non è ancora monitorato nulla. Quello che aggiungi qui viene controllato solo in questo mercato.",
         "pausedDescription": "Prepara le keyword in {market}. I controlli del posizionamento non partono finché non riattivi questo mercato.",

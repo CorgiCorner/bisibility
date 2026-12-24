@@ -39,6 +39,9 @@ import {
 import { requireReadableProject, resolveProjectAccess } from "@/lib/queries/_auth";
 import { redirect } from "next/navigation";
 
+// A Core Web Vitals check can wait for the shared PageSpeed quota inside one server action.
+export const maxDuration = 300;
+
 type PagesPageProps = {
   params: Promise<{ project: string }>;
   searchParams?: Promise<Record<string, string | string[] | undefined>>;

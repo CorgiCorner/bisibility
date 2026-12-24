@@ -6,6 +6,7 @@ export const SEO_TOOL_IDS = [
   "zero-click-search-calculator",
   "google-traffic-drop-calculator",
   "ai-overview-click-loss-calculator",
+  "ai-visibility-sample-size-calculator",
   "ai-traffic-share-calculator",
   "ai-crawl-to-visit-calculator",
   "ai-visitor-value-calculator",

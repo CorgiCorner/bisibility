@@ -9,9 +9,8 @@
     },
     "list": {
       "empty": {
-        "addKeywords": "Thêm từ khóa",
         "findingQueries": "Đang tìm truy vấn...",
-        "fromSearchConsole": "Từ Search Console",
+        "fromSearchConsole": "Nhập từ Search Console",
         "importCsv": "Nhập CSV",
         "importError": "Không thể nhập truy vấn từ Search Console. Hãy thử lại sau ít phút.",
         "moduleLabel": "Rank Tracker",
@@ -36,7 +35,6 @@
         "searchPlaceholder": "Tìm từ khóa..."
       },
       "marketEmpty": {
-        "addKeywords": "Thêm từ khóa vào {market}",
         "copyKeywords": "Sao chép từ khóa từ thị trường khác",
         "description": "Chưa theo dõi gì trong {market}. Mọi thứ bạn thêm ở đây chỉ được kiểm tra trong thị trường này.",
         "pausedDescription": "Chuẩn bị từ khóa trong {market}. Các lần kiểm tra thứ hạng sẽ không bắt đầu cho đến khi bạn kích hoạt lại thị trường này.",

@@ -9,9 +9,8 @@
     },
     "list": {
       "empty": {
-        "addKeywords": "Pridėti raktinius žodžius",
         "findingQueries": "Ieškoma užklausų...",
-        "fromSearchConsole": "Iš Search Console",
+        "fromSearchConsole": "Importuoti iš Search Console",
         "importCsv": "Importuoti CSV",
         "importError": "Nepavyko importuoti Search Console užklausų. Netrukus bandykite dar kartą.",
         "moduleLabel": "Rank Tracker",
@@ -36,7 +35,6 @@
         "searchPlaceholder": "Ieškoti raktinių žodžių..."
       },
       "marketEmpty": {
-        "addKeywords": "Pridėti raktinių žodžių į rinką {market}",
         "copyKeywords": "Kopijuoti raktinius žodžius iš kitos rinkos",
         "description": "Rinkoje {market} dar niekas nesekama. Viskas, ką čia pridėsite, bus tikrinama tik šioje rinkoje.",
         "pausedDescription": "Paruoškite raktinius žodžius rinkai {market}. Pozicijų patikros neprasidės, kol neatnaujinsite šios rinkos.",

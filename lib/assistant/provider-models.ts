@@ -58,7 +58,9 @@ export function assistantProviderOptions(
   if (provider === "anthropic" && model === "claude-haiku-5-5")
     return {
       anthropic: {
-        thinking: { type: "adaptive" },
+        // A signed thinking block is bound to the tools it was made with, and select_tool_groups
+        // adds tools for the next step. Drop such a block instead of refusing the whole call.
+        thinking: { type: "adaptive", blockBinding: { prefixMismatchBehavior: "drop_block" } },
         effort: effort ?? "low",
         cacheControl: { type: "ephemeral", ttl: "5m" },
       },

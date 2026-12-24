@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import type { AssistantModel } from "./model-config";
 import { assistantPromptBody, assistantSystemPrompt } from "./provider-prompt";
+import { ASSISTANT_TOOL_POLICY } from "./tool-policy";
 
 const model: AssistantModel = {
   id: "m",
@@ -70,6 +71,24 @@ test("models without tool use receive no tool definitions", () => {
     { type: "function", name: "get_project", description: "Read", inputSchema: { type: "object" } },
   ]);
   expect(assistantPromptBody({ ...model, toolUse: false }, "s", [], [tool]).tools).toEqual([]);
+});
+
+test("no tool asks the model for the project the server already binds", () => {
+  const usable = ASSISTANT_TOOL_POLICY.filter(({ category }) => category !== "excluded");
+  const { tools } = assistantPromptBody(
+    model,
+    "s",
+    [],
+    usable.map(({ tool }) => tool),
+  );
+  expect(tools).toHaveLength(usable.length);
+  for (const tool of tools)
+    expect(JSON.stringify(tool.inputSchema), tool.name).not.toContain('"project_id"');
+  const audit = tools.find((tool) => tool.name === "get_site_audit");
+  expect(audit?.inputSchema).toMatchObject({ type: "object", required: ["report_id"] });
+  expect(assistantSystemPrompt({ name: "Example", domain: null }, "credits")).toContain(
+    "never ask for a project ID",
+  );
 });
 
 test("signed reasoning leads the assistant turn that holds the tool calls", () => {

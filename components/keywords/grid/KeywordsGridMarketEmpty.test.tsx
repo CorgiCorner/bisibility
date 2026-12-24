@@ -1,28 +1,14 @@
 import { ProjectRankTrackerMessages } from "@/components/rank-tracker/ProjectRankTrackerMessages";
-import { ProjectWriteModeProvider } from "@/components/shell/ProjectWriteModeProvider";
-import { fireEvent, render as renderDom, screen } from "@testing-library/react";
-import type { ReactNode } from "react";
-import { describe, expect, it, vi } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
 import { KeywordsGridMarketEmpty } from "./KeywordsGridMarketEmpty";
 
-function render(children: ReactNode) {
-  return renderDom(<ProjectRankTrackerMessages>{children}</ProjectRankTrackerMessages>);
-}
-
-function renderEmpty(overrides: { canCreateKeyword?: boolean } = {}) {
-  const onAddKeyword = vi.fn();
+function renderEmpty() {
   render(
-    <ProjectWriteModeProvider projectRef="prj_1" writeMode="active">
-      <KeywordsGridMarketEmpty
-        canCreateKeyword={overrides.canCreateKeyword ?? true}
-        dialogs={null}
-        marketLabel="Germany / German"
-        onAddKeyword={onAddKeyword}
-        projectRef="prj_1"
-      />
-    </ProjectWriteModeProvider>,
+    <ProjectRankTrackerMessages>
+      <KeywordsGridMarketEmpty dialogs={null} marketLabel="Germany / German" projectRef="prj_1" />
+    </ProjectRankTrackerMessages>,
   );
-  return { onAddKeyword };
 }
 
 describe("KeywordsGridMarketEmpty", () => {
@@ -34,27 +20,12 @@ describe("KeywordsGridMarketEmpty", () => {
     ).toBeInTheDocument();
   });
 
-  it("offers a primary way into this market and a quieter way in from another", () => {
-    const { onAddKeyword } = renderEmpty();
-
-    const add = screen.getByRole("button", { name: "Add keywords to Germany / German" });
-    expect(add).toHaveAttribute("data-variant", "primary");
-    fireEvent.click(add);
-    expect(onAddKeyword).toHaveBeenCalledOnce();
+  it("offers only the way in from another market and leaves adding to the header", () => {
+    renderEmpty();
 
     const copy = screen.getByRole("link", { name: "Copy keywords from another market" });
     expect(copy).toHaveAttribute("href", "/app/prj_1/rank-tracker");
-    expect(copy).not.toHaveAttribute("data-variant", "primary");
-  });
-
-  it("keeps the way in from another market when this reader cannot create keywords", () => {
-    renderEmpty({ canCreateKeyword: false });
-
-    expect(
-      screen.queryByRole("button", { name: "Add keywords to Germany / German" }),
-    ).not.toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: "Copy keywords from another market" }),
-    ).toBeInTheDocument();
+    expect(copy).toHaveAttribute("data-variant", "secondary");
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 });

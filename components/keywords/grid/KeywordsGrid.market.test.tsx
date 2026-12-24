@@ -3,7 +3,7 @@ import type { ProjectMarketsView } from "@/lib/queries/project-markets";
 import { asMarketRef } from "@/lib/routing/app-path";
 import { setNavigationState } from "@/tests/next-navigation";
 import { stubResizeObserver } from "@/tests/observers";
-import { screen } from "@testing-library/react";
+import { cleanup, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderPendingGrid } from "./KeywordsGrid.test-helpers";
 
@@ -46,15 +46,13 @@ describe("KeywordsGrid inside one market", () => {
     expect(screen.queryByLabelText("Location scope")).not.toBeInTheDocument();
   });
 
-  it("says the market is empty in its own terms and offers both ways out", () => {
+  it("says the market is empty in its own terms and keeps both ways out", () => {
     renderPendingGrid({ projectMarkets, rows: [], totalCount: 0 }, unitedStates);
 
     expect(
       screen.getByRole("heading", { name: "No keywords in United States / English yet" }),
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: "Add keywords to United States / English" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Add keyword" })).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "Copy keywords from another market" }),
     ).toBeInTheDocument();
@@ -83,12 +81,23 @@ describe("KeywordsGrid inside one market", () => {
       expect(
         screen.getByRole("heading", { name: "No keywords in United States / English yet" }),
       ).toBeVisible();
-      expect(
-        screen.getByRole("button", { name: "Add keywords to United States / English" }),
-      ).toBeEnabled();
+      expect(screen.getByRole("button", { name: "Add keyword" })).toBeEnabled();
       expect(screen.queryByRole("table")).not.toBeInTheDocument();
     },
   );
+
+  it("offers import from the header, and nothing to create below member", () => {
+    const market = { projectMarkets, rows: [], totalCount: 0 };
+    renderPendingGrid(market, unitedStates);
+    expect(screen.getByRole("button", { name: "Add keyword options" })).toBeEnabled();
+    cleanup();
+
+    renderPendingGrid({ ...market, canCreateKeyword: false }, unitedStates);
+    expect(screen.queryByRole("button", { name: "Add keyword" })).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Copy keywords from another market" }),
+    ).toBeInTheDocument();
+  });
 
   it("states the deep-linked run's slice as a status row inside the frame", () => {
     renderPendingGrid(
@@ -145,7 +154,7 @@ describe("KeywordsGrid at the project level", () => {
   });
 });
 
-it("explains paused-market preparation while retaining Add keywords", () => {
+it("explains paused-market preparation while retaining Add keyword", () => {
   renderPendingGrid(
     {
       projectMarkets: {
@@ -158,9 +167,7 @@ it("explains paused-market preparation while retaining Add keywords", () => {
     unitedStates,
   );
   expect(screen.getByText(/Rank checks will not start until you resume this market/)).toBeVisible();
-  expect(
-    screen.getByRole("button", { name: "Add keywords to United States / English" }),
-  ).toBeEnabled();
+  expect(screen.getByRole("button", { name: "Add keyword" })).toBeEnabled();
 });
 it("explains market identity before any keywords exist", () => {
   renderPendingGrid({

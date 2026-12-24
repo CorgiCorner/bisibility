@@ -9,9 +9,8 @@
     },
     "list": {
       "empty": {
-        "addKeywords": "Lägg till sökord",
         "findingQueries": "Hämtar sökfrågor...",
-        "fromSearchConsole": "Från Search Console",
+        "fromSearchConsole": "Importera från Search Console",
         "importCsv": "Importera CSV",
         "importError": "Det gick inte att importera sökfrågor från Search Console. Försök igen om en stund.",
         "moduleLabel": "Rank Tracker",
@@ -36,7 +35,6 @@
         "searchPlaceholder": "Sök bland sökord..."
       },
       "marketEmpty": {
-        "addKeywords": "Lägg till sökord i {market}",
         "copyKeywords": "Kopiera sökord från en annan marknad",
         "description": "Inget spåras i {market} än. Allt du lägger till här kontrolleras bara i den här marknaden.",
         "pausedDescription": "Förbered sökord i {market}. Rankningskontroller startar inte förrän du återupptar den här marknaden.",

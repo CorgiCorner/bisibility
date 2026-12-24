@@ -7,9 +7,7 @@ import {
 } from "@/components/keywords/import/KeywordSuggestionDrawer";
 import type { ImportTopQueriesAction } from "@/components/onboarding/steps/KeywordTopQueryImport";
 import { useProjectKeywordImportMessages } from "@/components/rank-tracker/useProjectKeywordImportMessages";
-import { ProjectReadOnlyTooltip } from "@/components/shell/ProjectWriteModeNotices";
 import { useProjectWriteMode } from "@/components/shell/ProjectWriteModeProvider";
-import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ModuleMark } from "@/components/ui/ModuleMark";
 import type { TopQuerySuggestion } from "@/lib/keyword-suggest/sanitize-top-queries";
@@ -21,6 +19,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { presentBulkActionError } from "./bulk-action-error";
+import { KeywordImportActions } from "./KeywordImportActions";
 
 type KeywordsEmptyStateProps = {
   canCreateKeyword: boolean;
@@ -28,7 +27,6 @@ type KeywordsEmptyStateProps = {
   canManageProviders: boolean;
   costContext?: ProjectCostContext;
   importTopQueriesAction?: ImportTopQueriesAction;
-  onAddKeyword: () => void;
   onImportCsv: () => void;
   onImportQueries: (queries: string[]) => void;
   providerConnected?: boolean;
@@ -45,7 +43,6 @@ export function KeywordsEmptyState({
   canManageProviders,
   costContext,
   importTopQueriesAction,
-  onAddKeyword,
   onImportCsv,
   onImportQueries,
   providerConnected,
@@ -120,48 +117,14 @@ export function KeywordsEmptyState({
       <EmptyState
         action={
           canCreateKeyword ? (
-            <div className="flex max-w-full flex-wrap items-center justify-center gap-3">
-              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-                <ProjectReadOnlyTooltip>
-                  <Button
-                    disabled={readOnly}
-                    onClick={onImportCsv}
-                    size="sm"
-                    style={{ minHeight: 40, paddingLeft: 12, paddingRight: 12 }}
-                    type="button"
-                    variant="ghost"
-                  >
-                    {t("importCsv")}
-                  </Button>
-                </ProjectReadOnlyTooltip>
-                {searchConsoleConnected ? (
-                  <ProjectReadOnlyTooltip>
-                    <Button
-                      disabled={readOnly || !importTopQueriesAction}
-                      loading={importPending}
-                      loadingLabel={t("findingQueries")}
-                      onClick={() => void handleSearchConsoleImport()}
-                      size="sm"
-                      style={{ minHeight: 40, paddingLeft: 12, paddingRight: 12 }}
-                      type="button"
-                      variant="ghost"
-                    >
-                      {t("fromSearchConsole")}
-                    </Button>
-                  </ProjectReadOnlyTooltip>
-                ) : null}
-              </div>
-              <ProjectReadOnlyTooltip>
-                <Button
-                  disabled={readOnly}
-                  onClick={onAddKeyword}
-                  style={{ minHeight: 40 }}
-                  type="button"
-                >
-                  {t("addKeywords")}
-                </Button>
-              </ProjectReadOnlyTooltip>
-            </div>
+            <KeywordImportActions
+              importPending={importPending}
+              onImportCsv={onImportCsv}
+              onImportSearchConsole={
+                searchConsoleConnected ? () => void handleSearchConsoleImport() : undefined
+              }
+              searchConsoleDisabled={!importTopQueriesAction}
+            />
           ) : undefined
         }
         description={hasMarkets ? t("noKeywordsDescription") : t("startMarketDescription")}

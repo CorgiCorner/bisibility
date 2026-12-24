@@ -2,7 +2,7 @@ import type { NodeOptions } from "@sentry/nextjs";
 
 // Header, query and cookie names that identify a person or their network, on top of the
 // credential names the SDK always filters.
-const PERSONAL_KEY_PARTS = ["forwarded", "-ip", "remote-", "via", "-user"];
+const PERSONAL_KEY_PARTS = ["forwarded", "proxied", "-ip", "remote-", "via", "-user"];
 
 /**
  * What every Sentry client may collect. An unset category means "collect" to the SDK, so each one

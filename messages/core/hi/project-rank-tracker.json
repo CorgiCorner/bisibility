@@ -9,9 +9,8 @@
     },
     "list": {
       "empty": {
-        "addKeywords": "कीवर्ड जोड़ें",
         "findingQueries": "क्वेरी खोजी जा रही हैं...",
-        "fromSearchConsole": "Search Console से",
+        "fromSearchConsole": "Search Console से इंपोर्ट करें",
         "importCsv": "CSV इंपोर्ट करें",
         "importError": "Search Console क्वेरी इंपोर्ट नहीं हो सकीं। थोड़ी देर बाद फिर कोशिश करें।",
         "moduleLabel": "Rank Tracker",
@@ -36,7 +35,6 @@
         "searchPlaceholder": "कीवर्ड खोजें..."
       },
       "marketEmpty": {
-        "addKeywords": "{market} में कीवर्ड जोड़ें",
         "copyKeywords": "किसी दूसरे मार्केट से कीवर्ड कॉपी करें",
         "description": "{market} में अभी कुछ ट्रैक नहीं हो रहा है। यहां आप जो भी जोड़ेंगे, उसे केवल इसी मार्केट में चेक किया जाएगा।",
         "pausedDescription": "{market} में कीवर्ड तैयार करें। इस मार्केट को फिर से शुरू करने तक रैंक चेक शुरू नहीं होंगे।",

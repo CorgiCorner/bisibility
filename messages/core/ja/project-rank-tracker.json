@@ -9,9 +9,8 @@
     },
     "list": {
       "empty": {
-        "addKeywords": "キーワードを追加",
         "findingQueries": "クエリを検索中...",
-        "fromSearchConsole": "Search Consoleから",
+        "fromSearchConsole": "Search Consoleからインポート",
         "importCsv": "CSVをインポート",
         "importError": "Search Consoleのクエリをインポートできませんでした。しばらくしてから再試行してください。",
         "moduleLabel": "Rank Tracker",
@@ -36,7 +35,6 @@
         "searchPlaceholder": "キーワードを検索..."
       },
       "marketEmpty": {
-        "addKeywords": "{market}にキーワードを追加",
         "copyKeywords": "別の市場からキーワードをコピー",
         "description": "{market}ではまだ何もトラッキングしていません。ここで追加するものはこの市場でのみチェックされます。",
         "pausedDescription": "{market}でキーワードを準備できます。この市場を再開するまで順位チェックは始まりません。",

@@ -1,5 +1,5 @@
 import { localeValues } from "@/i18n/config";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   defaultSeoMixCurrency,
   SEO_MIX_CURRENCY_CODES,
@@ -51,5 +51,35 @@ describe("currency defaults and approximate conversion", () => {
     expect(jpy).not.toContain(".");
 
     expect(seoMixCurrencyLabel("PLN", "pl")).toContain("PLN");
+  });
+});
+
+describe("same amount text on the server and in the browser", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  // Node 22 (CLDR 48) prints the hryvnia sign for uk-UA, Chrome 158 prints the abbreviation.
+  class BrowserNumberFormat extends Intl.NumberFormat {
+    formatToParts(value: number) {
+      return super
+        .formatToParts(value)
+        .map((part) => (part.value === "\u20b4" ? { ...part, value: "грн" } : part));
+    }
+    format(value: number) {
+      return this.formatToParts(value)
+        .map((part) => part.value)
+        .join("");
+    }
+  }
+
+  it("keeps Ukrainian hryvnia amounts independent of the engine's locale data", () => {
+    const expected = "766,57\u00a0\u20b4";
+    expect(seoMixMoney("1847.16", "uk", false, "UAH")).toBe(expected);
+
+    vi.stubGlobal("Intl", Object.create(Intl, { NumberFormat: { value: BrowserNumberFormat } }));
+    expect(
+      new Intl.NumberFormat("uk-UA", { style: "currency", currency: "UAH" }).format(766.57),
+    ).toBe("766,57\u00a0грн");
+    expect(seoMixMoney("1847.16", "uk", false, "UAH")).toBe(expected);
+    expect(seoMixMoney("1847.16", "uk", true, "UAH")).toBe("766,5714\u00a0\u20b4");
   });
 });

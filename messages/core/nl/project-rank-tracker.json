@@ -9,9 +9,8 @@
     },
     "list": {
       "empty": {
-        "addKeywords": "Zoekwoorden toevoegen",
         "findingQueries": "Query’s zoeken...",
-        "fromSearchConsole": "Uit Search Console",
+        "fromSearchConsole": "Importeren uit Search Console",
         "importCsv": "CSV importeren",
         "importError": "Search Console-query’s konden niet worden geïmporteerd. Probeer het zo meteen opnieuw.",
         "moduleLabel": "Rank Tracker",
@@ -36,7 +35,6 @@
         "searchPlaceholder": "Zoekwoorden zoeken..."
       },
       "marketEmpty": {
-        "addKeywords": "Zoekwoorden toevoegen aan {market}",
         "copyKeywords": "Zoekwoorden kopiëren uit een andere markt",
         "description": "In {market} wordt nog niets gevolgd. Alles wat je hier toevoegt, wordt alleen in deze markt gecheckt.",
         "pausedDescription": "Bereid zoekwoorden voor in {market}. Positiechecks starten pas als je deze markt hervat.",

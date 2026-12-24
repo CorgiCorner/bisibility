@@ -152,6 +152,9 @@ export function KeywordsGrid(props: KeywordsGridProps) {
     />
   );
   const empty = (marketKeywordCount ?? props.totalCount) === 0;
+  const localBlocked = props.local && props.local.context.state !== "ready";
+  // Only the project-level empty card offers import itself; everywhere else it is in the header.
+  const headerImport = empty && !marketScope && !localBlocked ? undefined : openImport;
   const header = (
     <>
       <RankTrackerTabs
@@ -160,15 +163,14 @@ export function KeywordsGrid(props: KeywordsGridProps) {
         savedCount={props.savedCount ?? 0}
         trackedCount={props.totalCount ?? props.matchedTargetCount}
         actions={
-          !empty && props.canCreateKeyword ? (
-            <RankTrackerAddKeyword onAdd={() => openAddDrawer()} onImport={openImport} />
+          props.canCreateKeyword ? (
+            <RankTrackerAddKeyword onAdd={() => openAddDrawer()} onImport={headerImport} />
           ) : undefined
         }
       />
       {props.reportControls}
     </>
   );
-  const localBlocked = props.local && props.local.context.state !== "ready";
   if (localBlocked || empty) {
     return (
       <div className="grid min-w-0 gap-4">
@@ -190,10 +192,7 @@ export function KeywordsGrid(props: KeywordsGridProps) {
   const emptyRankCheckStates = emptyCheckStates(targetRows);
   const noRowsState =
     props.page > 1 && rows.length === 0
-      ? {
-          description: t("pageUnavailableDescription"),
-          title: t("pageUnavailableTitle"),
-        }
+      ? { description: t("pageUnavailableDescription"), title: t("pageUnavailableTitle") }
       : rows.length === 0
         ? keywordNoRowsState({
             filterChips,

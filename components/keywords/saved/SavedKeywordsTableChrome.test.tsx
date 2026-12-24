@@ -91,4 +91,19 @@ describe("SavedKeywordsToolbar command registration", () => {
     expect(screen.queryByTestId("cmd-sk-export")).toBeNull();
     expect(screen.getByTestId("cmd-sk-filter")).toBeTruthy();
   });
+
+  it("keeps Export and Research in one menu, like the Tracked toolbar", () => {
+    const rows = [makeRow("alpha")];
+    renderToolbar(rows);
+    const more = screen.getByRole("button", { name: "More table actions" });
+    expect(screen.queryByRole("button", { name: "Export" })).toBeNull();
+    fireEvent.click(more);
+    fireEvent.click(screen.getByRole("menuitem", { name: "Export" }));
+    expect(downloadSavedKeywordsCsv).toHaveBeenCalledWith(rows);
+    fireEvent.click(more);
+    expect(screen.getByRole("menuitem", { name: "Find more in Research" })).toHaveAttribute(
+      "href",
+      "/app/prj_1/keyword-research",
+    );
+  });
 });

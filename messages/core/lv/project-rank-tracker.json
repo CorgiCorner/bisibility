@@ -9,9 +9,8 @@
     },
     "list": {
       "empty": {
-        "addKeywords": "Pievienot atslēgvārdus",
         "findingQueries": "Notiek vaicājumu meklēšana...",
-        "fromSearchConsole": "No Search Console",
+        "fromSearchConsole": "Importēšana no Search Console",
         "importCsv": "Importēt CSV",
         "importError": "Search Console vaicājumus neizdevās importēt. Mēģiniet vēlreiz pēc brīža.",
         "moduleLabel": "Rank Tracker",
@@ -36,7 +35,6 @@
         "searchPlaceholder": "Meklēt atslēgvārdus..."
       },
       "marketEmpty": {
-        "addKeywords": "Pievienot atslēgvārdus tirgum {market}",
         "copyKeywords": "Kopēt atslēgvārdus no cita tirgus",
         "description": "Tirgū {market} vēl nekas netiek izsekots. Viss, ko pievienosiet šeit, tiks pārbaudīts tikai šajā tirgū.",
         "pausedDescription": "Sagatavojiet atslēgvārdus tirgum {market}. Pozīciju pārbaudes nesāksies, līdz atsāksiet izsekošanu šajā tirgū.",

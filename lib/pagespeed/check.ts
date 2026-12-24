@@ -149,9 +149,11 @@ export async function checkPageVitals(input: {
         if (stop) return;
         const admission = (await input.acquire?.()) ?? "allowed";
         if (admission !== "allowed") {
-          stop = admission;
+          stop ??= admission;
           return;
         }
+        // Admission can wait for its turn, and the other worker may have stopped the check meanwhile.
+        if (stop) return;
         try {
           const reading = await fetchPageSpeed(target.url, strategy, {
             apiKey: input.apiKey,

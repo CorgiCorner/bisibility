@@ -9,9 +9,8 @@
     },
     "list": {
       "empty": {
-        "addKeywords": "Добавете ключови думи",
         "findingQueries": "Търсене на заявки...",
-        "fromSearchConsole": "От Search Console",
+        "fromSearchConsole": "Импортиране от Search Console",
         "importCsv": "Импортирайте CSV",
         "importError": "Неуспешно импортиране на заявките от Search Console. Опитайте отново след малко.",
         "moduleLabel": "Rank Tracker",
@@ -36,7 +35,6 @@
         "searchPlaceholder": "Търсете ключови думи..."
       },
       "marketEmpty": {
-        "addKeywords": "Добавете ключови думи към {market}",
         "copyKeywords": "Копирайте ключови думи от друг пазар",
         "description": "Все още нищо не се проследява в {market}. Всичко, което добавите тук, се проверява само за този пазар.",
         "pausedDescription": "Подгответе ключови думи за {market}. Проверките на позиции няма да започнат, докато не възобновите този пазар.",

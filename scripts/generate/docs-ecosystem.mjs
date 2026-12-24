@@ -81,7 +81,7 @@ const tools = JSON.parse(readFileSync(join(root, "lib/mcp/canonical-contract.jso
 outputs.set(methodsPath, `${methods.split(marker)[0]}${marker}\n\n` +
   "{/* Generated from the application's canonical MCP contract. */}\n\n" +
   "This index covers the shared MCP tools. Call `tools/list` for the full list\n" +
-  "on your instance, including additions such as `get_ai_search_performance`.\n" +
+  "on your instance.\n" +
   "For the `@bisibility/mcp` package version, see [Client versions](/compatibility).\n\n" +
   "| Tool | Title |\n| - | - |\n" +
   tools.map(({ name, title }) => `| \`${name}\` | ${title} |`).join("\n") + "\n");

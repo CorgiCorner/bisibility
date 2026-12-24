@@ -38,6 +38,9 @@ import {
 } from "@/lib/site-audit/service";
 import { siteAuditWorkerAvailable } from "@/lib/site-audit/worker-config";
 
+// A Core Web Vitals check can wait for the shared PageSpeed quota inside one server action.
+export const maxDuration = 300;
+
 export default async function SiteAuditPage({
   params,
   searchParams,

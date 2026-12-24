@@ -9,9 +9,8 @@
     },
     "list": {
       "empty": {
-        "addKeywords": "Προσθήκη λέξεων-κλειδιών",
         "findingQueries": "Αναζήτηση ερωτημάτων...",
-        "fromSearchConsole": "Από το Search Console",
+        "fromSearchConsole": "Εισαγωγή από το Search Console",
         "importCsv": "Εισαγωγή CSV",
         "importError": "Δεν ήταν δυνατή η εισαγωγή ερωτημάτων από το Search Console. Δοκίμασε ξανά σε λίγο.",
         "moduleLabel": "Rank Tracker",
@@ -36,7 +35,6 @@
         "searchPlaceholder": "Αναζήτηση λέξεων-κλειδιών..."
       },
       "marketEmpty": {
-        "addKeywords": "Προσθήκη λέξεων-κλειδιών στην αγορά {market}",
         "copyKeywords": "Αντιγραφή λέξεων-κλειδιών από άλλη αγορά",
         "description": "Δεν παρακολουθείται τίποτα στην αγορά {market} ακόμα. Ό,τι προσθέσεις εδώ ελέγχεται μόνο σε αυτή την αγορά.",
         "pausedDescription": "Προετοίμασε λέξεις-κλειδιά στην αγορά {market}. Οι έλεγχοι θέσεων δεν θα ξεκινήσουν μέχρι να επανενεργοποιήσεις αυτή την αγορά.",

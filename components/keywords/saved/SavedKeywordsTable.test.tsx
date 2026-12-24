@@ -230,18 +230,32 @@ describe("SavedKeywordsTable", () => {
     expect(screen.getByRole("checkbox", { name: "Select visible rows" })).toBeChecked();
   });
 
-  it("keeps the selected-row accent visible on the pinned selection cell", () => {
+  it("uses the shared table footer with the snapshot note", () => {
+    renderTable();
+
+    const footer = within(screen.getByTestId("data-table-footer"));
+    expect(footer.getByText(/Metrics are a snapshot from the research run/)).toBeInTheDocument();
+    expect(footer.getByRole("button", { name: "Next page" })).toBeInTheDocument();
+  });
+
+  it("shows one shared no-match state for an unmatched search", () => {
+    renderTable();
+
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "no such keyword" } });
+    expect(document.querySelectorAll("[data-empty-state]")).toHaveLength(1);
+    expect(screen.getByRole("heading", { name: "No saved keywords match" })).toBeInTheDocument();
+    expect(screen.queryByRole("table")).not.toBeInTheDocument();
+  });
+
+  it("marks a selected row with the shared tonal surface and no accent stripe", () => {
     renderTable();
 
     fireEvent.click(screen.getByRole("checkbox", { name: "Select standing desk mat" }));
 
     const selectedRow = screen.getByRole("row", { name: /standing desk mat/i });
     expect(selectedRow).toHaveAttribute("data-selected", "true");
-    expect(selectedRow).toHaveClass(
-      "shadow-[inset_2px_0_0_var(--accent)]",
-      "[&>[data-column-id=selection]]:shadow-[inset_2px_0_0_var(--accent)]",
-    );
-    expect(selectedRow.querySelector('[data-column-id="selection"]')).not.toBeNull();
+    expect(selectedRow.style.backgroundColor).toBe("var(--nav-active)");
+    expect(selectedRow.className).not.toContain("--accent");
   });
 
   it("selects rows into the priced bulk bar and tracks through the prefilled drawer", async () => {

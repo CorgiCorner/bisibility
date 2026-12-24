@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.57.1] - 2026-12-24
+
+### Changed
+
+- Unified the Tracked and Saved tabs in Rank Tracker: the main action is always in the header, and both empty states share one layout.
+
+### Fixed
+
+- Fixed visitor network addresses being sent to Sentry in a Vercel request header and in Redis commands when error reporting is on.
+- Fixed the project assistant asking for a project ID instead of reading the data, and Claude Haiku answers failing after the assistant loaded more tools.
+- Fixed the project assistant missing competitor tools when a question also covers keywords or another large topic.
+
 ## [0.57.0] - 2026-12-23
 
 ### Added

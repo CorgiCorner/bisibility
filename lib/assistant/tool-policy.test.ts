@@ -11,7 +11,7 @@ import {
 } from "./tool-policy";
 
 test("each served tool has exactly one policy and exclusions are explicit", () => {
-  expect(canonicalTools).toHaveLength(162);
+  expect(canonicalTools).toHaveLength(164);
   expect(ASSISTANT_TOOL_POLICY).toHaveLength(164);
   expect(new Set(ASSISTANT_TOOL_POLICY.map((entry) => entry.tool.name)).size).toBe(164);
   for (const entry of ASSISTANT_TOOL_POLICY) {

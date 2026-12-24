@@ -3,6 +3,7 @@ export type PageSpeedAdmission = "allowed" | "included_project_limit" | "include
 
 /** A key supplied by the deployment. Every request must be admitted before it is sent. */
 export type HostedPageSpeedAccess = {
+  /** May wait for its turn when the shared quota is busy. */
   acquire: () => Promise<PageSpeedAdmission>;
   key: string;
 };

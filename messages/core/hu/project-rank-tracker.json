@@ -9,9 +9,8 @@
     },
     "list": {
       "empty": {
-        "addKeywords": "Kulcsszavak hozzáadása",
         "findingQueries": "Lekérdezések keresése…",
-        "fromSearchConsole": "Search Console-ból",
+        "fromSearchConsole": "Importálás a Search Console-ból",
         "importCsv": "CSV importálása",
         "importError": "A Search Console lekérdezések importálása nem sikerült. Próbáld újra később.",
         "moduleLabel": "Rank Tracker",
@@ -36,7 +35,6 @@
         "searchPlaceholder": "Kulcsszavak keresése…"
       },
       "marketEmpty": {
-        "addKeywords": "Kulcsszavak hozzáadása a(z) {market} piachoz",
         "copyKeywords": "Kulcsszavak átmásolása más piacról",
         "description": "Még nem követsz semmit a(z) {market} piacon. Amit itt hozzáadsz, azt csak ezen a piacon ellenőrizzük.",
         "pausedDescription": "Készítsd elő a kulcsszavakat a(z) {market} piacon. A pozícióellenőrzések nem indulnak el, amíg újra nem indítod ezt a piacot.",

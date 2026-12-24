@@ -6,21 +6,21 @@ import { KeywordResearchAction } from "@/components/keywords/KeywordResearchActi
 import { type RegisteredCommand, useRegisterCommands } from "@/components/shell/command-registry";
 import { Button } from "@/components/ui/Button";
 import { FloatingSelectionBar } from "@/components/ui/FloatingSelectionBar";
-import { IconButton } from "@/components/ui/IconButton";
-import { MenuSelect } from "@/components/ui/MenuSelect";
+import { Menu } from "@/components/ui/Menu";
+import { MenuItem } from "@/components/ui/MenuItem";
+import { menuSelectPaperStyle } from "@/components/ui/MenuSelect";
 import { ToolbarSearch } from "@/components/ui/ToolbarSearch";
 import { Tooltip } from "@/components/ui/Tooltip";
 import type { NativeUsageEstimate } from "@/lib/cost-estimate/native-usage";
 import { appPath } from "@/lib/routing/app-path";
 import type { SavedKeywordRow } from "@/lib/saved-keywords/model";
-import { CaretLeftIcon as CaretLeft } from "@phosphor-icons/react/dist/csr/CaretLeft";
-import { CaretRightIcon as CaretRight } from "@phosphor-icons/react/dist/csr/CaretRight";
+import { DotsThreeIcon as DotsThree } from "@phosphor-icons/react/dist/csr/DotsThree";
 import { DownloadSimpleIcon as DownloadSimple } from "@phosphor-icons/react/dist/csr/DownloadSimple";
 import { MagnifyingGlassIcon as MagnifyingGlass } from "@phosphor-icons/react/dist/csr/MagnifyingGlass";
 import { TrashIcon as Trash } from "@phosphor-icons/react/dist/csr/Trash";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { useMemo, useRef } from "react";
+import { useMemo, useRef, useState } from "react";
 import { downloadSavedKeywordsCsv } from "./saved-keywords-export";
 
 export function SavedKeywordsToolbar({
@@ -37,6 +37,8 @@ export function SavedKeywordsToolbar({
   separated?: boolean;
 }>) {
   const t = useTranslations("projectRankTracker.keywordImport.management.saved");
+  const toolbarT = useTranslations("projectRankTracker.list.toolbar");
+  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const savedCommands = useMemo<RegisteredCommand[]>(() => {
     const cmds: RegisteredCommand[] = [
@@ -66,7 +68,7 @@ export function SavedKeywordsToolbar({
       className={`flex flex-wrap items-center gap-2 px-4 py-3 ${separated ? "border-b border-border" : ""}`}
     >
       <ToolbarSearch
-        className="min-w-[220px]"
+        className="min-w-0 flex-1 basis-44"
         id="saved-keywords-filter"
         inputRef={searchInputRef}
         label={t("filterLabel")}
@@ -75,25 +77,45 @@ export function SavedKeywordsToolbar({
         value={search}
         variant="outlined"
       />
-      <span className="flex-1" />
-      <Button
-        onClick={() => downloadSavedKeywordsCsv(rows)}
-        size="sm"
-        startIcon={<DownloadSimple weight="regular" size={14} />}
-        variant="secondary"
+      <Tooltip content={toolbarT("moreActions")}>
+        <Button
+          aria-expanded={Boolean(anchor)}
+          aria-haspopup="menu"
+          aria-label={toolbarT("moreActions")}
+          className="w-8.5 min-w-0 px-0"
+          onClick={(event) => setAnchor(event.currentTarget)}
+          size="sm"
+          startIcon={<DotsThree aria-hidden size={16} weight="regular" />}
+          variant="outline"
+        />
+      </Tooltip>
+      <Menu
+        align="end"
+        anchorEl={anchor}
+        contentProps={{ style: menuSelectPaperStyle }}
+        listProps={{ "aria-label": toolbarT("moreActions") }}
+        onClose={() => setAnchor(null)}
+        open={Boolean(anchor)}
       >
-        {t("export")}
-      </Button>
-      <Button
-        component={Link}
-        endIcon={<CaretRight weight="regular" className="text-fg-muted" size={12} />}
-        href={appPath(projectRef, "keyword-research")}
-        size="sm"
-        startIcon={<MagnifyingGlass weight="regular" size={13} />}
-        variant="secondary"
-      >
-        {t("findMore")}
-      </Button>
+        <MenuItem
+          disabled={rows.length === 0}
+          leadingIcon={<DownloadSimple size={15} weight="regular" />}
+          onSelect={() => {
+            setAnchor(null);
+            downloadSavedKeywordsCsv(rows);
+          }}
+        >
+          {t("export")}
+        </MenuItem>
+        <MenuItem
+          component={Link}
+          href={appPath(projectRef, "keyword-research")}
+          leadingIcon={<MagnifyingGlass size={15} weight="regular" />}
+          onSelect={() => setAnchor(null)}
+        >
+          {t("findMore")}
+        </MenuItem>
+      </Menu>
       <span aria-hidden hidden ref={savedRegisterRef} />
     </div>
   );
@@ -186,66 +208,5 @@ export function SavedKeywordsBulkBar({
         </Tooltip>
       ) : null}
     </FloatingSelectionBar>
-  );
-}
-
-export function SavedKeywordsFooter({
-  end,
-  onPageChange,
-  onPageSizeChange,
-  page,
-  pageSize,
-  start,
-  total,
-}: Readonly<{
-  end: number;
-  onPageChange: (page: number) => void;
-  onPageSizeChange: (pageSize: number) => void;
-  page: number;
-  pageSize: number;
-  start: number;
-  total: number;
-}>) {
-  const t = useTranslations("projectRankTracker.keywordImport.management.saved");
-  const hasPrevious = page > 0;
-  const hasNext = end < total;
-  return (
-    <div className="flex flex-wrap items-center justify-between gap-5 border-t border-border px-4 py-3">
-      <span className="font-sans tabular-nums text-[11px] text-fg-muted">{t("snapshotNote")}</span>
-      <div className="flex items-center gap-5">
-        <MenuSelect
-          ariaLabel={t("rowsPerPage")}
-          onChange={(value) => onPageSizeChange(Number(value))}
-          options={[10, 25, 50].map((value) => ({ label: String(value), value: String(value) }))}
-          triggerClassName="min-w-[126px] border-0 bg-transparent px-0 font-sans tabular-nums text-[12px]"
-          value={String(pageSize)}
-        />
-        <span className="whitespace-nowrap font-sans tabular-nums text-[12px] text-fg-muted">
-          {t("range", { end, start, total })}
-        </span>
-        <div className="flex gap-1">
-          <IconButton
-            variant="secondary"
-            size="small"
-            aria-label={t("previousPage")}
-            disabled={!hasPrevious}
-            onClick={() => onPageChange(page - 1)}
-            type="button"
-          >
-            <CaretLeft size={12} weight="regular" />
-          </IconButton>
-          <IconButton
-            variant="secondary"
-            size="small"
-            aria-label={t("nextPage")}
-            disabled={!hasNext}
-            onClick={() => onPageChange(page + 1)}
-            type="button"
-          >
-            <CaretRight size={12} weight="regular" />
-          </IconButton>
-        </div>
-      </div>
-    </div>
   );
 }

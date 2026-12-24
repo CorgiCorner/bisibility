@@ -9,9 +9,8 @@
     },
     "list": {
       "empty": {
-        "addKeywords": "Ajouter des mots-clés",
         "findingQueries": "Recherche des requêtes…",
-        "fromSearchConsole": "Depuis Search Console",
+        "fromSearchConsole": "Importer depuis Search Console",
         "importCsv": "Importer un CSV",
         "importError": "Les requêtes Search Console n’ont pas pu être importées. Réessaie dans un moment.",
         "moduleLabel": "Rank Tracker",
@@ -36,7 +35,6 @@
         "searchPlaceholder": "Rechercher des mots-clés…"
       },
       "marketEmpty": {
-        "addKeywords": "Ajouter des mots-clés à {market}",
         "copyKeywords": "Copier des mots-clés d’un autre marché",
         "description": "Rien n’est encore suivi pour {market}. Tout ce que tu ajoutes ici est vérifié uniquement sur ce marché.",
         "pausedDescription": "Prépare des mots-clés pour {market}. Les vérifications de positionnement ne commenceront pas tant que tu n’auras pas réactivé ce marché.",

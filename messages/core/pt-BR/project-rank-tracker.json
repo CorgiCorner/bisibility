@@ -9,9 +9,8 @@
     },
     "list": {
       "empty": {
-        "addKeywords": "Adicionar palavras-chave",
         "findingQueries": "Buscando consultas...",
-        "fromSearchConsole": "Do Search Console",
+        "fromSearchConsole": "Importar do Search Console",
         "importCsv": "Importar CSV",
         "importError": "Não foi possível importar as consultas do Search Console. Tente novamente em instantes.",
         "moduleLabel": "Rank Tracker",
@@ -36,7 +35,6 @@
         "searchPlaceholder": "Pesquisar palavras-chave..."
       },
       "marketEmpty": {
-        "addKeywords": "Adicionar palavras-chave em {market}",
         "copyKeywords": "Copiar palavras-chave de outro mercado",
         "description": "Ainda não há nada monitorado em {market}. Tudo o que você adicionar aqui é verificado somente neste mercado.",
         "pausedDescription": "Prepare palavras-chave em {market}. As verificações de posição não começam até você retomar este mercado.",

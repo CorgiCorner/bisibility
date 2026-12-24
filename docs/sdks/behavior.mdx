@@ -40,9 +40,11 @@ Cursors are opaque; pass them through unchanged.
 ## Timeouts and cancellation
 
 Each attempt times out after 30 seconds unless you set another timeout or turn
-timeouts off. Every retry gets a fresh timeout. Cancellation stops both an
-active request and a retry wait, using the language's normal cancellation
-mechanism.
+timeouts off. From TypeScript SDK `0.26.0` and Python and Go SDK `0.22.0`, a
+[keyword weak spots](/api/keyword-weak-spots) check waits up to 5 minutes,
+because a paid check of many keywords takes longer. Every retry gets a fresh
+timeout. Cancellation stops both an active request and a retry wait, using the
+language's normal cancellation mechanism.
 
 Your headers override SDK defaults where the runtime allows it.
 

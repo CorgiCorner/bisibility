@@ -25,7 +25,6 @@ export const Default: Story = {
     importTopQueriesAction: async () => ({
       queries: ["open source rank tracker", "rank tracking for agencies"],
     }),
-    onAddKeyword: () => undefined,
     onImportCsv: () => undefined,
     onImportQueries: () => undefined,
     projectId: "prj_7Kd2Qf9m",

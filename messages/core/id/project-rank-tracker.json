@@ -9,9 +9,8 @@
     },
     "list": {
       "empty": {
-        "addKeywords": "Tambah keyword",
         "findingQueries": "Mencari query...",
-        "fromSearchConsole": "Dari Search Console",
+        "fromSearchConsole": "Impor dari Search Console",
         "importCsv": "Impor CSV",
         "importError": "Query Search Console tidak bisa diimpor. Coba beberapa saat lagi.",
         "moduleLabel": "Rank Tracker",
@@ -36,7 +35,6 @@
         "searchPlaceholder": "Cari keyword..."
       },
       "marketEmpty": {
-        "addKeywords": "Tambahkan keyword ke {market}",
         "copyKeywords": "Salin keyword dari market lain",
         "description": "Belum ada yang dilacak di {market}. Semua yang kamu tambahkan di sini hanya dicek di market ini.",
         "pausedDescription": "Siapkan keyword di {market}. Pengecekan peringkat tidak akan dimulai sebelum kamu mengaktifkan kembali market ini.",

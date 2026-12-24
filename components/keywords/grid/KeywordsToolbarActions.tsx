@@ -149,27 +149,31 @@ export function KeywordsToolbarActions({
 export function RankTrackerAddKeyword({
   onAdd,
   onImport,
-}: Readonly<{ onAdd: () => void; onImport: () => void }>) {
+}: Readonly<{ onAdd: () => void; onImport?: () => void }>) {
   const t = useTranslations("projectRankTracker.list.toolbar");
   const { readOnly } = useProjectWriteMode();
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
+  const addButton = (
+    <Button
+      disabled={readOnly}
+      onClick={() => {
+        trackKeywordAction("add", "rank_tracker_toolbar");
+        onAdd();
+      }}
+      size="sm"
+      startIcon={<Plus aria-hidden size={15} weight="regular" />}
+    >
+      {t("addKeyword")}
+    </Button>
+  );
+
+  if (!onImport) return <ProjectReadOnlyTooltip focusable>{addButton}</ProjectReadOnlyTooltip>;
 
   return (
     <>
       <ProjectReadOnlyTooltip focusable>
-        <ButtonGroup aria-label={t("addOptions")} variant="secondary">
-          <Button
-            disabled={readOnly}
-            onClick={() => {
-              trackKeywordAction("add", "rank_tracker_toolbar");
-              onAdd();
-            }}
-            size="sm"
-            startIcon={<Plus aria-hidden size={15} weight="regular" />}
-            variant="outline"
-          >
-            {t("addKeyword")}
-          </Button>
+        <ButtonGroup aria-label={t("addOptions")}>
+          {addButton}
           <Button
             aria-expanded={Boolean(anchor)}
             aria-haspopup="menu"
@@ -179,7 +183,6 @@ export function RankTrackerAddKeyword({
             onClick={(event) => setAnchor(event.currentTarget)}
             size="sm"
             startIcon={<CaretDown aria-hidden size={13} weight="regular" />}
-            variant="outline"
           />
         </ButtonGroup>
       </ProjectReadOnlyTooltip>

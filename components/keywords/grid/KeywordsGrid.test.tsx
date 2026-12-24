@@ -71,7 +71,14 @@ describe("KeywordsGrid pending state", () => {
       totalCount: 0,
     });
 
-    fireEvent.click(screen.getByRole("button", { name: "From Search Console" }));
+    // The primary action stays in the header, without the import menu the card already offers.
+    const add = screen.getByRole("button", { name: "Add keyword" });
+    expect(add).toHaveAttribute("data-variant", "primary");
+    expect(
+      screen.getByRole("navigation", { name: "Rank Tracker views" }).parentElement,
+    ).toContainElement(add);
+    expect(screen.queryByRole("button", { name: "Add keyword options" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Import from Search Console" }));
 
     await waitFor(() =>
       expect(importTopQueriesAction).toHaveBeenCalledWith({ limit: 50, projectId: "prj_1" }),

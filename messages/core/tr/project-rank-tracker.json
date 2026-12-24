@@ -9,9 +9,8 @@
     },
     "list": {
       "empty": {
-        "addKeywords": "Anahtar kelime ekle",
         "findingQueries": "Sorgular aranıyor...",
-        "fromSearchConsole": "Search Console’dan",
+        "fromSearchConsole": "Search Console’dan içe aktar",
         "importCsv": "CSV içe aktar",
         "importError": "Search Console sorguları içe aktarılamadı. Kısa süre sonra yeniden deneyin.",
         "moduleLabel": "Rank Tracker",
@@ -36,7 +35,6 @@
         "searchPlaceholder": "Anahtar kelime ara..."
       },
       "marketEmpty": {
-        "addKeywords": "{market} için anahtar kelime ekle",
         "copyKeywords": "Başka bir pazardan anahtar kelime kopyala",
         "description": "{market} pazarında henüz bir şey takip edilmiyor. Buraya ekledikleriniz yalnızca bu pazarda kontrol edilir.",
         "pausedDescription": "{market} için anahtar kelimeleri hazırlayın. Bu pazarı yeniden etkinleştirene kadar sıralama kontrolleri başlamaz.",

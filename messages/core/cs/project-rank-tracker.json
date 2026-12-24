@@ -9,9 +9,8 @@
     },
     "list": {
       "empty": {
-        "addKeywords": "Přidat klíčová slova",
         "findingQueries": "Hledání dotazů...",
-        "fromSearchConsole": "Ze Search Console",
+        "fromSearchConsole": "Import ze Search Console",
         "importCsv": "Importovat CSV",
         "importError": "Dotazy ze Search Console se nepodařilo importovat. Zkuste to za chvíli znovu.",
         "moduleLabel": "Rank Tracker",
@@ -36,7 +35,6 @@
         "searchPlaceholder": "Hledat klíčová slova..."
       },
       "marketEmpty": {
-        "addKeywords": "Přidat klíčová slova na trh {market}",
         "copyKeywords": "Kopírovat klíčová slova z jiného trhu",
         "description": "Na trhu {market} se zatím nic nesleduje. Vše, co sem přidáte, se kontroluje jen na tomto trhu.",
         "pausedDescription": "Připravte klíčová slova na trhu {market}. Kontroly pozic se nespustí, dokud tento trh neobnovíte.",

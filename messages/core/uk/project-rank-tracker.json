@@ -9,9 +9,8 @@
     },
     "list": {
       "empty": {
-        "addKeywords": "Додати ключові слова",
         "findingQueries": "Пошук запитів...",
-        "fromSearchConsole": "Із Search Console",
+        "fromSearchConsole": "Імпорт із Search Console",
         "importCsv": "Імпортувати CSV",
         "importError": "Не вдалося імпортувати запити з Search Console. Спробуйте ще раз трохи згодом.",
         "moduleLabel": "Rank Tracker",
@@ -36,7 +35,6 @@
         "searchPlaceholder": "Пошук ключових слів..."
       },
       "marketEmpty": {
-        "addKeywords": "Додати ключові слова для ринку {market}",
         "copyKeywords": "Скопіювати ключові слова з іншого ринку",
         "description": "На ринку {market} ще нічого не відстежується. Усе, що ви додасте тут, перевірятиметься лише на цьому ринку.",
         "pausedDescription": "Підготуйте ключові слова для ринку {market}. Перевірки позицій не почнуться, доки ви не відновите цей ринок.",

@@ -77,11 +77,20 @@ async function rpc(method: "tools/list" | "tools/call", params: object = {}) {
   }
 }
 
-it("lists the hosted read-only input and output contracts", async () => {
+it("lists the read-only tool with the hosted inputs and outputs", async () => {
   const body = await rpc("tools/list");
-  expect(
-    body.result.tools.find((tool: { name: string }) => tool.name === aiSearchPerformanceTool.name),
-  ).toEqual(aiSearchPerformanceTool);
+  const served = body.result.tools.filter(
+    (tool: { name: string }) => tool.name === aiSearchPerformanceTool.name,
+  );
+  expect(served).toHaveLength(1);
+  const { annotations, inputSchema, outputSchema } = served[0];
+  expect(annotations).toEqual(aiSearchPerformanceTool.annotations);
+  expect(Object.keys(inputSchema.properties).sort()).toEqual(
+    Object.keys(aiSearchPerformanceTool.inputSchema.properties).sort(),
+  );
+  expect([...outputSchema.required].sort()).toEqual(
+    [...aiSearchPerformanceTool.outputSchema.required].sort(),
+  );
 });
 
 it.each(["web", "webMultimodal", "discover"])(

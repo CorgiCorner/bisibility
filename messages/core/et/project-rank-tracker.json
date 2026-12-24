@@ -9,9 +9,8 @@
     },
     "list": {
       "empty": {
-        "addKeywords": "Lisa märksõnad",
         "findingQueries": "Päringute otsimine...",
-        "fromSearchConsole": "Search Console’ist",
+        "fromSearchConsole": "Impordi Search Console’ist",
         "importCsv": "Impordi CSV",
         "importError": "Search Console’i päringuid ei õnnestunud importida. Proovi varsti uuesti.",
         "moduleLabel": "Rank Tracker",
@@ -36,7 +35,6 @@
         "searchPlaceholder": "Otsi märksõnu..."
       },
       "marketEmpty": {
-        "addKeywords": "Lisa märksõnu turule {market}",
         "copyKeywords": "Kopeeri märksõnad teiselt turult",
         "description": "Turul {market} ei jälgita veel midagi. Kõike, mida siia lisad, kontrollitakse ainult sellel turul.",
         "pausedDescription": "Valmista turu {market} märksõnad ette. Positsioonikontrollid ei alga enne, kui selle turu uuesti aktiveerid.",
