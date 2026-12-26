@@ -3,9 +3,10 @@
 Use these examples to send successful deployment events to bisibility as
 `deploy.completed` timeline signals.
 
-Start in the app at **Settings > Deploy webhooks** and create an ingest hook.
+In the app, open **Settings > Developers**, find **Deploy webhooks**, and select
+**Add deploy hook**.
 Copy the token when it is revealed. The full setup guide is in
-[Deploy webhooks](/docs/api/deploy-webhooks).
+[Deploy webhooks](../../docs/api/deploy-webhooks.mdx).
 
 Examples:
 

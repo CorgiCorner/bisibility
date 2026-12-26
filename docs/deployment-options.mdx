@@ -12,14 +12,19 @@ the one you pick.
 | Who runs it | You, on your computer | bisibility | You |
 | PostgreSQL and Valkey | Bundled | Managed for you | You run them |
 | Backups | None | Managed for you | You back up the data and test restores |
-| Scheduled runs | Add the worker and Temporal | Included | Add the worker and Temporal |
-| Provider data | None until you connect a provider | Your provider account or Cloud credits | Your provider account |
+| Scheduled runs | Add the worker and Temporal | Included in paid plans | Add the worker and Temporal |
+| Provider data | None until you connect a provider | Your provider account or Cloud Credits | Your provider account |
 | Cost | Free | A Cloud plan (see [pricing](https://bisibility.com/pricing)) | Free software; you pay for servers and providers |
 | Start here | [Local demo quickstart](/quickstart) | [Hosted quickstart](/hosted-quickstart) | [Self-hosting](/self-hosting) |
 
-Manual rank checks work on every path without Temporal. When you use your own
-keys, the provider bills you directly. A project budget cap limits spending.
-See [Budget cap](/integrations#budget-cap).
+The [Glossary](/glossary#self-hosting-parts) explains PostgreSQL, Valkey, the worker,
+and Temporal. Manual rank checks work without Temporal.
+
+On the hosted Cloud, you need a paid plan to run rank checks, connect DataForSEO or
+SerpApi, or pay with Cloud [Credits](/glossary#credits), a prepaid balance. When you use
+your own keys, the provider bills you directly. **Prompt Tracker**, AI prompt ideas, and
+local rankings always need your own DataForSEO account. A project
+[budget cap](/integrations#budget-cap) limits spending.
 
 ## Limits
 
@@ -31,11 +36,13 @@ optional limits:
 - `BISIBILITY_MAX_PROJECTS_PER_USER` caps the projects one user can own.
 
 Unset or `0` means unlimited.
-[Configuration](/self-hosting/configuration) lists every setting.
+[Configuration](/self-hosting/configuration) explains how to set them.
 
 ## From demo to production
 
-The local demo accepts a fixed sign-in code and holds synthetic data, so never
-expose it or build on it. For a fresh instance, follow [Self-hosting](/self-hosting).
+The local demo holds made-up data, and anyone who can reach it can sign in with a
+fixed code. Never put it on the internet or build on it. For a fresh instance, follow
+[Self-hosting](/self-hosting).
+
 To move a project between the hosted Cloud and a self-hosted instance, follow
 [Migrate an instance](/guides/migration).

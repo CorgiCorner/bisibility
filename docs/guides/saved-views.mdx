@@ -3,57 +3,60 @@ title: "Saved views"
 description: "Save filters and table layouts in Rank Tracker and Competitors, and pick your own default."
 ---
 
-A saved view stores filters, sort order, and column layout so you can return to the same scope.
-It never changes keywords, schedules, or results. Views work in **Rank Tracker** and
-**Competitors**.
+A saved view remembers how you set up a page, so you can return to it.
+It never changes keywords, schedules, or results.
+
+- **Rank Tracker** views keep the location, device, search text, filters, sort order, and columns.
+- **Competitors** views keep the location, device, position, tag, and excluded keywords.
 
 To keep keyword ideas instead, see [Saved Keywords](/guides/saved-keywords).
 
 <Warning>
-  If you self-host, upgrade all app instances and workers before saving personal views.
-  Once you have personal views, rolling back to a version that ignores visibility can
+  If you self-host, upgrade all app instances and [workers](/glossary#worker) before anyone
+  saves a personal view. After that, rolling back to a version without personal views can
   let other project members read or delete them.
 </Warning>
 
 ## Save a view
 
-1. Open **Rank Tracker** and set the location/device lens (where to search and on
-   which device), filters, sort order, and columns.
-2. Select **Save as** and enter a name of up to 48 characters.
-3. Choose **Personal** (only you) or **Project** (every member). Saving a project view
-   needs the Editor role or higher.
-
-A view stores the query and layout, not ranking values, the current page, or selected rows.
-You can reorder columns with **Move up** and **Move down**.
+1. Open **Rank Tracker**, or the **Overview** or **Keyword gap** tab in **Competitors**.
+   Competitors needs at least one tracked competitor.
+2. Set the location/device lens (where to search, on which device) and filters. In
+   **Rank Tracker**, you can also sort the table and arrange columns under **Display**.
+3. Open the view menu, which shows the current view's name, such as **General**. Select
+   **Save as** and enter a name of up to 48 characters.
+4. Choose **Personal** (only you) or **Project** (every member), then select **Save as**.
+   Saving or changing a project view needs the Editor role or higher.
 
 ## Edit a view
 
-Changing a filter or column marks the view **Unsaved changes**.
+Changing a filter or column marks the view **Unsaved changes**. In the view menu:
 
-- **Save changes** updates a view you can edit.
-- **Save as** creates your own copy.
+- **Save changes** updates the view. A project view changes for everyone.
+- **Save as** creates a new view and keeps the original.
 - **Discard changes** returns to the saved version.
+- **Delete view** removes it. Only Admins and Owners can delete a project view someone
+  else created.
 
-Opening someone else's project view never changes it. If another member saved the view
-while you were editing, select **Reload latest revision**; your draft stays until you
-choose what to keep.
+If another member saved the view while you were editing, select **Reload latest revision**.
+Your draft stays until you choose which version to keep.
 
 ## Set your default
 
 Select **Set as my default** to open this view first in this project, on every device.
-Opening a view link always overrides your default. If your default is deleted or no longer
-available, bisibility shows **General** and tells you why.
+**Rank Tracker** and **Competitors** each have their own default. A view link always
+overrides your default. If your default is no longer available, you see **General**.
 
 ## Filter by wrong ranking URL
 
-**Rank Tracker** views can keep a wrong-URL filter. It shows keywords whose ranking URL differs
-from the target URL for that check. Saving it does not change the target URL or start a
-check.
+Sometimes another page of your site ranks instead of the
+[target URL](/guides/rank-measurements#measurement-ranking-url). To find those keywords,
+open **Filters** in **Rank Tracker** and turn on **Wrong URL ranking**. A view can keep
+this wrong-URL filter.
 
 ## Use views from the API
 
-Project views are available through the [Saved views](/api/saved-views) API. Project API
-keys and personal access tokens see only project views, never personal ones.
+The [Saved views](/api/saved-views) API works with project views only, never personal ones.
 
 ## Next step
 

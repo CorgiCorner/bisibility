@@ -3,9 +3,12 @@ title: "Ranked keyword suggestions"
 description: "List search queries your project domain already ranks for."
 ---
 
-Ranked keyword suggestions list queries your project domain already ranks for,
-with position and estimated traffic. Use them to pick keywords to track. A cache
-miss incurs charges through your project's DataForSEO provider connection.
+See which searches your project's domain already ranks for, with position and
+estimated traffic. Use them to pick keywords to track.
+
+A saved result is free. A new one is charged through your project's DataForSEO
+[provider connection](/integrations), to your own account or, on the hosted Cloud,
+your [Credits](/glossary#credits).
 
 ## List suggestions
 
@@ -18,14 +21,14 @@ Authorization: Bearer <api_key>
 | - | - |
 | `offset` | Defaults to `0`. A multiple of `100`, up to `900`. |
 | `limit` | Defaults to `100`, maximum `100`. |
-| `connection_id` | Optional provider connection. The project's primary connection is used by default. |
-| `estimate_only` | Free estimate with no provider call. |
-| `max_cost_cents` | Spending guard. A higher estimate returns `cost_limit_exceeded`. `0` returns the cached page only. |
-| `fresh` | Skip the cache and pay for a new page. Refused with `max_cost_cents=0`. |
+| `connection_id` | Defaults to your highest-priority connected provider that supports this lookup. |
+| `estimate_only` | Free estimate with no provider call. The price is in `payment.charge.value`: US dollars with your own key, US cents with Credits. |
+| `max_cost_cents` | Spending limit in whole US cents. A higher estimate returns `cost_limit_exceeded`. `0` returns a saved page only. |
+| `fresh` | Skip the saved page and pay for a new one. Refused with `max_cost_cents=0`. |
 
-Every request needs the `write` scope, including estimates and cache-only requests.
-Pages, including empty ones, are cached for 12 hours and shared with onboarding
-and MCP. AI agents using the MCP server call
+Every request needs the `write` [scope](/glossary#scope), even a free one. Pages, even
+empty ones, are saved for 12 hours by default. To change this, see
+[Research costs](/guides/research-costs#reuse-results-for-free). AI agents call
 `list_ranked_keyword_suggestions` (see [Paid MCP tools](/agents/paid-tools)).
 
 ```json
@@ -50,8 +53,11 @@ and MCP. AI agents using the MCP server call
 }
 ```
 
-`already_tracked` is true when the project already tracks that keyword. You get
-the standard [problem response](/api/errors) if the project has no domain,
+Rows with the most estimated monthly traffic come first. The numbers cover your
+default market, [at country level](/markets#research-capability). When `cached` is
+`true`, you pay nothing, even if `cost_cents` shows the original price.
+
+You get the standard [problem response](/api/errors) if the project has no domain,
 you reach a budget limit, or the provider returns an error.
 
 ## Related operations

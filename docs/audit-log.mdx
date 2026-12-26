@@ -8,12 +8,13 @@ changed, and when. Entries are never edited after they are written.
 
 ## Open the audit log
 
-Open **Settings > Advanced** and select **Open audit log**. Owners, admins, and members
-listed as **Viewer / audit** in **Team** can open it.
+You need the **Owner**, **Admin**, or **Viewer / audit** role. See
+[Teams and roles](/guides/teams).
 
-1. Choose a period: 7, 30, or 90 days, or every retained entry.
-2. Filter by search text, event type, actor, or status.
-3. Select an entry to see its details and the before and after values.
+1. Open **Settings > Advanced** and select **Open audit log**.
+2. Choose a period.
+3. Search, or filter by event type, actor, or status.
+4. Select an entry to see its details and any recorded before and after values.
 
 The page loads the newest 200 entries for the period and says when more exist.
 Search and filters apply only to those entries.
@@ -22,27 +23,29 @@ Search and filters apply only to those entries.
 
 | Field | Meaning |
 | - | - |
-| Time | When the entry was written. |
-| Actor | The member who acted. **System** means a background job or a project API key. |
-| Event | A stable action name, such as `keyword.add`. |
+| Timestamp | When the entry was written. |
+| Actor | Who acted. **System** usually means a background job or a project API key. |
+| Event | What happened, such as **Keywords added**. The details also show its code, such as `keyword.batch_add`. |
 | Resource | The affected item, such as a keyword, provider, or API key. |
-| Operation | Create, update, delete, export, import, or sign-in. |
-| Status | `success`, or `failed` for a refused or unsuccessful action. |
-| Source | App, API, or connected app, with a masked IP address. |
-| Changes | Before and after values, when they are useful. |
+| Operation | Create, update, delete, export, import, or login. |
+| Status | Success, or failed for a refused or unsuccessful action. |
+| Source | **UI** for the app in a browser, or **API** for everything else, with a partly hidden IP address. |
+| Before -> after | The old and new values, when they were recorded. |
 
-Passwords, tokens, API keys, and other secrets are redacted before the entry is
-written and are never stored in the log. Details that were not captured appear
-as **Not recorded**.
+Passwords, tokens, API keys, and other secrets are removed before an entry is written.
+Details that were not captured appear as **Not recorded**.
 
 ## What is recorded
 
+These are examples. You can search the log by code. An ending of `.*` means several
+related actions.
+
 | Area | Example actions |
 | - | - |
-| Account and sign-in | `auth.sign_in`, `account.sessions_revoked`, `account.deleted` |
+| Sign-in | `auth.sign_in` |
 | Access checks | `authorization.update.forbidden` |
-| Project and settings | `project.update`, `project.delete`, `settings.budget_updated`, `project_defaults.update` |
-| Keywords, tags, and views | `keyword.add`, `keyword.bulk_delete`, `keyword.csv_import`, `tag.rename`, `saved_view.create` |
+| Project and settings | `project.update`, `settings.budget_updated`, `project_defaults.update` |
+| Keywords, tags, and views | `keyword.batch_add`, `keyword.bulk_delete`, `keyword.csv_import`, `tag.rename`, `saved_view.create` |
 | Rank checks and runs | `rank_check.run_now`, `rank_check.completed`, `rank_check.failed`, `check_schedule.*` |
 | Providers and costs | `provider.connect`, `provider.disconnect`, `provider.test_failed`, `cost_item.*` |
 | Alerts and notifications | `alert_rule.create`, `triggered_alert.snooze`, `webhook_endpoint.create`, `notification_preferences.update` |
@@ -50,22 +53,30 @@ as **Not recorded**.
 | Annotations, reports, and traffic | `signal.note_added`, `report_share.*`, `search_insights.sync_now`, `traffic.sync_now` |
 | Team and API keys | `team.invite.create`, `team.member.role_change`, `team.ownership.transfer`, `api_key.issue`, `api_key.revoke` |
 | Migration and import | `migration_token.mint`, `migration_token.consume`, `cloud_import.begin`, `cloud_import.session_create`, `cloud_import.done`, `cloud_import.fail`, `project.migration_hold.auto_release` |
-| The audit log itself | `audit_log.view`, `audit_log.purge` |
+| The audit log itself | `audit_log.view` |
 
-Triggered alerts are not audit entries; they appear in [Alerts](/guides/alerts).
+Account actions other than sign-in do not appear here. Triggered alerts are in
+[Alerts](/guides/alerts).
 
 ## Export
 
-Use the export menu to download the filtered entries as CSV or JSON, or download one entry
-as JSON from its details. An export contains only the rows on screen after filtering
-(up to 200), so it is a working set, not a full archive.
+Select **Export**, then choose CSV or JSON. To download one entry, open it and select
+**Export entry (JSON)**. An export contains only the filtered rows, up to 200,
+so it is not a full archive.
 
-The CSV export includes the time, actor email, event, resource type and ID,
-operation, status, event ID, correlation ID, masked IP, user agent, app version,
-and failure reason. JSON also includes the actor, source, resource, and metadata
-objects and a `diff` array of changes.
+Both formats include the time, actor email, event, resource type and ID, operation,
+and status. They also include the event ID, correlation ID, masked IP, user agent, app version,
+and failure reason. JSON also includes the action code, the actor, source, resource, and metadata
+objects, and a `diff` array of changes.
+
+To group entries from your own API requests, send the same `X-Correlation-Id` header
+with each one. It becomes their correlation ID.
 
 ## Retention
 
-Entries are kept for `AUDIT_RETENTION_DAYS` days: 365 by default, from 1 to 3650. A daily
-job deletes older entries and records `audit_log.purge`.
+Entries are kept for 365 days by default. A daily job then deletes them for good, so
+export anything you need to keep longer.
+
+On a self-hosted instance, set `AUDIT_RETENTION_DAYS` to a number from 1 to 3650.
+The job needs a [worker](/glossary#worker). See
+[Configuration](/self-hosting/configuration).

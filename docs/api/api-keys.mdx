@@ -3,9 +3,10 @@ title: "API keys"
 description: "Create, list, and revoke project API keys over the REST API."
 ---
 
-A project API key gives a service access to one project. To create one in the
+A project API key gives a program access to one project. To create one in the
 app or to compare it with a personal access token, see
-[Authentication](/authentication). Every route here needs the `admin` scope.
+[Authentication](/authentication). Every route here needs the `admin`
+[scope](/authentication#permission-levels).
 
 ## Create a key
 
@@ -19,29 +20,30 @@ curl "$BISIBILITY_BASE_URL/projects/prj_a00000000000000000000000/api-keys" \
   -d '{ "name": "reporting job", "scope": "read", "expires_in_days": 90 }'
 ```
 
-Use `POST /projects/{project_id}/api-keys` for automated provisioning, such as
-a CI job that creates its own key. The short `POST /api-keys` route works with a
-project API key, or with a personal access token when the project is clear from
+The short `/api-keys` routes work with a project API key, or with a personal
+access token when the project is clear from
 [project selection](/authentication#project-selection).
 
 | Field | Values |
 | - | - |
 | `name` | 1 to 80 characters. |
 | `scope` | `read`, `write`, or `admin`. Defaults to `admin`, so set it explicitly. |
-| `expires_in_days` | `30`, `90`, `365`, or `null` for no expiration. |
+| `expires_in_days` | `30`, `90`, `365`, or `null` for no expiration. Defaults to `null`. |
 
-Only the create response includes `token` and `masked_value`. Store the full
-secret from `token` now. List responses identify the key by its `prefix`.
+Only the create response includes the full secret, in `token`. Store it now. Lists
+identify a key by its `name` and `prefix`.
 
-A key with no expiration date or the `admin` permission level keeps working
-until you revoke it. An AI agent can create keys only if you grant its connected
-app permission to create credentials. See
+A key never has more access than the person who created it, and it stops working
+if that person leaves the project. A key with no expiration date otherwise works
+until you revoke it.
+
+A connected AI app can create keys only if you gave it **Full access**. See
 [Agent permissions](/agents/permissions).
 
 ## Revoke a key
 
-Send `DELETE /api-keys/{key_id}` with the full `key_...` ID. The response is the
-key with `revoked_at` set.
+Send `DELETE /api-keys/{key_id}` with the full `key_...` ID from the list, not the
+secret. The response is the key with `revoked_at` set.
 
 ## Related operations
 

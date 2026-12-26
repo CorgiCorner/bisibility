@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -25,6 +25,7 @@ const workerContainer = `${project}-worker-e2e`;
 const appImage = process.env.BISIBILITY_COMPOSE_E2E_APP_IMAGE ?? `${project}-app:local`;
 const workerImage =
   process.env.BISIBILITY_COMPOSE_E2E_WORKER_IMAGE ?? `${project}-worker:local`;
+const appBaseImage = `${project}-app-base:local`;
 const env = {
   ...process.env,
   BETTER_AUTH_SECRET: "compose-contract-auth-secret",
@@ -46,7 +47,6 @@ const env = {
   TEMPORAL_POSTGRES_PASSWORD: "temporal-contract",
 };
 
-
 function run(args, options = {}) {
   const result = spawnSync("docker", [...baseArgs, ...args], {
     encoding: "utf8",
@@ -58,6 +58,39 @@ function run(args, options = {}) {
     throw new Error(`docker ${args.join(" ")} failed: ${detail}`);
   }
   return result;
+}
+
+/**
+ * Starts `docker compose build` for both images without compressing the layers. These images are never
+ * pushed, and it took minutes. The base of the app image is a target too, so its large dependency layer
+ * is exported while Next.js still builds.
+ */
+function startImageBuild() {
+  const definition = JSON.parse(run(["build", "--print", "app", "worker"], { capture: true }).stdout);
+  definition.target["app-base"] = { ...definition.target.app, tags: [appBaseImage], target: "runner-base" };
+  const file = join(temporaryRoot, "bake.json");
+  writeFileSync(file, JSON.stringify(definition));
+  const output = "*.output=type=docker,compression=uncompressed";
+  const build = spawn(
+    "docker",
+    ["buildx", "bake", "--file", file, "--set", output, "app-base", "app", "worker"],
+    // Progress goes to stderr. With a terminal on stdout, docker would leave SIGTERM to its plugin and stop() would wait.
+    { env, stdio: ["ignore", "ignore", "inherit"] },
+  );
+  const failure = new Promise((resolve) => {
+    build.once("error", (error) => resolve(error.message));
+    build.once("close", (code, signal) => resolve(code === 0 ? null : `exit ${code ?? signal}`));
+  });
+  return {
+    async finish() {
+      const detail = await failure;
+      if (detail) throw new Error(`docker buildx bake failed: ${detail}`);
+    },
+    async stop() {
+      build.kill();
+      await failure;
+    },
+  };
 }
 
 function reportServiceDiagnostics() {
@@ -126,10 +159,12 @@ function waitForWorker() {
   throw new Error(`Bundled worker did not become ready:\n${logs.stdout}\n${logs.stderr}`);
 }
 
+let imageBuild;
 try {
   writeFileSync(noHostPortsCompose, "services:\n  app:\n    ports: !reset []\n");
   ensureDockerVmFreeSpace({ environment: env, profile: buildsImages ? "build" : "runtime" });
   run(["config", "--quiet"]);
+  if (buildsImages && !reclaimsBuildCache) imageBuild = startImageBuild();
   run(["up", "-d", "temporal-postgres"]);
   run(["run", "--rm", "temporal-schema"]);
   run(["run", "--rm", "temporal-schema"]);
@@ -170,9 +205,8 @@ try {
       reclaimDockerBuildCache({ environment: env });
       run(["build", "worker"]);
       reclaimDockerBuildCache({ environment: env });
-    } else if (buildsImages) {
-      run(["build", "app", "worker"]);
     }
+    await imageBuild?.finish();
     run(["up", "-d", "--wait", "postgres", "redis"]);
     run(["run", "--rm", "db-migrations"]);
     run(["up", "-d", "app"]);
@@ -225,12 +259,13 @@ try {
   process.exitCode = 1;
 } finally {
   try {
+    await imageBuild?.stop();
     docker(["rm", "--force", workerContainer], { acceptFailure: true, capture: true });
     spawnSync("docker", [...baseArgs, "down", "--volumes", "--rmi", "local", "--remove-orphans"], {
       env,
       stdio: "inherit",
     });
-    docker(["image", "rm", "--force", appImage, workerImage], {
+    docker(["image", "rm", "--force", appImage, workerImage, appBaseImage], {
       acceptFailure: true,
       capture: true,
     });

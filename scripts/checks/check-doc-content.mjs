@@ -77,7 +77,6 @@ const requiredGuides = {
     "Import CSV",
     "page that should rank",
     "Not found in the top 100",
-    "how-to-choose-first-keywords-to-track",
   ],
   "guides/alerts.mdx": [
     "Position drop",
@@ -89,7 +88,7 @@ const requiredGuides = {
   "guides/keyword-research.mdx": ["Keyword Research", "Save for later", "Research free, cached"],
   "guides/saved-keywords.mdx": ["Keyword Research", "Save for later"],
   "guides/backlinks.mdx": ["How is this priced?", "One per domain", "Analyze free, cached"],
-  "guides/domain-overview.mdx": ["Analyze domain", "Country and language", "Refresh now"],
+  "guides/domain-overview.mdx": ["Analyze domain", "Choose a country", "Refresh now"],
   "guides/search-console.mdx": [
     "16 months",
     "Reconnect required",

@@ -3,11 +3,12 @@ title: "Temporal and scheduled checks"
 description: "Connect the worker to Temporal so schedules start runs automatically."
 ---
 
-[Production checklist](/self-hosting#production-checklist)
+On a self-hosted instance, scheduled rank checks need two more services. The worker runs
+the jobs, and Temporal, the scheduling system, tells it when to start. With
+`SCHEDULER_DRIVER=none`, manual checks still work, but alerts appear only in the app.
 
-With `SCHEDULER_DRIVER=none`, manual rank checks work without Temporal.
-Schedules need a worker and a Temporal server. Only the worker's connection
-settings change between server options.
+Before you go live, complete the
+[Production checklist](/self-hosting#production-checklist).
 
 ## Temporal server or Temporal Cloud
 
@@ -17,12 +18,20 @@ settings change between server options.
 | Self-managed cluster | Run Temporal yourself and point `TEMPORAL_ADDRESS` at it. | Instances that outgrow the bundled server |
 | Temporal Cloud | Set `TEMPORAL_ADDRESS` and `TEMPORAL_API_KEY`. | Teams already on managed Temporal |
 
-The Railway template includes the bundled setup. Running Temporal yourself also
-means backing up, upgrading, and monitoring it.
+The Railway template includes its own Temporal server. If you run Temporal
+yourself, you also back it up, upgrade it, and monitor it.
 
-Set the same address, namespace, and both task queues on the app and the worker.
-`BISIBILITY_DEPLOYMENT_SUFFIX` derives the namespace and task queue names
-unless you set all three yourself. Plaintext server on a private network:
+### Connection settings
+
+The bundled Compose files set the connection for you. For any other server, set the same
+address, namespace, and both task queues on the app and the worker. If you leave names
+out, `BISIBILITY_DEPLOYMENT_SUFFIX` fills them in. Give each instance its own names, or
+one worker can pick up another instance's work.
+
+On that server, first create the namespace with four search attributes of type Keyword:
+`keywordId`, `projectId`, `provider`, and `runId`. Without them, the worker does not start.
+
+Server without encryption on a private network:
 
 ```dotenv
 TEMPORAL_ADDRESS=temporal.internal:7233
@@ -48,51 +57,57 @@ TEMPORAL_API_KEY=your-api-key
 | Self-managed with TLS, no API key | `TEMPORAL_TLS=true` |
 | Plaintext on a private network | `TEMPORAL_TLS=false` |
 
-Never put the API key in a `NEXT_PUBLIC_` variable. Give each instance its own
-namespace and task queues, or one worker can pick up another instance's work.
+Never put the API key in a `NEXT_PUBLIC_` variable, which browsers can read.
 
 ### Worker startup troubleshooting
 
-The worker retries startup, then exits nonzero. Compose uses `unless-stopped`.
-Railway and Fly use `on-failure`. On other platforms, enable restarts on failure.
-For a restart loop, follow
+The worker retries startup, then stops with an error. The Compose, Railway, and Fly files
+restart it. Elsewhere, turn on restarts after a failure. For a restart loop, see
 [Worker restart loops](/self-hosting/troubleshooting#worker-restart-loops).
 
 ## Scheduled rank checks
 
-With Docker, add the Compose files for the worker and the bundled Temporal server:
+With Docker, start the app, the worker, and the bundled Temporal server:
 
 ```bash
 docker compose -f compose.yaml -f compose.worker.yaml -f compose.temporal.yaml up -d
 ```
 
-For local development without Docker, run a Temporal server and the worker
-alongside the app:
+For local development without Docker, install the Temporal CLI. Keep the app running and
+start the Temporal server in a second terminal:
 
 ```bash
 npm run temporal:dev
+
+# Or, if you set BISIBILITY_DEPLOYMENT_SUFFIX or TEMPORAL_NAMESPACE, add your namespace:
+npm run temporal:dev -- --namespace bisibility-a1b2c3d4
+```
+
+Start the worker in a third terminal. It does not read `.env` files, so load them
+first:
+
+```bash
+# Leave out a file you do not have.
+set -a; . ./.env; . ./.env.local; set +a
 npm run temporal:worker
 ```
 
-Two settings control scheduling:
+Then create a schedule on the **Schedules** page. If its checks do not start, see
+[Schedules not firing](/self-hosting/troubleshooting#schedules-not-firing). Runs stay
+within the project's [Budget cap](/integrations#budget-cap).
 
-- `SCHEDULER_DRIVER` picks the execution backend. The worker Compose file sets
-  `temporal` on the app and the worker; `none` turns schedules off. See
-  [Temporal and the worker](/self-hosting/configuration#temporal-and-the-worker).
-- `RANK_CHECK_SCHEDULER_MODE` defaults to `dispatcher`, which turns your
-  **Schedules** into runs. `cutover` pauses automatic runs; manual checks keep
-  working. Set the same value on the app and the worker.
+To pause scheduled rank checks, set `RANK_CHECK_SCHEDULER_MODE=cutover` on the app and
+the worker. The default, `dispatcher`, resumes them.
 
-The worker also runs maintenance: audit and stored-response purges,
-queued-task cleanup, session cleanup, stale-check and stale-import cleanup,
-migration-hold release, and the weekly report. Maintenance defaults to on.
-If `SCHEDULED_MAINTENANCE_ENABLED` is unset or empty, the worker still honors
-`RANK_CHECK_RECONCILER_ENABLED=false`. The weekly report runs on Monday
-at 06:15 UTC (`WEEKLY_DIGEST_CRON`) and covers the previous 168 hours. Sitemap
-and presence sync are separate opt-ins (`SITEMAP_SYNC_ENABLED`, `PRESENCE_SYNC_ENABLED`).
-Alert digests use `ALERT_DIGEST_FLUSH_ENABLED` and `ALERT_DIGEST_FLUSH_INTERVAL`.
-Every schedule and retention variable is in
-[Configuration](/self-hosting/configuration).
+### Other jobs the worker runs
 
-Runs stay within the project's monthly provider budget. See
-[Budget cap](/integrations#budget-cap).
+The worker also deletes old records, closes stuck checks and imports, and sends the
+[weekly report](/self-hosting/email#weekly-reports). Keep this maintenance on: it
+[releases budget reserved for unsent requests](/self-hosting/operations#paid-call-accounting).
+For switches and times, see
+[Schedules and maintenance](/self-hosting/configuration#schedules-and-maintenance).
+
+Choose these values before the worker first starts, because Temporal saves each job's
+schedule. To change a job later, set the new value, delete its schedule in
+[Temporal UI](/self-hosting/docker#compose-topology-commands), and recreate the worker.
+The weekly report's schedule is `maintenance-weekly-digest`.

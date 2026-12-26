@@ -3,14 +3,15 @@ title: "Local demo quickstart"
 description: "Run a disposable bisibility demo on your computer with synthetic data."
 ---
 
-Run bisibility on your computer with seeded synthetic data and no provider
-account.
-The local demo accepts a fixed sign-in code, so keep it on `localhost` and
+Try bisibility on your own computer. The demo comes with made-up data, so you do
+not need an account with a data provider.
+
+Everyone signs in with the same fixed code, so keep the demo on `localhost` and
 never use it as the base for a self-hosted instance.
 
 ## Before you begin
 
-Install Git, Docker with Compose, and OpenSSL.
+Install Git, Docker with Compose, and OpenSSL. Start Docker and open a terminal.
 
 ## 1. Bootstrap the demo
 
@@ -20,21 +21,21 @@ cd bisibility
 ./scripts/dev/bootstrap-local.sh
 ```
 
-The script writes a `.env` file with generated secrets, turns on demo sign-in,
-and validates the Compose files. It stops if `.env` already exists, so it never
-overwrites a configured installation.
+The script writes a settings file named `.env` with generated secrets and turns
+on demo sign-in. If `.env` already exists, it stops and changes nothing.
 
 ## 2. Start the stack
 
-The core stack runs the app, PostgreSQL, Valkey, and migrations. It is enough
-for this quickstart and for manual rank checks:
+The core stack is enough for this quickstart and for rank checks you start
+yourself:
 
 ```bash
 docker compose -f compose.yaml up -d
 ```
 
-To try schedules as well, start the scheduled stack instead. It adds the
-worker, Temporal, and the Temporal Web UI at `http://localhost:8233`:
+To try schedules as well, start the scheduled stack instead. It adds a
+background [worker](/glossary#worker) and the scheduling system
+[Temporal](/glossary#temporal), with a web page at `http://localhost:8233`:
 
 ```bash
 docker compose -f compose.yaml -f compose.worker.yaml -f compose.temporal.yaml --profile temporal-ui up -d
@@ -46,22 +47,26 @@ docker compose -f compose.yaml -f compose.worker.yaml -f compose.temporal.yaml -
 curl -fsS http://localhost:3000/api/v1/liveness
 ```
 
-The app is serving requests when it returns `{ "status": "ok" }`.
+The app is running when the reply is `{"status":"ok"}`. If not, wait a moment
+and try again.
 
 ### Demo login
 
-Open `http://localhost:3000` and sign in with this email and one-time code.
+Open `http://localhost:3000` and sign in with:
 
 - **Email**: `demo@acme.dev`
 - **Code**: `000000`
 
-Open **Rank Tracker** to see the seeded project, keywords, and rank history.
+Open **Rank Tracker** to see the demo keywords and rank history. If the list is
+empty, switch to the **Demo** project.
 
 **Your local demo is working. You can stop here.**
 
 ## Optional: run a live rank check
 
-Live data needs your own SERP provider account, billed by the provider.
+Live data needs your own account with a [SERP provider](/glossary#provider), a
+service that reads Google's results. The provider bills you. On the scheduled
+stack, the demo's schedules can then start paid checks on their own.
 
 1. Open **Providers** and select **Manage key** for the demo's DataForSEO
    connection or **Connect** for a new SERP provider.
@@ -76,15 +81,18 @@ budget cap.
 
 ## Stop and clean up
 
-In the start command, replace `up -d` with `down`. Keep the same `-f` files and,
-for the scheduled stack, `--profile temporal-ui`. Add `-v` to delete the demo
-data as well. For example, to delete the core stack and its data:
+To stop the demo, run your start command again with `down` in place of `up -d`.
+The next start resets the demo data, including your live checks and saved
+DataForSEO key.
+
+To delete all data too, add `-v`. For the core stack:
 
 ```bash
 docker compose -f compose.yaml down -v
 ```
 
-To bootstrap again from scratch, delete `.env`.
+To start from scratch, delete the data, then `.env`, and run the bootstrap
+script again.
 
 ## Next step
 

@@ -3,18 +3,25 @@ title: "Add your first keywords"
 description: "Add a first set of keywords from Search Console, DataForSEO, a pasted list, or a CSV file, then run the first check."
 ---
 
-Start with a reviewed list of 10-20 keywords. For each one, know the page that
-should rank, the market and device to check, and why the result matters. To
-decide what belongs in that list, read
-[How to choose the first keywords to track](https://bisibility.com/blog/how-to-choose-first-keywords-to-track).
+Start with 10-20 keywords, the searches you want your site to appear for. For each
+one, know the page that should rank, the market and device to check, and why the
+result matters. For ideas, use [Keyword Research](/guides/keyword-research).
 
 ## Before you begin
 
 - [Set the project domain](/guides/project-domain).
-- Make sure the markets you want to track exist. See [Manage markets](/guides/manage-markets).
-- To run checks, connect a SERP provider in [Providers](/integrations) and check
-  the [project budget](/integrations#budget-cap). You can add
-  keywords first.
+- Make sure the markets you want to track exist. A market is one location and one
+  language. See [Manage markets](/guides/manage-markets).
+
+You can add keywords first. To run checks, you also need:
+
+- a SERP provider, the service that reads Google's results, connected in
+  [Providers](/integrations);
+- a measurement policy (how long a saved result counts as fresh), set in
+  **Settings > Tracking**;
+- room in the [project budget](/integrations#budget-cap);
+- on the hosted Cloud, a [paid plan](https://bisibility.com/pricing). It includes
+  [Credits](/glossary#credits), a prepaid balance for checks.
 
 ## Choose a source
 
@@ -24,18 +31,21 @@ In **Rank Tracker**, select **Add keyword**. For CSV or XLSX files, use the
 | Tab | Use it when |
 | - | - |
 | **Manual** | You have a short list. Paste one keyword per line. |
-| **Suggestions**, from Search Console | Your site already gets Google impressions. Requires a connected [Search Console](/guides/search-console). |
-| **Suggestions**, from DataForSEO | You want keywords your domain already ranks for. Review the cost before you start. |
+| **Suggestions**, from Search Console | Google already shows your site in its results. Requires a connected [Search Console](/guides/search-console). |
+| **Suggestions**, from DataForSEO | You want keywords your domain already ranks for. This lookup is paid, so review the cost first. |
 | **API** | You want a sample request to add keywords from a script. |
 
 Keywords you select from Search Console or DataForSEO go into **Manual** for
 review before you add them. Keywords already tracked in the same market and
 device are skipped.
 
-In the onboarding **Keywords** step, paste a list or import suggestions from
-Search Console or DataForSEO. Choose the markets, devices, and **SERP depth**.
-Checks are manual until you set a schedule. Ten keywords in two markets on
-two devices make forty tracked targets.
+You can also add keywords in the **Keywords** step when you set up a project. There
+you choose the markets, devices, and **SERP depth** (how many results each check
+covers).
+
+A [tracked target](/glossary#tracked-target) is one keyword in one market on one
+device. Ten keywords in two markets on two devices make forty, and you pay for
+each check.
 
 ## Add details
 
@@ -48,13 +58,12 @@ For each keyword you can set:
 
 ## Import a CSV file
 
-1. In **Rank Tracker**, select **Import CSV** for an empty project. If Search
-   Console is connected, open the menu beside **Import from Search Console**
-   first. If you already track keywords, open the menu beside **Add keyword**
-   and select **Import keywords**.
-2. Choose the **Market for rows without a location**. When you open the import
-   from a market, that market is already selected.
-3. Upload a CSV or XLSX file, or paste CSV. Only `keyword` is required:
+1. In **Rank Tracker**, open the menu beside **Add keyword** and select **Import
+   keywords**. In an empty project, select **Import CSV** instead. If Search Console
+   is connected, **Import CSV** is in the menu beside **Import from Search Console**.
+2. Choose the **Market for rows without a location**.
+3. Upload a CSV or XLSX file, or paste CSV. Only `keyword` is required if you chose
+   a market in step 2:
 
 ```text
 keyword,target_url,tags,device
@@ -62,13 +71,15 @@ open source analytics,/vs/ga,"Comparison",desktop
 self hosted seo tool,/self-host,"Product",mobile
 ```
 
-4. Review the rows and confirm.
+4. Check which field each column goes to.
+5. Review the rows and select **Import keywords**.
 
 To import into several markets at once, choose **Use markets from the file** and
-give each row a `country` and `language`, or an exact `location_key`. A row's
-location fields take precedence over the selected market. Rows whose location
-matches no existing market are rejected, and the review lists each rejected row
-with the reason. Duplicate rows are skipped.
+give each row a `country` and `language`, or an exact `location_key`. A row's own
+location wins over the selected market.
+
+Rows whose location matches no existing market are rejected, and the review shows
+why. Duplicate rows are skipped.
 
 ## Run the first check
 
@@ -86,9 +97,10 @@ When the check finishes, confirm for each keyword:
 - that the market and device are right;
 - that the cost matches what you expected.
 
-Not found in the top 100 is a valid first result, not a provider error. Check
-that the intended page is indexed and matches the keyword, then keep, retarget,
-or remove the keyword.
+Not found in the top 100, or in the depth you chose, is a valid first result, not a
+provider error. Check that Google has indexed the page (stored it for search) and
+that the page answers the search. Then keep the keyword, change its target page, or
+remove it.
 
 ## Next step
 

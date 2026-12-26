@@ -5,23 +5,23 @@ description: "Set up the Google client that powers Google sign-in, Search Consol
 
 [Production checklist](/self-hosting#production-checklist)
 
-One Google OAuth web client lets members sign in with Google and connect Search
-Console and GA4. Members then follow [Search Console](/guides/search-console) and
-[Providers](/integrations).
+One Google [OAuth](/glossary#oauth) client lets members sign in with Google. They can
+also connect Search Console and Google Analytics 4 (GA4).
 
 ## Before you begin
 
-- Instance admin access and a [Google Cloud console](https://console.cloud.google.com/) project.
-- Your public origin (`SITE_URL`).
+- Access to your `.env` file.
+- A [Google Cloud console](https://console.cloud.google.com/) project.
+- Your public address (`SITE_URL`).
 
 ## Set up the client
 
-1. In the Google Cloud project, enable the **Google Search Console API**, the
-   **Google Analytics Data API**, and the **Google Analytics Admin API**.
-2. Configure the OAuth consent screen with these scopes:
-   - `openid` and `email`
+1. In your Google Cloud project, turn on three APIs: **Google Search Console API**,
+   **Google Analytics Data API**, and **Google Analytics Admin API**.
+2. Set up the OAuth consent screen with these scopes:
+   - `openid`, `email`, and `profile`
    - `https://www.googleapis.com/auth/webmasters.readonly` (Search Console, read only)
-   - `https://www.googleapis.com/auth/analytics.readonly` (GA4)
+   - `https://www.googleapis.com/auth/analytics.readonly` (GA4, read only)
 3. Create an OAuth client of type **Web application** with both redirect URIs:
 
    ```text
@@ -29,44 +29,52 @@ Console and GA4. Members then follow [Search Console](/guides/search-console) an
    https://<your-bisibility-host>/api/integrations/google/callback
    ```
 
-   For local testing, register both paths with `http://localhost:3000` as the origin.
-4. Set the credentials and restart the app:
+   For local tests, add both paths with `http://localhost:3000` as the origin.
+4. Copy the client ID and secret into `.env`:
 
    ```text
    GOOGLE_CLIENT_ID=
    GOOGLE_CLIENT_SECRET=
    ```
 
-5. Publish the consent screen to **Production**. In **Testing** status, Google
-   tokens expire after about seven days and connections show
-   **Reconnect required**. A personal instance can stay unverified; members then
-   accept Google's unverified-app warning.
+   Then restart the app
+   ([`up -d`](/self-hosting/docker#compose-topology-commands) in Docker Compose).
+
+5. Publish the consent screen to **Production**. In **Testing**, Google
+   access ends after about seven days. Connections then show
+   **Reconnect required**. You can leave a personal instance unverified, but
+   members must accept Google's unverified-app warning.
 
 ## Turn on traffic sync
 
-Scheduled Search Console and GA4 imports run on the worker (see
-[Temporal and scheduled checks](/self-hosting/temporal)). Give the worker the
-same `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` as the app. Apply these
-settings and restart the worker:
+Traffic sync saves daily snapshots of Search Console queries and GA4 page traffic.
+The **Search Console** page has its own daily import, already on. Both need the
+[worker](/self-hosting/temporal).
+
+Give the worker the same `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` as the app,
+add this setting, and restart it:
 
 ```dotenv
 TRAFFIC_SYNC_ENABLED=true
 # TRAFFIC_SYNC_CRON=45 5 * * *
 ```
 
-The import runs daily at 05:45 UTC unless you set `TRAFFIC_SYNC_CRON`. Snapshots
-are kept for 180 days. Change that with `TRAFFIC_SNAPSHOT_RETENTION_DAYS`.
+Traffic sync runs daily at 05:45 UTC unless you set `TRAFFIC_SYNC_CRON`. To change
+it later, also delete the `maintenance-traffic-sync` schedule in Temporal.
+Then restart the worker. Snapshots stay for 180 days. Change that with
+`TRAFFIC_SNAPSHOT_RETENTION_DAYS`.
 
 ## Verify
 
-Connect Search Console from the **Search Console** page, or GA4 from **Providers**,
-and pick a property. The connection appears and its first import starts.
+Connect [Search Console](/guides/search-console) from the **Search Console** page, or
+[GA4](/guides/analytics) from **Providers**. Then pick a property. The connection
+shows up and its first import starts. For GA4, traffic sync must be on.
 
 ## Troubleshoot
 
 | Message or code | Fix |
 | - | - |
-| No refresh token returned | Remove the app at [myaccount.google.com/permissions](https://myaccount.google.com/permissions) and connect again. |
+| Google did not return a refresh token | Remove the app at [myaccount.google.com/permissions](https://myaccount.google.com/permissions) and connect again. |
 | `invalid_grant`, `UNAUTHENTICATED`, or `401` without a more specific code | Reconnect the member's Google account. |
 | `invalid_client`, `unauthorized_client` | Check `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, even for a `401`. |
 | Missing scopes | Reconnect and approve every permission. |

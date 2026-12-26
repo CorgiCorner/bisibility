@@ -3,23 +3,31 @@ title: "Notification preferences"
 description: "Read and update your notification preferences for a project."
 ---
 
-Notification preferences control which notifications you receive for one
-project. They are personal: each member has their own. Project-wide Slack and
-webhook delivery is managed separately, through [alert rules](/api/alert-rules)
-and [webhook endpoints](/api/webhooks).
+Notification preferences set which notices you get for one project. Each member
+has their own. Set Slack and webhook delivery for the whole project in
+[alert rules](/api/alert-rules) and [webhook endpoints](/api/webhooks).
+
+Use a [personal access token](/api/personal-access-tokens) to reach your own
+preferences. A [project API key](/api/api-keys) reads and changes the project
+owner's.
 
 | Method | Path | Purpose |
 | - | - | - |
 | `GET` | `/api/v1/projects/{project_id}/notification-preferences` | Read your preferences. |
 | `PATCH` | `/api/v1/projects/{project_id}/notification-preferences` | Update your preferences. |
 
-Changes apply to future notifications. Existing feed entries and delivery
-records stay. If a save cannot be confirmed, the `500` problem response includes
-the stored preferences in `details.current_preferences` when they can be read.
+Updates need the `write` [scope](/authentication#permission-levels) and affect
+only future notices. If a save cannot be confirmed, the `500` error shows the
+stored preferences in `details.current_preferences` when they can be read.
 
 ## Check summaries
 
-Check summaries tell you how runs went. Three fields control them:
+Check summaries tell you in the app how rank checks went:
+
+- **Manual run:** goes to the person who started it in the app. Runs from the
+  API, SDK, CLI, or MCP server send none.
+- **Scheduled window:** covers one clock hour of scheduled checks and goes to
+  every member.
 
 ```json
 {
@@ -29,22 +37,27 @@ Check summaries tell you how runs went. Three fields control them:
 }
 ```
 
-- `all`: a summary for every manual run and every scheduled window with results.
-- `important` (default): manual run summaries, plus scheduled windows with
-  significant changes, failures, or deferred checks. A check under review
-  triggers a scheduled summary only if you have not already received its
-  incident notification.
+`check_notification_setting` picks your summaries:
+
+- `all`: every manual run and scheduled window with results.
+- `important` (default): manual runs, plus scheduled windows with significant
+  changes, failures, or [deferred checks](/api/rank-check-runs#deferred-checks).
+  A check under review counts only if you did not already get its incident
+  notice.
 - `none`: no check summaries.
 
-`check_notification_top_n` (default `10`) and `check_notification_position_move`
-(default `5`) set what counts as significant. Both accept integers from `1` to
-`100`. Grouped summary delivery also needs the instance's summary switch turned
-on; saving these fields does not turn it on.
+Two whole-number fields, each from `1` to `100`, set what counts as significant:
+
+- `check_notification_top_n` (default `10`): your site enters or leaves the top 10.
+- `check_notification_position_move` (default `5`): your site moves 5 or more
+  positions.
+
+Demo instances do not send check summaries.
 
 ## Provider incidents
 
-`provider_incident_in_app` (default `true`) controls in-app notices about
-provider problems. It is separate from check summaries.
+`provider_incident_in_app` (default `true`) controls in-app notices about data
+provider problems, not check summaries.
 
 ## Related operations
 

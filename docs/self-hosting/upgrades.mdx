@@ -11,30 +11,33 @@ Plan for downtime and test your backup first. bisibility does not perform automa
 
 ### Prerequisites
 
-- Check the target release notes for compatibility and new settings in
+- Check the target release notes for breaking changes and new settings in
   `bisibility.env.example`. Never enable demo OTP or demo seeding in production.
-- Use Docker Compose v2, Node.js, and PostgreSQL 16 or newer.
-- Download the target release's versioned distribution manifest
-  (`distribution-manifest.json`), `upgrade.sh`, `verify.mjs`, and `manifest.mjs`
-  into your Compose directory alongside `.env`.
-- If you have legacy usage records, block new paid requests and let accepted
-  work finish before stopping any process.
+- Have Docker Compose v2 with Buildx, Node.js, and PostgreSQL 16 or newer.
+- From the target release, download the versioned distribution manifest
+  (`distribution-manifest.json`), `upgrade.sh`, `verify.mjs`, `manifest.mjs`, and
+  the Compose files you use. Put them next to `.env`.
 
 ### Backup as rollback
 
-Back up PostgreSQL, your secrets, and any bundled Temporal database.
+Back up PostgreSQL, your secrets, and any bundled [Temporal](/glossary#temporal) database.
 See [Backup and restore](/self-hosting/backup-restore).
 
 ### Verify release assets
 
 If you need the [accounting migration](#accounting-migration) or
-[metering time check](#metering-time-check), complete those steps offline
-before running the script. Stop any app or worker outside this Compose project.
+[metering time check](#metering-time-check), complete it offline after the backup
+and before you run the script.
 
-From the Compose directory, replace `vX.Y.Z` with the target tag.
-For the base installation, run `bash upgrade.sh --version vX.Y.Z`.
-With a worker and bundled Temporal, run the following command instead.
-For external Temporal, omit the last line and the preceding backslash.
+Stop any app or [worker](/glossary#worker) outside this Compose project. From the
+Compose directory, replace `vX.Y.Z` with the target tag and run:
+
+```bash
+bash upgrade.sh --version vX.Y.Z
+```
+
+With a worker and bundled Temporal, run this instead. For external Temporal,
+omit the last line and the preceding backslash.
 
 ```bash
 bash upgrade.sh --version vX.Y.Z \
@@ -45,74 +48,89 @@ bash upgrade.sh --version vX.Y.Z \
 
 ### Stop services
 
-Keep the app and worker stopped throughout migration.
+The script stops the app and worker. Keep them stopped throughout migration.
 
 ### Run migrations
 
-Check the `db-migrations` logs for errors. Running `prisma migrate deploy`
-alone skips required data migrations.
+The script updates the database. Running `prisma migrate deploy` alone skips
+required data migrations.
 
 ### Restart
 
-After restart, check that the app and worker use the same release.
+The script restarts the app and worker.
 
 ### Validate readiness
 
 1. Check that `/api/v1/readiness`, the traffic-admission (readiness) probe,
    returns `200`.
 2. Call `GET /api/v1/health` with an API credential or `INTERNAL_PROBE_TOKEN`
-   as a Bearer token. Confirm `services.migrations` is `ready`.
+   as a Bearer token. Confirm `services.migrations` is `ready`. With a worker,
+   `services.worker` must be `ok`.
 3. Sign in and open a project.
 
 ### Failure paths
 
-Fix the first reported error before retrying. See [Upgrade blocked](#upgrade-blocked).
+If a migration fails, the app and worker stay off. Fix the first error in the
+`db-migrations` logs, then run the script again. See [Upgrade blocked](#upgrade-blocked).
 
 ### Restore from backup
 
 Restore with the release that created the backup. If the new release has
-already made provider requests, restoring would erase their records.
+already made provider requests, restoring erases their records.
 
 ## Upgrade blocked
 
-Use a checkout of the target release with dependencies installed and the Prisma
-client generated. Point `DATABASE_URL` and `DIRECT_URL` at the same instance database.
+Use a source checkout of the target release with dependencies installed and the
+Prisma client generated. Point `DATABASE_URL` and `DIRECT_URL` at the instance database.
+
+For bundled services, [open their ports](/self-hosting/docker#access-services-from-the-host).
+That command does not start the app or worker.
+Then use `127.0.0.1:5432` for the database and `127.0.0.1:7233` for `TEMPORAL_ADDRESS`.
 
 ### Scheduler upgrade
 
 If you see "Complete the offline scheduler upgrade", stop all apps and workers.
-Load the worker's Temporal settings, including `TEMPORAL_ADDRESS`.
+Keep Temporal running. Load the worker's Temporal settings.
 
-1. Run `npm run scheduler:upgrade -- --dry-run`.
-2. After fixing any schedule assignments, repeat the dry run without repair flags.
+1. Run `npm run scheduler:upgrade -- --dry-run`. It changes nothing.
+2. Fix what it reports, then repeat it:
+   - **`conflicts`:** follow each `resolution`. Save a previewed repair by replacing
+     `--dry-run` with `--apply --workers-stopped`. To edit **Schedules**, start only
+     the app with `RANK_CHECK_SCHEDULER_MODE=cutover`, then stop it.
+   - **`inventoryBlocked`:** if `inventoryFailures` is above `0`, check the Temporal
+     connection. Otherwise run the tool with `--list-unknown` instead of `--dry-run`.
+     Delete only schedules you have checked.
 3. Once the dry run passes, run `npm run scheduler:upgrade -- --apply --workers-stopped`.
+4. Start the app and worker with `RANK_CHECK_SCHEDULER_MODE=dispatcher`.
 
 To keep maintenance off, set `SCHEDULED_MAINTENANCE_ENABLED=0` before
 removing `RANK_CHECK_RECONCILER_ENABLED=false`.
 
 ### Accounting migration
 
-Before the first snapshot of legacy usage, wait for all accepted paid requests
-to finish. Then stop all processes that write to the database. Add
-`-c bisibility.accounting_quiesced=on` to the PostgreSQL `options` for
-`DIRECT_URL` only. Run `npm run db:migrate`, then remove the setting.
+Do this if you upgrade from v0.30.0 or older.
 
-If you see `P3009`, identify the failed migration with
-`npx prisma migrate status`. Fix the cause and undo any partial changes
-before marking the migration as rolled back.
-See `npx prisma migrate resolve --help` before retrying the migration.
+1. Block new paid requests and let accepted work finish. Then stop all processes
+   that write to the database.
+2. Add `-c bisibility.accounting_quiesced=on` to the PostgreSQL `options` for
+   `DIRECT_URL` only.
+3. Run `npm run db:migrate`, then remove the setting.
+
+If you see `P3009`, find the failed migration with `npx prisma migrate status`.
+Fix the cause and undo partial changes, then run
+`npx prisma migrate resolve --rolled-back MIGRATION_NAME`. Then retry.
 
 ### Metering time check
 
-If upgrading to UTC metering, stop all processes that still write to the
-database using the old version. Run `npm run db:migrate` if you have not
-already. Run `npm run db:metering:adopt-utc -- --legacy-writers-drained`
-and confirm `PASS` before reopening traffic.
+If you upgrade from v0.31.0 or older, stop all old-version processes that
+write to the database. Run `npm run db:migrate`, then
+`npm run db:metering:adopt-utc -- --legacy-writers-drained`. Confirm `PASS`
+before reopening traffic.
 
 ### Historical accounting
 
-Use provider records to resolve unknown costs. For known costs with missing
-provider details, use financial closeout. Check the separate approval options.
+Unknown costs can block paid requests. Resolve them with provider records.
+For known costs with missing provider details, use financial closeout.
 
 ```bash
 npm run db:metering:resolve-history -- --help

@@ -3,50 +3,55 @@ title: "Search Console"
 description: "Connect Google Search Console, import 16 months of history, and keep it in sync."
 ---
 
-**Search Console** adds clicks, impressions, CTR, and index status to your project. It never
-sets rank positions; those come from rank checks.
+Google Search Console shows how your site does in Google Search. Connect it to add clicks,
+impressions (how often Google showed your site), CTR (clicks divided by impressions), and index
+status to your project. It never sets rank positions; those come from rank checks.
 
 ## Before you begin
 
-- You need the Admin or Owner role and a Google account with access to the Search Console
-  property.
-- If you self-host, your instance administrator must first set up
-  [Google OAuth](/self-hosting/google-oauth) and traffic sync.
+- You need the Admin or Owner role and a Google account with access to your site's Search
+  Console property.
+- On the hosted Cloud, checking index status needs a paid plan.
+- If you self-host, your administrator must first set up
+  [Google OAuth](/self-hosting/google-oauth) and the
+  [Temporal worker](/self-hosting/temporal).
 
 ## Connect and choose a property
 
 1. Open **Search Console**.
-2. Select **Connect Search Console** and approve the read-only Google consent screen.
-   Google returns you to the same page.
-3. Under **Pick the property to read**, choose the property. This starts the history import.
+2. Select **Connect Search Console** and approve read-only access.
+3. Under **Pick the property to read**, choose the property and how much history to import.
+   Select **Use selected property** to start.
 
-Switching to another property later keeps the history already stored. Use
-**Open in Search Console** to jump to the same view in Google.
+Switching to another property later keeps the history already stored.
 
 ## What is imported
 
-Google keeps 16 months of Search Analytics history, and the first connection copies it.
-Recent days load first and older months continue in the background. Imported days stay in
-your project after Google drops them. To change how far back the import goes or pause it,
-open **Settings > Data sources** and use **Search data sync**.
+Google keeps 16 months of search history, and the first import can copy all of it. Recent days
+load first and older months follow in the background. Imported days stay in your project after
+Google drops them.
 
-- **Sync now** fetches days Google has finalized since the last sync. It is disabled while
-  the first import runs.
+New days are then added daily. Google finalizes data about three days late, so the newest days
+are always missing.
+
+To change how far back the import goes or pause it, open **Settings > Data sources** and use
+**Search data sync**. During a long pause, the oldest days not yet imported can
+pass Google's limit and be lost.
+
+- **Sync now** fetches newly finalized days. It is disabled while the first import runs.
 - **Refresh** reloads stored data without calling Google.
-- **Export CSV** downloads the stored query rows for the selected **Comparison window**.
-
-Google finalizes data about three days late, so the newest days appear after that delay.
+- **Export CSV** downloads the search queries for the selected period.
 
 ## Verify
 
-Query and page tables fill in as days arrive. Wait for **Completed** even if
-**Importing** already shows all planned days.
+The query and page tables fill in as days arrive. The import is done when its status changes
+from **Importing** to **Completed**.
 
 ## Troubleshoot
 
-If the page shows **Reconnect required**, Google stopped accepting the stored authorization
-and new imports pause. Select **Reconnect Search Console**. Data already imported stays,
-and the import resumes where it stopped.
+If the page shows **Reconnect required**, Google no longer accepts the saved sign-in and new
+imports stop. Select **Reconnect Search Console**. Imported data stays, and the import resumes
+where it stopped.
 
 ## Next step
 

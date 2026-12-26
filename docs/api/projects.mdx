@@ -4,12 +4,13 @@ description: "Create, read, and delete projects, set their default market, and r
 ---
 
 A project holds one site's keywords, providers, schedules, and rank history.
-Routes take the public `prj_...` ID.
+Routes identify it by its public ID, which starts with `prj_`.
 
 ## Create a project
 
-Creating a project requires a personal access token with the `write` permission
-level. A project API key cannot create one.
+You need a [personal access token](/api/personal-access-tokens) with the `write`
+[permission level](/authentication#permission-levels). A project API key cannot
+create a project.
 
 ```bash
 curl "$BISIBILITY_BASE_URL/projects" \
@@ -19,41 +20,48 @@ curl "$BISIBILITY_BASE_URL/projects" \
   -d '{ "name": "Example site", "domain": "example.com" }'
 ```
 
-The response is the new project with its `id`. Self-hosted instances can cap
-projects per user with `BISIBILITY_MAX_PROJECTS_PER_USER`; hosted limits are in
-[Deployment options](/deployment-options).
+The response is the new project with its `id`. On the hosted Cloud, your plan
+limits how many projects you can own; see [pricing](https://bisibility.com/pricing).
+Self-hosted instances can set a limit with `BISIBILITY_MAX_PROJECTS_PER_USER`.
 
 ## Who sees which project
 
 - A project API key sees only its own project. Any other `project_id` returns `403`.
 - A personal access token sees every project you belong to. A project you do
   not belong to returns `404`, so its existence stays private.
-- Only the owner can delete a project, with a personal access token. Deleting a
-  project keeps provider billing records (IDs, times, quantities, and costs, no
-  keywords or results) so late provider charges can still be matched.
+- Only the owner can delete a project, with a personal access token that has the
+  `admin` permission level. Provider billing records are kept so late charges
+  can still be matched. They hold IDs, times, quantities, and costs, but no keywords
+  or results.
 
 ## Set project defaults
 
-Defaults are the market, device, and result depth used for new keywords. Read
-them with `getProjectDefaults`; `source` tells you whether they were set
-(`explicit`), worked out from existing keywords (`derived`), or built in
-(`fallback`).
+Defaults set the [market](/markets) and device for new keywords, and how many
+results each check reads. Read them with `getProjectDefaults`. Its `source` tells
+you whether the market and device were set (`explicit`), worked out from existing
+keywords (`derived`), or built in (`fallback`).
 
-To use `updateProjectDefaults`, first send your changes to
-`PATCH /projects/{project_id}/defaults?preview_only=true`. Check the impact,
-then repeat the request without `preview_only` and include a `review` object
-with the preview's `expected_source_hash`, `expected_revision`, and `preview_token`,
-a stable `idempotency_key` (8 to 128 characters), and `confirmed: true`.
+Changing defaults takes two requests:
+
+1. Send your changes to
+   `PATCH /projects/{project_id}/defaults?preview_only=true` and check `impact` in
+   the response.
+2. Send the same changes without `preview_only`. Add a `review` object with the
+   preview's `expected_source_hash`, `expected_revision`, and `preview_token`, a
+   stable `idempotency_key` (8 to 128 characters), and `confirmed: true`.
+
+If the preview expires or the settings change in the meantime, you get `409` and
+need a new preview.
 
 | Field | Effect |
 | - | - |
-| `location_key` with `device` | Sets the default [market](/markets) and device for new keywords. Existing keywords and their history stay in place. |
-| `serp_depth` | `10`, `20`, `50`, or `100` results to check. |
-| `serp_stop_on_match` | Stop reading results once the site is found. Always off at depth `20`. |
+| `location_key` with `device` | Sets the default market and device for new keywords. Existing keywords and their history stay in place. |
+| `serp_depth` | `10`, `20`, `50`, or `100` results to check. Also applies to existing keywords, unless the keyword or its schedule has its own depth. |
+| `serp_stop_on_match` | Stop reading results once the site is found, if the provider supports it. Always off at depth `20`. |
 
 Omitted fields keep their stored value. Defaults never start recurring checks:
-assign keywords to a [schedule](/api/schedules) for that. For the page indexing
-budget settings, see [Page indexing](/api/search-index).
+add keywords to a [schedule](/api/schedules) for that. For the page indexing
+budget, see [Page indexing](/api/search-index).
 
 ## Read the project overview
 
@@ -66,28 +74,31 @@ reads stored results and starts no checks.
 | `device` | `all` (default), `desktop`, or `mobile`. |
 | `tag` | Optional exact tag name. |
 
-Changes compare against the latest result at or before the start of the range,
-not a period average. A positive `average_position_delta` means rankings
-improved. Visibility is a 0 to 100 score of search-volume-weighted rankings in
-the top 20; 100 means every keyword ranks first. `visibility_delta` is in
-percentage points. Values are `null` when there is not enough data, and failed
-or partial checks never count as lost rankings.
+Changes compare with the latest result at or before the start of the range, not
+with a period average. A positive `average_position_delta` means rankings improved.
+
+[Visibility](/guides/rank-measurements#measurement-organic-visibility-top20) is a
+score from 0 to 100 for rankings in the top 20. `visibility_delta` is in
+percentage points.
+
+Values are `null` when there is not enough data. Failed or partial checks never
+count as lost rankings.
 
 ## Compare all your projects
 
-`listProjectSummaries` returns every project you belong to in one list, up to 50
-per page: rank and search totals, the latest site audit score, your unread
-alerts, and how fresh each data source is. It needs a personal access token and
-reads stored data only.
+`listProjectSummaries` returns every project you belong to, up to 50 per page.
+Each entry has rank and search totals, the latest site audit score, your unread
+alerts, and how fresh each data source is. The route needs a personal access token
+and reads stored data only.
 
 Search totals cover the last 28 days. `improved_count` and `declined_count`
 compare each keyword's two latest completed checks, so they can differ from the
-range comparison in the project overview.
+project overview.
 
 ## See how fresh the data is
 
-`getProjectDataSources` lists each source of one project with its last
-successful update, its next one, and a `state`:
+`getProjectDataSources` lists each data source of one project with its last
+successful update, the next one if scheduled, and a `state`:
 
 | State | Meaning |
 | - | - |
@@ -101,8 +112,9 @@ successful update, its next one, and a `state`:
 
 ## Refresh free data
 
-`refreshProjectData` asks for a new Search Console and analytics update and
-returns at once. It never starts a rank check or anything else that costs money.
+`refreshProjectData` asks for new Search Console and analytics data and returns at
+once. It needs the `write` permission level. It never starts a rank check or
+anything else that costs money.
 
 ```bash
 curl "$BISIBILITY_BASE_URL/projects/$PROJECT_ID/refresh" \
@@ -112,10 +124,10 @@ curl "$BISIBILITY_BASE_URL/projects/$PROJECT_ID/refresh" \
   -d '{ "sources": ["search_console"] }'
 ```
 
-Each source answers `queued`, `fresh` when the newest available data is already
-stored, or `skipped` with a `reason`. Requests made while an update is pending
-join it. Read `getProjectDataSources` until `refreshing` is `false` to see the
-result.
+Leave out `sources` to update both. Each source answers `queued`, `fresh` when the
+newest available data is already stored, or `skipped` with a `reason`. A request
+made while an update is pending joins it. To see the result, read
+`getProjectDataSources` until `refreshing` is `false`.
 
 ## Related operations
 
@@ -123,7 +135,6 @@ result.
 - [`GET /projects/{project_id}/data-sources`](/api-reference/projects/get-project-data-freshness) (`getProjectDataSources`)
 - [`GET /projects/{project_id}/rank-movers`](/api-reference/projects/list-biggest-rank-moves) (`listRankMovers`)
 - [`POST /projects/{project_id}/refresh`](/api-reference/projects/refresh-free-project-data) (`refreshProjectData`)
-
 - [`GET /projects`](/api-reference/projects/list-projects-visible-to-this-api-key) (`listProjects`)
 - [`POST /projects`](/api-reference/projects/create-a-project) (`createProject`)
 - [`GET /projects/{project_id}`](/api-reference/projects/get-one-project) (`getProject`)

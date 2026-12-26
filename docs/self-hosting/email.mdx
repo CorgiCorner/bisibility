@@ -6,7 +6,8 @@ description: "Send sign-in codes, invites, alerts, and weekly reports through Re
 [Production checklist](/self-hosting#production-checklist)
 
 A self-hosted instance needs an email provider so people can receive sign-in
-codes. The same provider sends team invites, alerts, and weekly reports.
+codes. The same provider sends team invites, alerts, and weekly reports. Alerts and
+weekly reports also need the [worker and Temporal](/self-hosting/temporal).
 
 | Provider | Setting | Good for |
 | - | - | - |
@@ -14,14 +15,17 @@ codes. The same provider sends team invites, alerts, and weekly reports.
 | [Amazon SES](https://aws.amazon.com/ses/) | `EMAIL_PROVIDER=ses` | High volume or an existing AWS account |
 | SMTP | `EMAIL_PROVIDER=smtp` | An existing mail server or relay |
 
-`EMAIL_PROVIDER` is the only switch. Without it no email is sent, even if
-provider credentials are present. A development or demo instance without a
-provider prints messages, including sign-in codes, to the server log instead.
+Set the provider in `.env`. An instance admin with two-factor authentication can use
+the app instead: open `/app/admin`, go to **Email > Settings**, and fill in
+**Outbound mail**. Values in `.env` win over the form.
+
+Without a provider, no email is sent. A new instance prints only the first setup code
+to the server log.
 
 ## Before you begin
 
-- A domain you can add DNS records to.
-- A sender address on that domain, such as `no-reply@example.com`.
+- A sender address your provider accepts, such as `no-reply@example.com`.
+- For Resend or Amazon SES, a domain you can add DNS records to.
 
 ## Resend
 
@@ -41,13 +45,11 @@ Check your Resend plan's daily limit against your team's alert and report volume
 
 1. In the SES console, create a verified identity for your domain and publish its
    DKIM records. Add an SPF record if the domain has none.
-2. Leave the sandbox. A sandbox account can send at most 200 emails a day,
-   and only to verified addresses. Choose **Request production access** in the
-   SES console.
-3. Give the app and worker credentials allowed to call `ses:SendEmail`. They are
-   read from the standard AWS credential chain: an IAM role, the shared config
-   file, or `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` in `.env` (Compose
-   passes them to both containers).
+2. Leave the sandbox, where you can send at most 200 emails a day, and only to
+   verified addresses. Choose **Request production access** in the SES console.
+3. Give the app and worker AWS credentials that allow `ses:SendEmail`: an IAM role,
+   the shared config file, or `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` in
+   `.env`.
 4. Set:
 
    ```bash
@@ -58,7 +60,7 @@ Check your Resend plan's daily limit against your team's alert and report volume
    # SES_CONFIGURATION_SET=bisibility-transactional
    ```
 
-Watch bounce and complaint rates in the SES console; AWS pauses accounts whose
+Watch bounce and complaint rates in the SES console. AWS can pause accounts whose
 rates stay high.
 
 ## SMTP
@@ -72,39 +74,49 @@ rates stay high.
    EMAIL_FROM="bisibility <no-reply@example.com>"
    ```
 
-Treat `SMTP_URL` as a secret. Percent-encode special characters in the username
-or password. Each send times out after 10 seconds.
+`SMTP_URL` contains your password, so keep it secret. Percent-encode special
+characters in the username or password: `@` becomes `%40`. Each send times out
+after 10 seconds.
 
 ## Verify
 
-1. Restart the app and the worker.
-2. Sign out and request a sign-in code for your own address.
-3. As an instance admin, open **Email > Sending today** in the admin area to
-   see today's send attempts by category.
+1. Restart the app and the worker. With Docker Compose, run
+   your [`up -d` command](/self-hosting/docker#compose-topology-commands) again,
+   because `docker compose restart` does not read new values.
+2. In a private browser window, request a sign-in code for your own address and
+   sign in with it.
+3. As an instance admin, open `/app/admin` and go to **Email > Sending today** to
+   see today's send attempts.
 
 If no code arrives, see [Email failures](/self-hosting/troubleshooting#email-failures).
 
 ## Sending limits
 
-The instance shares two budgets across all recipients,
-`EMAIL_DAILY_BUDGET_TRANSACTIONAL` (sign-in codes and invites) and
-`EMAIL_DAILY_BUDGET_BULK` (alerts and weekly reports). Each defaults to 1,000
-attempts per UTC day. A send counts once per recipient, even if delivery fails.
-These budgets guard against runaway sending and do not replace your provider's
-quota or spend limit. Optional senders and every email variable are listed under
-[Email in Configuration](/self-hosting/configuration#email).
+Two daily budgets protect the whole instance from runaway sending:
+
+- `EMAIL_DAILY_BUDGET_TRANSACTIONAL` covers sign-in codes and invites.
+- `EMAIL_DAILY_BUDGET_BULK` covers alerts and weekly reports.
+
+Each allows 1,000 attempts per UTC day by default. A send counts once per
+recipient, even if delivery fails. When a budget runs out, that type of
+email stops until the next UTC day. Your provider's own limits still apply.
+
+See [Email in Configuration](/self-hosting/configuration#email) for every setting.
 
 ## Weekly reports
 
-The worker sends each project's weekly report on Monday at 06:15 UTC when
-`SCHEDULED_MAINTENANCE_ENABLED=1`. Change the time with `WEEKLY_DIGEST_CRON`.
-Members with verified email addresses receive reports if they keep **Weekly report**
-on for the project.
+The worker sends each project's weekly report on Monday at 06:15 UTC. Keep
+`SCHEDULED_MAINTENANCE_ENABLED` on, which is the default. To choose another time, set
+`WEEKLY_DIGEST_CRON` before the worker first starts. To change it later, also
+[delete the saved schedule](/self-hosting/temporal#other-jobs-the-worker-runs).
 
-Reports require a completed or failed rank check in the past seven days,
-excluding restored checks. With incident reporting on, a recovery incident
-update can trigger a report on its own. After sending a report, the worker
-skips that project for six days.
+Members with a verified email address get the report unless they turn off
+**Weekly report** in **Settings > Notifications**.
+
+A project gets a report only if a rank check completed or failed in the past seven
+days. Restored checks do not count. With `PROVIDER_RECOVERY=on`, a recovery incident
+update can also trigger a report. After a report, the worker skips that project for
+six days.
 
 ## Next step
 

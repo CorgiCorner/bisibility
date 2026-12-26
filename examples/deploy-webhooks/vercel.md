@@ -1,7 +1,7 @@
 # Vercel deploy webhook
 
-Create an ingest hook in **Settings > Deploy webhooks**, then create a project
-webhook for successful deployments.
+In **Settings > Developers**, find **Deploy webhooks** and select **Add deploy hook**, then
+create a project webhook for successful deployments.
 
 1. Open the project in Vercel.
 2. Add a webhook for `deployment.succeeded`.

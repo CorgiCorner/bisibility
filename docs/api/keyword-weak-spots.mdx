@@ -3,14 +3,17 @@ title: "Keyword weak spots"
 description: "Find keywords where a small site already ranks in Google's top 10."
 ---
 
-A weak spot is a site in Google's top 10 with few links behind it. If one
-already ranks for a keyword, that keyword is easier to win. This operation reads
-today's Google results for up to 100 keywords and the domain rank of every site
-in them.
+import CreditsCharge from "../snippets/credits-charge.mdx";
 
-You need a DataForSEO provider connection that can use the SERP API and the
-Backlinks API. No other provider supports this check. It does not create rank
-checks or change tracked keywords.
+A weak spot is a site in Google's top 10 with few links behind it. If one
+already ranks for a keyword, a small site can often compete for it too. This
+operation reads the Google results for up to 100 keywords. It also returns each
+site's domain rank, a score for the links that point to it.
+
+You need a DataForSEO connection in [Providers](/integrations). No other provider
+supports this check. Your own account must include the SERP API and the Backlinks
+API. On the hosted Cloud, you can pay with Credits instead. The check does not create
+rank checks or change tracked keywords.
 
 ## Find weak spots
 
@@ -27,20 +30,24 @@ Content-Type: application/json
 
 1. Send `estimate_only: true` first. The free estimate returns no rows and
    reports `cached_count`, `checked_count_estimate`, and `estimated_cost_cents`,
-   the most the check can cost.
-2. Send the same keywords with `max_cost_cents` set to the amount you accept. A
-   higher estimate returns `cost_limit_exceeded` before any provider call.
-   `max_cost_cents: 0` returns results only when every keyword was checked in
-   the last 7 days.
+   the most DataForSEO can charge.
 
-Every request needs the `write` scope, including estimates. AI agents using the
-MCP server call `find_keyword_weak_spots` (see
-[Paid MCP tools](/agents/paid-tools)).
+   <CreditsCharge />
+
+2. Send the same keywords without `estimate_only`. Set `max_cost_cents` to the
+   highest DataForSEO price you accept, rounded up to whole US cents. A higher estimate
+   returns `cost_limit_exceeded` and costs nothing. `max_cost_cents: 0` returns results
+   only when every keyword has a complete check from the last 7 days.
+
+A large check can take a few minutes, so set your timeout to 5 minutes.
+
+Every request needs the `write` [scope](/glossary#scope), including estimates. AI
+agents call `find_keyword_weak_spots` (see [Paid MCP tools](/agents/paid-tools)).
 
 | Field | Description |
 | - | - |
 | `keywords` | 1 to 100 keywords, up to 80 characters each. |
-| `location_key` | Market to check, for example `US` or `ES@en`. Results are read for its country and language. Defaults to the project's research market. |
+| `location_key` | [Market](/markets) to check, for example `US` or `ES@en`. Results are read for its country and language. Defaults to the project's research market. |
 | `connection_id` | DataForSEO connection to use. |
 | `fresh` | Pay for new Google results even when a recent check is stored. |
 
@@ -83,15 +90,17 @@ Each row has the `keyword`, its `serp_strength`, and a `weak_spots` summary:
 | `null` | The rank is unknown. It never counts as weak. |
 
 - A subdomain with no links of its own takes the rank of its main domain.
-- `own` marks your project's site. It never counts as a weak spot.
+- `own` marks your project's site and its subdomains. They never count as weak
+  spots.
 - `unknown_count` is the number of sites with an unknown rank. If it is above 0,
   a `count` of 0 is not a complete answer.
 - `serp_strength` and `weak_spots` are `null` for a keyword that could not be
   checked. `failed_count` counts these keywords. Send them again to retry.
 - A keyword with a Google search operator, such as `site:`, always counts as failed.
-  It is never priced or requested.
+  It cannot be checked and costs nothing.
 - `ranks_unavailable: true` means the positions were stored but some ranks could
-  not be read. Send the request again to pay for the missing ranks only.
+  not be read. Send the request again without `fresh` to pay for the missing ranks
+  only.
 
 ## Caching and cost
 
@@ -101,7 +110,7 @@ keyword, plus the ranks of the sites in it. The response reports `cached_count`,
 `checked_count`, and `cost_cents` for this request.
 
 [Keyword Research](/api/keyword-research) rows include `serp_strength` for
-keywords you already checked. Reading it there is free.
+keywords you already checked. This adds nothing to the price.
 
 Budget, connection, and provider errors return the standard
 [problem response](/api/errors).

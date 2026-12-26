@@ -3,15 +3,18 @@ title: "Saved keywords"
 description: "Save keyword ideas for later without starting rank tracking."
 ---
 
-Saved keywords hold ideas you may track later. Saving costs nothing: it creates
-no schedule and spends no provider budget. You can find them on the **Saved**
-tab in **Rank Tracker** (see [Saved Keywords](/guides/saved-keywords)).
+Saved keywords are ideas you may want to track later. Saving is free and runs no rank
+checks. In the app, they are on the **Saved** tab in **Rank Tracker**. See
+[Saved Keywords](/guides/saved-keywords).
 
 | Method | Path | Purpose |
 | - | - | - |
 | `GET` | `/api/v1/projects/{project_id}/saved-keywords` | List saved keywords. |
 | `POST` | `/api/v1/projects/{project_id}/saved-keywords` | Save up to 500 keywords. |
 | `DELETE` | `/api/v1/projects/{project_id}/saved-keywords/{saved_keyword_id}` | Remove one saved keyword. |
+
+Listing needs the `read` [scope](/glossary#scope). Saving and removing need `write`,
+and only an admin or owner can remove a saved keyword.
 
 ## Save keywords
 
@@ -23,13 +26,20 @@ Content-Type: application/json
 { "keywords": ["rank tracker api", { "keyword": "seo api", "search_volume": 320 }] }
 ```
 
-Send plain strings or objects that carry the metrics you already have. An object
-without `location` uses the project's default market. Keywords that are already
-tracked or saved are skipped without failing the batch. The response reports
-`created` or `skipped` for every item.
+Send plain keywords, or objects with numbers you already have, such as
+`search_volume`. Without a `location`, a keyword is saved in the project's default
+market.
 
-Tracking starts only when someone promotes a saved keyword in the app and
-chooses its tracking settings, such as device.
+Keywords already tracked or saved in the same market are skipped, and the rest are
+still saved. The response marks every item as `created` or `skipped`. On the hosted
+Cloud, your [plan](https://bisibility.com/pricing) can limit how many you save.
+
+To start tracking a keyword, choose **Track now** in its row menu in the app.
+
+## MCP tools
+
+AI agents can use `list_saved_keywords`, `create_saved_keywords`, and
+`delete_saved_keyword`.
 
 ## Related operations
 

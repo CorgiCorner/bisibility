@@ -6,29 +6,31 @@ description: "Back up and restore the database, secrets, and Temporal data of a 
 [Production checklist](/self-hosting#production-checklist)
 
 Back up the app's database, both app secrets, and, if you run the bundled
-Temporal server, its database. A backup counts only after you have
-restored it once.
+[Temporal](/self-hosting/temporal) server, its database. Then
+[practice a restore](#restore-rehearsal).
 
 ## What is durable
 
 PostgreSQL is the source of truth for projects, keywords, schedules, rank
 checks, encrypted provider credentials, alerts, and the audit log. Back it up.
 
-Valkey holds rate limits and other short-lived state.
-Valkey normally does not require durable backup. Schedules live in PostgreSQL,
-so the worker rebuilds its Temporal schedules after a restore.
+Valkey holds rate limits and other short-lived data.
+Valkey normally does not require durable backup.
 
 ## Preserve secrets separately
 
-A database dump does not contain `BETTER_AUTH_SECRET` or
-`BISIBILITY_SECRETS_KEY`. Without `BISIBILITY_SECRETS_KEY`, stored provider
-credentials cannot be decrypted. Back up your `.env` and deployment files
-separately.
+A database dump (a copy of your data) does not contain the app secrets.
+Back up your `.env` and Compose files separately.
+
+- **Without `BETTER_AUTH_SECRET`**, everyone is signed out and you must
+  [reset two-factor authentication](/self-hosting/security#admin-recovery) for
+  each person who uses it.
+- **Without `BISIBILITY_SECRETS_KEY`**, you must set up providers, webhooks, Slack, and
+  mail again. See [Application secrets](/self-hosting/security#application-secrets).
 
 ## Back up the application database
 
-Create a dump from inside the PostgreSQL container and check that it can be
-read:
+Create a dump and check that it can be read:
 
 ```bash
 docker compose --env-file .env -f compose.yaml exec -T postgres \
@@ -41,23 +43,21 @@ docker compose --env-file .env -f compose.yaml exec -T postgres \
   > /dev/null
 ```
 
-Store the dump outside the Compose directory if anything cleans that directory
-automatically.
+If the last command prints no error, copy the dump to another machine.
 
-If you run PostgreSQL on [Neon](/self-hosting/neon#3-backups-and-upgrades),
-Neon provides automated backups and point-in-time restore for the application
-database; still back up your secrets and `temporal-postgres` separately.
+If you use [Neon](/self-hosting/neon#3-backups-and-upgrades), it backs up the app's
+database for you. Still back up your secrets and `temporal-postgres`.
 
 ## Restore the application database
 
 Restore with the same bisibility release that created the dump, then upgrade if
-you need a newer release. Stop the app and worker first so nothing writes to
+you need to. Stop the app and [worker](/glossary#worker) first so nothing writes to
 the database.
 
 <Warning>
-`pg_restore --clean` is destructive. It drops existing objects before
-restoring them from the dump. Other objects remain untouched. For a full
-rollback, verify the dump and restore into an empty database.
+`pg_restore --clean` is destructive. It replaces the tables and other objects that
+are in the dump, and leaves the rest untouched. For a full rollback, restore into
+an empty database.
 </Warning>
 
 ```bash
@@ -72,20 +72,29 @@ docker compose --env-file .env -f compose.yaml up -d
 curl -fsS http://127.0.0.1:3000/api/v1/readiness
 ```
 
-Stopping the worker is harmless if you do not run it. Start it again only after
-the app passes readiness.
+Stopping the worker is harmless if you do not run it. If the last command, the
+readiness check, fails, wait a few seconds and run it again.
+
+Once it passes, start the worker with the
+[command for your setup](/self-hosting/docker#compose-topology-commands). It
+rebuilds its schedules from PostgreSQL.
 
 ## Temporal persistence
 
-The bundled Temporal server keeps workflow state in the `temporal-postgres`
-service (volume `temporal-postgres-data`, databases `temporal` and
-`temporal_visibility`). Back it up separately, with the Temporal server and the
-worker stopped. For your own Temporal cluster, back up its database the same
-way. See [Temporal and scheduled checks](/self-hosting/temporal).
+The bundled Temporal server keeps its data in the `temporal-postgres` service
+(volume `temporal-postgres-data`, databases `temporal` and `temporal_visibility`).
+Stop the server and the worker, then back up both databases. Do the same for your
+own Temporal cluster.
 
 ## Restore rehearsal
 
 Practice the full restore on a separate instance. Only regular
-restore rehearsals prove that a backup works. Rolling back the app image does not undo
-migrations, so after a failed upgrade you restore the earlier dump with its
-matching release.
+restore rehearsals prove that a backup works. Do not start the worker there, or it
+will run your scheduled checks too.
+
+Sign in and check your projects. Then in **Providers**, open the menu on a
+connected provider and choose **Test**. If it passes,
+`BISIBILITY_SECRETS_KEY` works too.
+
+An old app image does not undo database changes. To go back after a failed
+upgrade, [restore from backup](/self-hosting/upgrades#restore-from-backup).

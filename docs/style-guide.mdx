@@ -27,8 +27,8 @@ the only source language.
 ## Words
 
 Use the terms in the [Glossary](/glossary) exactly. The product name in prose is
-lowercase **bisibility**; literal identifiers such as `Bisibility-API-Version`
-and `@bisibility/sdk` stay as published. Name app features with the app's own
+lowercase **bisibility**. Published identifiers, such as `Bisibility-API-Version`
+and `@bisibility/sdk`, keep their own spelling. Name app features with the app's own
 navigation labels, such as **Rank Tracker** and **Providers**.
 
 Write UI labels in bold, exactly as the app shows them, and join a path with
@@ -39,7 +39,23 @@ Call the managed service "the hosted Cloud". Use American spelling, "sign in"
 as a verb and "sign-in" as a noun or adjective. Put a comma before "and" or
 "or" in a list of three or more items.
 
-Say each fact once, on its canonical page, and link to it from other pages.
+## Reuse
+
+Say each fact once, on its main page, and link to it from other pages.
+
+- **Terms**: the Glossary defines them. On other pages, link the first use of a hard
+  term to its Glossary row, such as `[Credits](/glossary#credits)`, or to its main page.
+  Only the **Get started** pages, [Self-hosting](/self-hosting), and
+  [Add your first keywords](/guides/choose-first-keywords) also explain a term in a few words.
+- **Shared text**: when two or more sentences must appear on three or more pages, put them
+  in `docs/snippets/` and import the file with a relative path (`../snippets/` from a subfolder). Use a link when the
+  reader does not need the text on that page.
+
+```mdx
+import CreditsCharge from "./snippets/credits-charge.mdx";
+
+<CreditsCharge />
+```
 
 ## Page templates
 
@@ -79,8 +95,8 @@ The most likely follow-up task.
 
 ### Reference
 
-Purpose, then syntax or fields in a table, then constraints, then one minimal
-example. Do not hide a tutorial inside a reference page.
+State the purpose first. Then show the syntax or fields in a table, the limits,
+and one minimal example. Do not hide a tutorial inside a reference page.
 
 ### Hub
 
@@ -101,4 +117,4 @@ other components, such as `<Steps>` or `<Note>`, only when they help.
 
 The repository README is a short entry point: what bisibility is, the demo
 link, the ways to run it, and links into these docs. Keep its feature list
-accurate and its details on the docs pages.
+accurate, and leave the details to the docs pages.

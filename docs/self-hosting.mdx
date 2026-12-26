@@ -3,8 +3,8 @@ title: "Self-hosting"
 description: "What a self-hosted instance runs, how to install it, and what to check before real users arrive."
 ---
 
-A self-hosted instance runs bisibility on your own servers. You own the data,
-manage upgrades and backups, and pay providers directly.
+A self-hosted instance runs bisibility on your own servers. You own the data
+and pay data providers directly. Upgrades and backups are your job.
 
 ## Install options
 
@@ -12,19 +12,25 @@ manage upgrades and backups, and pay providers directly.
 | - | - | - |
 | Try it on your computer | Local demo with synthetic data | [Local demo](/self-hosting/docker#local-demo) |
 | Production, manual rank checks only | `compose.yaml` | [Production Compose](/self-hosting/docker#production-compose) |
-| Production with schedules | `compose.yaml` plus the worker overlays | [Compose topology commands](/self-hosting/docker#compose-topology-commands) |
-| Managed platform in one click | Railway template | [Railway self-hosting](/self-hosting/railway) |
+| Production with schedules | `compose.yaml` plus the worker overlays (extra Compose files) | [Compose topology commands](/self-hosting/docker#compose-topology-commands) |
+| Production on a managed platform, with schedules | Railway template | [Railway self-hosting](/self-hosting/railway) |
 | Managed PostgreSQL database | [Neon](https://neon.com) (recommended) | [Neon PostgreSQL](/self-hosting/neon) |
 
 The local demo accepts a fixed sign-in code from anyone who can reach it. Never
-turn a demo into a production installation. Start production with a fresh
-environment and an empty database.
+turn a demo into a production instance. Start production with new settings
+and an empty database.
 
 ## Production topology
 
-Every instance needs the app, a one-shot migration job, PostgreSQL, and Valkey
-(or another Redis-compatible endpoint). Add the worker and Temporal only when
-you want schedules; manual rank checks work without them.
+Every instance needs the app, a PostgreSQL database, and [Valkey](/glossary#valkey).
+Valkey holds short-lived data such as rate limits. A migration job sets up the
+database before the app starts, then stops.
+
+This is enough to run rank checks by hand, but alerts then appear only in the app.
+To send alerts by email, Slack, or [webhook](/glossary#webhook), add two services.
+The [worker](/glossary#worker) does the jobs, and [Temporal](/glossary#temporal)
+starts them on time. You also need both for schedules and for background work, such
+as weekly reports and cleanup.
 
 | Service | Process or image | Always required |
 | - | - | :-: |
@@ -32,40 +38,41 @@ you want schedules; manual rank checks work without them.
 | Migration job | Runs database migrations with the web image | Yes |
 | PostgreSQL | PostgreSQL 16 or newer | Yes |
 | Valkey | Valkey or a compatible Redis endpoint | Yes |
-| Worker | Repository `Dockerfile.worker` | For schedules |
-| Temporal | Bundled Temporal Server or Temporal Cloud | For schedules |
+| Worker | Repository `Dockerfile.worker` | For schedules and background work |
+| Temporal | Bundled Temporal Server or Temporal Cloud | For schedules and background work |
 
-If you prefer not to manage PostgreSQL yourself, use [Neon](/self-hosting/neon)
-for managed PostgreSQL 16 or newer with automated backups, point-in-time restore, and
-database branching.
+To avoid running PostgreSQL yourself, use [Neon](/self-hosting/neon), a hosted
+database with automated backups and point-in-time restore.
 
-Run the app and the worker from the same immutable release. bisibility ships
-with no rank data: you connect a SERP provider and pay it directly (see
-[Providers](/integrations)).
+Run the app and the worker from the same immutable release: one exact version,
+such as `vX.Y.Z`.
+
+A new instance has no rank data. Connect a SERP provider, a service that supplies
+Google results, in [Providers](/integrations).
 
 ## Production checklist
 
-Complete this list before anyone other than you uses the instance.
+Complete this list before anyone else uses the instance.
 
 | Check | Why | Details |
 | - | - | - |
-| `BETTER_AUTH_SECRET` and `BISIBILITY_SECRETS_KEY` generated and backed up | Losing them signs everyone out and makes stored provider credentials unreadable. | [Application secrets](/self-hosting/security#application-secrets) |
-| `SITE_URL` and `BETTER_AUTH_URL` set to the public origin | Wrong values break sign-in and OAuth callbacks. | [Required environment variables](/self-hosting/configuration#required-environment-variables) |
+| `BETTER_AUTH_SECRET` and `BISIBILITY_SECRETS_KEY` generated and backed up | Losing the first signs everyone out and breaks two-factor codes. Losing the second makes saved provider credentials and other secrets unreadable. | [Application secrets](/self-hosting/security#application-secrets) |
+| `SITE_URL` and `BETTER_AUTH_URL` set to the public origin | Wrong values break sign-in and Google connections. | [Required environment variables](/self-hosting/configuration#required-environment-variables) |
 | `DEPLOYMENT_ENV=production` | Keep the value set in the starter file. | [Configuration](/self-hosting/configuration) |
 | `DEMO_FIXED_OTP` and `DEMO_INSTANCE_INSECURE_AUTH_ACK` unset | Together they let anyone sign in with a fixed code. | [Fixed OTP](/self-hosting/security#fixed-otp) |
-| Email provider configured | Without it, nobody receives a sign-in code. | [Email delivery](/self-hosting/email) |
+| Email provider configured | Without it, nobody receives a sign-in code by email. Only the first setup code goes to the server log. | [Email delivery](/self-hosting/email) |
 | `BISIBILITY_CLIENT_IP_HEADER` set behind a proxy or CDN | Without it, anonymous callers share one rate limit, and audit entries have no source IP. | [Trusted client IP](/self-hosting/security#trusted-client-ip) |
 | `SELF_HOSTED_ALLOW_INDEXING` reviewed | Search engines are blocked unless you set it to `true`. | [Optional environment variables](/self-hosting/configuration#optional-environment-variables) |
 | SERP provider connected and monthly budgets checked | A missing project budget blocks paid requests. An unlimited project budget removes the default monthly cap. | [Providers](/integrations) |
-| PostgreSQL backups running and a restore tested | Every upgrade assumes you can roll back. | [Backup and restore](/self-hosting/backup-restore) |
-| App and worker on the same release | Different revisions make `/api/v1/health` report `degraded`. By default, the worker stops if the database schema is newer. | [Production topology](/self-hosting#production-topology) |
+| PostgreSQL backups running and a restore tested | Upgrades have no automatic undo. | [Backup and restore](/self-hosting/backup-restore) |
+| App and worker on the same release | If they differ, `/api/v1/health` reports `degraded`, and by default a worker older than the database stops. | [Production topology](/self-hosting#production-topology) |
 | `LEGAL_TERMS_URL` or `LEGAL_PRIVACY_URL` set if you need a consent line | The sign-in consent line stays hidden until one is set. | [Required environment variables](/self-hosting/configuration#required-environment-variables) |
 
 ## Run and maintain
 
 | Task | Page |
 | - | - |
-| Harden the instance | [Security](/self-hosting/security) |
+| Secure the instance | [Security](/self-hosting/security) |
 | Set environment variables | [Configuration](/self-hosting/configuration) |
 | Run the worker and Temporal | [Temporal and scheduled checks](/self-hosting/temporal) |
 | Monitor and administer | [Operations](/self-hosting/operations) |

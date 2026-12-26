@@ -25,7 +25,7 @@ test.describe("roadmap board", () => {
 
     await expect(page).toHaveURL(/\/roadmap\?feature=market$/);
     await expect(page.getByRole("dialog")).toBeVisible();
-    await expect(page.getByRole("dialog")).toContainText("Available in early use");
+    await expect(page.getByRole("dialog")).toContainText("Available in beta");
 
     await page.goBack();
     await expect(page.getByRole("dialog")).toBeHidden();
@@ -87,7 +87,7 @@ test.describe("roadmap board", () => {
 
     // The board's size follows the catalog; the summary line itself must render server-side.
     expect(html).toMatch(/\d+ features on the board/);
-    expect(html).toContain("Available in early use. Each market has its own keyword set.");
+    expect(html).toContain("Available in beta. Each market has its own keyword set.");
     await context.close();
   });
 });

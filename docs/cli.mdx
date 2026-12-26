@@ -9,6 +9,8 @@ from a terminal or a script. When another program reads the output, add
 
 ## Install
 
+You need Node.js 22 or later.
+
 ```bash
 npm install -g @bisibility/cli@0.7.0
 bisibility --version
@@ -18,23 +20,24 @@ These examples are tested with `@bisibility/cli@0.7.0`.
 
 ## Sign in
 
-For a self-hosted instance, set the API root and the app origin for sign-in first.
+On a self-hosted instance, first set your [API root](/glossary#api-root) and app
+address:
 
 ```bash
 bisibility config set baseUrl https://your-host.example/api/v1
 bisibility config set cloudUrl https://your-host.example
 ```
 
-Sign in through your browser. The CLI stores the resulting
-[personal access token](/api/personal-access-tokens) in its config file, so you
-never have to copy it by hand:
+Sign in through your browser. The CLI saves a
+[personal access token](/api/personal-access-tokens) in its config file.
 
 ```bash
 bisibility auth login --name "laptop-cli" --scope write --expires 90
 ```
 
-Choose the lowest permission level you need (`read`, `write`, or `admin`). On
-a computer without a browser, create a token in **Account > Security** and run
+Choose the lowest [permission level](/authentication#permission-levels) you need;
+rank checks need `write`. This token expires after 90 days. On a computer without a
+browser, create a token in **Account > Security** and run
 `bisibility config set apiKey <token>`.
 
 ## Verify
@@ -44,7 +47,7 @@ bisibility auth status
 bisibility projects list
 ```
 
-`auth status` reports that you are signed in, and `projects list` shows your
+`auth status` shows `authenticated` as `yes`, and `projects list` shows your
 projects. Set the project you work in as the default:
 
 ```bash
@@ -53,14 +56,16 @@ bisibility config set projectId prj_a00000000000000000000000
 
 ## Run your first rank check
 
-Rank checks [cost money](/agents/paid-tools). In **Providers**, check that
-your SERP provider is enabled and first in the [SERP fallback order](/integrations#serp-fallback-order).
-A new SERP connection starts disabled if another is already enabled.
+Rank checks [cost money](/agents/paid-tools#who-pays). In **Providers**, check that
+your [SERP](/glossary#serp) provider is enabled and first in the
+[SERP fallback order](/integrations#serp-fallback-order). A new SERP connection
+starts disabled if another is already enabled.
 
-Add a keyword, then check it with the keyword ID that `keywords add` prints:
+Add a keyword, find its ID in the list, then check it:
 
 ```bash
 bisibility keywords add "headless cms" --device desktop --country "United States"
+bisibility keywords list
 bisibility check run kw_b00000000000000000000000 --json
 ```
 
@@ -74,10 +79,13 @@ A completed check includes the current and previous position:
 }
 ```
 
+If `status` is `queued`, the check has not run yet. [Checks](/api/checks) explains
+how to read the result later.
+
 ## Next steps
 
 - Look up every command and option in the [CLI command reference](/cli/reference),
   or run `bisibility <command> --help`.
-- Sign out and revoke your token with the CLI command `auth logout --revoke`.
+- Run `bisibility auth logout --revoke` to sign out and revoke your token.
 - Store the secret securely when you create an API key or token. The command
   prints it only once.

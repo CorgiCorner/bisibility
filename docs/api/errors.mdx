@@ -21,94 +21,115 @@ what went wrong in plain words. When present, `docs_url` links to the code's row
 }
 ```
 
-Some problems add `code` and a `details` object with more context. MCP tools
-return the same problem as a tool result with `isError: true` and the code in
-`structuredContent.error.code`.
+The error code is the last part of `type`, here `validation_failed`. Two types use
+a hyphen: `activation-required` and `subscription-required`. Some errors add `code`
+and `details` with more context.
+
+[MCP](/glossary#mcp-server) tools return the same error as a tool result with
+`isError: true`. If `structuredContent.error.code` is missing, read the code from
+`structuredContent.error.payload.type`.
 
 ## Error codes
 
 | Code | Status | Meaning | What to do |
 | - | -: | - | - |
-| <span id="bad_request"></span>`bad_request` | 400, 413, 422 | The body or query could not be read, the body is too large, or no project was selected. | Fix the request. For a personal access token, [select a project](/authentication#project-selection). |
-| <span id="validation_failed"></span>`validation_failed` | 400, 422 | A field is missing or invalid, or a **Model Playground** run reused an `Idempotency-Key` with different body bytes. | Fix the fields in `errors.fieldErrors` or use a new key for a new request. |
+| <span id="bad_request"></span>`bad_request` | 400, 413, 422 | The body or query could not be read, the body is too large, or no project was selected. Ranked keyword suggestions return `422` when the project has no valid domain. | Fix the request or set the project domain. For a personal access token, [select a project](/authentication#project-selection). |
+| <span id="validation_failed"></span>`validation_failed` | 400, 422 | A field is missing or invalid, or a **Model Playground** run reused an `Idempotency-Key` with different body bytes. | Fix the fields in `errors.fieldErrors`, or use a new key for a new request. |
 | <span id="invalid_cursor"></span>`invalid_cursor` | 400 | The pagination cursor is malformed, expired, or from another request. | Restart the list without `cursor`. |
 | <span id="invalid_public_id"></span>`invalid_public_id` | 400 | An ID is malformed or has the wrong prefix, such as a `kw_` ID where a `prj_` ID belongs. | Send the full public ID from an API response. |
 | <span id="platform_property"></span>`platform_property` | 400 | The connected Search Console property is a creator profile, not a website. | Connect a website property. |
-| <span id="unauthorized"></span>`unauthorized` | 401 | The bearer credential is missing, malformed, expired, or revoked. | Create a new [project API key](/api/api-keys) or [personal access token](/api/personal-access-tokens). Do not retry the same secret. |
+| <span id="unauthorized"></span>`unauthorized` | 401 | The API key or token is missing, malformed, expired, or revoked. | Create a new [project API key](/api/api-keys) or [personal access token](/api/personal-access-tokens). Do not retry the same secret. |
 | `unauthorized` | 419 | A migration token is invalid, expired, or already used. | Create a new migration token. |
-| <span id="credits_exhausted"></span>`credits_exhausted` | 402 | The deployment has no credits left for paid provider work. See [Credits exhausted](#credits-exhausted). | Ask the project owner to add credits or connect their own provider key. |
-| <span id="forbidden"></span>`forbidden` | 403 | The credential is valid but its level, your role, or its project does not allow this. | Use a credential for that project with the level the action needs. See [Permission levels](/authentication#permission-levels). |
+| <span id="credits_exhausted"></span>`credits_exhausted` | 402 | The available Credits do not cover this paid work. See [Credits exhausted](#credits-exhausted). | Ask the project owner to add Credits or connect their own provider key. |
+| <span id="forbidden"></span>`forbidden` | 403 | The API key or token is valid, but its level, your role, or its project does not allow this. | Use a key or token for that project with the level the action needs. See [Permission levels](/authentication#permission-levels). |
 | <span id="subscription-required"></span>`subscription_required` | 403 | This operation needs paid access. See [Paid access required](#paid-access-required). | Ask the project owner to activate a subscription. |
 | <span id="activation-required"></span>`activation_required` | 403 | Paid access must be activated before this action can run. | Ask the project owner to activate a paid plan. |
 | <span id="plan_limit_reached"></span>`plan_limit_reached` | 403 | A capacity limit is reached. `details` gives the `dimension`, `limit`, `used`, and `requested` values. | Remove items, or ask the owner to raise the limit. |
-| <span id="byok_required"></span>`byok_required` | 403 | The account runs paid provider work only on its own provider keys, and none serves this request. See [Own provider key required](#own-provider-key-required). | Connect the key named in `details.provider`. |
+| <span id="byok_required"></span>`byok_required` | 403, 422 | This work needs your own provider key, and no connected key covers it. **Domain Overview** returns `422`. See [Own provider key required](#own-provider-key-required). | Connect your provider key, then retry. |
 | <span id="sample_project"></span>`sample_project` | 403 | Sample projects do not run real checks. | Use one of your own projects. |
-| <span id="not_found"></span>`not_found` | 404 | The route or resource does not exist, or your credential cannot see it. | Check the ID and confirm that you belong to the project. |
+| <span id="not_found"></span>`not_found` | 404 | The route or resource does not exist, or your credential cannot see it. Research lookups also return this when no provider is connected. | Check the ID and confirm that you belong to the project. For a lookup, connect a provider in **Providers**. |
 | <span id="schedule_not_found"></span>`schedule_not_found` | 404 | The schedule does not exist in this project. | List [schedules](/api/schedules) for a valid ID. |
 | <span id="method_not_allowed"></span>`method_not_allowed` | 405 | The route does not accept this HTTP method. The `Allow` header lists the ones it does. | Use an allowed method. |
 | <span id="conflict"></span>`conflict` | 409, 428 | The request conflicts with the resource's current state, or a project defaults change lacks a valid review (`428`). | Read the resource again. For project defaults, [preview the change](/api/projects#set-project-defaults) before saving. |
 | <span id="idempotency_in_progress"></span>`idempotency_in_progress` | 409 | A request with this `Idempotency-Key` is still running. | Wait for `Retry-After` (1 second), then retry the same request with the same key. |
-| <span id="saved_view_conflict"></span>`saved_view_conflict` | 409 | The saved view changed since you read it. | Reload the view, then save again. |
+| <span id="saved_view_conflict"></span>`saved_view_conflict` | 409 | The project has no room for another saved view, or the view changed since you read it. `detail` says which. | At the limit, delete a view first. Otherwise, reload the view, then save again. |
 | <span id="schedule_review_stale"></span>`schedule_review_stale` | 409 | The schedule review expired, no longer matches, or was already used. `details.reason` says which. | Preview the change again and send the new review. |
 | <span id="data_sync_connection_required"></span>`data_sync_connection_required` | 409 | Page indexing needs a connected Search Console property. | Connect Search Console, then retry. |
 | <span id="self_import"></span>`self_import` | 409 | The import package was exported from this same project. | Import into another project. |
-| <span id="snapshot_expired"></span>`snapshot_expired` | 409 | The backlinks snapshot you are continuing has expired. | Run the analysis again. |
+| <span id="snapshot_expired"></span>`snapshot_expired` | 409 | The saved **Backlinks** or **Domain Overview** result has expired. | Run the analysis again. |
 | <span id="unsupported_api_version"></span>`unsupported_api_version` | 409 | `Bisibility-API-Version` names a version the server does not support. `errors.apiVersions` lists the ones it does. | Send a listed version or drop the header. |
 | <span id="project_domain_required"></span>`project_domain_required` | 422 | The action needs a project domain. | Set the project domain, then retry. |
-| <span id="cost_limit_exceeded"></span>`cost_limit_exceeded` | 422 | The estimated provider cost is above your `max_cost_cents`. | Estimate first with `estimate_only: true`, then retry with a higher cap. |
-| <span id="unsupported_target"></span>`unsupported_target` | 422 | The backlinks target is not a supported site, subdomain, or page. | Send a domain, subdomain, or page URL. |
+| <span id="cost_limit_exceeded"></span>`cost_limit_exceeded` | 422 | The estimated provider cost is above your `max_cost_cents`. | Retry with a higher cap. Where supported, `estimate_only: true` shows the price first. |
+| <span id="unsupported_target"></span>`unsupported_target` | 422 | The **Backlinks** or **Domain Overview** target is not supported. | Send a domain or subdomain. **Backlinks** also accepts a page URL. |
 | <span id="unsupported_location"></span>`unsupported_location` | 422 | The provider cannot run this lookup for that location. | Pick another [market](/markets). |
-| <span id="project_read_only"></span>`project_read_only` | 423 | The project is read-only while it is being migrated. | Retry after the migration finishes. |
+| <span id="project_read_only"></span>`project_read_only` | 423 | The project is being migrated or has moved to another instance. | Finish or cancel the [transfer](/guides/migration#what-happens-during-a-transfer), or use the moved project. |
 | <span id="schedule_review_required"></span>`schedule_review_required` | 428 | This schedule change can raise recurring cost and needs a review. | [Preview the change](/api/schedules#preview-and-save-a-change), then resend it with `review`. |
 | <span id="rate_limited"></span>`rate_limited` | 429 | You, or the upstream provider, sent too many requests. | Wait for `Retry-After`, then retry. |
-| <span id="budget_exhausted"></span>`budget_exhausted` | 429 | The monthly provider budget is used up. See [Budget exhausted](#budget-exhausted). | Wait for the reset, or raise the budget on the **Usage** page. |
-| <span id="weekly_request_cap_reached"></span>`weekly_request_cap_reached` | 429 | The account reached its weekly request capacity. Existing work is kept. | Retry after `Retry-After`. |
+| <span id="budget_exhausted"></span>`budget_exhausted` | 429 | The monthly provider budget is used up or not set. See [Budget exhausted](#budget-exhausted). | Wait for the reset, or set or raise the budget on the **Usage** page. |
+| <span id="weekly_request_cap_reached"></span>`weekly_request_cap_reached` | 429 | The account reached its weekly request capacity. Existing work is kept. | Wait for `Retry-After`, then retry. |
 | <span id="lookup_in_progress"></span>`lookup_in_progress` | 429 | The same provider lookup is already running. | Wait briefly, then retry to get the cached result. |
 | <span id="internal_server_error"></span>`internal_server_error` | 500 | An unexpected error. | Retry once only if the operation is safe to repeat. If a charge is possible, report the `instance` value without retrying. |
-| <span id="provider_unavailable"></span>`provider_unavailable` | 400, 404, 409, 422, 502 | The provider is not connected, needs new authorization, rejected the request, or failed. | Check the connection in **Providers**, then retry. |
+| <span id="provider_unavailable"></span>`provider_unavailable` | 400, 404, 409, 422, 502, 503, 504 | The provider is not connected, needs new authorization, rejected the request, failed, or took too long (`504`). `503` means **Model Playground** is not available on this server. | Check the connection in **Providers**, then retry. Do not retry when `details.retryable` is `false`. |
+| <span id="service_unavailable"></span>`service_unavailable` | 503 | The assistant or the measurement settings for a check are not available now. | Try again later. |
 | <span id="scheduler_unavailable"></span>`scheduler_unavailable` | - | Reserved for scheduler outages. | Check the run status to see whether a rank check was queued. |
 | <span id="schedule_create_unsupported"></span>`schedule_create_unsupported` | 400 | Only rank and **Prompt Tracker** schedules can be created over the API. | Create other schedules from their corresponding pages in the app. |
 | <span id="data_sync_state_only"></span>`data_sync_state_only` | 400 | A data sync schedule accepts only an `active` or `paused` state change. | Send only `state`. |
-| <span id="data_sync_state_unsupported"></span><span id="schedule_command_required"></span><span id="schedule_local_approval_required"></span><span id="schedule_local_conflict"></span><span id="schedule_local_forbidden"></span><span id="schedule_local_invalid"></span><span id="schedule_project_required"></span><span id="schedule_review_gate_required"></span><span id="schedule_review_invalid"></span><span id="schedule_transition_invalid"></span>Other `schedule_` and `data_sync_` codes | 400, 403, 409 | The schedule change is not valid in its current state, for example activating an archived schedule. | Follow `detail`. For an archived schedule, restore it to paused first. |
+| <span id="data_sync_state_unsupported"></span><span id="schedule_command_required"></span><span id="schedule_local_approval_required"></span><span id="schedule_local_conflict"></span><span id="schedule_local_forbidden"></span><span id="schedule_local_invalid"></span><span id="schedule_project_required"></span><span id="schedule_review_gate_required"></span><span id="schedule_review_invalid"></span><span id="schedule_transition_invalid"></span>Other `schedule_` and `data_sync_` codes | 400, 403, 409 | The schedule change is not valid in its current state, for example activating an archived schedule. | Follow `detail`. For an archived rank schedule, restore it in the app first. |
 
 ## Paid access required
 
-`subscription_required` uses the problem type
-`https://bisibility.com/problems/subscription-required` and adds
-`subscriptionRequired: true`. It blocks starting paid work, such as a new site
-audit after a trial ends. Cached results and existing reports stay readable.
-Adding credits or connecting a provider key does not lift it; only an active
-subscription does.
+`subscription_required` blocks new paid work, such as a new site audit after a
+trial ends. Cached results and existing reports stay readable. Adding Credits or
+connecting a provider key does not lift the block; only an active subscription does.
+The response adds `subscriptionRequired: true`.
 
 ## Credits exhausted
 
-There is no reset timer and no `Retry-After`. On the hosted Cloud, `details` can
-include `top_up_url`, the project's billing page, and `balance_cents`, the
-current balance. `balance_cents` is shown only to the project owner using a
-personal access token; otherwise it is `null`.
+When [Credits](/glossary#credits) do not cover the work, the response has no reset
+time and no `Retry-After`. Do not retry on a timer.
+
+`details` can include `top_up_url`, the path to the project's billing page, and
+`balance_cents`, the current balance. The balance is `null` unless the project owner
+calls with a personal access token.
 
 ## Own provider key required
 
-Nothing was sent to a provider and nothing was charged. Connect the key for
-`details.provider` (and `details.capability`) on the **Providers** page, then
-retry. Adding credits does not help. `GET /me` reports `provider_keys_required`
-and, per project, `missing_provider_keys`. Estimates stay free.
+Connect your key on the **Providers** page, then retry. Adding Credits does not
+help. `details` can name the `provider` and `capability` (type of work).
+
+With a `403` that names the provider, nothing was sent to it and nothing was
+charged. Estimates stay free.
+
+To check before you call, read `GET /me` with a personal access token. For each
+project, `provider_keys_required` says whether it must use its own keys, and
+`missing_provider_keys` lists what it still lacks.
 
 ## Budget exhausted
 
-The budget resets at the start of the next UTC month. `details.resets_at` gives
-the exact time and `Retry-After` the seconds until then. `details.surface` is
-`programmatic` for API, SDK, and MCP requests. Deployment-wide caps also carry
-`details.scope` (`wallet` or `connection`).
+The [monthly project budget](/integrations#budget-cap) covers all paid providers.
+Each provider can also have its own limit. On the hosted Cloud, Credits and your own
+keys can have separate limits too.
 
-If the project has no monthly budget set, `details.reason` is `budget_missing`
-and there is no reset time. Set a budget on the **Usage** page before retrying.
+Limits reset at the start of the next UTC month. `details.resets_at` gives the exact
+time and `Retry-After` the seconds until then. If there is no reset time, check
+`details.reason`:
+
+- `budget_missing`: the project has no monthly budget. Set one on the **Usage** page,
+  then retry.
+- `usage_reconciliation_required`: some provider usage is not confirmed yet.
+  Follow `detail` before you retry.
+
+`details.surface` is `programmatic` for API, SDK, and MCP requests. For a monthly
+spending cap on Credits or on one provider connection, `details.scope` is `wallet` or
+`connection`.
 
 ## 500 backlinks history failure
 
-When a backlinks summary completes but the paid history request fails, the
-response is still `internal_server_error`. Its `details` can hold the completed
-summary with `reason: history_failed`. `details.cost_cents` is `null` because
-the total cost is unknown; `details.known_summary_cost_cents` covers only the
-summary. No snapshot is saved. Do not retry the paid analysis automatically and
-do not treat the unknown cost as zero. See [Backlinks](/api/backlinks).
+When a backlinks summary completes but the history cost cannot be confirmed, you get
+`internal_server_error` with `details.reason` set to `history_failed`.
+
+`details` holds the summary. `details.cost_cents` is `null`: the total is unknown, not
+zero. `details.known_summary_cost_cents` covers only the summary. No snapshot is saved.
+
+Do not retry the paid analysis automatically: you could pay twice. See
+[Backlinks](/api/backlinks#unconfirmed-history-cost).

@@ -52,19 +52,22 @@ it.each([
   const digest = (await f.preview(manifest)).planHash;
   const other = new pg.Client({ connectionString: f.url });
   await other.connect();
-  const order: string[] = [];
   await slowAudit();
   try {
-    const apply = f.apply(manifest, digest).then((result) => {
-      order.push("apply");
-      return result;
-    });
+    const apply = f.apply(manifest, digest);
     await waitForSleep(f);
-    const write = other.query(change, [`live-${cohort}`]).then(() => order.push("write"));
+    // The two answers travel on separate connections and can arrive in either order. What the
+    // database guarantees is that the blocked write ends after the commit, so it sees the closeout.
+    const closeoutAfterWrite = other
+      .query(change, [`live-${cohort}`])
+      .then(() =>
+        other.query("SELECT 1 FROM metering_history_closeout WHERE operation_id=$1", [
+          `legacy:${cohort}-a`,
+        ]),
+      );
     await waitForRowWaiter(f);
     expect(await apply).toMatchObject({ closed: 1, replayed: false });
-    await write;
-    expect(order).toEqual(["apply", "write"]);
+    expect((await closeoutAfterWrite).rowCount).toBe(1);
   } finally {
     await dropSlowAudit();
     await other.end();

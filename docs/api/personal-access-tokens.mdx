@@ -3,15 +3,19 @@ title: "Personal access tokens"
 description: "Create, list, and revoke personal access tokens, and read your profile."
 ---
 
-A personal access token (`bsb_pat_live_`) acts as you across every project you
-belong to. Use it to create projects, mint project API keys, and manage webhook
-endpoints. Keep it in a secret store and revoke it at once if it may have leaked.
+A personal access token (`bsb_pat_live_`) is a secret code that acts as you in
+every project you belong to. It gives no more access than your role there. Use it
+to create projects, create [project API keys](/api/api-keys), and manage
+[webhook endpoints](/api/webhooks). Keep it in a secret store and revoke it at once
+if it may have leaked.
+
 For permission levels and how a token picks its project, see
 [Authentication](/authentication#project-selection).
 
 ## Create a token
 
-Create one in **Account > Security**, or over the API with an `admin` token:
+In the app, open **Account > Security** and select **Create token**. Over the API,
+you need an existing token with the `admin` level:
 
 ```http
 POST /api/v1/me/tokens
@@ -27,8 +31,8 @@ Content-Type: application/json
 | `scope` | `read`, `write`, or `admin`. Defaults to `read`. |
 | `expires_in_days` | `30`, `90`, `365`, or `null` for no expiration. |
 
-The full secret appears in `token` only once. A token with no expiration date
-or the `admin` permission level keeps working until you revoke it.
+The full secret appears in `token` only once, so copy it. If you leave out
+`expires_in_days`, the token works until you revoke it.
 
 Apps you connect, such as the CLI or an AI agent, can create tokens only if you
 grant them permission. An app that registered itself must choose 30 or 90 days. See
@@ -36,19 +40,19 @@ grant them permission. An app that registered itself must choose 30 or 90 days. 
 
 ## List and revoke tokens
 
-`GET /me/tokens` lists your tokens and `DELETE /me/tokens/{token_id}` revokes
-one. Both need an `admin` token. Any token can revoke itself with
-`DELETE /me/tokens/current`. The CLI uses this route with `bisibility auth logout --revoke`.
+Revoke a token in **Account > Security** or over the API. `GET /me/tokens` lists
+your tokens and `DELETE /me/tokens/{token_id}` revokes one. Both need an `admin`
+token. Any token can revoke itself with `DELETE /me/tokens/current`. The CLI uses
+this route with `bisibility auth logout --revoke`.
 
-In **Account > Security > Connected apps**, you can revoke an app's access.
-Tokens the app created stay valid unless you revoke them too; when bisibility
-knows which tokens an app created, it offers to revoke them with the app.
+To cut off a connected app, see [Revoke access](/agents/permissions#revoke-access).
+Tokens the app created stay valid unless you revoke them too.
 
 ## Read or update your profile
 
 `GET /me` returns your user profile and all your project memberships.
 `PATCH /me` with `{ "name": "New name" }` updates your display name and
-requires a `write` token.
+needs a `write` or `admin` token.
 
 ## Related operations
 

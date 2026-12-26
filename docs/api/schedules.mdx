@@ -3,9 +3,12 @@ title: "Schedules"
 description: "List schedules, preview a change, then save it and assign keywords."
 ---
 
-A schedule decides when runs start automatically. Reading requires the `read` scope.
-Previews and changes require the `write` scope. A schedule outside the project in the
-path returns `404`.
+A schedule decides when runs start automatically. To use the app instead, see
+[Schedules](/guides/schedules).
+
+Reading needs the `read` [scope](/authentication#permission-levels). Previews and changes
+need `write`. Archiving a rank schedule and pausing or resuming Domain Rating also need the
+admin or owner role. With a project API key, they need the `admin` scope too.
 
 ## List and read schedules
 
@@ -19,18 +22,16 @@ GET /api/v1/projects/{project_id}/schedules?kind=rank&state=active
 | `state` | `active`, `paused`, or `archived`. Without it, you get active and paused schedules. |
 | `limit`, `cursor` | [Pagination](/api/overview#pagination). |
 
-Schedule IDs start with `sch_` (rank), `ais_` (**Prompt Tracker**), `lmn_` (Local
-monitor), or `dsy_` (data sync). `getSchedule` returns one schedule with its
-`cadence` (`frequency`, `cron_expression`, `time_of_day`, `timezone`,
-`jitter_minutes`), `target`, `settings`, `next_run_at`, `last_run_status`, and
-`monthly_cost_estimate_cents`. Values a schedule kind does not have are `null`;
-an unknown cost estimate is `null`, not zero. New values can appear in enum
-fields, so handle unknown ones.
+Schedule IDs start with `sch_` (rank), `ais_` (**Prompt Tracker**), `lmn_` (Local monitor),
+or `dsy_` (data sync). `getSchedule` returns one schedule with its `cadence`, `target`,
+`settings`, `next_run_at`, `last_run_status`, and `monthly_cost_estimate_cents`. Values that
+do not apply are `null`, and so is an unknown cost. New enum values can appear, so handle
+unknown ones.
 
 ## Preview and save a change
 
-Any change that can raise recurring cost is previewed first. Send the proposed
-schedule to `previewSchedule`:
+Preview any change that can raise recurring cost. Send the proposed schedule to
+`previewSchedule`:
 
 ```json
 {
@@ -40,31 +41,37 @@ schedule to `previewSchedule`:
 }
 ```
 
-Use `"operation": "create"` without `schedule_id` for a new schedule. The
-preview returns the cost before and after, the reasons for review, and your
-remaining capacity.
+To create one, use `"operation": "create"` without `schedule_id`. The preview returns the
+cost before and after, the reasons for review, and your remaining capacity.
 
-If `requires_review` is `true`, save with `createSchedule` or `updateSchedule`
-and add a `review` object with the preview's `preview_token`,
-`expected_revision`, and `window_start`. Without it, the save returns
-[`428 schedule_review_required`](/api/errors#schedule_review_required); with an
-expired, changed, or reused review, it returns
-[`409 schedule_review_stale`](/api/errors#schedule_review_stale). Changes that
-lower cost need no review.
+Save with `createSchedule` or `updateSchedule`. If `requires_review` is `true`, add a `review`
+object with the preview's `preview_token`, `expected_revision`, and `window_start`. Without
+it, you get [`428 schedule_review_required`](/api/errors#schedule_review_required). On
+[`409 schedule_review_stale`](/api/errors#schedule_review_stale), preview again.
 
 What each kind accepts:
 
-- **Rank:** Send `name`, `cadence`, and `settings`. Assign keywords separately (below).
-- **Prompt Tracker:** Send a `configuration` with prompt and provider connection IDs.
-  Turning it on still needs recurring payment approval.
-- **Data syncs, Search Console imports, page indexing, and Local monitors:**
-  Send only `state`. Page indexing needs a connected Search Console property
-  ([`409 data_sync_connection_required`](/api/errors#data_sync_connection_required))
-  and a non-zero budget. Turning a paused Local monitor back on needs approval in the app.
+- **Rank:** Send `kind: "rank"`, `name`, `cadence`, and optional `settings`.
+- **Prompt Tracker:** Send `kind: "ai"`, `name`, `cron`, `timezone`, and a `configuration`.
+  Build it from a fresh [run preview](/api/ai-tracking#preview-and-launch-a-run) and add a
+  UTC `deadline`. To turn it on, set `enabled: true` when creating or `state: "active"` when
+  updating.
+
+  In updates, send `kind` and only what changes. Turning a schedule on, or changing an
+  approved `cron` or `timezone`, needs the full `configuration`. If the schedule is on,
+  send top-level `consent: true` to approve the recurring payment.
+- **Domain Rating, sitemap fetches, page indexing, and Local monitors:** Send only `state`.
+  You cannot create these here. Resuming a Local monitor needs approval in the app.
+- **Search Console imports:** Read only. Pause or resume them in the app.
+
+Page indexing needs a connected Search Console property and an inspection budget above zero.
+
+Archiving a rank schedule makes its keywords manual. The API cannot restore archived
+schedules or archive data syncs.
 
 ## Schedule keywords
 
-Assign keywords to a rank schedule in one of three ways:
+Assign keywords to a rank schedule in any of these ways:
 
 | Where | Send |
 | - | - |
@@ -72,11 +79,10 @@ Assign keywords to a rank schedule in one of three ways:
 | `PATCH /keywords/{keyword_id}` | `schedule_id`. |
 | `POST /projects/{project_id}/keywords` | `schedule_id` on each keyword, or once on the `keywords` wrapper. All keywords in one request share one schedule. |
 
-Preview a bulk assignment with the same fields. For a single keyword, preview
-with `operation: "set_schedule"`, `keyword_ids: ["kw_..."]`, and `schedule_id`.
-To preview new keywords, use `operation: "create_keywords"` and the full create
-body as `keywords`. Add `review` when the preview asks for it. A keyword's
-`schedule` object reports its `schedule_id` and `schedule_state`.
+Preview a bulk assignment with the same fields. For one keyword, use
+`operation: "set_schedule"`, `keyword_ids: ["kw_..."]`, and `schedule_id`. For new keywords,
+use `operation: "create_keywords"` and the full create body as `keywords`. Add `review` if
+required.
 
 ## Related operations
 

@@ -3,19 +3,20 @@ title: "Architecture"
 description: "The parts of bisibility and how a rank check moves through them."
 ---
 
-bisibility runs as two processes, the app and the worker, on top of PostgreSQL,
-Valkey, and Temporal. Rank data comes from SERP providers you connect with your
-own credentials.
+bisibility runs as two programs, the app and the worker, on top of PostgreSQL,
+Valkey, and Temporal. Rank data comes from [SERP](/glossary#serp) providers you
+connect with your own accounts. On the hosted Cloud, we run everything, and you can
+also pay with [Credits](/glossary#credits).
 
 ## Components
 
 | Component | Role |
 | - | - |
 | App | The app provides the dashboard, REST API (`/api/v1`), MCP server, and live in-app notifications. |
-| Worker | The worker runs queued and scheduled rank checks, delivers alerts, and handles maintenance. It is optional for manual-only instances. |
-| PostgreSQL | PostgreSQL stores all durable data, including projects, keywords, schedules, rank checks, encrypted provider credentials, alerts, and the audit log. |
-| Valkey | Valkey supports rate limits, safe request retries (idempotency), and live notifications. Any Redis-compatible service works. |
-| Temporal | Temporal stores workflow state and task queues for the worker. It runs no bisibility code. |
+| Worker | The worker runs queued and scheduled rank checks, delivers alerts, and handles maintenance. Without it, you can only start checks by hand, alerts appear only in the app, and maintenance does not run. |
+| PostgreSQL | PostgreSQL stores all lasting data, including projects, keywords, schedules, rank checks, encrypted provider credentials, alerts, and the audit log. |
+| Valkey | Valkey holds short-lived data for rate limits, safe request retries (idempotency), and live notifications. Any Redis-compatible service works. |
+| Temporal | Temporal keeps the worker's list of jobs and their progress. It runs no bisibility code. |
 | Providers | These outside services supply SERP, keyword, backlink, analytics, and AI model data. See [Providers](/integrations). |
 
 ```mermaid
@@ -39,18 +40,18 @@ flowchart LR
   worker --> provider
 ```
 
-The MCP server calls the same REST API as other clients. Manual and scheduled
-checks use the same rank-check code, so checks behave the same way everywhere.
+Most MCP tools call the same REST API as other clients. Manual and scheduled
+checks run the same code, so they behave the same.
 
 ## How a scheduled check runs
 
 1. You create a schedule in **Schedules**. The app stores it in PostgreSQL,
    not in Temporal.
-2. The worker turns due schedules into runs and starts their rank checks in
-   batches.
-3. Each check tries your providers in priority order and falls back to the
-   next one on failure, within the project's budget.
-4. The result is saved, alert rules are evaluated, and notifications go out.
+2. When a run is due, the worker starts its rank checks in batches.
+3. Each check asks your first SERP provider. If that fails, it can try the next one
+   in the [fallback order](/integrations#serp-fallback-order), within the project's
+   budget.
+4. bisibility saves the result, checks your alert rules, and sends any alerts.
 
 With `SCHEDULER_DRIVER=none`, the app runs manual checks itself. With a worker,
 manual checks can stay queued while the worker or Temporal is down.
@@ -58,10 +59,13 @@ See [Temporal and scheduled checks](/self-hosting/temporal).
 
 ## Rank data retention
 
-Each check stores its position, ranking URL, and organic results for the
-lifetime of the project. It can also keep a normalized copy of the provider's
-search results page (`rank_checks.raw`), shown on the keyword detail page and
-readable with direct PostgreSQL access, but not through the REST API.
+Each check stores your position, ranking URL, and organic (unpaid) results. They stay
+until you delete the keyword or the project.
+
+A check can also keep a fuller copy of the results page, sometimes with the
+provider's own response. The keyword's detail page shows it, but the REST API does
+not return it. With direct PostgreSQL access, read `rank_checks.raw`. Only this
+copy expires:
 
 | Deployment | Results page retention |
 | - | - |
@@ -72,18 +76,21 @@ See [Database growth](/self-hosting/operations#database-growth).
 
 ## Alerts and notifications
 
-After a check is saved, each enabled alert rule is evaluated. A matching rule
-sends notifications through its configured channels (email or signed webhooks).
-Every delivery attempt is recorded. Slack tenant delivery is available as an API-only preview.
+After a check is saved, bisibility compares the result with each enabled rank rule.
+Alerts appear in **Alerts** and can also go out by email, signed
+[webhook](/glossary#webhook), or mobile push.
+
+For rank rules, Slack tenant delivery is available as an API-only preview.
 Workspace installation and channel management are not yet exposed in the
-dashboard. Finished checks and deliveries also appear as live in-app
-notifications.
+dashboard. See [Alerts](/guides/alerts).
 
 ## Adding a provider
 
-Each provider is one adapter with a kind: `serp` providers return positions and
-join the fallback chain. The other kinds (`analytics`, `enrichment`, and `model`)
-add data such as traffic or AI model answers and never set positions. A new search
-engine needs one new `serp` adapter registered in `lib/providers/registry.ts`.
-Scheduling, fallback, budgets, and alerts stay unchanged. For code conventions,
-see [Contributing](https://github.com/CorgiCorner/bisibility/blob/main/.github/CONTRIBUTING.md#code-conventions).
+Each provider has a kind and an adapter, the code that talks to it. `serp` providers
+return positions and join the fallback order. The other kinds (`analytics`,
+`enrichment`, and `model`) add data such as traffic and never set positions.
+
+A new source of rank data needs a `serp` adapter registered in
+`lib/providers/registry.ts` and an entry in `lib/providers/catalog-metadata.ts`.
+Scheduling, fallback, budgets, and alerts stay unchanged. For code conventions, see
+[Contributing](https://github.com/CorgiCorner/bisibility/blob/main/.github/CONTRIBUTING.md#code-conventions).

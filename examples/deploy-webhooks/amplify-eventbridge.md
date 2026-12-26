@@ -4,8 +4,8 @@ Amplify Hosting emits deployment status changes through EventBridge. Forward the
 raw event to bisibility with an EventBridge rule and API destination. Do not add
 an input transformer.
 
-Create an ingest hook in **Settings > Deploy webhooks**, then point the API
-destination at:
+In **Settings > Developers**, find **Deploy webhooks** and select **Add deploy hook**, then
+point the API destination at:
 
 ```text
 https://<your-instance>.example.com/api/ingest/deploy?provider=amplify

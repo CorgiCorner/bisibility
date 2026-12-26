@@ -4,54 +4,59 @@ description: "How the TypeScript, Python, and Go SDKs handle credentials, retrie
 ---
 
 Each SDK page shows the syntax for that language. This page explains the
-rules all three SDKs follow.
-
-## Known limits in current packages
-
-- The TypeScript SDK `0.14.1` skips its default timeout when you pass a
-  cancellation signal without a timeout. Set a timeout explicitly in that case.
-- The TypeScript SDK `0.14.1` can accept a successful response with missing
-  required fields or incorrect value types.
-- In the Python SDK `0.11.1`, the async method `run_rank_check_and_wait` can
-  return while the run is still queued. Await `run_rank_check`, then poll
-  rank history.
-- In all three SDKs, the wait helpers can return a check that is still running.
-  Poll until the matching `run_id` reaches a final status.
-- SDK models for instance imports support export schema v5. For newer export
-  files, use the app's [migration flow](/guides/migration).
+rules all three SDKs follow, as of TypeScript `0.26.0`, Python `0.22.0`, and Go
+`0.22.0`. Older versions can behave differently.
 
 ## Credentials and project selection
 
-SDKs send your project API key or personal access token as
-`Authorization: Bearer <token>`. Public operations omit it, and SDKs never
-forward credentials through a redirect.
+SDKs send your [project API key or personal access token](/sdks/overview#authenticate)
+as `Authorization: Bearer <token>`. Public operations omit it, and a redirect never
+passes it to another website.
 
-When you configure a project, SDKs send it as `X-Bisibility-Project` unless the
-request sets that header. This selects the project for personal access token
-calls whose route has no project ID.
+With a personal access token, set a project on the client or request when a call
+takes no project ID. The SDK sends it as `X-Bisibility-Project`.
 
 ## Identifiers
 
-Resource IDs are typed public IDs: a resource prefix, an underscore, and 24
-lowercase characters (`prefix_[a-z][a-z0-9]{23}`). SDKs reject any other format
-or the wrong prefix before sending the request. Locations use `location_key`.
-Cursors are opaque; pass them through unchanged.
+Most resources have a public ID: a type prefix, an underscore, and 24 lowercase
+letters or digits (`prefix_[a-z][a-z0-9]{23}`). Model Playground runs use a UUID,
+and locations use `location_key`. SDKs reject an ID in the wrong format before
+sending the request.
 
 ## Timeouts and cancellation
 
 Each attempt times out after 30 seconds unless you set another timeout or turn
-timeouts off. From TypeScript SDK `0.26.0` and Python and Go SDK `0.22.0`, a
-[keyword weak spots](/api/keyword-weak-spots) check waits up to 5 minutes,
-because a paid check of many keywords takes longer. Every retry gets a fresh
-timeout. Cancellation stops both an active request and a retry wait, using the
-language's normal cancellation mechanism.
+timeouts off. A [keyword weak spots](/api/keyword-weak-spots) check waits up to
+5 minutes, because a paid check of many keywords takes longer. Every retry gets
+a fresh timeout.
 
-Your headers override SDK defaults where the runtime allows it.
+Cancel a call in your language's usual way. This also stops a retry wait.
+
+## Wait for a rank check
+
+These methods start a rank check and wait for the result:
+
+| SDK | Method |
+| - | - |
+| TypeScript | `rankChecks.runAndWait` |
+| Python | `run_rank_check_and_wait` |
+| Go | `RunRankCheckAndWait` |
+
+The check they return has completed or failed, so read `status` before you use
+the position. After 2 minutes, unless you change the limit, they stop with a
+timeout error. The check may still finish, so read the
+[rank history](/api/rank-history) before you pay for another.
 
 ## Retries
 
-SDKs retry HTTP 429, HTTP 503, and network errors, but only for safe requests:
-GET, HEAD, PUT, DELETE, or any request with an `Idempotency-Key` header.
+SDKs retry network errors, HTTP 429 (too many requests), and HTTP 503 (service
+unavailable). They retry only requests that are safe to repeat. These are GET, HEAD,
+PUT, and DELETE requests, and any other request with an
+[`Idempotency-Key`](/api/overview#retry-writes-safely) header.
+
+Some calls that can cost money, such as a paid Model Playground run, are sent
+only once so you are not charged twice. SDKs also stop when a 503 error says a
+retry will not help.
 
 | Setting | Default |
 | - | - |
@@ -59,34 +64,47 @@ GET, HEAD, PUT, DELETE, or any request with an `Idempotency-Key` header.
 | Wait between retries | `0.5 s * 2^attempt`, at most 8 seconds |
 | `Retry-After` header | Replaces the wait, at most 60 seconds |
 
-## Client identification
+## Headers
 
-SDKs send `bisibility-sdk-<lang>/<version>` as `X-Bisibility-Client`, and as
-`User-Agent` when the runtime allows it and you have not set one.
+You can add your own headers, but the SDK always sets the credential and
+`X-Bisibility-Client`, which holds `bisibility-sdk-<lang>/<version>`. It also sends
+that as `User-Agent` when the runtime allows it and you have not set one.
 
 ## Responses and errors
 
-SDKs report a decoding error when they detect a malformed success response.
-They read error bodies as [problem details](/api/errors).
+All SDK errors share one base type you can catch:
 
-All SDK errors share one base type you can catch. Configuration, API, network,
-and decoding errors derive from it. API errors expose the status, problem
-details, request method and URL, response headers, and helpers for rate limits,
-not-found responses, and `Retry-After`. SDKs remove `Authorization`, `Cookie`,
-`Proxy-Authorization`, `Set-Cookie`, `X-Api-Key`, and `X-Auth-Token` from the
-headers they attach to errors.
+| Error | What it means |
+| - | - |
+| Configuration | A setting, credential, or ID is missing or in the wrong format. |
+| API | The API answered with an error, for example because a key was revoked. |
+| Network | The request timed out or got no complete answer. |
+| Decoding | The API reported success, but the SDK could not read the answer. |
+| Timeout | A wait, such as for a rank check, ran out. |
+
+In Python, most IDs in the wrong format raise the built-in `ValueError` instead,
+so catch it separately.
+
+API errors expose the status, [problem details](/api/errors), request method and
+URL, and response headers. They have helpers for rate limits, not-found responses,
+and `Retry-After`. To keep secrets out of logs, SDKs remove `Authorization`,
+`Cookie`, `Proxy-Authorization`, `Set-Cookie`, `X-Api-Key`, and `X-Auth-Token`
+from those headers.
 
 ## Pagination
 
-Cursor-paginated lists return items in `data` and the next cursor in
-`meta.next_cursor`. Iterators keep your filters, change only `cursor`, return
-items in server order, and stop when `next_cursor` is null.
+Most long lists return items in `data` and a cursor for the next page in
+`meta.next_cursor`. Pass the cursor back unchanged, or use an iterator to read
+every page with the same filters.
+
+Some lists, such as [Domain Overview](/api/domain-overview) keywords, have no
+cursor. Raise `offset`, the number of rows to skip.
 
 ## Sync and async clients
 
-Where an SDK has both, the sync and async clients offer the same operations,
-options, errors, and types. Async clients use non-blocking requests and
-provide async iterators for cursor-paginated lists.
+The Python SDK has a sync and an async client with the same operations, options,
+errors, and types. The async client lets your program do other work while it
+waits.
 
 ## Coverage
 

@@ -3,9 +3,10 @@ title: "Deploy webhooks"
 description: "Send successful deployments to the project timeline as signals."
 ---
 
-A deploy webhook turns each successful deployment into a `deploy.completed`
-[signal](/api/signals) on the project timeline, so rank and traffic changes line
-up with what you deployed. Your hosting provider or CI calls one endpoint:
+A deploy webhook turns each successful deploy into a `deploy.completed`
+[signal](/api/signals) on the project timeline. You can then see if rankings or
+traffic changed after it. Your hosting provider or CI (the tool that builds and
+publishes your site) calls one [endpoint](/glossary#endpoint):
 
 ```text
 POST https://<your-instance>/api/ingest/deploy
@@ -15,11 +16,13 @@ On the hosted Cloud, use `https://eu.bisibility.com/api/ingest/deploy`.
 
 ## Create a hook
 
+You need the Admin or Owner role.
+
 1. Open **Settings > Developers** and find **Deploy webhooks**.
 2. Select **Add deploy hook**, enter a label, then select **Create webhook**.
 3. Copy the token. It is shown only once.
 
-Create one hook per source, so you can rotate or disable each one separately.
+Create one hook per source, so you can rotate or disable each on its own.
 
 ## Authenticate
 
@@ -32,17 +35,18 @@ Authorization: Bearer <ingest-hook-token>
 Use `?token=<ingest-hook-token>` only when the source cannot send custom headers.
 Query tokens can appear in proxy, CDN, and access logs.
 
-bisibility does not verify provider-native webhook signatures. The ingest token
-is the only authentication performed by this endpoint, so keep it secret and
-rotate it if it leaks.
+bisibility does not check providers' own webhook signatures. The ingest token
+is the only authentication, so keep it secret. If it leaks, select **Rotate token**
+in the hook's menu. The old token stops working, so update your provider.
 
-Two limits apply: 60 anonymous requests per client address per minute, checked
-before the token, then 600 authenticated requests per hook per minute. Either
-limit returns `429` with retry headers.
+Two default limits apply. Going over either one returns `429` with retry headers:
+
+- 60 anonymous requests per client address per minute, checked before the token.
+- 600 authenticated requests per hook per minute.
 
 ## Connect your provider
 
-Add `provider` to the URL so bisibility reads that provider's payload:
+Add `provider` to the URL so bisibility can read that provider's payload:
 
 | Provider | Setup | URL |
 | - | - | - |
@@ -50,13 +54,14 @@ Add `provider` to the URL so bisibility reads that provider's payload:
 | Netlify | Outgoing deploy notification for **Deploy ready**. Netlify cannot send headers, so add `&token=...`. | `/api/ingest/deploy?provider=netlify&token=<ingest-hook-token>` |
 | AWS Amplify | EventBridge rule for successful deployments, with an API destination that sends the raw event and the `Authorization` header. | `/api/ingest/deploy?provider=amplify` |
 
-Step-by-step setups, including the AWS CLI commands for Amplify, are in the
-[deploy webhook examples](https://github.com/CorgiCorner/bisibility/tree/main/examples/deploy-webhooks).
+The [deploy webhook examples](https://github.com/CorgiCorner/bisibility/tree/main/examples/deploy-webhooks)
+show each step, including the AWS CLI commands for Amplify.
 
 ## Send a generic event
 
 Any deploy system that can run `curl` can send the generic format (omit
-`provider`):
+`provider`). Send it only after a deployment succeeds: each generic event
+counts as a success.
 
 ```bash
 curl -X POST 'https://<your-instance>/api/ingest/deploy' \
@@ -70,6 +75,8 @@ curl -X POST 'https://<your-instance>/api/ingest/deploy' \
   }'
 ```
 
+Send at least one of these fields:
+
 | Field | Type | Description |
 | - | - | - |
 | `deployment_id` | string | Deployment identifier. `deploymentId` also works. |
@@ -79,11 +86,13 @@ curl -X POST 'https://<your-instance>/api/ingest/deploy' \
 
 ## Verify
 
-A `202` response confirms receipt. Only a successful deployment that is not a
-duplicate adds a timeline signal. Repeating the same deployment identifier
-with the same hook within 60 minutes returns `202` with
-`{"ok":true,"duplicate":true}` and adds no second signal. Successful
-deployments without an identifier always count as new.
+Select **Send test** next to the hook. This adds a real signal, and **View signal**
+opens it in [Annotations](/guides/annotations).
+
+For a real deployment, a `202` response confirms receipt. If the same hook sends the
+same deployment ID again within 60 minutes, you get `202` with
+`{"ok":true,"duplicate":true}` and no second signal. A successful
+deployment with no ID always counts as new.
 
 | Status | Meaning |
 | -: | - |

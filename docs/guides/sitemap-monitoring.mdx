@@ -3,29 +3,34 @@ title: "Sitemap monitoring"
 description: "Track URLs added to, removed from, or updated in your XML sitemap."
 ---
 
-Sitemap monitoring reads your sitemap once a day and records which URLs were added,
-removed, or updated. It needs no provider and no Search Console connection.
+A sitemap is a file that lists the pages you want search engines to find. Once a day,
+bisibility reads yours and records which URLs were added, removed, or updated.
+
+You do not need a provider or a Search Console connection. On the hosted Cloud, the daily
+read needs a paid plan or trial. On a self-hosted instance,
+[turn it on first](#turn-on-the-daily-read-self-hosted).
 
 ## How it works
 
-bisibility reads `https://<project-domain>/sitemap.xml` and follows redirects, so the path
-can redirect to a sitemap index. It does not look in `robots.txt` or try other paths. A
-project without a domain is skipped.
+bisibility reads `https://<project-domain>/sitemap.xml` and follows redirects. The path
+can lead to a sitemap index (a list of other sitemaps). bisibility does not look in
+`robots.txt` or try other paths. A project without a domain is skipped.
 
-The first successful read stores a baseline. Each later read compares URLs with the
-previous one and detects:
+The first successful read saves a starting list. Each later read is compared with the
+previous one and finds:
 
 - added URLs
 - removed URLs
-- URLs whose `<lastmod>` value changed
+- URLs whose `<lastmod>` value (the last update date) changed
 
-Changes appear in [Annotations](/guides/annotations) as **Sitemap** entries, and the
+Changes appear in [Annotations](/guides/annotations) as **Sitemap** entries. The
 **Sitemap** column on [Pages](/guides/pages) shows whether each URL is listed. Sitemap
-changes do not trigger alert rules. Snapshots are kept for 90 days.
+changes do not trigger alert rules. Saved lists are kept for 90 days.
 
 ## Turn on the daily read (self-hosted)
 
-Run the worker and set these variables:
+Run the [worker](/glossary#worker) and set these
+[environment variables](/glossary#environment-variable):
 
 | Variable | Behavior |
 | - | - |
@@ -44,15 +49,16 @@ See [Self-hosting](/self-hosting) for worker setup.
 | Timeout | 10 seconds per file |
 | User agent | `bisibility Sitemap Sync/1.0` |
 
-Changes beyond these limits are not detected. Large sites that split their sitemap into
-many files can exceed them.
+Changes past the URL and child sitemap limits are not detected.
 
 ## Troubleshoot
 
-If a read fails, the previous snapshot stays and no changes are recorded. Common causes:
-the sitemap is not at `/sitemap.xml`, the XML is malformed, or the file declares a document
-type or an unrelated namespace.
+If a read fails, the last saved list stays and no changes are recorded. Common causes:
+
+- The sitemap is not at `/sitemap.xml`.
+- A file is too large or loads too slowly.
+- The XML is malformed, or it declares a document type or an unrelated main namespace.
 
 ## Next step
 
-Read sitemap changes next to rank moves in [Annotations](/guides/annotations).
+See sitemap changes next to your other site changes in [Annotations](/guides/annotations).

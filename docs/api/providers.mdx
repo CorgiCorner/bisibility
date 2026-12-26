@@ -3,11 +3,12 @@ title: "Provider connections"
 description: "Connect, test, order, and disconnect a project's providers over the REST API."
 ---
 
-A provider is an outside data service, such as a SERP, analytics, or AI model
-service. These routes manage a project's provider connections, the same ones
-you see on the **Providers** page. Listing requires the `read` scope. Connecting,
-testing, changing, and disconnecting require the `write` scope and an admin or owner
-role.
+These routes manage the same [provider](/glossary#provider) connections as the
+**Providers** page.
+
+Listing needs the `read` [scope](/authentication#permission-levels). Everything else
+needs the `write` scope and an admin or owner role. On the hosted Cloud, you also
+need a paid plan to connect or test any provider except Google Search Console.
 
 ## Connect a provider
 
@@ -19,33 +20,38 @@ curl "$BISIBILITY_BASE_URL/projects/prj_a00000000000000000000000/providers/opena
   -d '{ "credentials": { "api_key": "'"$OPENAI_API_KEY"'" } }'
 ```
 
-Each provider's credential fields are listed in [Providers](/integrations).
-bisibility stores credentials encrypted and never returns them. Run
-`testProviderConnection` with the same body to check credentials without saving
-them. Check for `ok: true` on success. The `message` varies by provider.
+bisibility saves the credentials only if they pass a test. They are stored
+encrypted and never returned. On the hosted Cloud, connecting your own key to a
+provider that runs on [Credits](/glossary#credits) switches it to that key.
 
-- **Model providers:** `openai`, `anthropic`, `openrouter`, and `vercel_ai_gateway`.
-  The provider bills your account directly.
-  Model connections reject `cost_per_check` on connect.
-  Priority does not select or reorder Model Playground columns: you choose
-  the provider and model per column in [Model Playground](/guides/model-playground).
-- **Cost per check:**
-  SERP and data providers can set `cost_per_check` on connect.
-  Change costs and rates later in the app.
-- **Plausible:** `credentials.login` is the site ID (such as `example.com`, the
-  project domain by default) and `credentials.api_key` is the Stats API token.
+To check credentials without saving them, send the same body to
+`testProviderConnection`. `ok: true` means they work. Otherwise, `message` says why.
 
-PATCH updates only `enabled` and `priority` for every provider. It does not
-update costs.
+Most services need only `credentials.api_key`; [Providers](/integrations) explains
+where to get it. These differ:
+
+- **DataForSEO:** `credentials.login` is the API login and `credentials.secret` is
+  the API password.
+- **Plausible:** `credentials.login` is the site domain (the project domain by
+  default) and `credentials.api_key` is the Stats API token.
+- **Google Search Console and Google Analytics 4:** connect them in the app, with
+  a Google sign-in.
+- **Model providers:** `openai`, `anthropic`, `openrouter`, and `vercel_ai_gateway`
+  bill your account directly and reject `cost_per_check`. `priority` has no effect
+  in [Model Playground](/guides/model-playground).
+
+[SERP](/glossary#serp) and data providers can set `cost_per_check` on connect. Change costs later in
+the app, because `updateProviderSettings` updates only `enabled` and `priority`.
 
 ## Order SERP providers
 
-SERP providers form a fallback chain, tried from top to bottom. A new SERP
-connection joins at the bottom and starts enabled only if no other SERP
-connection is enabled. For a new SERP connection, `connectProvider` ignores
-`enabled` and `priority`. Set them afterward with `updateProviderSettings`.
-`priority: 0` moves a provider to the top. Reconnecting without `priority`
-keeps its place.
+Enabled SERP providers form a [fallback chain](/integrations#serp-fallback-order),
+tried from top to bottom. A new SERP connection joins at the bottom. It starts
+enabled only if no other SERP connection is enabled.
+
+`connectProvider` ignores `enabled` and `priority` for a new SERP connection. Set
+them afterward with `updateProviderSettings`; `priority: 0` moves a provider to the
+top. Reconnecting without `priority` keeps its place.
 
 ## Related operations
 

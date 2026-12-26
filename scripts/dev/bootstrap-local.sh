@@ -79,5 +79,5 @@ echo "    App:          http://localhost:3000"
 echo "    Temporal UI:  http://localhost:8233  (scheduled checks worker included)"
 echo
 echo "PostgreSQL is reachable only inside the Compose network."
-echo "For deliberate host access, use: docker compose -f compose.yaml -f docker-compose.debug.yml up -d"
+echo "For deliberate host access, use: docker compose -f compose.yaml -f compose.worker.yaml -f compose.temporal.yaml -f docker-compose.debug.yml up -d"
 echo "Sign in at http://localhost:3000 with demo@acme.dev and OTP 000000."

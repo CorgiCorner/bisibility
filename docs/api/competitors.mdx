@@ -3,10 +3,11 @@ title: "Competitors"
 description: "Add, list, and remove the competitor domains tracked for a project."
 ---
 
-Competitors are domains you compare your rankings against. Their metrics come
+Competitors are domains you compare your rankings with. Their metrics come
 from your existing rank checks, so adding one sends no provider request.
-Listing requires the `read` scope, adding requires the `write` scope, and
-removing requires an admin or owner role.
+Listing requires the `read` [scope](/authentication#permission-levels) and
+adding requires the `write` scope. Removing requires the `write` scope and the
+admin or owner role.
 
 ```bash
 curl "$BISIBILITY_BASE_URL/projects/prj_a00000000000000000000000/competitors" \
@@ -16,14 +17,17 @@ curl "$BISIBILITY_BASE_URL/projects/prj_a00000000000000000000000/competitors" \
   -d '{ "domain": "competitor.example", "label": "Competitor" }'
 ```
 
-Remove a competitor through the project route or the short
-`/competitors/{competitor_id}` route; both do the same thing.
+The label is optional. The response includes the competitor's ID.
 
-Competitor reports compare one market and device at a time. A market is a
-location and language pair, so `ES` (Spanish) and `ES@en` (English) stay
-separate. Share of voice requires search volume. If **Keyword Research** does
-not support a market's language, you can still track that market but cannot
-select it for competitor reports. See [Markets and languages](/markets).
+Remove a competitor through the project route or the short
+`/competitors/{competitor_id}` route; both do the same thing. This also turns off
+any [alert rule](/guides/alerts) that watches only that domain.
+
+Competitor reports compare one [market](/markets) and device at a time. A market
+is a location and language pair, so `ES` (Spanish) and `ES@en` (English) stay
+separate. If **Keyword Research** does not support a market, you can still track
+keywords there but cannot select it for these reports. For other limits and share
+of voice, see [Read the report](/guides/competitors#read-the-report).
 
 ## Related operations
 

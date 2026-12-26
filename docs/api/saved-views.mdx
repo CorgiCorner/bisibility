@@ -3,22 +3,28 @@ title: "Saved views"
 description: "Save, list, and delete named filter views for keywords and competitors."
 ---
 
-A saved view stores a named set of filters and display settings for the
-**Rank Tracker** keyword list or the **Competitors** report. It changes no data: deleting a
-view leaves keywords untouched. Listing requires the `read` scope. Saving and
-deleting require the `write` scope. To delete a view, you also need an admin or owner role
-unless you use your personal access token to delete a view you created.
+A saved view stores a named set of filters for the **Rank Tracker** keyword list or the
+**Competitors** report. Deleting a view leaves your keywords untouched. The API covers only
+project views, which every member can see. For personal views, see
+[Saved views](/guides/saved-views).
+
+Listing needs the `read` [scope](/authentication#permission-levels). Saving and deleting need
+`write`. To delete a view, you also need the admin or owner role, unless you created it and
+use your [personal access token](/api/personal-access-tokens).
 
 | Field | Description |
 | - | - |
-| `name` | 1 to 48 characters. Unique per project and surface. |
-| `surface` | `keywords` (default) or `competitors`. |
-| `config` | The view's settings. A competitor view uses `version: 1`, an exact location and device, filters, and excluded keyword IDs. |
+| `name` | 1 to 48 characters. Names can repeat, so identify a view by its `id`. |
+| `surface` | The screen it belongs to: `keywords` (default) or `competitors`. |
+| `config` | The settings, with `version: 1`. Keyword views take `filters`, `search`, and a `lens` (location and device). Competitor views take `filters` and a `scope`: `engine: "google"`, one `location_id`, and one `device`. |
 
-A keyword view and a competitor view can share a name. List one surface at a
-time with `GET /projects/{project_id}/saved-views?surface=competitors`. Delete
-through the project route or the short `/saved-views/{view_id}` route; both do
-the same thing.
+A project can hold 50 project views per surface. At the limit, saving returns `409`.
+
+List competitor views with `GET /projects/{project_id}/saved-views?surface=competitors`.
+Without `surface`, you get only keyword views.
+
+Both delete routes below do the same thing. With a personal access token, the short one may
+need a [project selection](/authentication#project-selection).
 
 ## Related operations
 

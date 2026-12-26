@@ -3,16 +3,15 @@ title: "Agent permissions"
 description: "What each scope allows, how the consent screen works, and how to revoke an agent's access."
 ---
 
-An AI client gets only the scopes you approve, and never more than your own
-role allows in a project. Project API keys and personal access tokens use the
-same `read`, `write`, and `admin` permission levels.
+An AI agent gets only the [scopes](/glossary#scope) you approve, and never more than
+your own role allows in a project. Project API keys and personal access tokens use
+the same three main levels: `read`, `write`, and `admin`.
 
 ## Scopes
 
-Each level includes the one before it: `write` includes `read`, and `admin`
-includes `write`. A personal access token is also capped by your role, so a
-viewer stays at `read` even with an `admin` token. Only a project owner can
-delete a project.
+Choose `read` if the agent only needs to answer questions about your data. Each
+level includes the one before it: `write` includes `read`, and `admin` includes
+`write`.
 
 | Scope | What it allows | Example tools |
 | - | - | - |
@@ -23,18 +22,20 @@ delete a project.
 | `openid`, `profile`, `email` | Confirm who you are. | None |
 | `offline_access` | Keep access renewed until you revoke it. | None |
 
-`create_personal_token` also requires the agent to use an `admin` personal
-access token.
+If you are a viewer in a project, the agent can only read there, even with
+`admin` access. Only a project owner can delete a project.
+
+`create_personal_token` does not work with a project API key.
 
 ## Consent screen
 
-When a client connects with OAuth, bisibility shows a consent screen before it
-grants anything. The request expires after 5 minutes; an expired request grants
-nothing.
+When an app connects with [OAuth](/glossary#oauth), bisibility first asks for your
+approval. The request expires after 5 minutes. If it does, nothing is approved, and
+you can start again from your app.
 
 1. **Check who is asking.** Approve only a connection you started yourself.
-   For the official CLI and app, approve or decline the requested scopes
-   together. The choices below apply only to automatically registered clients,
+   For the official CLI and app, you approve or decline all requested scopes
+   together. The choices below appear only for automatically registered apps,
    which bisibility has not reviewed.
 2. **Pick an access level** if the screen offers more than one.
 
@@ -44,19 +45,21 @@ nothing.
    | **Read and write** | `read`, `write` |
    | **Full access** | `read`, `write`, `admin` |
 
-   The default is **Read and write** if the client requests it. Otherwise,
-   the default is **Read only**.
+   The default is **Read and write** if the app asks for it. Otherwise, it is
+   **Read only**. Write access lets the app run paid checks.
 3. **Leave API token creation off** unless you need it. The **Allow this app to
-   create API tokens** checkbox appears when the client asks for `tokens:write`
-   or `admin`. It starts unchecked. Checking it adds `tokens:write` only if the
-   client requested that scope. Selecting **Full access** does not check this box.
+   create API tokens** checkbox appears when the app asks for `tokens:write` or
+   `admin`, and it starts unchecked. Checking it adds `tokens:write` only if the
+   app asked for that scope. Leaving it off does not limit **Full access**, which
+   still includes every `admin` tool above.
 
-The screen never adds a scope the client did not request. ChatGPT connections
+The screen never adds a scope the app did not ask for. ChatGPT connections
 are always limited to read-only access.
 
-The access token lasts 1 hour. With `offline_access`, the client renews it for
-up to 30 days at a time until you revoke access. The **Technical details**
-section shows the client ID, redirect URI, scopes, and expiration times.
+The access token lasts 1 hour. With `offline_access`, the app renews it until
+you revoke access. If it does not renew for 30 days, you need to connect it
+again. **Technical details** on the consent screen shows the exact scopes and
+expiration times.
 
 ## Tokens an app creates
 
@@ -69,13 +72,13 @@ These tokens keep working after you disconnect the app unless you revoke them to
 
 | To stop | Do this |
 | - | - |
-| An OAuth app | Open **Account > Security > Connected apps** and select **Revoke**. You can revoke linked API tokens at the same time. |
-| A personal access token, including one an app created | Open **Account > Security** and revoke it. Or call `DELETE /api/v1/me/tokens/{token_id}`. |
-| A project API key | Revoke it in the project's **Settings**. See [API keys](/api/api-keys). |
-| A browser session | Open **Account > Security**. This does not revoke tokens. |
+| An OAuth app | Open **Account > Security > Connected apps** and select **Revoke**. If bisibility lists API tokens the app created, you can revoke them at the same time. |
+| A personal access token, including one an app created | Open **Account > Security > Personal access tokens** and revoke it. Or call `DELETE /api/v1/me/tokens/{token_id}`. |
+| A project API key | In the project, open **Settings > Developers > API keys** and revoke it. See [API keys](/api/api-keys). |
+| A browser session | Open **Account > Security** and revoke it. This does not revoke tokens. |
 
-A revoked API token is rejected on its next call. An OAuth access token that
-was already issued keeps working until it expires, at most 1 hour later.
+A revoked API token or key is rejected on its next call. A connected app can keep
+working for up to 1 hour, until the access token it already has expires.
 
-See [Personal access tokens](/api/personal-access-tokens) for permission levels,
+See [Personal access tokens](/api/personal-access-tokens) for creation,
 expiration, and storage.

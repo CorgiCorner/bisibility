@@ -3,7 +3,14 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { buildEnvironment, buildNodeOptions, runBuild, typecheckArguments } from "./run-build.mjs";
+import {
+  availableMemoryBytes,
+  buildEnvironment,
+  buildNodeOptions,
+  runBuild,
+  typecheckArguments,
+  wholeProgramMinimumBytes,
+} from "./run-build.mjs";
 import { runTypecheck } from "./run-typecheck.mjs";
 import {
   buildTypecheckSlices,
@@ -11,6 +18,7 @@ import {
   nextAmbientInclude,
   sharedTypecheckFiles,
   typecheckPartitionErrors,
+  wholeTypecheckProgram,
   writeTypecheckProjects,
 } from "./typecheck-slices.mjs";
 
@@ -87,6 +95,61 @@ test("typecheck slices cover each source file once", () => {
   assert.equal(analytics, integrations);
 });
 
+const readInclude = (project) => JSON.parse(fs.readFileSync(project, "utf8")).include;
+
+test("the whole program checks exactly the files of all slices", () => {
+  const slices = writeTypecheckProjects().map((project) => JSON.parse(fs.readFileSync(project, "utf8")));
+  const projects = writeTypecheckProjects(process.cwd(), { whole: true });
+  assert.equal(projects.length, 1);
+  const whole = JSON.parse(fs.readFileSync(projects[0], "utf8"));
+  assert.deepEqual(
+    [...whole.include].sort(),
+    [...new Set(slices.flatMap((slice) => slice.include))].sort(),
+  );
+  for (const { include: _include, ...settings } of slices) {
+    const { include: _wholeInclude, ...wholeSettings } = whole;
+    assert.deepEqual(wholeSettings, settings);
+  }
+  const shared = new Set(sharedTypecheckFiles());
+  assert.deepEqual(
+    wholeTypecheckProgram().files.sort(),
+    listTypecheckSourceFiles().filter((file) => !shared.has(file)),
+  );
+});
+
+test("available memory decides between one program and slices", () => {
+  const check = (availableBytes) => {
+    const calls = [];
+    const status = runTypecheck({
+      availableBytes,
+      env: { GOMEMLIMIT: "6GiB" },
+      spawn: (...args) => {
+        calls.push({ project: args[1].at(-1), env: args[2].env });
+        return { status: 0 };
+      },
+    });
+    assert.equal(status, 0);
+    return calls;
+  };
+  const whole = check(wholeProgramMinimumBytes);
+  assert.equal(whole.length, 1);
+  assert.ok(readInclude(whole[0].project).length > buildTypecheckSlices().length);
+  assert.equal(whole[0].env.GOMEMLIMIT, "10GiB");
+  assert.equal(whole[0].env.GOMAXPROCS, String(os.availableParallelism()));
+  const sliced = check(wholeProgramMinimumBytes - 1);
+  assert.equal(sliced.length, buildTypecheckSlices().length);
+  for (const { env } of sliced) {
+    assert.equal(env.GOMEMLIMIT, "6GiB");
+    assert.equal(env.GOMAXPROCS, "2");
+  }
+  assert.ok(availableMemoryBytes() <= os.totalmem());
+});
+
+test("a type error in the whole program fails the check", () => {
+  assert.equal(runTypecheck({ availableBytes: wholeProgramMinimumBytes, env: {}, spawn: () => ({ status: 2 }) }), 2);
+  assert.equal(runTypecheck({ availableBytes: wholeProgramMinimumBytes, env: {}, spawn: () => ({ status: null }) }), 1);
+});
+
 test("a new directory lands in exactly one slice", () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "ci-typecheck-"));
   const files = [
@@ -117,8 +180,7 @@ test("a new directory lands in exactly one slice", () => {
     assert.ok(sharedTypecheckFiles(root).includes(declaration));
     const projects = writeTypecheckProjects(root);
     for (const project of projects) {
-      const include = JSON.parse(fs.readFileSync(path.join(root, project), "utf8")).include;
-      assert.ok(include.includes(`../../../${declaration}`));
+      assert.ok(readInclude(path.join(root, project)).includes(`../../../${declaration}`));
     }
     const { uncovered, duplicates } = typecheckPartitionErrors(root);
     assert.deepEqual(uncovered, []);

@@ -228,7 +228,7 @@ export function compareRows(opts: {
     },
     {
       ...COMPARE_CRITERIA.serpData,
-      bisibility: cell("paid", "Paid directly to provider"),
+      bisibility: cell("paid", "Paid to provider, or Credits on Cloud"),
       competitor: opts.serpData ?? cell("paid", "Bundled"),
     },
     {

@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.57.2] - 2026-12-26
+
+### Changed
+
+- Rewrote the documentation in plain language, with direct glossary links and the costs and limits that were missing.
+
 ## [0.57.1] - 2026-12-24
 
 ### Changed

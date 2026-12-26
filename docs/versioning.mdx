@@ -1,11 +1,11 @@
 ---
 title: "Versioning and support"
-description: "How bisibility app, REST API, and client versions relate, and what is supported."
+description: "How the bisibility app, REST API, and client versions relate, and what is supported."
 ---
 
-The app, the REST API, and each client package (SDKs, CLI, and MCP server)
-have their own version numbers. An app release does not set the version of any
-client package.
+The app, the REST API, and each client package ([SDKs](/glossary#sdk), CLI, and
+[MCP server](/glossary#mcp-server)) have their own version numbers. A new app
+release does not change the version of any client package.
 
 ## How versions relate
 
@@ -15,33 +15,34 @@ client package.
 | REST API | `v1`, served at `/api/v1` | `apiVersions` in `GET /capabilities` |
 | Client packages | Independent release numbers | Each package registry and changelog |
 
-Every listed client targets REST API `v1`. You can declare the version with the
-optional `Bisibility-API-Version: v1` header. An unsupported value returns
-`409 Conflict` with the
+Every client package on this page works with REST API `v1`. You can request the
+version with the optional `Bisibility-API-Version: v1` header. An unsupported
+value returns `409 Conflict` with the
 [`unsupported_api_version`](/api/errors#unsupported_api_version) error.
 
 ## Support policy
 
-bisibility is pre-1.0, so breaking changes can still ship in a minor release.
+bisibility is pre-1.0, so even a minor release, such as 0.57 after 0.56, can
+include a breaking change. It may require you to update your setup or code, so
+read the changelog before you upgrade.
 
-- Additive changes, such as new fields, endpoints, or optional parameters, can
-  ship in any app release without a new API version.
-- Breaking changes are listed in the changelog of the part that changed, and the
-  affected guide or reference describes the replacement.
-- Only one API version, `v1`, is served. Follow its current documentation.
-- Only the latest app release receives security fixes. See the
+- The changelog of the changed part lists breaking changes. The affected docs
+  page describes the replacement.
+- Additions, such as new fields, endpoints, or optional parameters, can ship in
+  any app release without a new API version.
+- `v1` is the only API version available today.
+- Only the latest app release gets security fixes. See the
   [Security Policy](https://github.com/CorgiCorner/bisibility/blob/main/.github/SECURITY.md)
   and [Upgrades](/self-hosting/upgrades).
 
 ## Docs-tested versions
 
-These are the exact versions the runnable examples in this documentation are
-checked against. Later releases may also work. [Client versions](/compatibility)
-lists the checked releases.
+We check the runnable examples in these docs against these exact versions. Later
+releases may also work. [Client versions](/compatibility) has download links.
 
 | Component | Distribution | Docs-tested version | API contract | Runtime | Test artifact | Last verified |
 | - | - | - | - | - | - | - |
-| App | bisibility | `0.57.1` | `v1` | Node 22 | `package.json` | 2026-12-24 |
+| App | bisibility | `0.57.2` | `v1` | Node 22 | `package.json` | 2026-12-26 |
 | REST API | `/api/v1` | `v1` | `v1` | HTTP | `docs/openapi.snapshot.json` | 2026-09-12 |
 | TypeScript SDK | `@bisibility/sdk` | `0.14.1` | `v1` | Node 18+ | `examples/ts/package.json` | 2026-10-07 |
 | Python SDK | `bisibility` | `0.11.1` | `v1` | Python 3.10+ | `examples/python/requirements.txt` | 2026-10-07 |
@@ -51,15 +52,15 @@ lists the checked releases.
 
 ## API base URL
 
-Set `BISIBILITY_BASE_URL` to the API root of your instance. The CLI reads it
-directly. The examples use it to build REST request URLs or configure SDK clients.
+Save the [API root](/api/overview#base-url) as `BISIBILITY_BASE_URL`. The CLI, the
+local MCP server, and the examples in these docs use it.
 
 ```bash
 export BISIBILITY_BASE_URL="https://<region-host>/api/v1"
 ```
 
-On the hosted Cloud, call the regional host directly; the
-[API overview](/api/overview) shows it.
+Replace `<region-host>` with the regional host on the hosted Cloud, or with your
+own host name if you self-host.
 
 ## Next step
 

@@ -1,10 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
 
-// One tsc project peaks above 8 GiB RSS. Each slice is its own program with the
-// same compiler options. Files are walked, then packed into area bins so a new
-// directory is checked without editing this file. Caps are source-file counts
-// from groups that stayed near 2.6 to 3.2 GiB; larger mixes reached 5 GiB.
+// One tsc project peaks above 8 GiB RSS, so a machine without that much memory
+// checks slices. Each slice is its own program with the same compiler options.
+// Files are walked, then packed into area bins so a new directory is checked
+// without editing this file. Caps are source-file counts from groups that
+// stayed near 2.6 to 3.2 GiB; larger mixes reached 5 GiB.
 export const typecheckExcludes = [
   "node_modules",
   ".next",
@@ -168,6 +169,16 @@ export function buildTypecheckSlices(root = process.cwd()) {
   return slices;
 }
 
+// One program over the paths of every slice, so both ways check the same files.
+export function wholeTypecheckProgram(root = process.cwd()) {
+  const slices = buildTypecheckSlices(root);
+  return {
+    name: "whole-program",
+    paths: [...new Set(slices.flatMap((slice) => slice.paths))],
+    files: slices.flatMap((slice) => slice.files),
+  };
+}
+
 const configPrefix = "../../../";
 const nextAmbientFileName = "next-ambient.d.ts";
 const nextAmbientSource = `/// <reference types="next" />
@@ -182,9 +193,9 @@ export function nextAmbientInclude() {
   );
 }
 
-export function includePatternsFor(slice, root = process.cwd()) {
+export function includePatternsFor(slice, shared) {
   return [
-    ...sharedTypecheckFiles(root),
+    ...shared,
     ...slice.paths.flatMap((entry) => patternsFor(entry)),
   ];
 }
@@ -197,20 +208,22 @@ function toConfigPattern(entry) {
   return path.posix.join(configPrefix, entry);
 }
 
-export function writeTypecheckProjects(root = process.cwd()) {
+export function writeTypecheckProjects(root = process.cwd(), { whole = false } = {}) {
   const directory = path.join(root, "node_modules", ".cache", "ci-typecheck");
   fs.mkdirSync(directory, { recursive: true });
   // Same Next ambient references as next-env.d.ts. The .next/types imports stay
   // in that file, which the walk picks up only after it exists.
   fs.writeFileSync(path.join(directory, nextAmbientFileName), nextAmbientSource);
-  return buildTypecheckSlices(root).map((slice) => {
+  const shared = sharedTypecheckFiles(root);
+  const programs = whole ? [wholeTypecheckProgram(root)] : buildTypecheckSlices(root);
+  return programs.map((slice) => {
     const config = {
       extends: path.posix.join(configPrefix, "tsconfig.json"),
       compilerOptions: { incremental: false },
       // `exclude` drops anything under node_modules, including this cache file.
       // `files` is not filtered by `exclude`.
       files: [nextAmbientInclude()],
-      include: includePatternsFor(slice, root).map(toConfigPattern),
+      include: includePatternsFor(slice, shared).map(toConfigPattern),
       exclude: excludePatternsFor().map(toConfigPattern),
     };
     const configPath = path.join(directory, `tsconfig.${slice.name}.json`);

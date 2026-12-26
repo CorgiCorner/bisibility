@@ -3,15 +3,17 @@ title: "Alerts"
 description: "Get notified in the app, by email, or by webhook about changes in rankings or AI Search traffic."
 ---
 
-An alert rule watches your tracked keywords or Search Console pages and notifies you when
-a condition is met. Rank rules are checked after each completed rank check. AI Search
-rules are checked after each Search Console sync.
+An alert rule watches your tracked keywords or Search Console pages. It tells you when
+something changes, such as a keyword that drops five positions.
+
+Rank rules are checked after each completed rank check. AI Search rules are checked after
+each Search Console sync.
 
 ## Before you begin
 
-- You need the Editor role or higher to create rules. Adding, editing, or testing a
-  webhook endpoint needs the Admin or Owner role.
-- Email delivery needs a configured email provider on a self-hosted instance.
+- You need the Editor role or higher to create, edit, or pause rules. Deleting a rule and
+  managing [webhook](/glossary#webhook) endpoints need the Admin or Owner role.
+- On a self-hosted instance, email alerts need an email provider.
   See [Email delivery](/self-hosting/email).
 
 ## Create a rank rule
@@ -21,98 +23,102 @@ rules are checked after each Search Console sync.
     Open **Alerts** and select **New rule**.
   </Step>
   <Step title="Choose a scope">
-    Pick **All keywords**, one **Keyword**, or one **Tag**.
+    Pick **All keywords**, one **Keyword**, or one **Tag**. To watch only some markets,
+    select them under **Markets**.
   </Step>
   <Step title="Choose a condition">
-    Select a condition from the table below and enter its threshold.
+    Select a condition from the table below and enter its value, if it has one.
   </Step>
   <Step title="Choose delivery">
     The in-app feed is always on. Add **Email**, **Webhook**, or **Mobile push** if you need them.
   </Step>
   <Step title="Save">
-    Save the rule and leave it enabled.
+    Select **Create rule**.
   </Step>
 </Steps>
 
-Creating a rule does not run a rank check. It applies to checks that finish after you save it.
+Creating a rule does not run a rank check. It applies to checks that end after you save it.
 
 | Condition | Fires when |
 | - | - |
 | **Position drop** | A keyword loses at least the set number of positions between checks. |
-| **Crosses threshold** | The position crosses below the rank you set. |
-| **Percent change** | The position changes by at least the set percentage. |
-| **Enters top N** / **Exits top N** | The position crosses into or out of the top N. |
+| **Crosses threshold** | The position gets worse than the rank you set. |
+| **Percent change** | The position changes by at least the set percentage, up or down. |
+| **Enters top N** / **Exits top N** | The position moves into or out of the top N, such as the top 10. |
 | **Sustained downtrend** | The last 5 completed checks all have known positions. The rank worsens at least 3 times and ends worse than it started. |
-| **CTR drop (GSC)** | Search Console CTR falls by the set percentage against the 28-day baseline while position stays stable. |
-| **Competitor overtakes** | The chosen competitor ranks above you. |
-| **SERP feature appears** | The chosen SERP feature appears in the results. |
+| **CTR drop (GSC)** | Search Console [CTR](/glossary#ctr) for the last 7 days falls by the set percentage against the 28 days before, while position stays stable. |
+| **Competitor overtakes** | A competitor newly ranks above you. Choose one competitor or any you track. |
+| **SERP feature appears** | The chosen SERP feature, an extra block in the results, newly appears. |
 | **Ranking URL mismatch** | The ranking URL differs from the keyword's target URL. |
 
-For a sustained downtrend, a missing position leaves the trend unknown and keeps an
-open alert active.
+Downtrend, CTR drop, and URL mismatch alerts close by themselves when the problem ends. If a
+check finds no position, an open downtrend alert stays open.
 
 ## Create an AI Search rule
 
-An AI Search rule tracks clicks, impressions, or CTR that Search Console reports for AI
-Overviews and AI Mode. Connect an active [Search Console](/guides/search-console) website
-property. If you self-host, make sure the app and workers run the same release, then set
+An AI Search rule tracks your clicks, impressions, or CTR in Google's AI Overviews and AI
+Mode. The numbers come from Search Console, so first connect an active
+[Search Console](/guides/search-console) website property. If you self-host, make sure
+the app and workers run the same release, then set
 `AI_SEARCH_ALERT_RULES_ENABLED=true` on the app.
 
 1. Open **Alerts**, select **New rule**, then **AI Search metric change**.
-2. Choose the **Property**, the **Metric** (clicks, impressions, or CTR), and the direction
-   (drop or rise).
-3. Set the threshold in percent (default 25%), the comparison window (7 or 28 days), and
+2. Choose the **Property**, the **Metric**, and the **Direction** (drop or rise).
+3. Set the **Threshold (%)** (default 25), the **Comparison window** (7 or 28 days), and
    the minimum traffic in the earlier period (default 200).
-4. Choose delivery and save.
+4. Choose delivery and select **Create rule**.
 
-The rule compares two adjacent periods for each page and search type, not the whole
+The rule compares two periods in a row for each page and search type, not the whole
 property. CTR changes are relative: a move from 10% to 13% is a 30% rise. After a rule
 fires for a page, it cannot fire again for that page until one comparison window has passed.
+
 Project backups do not include AI Search rules, so recreate them after a transfer.
 
 ## Delivery channels
 
-- **In-app** delivery shows every triggered alert in the **Alerts** feed.
-- For **Email**, choose project members under **Recipients**. The rule creator is the
-  default. Only current members who allow alert email receive it.
-- **Webhook** sends a signed JSON request to every enabled webhook endpoint in the project.
-- **Mobile push** sends alerts to registered devices when push is configured.
-- For AI Search rules, select **Slack** under **Delivery** if the project has
-  an enabled Slack connection. For rank rules, Slack tenant delivery is available as an
-  API-only preview. Workspace installation and channel management are not yet exposed in
-  the dashboard.
+- **In-app feed** shows every triggered alert in **Alerts**.
+- **Email** goes to the project members you choose under **Recipients**. The rule creator is
+  the default. Members can turn alert email off in **Settings > Notifications**.
+- **Webhook** sends a signed JSON message to every enabled webhook endpoint in the project.
+- **Mobile push** sends alerts to registered iOS devices when push is configured.
+- **Slack** works for AI Search rules if the project has an enabled Slack connection. For
+  rank rules, Slack tenant delivery is available as an API-only preview. Workspace
+  installation and channel management are not yet exposed in the dashboard.
 
 Alerts from manual checks are sent at once as `alert.fired`. Alerts from scheduled checks
-are grouped into one digest per rule every few minutes. Each rule sends at most 20 delivery
-batches per UTC day. One immediate alert or digest counts as one batch across all
-recipients and endpoints. After 20 batches, alerts stay in the app and delivery resumes
-at 00:00 UTC.
+and AI Search rules are grouped into one digest per rule every few minutes.
+
+Each rule sends at most 20 delivery batches per UTC day. One immediate alert or digest
+counts as one batch across all recipients and endpoints. After that, alerts stay in the app
+and delivery resumes at 00:00 UTC.
 
 ## Add a webhook endpoint
 
 1. In **Alerts**, select **New rule** or edit a rule, then choose **Webhook** under **Delivery**.
-2. Enter the endpoint URL.
-3. Select **Generate** to create a signing secret. Copy it now: you cannot read it again
-   after saving.
+2. Enter the **Endpoint URL**.
+3. Under **HMAC secret**, select **Generate** to create a signing secret. Copy it now: you
+   cannot read it again after saving.
 4. Select **Save enabled endpoint**, then **Send test event**.
 
-Use the signature verifier in [Webhook endpoints](/api/webhooks#verify-signatures)
-to check the `X-Bisibility-Signature` header on your receiver. The
-[Webhook endpoints](/api/webhooks) reference also covers event shapes, retries, and limits.
+To be sure that a message came from bisibility, check its `X-Bisibility-Signature` header.
+Use the code in [Verify signatures](/api/webhooks#verify-signatures). That page also covers
+event shapes, retries, and limits.
 
-Endpoints on private or loopback networks are blocked. On a trusted self-hosted network,
-set `WEBHOOK_ALLOW_PRIVATE_NETWORK=1` to allow them.
+Endpoints on a private network, or on the server itself (loopback), are blocked. On a trusted
+self-hosted network, set `WEBHOOK_ALLOW_PRIVATE_NETWORK=1` to allow them.
 
 ## Verify
 
-After the next completed rank check, open **Alerts**. A matching alert appears in the feed
-with its delivery attempts per channel. A failed channel does not stop the others.
+After the next rank check completes, open **Alerts**. A matching alert appears in the feed
+with the delivery result for each channel. A failed channel does not stop the others. The
+feed covers the last 48 hours.
 
 ## Manage the feed
 
 - **Acknowledge all** marks the project's firing alerts as read for the whole team.
-- **Snooze for 24 h** hides one alert. The rule keeps running.
-- Pause or delete a rule to stop it.
+- **Snooze for 24 h** hides one alert. Until it ends, the rule raises no new alert for that
+  keyword but keeps running for the others.
+- To stop a rule, pause or delete it under **Alert rules**.
 
 ## Next step
 

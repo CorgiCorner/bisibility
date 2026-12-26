@@ -3,12 +3,15 @@ title: "Page indexing"
 description: "Read sitemaps, inspect URLs, and read the stored indexing report for your Search Console property."
 ---
 
-The page indexing endpoints show the indexing state Google already has on
-record for your pages. They are not a live test, and results can be partial or
-delayed. The property always comes from the project's Search Console connection
-and must be a website property; a creator profile returns
-[`platform_property`](/api/errors#platform_property). Paths start with
-`/api/v1/projects/{project_id}/search-index`.
+These [endpoints](/glossary#endpoint) show whether Google has indexed your pages,
+meaning stored them so they can appear in search. They read Google's saved
+records, not a live test, so results can be partial or late.
+
+The property always comes from your project's Search Console connection. It must
+be a website property. A creator profile returns
+[`platform_property`](/api/errors#platform_property). On the hosted Cloud,
+reading [sitemaps](/glossary#sitemap) and inspecting URLs need a paid plan or trial.
+Paths start with `/api/v1/projects/{project_id}/search-index`.
 
 ## Read sitemaps
 
@@ -19,13 +22,15 @@ GET /api/v1/projects/{project_id}/search-index/sitemaps/https%3A%2F%2Fexample.co
 
 Encode the full sitemap URL as one path segment. Each sitemap includes `path`,
 `type`, `is_pending`, `errors`, `warnings`, `last_submitted`,
-`last_downloaded`, and `contents`. The `read` scope is enough. A missing sitemap or
-property returns `404`, and authorization that needs renewal returns `422`.
+`last_downloaded`, and `contents`. The `read`
+[scope](/authentication#permission-levels) is enough. You get `404` if the sitemap
+or property is missing. You get `422` if the connection has expired or cannot open
+the property.
 
 ## Inspect URLs
 
-This call asks Google for each URL's current state and saves the result, so it
-needs the `write` scope. Send 1 to 10 URLs:
+This call gets each URL's current record from Google and saves it, so it needs
+the `write` scope. Send 1 to 10 URLs:
 
 ```http
 POST /api/v1/projects/{project_id}/search-index/inspections
@@ -36,37 +41,39 @@ Idempotency-Key: page-indexing-001
 {"urls":["https://example.com/","https://example.com/pricing"]}
 ```
 
-A Domain property covers HTTP and HTTPS URLs on the domain and its subdomains.
-A URL-prefix property requires the same prefix. URLs outside the property
-return `400` with `details.code=url_outside_property` before any Google call.
+A Domain property covers the domain and its subdomains, on HTTP or HTTPS.
+In a URL-prefix property, each URL must start with the prefix. One URL outside
+the property fails the whole request with `400` and
+`details.code=url_outside_property`, before any Google call.
 
 Each result has `url`, `inspection`, and `error`. A successful inspection
 includes `verdict`, `coverage_state`, `indexing_state`, `last_crawl_time`,
 `google_canonical`, `user_canonical`, `robots_txt_state`, `page_fetch_state`,
-and rich results. Check every result's `error`, even when the HTTP status is
-`200`:
+and rich results. Check every result's `error`, even with HTTP `200`:
 
 | Error | Meaning |
 | - | - |
 | `inspection_daily_limit` | The project's daily allowance is used up. Google was not called. |
 | `provider_rate_limited` | Google rate-limited this and every later URL in the batch. Includes `reset_at` and `scope` (`daily`, `minute`, or `unknown`). |
-| `provider_authorization` | The connection needs reauthorization. The batch stops. |
+| `provider_authorization` | The connection needs new authorization. The batch stops. |
 | `inspection_failed` | Any other failure. |
 
-Every URL sent to Google counts toward the allowance, even if the call fails.
+Every URL sent to Google counts toward the
+[daily allowance](#set-the-daily-allowance), even if the call fails.
 
 ## Read the indexing report
 
 `GET .../search-index/report` reads stored results only and never calls Google.
-It covers current sitemap URLs and keyword targets, in four groups: `indexed`,
-`not_indexed`, `inspection_failed`, and `not_checked`. Google's coverage states
-are the reasons inside the first two groups. Each group reports `checked`,
-`total`, `remaining`, and `complete`. The report fills over several days;
-`complete: false` means it is not a full-site census.
+It sorts current sitemap URLs and keyword target URLs into four groups: `indexed`,
+`not_indexed`, `inspection_failed`, and `not_checked`. In the first two groups,
+`reasons` lists the coverage states Google gave. Each group reports `checked`,
+`total`, `remaining`, and `complete`.
 
-Background discovery reads up to 20 sitemap files, two levels deep, and 5,000
-unique URLs per run. This is separate from the
-[sitemap monitor](/api/sitemap-monitors).
+The report fills over several days. While `complete` is `false`, it does not
+cover your whole site.
+
+To find URLs, each background run reads up to 20 sitemap files, two levels deep,
+and 5,000 unique URLs. The [sitemap monitor](/api/sitemap-monitors) is separate.
 
 ## List stored URLs and history
 
@@ -76,14 +83,17 @@ curl "$BISIBILITY_BASE_URL/projects/$PROJECT_ID/search-index/urls?group=not_inde
 ```
 
 Filter by `group`, `coverage_state` (`Unspecified` matches a missing state),
-`sitemap`, `source` (`keyword_target`, `sitemap`, or `manual`), `search`, or
-`changed_since`. `limit` is 1 to 100. Pass `meta.next_cursor` back as `cursor`.
+`sitemap`, `source` (`keyword_target`, `sitemap`, or `manual` for URLs that only
+you inspected), `search`, or `changed_since`. `limit` is 1 to 100. Pass
+`meta.next_cursor` back as `cursor`.
+
 `history=true` adds up to 100 recent changes per URL. The first inspection sets a
-baseline; only later changes are recorded.
+baseline. Only later changes are saved.
 
 ## Set the daily allowance
 
-`GET .../search-index/settings` reads the mode, the daily limit, today's count,
+Your own and background inspections share a daily allowance, 50 URLs by default.
+Call `GET .../search-index/settings` to see the mode, daily limit, today's count,
 and `next_reset_at` (midnight Pacific time). `PATCH` needs the `write` scope:
 
 ```json
@@ -93,20 +103,23 @@ and `next_reset_at` (midnight Pacific time). `PATCH` needs the `write` scope:
 }
 ```
 
-- `off`: no background inspections. Explicit inspections still work.
+- `off`: no background inspections. Your own still work, up to the limit.
 - `fixed` (default): up to `inspection_daily_limit` URLs per day (0 to 2,000).
-- `available_quota`: inspect until Google reports the daily quota is used up.
+- `available_quota`: ignore the limit, and stop when Google's daily quota runs out.
 
-Background inspections check keyword targets first, then unchecked sitemap URLs,
-then the oldest results. Other tools that use the same property share Google's
-quota, so today's count is an estimate.
+Background inspections start with keyword targets. Next come unchecked sitemap
+URLs, then the oldest results. The hosted Cloud runs them on a paid plan or
+trial. If you self-host, set [`PRESENCE_SYNC_ENABLED=true`](/self-hosting/configuration).
+Other tools on the same property share Google's quota, so today's count is an
+estimate.
 
 ## MCP tools
 
 AI agents can call `list_search_index_sitemaps`, `get_search_index_sitemap`,
 `inspect_search_index_urls`, `get_page_indexing_report`,
 `list_page_indexing_urls`, `get_page_indexing_settings`, and
-`update_page_indexing_settings`. See the [SDK method reference](/sdks/methods#page-indexing-methods).
+`update_page_indexing_settings`. See the
+[SDK method reference](/sdks/methods#page-indexing-methods).
 
 ## Related operations
 

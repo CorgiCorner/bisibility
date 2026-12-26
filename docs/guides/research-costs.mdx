@@ -3,9 +3,12 @@ title: "Research costs"
 description: "How paid lookups are priced, reused, and capped across the research tools."
 ---
 
-Check the payment method before you confirm a lookup. When you use your own
-provider credentials, the provider bills your account directly. See
-[Providers](/integrations).
+A lookup is one request for data from an outside provider, such as DataForSEO.
+
+On the hosted Cloud, paid lookups need a paid plan. You pay with your own provider
+account or, where the app offers them, with Credits, a prepaid balance. A self-hosted
+instance always uses your own account. When you use your own provider credentials, the
+provider bills you directly. See [Providers](/integrations).
 
 ## See the price first
 
@@ -17,37 +20,35 @@ You need the Editor role or higher to start paid lookups. Viewers can open saved
 
 ## Reuse results for free
 
-In **Settings > Advanced > Result reuse**, set how long matching lookups can
-reuse saved results. This applies to **Keyword research**, **Keyword metrics**,
-**Ranked keywords**, **Backlinks**, **Domain overview**, **Brand visibility**,
-**Prompt research**, and eligible [Site Audit](/guides/site-audit#saved-reports)
-requests through the API or MCP.
+In **Settings > Advanced > Result reuse**, set how long matching lookups can reuse saved
+results. This applies to **Keyword research**, **Keyword metrics**, **Ranked keywords**,
+**Backlinks**, **Domain overview**, **Brand visibility**, and **Prompt research**. It also
+covers some [Site Audit](/guides/site-audit#saved-reports) and prompt comparison requests
+through the API or MCP.
 
-- A shorter window also applies to results you already have.
-- A longer window applies only to results fetched after the change.
-- In **Cached results**, **Remove** deletes an entry without running a search
-  or deleting reports or history. If you remove a shared **Prompt Research** result,
-  other projects on the same account may have to pay for the next lookup.
+- A shorter time also applies to results you already have. A longer time applies only to
+  results fetched after the change.
+- In **Cached results**, **Remove** deletes an entry but keeps your reports and history.
+  The next matching lookup may cost money, also for other projects that share a
+  **Prompt Research** result.
+- In **Backlinks** and **Domain Overview**, **Refresh now** runs a new paid lookup.
 
-**Refresh now** runs a new paid lookup.
+Some tools have their own rules:
 
-[Model Playground](/guides/model-playground) runs that use your own provider
-credentials bypass this window. So do in-app site audits.
-In [SERP Playground](/guides/serp-playground),
-choose **Open saved result** to reuse a complete match from the last 100 searches
-or **Run new search** to pay for a fresh one.
-
-Weak spots in **Keyword Research** do not use this window. **Find weak spots** is free
-for keywords checked in the last 7 days. After that, or when you choose **Refresh now**
-on a keyword, a check costs one Google results page per keyword plus the domain
-strength lookup.
+- **[SERP Playground](/guides/serp-playground)**: **Open saved result** reuses a complete
+  match from the last 100 searches. **Run new search** pays for a fresh one.
+- **[Weak spots](/guides/keyword-research#find-weak-spots)**: free for keywords checked in
+  the last 7 days. After that, or with **Refresh now**, you pay for one Google results page
+  per keyword plus the domain strength lookup.
+- **Always new**: in-app site audits, and [Model Playground](/guides/model-playground)
+  runs that use your own provider credentials.
 
 ## Stay within budget
 
-Set monthly provider limits on **Usage** (see [Budget cap](/integrations#budget-cap)).
-Reaching a provider limit stops paid requests only for the affected payment
-method and group (**App & schedules** or **API & agents**). A shared project
-limit can stop both groups. Cached results stay available.
+Set monthly limits on **Usage**. A project limit covers all paid providers. On the hosted
+Cloud, your own keys and Credits can have separate project limits. A provider limit stops
+only one payment method and one group: **App & schedules** or **API & agents**. Cached
+results stay available. See [Budget cap](/integrations#budget-cap).
 
 ## Next step
 

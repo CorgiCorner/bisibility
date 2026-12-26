@@ -3,9 +3,9 @@ title: "Read rank results"
 description: "Read positions, coverage, comparisons, and costs correctly in Rank Tracker and reports."
 ---
 
-Each rank check records what Google showed for one tracked target at one moment.
-This page explains how to read those results and what each metric does and does
-not prove. Reading results, changing a view, or exporting never starts a paid check.
+A rank check records what Google showed at one moment for one
+[tracked target](/glossary#tracked-target). This page explains what each result does and
+does not prove. Reading results, changing a view, or exporting never starts a paid check.
 
 ## Read a position
 
@@ -13,27 +13,26 @@ not prove. Reading results, changing a view, or exporting never starts a paid ch
 
 | You see | Meaning |
 | - | - |
-| A position, such as #4 | Your best organic result within the checked depth. Ads, maps, and other blocks are not counted. |
+| A position, such as #4 | Your best organic (unpaid) result within the checked [depth](#measurement-measurement-depth). Ads, maps, and other blocks are not counted. |
 | **Not in top N** | The check read all N results and your site was not among them. Older checks can show this label without coverage information. |
-| **Coverage unknown** | The check recorded no position and coverage was unknown or cut short. |
-| **Incomplete: checked to position N** | The provider reported a partial result with no match through position N. |
+| **Coverage unknown** | No position was found, but the check may not have read every result. Your site may still rank. |
+| **Incomplete: checked to position N** | The provider returned only part of the results. Your site was not in the first N. |
 | Running, failed, or no data | No result yet. This is not the same as "not ranking". |
 
 The ranking URL is the page Google showed in that check. It can differ from the
 page you want to rank (the target URL), and older checks keep their own URL.
 
-A local pack or AI Overview in the same results does not change the organic
-position. bisibility records them separately when the provider returns them.
+A local pack (businesses with a map) or an AI Overview (an answer written by AI) does not
+change your organic position. Both are saved separately when the provider returns them.
 
 ## Choose a view
 
-Use **View** in **Rank Tracker** to switch between:
+Use the view menu above the **Rank Tracker** table to switch between:
 
-- **General organic results**: ordinary positions.
-- **Local Google results**: the business results with a map inside ordinary
-  Google results, for a business you assigned in
-  [Business locations](/guides/business-locations). Comparison and export are
-  not available in this view.
+- **General organic results**: your place in the ordinary results.
+- **Local Google results**: the business results with a map inside ordinary Google
+  results, for a business you assigned in [Business locations](/guides/business-locations).
+  Comparison and export are not available in this view.
 - **AI Overviews**: whether an AI Overview appeared and cited your domain in the
   latest check. It does not compare positions, and it is not the same as
   [Prompt Tracker](/guides/prompt-tracker), which measures AI answers across prompts.
@@ -42,52 +41,52 @@ For Google Maps and Local Finder positions, see [Local rankings](/guides/local-r
 
 ## Compare with an earlier date
 
-In **Compare**, choose 7, 28, or 90 days. bisibility compares each result with
-the most recent result from at least that many days earlier. It does not use an average.
-If no suitable earlier result exists, no change is shown.
+In the **General organic results** view, open **Compare** and choose 7, 28, or 90 days.
+Each result is compared with the latest one that is at least that many days older,
+not with an average. If there is no suitable older result, you see no change.
 
-To look at the past, set **Snapshot time (UTC)** and select **Apply time**, or
-choose **Latest**. The table keeps your current keyword list; it does not restore
-an older one. The comparison date moves with the snapshot date.
+To look at the past, open the date button next to the view menu, set
+**Snapshot time (UTC)**, and select **Apply time**. Choose **Latest** to return. The table
+keeps your current keyword list, and the comparison date moves with the snapshot date.
 
 ## Coverage and freshness
 
-Reports show counts next to each value: how many targets were expected, how many
-were measured, and how many results are fresh. Read the value together with these
-counts. A higher percentage over fewer measured targets is not an improvement.
+Coverage tells you how many of your targets have a usable result. Freshness tells you
+whether those results are recent enough. Reports show both counts, so read them together
+with the score. A higher percentage is not a gain if fewer targets were measured.
 
-What counts as fresh is set by the measurement policy in **Settings > Tracking**.
-If no policy is set, freshness stays unknown. A failed latest check can sit next to
-an older successful result; the older result is still shown, with its own date.
+You decide what counts as fresh in **Settings > Tracking > Measurement policy**. If no
+policy is set, freshness stays unknown. When the latest check fails, you still see the
+last successful result, with its own date.
 
 ## Compare providers once
 
-To see how DataForSEO and SerpApi report the same keyword, open the keyword's
-details and select **Open comparison**. Both providers must be connected.
+For the same keyword, DataForSEO and SerpApi can show different positions. To see both
+side by side, connect both and run the search in
+[SERP Playground](/guides/serp-playground). Use the location, language, device, and depth
+you track. You see the estimated cost before you select **Run search**.
 
-1. Select **Review cost** to see each provider's estimate in its own unit.
-2. Select **Run comparison** to run the same keyword, market, device, and Top 20
-   once with both providers.
-
-Results stay separate from your tracking history and do not change your schedules
-or main provider. **Refresh result** reloads the saved result without starting a new paid check.
-Viewers can read results but cannot start a comparison.
+Results stay out of your tracking history unless you select **Save to keyword**.
+**Refresh** reloads the saved result without a new paid search. Viewers can read results
+but cannot run a search.
 
 ## Change check defaults
 
-In **Settings > Tracking > Check defaults**, choose the location, device, depth,
-and results to collect. The review shows the language for that location.
-Saving starts no check. Existing targets keep their market and device. Targets
-without a depth override inherit the new depth, which can increase costs.
-Avoid comparing results at different depths. If the save response is lost, select
-**Recover same save** to retry the same change.
+In **Settings > Tracking > Check defaults**, choose the **Location**, **Device**,
+**Default SERP depth**, and **Results to collect**. A review shows what will change,
+including the language for that location, before you save.
+
+Saving starts no check. Existing targets keep their market and device. Targets on a
+schedule with its own depth keep that depth. All others use the new one, which can
+raise your costs. Avoid comparing results from different depths. If bisibility cannot
+confirm the save, select **Recover same save** to retry the same change.
 
 API clients must check `GET /capabilities` first. Unless
-`features.reviewed_project_defaults` is `"v1"`, stop before any `PATCH`.
-Older servers may ignore `preview_only` and save your changes.
-Preview with `PATCH /projects/{project_id}/defaults?preview_only=true` before
-confirming the save. Keep `expected_revision` as a string because it can exceed
-JavaScript's safe integer range.
+`features.reviewed_project_defaults` is `"v1"`, do not send any `PATCH` request. Older
+servers may ignore `preview_only` and save your changes. Preview with
+`PATCH /projects/{project_id}/defaults?preview_only=true` before you confirm the save. Keep
+`expected_revision` as a string because it can exceed JavaScript's safe integer range.
+See [Projects](/api/projects).
 
 ## Metric glossary
 
@@ -96,10 +95,12 @@ The help icon next to a metric in the app links to its entry here.
 <span id="measurement-visibility-top20" />
 <h3 id="measurement-organic-visibility-top20">Organic visibility</h3>
 
-An index of how strongly you rank in Google's Top 20, weighted by search volume.
-A score of 100 means every measured keyword with positive weight ranks first.
-A Top 10 check updates **Visibility** when it finds your site. Proving absence
-requires coverage through position 20. The index does not measure traffic or leads.
+A score from 0 to 100 for how strongly you rank in Google's Top 20. Keywords that people
+search for more often count more. A score of 100 means every measured keyword ranks
+first, leaving aside keywords with zero search volume.
+
+A Top 10 check updates **Visibility** when it finds your site. Proving that your site is
+absent requires coverage through position 20. The score does not measure traffic or leads.
 
 <h3 id="measurement-organic-top10-rate">Organic Top 10 rate</h3>
 
@@ -118,8 +119,8 @@ not prove your business is in it.
 
 <h3 id="measurement-business-slot">Local Google results</h3>
 
-The slot your confirmed branch holds in the business results with a map. A shared
-domain or similar name is only a candidate, and promoted results do not count.
+The place your confirmed branch holds in the business results with a map. A shared
+domain or a similar name is only a possible match, and promoted results do not count.
 
 <h3 id="measurement-maps-rank">Maps position</h3>
 
@@ -138,64 +139,68 @@ not counted as 0 or 101, so read it with the ranked count.
 
 <h3 id="measurement-observation-time">Observation time</h3>
 
-When Google's results were captured, not when you opened the report. A cached
-read does not make an old result fresh.
+When Google's results were captured, not when you opened the report. Opening a saved
+result again does not make it fresh.
 
 <h3 id="measurement-data-quality">Data quality and coverage</h3>
 
-Observed coverage counts targets with a usable result. Fresh coverage also
-requires the result to be fresh under your measurement policy.
+Observed coverage is the share of targets with a usable result. Fresh coverage counts
+only those that are also fresh under your measurement policy.
 
 <h3 id="measurement-rank-movement">Comparable change</h3>
 
-A change between two results with the same scope and method. A keyword entering
-or leaving the set is not a movement.
+A change between two results for the same keyword, market, and device, measured the same
+way by the same provider. A keyword entering or leaving the set is not a movement.
 
 <h3 id="measurement-ranking-url">Observed and desired URL</h3>
 
 The ranking URL (observed URL) is the page found in a check. The target URL
-(desired URL) is the page you want to rank. One never fills in for the other.
+(desired URL) is the page you want to rank. If one is missing, the other never replaces it.
 
 <h3 id="measurement-provider-cost">Provider usage and cost</h3>
 
-An estimate before a check differs from the confirmed cost after it. Amounts stay
-in the provider's own unit, and an unknown cost is not zero.
+The estimate you see before a check is not the confirmed cost you see after it. Amounts
+stay in the provider's own unit, and an unknown cost is not zero.
 
 <h3 id="measurement-measurement-depth">Result depth</h3>
 
-How many results a check requested, and how many it actually read. Your site
-missing from a partial read does not prove absence.
+How many results a check requested, and how many it actually read. If the check read only
+part of them, a missing site may still rank further down.
 
 <h3 id="measurement-search-location">Search location</h3>
 
-Where the search is simulated. It is not your business address, and one city
-search does not cover every point in that city.
+The place the search is made to look like it comes from. It is not your business
+address, and one city search does not cover every point in that city.
 
 <h3 id="measurement-refresh-schedule">Schedule and refresh</h3>
 
-A schedule requests new checks. Refreshing a view only reads saved results.
+A [schedule](/guides/schedules) starts new checks. Refreshing a view only reads saved
+results.
 
 <h3 id="measurement-competitor-share-of-voice-top10">Competitor share of voice</h3>
 
-Each selected domain's share of Top 10 ranking strength across the same set of
-keywords, weighted by search volume. Keywords with unknown volume use the median
-known volume of the set; if no volume is known, every keyword counts equally. It
-is a relative index, not market share. Keep its definition version
-(`bisibility-sov-top10-v2`) with exports you compare.
+How Top 10 ranking strength is split between you and the competitors you selected, on the
+same keywords. Keywords that people search for more often count more. An unknown volume is
+replaced by the median (middle) known volume. If no volume is known, every keyword counts
+equally.
+
+This is not market share. Compare exports only when they use the same definition version,
+`bisibility-sov-top10-v2`.
 
 ## Coverage in the API
 
-Rank check responses include `observation_completeness`, also on a keyword's
-`latest_check` and `latest_successful_check`. The MCP rank tools return the same
-field. The default rank history export omits it. Use `version=2` for
-`completeness` and `complete_through` on observations.
+`observation_completeness` tells you whether a missing position proves anything. Rank
+check responses include it, also on a keyword's `latest_check` and
+`latest_successful_check`. The [MCP](/glossary#mcp-server) rank tools return the same
+field. The default rank history export omits it. Use `version=2` for `completeness` and
+`complete_through` on observations.
 
 | Value | How to read a missing position |
 | - | - |
 | `complete` | The site is absent within the checked depth. |
-| `truncated_by_stop_on_match` | The check stopped at a match. A found position is valid; otherwise do not infer absence. |
-| `unknown` | Coverage is not established. Do not infer absence. |
-| `null` | No coverage information was recorded. Do not infer absence. |
+| `truncated_by_stop_on_match` | The check stopped at a match. A found position is valid. Without one, the site may still rank. |
+| `unknown` | Coverage is not known. The site may still rank. |
+| `null` | No coverage information was recorded. The site may still rank. |
 
 A `status` of `completed` means the check finished, not that coverage was complete.
 See [Checks](/api/checks) and [Rank history](/api/rank-history).

@@ -3,26 +3,26 @@ title: "Pages"
 description: "See every known URL of your site with its traffic, index state, and rankings, and compare page groups."
 ---
 
-**Pages** lists each URL of your project once, with columns from every connected source:
-clicks and impressions, sessions and conversions, index state, sitemap membership, AI
-citations, ranking keywords, and Core Web Vitals.
+**Pages** lists each URL of your site once, with its traffic, index state, AI
+citations, ranking keywords, and Core Web Vitals (Google's page experience measures).
 
 ## Before you begin
 
 bisibility finds URLs in [Search Console](/guides/search-console),
-[Sitemap monitoring](/guides/sitemap-monitoring), keyword targets, and AI citations. You can also
-paste URLs. [Traffic analytics](/guides/analytics) adds sessions and conversions only
-to pages already on the list. **Columns from** shows which sources are connected.
+[Sitemap monitoring](/guides/sitemap-monitoring), **Rank Tracker**, AI citations, and tools
+such as **Site Audit**. [Traffic analytics](/guides/analytics) adds numbers only to
+pages already on the list.
+
+You need the Editor role or higher to add, tag, or check pages.
 
 ## Find and add pages
 
-- Use **All pages** with the search box and **Filters** (source, index, sitemap, Core Web
-  Vitals) to narrow the list.
-- Select **Refresh now** to read the sources again.
-- Select **Paste URLs** to add pages manually, up to 500 lines at a time.
-- Select **Export CSV** to download the matching rows and visible columns, up to 5,000 rows.
+- Use search and **Filters** on **All pages** to narrow the list.
+- Open **Add source** to **Paste URLs** (up to 500 lines at a time) or **Refresh now**.
+- Select **Export CSV** to download the matching rows. Above 5,000 rows, narrow the
+  list first.
 
-To check Core Web Vitals, select pages and choose **Check Core Web Vitals**. Unless
+Select up to 25 pages to use **Check Core Web Vitals**. Unless
 checks are [included in your plan](/integrations#pagespeed-insights), connect PageSpeed
 Insights in **Providers** first.
 
@@ -31,22 +31,29 @@ Insights in **Providers** first.
 Tags group pages, and the same tags are shared with keywords.
 
 1. Open **By tag** and select **New tag**.
-2. Choose **Path pattern** (for example `/blog/*`), **URL list** (up to 2,000 URLs),
-   or **Sitemap**. You can also tag pages manually.
-3. Check the preview and select **Save tag**. Pages added later join automatically when
-   they match the rule.
+2. Enter a name and choose **Path pattern** (for example `/blog/*`), **URL list** (up to
+   2,000 URLs), or **Sitemap**. Keep **Pages added later join automatically** on to tag
+   new matches too.
+3. Check the preview and select **Save tag**.
+
+To pick pages yourself, choose **By hand** and save. Then select pages in **All pages**,
+choose the tag, and select **Tag selected**.
 
 ## Compare groups of pages
 
-Use **Compare** to see whether a change worked. Pick the tag of pages you changed and the
-entry in [Annotations](/guides/annotations) that marks when you changed them. bisibility charts
-those pages against unchanged pages for 28 days. The result shows a direction, not proof:
-Google updates affect both groups.
+Use **Compare** to see whether a change worked.
+
+1. Tag the pages you changed, and tag similar pages you left alone.
+2. Add a note in [Annotations](/guides/annotations) on the day of the change.
+3. In **Compare**, pick the tags under **Changed** and **Unchanged**, your note under
+   **Moment of change**, and a **Metric**.
+
+The chart covers up to 28 days after the change. **Difference** appears after 7 days, if
+each group's metric averaged at least 20 a day beforehand. It shows a direction, not
+proof: Google updates affect both groups.
+
+## Compare existing and new pages
 
 Use **Existing vs new** to split traffic between pages that existed on a date and pages
-added later. Select **Save page snapshot** to set that date. A new snapshot replaces the
-baseline and archives the old one.
-
-## Next step
-
-Mark site changes so you can compare them in [Annotations](/guides/annotations).
+added later. Select **Save page snapshot** to set that date to today. A new snapshot
+replaces and archives the old one.

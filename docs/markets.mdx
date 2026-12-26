@@ -3,27 +3,31 @@ title: "Markets and languages"
 description: "Countries, languages, and location keys you can use for rank tracking and research."
 ---
 
-A market is a location and language pair. This page lists every supported
-country and language. To create or pause markets in the app, see
-[Manage markets](/guides/manage-markets).
+A market is a location and language pair, such as Spain in Spanish. This page
+lists every supported country and language. To create or pause markets in the
+app, see [Manage markets](/guides/manage-markets).
 
 When you pick a country, the app suggests its common languages first.
-Suggestions are a convenience, not a limit: any supported language works with
-any supported country, region, or city.
+Suggestions are a convenience, not a limit: you can track rankings in any
+supported language and any supported country, region, or city. Keyword research
+covers [fewer pairs](#research-capability).
 
 ## Location key syntax
 
-A location key names a country, region, or city, with an optional `@language`
-qualifier:
+The API, the [CLI](/cli), and import files can name a market with a location key.
+The key is a country, region, or city, with an optional `@` and language code:
 
 ```text
 US
 ES/Andalusia/Malaga@en
 ```
 
-Without a qualifier, the country's default language applies, so `ES` and `ES@es`
-are the same market. The API takes and returns `location_key`, and also returns
-`language_code` and `language_label`.
+The second key means Malaga, Spain, in English. Without a language code, the
+country's default language applies, so `ES` and `ES@es` are the same market. To
+find the key for a region or city, see [Locations](/api/locations).
+
+The API takes and returns `location_key`, and also returns `language_code` and
+`language_label`.
 
 ## Supported countries
 
@@ -311,10 +315,13 @@ Zulu (`zu`)
 
 ## Research capability
 
-Research uses a country and a language. For a city or region, research
-uses the corresponding country. If the research data provider does not cover a
-country-language pair, bisibility does not substitute another country's data:
-rank tracking still works, and the app shows Research metrics as `n/a`.
+[Keyword research](/guides/keyword-research) data, such as search volume, covers a
+whole country in one language. If your market is a region or city, you see the
+numbers for its country.
+
+The research data provider does not cover every country and language pair. For a
+pair it does not cover, rank tracking still works, but the app
+shows Research metrics as `n/a`. bisibility does not substitute another country's data.
 
 Keyword metrics are all-or-nothing. For an unsupported pair, volume, trend, CPC,
 competition, difficulty, and intent are all unavailable, and the API returns

@@ -3,10 +3,10 @@ title: "API overview"
 description: "Base URL, retries, pagination, versioning, and errors shared by every REST API route."
 ---
 
-The REST API lets you script everything the app does: create a project, add
+The REST API lets your own scripts work with bisibility: create a project, add
 keywords, [run rank checks](/api/checks), and [read rank history](/api/rank-history).
-This page covers the rules every route shares. The **API Reference** tab lists
-each operation with its full request and response schema.
+This page covers the rules that routes share. The **API Reference** tab lists
+each operation with its full request and response.
 
 Using TypeScript, Python, or Go? Start with [Choose a tool](/sdks/overview).
 To choose and send a credential, see [Authentication](/authentication#project-selection).
@@ -22,28 +22,30 @@ Call the API root directly. Do not rely on a redirect from the marketing domain.
 
 ## Retry writes safely
 
-For writes that support retries, send an `Idempotency-Key` header.
+Send an `Idempotency-Key` header with a write. If the connection drops, you can then
+repeat the request without doing the work twice. The **API Reference** shows which
+operations accept or require it.
 
 ```text
 Idempotency-Key: unique-operation-id
 ```
 
-Reuse a key only to retry the same request. Most routes match the credential,
-method, path, and key. Even if you change the body or query, you may get the
-original response with `Idempotency-Replayed: true`.
+Use a new key for each new request, and reuse it only to retry that same request.
+Most routes match only the credential, method, path, and key. Even if you change
+the body or query, you may get the first response with `Idempotency-Replayed: true`.
 
 - A retry while the first request is still running can return `409` with
   `Retry-After: 1`.
-- When you create a **Model Playground** run, changing the body bytes returns
-  `422` on replay. **Prompt Tracker** can return `409` if it detects a changed request.
+- A changed body returns `422` for a **Model Playground** run and can return
+  `409` for **Prompt Tracker**.
 - **Model Playground** estimates do not store responses for replay.
-- Completed responses can be replayed for up to 24 hours. For replay across
-  app instances and restarts, use a shared Valkey or Redis-compatible store
-  (`REDIS_URL`).
+- You can replay a completed response for up to 24 hours. On a self-hosted
+  instance, set `REDIS_URL` to a shared Valkey or Redis-compatible store so
+  replay works across app instances and restarts.
 
 ## Pagination
 
-List routes return `data` and `meta.next_cursor`:
+Most list routes return `data` and `meta.next_cursor`:
 
 ```json
 {
@@ -54,11 +56,11 @@ List routes return `data` and `meta.next_cursor`:
 
 | Query | Description |
 | - | - |
-| `limit` | Page size. Defaults to `50`, maximum `200`. |
-| `cursor` | The previous response's `meta.next_cursor`. Treat it as opaque. |
+| `limit` | Page size. Usually `50` by default and at most `200`. |
+| `cursor` | The previous response's `meta.next_cursor`. Send it back unchanged. |
 
-Keep the same filters when you pass a cursor. A `null` cursor means you
-have reached the last page.
+Keep the same filters when you pass a cursor. A `null` cursor means you have
+reached the last page.
 
 ## API version declarations
 

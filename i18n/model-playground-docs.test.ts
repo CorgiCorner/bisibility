@@ -5,11 +5,11 @@ it.each([
   ["write permission", "Previewing and creating runs require write permission."],
   [
     "owner identity",
-    "A project key acts as the project owner. Quotes, consent records and the content deduplication window belong to the owner.",
+    "A project key acts as the project owner. Quotes, consent records, and the content deduplication window belong to the owner.",
   ],
   [
     "conditional replay",
-    "An accepted quote can replay its saved admission only while its access, configuration, consent and saved attempt mappings remain valid.",
+    "An accepted quote can replay its saved run only while its access, configuration, consent, and saved attempts remain valid.",
   ],
 ])("documents REST %s", (topic, text) => {
   const guide = readFileSync("docs/guides/model-playground.mdx", "utf8").replace(/\s+/g, " ");
@@ -22,11 +22,17 @@ it.each([
 });
 
 it("documents the separate connection and legacy manual-cost surfaces", () => {
-  const doc = readFileSync("docs/api/providers.mdx", "utf8");
-  expect(doc).toContain("PATCH updates only `enabled` and `priority` for every provider");
-  expect(doc).toContain("SERP and data providers can set `cost_per_check` on connect");
-  expect(doc).toContain("Priority does not select or reorder Model Playground columns");
-  expect(doc).toContain("Model connections reject `cost_per_check` on connect");
+  const doc = readFileSync("docs/api/providers.mdx", "utf8").replace(/\s+/g, " ");
+  expect(doc).toContain("`updateProviderSettings` updates only `enabled` and `priority`");
+  expect(doc).toContain(
+    "[SERP](/glossary#serp) and data providers can set `cost_per_check` on connect",
+  );
+  expect(doc).toContain(
+    "**Model providers:** `openai`, `anthropic`, `openrouter`, and `vercel_ai_gateway` bill your account directly and reject `cost_per_check`.",
+  );
+  expect(doc).toContain(
+    "`priority` has no effect in [Model Playground](/guides/model-playground).",
+  );
 });
 
 it("registers the public guide in navigation and uses the actual evidence labels", () => {

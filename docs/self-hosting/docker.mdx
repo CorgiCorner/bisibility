@@ -6,20 +6,21 @@ description: "Run a local demo or a production instance with Docker Compose."
 [Production checklist](/self-hosting#production-checklist)
 
 Docker Compose runs the full [production topology](/self-hosting#production-topology)
-on one server. Use a repository checkout for the local demo; production needs only
-the release files.
+on one server. The local demo needs a repository checkout; production needs only the
+release files.
 
 | Path | Sign-in | Starting data | Use it for |
 | - | - | - | - |
 | [Local demo](#local-demo) | Fixed sign-in code `000000`, no email needed | Synthetic data for projects and rank history | Trying the app on a throwaway install |
-| [Production Compose](#production-compose) | One-time codes by email | Empty until you connect a SERP provider | A real instance |
+| [Production Compose](#production-compose) | One-time codes by email | Empty until you connect a [SERP](/glossary#serp) provider | A real instance |
 
-Compose includes PostgreSQL 16. If you use your own database, it must run
-PostgreSQL 16 or newer; check with `SHOW server_version;`. For managed
-PostgreSQL 16 or newer with automated backups and branching, use
-[Neon](/self-hosting/neon).
+Compose includes a PostgreSQL 16 database. Your own database must run PostgreSQL 16 or
+newer; check with `SHOW server_version;`. For a managed one with automated backups, see
+[Neon PostgreSQL](/self-hosting/neon).
 
 ## Local demo
+
+You need Git, Docker with Compose, and OpenSSL.
 
 ```bash
 git clone https://github.com/CorgiCorner/bisibility.git bisibility
@@ -28,11 +29,12 @@ cd bisibility
 docker compose up -d
 ```
 
-The script writes a new `.env` with generated secrets and turns on demo sign-in.
-It refuses to run if `.env` already exists. Open `http://localhost:3000` and sign
-in with `demo@acme.dev` and code `000000` (see [demo sign-in](/quickstart#demo-login)).
-The rank history is synthetic: connect a SERP provider from **Providers** before
-you run a live rank check.
+The script writes a new `.env` settings file with generated secrets and turns on demo
+sign-in. It stops if `.env` already exists.
+
+Open `http://localhost:3000` and sign in with `demo@acme.dev` and code `000000` (see
+[Demo login](/quickstart#demo-login)). The rank history is synthetic. Before you run a
+live rank check, connect a SERP provider in **Providers**.
 
 <Warning>
 Anyone who can reach a demo instance can sign in. Keep it on your computer and never
@@ -44,15 +46,16 @@ expose it on a public address.
 ### Before you begin
 
 - A server with Docker Compose and Node.js.
-- A public HTTPS origin, such as `https://rank.example.com`, with a reverse proxy
-  that forwards to `127.0.0.1:3000`.
+- A public HTTPS address, such as `https://rank.example.com`, with a reverse proxy that
+  forwards visitors to the app at `127.0.0.1:3000`.
 - An email provider for sign-in codes (see [Email delivery](/self-hosting/email)).
 
 ### Install
 
 <Steps>
   <Step title="Download one release">
-    Download the files for one exact release into an empty directory:
+    Replace `vX.Y.Z` with the
+    [release](https://github.com/CorgiCorner/bisibility/releases) you want:
 
     ```bash
     mkdir bisibility && cd bisibility
@@ -65,43 +68,48 @@ expose it on a public address.
     ```
   </Step>
   <Step title="Generate the environment file">
+    Use your own public address:
+
     ```bash
     node generate-self-host-env.mjs --site-url https://rank.example.com
     chmod 600 .env
     ```
 
-    The generator creates independent secrets, sets both public origins, and
-    sets `DEPLOYMENT_ENV=production`. It never overwrites an existing `.env`.
+    The generator creates the secrets and sets `DEPLOYMENT_ENV=production`. It never
+    overwrites an existing `.env`.
   </Step>
   <Step title="Review .env">
     1. Back up `BETTER_AUTH_SECRET` and `BISIBILITY_SECRETS_KEY`
        ([Application secrets](/self-hosting/security#application-secrets)).
-    2. Confirm `SITE_URL` and `BETTER_AUTH_URL` are the final public origin.
+    2. Check that `SITE_URL` and `BETTER_AUTH_URL` are your final public address.
     3. Set `EMAIL_PROVIDER`, `EMAIL_FROM`, and the provider's credentials.
     4. Leave the demo variables unset ([Fixed OTP](/self-hosting/security#fixed-otp)).
-    5. Behind a proxy, set the client IP header
+    5. Set `BISIBILITY_CLIENT_IP_HEADER` to match your proxy
        ([Trusted client IP](/self-hosting/security#trusted-client-ip)).
 
-    Every variable is listed in [Configuration](/self-hosting/configuration).
+    See [Configuration](/self-hosting/configuration) for what each variable does.
   </Step>
   <Step title="Start the stack">
     ```bash
     docker compose --env-file .env -f compose.yaml up -d
     ```
 
-    For schedules, choose a command with a worker under [Compose topology commands](#compose-topology-commands).
+    This runs manual rank checks only. For schedules, use a command with a
+    [worker](/glossary#worker) from [Compose topology commands](#compose-topology-commands)
+    instead. Then [check that everything started](#verify-and-troubleshoot-startup).
   </Step>
   <Step title="Create the instance admin">
-    Open your public origin. An empty instance sends the first visit to `/setup`,
-    where you create the [instance admin](/self-hosting/operations#instance-admin).
-    Then connect a SERP provider from **Providers** and work through the
+    Open your public address. An empty instance takes you to `/setup`, where you create
+    the [instance admin](/self-hosting/operations#instance-admin). Then connect a SERP
+    provider in **Providers** and work through the
     [production checklist](/self-hosting#production-checklist).
   </Step>
 </Steps>
 
 ### Compose topology commands
 
-The files you pass choose the topology:
+The files you pass decide which parts run. Schedules need both the worker and
+[Temporal](/glossary#temporal).
 
 ```bash
 # Core: app, migrations, PostgreSQL and Valkey. Manual rank checks only.
@@ -114,25 +122,25 @@ docker compose -f compose.yaml -f compose.worker.yaml up -d
 docker compose -f compose.yaml -f compose.worker.yaml -f compose.temporal.yaml up -d
 ```
 
-Add `--env-file .env` in a production directory. With the bundled Temporal
-server, add `--profile temporal-ui` to open the Temporal UI on
-`127.0.0.1:8233`. An external Temporal namespace must already exist; bisibility
-checks it but never creates or changes it. See
-[Temporal and scheduled checks](/self-hosting/temporal).
+In production, add `--env-file .env` after `docker compose`. With the bundled Temporal
+server, add `--profile temporal-ui` before `up` to open the Temporal UI on
+`127.0.0.1:8233`.
+
+If you use your own Temporal server or Temporal Cloud, prepare its namespace and search
+attributes first. bisibility checks them but never creates them. See
+[Connection settings](/self-hosting/temporal#connection-settings).
 
 ### How the stack starts
 
-The one-shot `db-migrations` service runs `npm run db:migrate` with the app image.
-The app and the worker stay stopped until it exits successfully. If it fails, read
-its logs and follow [Troubleshooting](/self-hosting/troubleshooting).
+The `db-migrations` service prepares the database first. The app and the worker start
+only after it succeeds. If it fails, see [Troubleshooting](/self-hosting/troubleshooting).
 
-Each release pins its published images. To test a local build from a source
-checkout, use a command above that includes `compose.worker.yaml` and replace
-`up -d` with `-f compose.build.yaml up -d --build`.
+To test a build from a source checkout, use a command above that includes
+`compose.worker.yaml` and replace `up -d` with `-f compose.build.yaml up -d --build`.
 
 ### Verify and troubleshoot startup
 
-Check every service, the migration result, and the health probes:
+Check the services, the logs, and the app's health:
 
 ```bash
 docker compose --env-file .env -f compose.yaml ps --all
@@ -141,18 +149,19 @@ curl -fsS http://127.0.0.1:3000/api/v1/liveness
 curl -fsS http://127.0.0.1:3000/api/v1/readiness
 ```
 
-Include the worker and Temporal Compose files in the first two commands if
-you run those services.
-`/api/v1/liveness` tells your platform when to restart the app; `/api/v1/readiness`
-tells it when to send traffic. A Temporal or worker outage can make
-`/api/v1/health` return `503` while `/api/v1/readiness` still returns `200`. See
-[Health endpoint exposure](/self-hosting/security#health-endpoint-exposure) and
-[Troubleshooting](/self-hosting/troubleshooting).
+If you run the worker or Temporal, add their Compose files to the first two commands.
+
+The start worked when `db-migrations` has exited with code `0`, the other services are
+running, and both `curl` commands return a `status` of `ok`. With the bundled Temporal,
+`temporal-schema` and `temporal-namespace` also exit with code `0`.
+
+`/api/v1/liveness` tells your platform when to restart the app, and `/api/v1/readiness`
+when to send traffic. Neither covers the worker or Temporal; `/api/v1/health` does. See
+[Health endpoint exposure](/self-hosting/security#health-endpoint-exposure).
 
 ## Use the CLI with this instance
 
-Install the [CLI](/cli) on a workstation with a browser and point it at your
-instance before you sign in:
+Install the [CLI](/cli) on a computer with a browser and point it at your instance:
 
 ```bash
 npm install -g @bisibility/cli
@@ -162,27 +171,35 @@ bisibility auth login --name "workstation-cli" --scope admin --expires 90
 bisibility auth status
 ```
 
-`baseUrl` is the REST API root and `cloudUrl` is the app origin. Your proxy must
-route `/api/auth/*` and `/api/v1/*`. On a host without a browser, set
-`BISIBILITY_BASE_URL`, `BISIBILITY_CLOUD_URL`, and `BISIBILITY_API_KEY` (a project
-API key or personal access token) instead. Environment variables take
-precedence over the config file. See [Authentication](/authentication).
+`baseUrl` is the [API root](/glossary#api-root) and `cloudUrl` is the app address. Your
+proxy must forward `/api/auth/*` and `/api/v1/*`.
+
+On a computer without a browser, set `BISIBILITY_BASE_URL`, `BISIBILITY_CLOUD_URL`, and
+`BISIBILITY_API_KEY` (a project API key or personal access token). They override the
+config file. See [Authentication](/authentication).
 
 ## Access services from the host
 
-Only the app is published, on `127.0.0.1:3000`; PostgreSQL and Valkey stay inside
-the Compose network (see [Public port exposure](/self-hosting/security#public-port-exposure)).
-To reach them from the host, add the debug override:
+PostgreSQL and Valkey stay inside the Compose network (see
+[Public port exposure](/self-hosting/security#public-port-exposure)).
+
+To reach them from the server, add `docker-compose.debug.yml`. It is in the repository,
+not in the release files, so copy it next to your `.env`. It needs the worker and
+Temporal files too:
 
 ```bash
-docker compose -f compose.yaml -f docker-compose.debug.yml up -d
+docker compose -f compose.yaml -f compose.worker.yaml -f compose.temporal.yaml -f docker-compose.debug.yml up -d postgres redis temporal
 ```
 
-It binds PostgreSQL to `127.0.0.1:5432` and Valkey to `127.0.0.1:6379`. If a port
-is taken, set `APP_HOST_PORT`, `POSTGRES_HOST_PORT`, or `REDIS_HOST_PORT` in `.env`.
-When you change the app port, update `SITE_URL`, `BETTER_AUTH_URL`, and any Google
-redirect URI to match. To run several instances on one host, give each its own
-ports and Compose project name (`docker compose -p bisibility-staging ...`).
+It opens PostgreSQL on `127.0.0.1:5432`, Valkey on `127.0.0.1:6379`, and Temporal on
+`127.0.0.1:7233`.
+
+If a port is taken, set `APP_HOST_PORT`, `POSTGRES_HOST_PORT`, `REDIS_HOST_PORT`, or
+`TEMPORAL_HOST_PORT` in `.env`. When you change the app port, update your proxy and any
+address that includes the port: `SITE_URL`, `BETTER_AUTH_URL`, and Google redirect URIs.
+
+To run several instances on one host, give each its own ports and Compose project name
+(`docker compose -p bisibility-staging ...`).
 
 ## Stop or reset
 
@@ -191,9 +208,11 @@ docker compose down      # stop containers, keep data
 docker compose down -v   # stop and delete all data, including the database
 ```
 
-`down -v` cannot be undone.
+You cannot undo `down -v`. Before `down`, repeat every `-f`, `--profile`, and `-p` option
+you started the stack with. Otherwise some services keep running, or you can stop a
+different instance and delete its data.
 
 ## Next step
 
-Configure [email delivery](/self-hosting/email), then set up
-[backups](/self-hosting/backup-restore).
+Configure [Email delivery](/self-hosting/email), then set up
+[Backup and restore](/self-hosting/backup-restore).

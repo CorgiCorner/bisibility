@@ -16,11 +16,24 @@
 [![REST API with OpenAPI](https://img.shields.io/badge/REST-OpenAPI-1f6c40?style=flat&labelColor=1a3b2a&logo=openapiinitiative&logoColor=white)](https://bisibility.com/docs/api/overview)
 [![MCP and agent guide](https://img.shields.io/badge/MCP-agent%20guide-1f6c40?style=flat&labelColor=1a3b2a)](https://bisibility.com/docs/agents)
 
-**An open-source SEO dashboard, available hosted or self-hosted.**
+**bisibility is an open source, self-hosted rank tracker and SEO tool for Google.**
+It shows where your site appears in Google for the searches you care about, and how
+that changes.
 
-Track Google rankings, research keywords and backlinks, and monitor AI answers
-over time, from the dashboard, scripts, or AI agents. Use your own provider
-accounts. On the hosted Cloud, you can also use credits.
+It is an alternative to Semrush and Ahrefs for five jobs. You can track Google
+positions, research keywords, look up backlinks (links from other sites),
+check a domain's estimated traffic, and run basic site audits. The keyword, backlink,
+and domain data comes from DataForSEO, a paid data service. Use your own account with
+it or, on the hosted Cloud, pay with prepaid Credits.
+
+Run it on your own server with no license fee, or use our hosted Cloud.
+
+**AI answers:** Prompt Tracker sends your questions to ChatGPT, Gemini, and Google AI
+Overviews, on demand or on a schedule. It keeps each answer and the pages it cites.
+It needs your own DataForSEO account, even on a Cloud plan.
+
+**What it does not do:** it does not track rankings outside Google, write content, or
+research competitors' ads. It has no keyword or backlink index of its own.
 
 **[Explore the demo](https://demo.bisibility.com)** ·
 [Get started](#get-started) ·
@@ -45,19 +58,22 @@ Sponsored by the [Neon Open Source Program](https://neon.com).
 
 ## Features
 
-- **Rank Tracker**: positions by market and device, scheduled runs, ranking
-  history, alerts, and **Share of voice** against competitors.
+- **Rank Tracker**: Google positions by country or city, on desktop and mobile, with
+  scheduled checks, history, alerts, and **Share of voice** against competitors.
+- **Local rankings**: Google Maps positions on a grid of up to 5 x 5 points. It needs
+  your own DataForSEO account.
 - **Keyword Research**: ideas with search volume, difficulty, trend, and intent,
   plus weak spots in Google's top 10.
-- **Backlinks**: referring domains and new and lost links.
-- Domain Overview shows organic visibility, ranked keywords, and top pages.
-  It is metered and requires a bring-your-own DataForSEO connection.
-  The app and REST API are available.
+- **Backlinks**: the sites that link to you, new and lost links, and 12 months of history.
+- Domain Overview: a site's organic visibility, ranked keywords, and top pages.
+  It is metered. A self-hosted instance requires a bring-your-own DataForSEO connection;
+  the hosted Cloud also accepts Credits. The app and REST API are available.
   See [Client versions](https://bisibility.com/docs/compatibility).
 - **Prompt Tracker**: repeat prompts and compare AI answers and citations over time.
 - **Site Audit**: check a sample of pages for HTTP errors and on-page issues.
-- **Search Console** and GA4: search performance and organic traffic next to your
-  rankings.
+- **Search Console**: imports up to 16 months of history and keeps it after Google
+  drops it.
+- **GA4 or Plausible**: sessions and conversions next to your rankings.
 
 [![bisibility dashboard with synthetic ranking history](public/screenshots/dashboard-overview.png)](public/screenshots/dashboard-overview-full.png)
 
@@ -65,18 +81,17 @@ Sponsored by the [Neon Open Source Program](https://neon.com).
 
 ## Get started
 
-- Use the hosted Cloud, a paid service with no servers to run. Bring your own
-  provider accounts or use credits. See the
+- **Hosted Cloud**: we run the servers. Rank checks need a paid plan. See the
   [Hosted quickstart](https://bisibility.com/docs/hosted-quickstart).
-- Run a self-hosted instance on your own infrastructure. You pay for servers
-  and provider usage, with no subscription or license fee. See
+- **Self-hosted instance**: you run bisibility on your own server. You pay for the
+  server and provider usage, with no subscription or license fee. See
   [Self-hosting](https://bisibility.com/docs/self-hosting).
 
 Compare the two in [Deployment options](https://bisibility.com/docs/deployment-options).
 
 ### Try locally
 
-You need Git, Docker with Compose, and OpenSSL. The local demo has synthetic data
+You need Git, Docker with Compose, and OpenSSL. The local demo uses made-up data
 and needs no provider account.
 
 ```bash
@@ -93,7 +108,9 @@ See the [Local demo quickstart](https://bisibility.com/docs/quickstart).
 ## Providers and costs
 
 Rank tracking works with DataForSEO or SerpApi. Keyword, backlink, and domain
-research use DataForSEO. **Prompt Tracker** uses supported DataForSEO sources.
+research use DataForSEO. **Prompt Tracker** always needs your own DataForSEO key,
+even on the hosted Cloud.
+
 With your own keys, you pay providers directly. You can cap spending per project. See
 [Providers](https://bisibility.com/docs/integrations) and the
 [rank tracking cost calculator](https://bisibility.com/rank-tracking-cost-calculator).
@@ -107,7 +124,8 @@ the [CLI](https://bisibility.com/docs/cli), and
 agent through [MCP](https://bisibility.com/docs/agents).
 
 Slack tenant delivery is available as an API-only preview. Workspace installation and channel management
-are not yet exposed in the dashboard.
+are not yet exposed in the dashboard. See
+[Alerts](https://bisibility.com/docs/guides/alerts).
 
 ## Feedback
 
@@ -119,11 +137,12 @@ are not yet exposed in the dashboard.
 [Maker](https://x.com/msniezynski)
 
 This repository publishes release snapshots and does not accept external pull
-requests. See [Contributing](.github/CONTRIBUTING.md). Report
-vulnerabilities through the [Security Policy](.github/SECURITY.md).
+requests. See [Contributing](.github/CONTRIBUTING.md) for other ways to help.
+Report vulnerabilities through the [Security Policy](.github/SECURITY.md), not in
+a public issue.
 
 ## License
 
 The application is [AGPL-3.0-only](LICENSE). The
-Claude Code plugin ([Bisibility skills](plugins/bisibility/)) is separately
+Claude Code plugin ([bisibility skills](plugins/bisibility/)) is separately
 [MIT licensed](plugins/bisibility/LICENSE).

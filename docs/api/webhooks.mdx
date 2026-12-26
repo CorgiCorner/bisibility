@@ -1,12 +1,15 @@
 ---
 title: "Webhook endpoints"
-description: "Receive signed alert events at your own HTTPS endpoint."
+description: "Receive signed alert events at your own web address."
 ---
 
-A webhook endpoint receives alert events from bisibility as signed JSON `POST`
-requests. Every alert rule that uses the **Webhook** channel sends to every
-enabled endpoint in its project; endpoints have no per-rule or per-event filters.
-A project can have up to 10 endpoints.
+A webhook endpoint is your own web address that receives alerts from bisibility as
+signed JSON `POST` requests. Every alert rule that uses the **Webhook** channel
+sends to every enabled endpoint in its project, without filters.
+
+A project can have up to 10 endpoints. On the hosted Cloud, the owner's
+[plan](https://bisibility.com/pricing) can also limit alert rules and endpoints
+together. To use the app instead, see [Add a webhook endpoint](/guides/alerts#add-a-webhook-endpoint).
 
 ## Create an endpoint
 
@@ -25,15 +28,21 @@ Content-Type: application/json
 }
 ```
 
-`hmac_secret` is required, at least 16 characters, and never returned. To rotate
-it, send a new value with `PATCH`; omit it to keep the current one. The response
-has `id` (`we_...`), `url`, `description`, `enabled`, `last_delivery_at` (last
-successful delivery), `created_at`, and `updated_at`.
+Use `https://`. With `http://`, alerts are sent unencrypted.
 
-Only project admins and owners can manage endpoints. Creating and updating
-require the `write` scope, and deleting requires the `admin` scope. Private-network and
-loopback URLs are rejected. A self-hosted instance can allow them with
-`WEBHOOK_ALLOW_PRIVATE_NETWORK=1`; read
+`hmac_secret` signs each request. It is required, at least 16 characters, and never
+returned, so keep a copy. To rotate it, send a new value with `PATCH`; omit it to
+keep the current one.
+
+The response has `id` (`we_...`), `url`, `description`, `enabled`,
+`last_delivery_at` (last alert delivered), `created_at`, and `updated_at`.
+
+Only project Admins and Owners can manage endpoints. An
+[API key](/glossary#project-api-key) needs the `read` [scope](/glossary#scope) to
+list, `write` to create or update, and `admin` to delete.
+
+Private-network and loopback URLs are rejected. A self-hosted instance can allow
+them with `WEBHOOK_ALLOW_PRIVATE_NETWORK=1`; read
 [Webhook SSRF and private-network delivery](/self-hosting/security#webhook-ssrf-and-private-network-delivery)
 first.
 
@@ -46,14 +55,14 @@ first.
 
 ## Verify signatures
 
-Each request carries two headers:
+Two headers let you check that a request came from bisibility:
 
 - `X-Bisibility-Timestamp`: Unix seconds.
 - `X-Bisibility-Signature`: `sha256=<hex digest>`.
 
-The digest is HMAC-SHA256 of `` `${timestamp}.${body}` ``, where `body` is the
-raw request body before JSON parsing. Reject timestamps more than 300 seconds
-old to block replays.
+The digest is HMAC-SHA256 of `` `${timestamp}.${body}` ``, where `body` is the raw
+request body before JSON parsing. Reject timestamps more than 300 seconds from your
+own clock to block replays.
 
 ```js
 import { createHmac, timingSafeEqual } from "node:crypto";
@@ -75,9 +84,9 @@ export function verifyBisibilityWebhook({ rawBody, secret, signature, timestamp 
 
 ## Test delivery
 
-In the app's endpoint list, select **Send test event**. The result shows the HTTP
-status and latency, or the reason for a failure. Your receiver gets a signed
-`webhook.test` event:
+In **Alerts**, create or edit a rule and choose **Webhook** under **Delivery**. Then
+select **Send test event** on an enabled endpoint. You see the HTTP status, or the
+reason for a failure. Your receiver gets a signed `webhook.test` event:
 
 ```json
 {
@@ -94,24 +103,26 @@ status and latency, or the reason for a failure. Your receiver gets a signed
 
 ## Event envelopes
 
-Every body is a JSON object with `event`, `schemaVersion`, `created_at`, and
-`data`. Check `event` and `schemaVersion` before you read `data`, and ignore
-events you do not handle. Events carry no event or delivery ID.
+Every body is a JSON object with `event`, `schemaVersion`, `created_at`, and `data`,
+except `site_audit.regression`. Check `event` and `schemaVersion` before you read
+`data`, and ignore events you do not handle.
+
+Events carry no event or delivery ID. Use `alert_id` to skip repeats.
 
 | Event | `schemaVersion` | Sent when |
 | - | - | - |
-| `alert.fired` | 3 | A keyword alert fires. |
-| `alert.digest` | 3 | Several keyword alerts are grouped. `data.alerts` holds up to 200 `alert.fired` data objects, plus the rule fields and `suppressed_today_count`. |
-| `alert.subject.fired` | 1 | A non-keyword alert fires, such as an AI Search change. |
+| `alert.fired` | 3 | A keyword alert is sent alone. |
+| `alert.digest` | 3 | Keyword alerts are grouped. `data.alerts` holds 1 to 200 `alert.fired` data objects, plus the rule fields and `suppressed_today_count`. |
+| `alert.subject.fired` | 1 | A non-keyword alert is sent alone. |
 | `alert.subject.digest` | 1 | Non-keyword alerts are grouped. AI Search alerts always use this. |
-| `alert.daily_cap_reached` | 3 | A rule used up its daily delivery budget. Sent once, with `rule_id`, `rule_name`, and `suppressed_count`. The rule may be one the REST API does not list. |
+| `alert.daily_cap_reached` | 3 | A rule passes its 20 deliveries for the UTC day. Sent once that day, with `rule_id`, `rule_name`, and `suppressed_count`. The REST API may not list the rule. |
+| `site_audit.regression` | none | A [Site Audit](/guides/site-audit) finds new errors, or its Health Score falls by 10 or more. Needs no alert rule. |
 | `webhook.test` | 3 | You sent a test event. |
 
-Keyword and non-keyword alerts are never mixed in one digest. Turn on the
-**Webhook** channel for a non-keyword rule only when your receiver can handle or
-safely ignore `alert.subject.*` events.
-
 ### `alert.fired`
+
+A position is `null` when the site did not rank. `before_position` is also `null`
+when there is no comparable earlier check.
 
 ```json
 {
@@ -145,12 +156,14 @@ safely ignore `alert.subject.*` events.
 - `subject.key` identifies it, such as `sc-domain:example.com`.
 - `subject.scope` narrows it. For a Search Console property it is the search
   type: `web`, `webMultimodal`, or `discover`.
-- `subject.occurrence` identifies this event, such as the last date of the
-  evaluated period.
+- `subject.occurrence` identifies this event, such as the last date of the period.
 
 Read `evidence` only when you recognize both its `condition` and `version`.
 
 #### AI Search metric changes
+
+AI Search alerts arrive in a digest. Each item of its `data.alerts` has these `data`
+fields:
 
 ```json
 {
@@ -201,22 +214,43 @@ Read `evidence` only when you recognize both its `condition` and `version`.
 }
 ```
 
-`metric` is `clicks`, `impressions`, or `ctr`, and `direction` is `drop` or
-`rise`. Dates are inclusive Search Console dates, and `window_days` is the length
-of each period. `threshold_pct` is the relative change threshold, including for CTR.
-`pages` lists up to eight affected pages with whole-period values (ratios for CTR,
-such as `0.13` for 13%). `matching_page_count` counts every affected page. Page
-URLs longer than 500 characters are shortened with an ellipsis; the **Alerts** page
-shows them in full.
+- `metric` is `clicks`, `impressions`, or `ctr`; `direction` is `drop` or `rise`.
+- `current` and `previous` include both dates, and last `window_days` each.
+- `threshold_pct` is the relative change threshold, including for CTR.
+- `matching_page_count` counts every affected page. `pages` lists up to eight, with
+  whole-period values (ratios for CTR, such as `0.13` for 13%).
+
+Page URLs longer than 500 characters are shortened. The **Alerts** page shows them
+in full.
+
+### `site_audit.regression`
+
+```json
+{
+  "event": "site_audit.regression",
+  "project_id": "prj_a00000000000000000000000",
+  "domain": "example.com",
+  "report_id": "agr_a00000000000000000000000",
+  "health_score": 78,
+  "health_score_delta": -12,
+  "new_errors": 3,
+  "url": "https://rank.example.com/app/prj_a00000000000000000000000/site-audit?audit=agr_a00000000000000000000000"
+}
+```
 
 ## Retries
 
-Each request times out after 10 seconds, and redirects are not followed. Network
-errors, `408`, `429`, and `5xx` responses are retried; other `4xx` responses are
-final. bisibility makes up to five attempts, retrying after about 10, 20, 40, and
-80 seconds. For `429`, it honors `Retry-After` (seconds or an HTTP date, up to 10
-minutes) and waits 60 seconds when the header is missing or invalid. Failed
-attempts do not change `last_delivery_at`.
+Answer with `2xx` within 10 seconds. Redirects are not followed.
+
+- **Single alerts** are retried after a network error, timeout, `3xx`, `408`, `429`,
+  or `5xx`.
+- **Digests** are retried only after `429`.
+- **Other events** are sent once.
+
+bisibility makes up to five attempts, retrying after about 10, 20, 40, and 80
+seconds. For `429`, it honors `Retry-After` (seconds or an HTTP date, up to 10
+minutes) and waits 60 seconds when the header is missing or invalid. Failed attempts
+do not change `last_delivery_at`.
 
 ## Related operations
 

@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 import { spawnSync } from "node:child_process";
+import os from "node:os";
+import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { applyPinnedNodeOptions } from "./node-memory-limit.mjs";
-import { buildTypecheckSlices, writeTypecheckProjects } from "./typecheck-slices.mjs";
+import { writeTypecheckProjects } from "./typecheck-slices.mjs";
 
 function runChild(spawn, executable, args, childEnv, label) {
   if (label) console.log(`typecheck ${label}`);
@@ -24,13 +26,25 @@ export function buildEnvironment(current = {}) {
     // of this tree sat between 8.1 and 8.7 GiB). GOGC=20 stayed at
     // 8,457,338,880 and GOMEMLIMIT=4GiB stayed at 8,703,066,112 while using
     // more CPU, so the soft limit stays 6GiB. GOMAXPROCS=2 matches the runner.
-    // The check is one generated project per slice. Three cold passes peaked
-    // at 4,114,038,784, 4,040,523,776 and 4,156,801,024 bytes, all in
-    // workspace-shell-1. Wall time was 410 s, 408 s and 412 s against the
-    // 80 s single run.
+    // Below wholeProgramMinimumBytes the check is one generated project per
+    // slice. Three cold passes peaked at 4,114,038,784, 4,040,523,776 and
+    // 4,156,801,024 bytes, all in workspace-shell-1. Wall time was 410 s, 408 s
+    // and 412 s against the 80 s single run.
     GOMEMLIMIT: "6GiB",
     GOMAXPROCS: "2",
   };
+}
+
+const GIB = 1024 ** 3;
+// The single program peaked at 8.1 GiB. Its soft limit sits above that, so the
+// collector does not run constantly, and the rest covers this process and drift.
+export const wholeProgramMinimumBytes = 12 * GIB;
+const wholeProgramMemoryLimit = "10GiB";
+
+// availableMemory() follows a container limit and freemem() the host; the
+// smaller one is what the compiler can really use.
+export function availableMemoryBytes() {
+  return Math.min(process.availableMemory(), os.freemem());
 }
 
 export function typecheckArguments(projectPath) {
@@ -52,16 +66,28 @@ export function typecheckArguments(projectPath) {
   ];
 }
 
+// Each slice reloads every shared type, so a machine that can hold the whole
+// program checks the same files once.
 export function runTypecheckProjects({
   spawn,
-  projects,
   env,
-  sliceNames = [],
+  projects,
+  writeProjects = writeTypecheckProjects,
+  availableBytes = availableMemoryBytes(),
 }) {
+  const whole = projects == null && availableBytes >= wholeProgramMinimumBytes;
+  const typecheckProjects = projects ?? writeProjects(process.cwd(), { whole });
+  const typecheckEnv = whole
+    ? { ...env, GOMEMLIMIT: wholeProgramMemoryLimit, GOMAXPROCS: String(os.availableParallelism()) }
+    : env;
+  console.log(
+    `typecheck projects: ${typecheckProjects.length}, available memory ${(availableBytes / GIB).toFixed(1)} GiB`,
+  );
   let typecheckStatus = 0;
-  for (let index = 0; index < projects.length; index += 1) {
-    const [executable, args] = typecheckArguments(projects[index]);
-    const result = runChild(spawn, executable, args, env, sliceNames[index]);
+  for (const project of typecheckProjects) {
+    const [executable, args] = typecheckArguments(project);
+    const label = path.basename(project).replace(/^tsconfig\.|\.json$/g, "");
+    const result = runChild(spawn, executable, args, typecheckEnv, label);
     if (result.status == null) return 1;
     if (result.status !== 0 && typecheckStatus === 0) typecheckStatus = result.status;
   }
@@ -73,7 +99,8 @@ export function runBuild({
   env = process.env,
   platform = process.platform,
   projects,
-  writeProjects = writeTypecheckProjects,
+  writeProjects,
+  availableBytes,
 } = {}) {
   const command = platform === "win32" ? "npm.cmd" : "npm";
   const prepared = buildEnvironment(env);
@@ -90,16 +117,12 @@ export function runBuild({
   // Private CI sets this when its static job checks the same commit. Every other build checks types here.
   if (prepared.CI_TYPES_CHECKED_SEPARATELY !== "1") {
     // prebuild and typegen create files the walk must see, including next-env.d.ts.
-    const generated = projects == null;
-    const typecheckProjects = projects ?? writeProjects();
-    const sliceNames = generated && writeProjects === writeTypecheckProjects
-      ? buildTypecheckSlices().map((slice) => slice.name)
-      : [];
     const typecheckStatus = runTypecheckProjects({
       spawn,
-      projects: typecheckProjects,
       env: prepared,
-      sliceNames,
+      projects,
+      writeProjects,
+      availableBytes,
     });
     if (typecheckStatus !== 0) return typecheckStatus;
   }

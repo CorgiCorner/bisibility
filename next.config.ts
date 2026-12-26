@@ -28,6 +28,8 @@ export function isNextBuildMemoryCapped(env: Record<string, string | undefined>)
 }
 
 export function resolveNextBuildCpus(env: Record<string, string | undefined>) {
+  // Private CI builds the image on a 16 GB machine and passes its page worker count.
+  if (env.NEXT_BUILD_CPUS) return Number(env.NEXT_BUILD_CPUS);
   // The hosted CI runner and its container builds keep the compiled app and page worker in 7 GB.
   if (
     !env.VERCEL &&

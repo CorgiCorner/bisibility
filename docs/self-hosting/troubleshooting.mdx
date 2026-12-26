@@ -5,143 +5,149 @@ description: "Find and fix common problems on a self-hosted instance, starting f
 
 [Production checklist](/self-hosting#production-checklist)
 
-Start from the symptom, collect evidence, then follow the fix. Each section
-links to the page that owns the setting.
+Find the section that matches what you see, then follow its steps.
 
 ## First triage and evidence
 
-1. Note the release and the Compose files you run (`compose.yaml`, plus
-   `compose.worker.yaml` and `compose.temporal.yaml` for scheduled checks).
-2. List every service, including the one-shot migration result:
+1. Note your release and the Compose files you run: `compose.yaml`, plus
+   `compose.worker.yaml` and `compose.temporal.yaml` for scheduled checks. Add
+   every file you use to the commands below.
+2. List every service, including `db-migrations`, the job that prepares the
+   database and then stops:
 
    ```bash
    docker compose --env-file .env -f compose.yaml ps --all
    ```
 
-3. Read the logs of the failing services only:
+3. Read the logs of the services that failed, for example:
 
    ```bash
    docker compose --env-file .env -f compose.yaml logs --no-color db-migrations app
    ```
 
-Redact secrets, provider credentials, tokens, and customer data before you share
+Remove secrets, provider credentials, tokens, and customer data before you share
 logs.
 
 ## App or migration startup failures
 
-The app starts only after the one-shot `db-migrations` service exits
-successfully.
+The app starts only after `db-migrations` finishes without an error.
 
 | Symptom | First action |
 | - | - |
-| `db-migrations` exited nonzero | Read the first error in its logs |
+| `db-migrations` stopped with an exit code other than `0` | Read the first error in its logs |
 | `db-migrations` never runs | Check that PostgreSQL is healthy and reachable |
-| App runs but readiness returns `503` | See [Liveness versus readiness](#liveness-versus-readiness) |
+| The app runs but readiness returns `503` | See [Liveness versus readiness](#liveness-versus-readiness) |
 
 Fix the cause, then start the stack again with the same Compose files.
-Completed migration steps are skipped. For errors that need an operator step and for restores, see
-[Upgrades](/self-hosting/upgrades#failure-paths) and
+Completed migration steps are skipped. If the error remains, see
+[Upgrade failure paths](/self-hosting/upgrades#failure-paths) or
 [Backup and restore](/self-hosting/backup-restore).
 
 ## Liveness versus readiness
 
-| Probe | Endpoint | Role |
+| Probe | Endpoint | What it tells you |
 | - | - | - |
-| Liveness | `/api/v1/liveness` | Process/restart probe. Returns `200` when the process is up |
-| Readiness | `/api/v1/readiness` | Traffic admission probe. Returns `503` if the database is unreachable, blocking migrations are incomplete, or scheduler configuration is not ready |
-| Health | `/api/v1/health` | Details per service. Requires an API credential or `INTERNAL_PROBE_TOKEN` |
+| Liveness | `/api/v1/liveness` | Process/restart probe. Returns `200` when the app is running |
+| Readiness | `/api/v1/readiness` | Traffic admission probe. Returns `503` when the database is unreachable, migrations are incomplete, or the scheduler configuration is not ready |
+| Health | `/api/v1/health` | The state of each service. Details need an API credential or `INTERNAL_PROBE_TOKEN` |
 
-Readiness also fails when the resolved scheduler configuration is invalid
-(`RANK_CHECK_SCHEDULER_MODE` or `SCHEDULER_DRIVER`). A stopped worker or
-Temporal server alone does not fail readiness. Check `services` in
-`/api/v1/health` if manual checks stay queued.
+If the resolved scheduler configuration is invalid, check
+`RANK_CHECK_SCHEDULER_MODE` and `SCHEDULER_DRIVER`. A stopped
+[worker](/glossary#worker) or [Temporal](/glossary#temporal) server
+alone does not fail readiness. If manual checks stay queued, look at `services` in the
+`/api/v1/health` response.
+
 Never put `INTERNAL_PROBE_TOKEN` in a URL, query string, or log. See
 [Health endpoint exposure](/self-hosting/security#health-endpoint-exposure).
 
 ## Sign-in redirects or callbacks
 
-1. Compare `SITE_URL` and `BETTER_AUTH_URL` with the origin in your browser.
-2. Set both to that exact origin, including a non-default port.
-3. Recreate the app container.
+1. Compare `SITE_URL` and `BETTER_AUTH_URL` with the address in your browser.
+2. Set both to that exact address without a path, such as
+   `https://rank.example.com`. Include any non-default port.
+3. Recreate the app container, and the worker if you run one. Then sign in again.
 
 See [OAuth and public origins](/self-hosting/security#oauth-and-public-origins)
 and [Required environment variables](/self-hosting/configuration#required-environment-variables).
 
 ## Provider and rank-check failures
 
-A failed or skipped rank check reports one of these outcomes:
+A failed or delayed rank check can report one of these outcomes:
 
 | Outcome | Meaning |
 | - | - |
-| `no_provider_connected` | The project has no SERP provider |
-| `credentials_unavailable` | Provider credentials could not be decrypted |
-| `rate_limited` | The provider throttled the request; the keyword stays due |
+| `no_provider_connected` | The project has no [SERP](/glossary#serp) provider |
+| `credentials_unavailable` | The saved provider credentials are missing or cannot be read |
+| `rate_limited` | The provider got too many requests; the check waits for the next run |
 | `provider_failed` | The provider request failed for another reason |
-| `deferred` | The check stays due until the block clears |
-| `budget_exhausted` | The project's monthly provider budget ran out |
+| `deferred` | The check was postponed. Fix the cause, then retry it in **Runs** |
+| `budget_exhausted` | A monthly budget or provider limit was reached |
 
-bisibility tries each connected provider in order and stops at the first
-success. Only when no connection succeeds can the check fail or be deferred.
-Rate limits, blocked accounts, unconfirmed usage, and exhausted budgets can
-defer a check. See [Providers](/integrations) for fallback and budgets.
+bisibility tries your providers in order. Only when no connection succeeds does
+the check fail or wait. Some failures, such as one the provider charged for, stop it
+from trying the next provider. See
+[SERP fallback order](/integrations#serp-fallback-order) and
+[Budget cap](/integrations#budget-cap).
 
 ## Worker restart loops
 
-The worker image runs bisibility's workflow code; it does not contain a
-Temporal server. Check in order:
+The worker does not include a Temporal server. It must connect to one. Check in order:
 
-1. `TEMPORAL_ADDRESS` reaches a running Temporal server.
-2. `TEMPORAL_TLS` matches the endpoint.
-3. `TEMPORAL_NAMESPACE` exists and matches the app.
+1. `TEMPORAL_ADDRESS` points to a running Temporal server.
+2. `TEMPORAL_TLS` matches that server: encrypted or not.
+3. `TEMPORAL_NAMESPACE` exists and matches the app. An external Temporal server
+   also needs four [search attributes](/self-hosting/temporal#connection-settings).
 4. `TEMPORAL_TASK_QUEUE` and `TEMPORAL_ALERT_DELIVERY_TASK_QUEUE` match the app.
 5. The worker reaches the database and runs the same release as the app.
 
-If startup keeps failing, the worker retries and then exits with a nonzero
-status. Your restart policy can then trigger a restart loop. See
-[Worker startup troubleshooting](/self-hosting/temporal#worker-startup-troubleshooting).
-If the log says the scheduler upgrade is required, see
+See [Worker startup troubleshooting](/self-hosting/temporal#worker-startup-troubleshooting).
+If the log says "Complete the offline scheduler upgrade", follow
 [Scheduler upgrade](/self-hosting/upgrades#scheduler-upgrade).
 
 ## Schedules not firing
 
-With `SCHEDULER_DRIVER=none`, only manual checks are available.
 Manual checks work without Temporal. Scheduled checks need both the worker
 and Temporal:
 
-1. Deploy the worker and Temporal Compose files or their equivalent.
-2. Set `SCHEDULER_DRIVER=temporal` on the app and the worker.
-3. Set the same `RANK_CHECK_SCHEDULER_MODE` on both.
+1. Start the worker and Temporal.
+2. Set `SCHEDULER_DRIVER=temporal` on the app and the worker. With `none`, nothing
+   runs on a schedule.
+3. Set `RANK_CHECK_SCHEDULER_MODE=dispatcher` on both. `cutover` pauses scheduled
+   rank checks.
 4. Use the same namespace and task queues on both.
 
-Authenticated `GET /api/v1/health` reports `schedulerConfiguration`. See
+To confirm, call `GET /api/v1/health` with an API credential. Under `services`,
+`schedulerConfiguration`, `worker`, and `temporal` should be `ok`. See
 [Scheduled rank checks](/self-hosting/temporal#scheduled-rank-checks).
 
 ## Wrong client IP or shared rate-limit bucket
 
-With `BISIBILITY_CLIENT_IP_HEADER` unset, anonymous API callers share one
-rate-limit bucket and audit entries have no source IP. Configure the header at
-your proxy as described in [Trusted client IP](/self-hosting/security#trusted-client-ip).
+If `BISIBILITY_CLIENT_IP_HEADER` is not set, all anonymous API callers share one
+request limit, and audit log entries have no source IP address. Set the header as
+described in [Trusted client IP](/self-hosting/security#trusted-client-ip).
 
 ## Email failures
 
-| Problem | Cause | Signal |
+| Problem | Cause | What you see |
 | - | - | - |
-| No transport | `EMAIL_PROVIDER` not set | Sign-in shows email as unavailable; code requests return `EMAIL_NOT_CONFIGURED` |
-| Provider rejection | The provider refused the message | Error with HTTP status and optional retry-after |
-| Daily limit | Per-recipient daily limit reached | `EmailBudgetExceededError` |
+| Email is not set up | No provider is chosen, or its settings are incomplete | **Email sign-in unavailable** on the sign-in page, or `EMAIL_NOT_CONFIGURED` |
+| Message refused | The provider returned an error | An error with a status code |
+| Daily limit reached | The whole instance used its daily budget for that type of email | `EmailBudgetExceededError` |
 
-Check that `EMAIL_PROVIDER` is `resend`, `ses`, or `smtp`, that credentials and
-sender are set, that the sender is verified, and that no sandbox or quota blocks
-delivery. See [Email delivery](/self-hosting/email).
+On a new instance without email, the first setup code goes to the server log.
+
+Check that `EMAIL_PROVIDER` is `resend`, `ses`, or `smtp`. If it is empty, the app
+uses the provider saved under **Outbound mail**. Then check that the credentials
+and a verified sender are set, and that no sandbox or quota blocks delivery.
+See [Email delivery](/self-hosting/email).
 
 ## Issue report checklist
 
-When you report a problem, include:
+When you [report a problem](/project-support), include:
 
 - Release or image revision, deployment method, and Compose files.
-- Failing action or endpoint, time, status code, and redacted error.
-- Redacted logs of the affected services.
-- Whether manual or scheduled work is affected, and whether it still fails
-  after a retry.
+- Failing action or endpoint, time, status code, and error.
+- Logs of the affected services, with private data removed.
+- Whether manual or scheduled checks are affected, and whether a retry also fails.
 
 Never include secrets, a full `.env` file, database dumps, or customer content.

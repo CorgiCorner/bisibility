@@ -4,9 +4,13 @@ description: "List members, change roles, and manage invitations over the REST A
 ---
 
 Use these routes to see who belongs to a project and to invite or remove
-members. Listing requires the `read` scope. Changes require the `admin` scope.
-A project API key cannot exceed its creator's current role. An owner's key
-has at most admin access.
+members. Listing needs the `read` [scope](/authentication#permission-levels).
+Changes need the `admin` scope.
+
+A project API key never has more access than the person who created it, and an
+owner's key acts as an admin. To add, change, or remove an admin, or to replace,
+resend, or revoke an admin's invitation, use the owner's
+[personal access token](/api/personal-access-tokens).
 
 ## Invite a member
 
@@ -18,23 +22,27 @@ curl "$BISIBILITY_BASE_URL/projects/prj_a00000000000000000000000/team/invites" \
   -d '{ "email": "teammate@example.com", "role": "member" }'
 ```
 
-Roles are `admin`, `member`, or `viewer`. Inviting the same address again
-replaces the earlier invitation. `resendTeamInvite` sends a pending invitation
-again with a new link and expiration time. Revoke one through the project route or the
-short `/team/invites/{invite_id}` route; both do the same thing.
-Use the owner's personal access token to invite an admin or to replace, resend,
-or revoke an admin invitation.
+Set `role` to `admin`, `member` (shown as **Editor** in the app), or `viewer`. See
+[what each role can do](/guides/teams#roles).
+
+bisibility emails a link that works for seven days. A self-hosted instance needs
+[email delivery](/self-hosting/email) first. Inviting the same address again
+replaces the earlier invitation.
+
+`resendTeamInvite` sends a new link and restarts the seven days. To cancel an
+invitation, use `revokeProjectTeamInvite` or the short route, `revokeTeamInvite`.
+Both do the same thing, but with a personal access token the short route may need a
+[project selection](/authentication#project-selection).
 
 ## Change or remove a member
 
-Call `updateTeamMemberRole` with a body such as `{ "role": "admin" }`.
-The `role` field accepts `"admin"`, `"member"`, or `"viewer"`.
-`removeTeamMember` revokes access immediately and cannot be undone. Confirm
-with the user before calling it.
+Use the member's `id` from `listTeamMembers` as `member_id`. To change a role,
+call `updateTeamMemberRole` with a body such as `{ "role": "viewer" }`.
 
-- Use the owner's personal access token to promote someone to admin, change an
-  admin's role, or remove an admin.
-- The owner's role and project ownership can be changed only in the app.
+`removeTeamMember` ends the person's access immediately and cannot be undone. If a
+script or AI agent makes this call, have it ask you first.
+
+The owner's role and project ownership can be changed only in the app.
 
 ## Related operations
 

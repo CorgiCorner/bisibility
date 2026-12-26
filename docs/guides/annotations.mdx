@@ -3,9 +3,9 @@ title: "Annotations"
 description: "Mark site changes and see Google updates, deploys, and sitemap changes on your charts."
 ---
 
-**Annotations** collects the moments that explain a change in your numbers: your own notes,
-Google updates, deploys, content changes, and sitemap changes. Each one appears as a marker
-on charts.
+**Annotations** collects events that can explain a change in your numbers. These are your
+own notes, Google updates, deploys (new versions of your site), content changes, and
+sitemap changes. Each one appears as a marker on charts.
 
 ## Add a note
 
@@ -15,24 +15,25 @@ on charts.
    one page.
 4. Select **Add note**.
 
-Adding a note needs the Editor role or higher. Deleting one requires the Admin or Owner role.
+Adding a note needs the Editor role or higher. Only an Admin or Owner can delete one.
 
 ## Automatic sources
 
 | Source | Where it comes from |
 | - | - |
-| **Google updates** | Google Search Status Dashboard. A rollout with a start and end date appears as a band. This source is on by default. |
-| **Sitemap changes** | [Sitemap monitoring](/guides/sitemap-monitoring) records added and removed URLs. If you self-host, set `SITEMAP_SYNC_ENABLED=true` on the worker. |
-| **Deploys** | A webhook from your hosting service or CI. See [Deploy webhooks](/api/deploy-webhooks). |
-| **Content** | A CMS webhook or the [Signals](/api/signals) API. |
+| **Google updates** | Google Search Status Dashboard. An update with a start and end date appears as a band. This source is on by default. |
+| **Sitemap changes** | [Sitemap monitoring](/guides/sitemap-monitoring) records added and removed URLs. On the hosted Cloud, this needs a paid plan or trial. If you self-host, set `SITEMAP_SYNC_ENABLED=true` on the worker. |
+| **Deploys** | A message your hosting service or CI sends to bisibility. See [Deploy webhooks](/api/deploy-webhooks). |
+| **Content** | Your CMS, through the [Signals](/api/signals) API, with source `cms` or type `page.changed`. Pages that leave Google's index also appear here. |
 
-Connect deploys and content from **Settings > Developers**.
+An Admin or Owner can connect deploys and content from **Settings > Developers**.
 
 ## Read annotations
 
-The ruler at the top shows the last 90 days. Filter the list by **Notes**, **Google
-updates**, **Deploys**, **Content**, or **Sitemap**, and use **Hide automatic** to see only
-notes. Select an entry for its details.
+The ruler at the top shows the last 90 days. Filter the list by type, or use **Hide
+automatic** to see only notes. Select an entry for its details.
+
+A marker shows timing. It does not prove the cause.
 
 ## Next step
 

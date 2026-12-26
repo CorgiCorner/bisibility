@@ -3,65 +3,82 @@ title: "Keyword Research"
 description: "Find related keywords, suggestions, and ideas from one seed keyword."
 ---
 
-**Keyword Research** returns up to 500 keyword ideas for one seed, with volume, CPC,
-difficulty, and intent. A cache miss uses your project's DataForSEO provider
-connection and incurs provider charges. For the app workflow, see
+import CreditsCharge from "../snippets/credits-charge.mdx";
+
+Get up to 500 keyword ideas from one starting keyword (the seed), with search volume,
+cost per click (CPC), difficulty, and search intent. For the app workflow, see
 [Keyword Research](/guides/keyword-research).
+
+A saved result is free. A new one is charged through your project's DataForSEO
+[provider connection](/integrations).
 
 ## Estimate, then research
 
-Start with a free estimate. It needs only the `read` scope and never calls the provider:
+Start with a free estimate. It needs only the `read` [scope](/glossary#scope) and
+never calls the provider:
 
 ```http
 GET /api/v1/projects/{project_id}/keyword-research?seed=rank%20tracker&result_limit=100&estimate_only=true
 Authorization: Bearer <api_key>
 ```
 
-The estimate reports `cost_cents`, `cached`, and one entry per planned source.
-It has no `rows`, so you cannot mistake it for an empty result. Then repeat the
-request without `estimate_only` and with `max_cost_cents` set to the amount you
-accept. The paid request needs the `write` scope.
+The estimate reports DataForSEO's price (`cost_cents`), whether everything is already
+saved (`cached`), and one entry per planned source.
+
+<CreditsCharge />
+
+Then repeat the request without `estimate_only`, and set `max_cost_cents` to the
+highest DataForSEO price you accept. This request needs the `write` scope.
 
 | Query | Description |
 | - | - |
 | `seed` | One seed keyword, up to 80 characters. |
 | `mode` | `auto` (default) tries related keywords, suggestions, and ideas until it reaches the limit. You can also pick `related`, `suggestions`, or `ideas`. |
-| `result_limit` | `100`, `300`, or `500`. There is no offset paging, so choose the size up front. |
-| `include_clickstream` | Clickstream-refined volumes. Doubles the provider price. |
-| `fresh` | Skip the cache and pay for a new result. |
-| `max_cost_cents` | Spending guard. `0` returns cached results only. |
+| `result_limit` | `100` (default), `300`, or `500`. You cannot load more rows later. |
+| `include_clickstream` | Refines volumes with clickstream data. Doubles the provider price. |
+| `fresh` | Pays for a new result. |
+| `max_cost_cents` | Your limit on DataForSEO's price, in whole US cents. `0` returns saved results only, or `cost_limit_exceeded` if one is missing. |
 
-With a positive `max_cost_cents`, `auto` mode stops before a source that would
-exceed the remaining amount and marks that source `skipped` with reason
-`cost_limit`. The monthly provider budget is the hard stop.
+In `auto` mode, a positive `max_cost_cents` stops the search before a source that would
+exceed it. You keep the rows found so far, and the remaining sources are `skipped` with
+reason `cost_limit`. In other modes, a higher estimate returns `cost_limit_exceeded`.
+
+The final cost can differ slightly from the estimate. Your monthly
+[budget cap](/integrations#budget-cap) is the hard stop.
 
 ## Read the result
 
-Rows are deduplicated case-insensitively and exclude the seed. Each row has
-nullable volume, 12-month trend, CPC in cents, competition, difficulty, and
-intent, plus `source` and `already_tracked`. `serp_strength` holds the stored
-Google results of a keyword you checked for [weak spots](/api/keyword-weak-spots),
-and is `null` otherwise. Each source in the response reports
-`ok`, `failed`, or `skipped`. Successful sources are cached for 12 hours on
-their own, so retrying a partial response does not pay again for completed
-sources. The app and MCP share the same cache. AI agents using the MCP server
-call `research_keywords` (see [Paid MCP tools](/agents/paid-tools)).
+Keywords appear once, without the seed. Every row has:
+
+- **Search data**: volume, 12-month trend, CPC in US cents, competition, difficulty,
+  and intent. A missing value is `null`, and a missing trend is an empty list.
+- **`source`**: where the idea came from.
+- **`already_tracked`**: whether you track it in the same country and language.
+- **`serp_strength`**: the saved Google results of a keyword you checked for
+  [weak spots](/api/keyword-weak-spots), otherwise `null`.
+
+Each source reports `ok`, `failed`, or `skipped`. If one fails, repeat the request
+without `fresh`. Sources that already succeeded are free.
+
+The app, API, and MCP share saved results. They last 12 hours by default.
+To change this, see [Research costs](/guides/research-costs#reuse-results-for-free). A source with
+`cached: true` is free now, but `cost_cents` can still include its original price.
+
+AI agents call `research_keywords` (see [Paid MCP tools](/agents/paid-tools)).
 
 ## Market coverage
 
-Research uses the project's default market at country scope. For a city or
-region, it uses the corresponding country and keeps the market language.
-Rank checks still use the exact tracked location. See
+Research uses your project's default market at country scope. For a city or region, it
+covers the whole country in the market language. See
 [Markets and languages](/markets#research-capability).
 
-DataForSEO supports fewer country-language pairs for research than for rank
-tracking. Its `keyword_overview` data is one package, so for an unsupported pair
-the entire metrics bundle (volume, trend, CPC, competition, difficulty, and
-intent) is unavailable. bisibility does not substitute another country's data.
-The API returns `unsupported_location`, and the app shows those metrics as `n/a`.
+DataForSEO covers fewer country and language pairs for research than for rank tracking.
+Keyword metrics come together, as one `keyword_overview` result. For an unsupported
+pair, the entire metrics bundle is missing. The API returns `unsupported_location`, and
+the app shows `n/a`. bisibility does not substitute another country's data.
 
-Exhausted budgets, provider throttling, and missing provider connections return
-the standard [problem response](/api/errors).
+A used-up budget, provider throttling, or a missing provider connection returns the
+standard [problem response](/api/errors).
 
 ## Related operations
 

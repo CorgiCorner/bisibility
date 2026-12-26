@@ -3,12 +3,12 @@ title: "Rank history"
 description: "Read rank checks, runs, and exports for charts, reports, and monitoring."
 ---
 
-Every rank check is stored as one row of a keyword's history. Read a keyword's
-rows, one row by ID, the runs that produced them, or a whole-project export.
+Each [rank check](/glossary#rank-check) is saved as one row of a keyword's history.
+Reading history is free.
 
 ## Read a rank check
 
-Excerpt of a rank check:
+This example shows the main fields:
 
 ```json
 {
@@ -31,19 +31,20 @@ Excerpt of a rank check:
 | Field | Meaning |
 | - | - |
 | `status` | `running`, `completed`, or `failed`. A failed row carries `error`. |
-| `position` | Rank of the best matching organic result within the requested depth. Ads, local packs, and other SERP features do not count. |
+| `position` | Rank of the best matching organic (unpaid) result within the requested depth. Ads, local packs, and other SERP features do not count. |
 | `ranking_url` | The matching URL as the provider reported it. |
 | `observation_completeness` | How much of the results page was read: `complete`, `truncated_by_stop_on_match`, `unknown`, or `null` when not recorded. |
 | `attempts` | Providers that failed before the final one, as `{ "provider", "message" }`. `null` when the first provider answered. |
 | `run_id`, `run` | The run that produced the row. |
 | `cost_cents`, `usage` | What the check cost. |
 
-`completed` describes the check, not how much was read. A `null` position means
-the site is absent only when `observation_completeness` is `complete`. With
-`unknown`, `truncated_by_stop_on_match`, or `null`, the site may still rank. A
-positive position is valid whatever the completeness. Some rows add
-`result_completeness`, `returned_depth`, and `comparison_allowed: false` when the
-provider returned fewer results than requested. See
+A `null` position means your site is absent only when `observation_completeness`
+is `complete`. With any other value, or `null`, your site may still rank. A
+position that is a number is always valid.
+
+Some rows add `result_completeness`, `returned_depth`, and
+`comparison_allowed: false`. These results were recovered later from the provider,
+so do not compare them with other checks. See
 [Coverage in the API](/guides/rank-measurements#coverage-in-the-api).
 
 ## List a keyword's history
@@ -54,7 +55,7 @@ GET /api/v1/keywords/{keyword_id}/rank-checks?since=2026-06-01T00:00:00Z&status=
 
 | Query | Description |
 | - | - |
-| `since`, `until` | Inclusive ISO 8601 bounds on `checked_at`. |
+| `since`, `until` | First and last `checked_at` to include, in ISO 8601 format. |
 | `status` | `running`, `completed`, or `failed`. |
 | `limit`, `cursor` | [Pagination](/api/overview#pagination). |
 
@@ -63,16 +64,15 @@ and `get_rank_check_result` return the same fields.
 
 ## Read runs
 
-A run is a batch of rank checks, manual or scheduled. Read one run with
-`GET /projects/{project_id}/rank-check-runs/{run_id}`. It reports `status`,
-`outcome`, counts, timestamps, and `terminal`. Stop polling when `terminal` is
-`true` (completed or canceled). If `polling_state` is `"blocked"`, pause polling
-and check `blocked_reason`. A blocked run has `terminal: false` and can have
-`outcome: null`.
+Read one [run](/api/rank-check-runs) with
+`GET /projects/{project_id}/rank-check-runs/{run_id}`.
 
-`GET /projects/{project_id}/rank-check-runs` lists runs, with an optional
-comma-separated `status` filter. Add `segment=planned` to list upcoming
-scheduled runs. Run reads make no provider requests.
+Stop asking when `terminal` is `true`: the run was completed or canceled. If
+`polling_state` is `"blocked"`, the run is waiting, so pause and check
+`blocked_reason`.
+
+`GET /projects/{project_id}/rank-check-runs` lists runs. Filter them with
+`status`, or add `segment=planned` to list only upcoming scheduled runs.
 
 ## Export project history
 
@@ -83,32 +83,40 @@ GET /api/v1/projects/{project_id}/exports/rank-history?range=90&format=csv
 | Query | Description |
 | - | - |
 | `keyword_id` | Repeat for up to 500 keywords. Defaults to all. |
-| `range` | `30` (default), `90`, or `all` days. |
-| `granularity` | `daily` (every check, default) or `weekly` (latest check per 7-day bucket, counted from 1 January UTC). |
+| `range` | `30` (default) or `90` days, or `all`. |
+| `granularity` | `daily` (every check, default) or `weekly` (latest check per 7-day period, counted from 1 January UTC). Version 2 accepts only `daily`. |
 | `format` | `json` (default) or `csv`. `Accept: text/csv` also works. |
 | `version` | `1` (default) or `2`. |
 
-Version 1 returns completed checks with `keyword`, `checked_at`, `position`,
-`previous_position`, `ranking_url`, `provider`, and `requested_depth`. JSON pages
-with `cursor`; CSV streams the whole file. Pages are read fresh, so rows can
-shift if data changes while you page. Version 1 does not include
-`observation_completeness`, so a `null` position there does not prove absence.
+CSV is one complete file. JSON comes in pages that you read with `cursor`.
 
-Use `version=2` for reports that must not shift. Send `from` and `to` together,
-and choose `stream=observations` (default) or `stream=attempts`. Version 2 keeps
-`null` values, statuses, completeness, and normalized SERP items, and puts a
-whole-report summary in `meta.report`. Its cursor is tied to the original
-request: if the data changes it returns `409`, and a cursor from another request
-returns `400 invalid_cursor`. Restart the export after either. CSV is one complete
-download with a manifest.
+**Version 1** returns completed checks with `keyword`, `checked_at`, `position`,
+`previous_position`, `ranking_url`, `provider`, and `requested_depth`. It leaves out
+`observation_completeness`, so a `null` position does not prove that your site is
+absent. Rows can shift if new checks arrive while you page.
 
-Both versions return `413` instead of a cut-off file when the export is too large.
-Narrow `range` or `keyword_id` and try again.
+**Version 2** is for reports that must not shift. For exact dates, send `from` and
+`to` together. Choose a `stream`:
+
+- `observations` (default) returns completed checks with their saved search results.
+  Before you treat a `null` position as absent, read `completeness` (`complete`,
+  `truncated`, or `unknown`) and `complete_through`, the last position known to be
+  covered.
+- `attempts` returns the status of every check, including failed ones. It also lists
+  runs, and keywords in a run, that have no check.
+
+Version 2 puts a report summary in `meta.report`, or in the first CSV row after the
+header. If the data changes while you page, it returns `409`. A cursor from another
+request returns `400 invalid_cursor`. Start again without a cursor after either.
+
+If an export is too large, you get `413` instead of a cut-off file. Select fewer
+keywords with `keyword_id`. A shorter `range` does not help.
 
 ## Read Local monitor history
 
-Local monitors check a map grid of points. These read-only routes use the
-monitor's `lmn_`, run's `lmr_`, and point's `lmt_` IDs:
+A [local monitor](/guides/local-rankings) checks where a business ranks from
+several points on a map. These routes read saved results, so they are free. IDs
+start with `lmn_` for a monitor, `lmr_` for a run, and `lmt_` for a point.
 
 | Route under `/projects/{project_id}/local-monitors/{monitor_id}` | Returns |
 | - | - |
@@ -118,9 +126,10 @@ monitor's `lmn_`, run's `lmr_`, and point's `lmt_` IDs:
 | `GET /runs/{run_id}/points/{target_id}/history` | One point's history. |
 | `GET /runs/{run_id}/export?version=1&format=json` | The run report as JSON, or CSV with `format=csv`. |
 
-Times (`as_of`, `from`, `to`) are UTC with milliseconds. Keep the same options
-when you pass a cursor; if the stored data changes, restart. These routes start
-no provider work.
+Every route accepts `as_of`, which shows the data as it was at that time. Only
+`/runs` and `/history` also accept `from`, `to`, and `cursor`. Times are UTC with
+milliseconds, such as `2026-06-28T10:00:00.000Z`. Keep the same options when you
+pass a cursor. If the saved data changes, start again without it.
 
 ## Related operations
 

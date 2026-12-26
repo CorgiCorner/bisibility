@@ -3,57 +3,65 @@ title: "Business locations"
 description: "Add your branches and confirm which local Google results belong to them."
 ---
 
-Business locations describe your physical branches, or a competitor's, so bisibility can
-tell which local Google results are yours. A project works without them; add them only for
+A business location is one physical branch, yours or a competitor's. Add your branches
+so bisibility can tell which local Google results are yours. You need this only for
 local SEO.
 
 ## Add a branch
 
+You need the Editor role or higher.
+
 1. Open **Settings > Business locations** and select **Add business location**.
-2. Enter the branch name. Add the CID or Place ID if you know them, plus the address,
-   coordinates, website, or a Google Maps URL.
-3. Choose whether the branch is your own (a subject) or a competitor.
-4. Select **Save identity**.
+2. Enter the **Branch name**. Add the address, website, and coordinates if you have them.
+3. Add the CID or Place ID, Google's own IDs for a business, or a Google Maps URL that
+   contains one. Without an ID, you confirm every match yourself.
+4. Under **Business purpose**, choose **Subject** for your own branch or **Competitor**.
+   You cannot change this later.
+5. Enter a **Reason** and select **Save identity**.
 
-Several branches can share a website, so a website alone never identifies a branch.
-bisibility reads the CID or Place ID from a Maps URL but never opens the URL.
-
-Editing a branch creates a new identity revision; older results keep the identity they
-were matched with. **Archive** hides a branch and keeps its history; **Restore** brings it
-back.
+**Edit identity** saves a new version of the branch. Older results keep the version they
+were matched with. **Archive** hides a branch and keeps its history. To bring it back,
+switch the list filter to **Archived** and select **Restore**.
 
 ## Assign a branch to keywords
 
-Selecting a branch in the list does not assign it. To measure local results for a branch:
+Adding a branch does not assign it. To measure its local results:
 
-1. Select **Assign local subject**.
-2. Pick the keyword or market, then the subject branch and its current identity revision.
-3. Select **Save subject assignment**.
+1. Under **Choose a keyword or market**, pick **Keyword** or **Market** and select
+   **Search**.
+2. Select the keyword or market in the list.
+3. Choose the **Subject branch**, enter a **Reason**, and select
+   **Save subject assignment**.
 
-If you edit or archive the branch later, review the assignment and pick the current
-revision. bisibility never picks a replacement for you.
+If you edit or archive the branch later, open the assignment and choose a branch again.
 
-A business address, a market's search location, and a grid point serve different purposes.
-The address describes the branch. The other two describe where the search was run.
+The branch address does not change where a search is run. The market sets that, or the
+grid points in a [local monitor](/guides/local-rankings).
 
 ## Review matches
 
-Open a branch and choose a saved local result. Automatic confirmation requires an exact,
-unambiguous CID or Place ID match with no conflicting identifiers or errors in the result.
-Matches on name or website are candidates: select **Review candidate**, then
-**Confirm this candidate** or **Reject this item**, and give a reason. Viewers can read
-decisions but not change them.
+bisibility confirms a match by itself only when the CID or Place ID is the same and
+nothing in the result conflicts with it. A similar name or shared website makes a
+business a **Candidate**, and you decide:
 
-**Rematch retained results** re-runs matching on stored results after you change a branch.
-It sends no provider request.
+1. Select a branch, then **Read saved observations**, and choose a saved local result.
+2. Select a business marked **Candidate**.
+3. Choose **Confirm this candidate** or **Reject this item**. Enter a **Reason**, tick
+   the confirmation box, and select **Save item review**.
 
-Organic rank, local pack slot, Maps rank, and Local Finder rank are separate scales. Seeing
-a map in Google results does not mean your branch is in it.
+Your decision covers only that saved result.
+
+If a result shows no match decisions, or you edited the branch, select
+**Rematch retained results** in that result. Then tick the confirmation box and select
+**Rematch retained observation**. This uses saved data and sends no provider request.
+
+Organic rank, local pack slot, Maps rank, and Local Finder rank are separate scales. A map
+in Google results does not mean your branch is in it.
 
 ## Costs
 
 Adding branches, assigning them, reviewing matches, and rematching are free. New local
-measurements and schedules have their own cost preview and confirmation.
+measurements and schedules show their own cost before you confirm.
 
 ## Next step
 

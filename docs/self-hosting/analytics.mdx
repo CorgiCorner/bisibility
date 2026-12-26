@@ -10,31 +10,38 @@ hosted analytics code, session recorder, or consent banner.
 
 ## Connect Plausible
 
-To count visits with your own [Plausible](https://plausible.io) instance:
+To count page visits with your own [Plausible](https://plausible.io) instance:
 
-1. Set both values in `.env`:
+1. Set both values in `.env`: the address of your Plausible server, and the site
+   name you added there.
 
    ```bash
    NEXT_PUBLIC_PLAUSIBLE_URL=https://analytics.example.com
    NEXT_PUBLIC_PLAUSIBLE_DOMAIN=rank.example.com
    ```
 
-2. Recreate the app container:
+2. Recreate the app container. If you run the [worker](/glossary#worker), add your other
+   [Compose files](/self-hosting/docker#compose-topology-commands) after
+   `compose.yaml`. Without them, the app loses its connection to Temporal.
 
    ```bash
    docker compose -f compose.yaml up -d --force-recreate app
    ```
 
-Pages rendered on request pick up changes when you recreate the app. Rebuild
-prerendered pages whenever you change either value. To turn analytics off,
-clear either value and recreate the app.
+A few pages are built in advance. They pick up new Plausible values only when you
+rebuild the app.
+
+To turn Plausible off, clear either value and recreate the app. If you built the
+app with these values, rebuild it too.
 
 ## Events
 
-The table shows examples of product events and their properties.
-Event properties never include domains, keywords, email addresses, or credentials.
-Server events also include the client type, the authentication method, and,
-for project events, the project's public ID.
+An event records one action, such as adding keywords. The table shows examples.
+**A self-hosted instance does not send these events**. Plausible gets page visits only.
+
+Events never include domains, keywords, email addresses, or credentials.
+Server events also say which client was used and how it signed in. Project events
+add the project's public ID.
 
 | Event | When | Properties |
 | - | - | - |
@@ -75,9 +82,14 @@ for project events, the project's public ID.
 
 ## Analytics consent
 
-Analytics is off for each user until they opt in. Browser controls save the
-user's choice. A personal access token can read or set it with `GET /api/v1/me/analytics-consent`
-and `PUT /api/v1/me/analytics-consent` (`{ "analytics": true }`). Project API
-keys and third-party OAuth apps cannot change it. An opt-in expires after six
-months, and an opt-out expires after seven days. Storing consent alone does
-not load any tracker on a self-hosted instance.
+Analytics consent is off for each user until they opt in under **Privacy choices**
+at the bottom of the app. An opt-in expires after six months, and an opt-out
+after seven days.
+
+On a self-hosted instance, this choice is only stored. It does not load a
+tracker or stop Plausible, which counts visits from everyone.
+
+A [personal access token](/api/personal-access-tokens) can read or set the choice with
+`GET /api/v1/me/analytics-consent` and `PUT /api/v1/me/analytics-consent`
+(`{ "analytics": true }`). [Project API keys](/glossary#project-api-key) and
+third-party OAuth apps cannot change it.

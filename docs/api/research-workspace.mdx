@@ -3,26 +3,30 @@ title: "Research workspace"
 description: "Check brand mentions in AI answers, compare prompts across models, audit pages, and save context and reports."
 ---
 
-The research workspace endpoints cover **Brand Visibility**, prompt comparison,
-**Project Context**, **Site Audit**, and agent reports. All paths start with
-`/api/v1/projects/{project_id}`. `GET` requests need the `read` scope. `POST` and
-`PATCH` need the `write` scope, even for estimates and cache-only requests to
-`/brand-visibility` and `/prompt-explorer`. For the app workflows, see
-[AI Visibility](/guides/ai-visibility).
+See how AI answers mention your brand, compare prompts, and audit your site. For the
+app workflows, see [AI Visibility](/guides/ai-visibility).
+
+All paths start with `/api/v1/projects/{project_id}`. `GET` requests need the `read`
+[scope](/glossary#scope). `POST` and `PATCH` need `write`, even for estimates and
+cache-only requests.
 
 ## Before you begin
 
-Read `GET /ai-catalog` (free). It lists the connected provider's current models
-and, in `visibility_markets`, the platform, country, and language combinations
-that have observed data. ChatGPT observed mentions cover the United States in
-English only.
+Brand Visibility, prompt comparisons, and the AI catalog need a DataForSEO
+[provider connection](/integrations). The first two can cost money.
+
+Read `GET /ai-catalog` first (free). It lists the current ChatGPT models and, in
+`visibility_markets`, the platforms, countries, and languages with Brand Visibility
+data. ChatGPT mentions cover the United States in English only.
 
 ## Brand Visibility
 
-**Brand Visibility** searches provider datasets for mentions of your brand or domain,
-the pages cited, and the prompts behind them. It reports observed answers, not
-users' private conversations, and coverage depends on platform and market.
-Always start with an estimate:
+**Brand Visibility** searches a provider's collection of real AI answers for
+mentions of your brand or domain. You get the prompts, the answers, and the pages
+they cite. These are not users' private conversations, and coverage depends on the
+platform and market.
+
+Start with a free estimate:
 
 ```http
 POST /api/v1/projects/{project_id}/brand-visibility
@@ -38,33 +42,36 @@ Content-Type: application/json
 }
 ```
 
-Then repeat the request without `estimate_only` and with the cap you accept
-(`max_cost_cents` from 0 to 1,000; `0` returns a cached analysis only). Send
-`domain` as a bare hostname, without a scheme or path. For domain searches, a
-leading `www.` is removed for the provider filter, and the result must be at most
-63 characters; use a brand search for longer hosts.
+Then repeat the request without `estimate_only`. Set `max_cost_cents` to the most
+you accept, from 0 to 1,000 US cents. If the estimate is higher, the request fails
+before any charge. A cap of `0` returns a saved result only.
+
+By default, the search looks for answers that cite your `domain`. To look for your
+brand name, send `"target_type": "brand"`. Send `domain` without `https://` or a
+path. If it is longer than 63 characters without `www.`, use a brand search.
 
 ## Compare AI prompts
 
 `POST /prompt-explorer` sends one prompt (up to 500 characters) to one or two
-models and returns their synthetic answers with brand and citation matches.
-These answers are tests, not observed visibility or traffic. To compare many
-models in columns with your own keys, use [Model Playground](/guides/model-playground).
+models, or to up to four engines. Each answer shows whether it mentions your
+brand or cites your domain. These are test answers, not what real users saw. To
+compare more models in the app, use [Model Playground](/guides/model-playground).
 
 Choose one cost policy:
 
-- **Hard cap** (default): send `max_cost_cents` to limit the estimated cost
-  before the run starts.
-  The charge can exceed this limit if the estimate returns
+- **Hard cap** (default): the run does not start if its estimate is above
+  `max_cost_cents`. The charge can still exceed the cap if the estimate returns
   `is_guaranteed_maximum: false`.
-  If you send `engines` (one to four of `chat_gpt`, `claude`, `gemini`,
-  `perplexity`), omit `models` and `max_output_tokens`. Each engine uses its
-  calibrated model and bills you in credits. Engine mode rejects your own
-  provider keys with `engine_credits_only`.
-- **Actual cost** (own keys only): needed for other models, reasoning, and web
-  search. Send `cost_policy: "provider_actual_cost"`, the acknowledgment
-  `non_guaranteed_estimate_v1`, and an advisory `estimated_cost_limit_cents`.
-  Omit `max_cost_cents`. The estimate is partial and has no guaranteed maximum.
+  - With `models`, use `gpt-4.1-mini` or `gpt-4.1-nano`, without web search.
+  - With `engines`, choose from `chat_gpt`, `claude`, `gemini`, and `perplexity`.
+    Omit `models` and `max_output_tokens`. Engines need [Credits](/glossary#credits)
+    (hosted Cloud only).
+- **Actual cost** (your own DataForSEO key only): needed for other models,
+  reasoning, or web search with `models`. Omit `max_cost_cents` and send the three
+  cost fields shown below. The run does not start if its estimate is above
+  `estimated_cost_limit_cents`, but the final charge has no guaranteed maximum.
+
+Example estimate:
 
 ```json
 {
@@ -81,46 +88,57 @@ Choose one cost policy:
 }
 ```
 
-To run an actual-cost request, repeat it with `estimate_only: false`, the
-returned `estimate_credentials_ref`, and a stable UUID `idempotency_key`. The
-same key replays the saved result without paying again. While a charge is
-unconfirmed, the project accepts no new actual-cost request. Hard-cap results
-are cached for 12 hours by default. Actual-cost requests skip this cache, so
-a new key can charge you again for the same prompt.
+To run it, repeat the request with `estimate_only: false`, the returned
+`estimate_credentials_ref`, and an `idempotency_key`, a UUID you create for this run.
+The same key returns the saved result without a second charge. While a charge is
+unconfirmed, the project accepts no new actual-cost request.
+
+Brand Visibility and hard-cap results are reused for 12 hours by default.
+Actual-cost requests skip saved results, so a new key can charge you again for the
+same prompt.
 
 ## Project Context
 
 `GET /context` returns five fields: `business`, `audience`, `products`, `goals`,
-and `agent_rules`. `PATCH /context` replaces all five (send `""` to clear one),
-up to 4,000 characters each. See [Project Context](/guides/project-context).
+and `agent_rules`. `PATCH /context` replaces all five, so send every field, or `""` to
+clear one. Each takes up to 4,000 characters. See
+[Project Context](/guides/project-context).
 
 ## Site Audit
 
-`POST /site-audits` with `{ "max_pages": 10 }` crawls a small sample
-of the project's domain and checks status codes, titles, descriptions, headings,
-robots directives, links, and image alt text. It does not render JavaScript.
-Inline audits allow up to 15 pages. With the Site Audit worker enabled, you
-can request a larger crawl.
-The result's `state` and `stop_reason` tell you whether the sample finished or
-hit a limit; `complete` describes the sample, not the whole site. Read saved
-audits with `GET /site-audits` and `GET /site-audits/{report_id}`. Crawl limits
-and how to read results are in [Site Audit](/guides/site-audit).
+`POST /site-audits` with `{ "max_pages": 10 }` checks a sample of your project's
+pages: status codes, titles, descriptions, headings, robots directives, links, and
+image alt text. It does not run JavaScript.
 
-## Agent Reports
+On the hosted Cloud, or with the Site Audit [worker](/glossary#worker) enabled, the
+audit runs in the background and can cover more pages. Check
+`GET /site-audits/{report_id}/run` until the state is neither `queued` nor `running`.
+Without the worker, the request returns the result and covers up to 15 pages.
 
-`POST /agent-reports` saves an outside analysis with `kind`, `title`, `body`,
-and optional `provenance`. Kinds that the app produces itself, such as
-`site_audit` and `ai_visibility`, are reserved. Read reports with
-`GET /agent-reports` and `GET /agent-reports/{report_id}`. See
+In the result, `state` and `stop_reason` tell you whether the sample finished or hit
+a limit. `complete` describes the sample, not the whole site. Read saved audits with
+`GET /site-audits` and `GET /site-audits/{report_id}`. For crawl limits, see
+[Site Audit](/guides/site-audit).
+
+## Reports
+
+`POST /agent-reports` saves an analysis you made outside bisibility. Send `kind`,
+`title`, `body`, and optional `provenance` for your sources. The app's own kinds,
+such as `site_audit` and `ai_visibility`, are reserved.
+
+Read reports with `GET /agent-reports` and `GET /agent-reports/{report_id}`. See
 [Reports](/guides/agent-reports).
 
 ## MCP tools
 
-AI agents can call `get_ai_research_catalog`, `analyze_brand_visibility`, `compare_ai_prompts`,
-`get_project_context`, `update_project_context`, `run_site_audit`,
-`list_site_audits`, `get_site_audit`, `create_agent_report`,
-`list_agent_reports`, and `get_agent_report`. Cost rules for the paid tools are
-in [Paid MCP tools](/agents/paid-tools).
+AI agents can use these tools:
+
+- AI research: `get_ai_research_catalog`, `analyze_brand_visibility`, and
+  `compare_ai_prompts`. For costs, see [Paid MCP tools](/agents/paid-tools).
+- Project Context: `get_project_context` and `update_project_context`
+- Site Audit: `run_site_audit` (up to 15 pages), `get_site_audit_run`,
+  `cancel_site_audit_run`, `list_site_audits`, and `get_site_audit`
+- Reports: `create_agent_report`, `list_agent_reports`, and `get_agent_report`
 
 ## Related operations
 

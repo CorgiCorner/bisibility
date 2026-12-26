@@ -1,5 +1,5 @@
 import type { CompetitorContent } from "@/lib/content/competitor-types";
-import { absoluteSiteUrl, createFaqPageJsonLd } from "@/lib/seo/jsonld";
+import { absoluteSiteUrl, citationJsonLd, createFaqPageJsonLd } from "@/lib/seo/jsonld";
 
 export function buildAlternativeJsonLd(
   competitor: CompetitorContent,
@@ -19,6 +19,7 @@ export function buildAlternativeJsonLd(
 ) {
   const faqJsonLd = createFaqPageJsonLd(competitor.faq);
   const pageUrl = absoluteSiteUrl(pagePath);
+  const citation = citationJsonLd(competitor.sources);
   const softwareId = `${pageUrl}#software`;
   const entityJsonLd = competitor.entityFirst
     ? [
@@ -41,9 +42,19 @@ export function buildAlternativeJsonLd(
           dateModified: competitor.lastVerified,
           mainEntityOfPage: pageUrl,
           about: { "@id": softwareId },
+          citation,
         },
       ]
-    : [];
+    : [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: competitor.headline,
+          url: pageUrl,
+          dateModified: competitor.lastVerified,
+          citation,
+        },
+      ];
   return [
     {
       "@context": "https://schema.org",

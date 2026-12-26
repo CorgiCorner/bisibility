@@ -1,35 +1,43 @@
 ---
 title: "Model Playground"
-description: "Ask one question to several AI models side by side, using your own provider credentials."
+description: "Ask several AI models the same question and compare their answers side by side."
 ---
 
 **Model Playground** sends one question to up to six AI models and shows the answers
-in columns. It shows which tracked brands each model names and which pages it
-cites. Choose OpenAI, Anthropic, OpenRouter, or Vercel AI Gateway for each
-column. When you use your own key, the provider bills your account directly.
+side by side. See which models name your brand or a competitor, and which pages they
+cite.
 
 ## Before you begin
 
+To run comparisons, you need the Editor role or higher. On the hosted Cloud, you also
+need a paid plan, even when you use your own key.
+
+You can pay for a model in two ways:
+
+- **Your own key**: the provider bills your account directly. This works with OpenAI,
+  Anthropic, OpenRouter, and Vercel AI Gateway.
+- **Credits**: where the hosted Cloud offers this, the cost comes from your
+  [Credits](/glossary#credits) balance. This works with OpenAI, Anthropic, and OpenRouter.
+
+To use your own key, ask an Admin or Owner to connect it:
+
 1. Open **Providers** and find **Model providers**.
 2. Choose **Connect** for a provider and enter its API key.
-3. Test the connection, then save. A successful test confirms access; it does
-   not run a paid comparison.
-
-Connecting a key needs permission to manage providers. To run comparisons, you
-need the Editor role or higher.
+3. Select **Test connection**, then **Connect provider**. The test confirms access. It
+   does not run a paid comparison.
 
 ## Run a comparison
 
 1. Open **Model Playground**.
 2. Enter your question (up to 500 characters) and set **Answer language**.
-3. Add columns. In each column's settings, choose a provider and model. The same
+3. Select **Add model** to add a column, then choose a provider and model. The same
    model can appear in several columns.
-4. Optionally, adjust the output token limit and, where the model supports them,
-   temperature, web search, and the maximum number of searches.
-5. Review the estimated cost and select **Run**.
+4. Optionally, open a column's settings to change the answer length limit (output
+   tokens). Some models also offer temperature (how much answers vary) and web search.
+5. Check the estimated cost and select **Run**. Past runs stay in **History**.
 
 Web search is on by default where supported, and its cost is part of the
-estimate. The market is only a hint to the model. It does not reproduce what
+estimate. **Market** is only a hint to the model. It does not reproduce what
 people in that country see.
 
 Two provider-specific settings:
@@ -37,54 +45,54 @@ Two provider-specific settings:
 - **Anthropic**: **Workspace ID** picks a workspace when the key is not tied to
   one.
 - **Vercel AI Gateway**: **Allowed providers** limits which providers the
-  gateway may route to. Leave it blank to let the gateway choose.
+  gateway may use. Leave it blank to let the gateway choose.
 
 ## Read the answers
 
-Each column is labeled **API response**: the model's API output, not a capture
-of a consumer chat app.
+The **API response** label means the answer came through the provider's API, so a chat app
+such as ChatGPT may answer differently.
 
-The brand matrix shows the order in which each model first mentions your tracked
-brands: your project and its competitors. It does not rank every brand in the
-answer. **Full retained answer** opens the saved text.
+**Brands** shows the order in which each model first mentions your brand and your
+tracked competitors. Other brands are not counted.
 
-**Provider-returned sources** are the sources the provider sent back.
-**Citation occurrences** count each reference in the answer, so one source can
-be cited several times.
+In **Sources**, **Provider-returned sources** lists the pages the provider sent back.
+**Citation occurrences** count each reference in the answer, so one source can be cited
+several times.
 
-Results separate costs the provider reported from costs estimated from usage.
-Unknown costs stay unknown.
+Costs are marked as reported by the provider or estimated from usage. Unknown costs
+stay unknown.
 
-Choose **Track this prompt**, then **Save manual preset** to save your choices
-in [AI Visibility](/guides/ai-visibility). The preset is disabled because these
-providers do not support scheduled tracking. Past runs stay in **History**.
+**Track this prompt** is not active for these runs. To check a question regularly, add
+it under **Prompts** in [AI Visibility](/guides/ai-visibility). Checks there need your own
+DataForSEO key.
 
 ## Use the API
 
-An API estimate is read-only and creates nothing. A preview creates the quote
-that a run needs. Previewing and creating runs require write permission.
+API runs use your own provider key, not Credits.
+
+An estimate is read-only and creates nothing. A preview creates the quote that a run
+needs. Previewing and creating runs require write permission.
 
 ```http
 POST /api/v1/projects/{id}/model-playground/runs/preview
 POST /api/v1/projects/{id}/model-playground/runs
 ```
 
-Creating a run requires the quote ID, billing consent, and an
-`Idempotency-Key` header. A project key acts as the project owner. Quotes,
-consent records and the content deduplication window belong to the owner.
+Creating a run requires the quote ID, billing consent, and an `Idempotency-Key` header
+(a unique value that prevents a duplicate run). A project key acts as the project owner.
+Quotes, consent records, and the content deduplication window belong to the owner.
 
 - If you lose the response, replay the identical request with the same key
   within 24 hours.
 - After a cached `500` or `503`, check the run first. Retry only manually with
-  a new key, the same quote, and identical body (for `503`, wait until the
+  a new key, the same quote, and an identical body (for `503`, wait until the
   service is enabled).
 - For `confirmation_required`, use a new key and the same quote. Include the
   server's exact `nonce`, `content_hash`, and `attempt_ids` in `confirm_unknown`.
 
-An accepted quote can replay its saved admission only while its access,
-configuration, consent and saved attempt mappings remain valid.
-A spent confirmation can also prevent replay.
-A failed replay does not prove that earlier attempts were uncharged.
+An accepted quote can replay its saved run only while its access, configuration,
+consent, and saved attempts remain valid. A spent confirmation can also prevent
+replay. A failed replay does not prove that earlier attempts were uncharged.
 
 See [Estimate a Model Playground run](/api-reference/model-playground/estimate-a-model-playground-run)
 and [Provider connections](/api/providers).

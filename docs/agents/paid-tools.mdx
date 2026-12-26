@@ -1,11 +1,17 @@
 ---
 title: "Paid MCP tools"
-description: "Which MCP tools incur provider charges, who pays, and how to cap and approve costs."
+description: "Which MCP tools cost money, who pays, and how to cap and approve costs."
 ---
 
-Some tools call a paid provider. They need `write` scope, and the consent
-screen warns that write access can run them. Everything else, including
-estimates, previews, stored reports, and **Site Audit** crawls, is free.
+import CreditsCharge from "../snippets/credits-charge.mdx";
+
+Some MCP tools buy data from a paid [provider](/glossary#provider). They need `write`
+[scope](/agents/permissions#scopes), and the consent screen warns that write access
+can run them.
+
+A few other tools [can start paid work later](#tools-that-can-spend-later).
+Everything else is free, including estimates, previews, stored reports, and
+**Site Audit** crawls.
 
 ## Who pays
 
@@ -13,48 +19,54 @@ Each provider connection has a billing source.
 
 | Billing source | Who is charged |
 | - | - |
-| **Credits** | Your hosted credit balance. **Usage** shows it separately. |
-| **Your own keys** | Your account at that provider. No credits are used. |
+| **Credits** | Your credit balance on the hosted Cloud. **Usage** shows it separately. |
+| **Your keys** | Your account at that provider. No Credits are used. |
 
-Rank checks use the billing source set on the connection. **Keyword Research**,
-keyword metrics, **Backlinks**, **Domain Overview**, and ranked keyword
-suggestions always use your own DataForSEO connection. **Brand Visibility**
-can use credits or your own keys. Prompt comparisons at actual cost,
-**Prompt Tracker** runs, and prompt idea generation require your own keys.
+On the hosted Cloud, most paid tools can use either source. Research tools need a
+DataForSEO connection. A self-hosted instance always uses your own keys.
+
+Some work accepts only one source:
+
+- **Prompt Tracker** runs, AI prompt ideas, local rankings, and prompt comparisons at
+  actual cost need your own DataForSEO account.
+- Prompt comparisons that use `engines` run only on Credits.
 
 API, MCP, and SDK calls share the **API & agents** budget. Scheduled work uses
 **App & schedules**. If a call is blocked, check the [error code](/api/errors)
-before retrying.
+before you retry:
 
 - `budget_exhausted` (429) - Check the monthly budget on **Usage**.
-- `credits_exhausted` (402) - Ask the owner to refill the empty credit balance.
-- `byok_required` (403) - Connect your own provider key.
+- `credits_exhausted` (402) - Ask the project owner to add Credits, or connect
+  your own provider key.
+- `byok_required` (403, or 422 from **Domain Overview**) - Connect your own provider
+  key. Adding Credits does not help.
 
 ## Cap the cost
 
-Most tools check `max_cost_cents` against an estimate. Actual costs can exceed
-the estimate, and earlier steps can incur charges before a later step hits the limit.
+Set `max_cost_cents` to the highest provider price you accept for one call, in whole US cents:
+`50` means $0.50. Most tools compare it with an estimate before they start. The
+actual cost can be higher. Early steps can cost money before a later step hits the cap.
 
-- `max_cost_cents: 0` returns cached results only. Cache hits are free.
+<CreditsCharge />
+
+- `max_cost_cents: 0` returns only cached (saved) results, which are free. Rank
+  checks are never cached, so `0` always refuses them.
 - `estimate_only: true` skips paid work. An estimate can still fetch pricing
   or model details from the provider.
-- Fresh rank checks are never cached, so setting `max_cost_cents` to `0`
-  always rejects them.
-- A cache-only request for AI options that need live pricing can return
+- Some AI options need live pricing. With a cap of `0`, they can return
   `pricing_unavailable`.
 
-`run_rank_check` refuses to start if its estimate exceeds the cap. Ask the agent
-to show the estimate and wait for your approval before every paid call. The
-server cannot enforce your client's confirmation step.
+Ask the agent to show you the estimate and wait for your approval before every
+paid call. The server cannot make your AI client ask you first.
 
 ## Tools that spend when called
 
 | Tool | What it buys | Before you run it |
 | - | - | - |
-| `run_rank_check` | One rank check. It runs at once or is queued. | No estimate flag. Set `max_cost_cents`. See [Checks](/api/checks). |
+| `run_rank_check` | One rank check. It runs at once or is queued. | No estimate flag. Set `max_cost_cents`; a higher estimate stops the check, but an unknown price does not. See [Checks](/api/checks). |
 | `analyze_backlinks` | A backlink snapshot. | `estimate_only`, then `max_cost_cents`. See [Backlinks](/api/backlinks). |
-| `load_more_backlink_rows` | More rows for a snapshot. | Use `estimate_only`, then call again to load rows. |
-| `analyze_domain_overview` | A **Domain Overview** snapshot. | Use `estimate_only` first. If the next call costs money, include `max_cost_cents`. See [Domain Overview](/api/domain-overview). |
+| `load_more_backlink_rows` | More rows for a snapshot. | `estimate_only`, then `max_cost_cents`. |
+| `analyze_domain_overview` | A **Domain Overview** snapshot. | Every call requires `max_cost_cents`. Send `0` with `estimate_only: true` first, then the cap you accept. See [Domain Overview](/api/domain-overview). |
 | `load_domain_overview_history` | History for a current snapshot. | Requires `max_cost_cents`; 0 for cache only. |
 | `load_domain_overview_keywords` | One page of ranked keywords. | Requires `max_cost_cents`; 0 for cache only. |
 | `load_domain_overview_pages` | One page of top pages. | Requires `max_cost_cents`; 0 for cache only. |
@@ -66,13 +78,13 @@ server cannot enforce your client's confirmation step.
 | `compare_ai_prompts` | A test run of a prompt across models. | For a hard cap, include `max_cost_cents` with `estimate_only: true` and again when you run it. For actual cost, see below. |
 | `prompt_research_suggestions_generate` | AI-generated prompt ideas. | Run `prompt_research_suggestions_preview` first, then generate from that unchanged preview with explicit consent. |
 
-For an actual-cost comparison, send `estimate_only: true` with
+An actual-cost comparison has no guaranteed maximum. First send `estimate_only: true` with
 `cost_policy: "provider_actual_cost"`, `actual_cost_acknowledgement: "non_guaranteed_estimate_v1"`,
 and an advisory `estimated_cost_limit_cents` instead of `max_cost_cents`.
-After approval, set `estimate_only: false` and add the returned
+After you approve the estimate, set `estimate_only: false` and add the returned
 `estimate_credentials_ref` and a UUID as `idempotency_key`.
 
-You can get free estimates with `estimate_backlinks_cost`,
+These tools give free estimates: `estimate_backlinks_cost`,
 `estimate_keyword_research_cost`, `estimate_domain_overview_cost`,
 `get_cost_estimate`, `preview_prompt_tracker_run`, and
 `prompt_research_suggestions_preview`.
@@ -80,7 +92,10 @@ You can get free estimates with `estimate_backlinks_cost`,
 ## Tools that can spend later
 
 These tools spend nothing during the call, but they can start paid work on a
-schedule or in a queue. Check the schedule and estimate before you approve.
+schedule or in a queue. Check the schedule and the estimate before you approve.
+The free `preview_schedule_change` tool shows the expected cost of
+`create_schedule`, `update_schedule`, `set_keyword_schedule`, or `add_keywords`
+with a `schedule_id`.
 
 | Tool | Paid work triggered later |
 | - | - |
@@ -93,5 +108,6 @@ schedule or in a queue. Check the schedule and estimate before you approve.
 | `create_prompt_tracker_run`, `retry_prompt_tracker_run` | The **Prompt Tracker** run. |
 | `create_prompt_tracker_schedule`, `update_prompt_tracker_schedule` | **Prompt Tracker** runs on that schedule. |
 
-See [Prompt Tracker](/guides/prompt-tracker) and
-[Read rank results](/guides/rank-measurements) for how these runs are counted.
+See [Prompt Tracker](/guides/prompt-tracker) for how prompt runs work, and
+[Read rank results](/guides/rank-measurements#measurement-provider-cost) for how
+estimates differ from confirmed costs.

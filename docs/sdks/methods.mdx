@@ -3,11 +3,14 @@ title: "SDK method reference"
 description: "Map common bisibility workflows to Python, TypeScript, and Go methods and MCP tools."
 ---
 
-Find the method or MCP tool for a common workflow. Each SDK's source is the
-complete reference for its methods, options, and types.
+Find the [SDK](/glossary#sdk) method or [MCP](/glossary#mcp-server) tool for a common
+workflow. Each SDK's source is the complete reference for its methods, options, and
+types.
 
 Tables headed **Source operation** list methods from the SDK source. Check that
 your installed package includes a method before you rely on it.
+
+## Projects, keywords, and rank checks
 
 | Workflow | Python | TypeScript | Go | MCP tool |
 | - | - | - | - | - |
@@ -17,19 +20,19 @@ your installed package includes a method before you rely on it.
 | Run a rank check | `run_rank_check` | `runRankCheck` | `RunRankCheck` | `run_rank_check` |
 | Read a rank-check result | `get_rank_check_result` | `getRankCheckResult` | `GetRankCheckResult` | `get_rank_check_result` |
 
-Creating a project requires a personal access token. A project API key works
-for the other operations.
+Creating a project requires a [personal access token](/api/personal-access-tokens).
+A project API key works for the other operations.
 
-In TypeScript, prefer resource methods such as `projects.list()`. The flat
+In TypeScript, prefer grouped methods such as `projects.list()`. The flat
 methods in this table are deprecated and will be removed in 1.0.
 
-For Domain Overview methods, see [Client versions](/compatibility).
+For Domain Overview methods, see [Client versions](/compatibility#domain-overview-methods).
 
 ## Prompt Tracker methods
 
-Configure **Prompt Tracker**, read stored results, and review AI-generated
-prompt ideas. For the review and consent flow, see the [Prompt Tracker](/guides/prompt-tracker)
-guide and the [Prompt Tracker](/api/ai-tracking) API page.
+**Prompt Tracker** asks AI engines your questions and saves the answers. For the
+review and consent flow, see the [Prompt Tracker](/guides/prompt-tracker) guide
+and the [Prompt Tracker](/api/ai-tracking) API page.
 
 | Source operation | Python | TypeScript | Go | MCP tool |
 | - | - | - | - | - |
@@ -61,37 +64,52 @@ guide and the [Prompt Tracker](/api/ai-tracking) API page.
 | Preview AI prompt generation | `prompt_research_suggestions_preview` | `promptResearchSuggestionsPreview` | `PromptResearchSuggestionsPreview` | `prompt_research_suggestions_preview` |
 | Generate AI prompt ideas | `prompt_research_suggestions_generate` | `promptResearchSuggestionsGenerate` | `PromptResearchSuggestionsGenerate` | `prompt_research_suggestions_generate` |
 
-Previews are free. To start or retry a run or generate prompt ideas, you need
-explicit consent, a reviewed preview, and a stable idempotency key. See
-[Paid MCP tools](/agents/paid-tools). Exports use JSON by default. Request CSV
-explicitly. Accepted **Prompt Research** suggestions become **Prompt Tracker**
-prompts.
+Previews are free. Starting or retrying a run and generating prompt ideas cost money
+on your own DataForSEO key. Each call needs a reviewed preview, `consent: true`, and an
+[idempotency key](/api/overview#retry-writes-safely). If you send the same request again,
+reuse its key so you are not charged twice. See [Paid MCP tools](/agents/paid-tools).
+
+Accepted **Prompt Research** suggestions become **Prompt Tracker** prompts. Exports use
+JSON unless you ask for CSV.
+
+The four Prompt Tracker schedule methods are deprecated. In new code, use the general
+methods below, and set the kind to `ai` when you list or create:
+
+- **Python and TypeScript**: `schedules.list`, `schedules.create`, and `schedules.update`.
+  Updates need the `ai` kind too, unless you change only the state.
+- **Go**: `ListSchedules` with `ScheduleKindAI`, `CreateSchedule` with
+  `CreateAISchedule`, and `UpdateSchedule` with `UpdateAISchedule`.
+- **MCP**: `list_schedules`, `create_schedule`, and `update_schedule`.
+
+To archive a schedule, update its state to `archived`. In Go, pass
+`ChangeScheduleState` with `ScheduleStateArchived` to `UpdateSchedule`.
+
+## Page indexing methods
+
+These methods read the indexing state Google already reports for your connected
+Search Console property. They are not a live test, and results can be delayed. See
+[Page indexing](/api/search-index) for plan requirements, filters, errors, and the
+daily inspection allowance.
+
+| Source operation | Python | TypeScript | Go | MCP tool |
+| - | - | - | - | - |
+| List Page indexing sitemaps | `list_search_index_sitemaps` | `listSearchIndexSitemaps` | `ListSearchIndexSitemaps` | `list_search_index_sitemaps` |
+| Get a Page indexing sitemap | `get_search_index_sitemap` | `getSearchIndexSitemap` | `GetSearchIndexSitemap` | `get_search_index_sitemap` |
+| Inspect Page indexing URLs | `inspect_search_index_urls` | `inspectSearchIndexUrls` | `InspectSearchIndexURLs` | `inspect_search_index_urls` |
+| Read Page indexing report | `get_page_indexing_report` | `getPageIndexingReport` | `GetPageIndexingReport` | `get_page_indexing_report` |
+| List Page indexing URLs | `list_page_indexing_urls` | `listPageIndexingUrls` | `ListPageIndexingURLs` | `list_page_indexing_urls` |
+| Read Page indexing settings | `get_page_indexing_settings` | `getPageIndexingSettings` | `GetPageIndexingSettings` | `get_page_indexing_settings` |
+| Update Page indexing settings | `update_page_indexing_settings` | `updatePageIndexingSettings` | `UpdatePageIndexingSettings` | `update_page_indexing_settings` |
+
+Inspecting URLs and updating settings need the `write` scope. You can inspect 1 to
+10 URLs per request. Every URL sent to Google counts toward the project's daily
+allowance, even if the inspection fails.
 
 ## Client pages
 
 - [Python SDK](/sdks/python), [TypeScript SDK](/sdks/typescript), [Go SDK](/sdks/go),
   and [MCP server](/sdks/mcp)
 - The **API Reference** tab for HTTP routes, fields, and response shapes
-
-## Page indexing methods
-
-These methods read the indexing state Google already reports for your
-connected Search Console property; they are not a live test, and results can
-be delayed. See [Page indexing](/api/search-index) for filters, errors, and
-the daily inspection allowance.
-
-| Source operation | Python | TypeScript | Go | MCP tool |
-| - | - | - | - | - |
-| List Page indexing sitemaps | `list_search_index_sitemaps` | `listSearchIndexSitemaps` | `ListSearchIndexSitemaps` | `list_search_index_sitemaps` |
-| Get a Page indexing sitemap | `get_search_index_sitemap` | `getSearchIndexSitemap` | `GetSearchIndexSitemap` | `get_search_index_sitemap` |
-| Inspect Page indexing URLs | `inspect_search_index_urls` | `inspectSearchIndexUrls` | `InspectSearchIndexUrls` | `inspect_search_index_urls` |
-| Read Page indexing report | `get_page_indexing_report` | `getPageIndexingReport` | `GetPageIndexingReport` | `get_page_indexing_report` |
-| List Page indexing URLs | `list_page_indexing_urls` | `listPageIndexingUrls` | `ListPageIndexingUrls` | `list_page_indexing_urls` |
-| Read Page indexing settings | `get_page_indexing_settings` | `getPageIndexingSettings` | `GetPageIndexingSettings` | `get_page_indexing_settings` |
-| Update Page indexing settings | `update_page_indexing_settings` | `updatePageIndexingSettings` | `UpdatePageIndexingSettings` | `update_page_indexing_settings` |
-
-Inspection needs `write` scope and accepts 1 to 10 URLs per request. Every
-URL sent counts toward the project's daily allowance, even if it fails.
 
 ## MCP tool index
 

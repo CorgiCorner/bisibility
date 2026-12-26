@@ -3,9 +3,9 @@ title: "Locations"
 description: "Find the location key for a country, region, or city."
 ---
 
-Use `searchLocations` to find the `location_key` you send when adding keywords.
-It searches a built-in catalog, belongs to no project, and makes no provider
-requests.
+Use `searchLocations` to find the `location_key` you send when
+[adding keywords](/api/keywords). It searches a built-in list, so it needs no
+project ID and calls no provider.
 
 | Query | Description |
 | - | - |
@@ -17,9 +17,12 @@ requests.
 GET /api/v1/locations/search?q=malaga&country=ES
 ```
 
-Copy the returned `location_key` as is. To track another language, add a
-[supported language](/markets#supported-languages) qualifier, such as
-`ES/Andalusia/Malaga@en`. Without one, the country's default language applies.
+Copy the returned `location_key` as is. An unsupported `country` returns an empty
+list.
+
+The key uses the country's default language. To track another one, add `@` and a
+[supported language](/markets#supported-languages) code. For example,
+`ES/Andalusia/Malaga@en` tracks Malaga in English.
 
 ## Related operations
 

@@ -3,11 +3,12 @@ title: "Analytics"
 description: "Read Search Console totals, AI Search performance, query statistics, and stored page traffic."
 ---
 
-The analytics endpoints read data from the Search Console and analytics accounts
-connected to your project. Paths start with `/api/v1/projects/{project_id}`.
-Live reads use your connected accounts, so their rate limits and reauthorization
-rules apply. For setup, see [Search Console](/guides/search-console) and
-[Traffic analytics](/guides/analytics).
+These [endpoints](/glossary#endpoint) read data from the Search Console and
+analytics accounts you connect to your project. For setup, see
+[Search Console](/guides/search-console) and [Traffic analytics](/guides/analytics).
+
+Live reads count toward Google's rate limits. They fail if the account needs
+reconnecting.
 
 ## Get search-performance totals
 
@@ -16,17 +17,15 @@ GET /api/v1/projects/{project_id}/analytics/totals?start_date=2026-06-01&end_dat
 Authorization: Bearer <api_key>
 ```
 
-Dates are inclusive Pacific calendar dates, up to 366 days.
-`compare_previous=true` adds the previous window of the same length. The result
-has `current` and optional `previous` web-search totals across all queries,
-pages, countries, and devices. CTR is clicks divided by impressions; position is
-impression-weighted. Use these totals instead of summing a query list, which
-misses queries that Search Console withholds for privacy.
+`current` holds the web-search totals across all queries, pages, countries, and
+devices. Do not sum a query list: Search Console hides some queries for privacy.
 
-`source` is `stored` when imported data covers the whole range, and `live`
-otherwise. Each period has `freshness` with `data_state`, `fetched_at`,
-`finalized_through`, and `first_incomplete_date`. A `null`
-`finalized_through` means finality is unknown. The read never starts an import.
+Dates are inclusive, in Pacific time, up to 366 days. Set `compare_previous=true`
+to add `previous`, the same-length period before yours.
+
+The `source` field is `stored` when imported data covers the whole range, and `live`
+otherwise. Google can still change recent numbers. In `freshness`, a `data_state`
+of `final` means the whole period is settled.
 
 ## Get AI Search performance
 
@@ -37,16 +36,19 @@ Authorization: Bearer <api_key>
 
 | Query | Values |
 | - | - |
-| `period` | `7`, `28` (default), or `90` days, ending on the latest finalized day. Or send `start_date` and `end_date` (up to 366 days, not before 2026-05-18). |
+| `period` | `7`, `28` (default), or `90` days, ending on the latest finalized day. Or send `start_date` and `end_date` (up to 366 days, from 2026-05-18 to the latest finalized day). |
 | `search_type` | `web` (default), `webMultimodal`, or `discover`. |
 | `dimension` | `date` (default) and `page` read stored data. `country` and `device` make a cached live read. |
 | `limit`, `offset` | `limit` defaults to 50, maximum 200. Follow `result.next_offset` until it is `null`. |
 
-Rows have a `key`, clicks, impressions, and CTR. `totals` covers the whole
-window regardless of paging. AI Search numbers are part of the totals for
-the same `search_type`. For `web`, do not add them to web-search totals.
+Rows have a `key`, clicks, impressions, and [CTR](/glossary#ctr). `totals` covers the whole
+period regardless of paging. If `coverage.fully_covered` is `false`, some days
+are missing.
 
-AI agents using the MCP server call `get_ai_search_performance`.
+Search Console totals for the same `search_type` already count AI Search. Do not
+add the two.
+
+AI agents using the [MCP server](/sdks/mcp) call `get_ai_search_performance`.
 
 ## List query statistics
 
@@ -55,9 +57,11 @@ GET /api/v1/projects/{project_id}/analytics/query-stats?start_date=2026-06-01&en
 Authorization: Bearer <api_key>
 ```
 
-This live read returns rows with query, optional page, clicks, impressions, CTR,
-and average position. `connection_id` is optional; the primary connection is
-used by default. `limit` defaults to 100, maximum 1,000.
+This live read returns clicks, impressions, CTR, and average position per
+query. To add pages, send `dimensions=query,page`.
+
+`query` is an exact match unless you add `query_match=contains`. `limit` defaults
+to 100, maximum 1,000. Without `connection_id`, you get the primary connection.
 
 ## List page traffic snapshots
 
@@ -66,15 +70,27 @@ GET /api/v1/projects/{project_id}/analytics/traffic-snapshots?start_date=2026-06
 Authorization: Bearer <api_key>
 ```
 
-This reads stored page traffic (sessions, visitors, engagement, events,
-duration, and scroll). Dates are required. Repeat `path` for up to 50 pages.
-`limit` defaults to 50, maximum 200.
+This reads stored visits from organic (unpaid) search. You get sessions, visitors,
+engagement, key events, duration, and scroll. Only target URLs and latest ranking
+URLs of tracked keywords have rows.
+
+Each row covers the `window_days` days ending on `date`. These periods overlap,
+so do not add them up.
+
+Dates are required. Repeat `path` for up to 50 pages. `limit` defaults to 50,
+maximum 200.
 
 ## Sync now
 
 `POST /api/v1/projects/{project_id}/analytics/sync` with an `Idempotency-Key`
-runs the same sync as the app and returns the status and row counts for each
-connection. A project in read-only mode cannot sync.
+runs the app's traffic sync and returns a `status` for each connection in `runs`.
+It needs the `write` [scope](/authentication#permission-levels) and does not
+refresh stored Search Console totals or AI Search data.
+
+On the hosted Cloud, Google Analytics 4 and Plausible need a paid plan or trial.
+Without one, they appear in `skipped`, or you get
+[`activation_required`](/api/errors#activation-required) if nothing can sync.
+A project in read-only mode cannot sync.
 
 ## Related operations
 
@@ -85,5 +101,4 @@ connection. A project in read-only mode cannot sync.
 - [`GET /projects/{project_id}/analytics/traffic-snapshots`](/api-reference/analytics/list-stored-page-traffic-snapshots) (`listTrafficSnapshots`)
 - [`POST /projects/{project_id}/analytics/sync`](/api-reference/analytics/sync-analytics-traffic) (`syncProjectTraffic`)
 
-Exact request and response schemas live in the generated API Reference.
-For sitemaps and URL inspections, see [Page indexing](/api/search-index).
+To read sitemaps or inspect URLs, see [Page indexing](/api/search-index).

@@ -1,17 +1,18 @@
 ---
 title: "Domain Overview"
-description: "Estimate and load organic-search visibility for any domain or subdomain."
+description: "See how visible any domain or subdomain is in organic search."
 ---
 
-**Domain Overview** reports a domain's organic-search visibility: an overview,
-ranked keywords, top pages, and a six-month history. It uses your project's
-DataForSEO provider connection.
-For the app workflow, see [Domain Overview](/guides/domain-overview).
+import CreditsCharge from "../snippets/credits-charge.mdx";
+
+**Domain Overview** shows how visible a domain is in organic (unpaid) search:
+summary numbers, ranked keywords, top pages, and a six-month history. It uses your
+project's DataForSEO [provider connection](/integrations). For the app workflow, see
+[Domain Overview](/guides/domain-overview).
 
 ## Analyze a domain
 
-For any call on this page, send a cost cap (`max_cost_cents`) or accept a quote
-with `accepted_payment.quote_token`. Estimates (`estimate_only: true`) need neither.
+Start with a free estimate, which needs only the `read` [scope](/glossary#scope):
 
 ```http
 POST /api/v1/projects/{project_id}/domain-overview/analyze
@@ -26,33 +27,50 @@ Content-Type: application/json
 }
 ```
 
-To buy the report, repeat the request without `estimate_only` and send the cap
-or accepted quote. Caps are whole cents, so round a fractional estimate up. A cap
-of `0` allows cached data only, and a cache miss returns `cost_limit_exceeded`.
-`fresh: true` skips the cache. AI agents using the MCP server call
-`analyze_domain_overview` (see [Paid MCP tools](/agents/paid-tools)).
+`estimated_cost_cents` is DataForSEO's estimated cost in US cents, or `0` when a
+saved report can be reused.
 
-The scope follows `target`: a registrable domain is analyzed as `root`, a
-subdomain as `subdomain`. Set `scope_override` only to change that.
-`keyword_limit` accepts 1 to 100 and `page_limit` accepts 1 to 1,000.
+<CreditsCharge />
 
-The report includes the overview and the first page of results for both ranked
-keywords and top pages.
-Each part keeps its own `ok`, `reason`, and `cost_cents`, so one part can fail
-while the report succeeds. Reopening the same snapshot within 12 hours is free.
-History is not included (`history_mode: "lazy"`).
+To buy the report, repeat the request without `estimate_only`. This needs the
+`write` scope and one of these:
+
+- `max_cost_cents`: the highest DataForSEO estimate you accept, rounded up to
+  whole cents. A higher estimate returns `cost_limit_exceeded`. `0` allows saved
+  data only.
+- `accepted_payment.quote_token`: the `payment.quote_token` from the estimate.
+
+To skip saved data, send `fresh: true` in the estimate and purchase.
+
+`keyword_limit` accepts 1 to 100 and `page_limit` accepts 1 to 1,000. Both default
+to 100. A subdomain is analyzed on its own. For the whole domain, set
+`scope_override` to `root`.
+
+AI agents call `analyze_domain_overview` (see [Paid MCP tools](/agents/paid-tools)).
+
+## Read the result
+
+The report includes the overview and the first page of ranked keywords and top
+pages. Each list has its own `ok` and `cost_cents`. If one fails, `reason` says why
+and you still get the rest.
+
+Reopening the report is free for 12 hours by default. To change this, see
+[Research costs](/guides/research-costs#reuse-results-for-free). History is not included
+(`history_mode: "lazy"`).
 
 ## Load more data
 
-Each call below works on an active snapshot for the same `target`,
-`location_code`, and `language_code`. If you get `snapshot_expired`, analyze
-the domain again.
+These calls can cost extra and need the `write` scope, even for an estimate.
+Approve the cost the same way, and repeat the report's `target`, `location_code`,
+`language_code`, and any `scope_override`.
 
 | Call | Body additions | Returns |
 | - | - | - |
 | `POST .../domain-overview/history` | None | Monthly index data on organic search visibility for the previous six full UTC months. |
 | `POST .../domain-overview/keywords` | `limit` (1 to 100), `offset` | One page of ranked keywords. |
 | `POST .../domain-overview/pages` | `limit` (1 to 1,000), `offset` | One page of results for top pages. |
+
+To load keywords 101 to 200:
 
 ```http
 POST /api/v1/projects/{project_id}/domain-overview/keywords
@@ -64,14 +82,15 @@ Content-Type: application/json
   "location_code": 2840,
   "language_code": "en",
   "limit": 100,
-  "offset": 0,
+  "offset": 100,
   "max_cost_cents": 3
 }
 ```
 
-Sort and filter returned rows locally; that needs no further provider call.
-Top-level failures use the standard [problem response](/api/errors) and include
-`errors.reason`, `errors.cost_cents`, and `errors.reset_at` when available.
+If history returns `snapshot_expired`, analyze the domain again.
+
+Failed requests return a [problem response](/api/errors) with `errors.reason`,
+`errors.cost_cents`, and `errors.reset_at` when available.
 
 ## Related operations
 

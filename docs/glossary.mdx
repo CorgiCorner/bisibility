@@ -1,71 +1,96 @@
 ---
 title: "Glossary"
-description: "The words these docs use, in plain language, with a link to each canonical page."
+description: "The words these docs use, in plain language, with links to the pages that explain more."
 ---
 
-These docs use each term below with one meaning. Follow the link for details.
+These docs use each term below with one meaning. Other pages link here instead of
+explaining a term again. Follow the link in a row for details.
 
 ## Ways to run bisibility
 
 | Term | Meaning |
 | - | - |
-| Hosted Cloud | The managed service at bisibility.com. See the [Hosted quickstart](/hosted-quickstart). |
-| Self-hosted instance | bisibility running on infrastructure you operate. See [Self-hosting](/self-hosting). |
-| Local demo | A disposable copy on your computer with synthetic data. See the [Local demo quickstart](/quickstart). |
+| <span id="hosted-cloud"></span>Hosted Cloud | The service at bisibility.com, on servers we run. See the [Hosted quickstart](/hosted-quickstart). |
+| <span id="self-hosted-instance"></span>Self-hosted instance | bisibility running on your own servers. See [Self-hosting](/self-hosting). |
+| <span id="local-demo"></span>Local demo | A throwaway copy on your computer with synthetic (made-up) data. See the [Local demo quickstart](/quickstart). |
 
-[Deployment options](/deployment-options) compares the three.
+Compare the three in [Deployment options](/deployment-options).
 
 ## Tracking
 
 | Term | Meaning |
 | - | - |
-| Market | A location and language pair, such as United States in English. See [Markets and languages](/markets). |
-| Tracked target | One keyword in one market on one device. |
-| Rank check | One measurement of one tracked target's position. |
-| Run | A batch of rank checks, started by you or by a schedule. **Runs** also lists Prompt Tracker runs and Search Console imports. See [Run rank checks](/guides/runs). |
-| Schedule | The rule that starts runs automatically. See [Schedules](/guides/schedules). |
+| <span id="market"></span>Market | One location and one language, such as United States in English. See [Markets and languages](/markets). |
+| <span id="keyword"></span>Keyword | A phrase people search for. |
+| <span id="tracked-target"></span>Tracked target | One keyword in one market on one device. |
+| <span id="target-url"></span>Target URL | The page you want to rank for a keyword. See [Observed and desired URL](/guides/rank-measurements#measurement-ranking-url). |
+| <span id="rank-check"></span>Rank check | One look at where your site ranks for one tracked target. |
+| <span id="depth"></span>Depth | How many search results a check reads. See [Result depth](/guides/rank-measurements#measurement-measurement-depth). |
+| <span id="measurement-policy"></span>Measurement policy | Your rule for how long a saved result counts as fresh. See [Coverage and freshness](/guides/rank-measurements#coverage-and-freshness). |
+| <span id="serp"></span>SERP | A search engine results page: what people see after they search. |
+| <span id="run"></span>Run | A batch of rank checks, started by you or by a schedule. **Runs** also lists Prompt Tracker runs and Search Console imports. See [Run rank checks](/guides/runs). |
+| <span id="schedule"></span>Schedule | A rule that starts runs at set times. See [Schedules](/guides/schedules). |
+| <span id="backlink"></span>Backlink | A link to your site from another website. See [Backlinks](/guides/backlinks). |
+| <span id="sitemap"></span>Sitemap | A file that lists your site's pages for search engines. See [Sitemap monitoring](/guides/sitemap-monitoring). |
+| <span id="ctr"></span>CTR (click-through rate) | Clicks divided by impressions, the times Google showed your site. See [Search Console](/guides/search-console). |
+| <span id="cpc"></span>CPC (cost per click) | What advertisers pay on average for one click. See [Keyword Research](/guides/keyword-research#read-the-results). |
+| <span id="keyword-difficulty"></span>Keyword difficulty (KD) | How hard page one is to reach, from 0 (easy) to 100 (hard). See [Keyword Research](/guides/keyword-research#read-the-results). |
 
 ## Providers and access
 
 | Term | Meaning |
 | - | - |
-| Provider | An outside data service you connect for SERP results, keyword data, backlinks, or AI models. See [Providers](/integrations). |
-| Provider credentials | Your own keys for a provider (bring your own key). You manage them on the **Providers** page. |
-| Project API key | A secret for automation in one project. See [API keys](/api/api-keys). |
-| Personal access token | A secret that acts as you across your projects. See [Personal access tokens](/api/personal-access-tokens). |
-| Team, member, and role | The people in a project and what each may do. See [Teams and roles](/guides/teams). |
+| <span id="provider"></span>Provider | An outside service you connect for search results (SERPs), keyword data, backlinks, analytics, or AI models. See [Providers](/integrations). |
+| <span id="provider-credentials"></span>Provider credentials | Your own keys or sign-in details for a provider (bring your own key). You manage them on the **Providers** page. |
+| <span id="lookup"></span>Lookup | One request for data from a provider. Some lookups cost money. See [Research costs](/guides/research-costs). |
+| <span id="credits"></span>Credits | A prepaid balance on the hosted Cloud that pays for provider data. See [Research costs](/guides/research-costs). |
+| <span id="project-api-key"></span>Project API key | A secret code that lets a program use one project. See [API keys](/api/api-keys). |
+| <span id="personal-access-token"></span>Personal access token | A secret code that acts as you across your projects. See [Personal access tokens](/api/personal-access-tokens). |
+| <span id="scope"></span>Scope | A named permission on a key or token, such as `read`. See [Permission levels](/authentication#permission-levels). |
+| <span id="oauth"></span>OAuth | A way to sign in and approve access for an app without giving it a password or key. See [OAuth for MCP](/authentication#oauth-for-mcp). |
+| <span id="team"></span>Team, member, and role | The people in a project and what each may do. See [Teams and roles](/guides/teams). |
 
-[Authentication](/authentication) explains when to use a project API key or a
-personal access token.
+Not sure if you need a project API key or a personal access token? See
+[Authentication](/authentication).
 
 ## App areas
 
-Feature names match the app navigation: **Dashboard**, **Rank Tracker**, **Runs**,
-**Schedules**, **Markets**, **Competitors**, **Keyword Research**, **Backlinks**,
-**Domain Overview**, **Site Audit**, **Search Console**, **Pages**, **Annotations**,
-**Alerts**, **Model Playground**, **SERP Playground**, **Reports**, **Providers**,
-**Usage**, and **Settings**. Saved Keywords is the **Saved** tab in **Rank Tracker**,
-and **Project Context** is in **Settings**. **AI Visibility** groups **Prompt Tracker**,
-**Prompt Research**, and **Brand Visibility**. Start with [Prompt Tracker](/guides/prompt-tracker).
+These names match the app menu:
+
+- **Dashboard**, at the top
+- **SEO**: **Rank Tracker**, **SERP Playground**, **Keyword Research**,
+  **Domain Overview**, **Backlinks**, **Site Audit**, and **Competitors**
+- **AI visibility**: **AI Visibility** and **Model Playground**
+- **Data & reports**: **Pages**, **Search Console**, **Annotations**, and **Reports**
+- **Project**: **Markets**, **Alerts**, **Runs**, **Schedules**, **Providers**,
+  **Usage**, **Install**, and **Settings**
+
+Saved keywords are in the **Saved** tab of **Rank Tracker**. **Project Context** is in
+**Settings**. Open **AI Visibility** for **Prompt Tracker**, **Prompt Research**, and
+**Brand Visibility**. Start with [Prompt Tracker](/guides/prompt-tracker).
 
 ## Self-hosting parts
 
 | Term | Meaning |
 | - | - |
-| App | The web application and REST API. |
-| Worker | The process that runs scheduled and background work. |
-| Temporal | The scheduler the worker uses. See [Temporal and scheduled checks](/self-hosting/temporal). |
-| PostgreSQL | The main database. |
-| Valkey | The key-value store used for rate limits and notifications. |
+| <span id="app"></span>App | The web application and REST API. |
+| <span id="worker"></span>Worker | The process that runs scheduled and background jobs. |
+| <span id="temporal"></span>Temporal | The scheduling system the worker uses. See [Temporal and scheduled checks](/self-hosting/temporal). |
+| <span id="postgresql"></span>PostgreSQL | The main database, with your projects and rank history. |
+| <span id="valkey"></span>Valkey | A fast store for short-lived data, such as request limits and notifications. |
+| <span id="environment-variable"></span>Environment variable | A named setting that tells bisibility how to run. See [Configuration](/self-hosting/configuration). |
 
-[Architecture](/architecture) shows how the parts fit together.
+To see how the parts fit together, read [Architecture](/architecture).
 
 ## Build surfaces
 
 | Term | Meaning |
 | - | - |
-| REST API | The HTTP API under `/api/v1`. See the [API overview](/api/overview). |
-| SDKs | Typed clients for TypeScript, Python, and Go. See [Choose a tool](/sdks/overview). |
-| CLI | The `bisibility` command-line tool. See [CLI](/cli). |
-| MCP server | The server that exposes bisibility tools to MCP clients. See [MCP server](/sdks/mcp). |
-| AI agents | Assistants that use bisibility through the MCP server or API. See [AI agents](/agents). |
+| <span id="rest-api"></span>REST API | How programs exchange data with bisibility, under `/api/v1`. See the [API overview](/api/overview). |
+| <span id="api-root"></span>API root | The address your program calls. It ends in `/api/v1`. See [Base URL](/api/overview#base-url). |
+| <span id="endpoint"></span>Endpoint | One address in an API. A webhook endpoint is an address on your server that receives messages. |
+| <span id="webhook"></span>Webhook | An automatic message from one service to another when something happens. bisibility can send them ([Webhook endpoints](/api/webhooks)) and receive them ([Deploy webhooks](/api/deploy-webhooks)). |
+| <span id="sdk"></span>SDKs | Ready-made code for calling the API in TypeScript, Python, or Go. See [Choose a tool](/sdks/overview). |
+| <span id="cli"></span>CLI | The `bisibility` command-line tool. See [CLI](/cli). |
+| <span id="mcp-server"></span>MCP server | The connection that lets AI assistants use bisibility. See [MCP server](/sdks/mcp). |
+| <span id="ai-agent"></span>AI agents | Assistants that use bisibility through the MCP server or API. See [AI agents](/agents). |

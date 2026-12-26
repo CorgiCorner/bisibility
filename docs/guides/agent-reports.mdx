@@ -3,52 +3,59 @@ title: "Reports"
 description: "Save analyses and performance reports for your project, and share them by link."
 ---
 
-**Reports** keeps the analyses saved for a project: performance reports you create, written
-reports, and analyses saved by bisibility tools or AI agents. Saving a report never runs
-its recommendations or starts a schedule.
+**Reports** keeps the analyses saved for a project: performance reports you create, reports
+you write yourself, and analyses saved by bisibility tools or AI agents. Saving a report never
+runs its recommendations or starts a schedule.
 
 ## Create a report
 
+You need the Editor role or higher.
+
 1. Open **Reports** and select **New report**.
-2. For a performance report, set a start date and duration or choose custom dates.
-   Alternatively, write your own report with a title (up to 160 characters) and body (up to
-   12,000 characters).
+2. Choose the type of report:
+   - **Generate a performance report**: choose 30, 60, or 90 days, or enter your own dates.
+   - **Write or paste a report**: enter a title (up to 160 characters) and your text (up to
+     12,000 characters).
 3. Select **Create report** or **Save report**.
 
-A performance report summarizes the period: clicks, days with work, tracked keywords in the
-top 10, AI answers, conversions, top pages, and cost, where those sources are connected.
+A performance report sums up the period: clicks, days with work, tracked keywords in the
+top 10, AI answers, conversions, top pages, and cost. If a source is not connected or has no
+data, the report says so.
 
-Anyone with read access can open reports. Creating one needs the Editor role or higher.
 Use the **Report kind** filter to find a report.
 
 ## Share a report
 
-Only project members can open a report by default. Editors, Admins, and Owners can share
-a performance report publicly.
+By default, only project members can open a report. Editors, Admins, and Owners can give
+performance reports, but no other kind, a public link.
 
-1. Select **Share > Full report**, then **Set up public link**.
-2. Review the settings. You can set the link to expire after 7, 30, or 90 days and turn on
-   **Hide from search engines**.
+1. Open the report and select **Share > Full report**, then **Set up public link**.
+2. Review the settings. The link never expires unless you choose 7, 30, or 90 days. **Hide
+   from search engines** is on by default.
 3. Select **Publish link**, then **Copy link**.
 
 Anyone with the link can view the report without signing in. The shared page hides raw
 data and member emails.
 
+Copy the link before you close the window. Later, **Replace link** creates a new one and
+turns off the old one.
+
 ## Save reports from an agent
 
-Agents and scripts list reports with `GET /projects/{project_id}/agent-reports` or the
-`list_agent_reports` MCP tool, using `kind`, a page size up to 100, and `cursor`. Read one
-with `get_agent_report`.
+AI agents and scripts can use the API or the [MCP server](/sdks/mcp). List reports with
+`GET /projects/{project_id}/agent-reports` or `list_agent_reports`, using `kind`, a page size
+up to 100, and `cursor`. Read one with `get_agent_report`.
 
-Create one with `POST /projects/{project_id}/agent-reports` or `create_agent_report`,
-sending `kind`, `title`, `body`, and optional `provenance`. The body can be up to 256 KiB
-and provenance up to 32 KiB. The kinds `site_audit`, `site_audit_recheck`, `ai_visibility`,
-`prompt_explorer`, `prompt_research`, and `challenge_report` are reserved for bisibility
-even if you change the capitalization. Use your own kind, such as `ai_visibility_audit`.
+Create one with `POST /projects/{project_id}/agent-reports` or `create_agent_report`. Send
+`kind`, `title`, `body`, and optional `provenance`, which records where the data came from.
+Both `body` (up to 256 KiB) and `provenance` (up to 32 KiB) must be JSON objects.
 
-A good agent report records its sources, dates, and unknowns, and keeps observed data separate
-from model tests and hypotheses. Business goals for agents belong in
-[Project Context](/guides/project-context).
+Use your own `kind`, such as `ai_visibility_audit`. These are reserved for bisibility, in
+upper or lower case: `site_audit`, `site_audit_recheck`, `ai_visibility`, `prompt_explorer`,
+`prompt_research`, and `challenge_report`.
+
+A good agent report lists its sources, dates, and unknowns. It keeps observed data separate
+from model tests and guesses.
 
 ## Next step
 

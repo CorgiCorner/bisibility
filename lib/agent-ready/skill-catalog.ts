@@ -90,7 +90,7 @@ const catalogEntries = [
   },
   {
     slug: "bisibility",
-    title: "Bisibility skill router",
+    title: "bisibility skill router",
     category: "start-here",
     status: "available",
     channels: { plugin: true, archive: true },

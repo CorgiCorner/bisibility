@@ -5,36 +5,39 @@ description: "Deploy the complete bisibility stack from the Railway template."
 
 [Production checklist](/self-hosting#production-checklist)
 
-The Railway template runs the app, worker, PostgreSQL, Valkey, and Temporal in one
-project over private networking. It pins a tested release and needs no Temporal
-Cloud account.
+Railway runs servers for you. The bisibility template sets up the app, its
+databases, the [worker](/glossary#worker), and [Temporal](/glossary#temporal). It
+pins a tested release and needs no Temporal Cloud account.
 
 ## Before you begin
 
 - A Railway account with a [usage alert or hard limit](https://docs.railway.com/pricing/cost-control).
   Six services run all the time, and the template screen shows no cost estimate.
-- A Resend sender address that is already verified, and a Resend API key allowed
-  to send from it. Sign-in codes come from this address.
+- A [Resend](/self-hosting/email#resend) sender address that is already verified,
+  and an API key allowed to send from it. Sign-in codes come from this address.
 
-Railway generates all other secrets and shares them across services. Do not
-replace these shared values with separate ones: the app and the worker must use
-the same `BISIBILITY_SECRETS_KEY`, Temporal namespace, and task queues.
+Railway generates all other secrets. Do not change a shared value on one service
+only: the app and the worker must use the same `BISIBILITY_SECRETS_KEY`, Temporal
+namespace, and task queues.
 
 ## Deploy
 
 1. Open the [Railway template](https://bisibility.com/deploy/railway) and review
-   the eight resources.
-2. Enter `EMAIL_FROM` and `RESEND_API_KEY`, then deploy.
+   the [eight resources](#what-the-template-creates).
+2. Enter your sender address in `EMAIL_FROM` and your key in `RESEND_API_KEY`,
+   then deploy.
 3. Wait until six services show `Running` and both one-shot jobs show `Completed`.
+   To use Neon, [switch now](#use-neon-for-postgresql-recommended).
 4. Open the domain generated for `web`. An empty instance sends you to `/setup`,
    where you verify the first instance admin by email.
-5. Connect a SERP provider from **Providers** and set its monthly budget in **Usage**.
-6. Create a schedule and [verify the worker heartbeat](#verify).
+5. Connect a SERP provider in [Providers](/integrations). Then check the project's
+   [budget cap](/integrations#budget-cap) in **Usage**.
+6. Create a [schedule](/guides/schedules), then [check the worker](#verify).
 
 ### What the template creates
 
-Eight resources are expected. Six long-running services stay `Running`.
-The two one-shot jobs finish as `Completed`.
+Eight resources are expected. Six services stay `Running`.
+The two one-shot jobs prepare (bootstrap) Temporal and finish as `Completed`.
 A completed bootstrap job is not a crashed service.
 
 | Resource | Purpose | Steady state |
@@ -53,34 +56,41 @@ databases, Valkey, Temporal, the worker, or the jobs.
 
 ## Use Neon for PostgreSQL (recommended)
 
-For a new installation, switch to Neon before completing `/setup`. For an
-existing instance, back up and restore your application database before
-switching. Changing connection strings does not transfer data.
+[Neon](https://neon.com) hosts the application database for you, in place of
+`app-postgres`. Temporal keeps using `temporal-postgres`.
 
-Follow [Neon PostgreSQL](/self-hosting/neon) for connection strings and
-[Railway deployment steps](/self-hosting/neon#railway).
+For a new instance, switch before you complete `/setup`. For an existing one, stop
+the app and worker, then back up your database and restore it to Neon first.
+Changing the connection strings does not move your data.
+
+[Copy the connection strings](/self-hosting/neon#1-copy-the-connection-strings),
+then follow the [Railway steps](/self-hosting/neon#railway).
 
 ## Verify
 
-For [health details](/self-hosting/security#health-endpoint-exposure), send
-`Authorization: Bearer <INTERNAL_PROBE_TOKEN>` with the token from `web` or
-use an API credential as the Bearer token. Anonymous requests show only status.
+Check two addresses on your `web` domain:
 
-- `/api/v1/readiness` returns `200`.
-- `/api/v1/health` reports healthy services and a recent `services.lastHeartbeatAt`.
+- `/api/v1/readiness` returns `200`: the app can take traffic.
+- `/api/v1/health` returns `200`, with `services.worker` and `services.temporal`
+  both `ok` and a `services.lastHeartbeatAt` less than 15 minutes old.
 
-Back up the application database (`app-postgres` or Neon) and `temporal-postgres` separately: a backup of one does
-not protect the other (see [Backup and restore](/self-hosting/backup-restore)).
+To see these [health details](/self-hosting/security#health-endpoint-exposure), send
+`Authorization: Bearer <INTERNAL_PROBE_TOKEN>` with the token from `web`, or use an
+API credential. Without one, you see only an overall status.
+
+Then set up [backups](/self-hosting/backup-restore). Back up the application database
+(`app-postgres` or Neon) and `temporal-postgres` separately, and keep a copy of
+`BETTER_AUTH_SECRET` and `BISIBILITY_SECRETS_KEY`. Database backups do not contain them.
 
 ## Upgrade
 
 Railway does not update existing projects. Watch
 [bisibility releases](https://github.com/CorgiCorner/bisibility/releases), read
-the release notes, then:
+the release notes, then replace `X.Y.Z` below with the new version:
 
 1. Back up the application database (`app-postgres` or Neon) and `temporal-postgres`.
 2. Set the `web` image to `corgicorner/bisibility:X.Y.Z` and deploy. Wait for its
-   migrations and `/api/v1/readiness` to succeed.
+   database migrations to finish and `/api/v1/readiness` to return `200`.
 3. Set the `worker` image to `corgicorner/bisibility-worker:X.Y.Z` and deploy.
    [Verify](#verify) that `services.appRevision` and `services.workerRevision`
    show the same commit.

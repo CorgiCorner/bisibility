@@ -3,28 +3,26 @@ title: "TypeScript SDK"
 description: "Install and authenticate the TypeScript SDK, then list projects."
 ---
 
+import SdkAuthenticate from "../snippets/sdk-authenticate.mdx";
+
+The SDK is ready-made code for calling the API from your program.
+
 ## Install
 
 ```bash
 npm install @bisibility/sdk
 ```
 
-The TypeScript SDK requires Node 18 or later and is ESM-only. These examples
-are tested with `@bisibility/sdk@0.14.1`.
+You need Node 18 or later. The package is ESM-only: load it with `import`, not
+`require()`. These examples are tested with `@bisibility/sdk@0.14.1`.
 
 ## Authenticate
 
-Set your [project API key or personal access token](/sdks/overview#authenticate)
-and the API root:
-
-```bash
-export BISIBILITY_API_KEY="your-api-key"
-export BISIBILITY_BASE_URL="https://your-host.example/api/v1"
-```
+<SdkAuthenticate />
 
 ## List projects
 
-Paste this into a new file and run it:
+Paste this into a new file named `list-projects.mjs`:
 
 {/* docs-example:start typescript-client-usage */}
 {/* Generated from examples/ts/list-projects.ts. Do not edit. */}
@@ -53,9 +51,18 @@ console.log("OK ts-list-projects");
 ```
 {/* docs-example:end typescript-client-usage */}
 
-It prints each project ID and name, then `OK ts-list-projects`. The
-[full TypeScript example](https://github.com/CorgiCorner/bisibility/blob/main/examples/ts/quickstart.ts)
-also adds a keyword, runs a rank check, and cleans up.
+Run it:
+
+```bash
+node list-projects.mjs
+```
+
+It prints each project ID and name, then `OK ts-list-projects`. A project API key
+lists only its own project.
+
+The [full TypeScript example](https://github.com/CorgiCorner/bisibility/blob/main/examples/ts/quickstart.ts)
+also adds a keyword, runs a [paid rank check](/api/checks), and deletes the
+keyword, which needs the **Admin** or **Owner** role.
 
 Methods are grouped by resource, as in `bisibility.projects.list()`. Flat
 methods such as `listProjects()` are deprecated and will be removed in 1.0.

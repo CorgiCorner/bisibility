@@ -3,12 +3,15 @@ title: "API quickstart"
 description: "Authenticate and make your first bisibility REST API request."
 ---
 
-Check that a credential works by listing the projects it can access.
+The API lets your own programs work with your bisibility data. Create a
+credential, a secret code that shows who you are, and use it in a terminal to
+list your projects.
 
 ## 1. Set the API root
 
-Use your app address with `/api/v1` appended. For the hosted Cloud, use the
-regional host shown in the [API overview](/api/overview).
+Every request starts with this address, the [API root](/api/overview#base-url).
+On the hosted Cloud, use `https://eu.bisibility.com/api/v1`. On a self-hosted
+instance, use your app address with `/api/v1` appended.
 
 ```bash
 export BISIBILITY_BASE_URL="https://rank.example.com/api/v1"
@@ -16,13 +19,14 @@ export BISIBILITY_BASE_URL="https://rank.example.com/api/v1"
 
 ## 2. Create a credential
 
-- **Project API key** for automation in one project: **Settings > Developers >
-  API keys**.
-- **Personal access token** for automation across your projects:
-  **Account > Security**.
+- **Project API key** for one project: **Settings > Developers > API keys >
+  Create key**.
+- **Personal access token** for all your projects: **Account > Security >
+  Create token**.
 
-[Authentication](/authentication) explains the choice and permissions. Keep the
-secret in your secret manager and expose it to this shell:
+Read access is enough here. [Authentication](/authentication) helps you choose.
+The app shows the secret only once, so keep it in your secret manager. Put it in
+place of the example value:
 
 ```bash
 export BISIBILITY_TOKEN="bsb_key_live_..."
@@ -35,7 +39,8 @@ curl --fail-with-body "$BISIBILITY_BASE_URL/projects" \
   -H "Authorization: Bearer $BISIBILITY_TOKEN"
 ```
 
-The same request in JavaScript:
+For the same request in JavaScript, save this as `list-projects.mjs` and run it
+with `node`:
 
 ```javascript
 const response = await fetch(`${process.env.BISIBILITY_BASE_URL}/projects`, {
@@ -49,16 +54,15 @@ for (const project of body.data) console.log(project.id, project.name);
 
 ## Verify
 
-The request returns `200 OK` with a `data` array. A project API key returns its
-one project. A personal access token returns one page of your projects.
+The request returns `200 OK` with your projects in `data`. A project API key
+returns its one project. A personal access token returns one page of your projects.
 To get the next page, pass `meta.next_cursor` as the `cursor` query parameter.
 Stop when `meta.next_cursor` is `null`.
-The full contract is in the [list projects reference][api-reference-projects].
-If the request fails, look up the error code in [API errors](/api/errors).
+
+If the request fails, look up the code in [API errors](/api/errors). To see what
+each field means, open the [list projects reference](/api-reference/projects/list-projects-visible-to-this-api-key).
 
 ## Next step
 
-See [Choose a tool](/sdks/overview) to pick a typed client, or connect an AI
-agent through the [MCP server](/sdks/mcp).
-
-[api-reference-projects]: /api-reference/projects/list-projects-visible-to-this-api-key
+Run a rank check with [Checks](/api/checks), [choose a tool](/sdks/overview) with
+ready-made code, or connect an AI agent through the [MCP server](/sdks/mcp).

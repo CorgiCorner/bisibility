@@ -9,6 +9,8 @@ COPY scripts/generate/root-postinstall.mjs ./scripts/generate/root-postinstall.m
 # Pin npm to the version that generated package-lock.json so `npm ci` resolves the
 # identical dependency tree (the base image's bundled npm can differ and reject the lockfile).
 RUN --mount=type=cache,target=/root/.npm npm install -g npm@10.9.3 && npm ci
+
+FROM deps AS cli-bundles
 # Self-contained prisma CLI tree for the runner image: platform deploy hooks (Railway
 # preDeployCommand, Fly release_command) execute in the final image, where copying only
 # node_modules/prisma and node_modules/@prisma is not enough - the CLI's transitive
@@ -34,21 +36,22 @@ RUN --mount=type=cache,target=/root/.npm npm install --prefix /seed-cli --no-sav
 FROM deps AS operator-runtime
 RUN npm prune --omit=dev --no-audit --no-fund
 
-FROM node:22.23.4-alpine AS builder
-WORKDIR /workspace
+# Starts from the installed dependencies: copying node_modules between stages takes a minute or more.
+FROM deps AS builder
 ARG APP_REVISION
 ARG APP_VERSION
 ARG SENTRY_RELEASE
 ARG NEXT_PUBLIC_DOCS_URL=https://bisibility.com/docs
 # Published images leave this empty, so their build checks types itself.
 ARG CI_TYPES_CHECKED_SEPARATELY
+# Published images leave this empty, so one worker renders the static pages.
+ARG NEXT_BUILD_CPUS
 ENV APP_REVISION=$APP_REVISION \
   APP_VERSION=$APP_VERSION \
   SENTRY_RELEASE=$SENTRY_RELEASE \
   NEXT_PUBLIC_DOCS_URL=$NEXT_PUBLIC_DOCS_URL \
   NEXT_BUILD_MEMORY_CAPPED=1 \
   NEXT_TELEMETRY_DISABLED=1
-COPY --from=deps /workspace/node_modules ./node_modules
 COPY . .
 RUN npm run db:download-rds-ca \
   && npx prisma generate \
@@ -63,7 +66,7 @@ USER node
 
 CMD ["npm", "run", "db:migrate"]
 
-FROM node:22.23.4-alpine AS runner
+FROM node:22.23.4-alpine AS runner-base
 ARG APP_REVISION
 ARG APP_VERSION
 ARG SENTRY_RELEASE
@@ -88,6 +91,10 @@ ENV HOSTNAME=0.0.0.0
 RUN addgroup --system --gid 1001 nodejs \
   && adduser --system --uid 1001 nextjs
 
+# The largest layer. It does not depend on the app build, so it can be copied and exported while that runs.
+COPY --from=operator-runtime --chown=nextjs:nodejs /workspace/node_modules ./node_modules
+
+FROM runner-base AS runner
 COPY --from=builder --chown=nextjs:nodejs /workspace/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /workspace/.next/static ./.next/static
 # Next standalone does not carry public/, so static assets served by the app itself
@@ -97,10 +104,9 @@ COPY --from=builder --chown=nextjs:nodejs /workspace/public ./public
 # and Fly invoke npm run db:migrate in this image, so keep the repository
 # manifest that defines the frozen entrypoint.
 COPY --from=builder --chown=nextjs:nodejs /workspace/package.json ./package.json
-COPY --from=operator-runtime --chown=nextjs:nodejs /workspace/node_modules ./node_modules
 COPY --from=builder --chown=nextjs:nodejs /workspace/node_modules/@prisma ./node_modules/@prisma
 COPY --from=builder --chown=nextjs:nodejs /workspace/node_modules/prisma ./node_modules/prisma
-COPY --from=deps --chown=nextjs:nodejs /migrate-cli/node_modules ./migrate-cli/node_modules
+COPY --from=cli-bundles --chown=nextjs:nodejs /migrate-cli/node_modules ./migrate-cli/node_modules
 # The Prisma 7 CLI loads prisma.config.ts, whose imports (prisma/config -> effect,
 # dotenv/config) resolve relative to the CONFIG FILE location. Keeping a copy of the
 # config and schema inside migrate-cli/ makes them resolve from the bundle's own
@@ -112,10 +118,10 @@ COPY --from=builder --chown=nextjs:nodejs /workspace/prisma ./prisma
 # the @prisma/adapter-pg driver stack, and the scripts/admin utilities import pg.
 # The standalone trace ships neither the lib/ sources nor pg's transitive dependencies at
 # the node_modules root, so both are added explicitly: the /seed-cli closure (lockfile-
-# pinned in the deps stage) merges into node_modules, lib/ and the admin script come from
+# pinned in the cli-bundles stage) merges into node_modules, lib/ and the admin script come from
 # the builder. Verified: without the closure the demo seed fails on
 # "Cannot find package 'postgres-array'".
-COPY --from=deps --chown=nextjs:nodejs /seed-cli/node_modules ./node_modules
+COPY --from=cli-bundles --chown=nextjs:nodejs /seed-cli/node_modules ./node_modules
 COPY --from=builder --chown=nextjs:nodejs /workspace/lib ./lib
 # Railway and Fly execute db:migrate in this final image. The wrapper selects
 # the packaged Prisma CLI/config above, applies schema changes, runs data

@@ -3,27 +3,34 @@ title: "Project Context"
 description: "Describe your business once so research tools and AI agents use the same facts."
 ---
 
-**Project Context** holds the business facts and rules that **Prompt Tracker** suggestions and
-connected AI agents read before they work on your project.
+**Project Context** is a short description of your business. AI agents you connect can read it
+before they work.
 
 ## Fill in the context
+
+You need the Editor role or higher.
 
 1. Open **Settings > Project Context**.
 2. Fill in **Business**, **Audience**, **Products and services**, **Goals**, and
    **Agent rules**. Each field takes up to 4,000 characters.
-3. Select **Save context**. Saving replaces the whole context.
+3. Select **Save context**. Saving replaces the earlier version.
 
-Anyone with read access can see the context. Editing needs the Editor role or higher.
-Keep facts separate from guesses, and never put credentials in these fields.
+Anyone with access to the project can read the context, so never put passwords or API keys
+in it. Keep facts separate from guesses.
 
 ## How it is used
 
-[Prompt Tracker](/guides/prompt-tracker) suggestions combine the context with your
-competitors and show you the exact input before anything runs. That input is limited to
-5,000 characters; if it is longer, you edit it yourself. It is never cut silently, and
-your edits do not change the saved context.
-
 Agents treat the context as guidance, not as evidence of traffic or visibility.
+
+Through the API or the [MCP server](/sdks/mcp), an AI model can also use the context and your
+competitors to suggest questions for [Prompt Tracker](/guides/prompt-tracker). You pay for
+this with your own [DataForSEO](/integrations#dataforseo) key, not with
+[Credits](/glossary#credits). A preview shows the exact input and the estimated cost before
+anything runs.
+
+That input is limited to 5,000 characters. If it is longer, you shorten it yourself, and
+your saved context stays the same. See
+[Prompt Research in the API](/api/ai-tracking#prompt-research) for the steps.
 
 ## Use it from the API
 

@@ -1,0 +1,4 @@
+/* Links to a table row, such as /glossary#credits, must stop below the sticky header. */
+td span[id] {
+  scroll-margin-top: 9rem;
+}

@@ -3,28 +3,32 @@ title: "Site Audit"
 description: "Check a sample of your site's pages for technical SEO issues and revisit saved reports."
 ---
 
-**Site Audit** crawls a sample of your public website and reports technical issues
-by page: HTTP status, titles, meta descriptions, headings, robots directives,
-internal links, and missing image alt text. It reads the returned HTML without
-running JavaScript.
+**Site Audit** crawls a sample of your public website and lists technical issues
+by page. It checks the HTTP status, titles, meta descriptions, headings, robots
+directives (rules for search engines), internal links, and missing image alt text.
+It reads the returned HTML without running JavaScript.
 
 ## Before you begin
 
 - Your project needs a domain. See [Set the project domain](/guides/project-domain).
 - You need the Editor role or higher to run an audit. Any member can read reports.
+- On the hosted Cloud's Free plan, an Admin or Owner must first verify the domain
+  in **Settings > General**.
 
 ## Run an audit
 
 1. Open **Site Audit** and choose **New audit**.
-2. Set **Pages to check**. The form defaults to 10 or the available limit if
-   lower. Self-hosted audits allow up to 15 pages. On the hosted Cloud, check the limit
-   shown for your account and domain.
-3. Select **Run audit**. For an active crawl on a worker, choose **Cancel audit**
-   to stop it.
+2. Set **Pages to check**. The default is 10, or your limit if lower.
+3. Select **Run audit**. You can stop a background audit with **Cancel audit**.
+
+On the hosted Cloud, the form shows the limit for your account and domain. On a
+self-hosted instance, the form allows up to 15 pages. With the Site Audit
+[worker](/glossary#worker) on, the [API](/api/research-workspace#site-audit) allows
+larger crawls.
 
 The crawl starts at your domain and follows links on the same host. Redirects
-between the bare domain and its `www` host are allowed. It skips URLs with query strings and files
-such as images, scripts, stylesheets, and PDFs.
+between the bare domain and its `www` host are allowed. It skips URLs with query
+strings and files such as images, scripts, stylesheets, and PDFs.
 
 ## Read the report
 
@@ -33,26 +37,26 @@ Check the crawl state and stop reason first.
 | State or field | Meaning |
 | --- | --- |
 | Complete | Every eligible page in the sample was checked |
-| Partial | A limit, a rate limit, or unreadable robots rules cut the sample short |
-| Stop reason | Why the crawl ended: finished, page limit, request limit, or time limit |
+| Partial | A limit, unreadable robots rules, or a page that failed to load left the sample incomplete |
+| Stop reason | Why the crawl ended, such as finished, page limit, request limit, or time limit |
 
 Neither state means the whole site was crawled. A page that failed to load is
 not counted as missing a title or other content.
 
 Use the tabs to explore results:
 
-- **Issues** groups problems across the project.
+- **Issues** groups this audit's problems.
 - **Pages** shows the evidence for each URL.
 - **History** opens earlier audits.
 
-Indexability is checked from the HTML, status code, and robots directives only,
-not from real search engine indexing.
+An indexable page has nothing in its HTML, status code, or robots directives that
+blocks search engines. This does not mean Google has indexed it.
 
 ## How the crawler behaves on your site
 
-- It identifies as `BisibilitySiteAudit/1.0` and follows a matching
-  `BisibilitySiteAudit` robots group, or the `*` group. Blocked URLs are logged
-  as skipped, not as errors.
+- It identifies as `BisibilitySiteAudit/1.0` and follows the `BisibilitySiteAudit`
+  group in your `robots.txt`, or the `*` group. Blocked URLs are logged as skipped,
+  not as errors.
 - It waits at least one second between requests to the same site.
 - An unverified domain gets up to 1,000 requests per 24 hours. Verifying
   domain ownership removes this limit.
@@ -62,17 +66,20 @@ not from real search engine indexing.
 
 Every audit is saved, including partial ones. **Run audit** always starts a new
 crawl. API and MCP requests can reuse a matching report within the project's
-result reuse window (five minutes by default). See
-[Research costs](/guides/research-costs#reuse-results-for-free). You can reuse a
-report from a background crawl on a worker only if the crawl finished normally
-and only for up to five minutes.
+[result reuse window](/guides/research-costs#reuse-results-for-free) (five minutes by
+default). Background crawls must finish normally, and can be reused for up to five minutes.
 
-Use **Resume audit** for stopped background crawls unless they hit the URL
-discovery limit. When retention is enabled, eligible audits have a seven-day
-resume window after stopping. The policy keeps page details for 30 days and
-issue totals and summaries for 12 months.
+Use **Resume audit** to continue a background crawl that stopped early. If it
+reached its page limit or the URL discovery limit, start a new audit instead.
+
+If your instance has a retention policy, you can resume an audit for seven days
+after it stops. The policy keeps page details for 30 days, and issue totals and
+summaries for 12 months.
 
 ## Next step
 
-Fix the issues, then run a new audit to confirm. For API access, see the
+Fix the issues, then run a new audit. In **Pages**, make sure the fixed pages were
+checked again.
+
+To run audits from your own tools, see the
 [Research workspace](/api/research-workspace#site-audit) API.

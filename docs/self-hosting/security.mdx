@@ -5,112 +5,121 @@ description: "Secure a self-hosted instance: TLS, exposed ports, client IP, secr
 
 [Production checklist](/self-hosting#production-checklist)
 
-These are the security settings you own as the operator of a self-hosted
-instance. Finish the [production security checklist](#production-security-checklist)
-before anyone else uses the instance.
+When you run bisibility yourself, security is your job. Finish the
+[production security checklist](#production-security-checklist) before you let others in.
 
 ## TLS and reverse proxy
 
-Terminate TLS at a reverse proxy or CDN. The production Compose stack publishes
-the app on `127.0.0.1:3000` only; never expose port 3000 to the internet.
+TLS encrypts `https://` traffic. Set it up on a reverse proxy or CDN in front of the
+app. The production Compose stack puts the app on `127.0.0.1:3000`, which only the
+server can reach. Never expose port 3000 to the internet.
 
-Route `/api/auth/*` and `/api/v1/*` through the proxy. The public host,
-protocol, and port must match `SITE_URL` and `BETTER_AUTH_URL` exactly, or
+Send all paths through the proxy, including `/api/auth/*` and `/api/v1/*`. The public
+protocol, host, and port must match `SITE_URL` and `BETTER_AUTH_URL` exactly. If not,
 sign-in redirects and links break.
 
 ## Public port exposure
 
-PostgreSQL and Valkey are reachable only inside the Compose network, as
-`postgres` and `redis`. The optional debug file `docker-compose.debug.yml`
-binds them to `127.0.0.1:5432` and `127.0.0.1:6379` for local debugging only.
-The bundled Temporal server also stays inside the network, and the optional
-`temporal-ui` profile listens on `127.0.0.1:8233`. Never expose Temporal UI or
-database ports without an authenticated gateway.
+Only containers on the Compose network can reach PostgreSQL, Valkey, and the bundled
+[Temporal](/glossary#temporal) server. The optional `temporal-ui` profile listens on
+`127.0.0.1:8233`.
+
+For local debugging only, `docker-compose.debug.yml` opens PostgreSQL on
+`127.0.0.1:5432`, Valkey on `127.0.0.1:6379`, and Temporal on `127.0.0.1:7233`. Never
+expose these ports without a gateway that requires sign-in.
 
 ## Trusted client IP
 
-The app trusts no client IP header by default. Point
-`BISIBILITY_CLIENT_IP_HEADER` at a header your proxy sets. For nginx or Caddy,
-overwrite a dedicated header:
+Rate limits and the audit log use the caller's IP address. Behind a proxy, it arrives
+in a request header. Callers can fake headers, so the app trusts none by default.
+
+Set `BISIBILITY_CLIENT_IP_HEADER` to a header that your proxy always overwrites. For
+nginx, add this line and set `BISIBILITY_CLIENT_IP_HEADER=x-real-ip`:
 
 ```nginx
 proxy_set_header X-Real-IP $remote_addr;
 ```
 
-Then set `BISIBILITY_CLIENT_IP_HEADER=x-real-ip`. A CDN header such as
-`cf-connecting-ip` works too. Behind a CDN that appends to `x-forwarded-for`,
-set `BISIBILITY_CLIENT_IP_HEADER=x-forwarded-for` and
-`BISIBILITY_CLIENT_IP_XFF_DEPTH` to the number of entries your own
-infrastructure adds (`1` for a single edge). The app reads from the right.
+Caddy can do the same, and a CDN header such as `cf-connecting-ip` works too. If your
+CDN appends to `x-forwarded-for`, use that name and set `BISIBILITY_CLIENT_IP_XFF_DEPTH`
+to the number of entries your own proxies add. The default is `1`.
 
 <Warning>
 A depth larger than your real chain reads a client-supplied entry.
 
-Trust `x-forwarded-for` only behind a proxy you control that appends to it.
-Otherwise callers can pick their own rate-limit bucket.
+Trust `x-forwarded-for` only behind a proxy you control that appends to it. Otherwise
+callers can fake their address and get past the rate limits.
 </Warning>
 
-Without a trusted header, all anonymous API callers share one rate-limit
-bucket, sign-in limits share one bucket per path, and audit entries have no
-source IP. Rate-limit anonymous traffic at the edge instead.
+Without a trusted header, all anonymous API callers share one rate limit. Sign-in
+limits are then shared per path, and audit entries have no source IP. Limit anonymous
+traffic at your proxy.
 
 ## Fixed OTP
 
-The local demo accepts one fixed sign-in code from anyone who can reach it.
-Keep `DEMO_FIXED_OTP` and `DEMO_INSTANCE_INSECURE_AUTH_ACK` unset on any instance
-with real users or data. The production image requires explicit acknowledgment
-via `DEMO_INSTANCE_INSECURE_AUTH_ACK` before it accepts a fixed sign-in code.
+The local demo accepts one fixed sign-in code from anyone who can reach it. Keep
+`DEMO_FIXED_OTP` and `DEMO_INSTANCE_INSECURE_AUTH_ACK` unset on any instance with real
+users or data. The production image refuses `DEMO_FIXED_OTP=1` unless the
+second one is set.
 
 ## Application secrets
 
-Generate both secrets once with `openssl rand -base64 32` and back them up:
+The [generator](/self-hosting/docker#install) adds both secrets to `.env`. Without it,
+run `openssl rand -base64 32` once for each. Back up both:
 
-- `BETTER_AUTH_SECRET` signs user sessions. Replacing it signs every user out.
-- `BISIBILITY_SECRETS_KEY` encrypts provider credentials. Replacing it makes
-  stored credentials unreadable, and every provider must be reconnected.
+- `BETTER_AUTH_SECRET` signs user sessions and encrypts two-factor data. If you
+  replace it, everyone is signed out. Two-factor and backup codes stop working until
+  you [reset them](#admin-recovery) for each person.
+- `BISIBILITY_SECRETS_KEY` encrypts credentials saved in the app: providers, webhooks,
+  Slack, and mail. If you replace it, the app cannot read them and you must set
+  them up again.
 
-To rotate either secret without that impact, see
-[Required environment variables](/self-hosting/configuration#required-environment-variables).
+To change a secret and keep encrypted data readable, use `BETTER_AUTH_SECRETS`
+(everyone must sign in again) or `BISIBILITY_SECRETS_KEYS_RETIRED`. Read more in
+[Configuration](/self-hosting/configuration#authentication).
 
 ## PostgreSQL and Valkey exposure
 
-PostgreSQL holds all durable data, including encrypted provider credentials.
-Valkey holds rate-limit counters and other short-lived state. Never expose
-either to the internet. For a managed database, isolate its network and require
-TLS.
+PostgreSQL holds all lasting data, including encrypted provider credentials.
+Valkey holds rate-limit counts and other short-lived data. Keep a managed database on
+a private network and require TLS.
 
 ## Webhook SSRF and private-network delivery
 
-Webhooks go to public URLs only. Private-network and
-loopback targets are rejected to block server-side request forgery (SSRF).
-Set `WEBHOOK_ALLOW_PRIVATE_NETWORK=1` only when every user of the instance is
-trusted and webhooks must reach internal services. Receivers verify signatures as described in
-[Verify signatures](/api/webhooks#verify-signatures).
+By default, webhooks go to public URLs only. Private-network and
+loopback targets are rejected. Otherwise, someone could use a webhook to reach systems
+behind your firewall. This is called server-side request forgery (SSRF). The same rule
+covers a self-hosted Plausible.
+
+Set `WEBHOOK_ALLOW_PRIVATE_NETWORK=1` only when you trust every user and need internal
+services. Receivers should [verify signatures](/api/webhooks#verify-signatures).
 
 ## OAuth and public origins
 
-Set `SITE_URL` and `BETTER_AUTH_URL` to the exact public origin, including any
-non-default port. Compose refuses to start if either is blank.
-`TRUST_REQUEST_ORIGIN=true` trusts forwarded-host headers for preview
-deployments. Leave it `false` unless your proxy overwrites those headers.
+Set `SITE_URL` and `BETTER_AUTH_URL` to the exact public address, such as
+`https://rank.example.com`, with any non-default port. Compose will not start if
+either is blank.
+
+`TRUST_REQUEST_ORIGIN=true` is for preview deployments without a valid `SITE_URL`.
+Leave it `false` unless your proxy overwrites the forwarded host headers.
 
 ## Health endpoint exposure
 
-- `/api/v1/liveness` is the restart probe: the process is up.
-- `/api/v1/readiness` is the traffic-admission probe: send traffic only after
-  it returns `200`.
-- `/api/v1/health` gives details and needs an API credential or
-  `INTERNAL_PROBE_TOKEN`.
+- `/api/v1/liveness` is the restart probe: the app is running.
+- `/api/v1/readiness` is the traffic-admission probe: send traffic only when it
+  returns `200`.
+- `/api/v1/health` also covers the worker and Temporal.
 
-The anonymous probes show only an overall status. Do not
-put `INTERNAL_PROBE_TOKEN` in URLs, query strings, or logs. Send it as a Bearer
-token in the `Authorization` header.
+Without a credential, you see only an overall status from all three. To see more, send
+an API credential or `INTERNAL_PROBE_TOKEN` as a Bearer token in the
+`Authorization` header. Do not
+put `INTERNAL_PROBE_TOKEN` in URLs, query strings, or logs.
 
 ## Admin recovery
 
-When a user has lost their authenticator and every backup code, an instance
-admin can reset their two-factor authentication. Confirm the user's identity
-outside bisibility first, then run:
+If someone loses their authenticator app and all backup codes, an instance admin with
+server access can reset their two-factor authentication. First check who they are,
+outside bisibility. Then run:
 
 ```bash
 docker compose exec app node --experimental-transform-types scripts/admin/reset-two-factor.ts \
@@ -119,17 +128,16 @@ docker compose exec app node --experimental-transform-types scripts/admin/reset-
   --confirm-reset-2fa
 ```
 
-The reset signs the user out everywhere and is written to the audit log. The
-app issues no replacement secret. The user must set up two-factor authentication
-again. To make someone an instance admin, see
-[Instance admin](/self-hosting/operations#instance-admin).
+The reset signs the person out everywhere and is written to the audit log. The
+app gives no replacement secret, so they must set up two-factor again. To grant the
+role, see [Instance admin](/self-hosting/operations#instance-admin).
 
 ## Production security checklist
 
 | Check | Section |
 | - | - |
 | TLS ends at a proxy or CDN; port 3000 stays on loopback | [TLS and reverse proxy](#tls-and-reverse-proxy) |
-| PostgreSQL, Valkey, and Temporal UI are not public | [Public port exposure](#public-port-exposure) |
+| PostgreSQL, Valkey, Temporal, and Temporal UI are not public | [Public port exposure](#public-port-exposure) |
 | `BISIBILITY_CLIENT_IP_HEADER` is set behind a proxy or CDN | [Trusted client IP](#trusted-client-ip) |
 | `DEMO_FIXED_OTP` and `DEMO_INSTANCE_INSECURE_AUTH_ACK` are unset | [Fixed OTP](#fixed-otp) |
 | `BETTER_AUTH_SECRET` and `BISIBILITY_SECRETS_KEY` are backed up | [Application secrets](#application-secrets) |

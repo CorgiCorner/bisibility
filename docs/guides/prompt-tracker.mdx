@@ -3,70 +3,83 @@ title: "Prompt Tracker"
 description: "Track how AI engines answer your own questions over time, with the answers and citations kept as evidence."
 ---
 
-**Prompt Tracker** asks AI engines your questions, on demand or on a schedule, and
-keeps every answer with its exact prompt text, engine, model, market, time, and
-cost. These answers feed the [AI Visibility](/guides/ai-visibility) tabs.
+**Prompt Tracker** asks AI engines your questions, once or on a schedule, to show
+whether they name your brand. It keeps every answer with its prompt, engine, model,
+market, time, and cost.
 
 ## Before you begin
 
-- Connect a provider and turn on engines, as described in
-  [AI Visibility](/guides/ai-visibility).
+- Connect your own DataForSEO account and turn on engines, as described in
+  [AI Visibility](/guides/ai-visibility). [Credits](/glossary#credits) cannot pay for
+  these runs.
 - You need the Editor role or higher to add prompts and start runs.
+- On the hosted Cloud, runs need a [paid plan](https://bisibility.com/pricing), which
+  also limits prompts and run frequency.
+- On a self-hosted instance, runs need the [worker](/glossary#worker) and
+  [Temporal](/self-hosting/temporal).
 
 ## Add prompts
 
 1. Open **AI Visibility** and select the **Prompts** tab.
-2. Choose **Add prompts**. Enter **One prompt** or use **Bulk (one per line)**.
+2. Choose **Add prompts**. Enter **One prompt** or use **Bulk (one per line)** for up
+   to 50.
 3. To group questions, pick a topic or choose **Add topic**. Select **Add**.
 
-Write each prompt the way a customer would ask it. Leave your brand name out to
-measure real visibility; a prompt that names your brand counts as branded.
+Write each prompt the way a customer would ask it. Leave your brand name out to see
+whether AI brings you up on its own. You can also add prompts from
+[Prompt Research](/guides/prompt-research).
 
-You can also add prompts from [Prompt Research](/guides/prompt-research)
-or save a manual preset from [Model Playground](/guides/model-playground).
-
-Saving a prompt does not run it or spend money. Editing a prompt saves a new
-revision; earlier answers keep the text they measured. Archiving keeps all
-evidence.
+Saving a prompt does not run it or spend money. Editing or archiving a prompt keeps
+its earlier answers.
 
 ## Run prompts
 
-1. Choose **Run now** for all active prompts, regardless of which rows you
-   checked. For one prompt, open its details and use the engine button (for
-   example, **Run in Gemini**) or **Ask other engines** if it has an answer.
-2. Check the prompt count, choose the source and engine, then select
-   **Preview configuration and cost**.
-3. Review the estimated cost and choose **Run checks**.
+1. Choose **Run now** for all active prompts, whatever rows you selected. For one
+   prompt, open it and select a button such as **Run in Gemini**, or
+   **Ask other engines** if it has an answer.
+2. Choose the **Source**: **Consumer scraper** (the answer users see in the AI app),
+   **Model API** (straight from the model, without the app), or **Google AI Overview**.
+3. Choose the engine, language, and location. **Model API** asks for a model instead of a
+   language and location. Select **Preview configuration and cost**.
+4. Review the estimate and choose **Run checks**. The actual cost can be higher.
 
-Canceling a run stops new requests. Work already paid for is still collected.
-A retry never buys a second attempt silently.
+Canceling a run stops new requests, but you still pay for those already sent.
 
 ## Schedule runs
 
-Open **Runs** and select the **Schedules** tab. Choose
-**New Prompt Tracker schedule**. It includes all active prompts. Check the count
-and set the timing and engine. Schedules start disabled
-unless you select **Enable this schedule after approval**. Choose
-**Preview configuration and cost**, review the budget, and select **Save schedule**.
-Missed runs are skipped.
+1. Open **Schedules** and choose **New Prompt Tracker schedule**. It includes all
+   prompts that are active now.
+2. Set the time zone and **Cron expression**. For example, `0 9 * * 1` means every Monday
+   at 09:00.
+3. Select **Enable this schedule after approval**, or it stays off.
+4. Choose the **Source** and engine as for a single run, then select
+   **Preview configuration and cost**.
+5. Review the cost and select **Save schedule**.
+
+Missed runs are skipped. Runs stop if you change a prompt's text or category, your
+DataForSEO key, or the project or DataForSEO budget cap. Open the schedule, select
+**Review replacement configuration**, and save again. Pausing or archiving a prompt or
+its topic also stops runs. After a pause, resume it.
+
+To add prompts, or after archiving one, create a new schedule and archive the old one,
+so you do not pay twice.
 
 ## Read results
 
-Open a run from **Run history** to see each answer with its cited sources.
-Missing values stay marked as unknown, never as zero.
+Open a run from **Run history** to see each answer with its cited sources. Missing
+values are marked as unknown, never as zero.
 
-Use **Compare** to compare two runs. Trends compare periods only when the
-prompts, engines, markets, and brand settings match and each period has at least
-90% coverage.
+**Compare** needs two completed runs of up to 100 answers each. Both need the same
+prompts, engines, markets, and brand settings, and at least 90% of the expected answers.
 
-**Export CSV** and **Export JSON** download the selected scope. A large export
-may arrive in parts. Keep requesting the next part until the export is complete.
+**Export CSV** and **Export JSON** save up to 1,000 answers per file. For more, select
+**Download next segment**.
 
 ## Read through the API
 
-Set `BISIBILITY_BASE_URL` to your instance API root, `BISIBILITY_API_KEY` to a
-project API key with read permission, and `BISIBILITY_PROJECT_ID` to the project public ID.
-This example reads saved context, the engine catalog, and recent runs.
+Set `BISIBILITY_BASE_URL` to your instance [API root](/glossary#api-root),
+`BISIBILITY_API_KEY` to a [project API key](/api/api-keys) with read permission, and
+`BISIBILITY_PROJECT_ID` to the project public ID.
 
 {/* docs-example:start ai-tracking-read-evidence */}
 {/* Generated from examples/ai-tracking/read-evidence.sh. Do not edit. */}
@@ -88,6 +101,5 @@ printf '\nOK ai-tracking-read-evidence\n'
 ```
 {/* docs-example:end ai-tracking-read-evidence */}
 
-For run, schedule, and export fields, see the [Prompt Tracker](/api/ai-tracking) API
-and the [SDK method reference](/sdks/methods) for SDK and MCP methods. To save your
-own analysis of the results, use [Reports](/guides/agent-reports).
+See the [Prompt Tracker](/api/ai-tracking) API for all fields and the
+[SDK method reference](/sdks/methods) for SDK and MCP methods.

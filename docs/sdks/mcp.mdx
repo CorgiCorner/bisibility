@@ -3,28 +3,32 @@ title: "MCP server"
 description: "Connect an MCP client to bisibility over the hosted endpoint or a local server."
 ---
 
-The MCP server lets an AI client call bisibility operations as tools instead of
-writing HTTP requests. For step-by-step setup in Claude, ChatGPT, Codex, Cursor,
-or Grok, see [AI agents](/agents).
+The MCP server lets your AI assistant, the client, use bisibility. Each action
+it can take, such as running a rank check, is called a tool. For setup steps in
+Claude, ChatGPT, Codex, Cursor, or Grok, see [AI agents](/agents).
 
 ## Choose a server
+
+Use the hosted endpoint if your client can connect to a web address. If it can
+only start a program on your computer, use the local server.
 
 | Server | Address | Sign-in |
 | - | - | - |
 | Hosted endpoint (Streamable HTTP) | `https://bisibility.com/api/mcp` on the hosted Cloud, `https://your-host.example/api/mcp` on a self-hosted instance | OAuth in the browser or a bearer token |
 | Local server (stdio) | The `@bisibility/mcp` package on your computer | A credential in environment variables |
 
-Both accept a project API key or a personal access token. The local package
-has its own release cycle, so the two servers can offer different tools.
-Call `tools/list` on the server you use. Tools that spend money are listed in
-[Paid MCP tools](/agents/paid-tools); scopes and the consent screen are in
-[Agent permissions](/agents/permissions).
+Both accept a [project API key or a personal access
+token](/authentication#create-a-credential). The local package has its own
+release cycle, so its tools can differ. Call `tools/list` to see yours.
+
+Some tools spend money: see [Paid MCP tools](/agents/paid-tools). To limit
+access, see [Agent permissions](/agents/permissions).
 
 ## Connect to the hosted endpoint
 
-Add the endpoint URL to your client. Clients that support MCP OAuth find the
-sign-in flow on their own and open the bisibility consent screen, so you never
-paste a long-lived credential. Other clients send a bearer token in the
+Add the endpoint address to your client. If the client supports
+[OAuth](/glossary#oauth), it opens the bisibility consent screen, so you never paste
+a key. Other clients send your API key or token in the
 `Authorization: Bearer <token>` header.
 
 ### OAuth discovery and the MCP resource
@@ -54,7 +58,8 @@ metadata instead of copying the hosted Cloud addresses. See
 
 ## Run the local server
 
-Set the credential and API root, then start the server:
+You need Node.js 18 or later. Set your credential and the
+[API root](/glossary#api-root), then start the server:
 
 ```bash
 export BISIBILITY_API_KEY="your-api-key"
@@ -63,46 +68,55 @@ export BISIBILITY_BASE_URL="https://your-host.example/api/v1"
 npx -y @bisibility/mcp@0.10.0
 ```
 
-Point your MCP client at that command. These examples are tested with
-`@bisibility/mcp@0.10.0`. The
+For the hosted Cloud, the API root is `https://eu.bisibility.com/api/v1`.
+
+The server waits silently for a client. For daily use, add the command and both
+values to your client's MCP settings.
+
+These examples are tested with `@bisibility/mcp@0.10.0`. The
 [full MCP example](https://github.com/CorgiCorner/bisibility/blob/main/examples/mcp/quickstart.mjs)
 starts the server and calls a tool.
 
 ## Verify
 
-Ask your client to call `list_projects`. It returns the projects your
-credential can see. On the hosted endpoint, `get_session_profile` lists all
-server tools, including any your client hides. If `read_only` is true, the
-connection has no write access. Check `client_note` for the number of tools
-marked `readOnlyHint`.
+Ask your client to call `list_projects`. If you see your projects, the connection
+works.
+
+On the hosted endpoint, `get_session_profile` lists all server tools, including
+any your client hides. If `read_only` is `true`, you have no write access.
 
 ## Errors and retries
 
-For transport errors, check the HTTP status and keep the
+If a request fails, check the HTTP status and keep the
 `X-Bisibility-Request-Id` header for support.
 
 | Status | Meaning and action |
 | - | - |
-| `401` | Sign in again. |
-| `403` | Your credential or role does not allow this. |
+| `401` | Sign in again or replace the credential. |
+| `403` | Requests from another website are blocked. |
 | `426` | Update your client. |
 | `429` | Rate limit reached; wait and retry. |
 | `503`, `500` | A temporary or internal server failure. |
 
-Even on HTTP `200`, check `result.isError`. If true, read
-`result.structuredContent.error.status` for the API status, such as `504`
-for a provider timeout.
+Even on HTTP `200`, check `result.isError`. If it is `true`, read
+`result.structuredContent.error.status` for the API status. There, `403` means
+your credential or role does not allow the action. See [API errors](/api/errors).
 
-A failed response does not prove the tool did nothing. Before you retry a tool
-that changes data or spends money, check whether it already ran.
+A failed tool may still have run. Check before you retry one that changes data or
+spends money.
 
 ## Common tool flows
 
-- **Rank tracking**: Call `add_keywords`, then `run_rank_check`. If the check
-  is queued, poll `get_rank_history` for the keyword until the entry matching
-  the returned `run_id` reaches a final status. Pass the `check_` ID to
-  `get_rank_check_result`. A null position can mean the result was outside the
-  checked depth; see [rank coverage](/guides/rank-measurements#coverage-in-the-api).
+These flows use the hosted endpoint. The local `@bisibility/mcp@0.10.0` package
+lacks some of these tools and the `max_cost_cents` limit on rank checks.
+
+- **Rank tracking**: Call `add_keywords`, then `run_rank_check` with
+  `max_cost_cents` set to the highest estimate you accept. If the check is queued, poll
+  `get_rank_history` for the keyword until the entry with the returned `run_id`
+  reaches a final status. Then pass its `check_` ID to `get_rank_check_result`.
+  If no entry appears, call `get_rank_check_run` to see why. A `null` position can
+  mean the result was outside the checked depth; see
+  [rank coverage](/guides/rank-measurements#coverage-in-the-api).
 - **AI Visibility**: Start with `get_project_context` and
   `get_ai_research_catalog`. History, trends, and evidence export read stored
   results without buying new ones. See [Prompt Tracker](/guides/prompt-tracker).

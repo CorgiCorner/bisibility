@@ -4,17 +4,21 @@ description: "Add deploys, content changes, and other events to the project time
 ---
 
 Signals are events on the project timeline, such as deploys, content updates,
-or notes. They help explain ranking and traffic changes. You can read every
-signal and push your own.
+or notes. They help explain why your rankings or traffic changed. You can read
+every signal and push your own.
 
 | Method | Path | Purpose |
 | - | - | - |
 | `GET` | `/api/v1/projects/{project_id}/signals` | List timeline signals. |
-| `POST` | `/api/v1/signals` | Push a signal to the project associated with your API key. |
+| `POST` | `/api/v1/signals` | Push a signal to the project of your API key. |
+
+Pushing needs the `write` [scope](/authentication#permission-levels). With a
+[personal access token](/glossary#personal-access-token), also send the
+[`X-Bisibility-Project` header](/authentication#project-selection).
 
 ## Push a content event
 
-Call `POST /signals` from your CMS webhook, or a small handler behind it, when
+Call `POST /signals` from your CMS webhook, or a small script behind it, when
 you publish content:
 
 ```bash
@@ -29,24 +33,29 @@ curl -X POST "$BISIBILITY_BASE_URL/signals" \
   }'
 ```
 
+You then see the event in [Annotations](/guides/annotations).
+
 | Field | Description |
 | - | - |
-| `source` | `cms`, `deploy`, or `api`. |
-| `type` | Free-form `group.event` name in lowercase letters and underscores, such as `content.updated`. |
-| `url` | Optional page the event is about. |
+| `source` | Required. `cms`, `deploy`, or `api`. |
+| `type` | Required. A `group.event` name in lowercase letters and underscores, such as `content.updated`. |
+| `url` | Optional. Full URL of the page. |
 | `keyword_id` | Optional. Ties the signal to one keyword. |
 | `severity` | `info` (default), `warning`, or `critical`. |
-| `happened_at` | Optional event time. Defaults to now. |
-| `payload` | Any JSON object, up to 8 KB. |
+| `happened_at` | Optional. UTC time, such as `2026-09-09T12:00:00Z`. Defaults to now. |
+| `payload` | Optional. Any JSON object, up to 8 KB. |
 
 For deploys from Vercel, Netlify, or AWS Amplify, use
 [Deploy webhooks](/api/deploy-webhooks) instead.
 
 ## Sources you can read
 
-Besides the three push sources, `GET` returns signals that bisibility creates
-itself: `manual` (notes added in the app), `rank_tracker`, `search_analytics`,
-`url_inspection`, `sitemap`, and `search_engine_status`.
+`GET` returns the signals you push and those bisibility creates:
+
+- `manual`: mostly notes added in the app.
+- `rank_tracker`: mostly changes in position or ranking page.
+- `url_inspection`: a page entered or left Google's index.
+- `sitemap`: URLs were added, removed, or updated in your [sitemap](/guides/sitemap-monitoring).
 
 ## Related operations
 

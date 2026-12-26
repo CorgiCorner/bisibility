@@ -4,8 +4,8 @@ description: "Read rank-check runs, their counts and costs, and why checks were 
 ---
 
 A run is a batch of rank checks, started manually, by the API, by a retry, or by
-a [schedule](/api/schedules). Read runs through the REST API to follow progress
-and cost. For statuses as the app shows them, see [Run rank checks](/guides/runs).
+a [schedule](/api/schedules). Reading runs is free. For statuses as the app shows
+them, see [Run rank checks](/guides/runs).
 
 ## List runs
 
@@ -28,18 +28,22 @@ GET /api/v1/projects/{project_id}/rank-check-runs/{run_id}
 Authorization: Bearer <api_key>
 ```
 
-Run IDs start with `rcr_`. A run includes:
+Run IDs start with `rcr_`. The main fields are:
 
-- `counts`: `requested`, `total`, `completed`, `failed`, `deferred`, `skipped`,
-  and `cancelled` checks.
-- `outcome`: `succeeded`, `partial`, `failed`, `deferred`, or `null` while running.
-- `cost_cents`, `keyword_count`, `launched_at`, `finished_at`, and
-  `parent_run_id` for a retry.
-- `deferral_reasons`: the distinct reasons checks were deferred.
+| Field | Meaning |
+| - | - |
+| `status` | One of the statuses above. |
+| `terminal` | `true` when the run has ended. |
+| `outcome` | `succeeded`, `partial`, `failed`, or `deferred`. It is `null` while running, and can stay `null` after a cancellation. |
+| `counts` | `requested`, `total`, `completed`, `failed`, `deferred`, `skipped`, `blocked`, and `cancelled` checks. |
+| `keyword_count` | Keywords in the run. |
+| `cost_cents` | Cost in US cents, or `null` if no cost is confirmed. |
+| `launched_at`, `finished_at` | Launch and end times. |
+| `parent_run_id` | The original run, for a retry. |
+| `deferral_reasons` | The distinct reasons checks were deferred. |
 
-The REST check request `POST /api/v1/keywords/{keyword_id}/checks` can return
-`202` with a run ID. To find its result, see
-[Checks](/api/checks#read-the-result).
+A [check request](/api/checks#read-the-result) can return `202` with a run ID.
+Use that ID here to follow it.
 
 ## Deferred checks
 
@@ -48,23 +52,24 @@ A deferred check was not sent, or its cost was not confirmed. Common reasons:
 | Reason | Meaning |
 | - | - |
 | `budget_exhausted`, `budget_missing` | A spending limit was reached or the project budget is missing. Set the project budget on the **Usage** page. |
-| `credits_exhausted` | The available credits do not cover the check. |
-| `no_provider`, `credentials_unavailable` | No SERP provider connection is available for this check. |
-| `provider_account_blocked` | The provider account refused the request before sending. |
-| `usage_unconfirmed` | Provider accounting is unresolved. |
-| `rate_limited` | A provider rate limit or cooldown prevented the check. |
+| `credits_exhausted` | The available [Credits](/glossary#credits) do not cover the check. |
+| `no_provider`, `credentials_unavailable` | No connected [SERP provider](/integrations) can run this check. Check your connections in **Providers**. |
+| `provider_account_blocked` | Your provider account needs attention. |
+| `usage_unconfirmed` | The provider charge is not confirmed yet. |
+| `rate_limited` | A provider rate limit, or the short pause after it, prevented the check. |
 
-Retrying deferred checks is a new paid attempt that is checked against your
-budget again. Fixing the provider account does not requeue them by itself.
+Fix the cause, then retry the checks in **Runs**. Fixing the provider
+account does not restart them. Each retry is a new paid attempt, checked against
+your budget again.
 
 ## Start, retry, and cancel runs
 
-Start checks in **Rank Tracker** and manage them in **Runs**, or launch checks
-through the REST API with [Checks](/api/checks) and recurring runs with
-[Schedules](/api/schedules). The app uses signed-in session routes under
-`/api/rank-check-runs` for preview, launch, retry, skip, and cancel. Those routes
-need a browser session, not a project API key, and are not part of the
-versioned REST API.
+Through the REST API, start a check for one keyword with [Checks](/api/checks), or
+set up recurring runs with [Schedules](/api/schedules).
+
+To check several keywords at once, use **Rank Tracker** in the app. To retry,
+skip, or cancel, open **Runs**. The REST API has no routes for these actions. The
+app's own `/api/rank-check-runs` routes need a browser session, not an API key.
 
 ## Related operations
 
@@ -72,4 +77,4 @@ versioned REST API.
 - [`GET /projects/{project_id}/rank-check-runs/{run_id}`](/api-reference/rank-checks/get-a-rank-check-run) (`getRankCheckRun`)
 - [`POST /keywords/{keyword_id}/checks`](/api-reference/rank-checks/queue-a-rank-check) (`runRankCheck`)
 
-Exact request and response schemas live in the generated API Reference.
+The **API Reference** tab lists every field.

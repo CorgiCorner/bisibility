@@ -11,7 +11,7 @@ const examplePaths = [
 
 describe("deploy webhook documentation", () => {
   it("states the authentication trust boundary and numeric limits", () => {
-    expect(docs).toContain("does not verify provider-native webhook signatures");
+    expect(docs).toContain("bisibility does not check providers' own webhook signatures.");
     expect(docs).toMatch(/ingest token\s+is the only authentication/);
     expect(docs).toMatch(/60 anonymous requests per\s+client address per minute/);
     expect(docs).toMatch(/600\s+authenticated requests per hook per minute/);

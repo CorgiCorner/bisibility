@@ -3,16 +3,20 @@ title: "Schedules"
 description: "Check your keywords automatically on a daily, weekly, monthly, or custom cadence."
 ---
 
-A schedule starts runs automatically for the tracked targets assigned to it.
-Without a schedule, keywords are checked only when you start a run.
+A schedule checks your keywords automatically. Without one, keywords are checked
+only when you start a run.
+
+You need the Editor role or higher. To archive or restore a schedule, you need the
+Admin or Owner role. Scheduled checks need a paid plan on the hosted Cloud, and
+[Temporal](/self-hosting/temporal) on a self-hosted instance.
 
 ## Create a schedule
 
-1. Open **Runs** and select the **Schedules** tab.
+1. Open **Schedules**.
 2. Select **New schedule** and enter a name.
-3. Choose a cadence:
+3. Under **Frequency**, choose how often to check:
 
-   | Cadence | Setup |
+   | Frequency | Setup |
    | - | - |
    | **Daily** | A time, or **No fixed time** to spread checks across the day. |
    | **Weekly** | A day of the week and a time, or **No fixed time** to spread checks across the week. |
@@ -20,16 +24,16 @@ Without a schedule, keywords are checked only when you start a run.
    | **Custom cron** | A five-field cron expression. Runs must be at least one hour apart. |
 
    Times use 30-minute steps, such as 09:00 or 09:30.
-4. Optionally, choose a time zone (the project time zone is the default), a start
-   window, a depth, and a provider. Depth and provider follow the project settings
-   unless you pick a value for this schedule.
-5. Add keywords and select **Save schedule**.
-6. If **Review schedule cost** appears, review the estimate and select **Confirm**.
-   If you cancel the keyword assignment, the new schedule stays empty.
+4. Optionally, choose a time zone, a start window, a
+   [depth](/guides/rank-measurements#measurement-measurement-depth), and a provider.
+   Time zone, depth, and provider follow the project settings unless you change them.
+5. Select **Add keywords**, choose the keywords, and select **Save schedule**.
+6. If **Review schedule cost** appears, check the estimate and select **Confirm**.
+   If you cancel, the schedule is saved without the keywords.
 
-The start window delays each start by up to 15 or 60 minutes, so schedules that
-fire at the same time do not reach the provider at once. Choose **None** to start
-exactly on time.
+The start window delays each start by up to 15 or 60 minutes. This keeps schedules
+set for the same time from reaching the provider at once. For no delay, choose
+**None - start exactly on time**.
 
 To assign keywords from **Rank Tracker** instead, select them and choose
 **Set schedule**.
@@ -37,29 +41,30 @@ To assign keywords from **Rank Tracker** instead, select them and choose
 ## Verify
 
 The list shows each schedule's next run and estimated cost per run. The monthly
-total appears above the list. Open a schedule to see **Estimated per month**.
+total appears above the list.
 
-Look for **Planned** in **Runs**. bisibility plans seven days ahead, so a monthly
-or custom run may appear only when its start falls within that window.
+The next run also appears in **Runs** as **Planned**. Runs are planned seven days
+ahead, so a monthly or custom run may appear later.
 
 ## Membership
 
-A tracked target belongs to one schedule at a time. Adding it to a schedule moves
-it out of its previous one. Removing it from a schedule returns it to manual
-checks.
+A [tracked target](/glossary#tracked-target) belongs to one schedule at a time. If
+you add it to another schedule, it leaves the previous one. If you remove it, it is
+checked only when you start a run.
 
 ## Pause, skip and run now
 
 - **Pause** stops all future runs of the schedule. **Resume** plans the next run
   from now. Missed runs are not made up.
-- **Skip once** and **Run now** act on a single upcoming run. Find it in **Runs**
-  with the **Planned** status. The schedule does not change.
+- **Skip once** and **Run now** act on one upcoming run. Find it in **Runs** with
+  the **Planned** status. The schedule does not change.
 
 ## Archive or delete
 
-**Archive** stops future runs and keeps past runs and results. When you archive,
-choose another schedule or manual checks for its keywords. **Restore** brings
-the schedule back in a paused state. You cannot permanently delete a rank schedule in the app.
+**Archive** stops future runs and keeps past results. Choose another schedule or
+**Manual checks** for its keywords. **Restore** brings the schedule back paused, so
+add keywords and select **Resume**. An archived Prompt Tracker schedule cannot be
+restored. You cannot permanently delete a rank schedule in the app.
 
 ## Next step
 

@@ -3,9 +3,9 @@ title: "Keywords"
 description: "Add, list, match, update, and delete tracked keywords over the REST API."
 ---
 
-A keyword is a tracked target: a search phrase in one market on one device. A
-market is a location and language pair. Each keyword can have a target URL,
-tags, a topic, and an intent.
+In the API, a keyword is one phrase in one [market](/glossary#market) on one device.
+Each keyword can have a [target URL](/glossary#target-url), tags, a topic, and
+an intent.
 
 ## Add keywords
 
@@ -20,73 +20,80 @@ curl "$BISIBILITY_BASE_URL/projects/prj_a00000000000000000000000/keywords" \
       ] }'
 ```
 
-`addKeywords` accepts one keyword object, an array, or `{ "keywords": [...] }`.
-A plain string in `keywords` becomes `{ "keyword": "..." }`.
+`addKeywords` accepts one keyword object, an array, or `{ "keywords": [...] }`,
+up to 500 per request. A plain string in `keywords` becomes
+`{ "keyword": "..." }`.
 
 | Field | Rules |
 | - | - |
 | `keyword` | Required, 1 to 180 characters. |
-| `location_key` | A canonical location from [Locations](/api/locations), with an optional `@language` qualifier. |
-| `device` | `desktop` or `mobile`. |
+| `location_key` | A canonical location from [Locations](/api/locations), with an optional `@language` qualifier. Defaults to the project's market. |
+| `device` | `desktop` or `mobile`. Defaults to the project's device. |
+| `target_url`, `topic`, `intent` | Optional. `topic` and `intent`: up to 80 characters each. |
 | `tags` | Up to 12 tags, each 1 to 48 characters. |
-| `schedule_id` | A rank [schedule](/api/schedules) to join. Omit it to keep the keyword manual. |
+| `schedule_id` | A rank [schedule](/api/schedules) to join. Use the same one for the whole request. Omit it to keep the keyword manual. |
 
-An unqualified `location_key` uses the country's default language, so `ES` and
-`ES@es` are the same market. See [Markets and languages](/markets) for codes.
+Without `@language`, a `location_key` uses the country's default language, so `ES`
+and `ES@es` are the same market. See [Markets and languages](/markets) for codes.
 
-The response is `201` when at least one keyword is new. A phrase that already
-exists in the same market and device is skipped. A city that cannot be resolved
-falls back to country-level tracking and adds a `warning` to that result.
+The response is `201` when at least one keyword is new, and `200` when none is. A
+phrase that already exists in the same market and device is skipped. If a city or
+region cannot be found, the keyword is tracked for the whole country and its
+result has a `warning`.
 
 ## List and match keywords
 
-`listKeywords` pages with `limit` and `cursor`. Use `search` (or `q`) for text
-search. All queries in the table except `sort` also accept `filter[<name>]`.
+`listKeywords` [pages](/api/overview#pagination) with `limit` and `cursor`. Use
+`search` (or `q`) for text search. All queries in the table except `sort`
+also accept `filter[<name>]`.
 
 | Query | Description |
 | - | - |
 | `device` | `desktop` or `mobile`. |
 | `location_key` | Exact market. |
 | `tag`, `topic`, `intent` | Exact match, ignoring case. |
-| `position_gt`, `position_lt` | Match any recorded check with a position above or below a number. For the latest position, inspect `latest_check`. |
-| `sort` | `created_at`, `keyword`, `text`, or `updated_at`; prefix `-` to reverse. |
+| `position_gt`, `position_lt` | Match any recorded check with a position above or below a number. For the latest position, read `latest_check`. |
+| `sort` | `created_at`, `keyword`, `text`, or `updated_at`; prefix `-` to reverse. Defaults to `-created_at`. |
 
 Each keyword reports its market as `location_key`, `language_code`, and
 `language_label`.
 
 `matchProjectKeywords` finds up to 50 exact phrases across all their markets.
 Phrases are trimmed and lowercased; join results on `matched_text`. Each phrase
-returns at most 100 markets, and `meta.truncated_texts` lists any phrase with
+returns at most 100 matches, and `meta.truncated_texts` lists any phrase with
 more.
 
 ## Read the latest result
 
 Each keyword includes `latest_check` (the most recent check, whatever its
-status) and `latest_successful_check` (the most recent completed one). Both are
-`null` until a check runs. A `null` position proves the site is absent only when
-`observation_completeness` is `complete`. See
+status) and `latest_successful_check` (the most recent completed one). Each is
+`null` until there is such a check. A `null` position proves the site is absent
+only when `observation_completeness` is `complete`. See
 [Rank history](/api/rank-history#read-a-rank-check) for every field.
 
 ## Update a keyword
 
 `setKeywordTargetUrl` changes `target_url`, `tags` (replaces the full set),
 `topic`, `intent`, and `schedule_id`. The phrase, market, and device cannot change:
-a different value returns `409`. To track something else, add a new keyword.
-Set `schedule_id: null` on the old one to stop automatic checks and keep its
-rank history. Deleting a keyword permanently removes its rank history.
+a different value returns `409`.
 
-`bulkUpdateKeywords` applies one change to many keywords:
+To track something else, add a new keyword. Set `schedule_id: null` on the old one
+to stop automatic checks and keep its rank history. Deleting a keyword
+permanently removes its rank history.
+
+`bulkUpdateKeywords` applies one change to up to 500 keywords:
 
 | Operation | Required fields |
 | - | - |
 | `add_tags`, `remove_tags` | `keyword_ids`, `tags` |
-| `set_target_url` | `keyword_ids`, `target_url` |
+| `set_target_url` | `keyword_ids`, `target_url` (`null` clears it) |
 | `set_schedule` | `keyword_ids`, `schedule_id` (`null` for manual) |
 | `delete` | `keyword_ids` |
 
-Schedule changes that raise recurring cost need a review first; see
-[Schedule keywords](/api/schedules#schedule-keywords). `deleteKeyword` needs an
-admin or owner role and returns the deleted keyword.
+A schedule change that raises recurring cost needs a review first. See
+[Schedule keywords](/api/schedules#schedule-keywords).
+
+Deleting keywords, alone or in bulk, needs an admin or owner role.
 
 ## Related operations
 

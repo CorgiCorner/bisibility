@@ -3,67 +3,80 @@ title: "Backlinks"
 description: "Analyze referring domains and backlinks for a site or page."
 ---
 
-A backlink analysis returns a summary, a 12-month history of new and lost links,
-and backlink rows for one site or page. A cache miss uses your project's
-DataForSEO provider connection and incurs provider charges. For the app workflow, see
+import CreditsCharge from "../snippets/credits-charge.mdx";
+
+One analysis returns a summary and a list of backlinks for a site or page. For a site,
+you also get up to 12 months of new and lost links. For the app workflow, see
 [Backlinks](/guides/backlinks).
+
+Only a new result costs money. It is charged through your project's DataForSEO
+[provider connection](/integrations).
 
 ## Analyze backlinks
 
-Start with a free estimate. It needs only the `read` scope and never calls the provider:
+Start with a free estimate. It needs only the `read` [scope](/glossary#scope) and
+never calls the provider:
 
 ```http
 GET /api/v1/projects/{project_id}/backlinks?target=example.com&target_scope=site&result_limit=100&estimate_only=true
 Authorization: Bearer <api_key>
 ```
 
-The estimate returns `estimated_cost_cents`, `cached`, and `cached_until`, with
-no `summary` or `rows`. Repeat the request without `estimate_only` and with
-`max_cost_cents` set to the amount you accept. The paid request needs the `write` scope.
+The estimate returns `estimated_cost_cents`, `cached`, and `cached_until`.
+If `cached` is `true`, the analysis is free.
+
+<CreditsCharge />
+
+Repeat the request without `estimate_only` and set `max_cost_cents`. The paid request
+needs the `write` scope.
 
 | Query | Description |
 | - | - |
-| `target` | A bare domain for `site` scope, or a full URL for `page` scope. Invalid targets return `unsupported_target` before any provider call. |
+| `target` | A bare domain for `site` scope, or a full URL for `page` scope. Page URLs cannot contain a query string or `#` fragment. Invalid targets return `unsupported_target` before any provider call. |
 | `target_scope` | `site` (default) or `page`. |
 | `include_subdomains` | Site scope only. Defaults to `true`. |
-| `result_limit` | `100`, `300`, `500`, or `1000` rows. |
-| `mode` | `as_is` (default) or `one_per_domain`, which returns the best row per referring domain across the provider's whole index. |
-| `max_cost_cents` | Spending guard across summary, history, and rows. `0` returns a cached snapshot only. |
+| `result_limit` | `100` (default), `300`, `500`, or `1000` rows. |
+| `mode` | `as_is` (default) returns individual links. `one_per_domain` returns the best row per referring domain across the provider's whole index. |
+| `max_cost_cents` | The highest estimate you accept for the whole analysis, rounded up to whole cents. A higher estimate returns `cost_limit_exceeded` before any charge. `0` returns a cached snapshot only. |
 | `fresh` | Skip the cache and pay again. Refused with `max_cost_cents=0`. |
 
-One snapshot per target is cached for 24 hours and shared with the app and MCP,
-so filtering, sorting, and grouping rows you already paid for is free. AI agents
-using the MCP server call `analyze_backlinks` (see [Paid MCP tools](/agents/paid-tools)).
+Each result is saved as a snapshot and reused for 24 hours by default. To change
+this, see [Research costs](/guides/research-costs#reuse-results-for-free). The app and
+MCP share the snapshot. Filtering and sorting its rows is free. AI agents call
+`analyze_backlinks` (see [Paid MCP tools](/agents/paid-tools)).
 
 ## Read the result
 
-- `summary`: total backlinks, referring domains, `dofollow_pct`, `domain_rank`,
-  broken links, and the provider's lifetime new and lost counts.
+- `summary`: total backlinks, referring domains, broken links, `dofollow_pct` (the
+  share of linking pages not marked `nofollow`), and `domain_rank` (0 to 100). New
+  and lost counts cover the provider's whole record.
 - `history`: monthly `{month, new_links, lost_links}` entries for up to 12
-  previous full UTC months. Site scope only. Fewer months is a valid result, and
-  an empty array does not prove that no links changed.
-- `rows`: `source_domain`, `source_url`, `anchor`, `target_url`, `flags`
-  (`nofollow`, `ugc`, `sponsored`, `image`, `sitewide`), `domain_authority`
-  (0 to 100), `spam_score`, `first_seen`, `lost_at`, and `status`.
+  previous full UTC months. Site scope only. An empty array does not prove
+  that no links changed.
+- `rows`: `source_domain`, `source_url`, `anchor` (the words people click),
+  `target_url`, `flags` (`nofollow`, `ugc`, `sponsored`, `image`, `sitewide`),
+  `domain_authority` (0 to 100), `spam_score`, `first_seen`, `lost_at`, and `status`.
 - Counts and cost: `fetched_row_count`, `total_rows_available`, and `cost_cents`.
 
-A target with no backlinks is a successful empty response.
+A target with no backlinks returns a successful response with empty `rows`.
 
 ## Partial history
 
-If the history request fails with a known cost, the analysis still succeeds with
-the summary and rows, `history: []`, and `history_unavailable: true`. Treat the
-trend as unavailable, not as 12 months of zeros. `cost_cents` includes the
-failed history call. Authentication, billing, budget, and policy refusals are
-never partial: they stop the analysis with an error.
+If the history request fails but its cost is known, you still get the summary
+and rows, with `history: []` and `history_unavailable: true`. Treat the trend as
+unavailable, not as 12 months of zeros. `cost_cents` includes the failed call.
+
+Authentication, billing, budget, and policy refusals stop the analysis with an error.
 
 ## Unconfirmed history cost
 
 If the summary completes but the history cost cannot be confirmed, the request
-fails with HTTP `500` and the completed summary in the problem's `details`. The
-total `cost_cents` is `null` (unknown), and `known_summary_cost_cents` covers
-the summary only. No snapshot is saved and no rows are requested. Do not retry
-the paid request automatically or treat `null` as zero.
+fails with HTTP `500`. The error's `details` include the summary. There,
+`cost_cents` is `null`: unknown, not zero. `known_summary_cost_cents` covers the
+summary only.
+
+No snapshot is saved and no rows are requested. Do not retry automatically:
+you could pay twice.
 
 ```json
 {
@@ -97,6 +110,9 @@ the paid request automatically or treat `null` as zero.
 
 ## Load more rows
 
+When `total_rows_available` is higher than `fetched_row_count`, you can buy more
+rows for the same snapshot. This needs the `write` scope:
+
 ```http
 POST /api/v1/projects/{project_id}/backlinks/rows
 Authorization: Bearer <api_key>
@@ -111,16 +127,17 @@ Content-Type: application/json
 }
 ```
 
-This paid call extends the snapshot named by `snapshot_ref`. `limit` is a
-multiple of `100` up to `1000`. The response holds only the new rows and the
-cost of this page. Each response returns a new `snapshot_ref`: use it for the
-next page. A missing, expired, or outdated reference returns `409
-snapshot_expired` before any provider call.
+`limit` is a multiple of `100` up to `1000`. For a free estimate, add
+`"estimate_only": true`.
 
-After a failed write, retrying the same reference restores the rows without
-another charge only if bisibility kept the provider response. If the provider
-request may have gone through but the retry returns `409 snapshot_expired`,
-check recorded usage before paying for a new analysis.
+In the response, `rows` and `cost_cents` cover only the new rows. Use the new
+`snapshot_ref` for the next page. If the reference is missing, expired, or
+outdated, or no rows are left, you get `409 snapshot_expired` before any provider call.
+
+If a call fails, retry with the same reference. You are not charged again when
+bisibility kept the provider's reply. If the retry returns `409 snapshot_expired`,
+check **Usage** before you pay for a new analysis: the first request may have been
+charged.
 
 ## Related operations
 

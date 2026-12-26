@@ -3,93 +3,100 @@ title: "Operations"
 description: "Run day-to-day operations on a self-hosted instance: the admin area, operator alerts, routine checks, and database growth."
 ---
 
-[Production checklist](/self-hosting#production-checklist)
-
-Once the instance is running, set up the first instance admin, configure
-operator alerts, run routine checks, and keep database growth in check.
+Set up the first instance admin, get alerts in Slack, and learn what to check often.
+Before other people use the instance, finish the
+[Production checklist](/self-hosting#production-checklist).
 
 ## Instance admin
 
-A new, empty instance sends every visitor to `/setup`. Enter a name and email,
-then the code you receive, to create the first account and make it the instance
-admin. Without email delivery, that first code appears in the app logs.
-`/setup` closes once any account exists.
+A new, empty instance sends every visitor to `/setup`. Enter your name and email,
+then the code you receive. This creates the first account and makes it the instance
+admin. If email is not set up, look for that first code in the app logs. `/setup`
+closes once any account exists.
 
-To grant the role on an instance that already has accounts, run the seed
-command in the app container:
+To make an existing account the instance admin, run this command:
 
 ```bash
 docker compose exec app node --experimental-transform-types scripts/admin/seed-instance-admin.ts --email operator@example.com
 ```
 
-The command is idempotent for an existing admin and refuses to promote another
-account while an admin exists. Use `--force` only to make the named account the
-sole instance admin. All other admins lose the role.
+The command is idempotent: running it again for the same admin changes nothing.
+While an admin exists, it will not promote another account. Add `--force` only to make
+the named account the sole instance admin. All other admins lose the role.
 For a lost authenticator, see [Admin recovery](/self-hosting/security#admin-recovery).
 
-`/app/admin` shows instance health: worker status and release, check failures,
-provider health, interrupted tasks you can recover, notification delivery,
-accounts, email sending limits, and the admin audit log. Instance administration
-grants no tenant project access. Usage, costs, and provider credentials stay in
-each project.
+Open `/app/admin` to see the health of your [worker](/glossary#worker) and providers.
+It also shows failed checks, accounts, notification delivery, and the admin audit log.
+If a task was interrupted, you can recover it there. The admin role
+grants no tenant project access. Usage, costs, and provider credentials stay in each
+project.
 
 ## Client IP behind a proxy
 
-Set `BISIBILITY_CLIENT_IP_HEADER` when a proxy or CDN sits in front of the app,
-so rate limits and audit entries see real client addresses. See
+If a proxy or CDN sits in front of the app, set `BISIBILITY_CLIENT_IP_HEADER`. Rate
+limits and the audit log then use the real address of each visitor. See
 [Trusted client IP](/self-hosting/security#trusted-client-ip).
 
 ## Operator observability (optional)
 
-Set `OPS_SLACK_WEBHOOK_URL` on the app and the worker to post worker and
-schedule events to a Slack channel you own. This webhook is separate from
-project Slack alerts. Messages carry identifiers and counts only. Set
-`OPS_SLACK_INCLUDE_NAMES=1` to also include keyword, project, and Search Console
-property names.
+To get instance events in Slack, set `OPS_SLACK_WEBHOOK_URL` to the webhook of a
+channel you own. The app and the worker need the same `OPS_*` values and the same
+Valkey. This webhook is separate from project Slack alerts.
 
-- **Events:** failed rank checks, deferrals, traffic syncs, and schedule
-  startup. Events wait in an outbox. The next heartbeat retries failed Slack
-  posts, and repeats inside the throttle window become one summary.
-- **Daily digest:** the last 24 hours of check results, failures, data
-  freshness, and worker uptime. Records remain for 30 days. The daily digest
-  schedule follows `OPS_HEARTBEAT_CRON` in `OPS_HEARTBEAT_TZ` (default `Etc/UTC`).
+Messages carry identifiers and counts only. To add the names of keywords, projects,
+and Search Console properties, set `OPS_SLACK_INCLUDE_NAMES=1`.
+
+- **Events:** failed rank checks, postponed checks, traffic syncs, and schedule
+  startup. Each event is posted at once and saved in an outbox, a list in the database.
+  The next heartbeat retries failed Slack posts. Here, the heartbeat is the daily job
+  that sends the digest. Repeats of an event within 60 minutes are not posted, but the
+  digest counts them.
+- **Daily digest:** check results, failures, data freshness, and worker uptime for
+  the last 24 hours. It arrives at 08:00 UTC unless you set `OPS_HEARTBEAT_CRON`
+  or `OPS_HEARTBEAT_TZ`. To change the time later, also
+  [delete the saved schedule](/self-hosting/temporal#other-jobs-the-worker-runs),
+  `ops-heartbeat`, and recreate the worker. Records remain for 30 days.
 - **Worker health:** check `services.worker` in authenticated `GET /api/v1/health`.
-  With a worker enabled, a heartbeat older than 15 minutes is stale and returns HTTP 503.
+  If you run a worker, a heartbeat older than 15 minutes is stale and returns HTTP 503.
 
-Both services need the same `OPS_*` values and the same Valkey. Send a test
-message from the worker environment:
+To test Slack, open **Operations > Notifications** in the admin area. Then select
+**Send test notification**. You can also run this in a source checkout with
+dependencies installed and `OPS_SLACK_WEBHOOK_URL` set:
 
 ```bash
-node --experimental-transform-types scripts/ops/send-test-notification.ts
+NODE_OPTIONS="--import ./lib/temporal/register-loader.mjs" \
+  node --experimental-transform-types scripts/ops/send-test-notification.ts
 ```
 
-Slack cannot report its own silence, so also ping an external dead-man monitor
-for host outages. Variables and defaults are in
+A server that is down cannot send a Slack message. Add an external dead-man monitor:
+a service outside your server that warns you when the instance goes silent. Settings
+and defaults are in
 [Operator observability settings](/self-hosting/configuration#operator-observability).
 
 ## Routine operational checks
 
-- **Probes and health:** `/api/v1/liveness` and `/api/v1/readiness` respond,
+- **Probes and health:** `/api/v1/liveness` and `/api/v1/readiness` return `200`,
   and authenticated `GET /api/v1/health` shows a fresh worker.
-- **Worker revision:** the worker runs and shares the exact release revision
-  with the app.
-- **Operator notification delivery:** the last digest arrived and
-  **Operations > Notifications** shows no stuck events.
+- **Worker revision:** the worker runs the app's exact release revision.
+- **Operator notification delivery:** the last digest came, and no events are
+  undelivered in **Operations > Notifications**.
 - **Backup and restore rehearsal:** recent backups exist and a restore
   rehearsal passed. See [Backup and restore](/self-hosting/backup-restore).
-- **Database growth:** maintenance runs on time and the database grows as
+- **Database growth:** cleanup runs on time and the database grows as
   expected. See [Database growth](#database-growth).
 
-For incidents, use [Troubleshooting](/self-hosting/troubleshooting). For new
+If something breaks, use [Troubleshooting](/self-hosting/troubleshooting). For new
 releases, use [Upgrades](/self-hosting/upgrades).
 
 ## Paid-call accounting
 
-Project and connection budgets apply to every provider request. Keep
-`SCHEDULED_MAINTENANCE_ENABLED=1` on the worker so it releases unsent
-reservations every minute and reconciles provider usage every five minutes.
-Usage with unknown cost keeps its project or connection blocked until resolved.
-Never clear that block by hand; see
+Project and connection budgets apply to every provider request. Before a paid request
+goes out, bisibility sets the money aside. Keep `SCHEDULED_MAINTENANCE_ENABLED=1` on
+the worker. It then frees unused money every minute. Every five minutes, it checks
+its records against the provider's usage.
+
+If the cost of a request is unknown, its project or connection stays blocked until
+the cost is settled. Never clear that block by hand; see
 [Historical accounting](/self-hosting/upgrades#historical-accounting).
 
 ## Back up and restore PostgreSQL
@@ -99,18 +106,18 @@ Back up the database, secrets, and Temporal data as described in
 
 ## Database growth
 
-Maintenance keeps every row in `rank_checks` and its `organicRanks` history. It
-can clear the large stored provider response (`raw`) after a retention window.
-Set `RANK_CHECK_RAW_RETENTION_DAYS` to 1-3650 days or `unlimited`. Self-hosted
-instances default to `unlimited`.
+Cleanup never deletes your rank history: every row in `rank_checks` stays, with its
+`organicRanks`. It can clear the much larger provider response saved with each check
+(`raw`). Set `RANK_CHECK_RAW_RETENTION_DAYS` to 1-3650 days. The self-hosted default
+is `unlimited`, which clears nothing.
 
-- The worker purges stored responses daily at 03:29 UTC
-  (`RANK_CHECK_RAW_PURGE_CRON`). Each statement updates at most 1,000 eligible
-  rows to keep locks short.
-- Finished queued-task records stay for 30 days and are deleted daily at
-  03:41 UTC (`QUEUED_RANK_CHECK_RETENTION_CRON`), at most 100 batches per run.
-- Each purge leaves a content-free retry fence with no provider content, URL, or
+- **Provider responses:** the worker clears old ones daily at 03:29 UTC
+  (`RANK_CHECK_RAW_PURGE_CRON`), at most 1,000 eligible rows at a time. Each cleanup
+  leaves a content-free retry fence: a marker with no provider content, URL, or
   keyword text.
+- **Finished queued-task records:** the worker deletes them after 30 days, daily at
+  03:41 UTC (`QUEUED_RANK_CHECK_RETENTION_CRON`), at most 100 batches at a time.
+  Records stay longer if their cost is still unknown.
 
-PostgreSQL reuses the freed space but may not shrink the table on disk. All
-retention variables are in [Configuration](/self-hosting/configuration).
+PostgreSQL reuses the freed space but may not shrink the table on disk. The cleanup
+settings are in [Configuration](/self-hosting/configuration).

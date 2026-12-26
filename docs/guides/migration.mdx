@@ -3,56 +3,78 @@ title: "Migrate an instance"
 description: "Move a project with its keywords and history between a self-hosted instance and the hosted Cloud."
 ---
 
-A transfer copies a project from one bisibility instance to another with a
-one-time `mig_...` token from the destination. Provider credentials, API keys,
-billing data, and passwords never leave the source.
+A transfer copies a project from one bisibility instance (the source) to another
+(the destination). You get the keywords, rank history, competitors, alert rules,
+and saved views. Schedules, provider credentials, API keys, billing data, and
+passwords stay on the source.
 
 ## Before you begin
 
-- Back up the source database. A transfer package is not a full backup.
-- Make sure the destination is reachable from the source.
+- You need the Admin or Owner role in both projects.
+- Back up a self-hosted source. A transfer package is not a full backup.
+- To leave the hosted Cloud, use
+  [Move a project from the hosted Cloud](#move-a-project-from-the-hosted-cloud).
 
 ## Transfer a project
 
 <Steps>
   <Step title="Create a token on the destination">
-    Open the destination project's import page (its address ends in
-    `/settings/import` on a self-hosted instance; on the hosted Cloud, the page is
-    **Instance import**) and choose **Create migration token** with `full` or
-    `keywords` scope. Copy it right away: it is shown
-    once, is single-use, and expires (`BISIBILITY_MIGRATION_TOKEN_TTL_MINUTES`).
-    A new token replaces the previous one.
+    For a new project, select **New project**, then **More > Restore project**.
+    For an existing one, open the page that ends in `/settings/import`.
+
+    Select **Create migration token** and copy the single-use `mig_...` token.
+    It is shown once and lasts 60 minutes by default.
   </Step>
   <Step title="Check compatibility on the source">
-    In the source project, open **Settings > Advanced > Transfer project**, check the
-    destination URL, and run the compatibility check.
-    Self-hosted instances show **Transfer project**. Projects on the hosted Cloud
-    show **Export project data** there instead. For a destination on
-    `localhost` or another loopback address, only a self-hosted source shows
-    the command to create a temporary public URL.
+    Open **Settings > Advanced** and select **Transfer project**. Check the
+    **Destination URL** and select **Run compatibility check**.
   </Step>
   <Step title="Transfer">
-    Confirm read-only mode, then push with the token, or download the package
-    and upload it on the destination's import page. Wait for the job to reach
-    `done`.
+    Select **Continue**, then **Pause writes and continue**. Keep **Push** selected,
+    paste the token, and select **Transfer**. Look for
+    **Transfer complete** on the destination. **Restored with notes** means items
+    were skipped or incomplete. If it fails,
+    [move the package yourself](#move-the-package-yourself).
   </Step>
-  <Step title="Mark the source as migrated">
-    Compare keywords, schedules, and history on the destination. Then choose
-    **Mark as migrated** on the source.
+  <Step title="Finish on both sides">
+    On the destination, check keywords and history. Then connect
+    [providers](/integrations) and set up [schedules](/guides/schedules).
+
+    The source resumes its checks. Pause its schedules, or you may pay twice.
   </Step>
 </Steps>
 
+## Move the package yourself
+
+This handles up to 500 keywords.
+
+1. In the transfer window, select **Back**, then pause writes again.
+2. Choose **Download**, select **Export**, and unzip the file.
+3. Send `manifest.json` with a token, using
+   [`bisibility cloud import`](/cli/reference#cloud-import) or the
+   [Instance import](/api/cloud-import) API. For a self-hosted destination, add
+   `--cloud-url <address>`.
+4. Check the new copy and tick the box to confirm. Then select **Continue** and
+   **Mark as migrated**.
+
+## Move a project from the hosted Cloud
+
+The limit is 500 keywords.
+
+1. Create a token on the destination.
+2. In the Cloud project, open **Settings > Advanced** and select
+   **Download data export**.
+3. Unzip the file and send `manifest.json` as in step 3 above.
+4. Pause the Cloud project's schedules.
+
 ## What happens during a transfer
 
-- **Read-only mode**: while the transfer runs, the source project accepts no
-  writes and runs no scheduled checks. Cancel the migration to release it, or it
-  releases itself after 24 hours without activity.
-- **Migrated**: a migrated source stays read-only and shows where the project
-  moved. **Reactivate project** in its settings turns it back on.
-- **Repeat imports**: keywords match by text, device, and location, and history
-  that already exists is skipped (`history_skipped`), so rerunning a package does
-  not create duplicates. Importing a package into its own source project fails
-  with `self_import` (HTTP 409).
+- **Read-only mode**: you cannot change the source, and its rank checks stop.
+  **Cancel migration** ends it. So does the [worker](/self-hosting/temporal), after
+  about 24 hours.
+- **Migrated**: the source stays read-only until you select **Reactivate project**
+  in **Settings > Advanced**.
+- **Repeat imports**: importing a package twice makes no duplicates.
 
 ## Compatibility error codes
 
@@ -64,4 +86,4 @@ billing data, and passwords never leave the source.
 | `MIG-104` | The destination does not support the required import version. | Update the destination. |
 | `MIG-105` | The destination address points back to this instance. | Pick another destination. A hosted deployment that reports self-hosted mode needs `DEPLOYMENT_MODE=cloud`. |
 
-Limits, upload sessions, and status codes are in [Instance import](/api/cloud-import).
+For limits and status codes, see [Instance import](/api/cloud-import).

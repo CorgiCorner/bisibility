@@ -1,7 +1,7 @@
 # Netlify deploy notification
 
-Create an ingest hook in **Settings > Deploy webhooks**, then add an outgoing
-deploy notification for successful deploys.
+In **Settings > Developers**, find **Deploy webhooks** and select **Add deploy hook**, then
+add an outgoing deploy notification for successful deploys.
 
 1. Open the site in Netlify.
 2. Go to deploy notifications.

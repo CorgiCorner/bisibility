@@ -5,31 +5,34 @@ description: "Connect Claude, ChatGPT, Codex, Cursor, Grok, or another AI agent 
 
 An AI agent connected to bisibility can create projects, add keywords, run rank
 checks, read ranking history, review alerts, research keywords, and save
-reports. It calls the same operations as the REST API and follows the
-same permission model.
+reports.
+
+The agent connects through the [MCP server](/glossary#mcp-server). Each action it can
+take is called a tool. Tools follow the same permission model as the REST API.
 
 ## Before you connect
 
-Consider these three questions before you give an agent access.
+Answer three questions before you give an agent access.
 
 - **What can it do?** That depends on the access level you approve. A
   read-only connection can read data but not change it. See
   [Agent permissions](/agents/permissions).
 - **What costs money?** Rank checks, **Keyword Research**, **Backlinks**,
   **Domain Overview**, and AI research use paid providers. A connection with
-  write access can run them. See [Paid MCP tools](/agents/paid-tools).
-- **How does approval work?** Your client's settings determine when it
-  asks for approval before running a tool. Ask the agent to show the
+  write access can run them and schedule paid checks. See
+  [Paid MCP tools](/agents/paid-tools).
+- **Who approves each step?** Your client, the AI app you use, decides when to
+  ask you. bisibility cannot force it to ask, so tell the agent to show you the
   estimate before any paid call.
 
 Never paste provider credentials into a chat. Add them in **Providers**.
 
 ## Connect your client
 
-Every client uses the same endpoint, `https://bisibility.com/api/mcp` on the
-hosted Cloud or `https://your-host.example/api/mcp` on a self-hosted instance.
-Clients with OAuth support open the bisibility consent screen, where you
-review the requested access.
+Every client uses the same address: `https://bisibility.com/api/mcp` on the
+hosted Cloud, or `https://your-host.example/api/mcp` on a self-hosted instance.
+Clients that support [OAuth](/glossary#oauth) open the bisibility consent screen.
+Check the requested access there and approve it.
 
 | Client | Where to add the URL | How tool calls are approved |
 | - | - | - |
@@ -42,9 +45,12 @@ review the requested access.
 | Grok Bot | A chat message (see below) | Confirm the server, then approve sign-in |
 | Other MCP clients | Any Streamable HTTP setup with OAuth | Follows the client's tool-permission settings |
 
-Each tool carries a `readOnlyHint` marker. Tools that never change data or
-spend money are marked read-only. Paid tools, such as rank checks and backlink
-analysis, are write tools; cost estimates and stored reports are read-only.
+The **Install** page in your project has the full command or setting for most
+clients. In Claude Code, run `/mcp` afterwards to sign in.
+
+Tools that never change data or spend money are marked `readOnlyHint`. Paid tools,
+such as rank checks and backlink analysis, are write tools. Cost estimates and
+stored reports are read-only.
 
 For ChatGPT, refresh the plugin from its details page to update its tool list.
 Workspace policies can block custom MCP servers; see OpenAI's
@@ -54,7 +60,8 @@ Workspace policies can block custom MCP servers; see OpenAI's
 
 1. On grok.com, open **Plugins > Connectors**.
 2. Choose **New Connector > Custom**.
-3. Name the connector `bisibility` and enter `https://bisibility.com/api/mcp`.
+3. Name the connector `bisibility` and enter `https://bisibility.com/api/mcp`,
+   or your own URL if you self-host.
 4. Sign in and approve the request on the consent screen.
 5. Turn on write mode in Grok if you want the agent to use write tools.
 
@@ -74,10 +81,12 @@ for Grok Bot.
 
 ### Connect with a credential
 
-Clients without MCP OAuth send a bearer token in the `Authorization` header,
-never in a tool argument. Use a personal access token when the agent acts as
-you across projects or creates projects. Use a project API key to keep the
-agent inside one project. For example, in Codex:
+Without OAuth, use a credential. A [personal access token](/api/personal-access-tokens)
+lets the agent act as you in all your projects and create new ones. A
+[project API key](/api/api-keys) keeps it inside one project.
+
+The client sends the credential as a bearer token in the `Authorization` header.
+Never put it in a chat message or a tool argument. For example, in Codex:
 
 ```bash
 export BISIBILITY_TOKEN="bsb_pat_live_..."
@@ -90,16 +99,17 @@ See [Authentication](/authentication) to create a credential.
 
 ## Verify
 
-Ask the agent to list your projects. It calls `list_projects` and shows the
-projects your access allows. If it sees fewer tools than expected, ask it to
-call `get_session_profile` and compare the server's full list with the tools
-your client shows.
+Ask the agent to list your bisibility projects. If it shows the projects you
+expect, the connection works.
+
+If tools seem to be missing, ask it to call `get_session_profile` and compare the
+server's full list with the tools your client shows.
 
 ## Install workflow skills
 
 Skills are step-by-step workflows an agent follows, such as project setup or
-an SEO audit. Browse them in the [skills catalog](https://bisibility.com/skills);
-its chat examples are demonstrations that never contact providers.
+an SEO audit. Browse them in the [skills catalog](https://bisibility.com/skills).
+The chats shown there are examples only.
 
 Install them in Claude Code, Codex, and other coding agents with the
 [skills CLI](https://skills.sh):
@@ -116,18 +126,20 @@ In Claude Code you can install the plugin instead:
 /reload-plugins
 ```
 
-Workflows ask you to approve a plan before they save changes, and they show
-the scope and estimate before paid research. Missing data is reported as a
-gap, not as a ranking loss.
+Workflows ask you to approve a plan before they change your project, and they show
+the scope and estimated cost before paid research. Asking for an audit with a saved
+report counts as approval to save it. Missing data is reported as a gap, not as a
+ranking loss.
 
 ## Run an SEO audit
 
-The `seo-audit` skill collects project data, crawls a small sample of your
-site for free, ranks the findings, and saves a report in the project. The
-model in your client does the analysis; bisibility supplies the data and
-stores the report.
+The `seo-audit` skill collects project data, opens up to 15 of your pages for free,
+ranks the findings, and saves a report in the project. The AI model in your client
+does the analysis.
 
-In Claude Code, open `/mcp`, select bisibility, sign in, then run:
+In Claude Code, install the plugin first. If you self-host, set `BISIBILITY_MCP_URL`
+to your own `/api/mcp` address before you start Claude Code. Then open `/mcp`, select
+bisibility, sign in, and run:
 
 ```text
 /bisibility:seo-audit Audit my example.com project and save a prioritized report.
@@ -138,25 +150,24 @@ Give me the report link and the first action.
 In Codex, install the skill with the skills CLI, connect MCP, and invoke
 `$seo-audit` with the same request.
 
-Keep these limits in mind.
+Keep these limits in mind:
 
-- Use bisibility v0.28.0 or later. Check that your client shows `run_site_audit`,
-  `get_site_audit`, `create_agent_report`, and `get_agent_report`.
-- The crawl is a small sample without JavaScript rendering. Read its stop
-  reason and limitations before drawing conclusions. See
-  [Site Audit](/guides/site-audit).
-- The skill reads **AI Visibility** reports you already saved and never runs
-  paid AI research.
+- A self-hosted instance needs bisibility v0.28.0 or later.
+- On the hosted Cloud's Free plan, [verify your domain](/guides/project-domain)
+  first, or the audit cannot open your pages.
+- The crawl does not run JavaScript, so it can miss content that loads later. Check
+  why it stopped before you draw conclusions. See [Site Audit](/guides/site-audit).
+- The skill reads AI reports you already saved. It never runs paid AI research.
 - Crawling and saving need write access. A read-only connection can analyze
   stored data only.
 
-The saved report opens at `/app/<project_id>/agent-reports/<report_id>` and
-is visible only to project members.
+Open the saved report from the agent's link or in **Reports**. Only project members
+can see it.
 
 ## Discovery endpoints
 
-Agents can find schemas and features on their own. A basic connection does
-not need these.
+Agents can find schemas and features on their own. A basic connection does not
+need these addresses.
 
 | Endpoint | What it returns |
 | - | - |
@@ -173,15 +184,16 @@ Public pages also return Markdown when the request sends
 
 ### Optional DNS records
 
-Operators can also publish DNS-AID records for domain-level discovery:
+Operators can also publish DNS-AID records, so agents can find an instance from its
+domain name:
 
 ```dns
 _index._agents.your-host.example. 300 IN SVCB 1 your-host.example. alpn="h2" port="443" mandatory=alpn,port key65400="/.well-known/agent-skills/index.json" key65401="/api/v1/llms.txt"
 _mcp._agents.your-host.example. 300 IN SVCB 1 your-host.example. alpn="mcp,h2" port="443" mandatory=alpn,port key65400="/.well-known/mcp/server-card.json" key65401="/api/mcp"
 ```
 
-Sign the zone with DNSSEC before you rely on these records, and check them with
-a validating resolver.
+Sign the zone with DNSSEC before you rely on these records, and check them with a
+validating resolver.
 
 ## Next steps
 

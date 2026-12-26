@@ -206,6 +206,11 @@ export function createSoftwareApplicationJsonLd(
   };
 }
 
+/** schema.org `citation` entries for the sources a page is based on. */
+export function citationJsonLd(sources: readonly { href: string; label: string }[]) {
+  return sources.map(({ href, label }) => ({ "@type": "CreativeWork", name: label, url: href }));
+}
+
 export function createFaqPageJsonLd(faqs: readonly FaqEntry[]): JsonLdObject | null {
   if (faqs.length === 0) {
     return null;

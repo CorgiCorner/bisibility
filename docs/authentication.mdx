@@ -3,7 +3,8 @@ title: "Authentication"
 description: "Choose a project API key or personal access token and send it as a bearer token."
 ---
 
-Every protected route takes one bearer credential in the `Authorization` header:
+Most API requests need a credential: a project API key or a personal access token.
+Send it in the `Authorization` header:
 
 ```text
 Authorization: Bearer <token>
@@ -16,8 +17,8 @@ Authorization: Bearer <token>
 | Project API key | `bsb_key_live_` | One project | A service, SDK script, or CI job that works with one project. |
 | Personal access token | `bsb_pat_live_` | You, across your projects | The CLI, account tasks such as creating projects, and automation that spans projects. |
 
-Pick a project API key when the integration should stay inside one project.
-Pick a personal access token when it needs your account.
+Pick a project API key if the work should stay inside one project.
+Pick a personal access token if it needs your account or more than one project.
 
 ## Create a credential
 
@@ -26,26 +27,24 @@ Pick a personal access token when it needs your account.
 - **Personal access token:** open **Account > Security** and select
   **Create token**. See [Personal access tokens](/api/personal-access-tokens).
 
-Choose a name, the lowest permission level that works, and an expiration setting.
-The full secret appears once. bisibility keeps only a hash.
+Choose a name, the lowest [permission level](#permission-levels) that works, and
+an expiration setting. The full secret appears once, so store it safely.
 
-For the CLI, sign in through the browser instead. The CLI creates and stores
-a personal access token for you.
+For the CLI, sign in through the browser instead. The CLI creates and stores a
+personal access token for you.
 
 ```bash
 npm install -g @bisibility/cli
 bisibility auth login --name "laptop-cli" --scope admin --expires 90
 ```
 
-On a self-hosted instance, point the CLI at your instance first; see [CLI](/cli).
+For everyday work with keywords and rank checks, `--scope write` is enough. On a
+self-hosted instance, point the CLI at your instance first; see [CLI](/cli#sign-in).
 
 ## Make a request
 
-For examples that use `$BISIBILITY_TOKEN`, export your personal access token:
-
-```bash
-export BISIBILITY_TOKEN="bsb_pat_live_..."
-```
+List your projects to test the key. On a self-hosted instance, use your own
+[API root](/glossary#api-root) as the base URL.
 
 ```bash
 export BISIBILITY_BASE_URL="https://eu.bisibility.com/api/v1"
@@ -58,12 +57,18 @@ curl --fail-with-body "$BISIBILITY_BASE_URL/projects" \
 Success is `200 OK` with a `data` array. A project API key returns its one
 project. A personal access token returns one page of the projects you belong to.
 To request the next page, see [API quickstart](/api/quickstart#verify).
-On a self-hosted instance, use your own API root.
+
+For examples that use `$BISIBILITY_TOKEN`, set your personal access token:
+
+```bash
+export BISIBILITY_TOKEN="bsb_pat_live_..."
+```
 
 ## Permission levels
 
 Both credential types use the same three permission levels. Each level includes
-the permissions of the levels listed above it.
+the ones listed above it. The API key form calls them **Read only**,
+**Read and write**, and **Full access**.
 
 | Level | Allows |
 | - | - |
@@ -71,21 +76,23 @@ the permissions of the levels listed above it.
 | `write` | Create and update project data, such as keywords, and start rank checks. |
 | `admin` | Manage API keys and the team, delete webhook endpoints, and delete projects. |
 
-If your personal access token and project role grant different permission
-levels, the lower one applies. The viewer and auditor roles allow `read`,
-the member role allows `write`, and the admin and owner roles allow `admin`.
-Regardless of the token level, only admins and owners can manage provider
-connections and webhook endpoints, delete keywords or alert rules, remove
+Your [project role](/guides/teams#roles) also sets a limit. The lower of the two
+applies. **Viewer** and **Viewer / audit** allow `read`, **Editor** allows `write`,
+and **Admin** and **Owner** allow `admin`. A project API key follows the
+role of the person who made it. If they leave the project, the key stops working.
+
+Only an **Admin** or **Owner** can manage provider connections and
+[webhook endpoints](/glossary#webhook), delete keywords or alert rules, remove
 competitors, or revoke invites.
-Only the project owner can delete a project, and only with a personal access token.
+Only the **Owner** can delete a project, and only with a personal access token.
 
 ## Project selection
 
-A project API key always works on its own project and cannot reach another.
+A project API key works only on its own project.
 
-A personal access token (PAT) follows your memberships. Routes with
-`{project_id}` in the path use that project. For other routes, name the project
-in a header:
+A personal access token (PAT) works in every project you belong to. Routes with
+`{project_id}` in the path use that project. For other routes, name the project in
+a header:
 
 ```text
 X-Bisibility-Project: prj_a00000000000000000000000
@@ -93,28 +100,29 @@ X-Bisibility-Project: prj_a00000000000000000000000
 
 Selection precedence is: `{project_id}` path parameter, X-Bisibility-Project header, project query parameter, then inference when the PAT owner belongs to exactly one project.
 
-If you belong to several projects and send no selector, the request fails with
+If you belong to several projects and name none, the request fails with
 `400 bad_request`.
 
 ## OAuth for MCP
 
-MCP clients can sign you in through the browser instead of asking for a key.
-The client registers itself, you approve access on a consent screen, and the
-token it receives keeps your project roles.
+AI assistants that use the [MCP server](/glossary#mcp-server) can sign you in
+through the browser instead of asking for a key. You approve access on a consent
+screen. The assistant gets a token that can do only what you approve and your project
+role allows.
 
 - On the hosted Cloud, you sign in at `https://eu.bisibility.com` and the token
   is issued for the MCP resource `https://bisibility.com/api/mcp`. A self-hosted
   client discovers both addresses on its own instance. See
   [OAuth discovery and the MCP resource](/sdks/mcp#oauth-discovery-and-the-mcp-resource).
 - MCP access tokens work only on the MCP endpoint, not on the REST API.
-- They expire after one hour. Revoking the app stops renewal; a token already
-  issued keeps working until it expires.
+- They expire after one hour. If you revoke the app, it gets no new tokens. Any it
+  already has work until they expire.
 
 ## Client source header
 
 SDKs, the CLI, and the MCP server send `X-Bisibility-Source` (`sdk`, `cli`, or
 `mcp`). Any other value counts as `api`. It only labels traffic on the **Usage**
-page; it does not change authentication or which budget applies.
+page. It does not change your access or which budget applies.
 
 ## Rate limits
 
@@ -124,10 +132,15 @@ page; it does not change authentication or which budget applies.
 | Personal access token | 120 requests per minute |
 | No credential (discovery routes) | 60 requests per minute |
 
+On the hosted Cloud, your [plan](https://bisibility.com/pricing) can also set one
+limit that all your credentials share across the API, CLI, and MCP. The lower
+limit applies.
+
 Each response carries `RateLimit-Limit`, `RateLimit-Remaining`, and
 `RateLimit-Reset` (also with an `X-` prefix). Over the limit, you get
-`429 rate_limited` with `Retry-After`. Self-hosted instances can change the
-defaults; see [Configuration](/self-hosting/configuration#limits-and-networking).
+`429 rate_limited`, and `Retry-After` says how many seconds to wait. On a
+self-hosted instance, you can change the defaults. See
+[Configuration](/self-hosting/configuration#limits-and-networking).
 
 ## Troubleshoot the first request
 

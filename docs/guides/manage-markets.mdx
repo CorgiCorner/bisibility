@@ -3,48 +3,52 @@ title: "Manage markets"
 description: "Create, select, pause, and archive the markets a project tracks."
 ---
 
-A market is a location and language pair, such as Spain in Spanish. Each keyword
-is tracked per market and device. Create markets before you add keywords:
-imports never create a missing market.
+Each keyword is tracked per [market](/markets) and device. Create markets before you
+import keywords: an import never creates a missing market.
 
 ## Before you begin
 
-Connect a SERP provider in [Providers](/integrations). You can create markets
-without one, but rank checks need it.
+- You need the Editor role or higher. Restoring an archived market takes an Admin
+  or Owner.
+- A project can have up to five markets, not counting archived ones.
+- Rank checks need a SERP provider, connected in [Providers](/integrations), or
+  [Credits](/glossary#credits) on the hosted Cloud. You can create markets without either.
 
 ## Create a market
 
 1. Open **Markets** and select **New market**.
 2. Choose a **Country**, then a **Language**. Suggested languages appear first.
-3. Leave **Location** on the whole country, or search for a city or region.
+3. Leave **Location** on the whole country, or search for a city or region. You
+   cannot change the location or language later.
 4. Use **Custom name (optional)** to give the market a name.
-5. Under **Devices**, choose **Desktop**, **Mobile**, or **Both**.
+5. Under **Devices**, choose **Desktop**, **Mobile**, or **Both**. **Both** checks
+   each keyword twice per run.
 6. Choose **Copy**, **Paste**, or **Empty**. Start empty to add keywords later.
    If you copy or paste keywords, choose a schedule.
-7. Select **Create market**. Creating a market costs nothing.
+7. Select **Create market**. Creating markets is free, but checks can cost money.
 
-You can also open this form from the header market switcher with **Add market**.
+You can also open this form from the market switcher in **Rank Tracker** with
+**Add market**.
 
 ## Select a market
 
-The market switcher next to the page title lists **All active markets** and each
-market. Selecting a market filters **Rank Tracker**; other pages stay at project
-level.
+In **Rank Tracker**, the market switcher next to the page title lists
+**All active markets** and each market. Your choice filters **Rank Tracker** only.
 
 ## Add keywords to a market
 
 On **Markets**, open the row menu and select **Add keywords**. The form opens
-with that market selected. See [Add your first keywords](/guides/choose-first-keywords).
+with that market selected.
 
 ## Pause, resume and archive
 
-- Open the status menu on the market row and select **Pause tracking** or
-  **Resume tracking**. Rank checks run only while the market is active.
-  A paused market still accepts keywords.
-- **Archive market** stops tracking its keywords. Rank history stays readable,
-  and keywords are not deleted.
-- On the **Archived** tab, **Restore** makes the market active again and resumes
-  its keywords on their schedules.
+- **Pause**: open the status menu on the market row and select **Pause tracking**.
+  Rank checks stop, but you can still add keywords. **Resume tracking** starts
+  them again.
+- **Archive**: open the row menu and select **Archive market**. Tracking stops, but
+  the keywords and their rank history are kept.
+- **Restore**: on the **Archived** tab, select **Restore**. The keywords return to
+  their schedules.
 
 A check stopped because its market is paused or archived shows **Market not active**.
 

@@ -3,9 +3,8 @@ title: "Alert rules"
 description: "Create and manage alert rules, and read, mute, or acknowledge triggered alerts."
 ---
 
-Alert rules watch rank checks and notify you when a condition is met. Triggered
-alerts are the results. For the app workflow and delivery channels, see
-[Alerts](/guides/alerts).
+Alert rules watch rank checks and tell you when a condition is met. For app
+steps, see [Alerts](/guides/alerts). AI Search rules exist only in the app.
 
 | Method | Path | Purpose |
 | - | - | - |
@@ -15,33 +14,41 @@ alerts are the results. For the app workflow and delivery channels, see
 | `DELETE` | `/api/v1/alert-rules/{rule_id}` | Delete a rule. |
 | `GET` | `/api/v1/projects/{project_id}/triggered-alerts` | List triggered alerts. |
 | `POST` | `/api/v1/projects/{project_id}/triggered-alerts/{alert_id}/mute` | Mute one alert for 24 hours. |
-| `POST` | `/api/v1/projects/{project_id}/triggered-alerts/mark-read` | Acknowledge every firing alert in the project. |
+| `POST` | `/api/v1/projects/{project_id}/triggered-alerts/mark-read` | Acknowledge every firing rank alert in the project. |
+
+Lists need the `read` [scope](/authentication#permission-levels). Changes need
+the `write` scope, and a read-only project refuses them. To delete, you must also
+be an Admin or Owner.
 
 ## Create a rule
 
-A rule has a condition, a target, and delivery channels.
-
-- **Conditions:** thresholds, percentage changes, position drops, downtrends,
-  top-N transitions, competitor overtakes, SERP features, and ranking URL
-  mismatches.
+- **Conditions:** thresholds, percent changes, position drops, downtrends, moves in or
+  out of the top N, competitor overtakes, [SERP](/glossary#serp) features, ranking
+  URL mismatches, and Search Console CTR drops. See [when each fires](/guides/alerts#create-a-rank-rule).
 - **Targets:** the whole project, selected keywords, or tags.
-- **Channels:** `email`, `slack`, and `webhook`. Webhook rules deliver to every
-  enabled [webhook endpoint](/api/webhooks) in the project.
+- **Channels:** `email`, `slack`, `webhook`, and `push`. Webhook rules send to every
+  enabled project [webhook endpoint](/api/webhooks).
 
 For rank rules, Slack tenant delivery is available as an API-only preview.
 Workspace installation and channel management are not yet exposed in the
-dashboard. A rule with `channels: ["slack"]` is accepted through this API.
+dashboard. This API accepts `channels: ["slack"]`.
 
-For email rules, omitting `recipient_ids` on create sends to the project owner,
-while an empty array creates a rule with no email recipients. On update,
-omitting `recipient_ids` keeps the current recipients, and an empty array clears
-them.
+To email the project owner, leave out `recipient_ids`. An empty array emails no one.
+
+## Update a rule
+
+Send the full rule with `PATCH`. If you leave out the enabled state, target, or
+channels, they reset to enabled, whole project, and no channels. Recipients and
+markets stay the same.
 
 ## Handle triggered alerts
 
-Muting keeps the alert firing and sets `snoozed_until`. `POST .../mark-read`
-matches the app's bulk action and returns `{ "updated": <count> }`. Changes
-need the `write` scope and are refused while the project is read-only.
+The list holds up to 50 alerts from the last 48 hours.
+
+A muted alert is hidden here and in the app until the returned `snoozed_until`. Until
+then, its rule raises no new alert for that keyword.
+
+`POST .../mark-read` affects the whole team and returns `{ "updated": <count> }`.
 
 ## Related operations
 
@@ -53,4 +60,4 @@ need the `write` scope and are refused while the project is read-only.
 - [`POST /projects/{project_id}/triggered-alerts/{alert_id}/mute`](/api-reference/alerts/mute-one-triggered-alert-for-24-hours) (`muteTriggeredAlert`)
 - [`POST /projects/{project_id}/triggered-alerts/mark-read`](/api-reference/alerts/acknowledge-firing-alerts-for-the-project-team) (`markProjectAlertsRead`)
 
-Exact request and response schemas live in the generated API Reference.
+See the generated API Reference for exact request and response schemas.

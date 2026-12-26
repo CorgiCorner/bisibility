@@ -3,7 +3,11 @@ title: "Go SDK"
 description: "Install and authenticate the Go SDK, then list projects."
 ---
 
+import SdkAuthenticate from "../snippets/sdk-authenticate.mdx";
+
 ## Install
+
+You need Go 1.22 or later. In a new folder, run `go mod init example` first.
 
 ```bash
 go get bisibility.com/sdk-go
@@ -13,17 +17,11 @@ These examples are tested with `bisibility.com/sdk-go v0.12.0`.
 
 ## Authenticate
 
-Set your [project API key or personal access token](/sdks/overview#authenticate)
-and the API root:
-
-```bash
-export BISIBILITY_API_KEY="your-api-key"
-export BISIBILITY_BASE_URL="https://your-host.example/api/v1"
-```
+<SdkAuthenticate />
 
 ## List projects
 
-Paste this into a new `main.go` and run it:
+Paste this into a new `main.go`, then run `go run main.go` in the same terminal:
 
 {/* docs-example:start go-client-usage */}
 {/* Generated from examples/go/list-projects/main.go. Do not edit. */}
@@ -72,7 +70,8 @@ func main() {
 
 It prints each project ID and domain, then `OK go-list-projects`. The
 [full Go example](https://github.com/CorgiCorner/bisibility/blob/main/examples/go/quickstart/main.go)
-also adds a keyword, runs a rank check, and cleans up.
+also adds a keyword, runs a [paid rank check](/api/checks), and deletes the
+keyword, which needs the **Admin** or **Owner** role.
 
 ## Next steps
 

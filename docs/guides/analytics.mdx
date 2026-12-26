@@ -3,58 +3,63 @@ title: "Traffic analytics"
 description: "Read GA4 or Plausible sessions and conversions next to your rankings."
 ---
 
-Analytics sources add sessions, engagement, and conversions per landing page. They never
-change rank positions.
+Connect Google Analytics 4 (GA4) or Plausible to see sessions (visits) and conversions for
+each landing page. Only organic (unpaid) search visits are imported. They never change
+rankings.
 
 ## Before you begin
 
 - Connecting a source needs the Admin or Owner role.
-- Connect [Search Console](/guides/search-console) first if you use it. bisibility
-  matches GA4 data to Search Console data by landing page.
-- On a self-hosted instance, scheduled syncs need the worker. For GA4, also
-  set up [Google OAuth](/self-hosting/google-oauth) and traffic sync.
+- On the hosted Cloud, GA4 and Plausible syncs need a paid plan or trial.
+- If you use [Search Console](/guides/search-console), connect it first. bisibility
+  matches GA4 data to it.
+- On a self-hosted instance, scheduled syncs need the [worker](/glossary#worker) with
+  `TRAFFIC_SYNC_ENABLED=true`. GA4 also needs [Google OAuth](/self-hosting/google-oauth).
 
 ## Connect GA4
 
-1. Open **Providers** and choose **Google Analytics 4**.
-2. Approve the read-only Google consent screen.
-3. Choose a property from the list, or enter the digits-only Property ID. In Google
-   Analytics, find it under **Admin > Property settings > Property details**.
-   Do not use a `G-` Measurement ID or a `UA-` tracking ID.
+1. Open **Providers**, find **Google Analytics 4**, and select **Connect**.
+2. Select **Connect Google account** and approve read-only access.
+3. Choose your property and select **Use selected property**. If it is missing, select
+   **I don't see my property** and enter the Property ID.
+
+The Property ID has only digits. Find it in Google Analytics under
+**Admin > Property settings > Property details**. Do not use a `G-` or `UA-` ID.
 
 ## Connect Plausible
 
-Open **Providers**, choose **Plausible**, and enter the site domain and a Stats API key.
-Enter the base URL only for a self-hosted Plausible instance. Leave it blank for
-Plausible's hosted service.
+1. Open **Providers**, find **Plausible**, and select **Connect**.
+2. Enter the **Site domain** and a Stats **API token** from Plausible. Fill in
+   **API base URL** only if you self-host Plausible.
+3. Select **Test connection**, then **Connect provider**.
 
 ## Read traffic and conversions
 
-Sessions and conversions appear in **Search Console**, **Pages**, and the **Dashboard**.
-Search Console counts clicks and GA4 counts sessions, so the two never match exactly.
+You see both in **Pages** and **Search Console**. The **Dashboard** shows conversions too.
+Search Console counts clicks and GA4 counts sessions, so they never match exactly.
 
-Traffic uses a rolling 28-day window. Query data ends three days before each sync and page
-data ends one day before it, because Google finalizes data late.
+On **Pages**, GA4 follows the period you choose. Plausible covers a rolling
+28-day window. Page data ends one day before each sync.
 
 ## Set up conversions
 
-Open **Settings > Conversions** to choose which goals count.
+A conversion is an action you want from visitors, such as a sign-up. GA4 key events arrive as
+one total, Plausible goals one by one. Editors and above choose what counts in
+**Settings > Conversions**:
 
-- **Primary source**: pick the analytics source that charts show by default. Changing it
-  keeps every source's data and adds a note to the charts.
-- **Conversions**: rename a goal for this project, turn it off, or mark it as counting
-  revenue.
-- **All sources side by side**: compare the last 28 days per source.
+- **Sources**: pick the one charts show by default.
+- **Conversions**: rename one or turn it off. If Plausible reports revenue for a goal, you
+  can also turn on **Counts revenue**.
 
 ## Verify
 
-After the first sync, the source shows **Connected** on **Pages**, and
-**Settings > Conversions** lists its goals with a count for the last 28 days.
+After the first sync, **Settings > Conversions** lists your conversions with a count
+for the last 28 days.
 
 ## Troubleshoot
 
-If a sync fails with `config_invalid`, open the connection in **Providers** and choose the
-property again.
+If a sync fails with `config_invalid`, open **Providers** and select **Reconnect**. For GA4,
+use a Google account that can open the property. For Plausible, check the **Site domain**.
 
 ## Next step
 

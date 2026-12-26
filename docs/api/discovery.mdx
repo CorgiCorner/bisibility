@@ -1,14 +1,15 @@
 ---
 title: "Discovery"
-description: "Health probes, the OpenAPI document, capabilities, and the public cost estimate."
+description: "Check that bisibility is running, see what the API offers, and estimate rank-tracking costs."
 ---
 
-Discovery routes answer without a credential, so load balancers, agents, and
-setup scripts can use them. They are rate limited per client.
+Use these routes to check that bisibility is running, see what the API can do, or
+estimate a cost. They need no API key, and each client has a
+[rate limit](/authentication#rate-limits).
 
 ## Liveness and readiness
 
-Use these two probes for restart and traffic decisions:
+Hosting tools can call these two routes:
 
 | Route | Returns `200` when | Use it to |
 | - | - | - |
@@ -16,46 +17,50 @@ Use these two probes for restart and traffic decisions:
 | `GET /api/v1/readiness` | The database is reachable, required schema and data migrations are complete, and the scheduler mode and driver are valid. Otherwise `503`. | Decide whether to send traffic. |
 
 Both return only a status, `{ "status": "ok" }` or `{ "status": "degraded" }`.
-Readiness does not check whether the worker or Temporal is running.
+Readiness does not check the [worker](/glossary#worker) or
+[Temporal](/glossary#temporal).
 
 ## Composite health
 
-`GET /api/v1/health` returns `200` when every part is healthy and `503`
-otherwise. Unlike readiness, it also degrades when the worker or Temporal is
-down, or when the app and worker run different releases or settings.
+`GET /api/v1/health` returns `200` when it finds no problem and `503` otherwise.
+Unlike readiness, it also fails when the worker or Temporal has stopped. It fails
+too if the app and worker differ in release, scheduler driver, or database
+version. A worker that has never reported in is `unknown`, which alone does not
+cause a `503`.
 
-Without a credential it returns only `{ "status": ... }`. With a valid API
-credential it adds operator diagnostics: the state of each part, the app and
-worker release and revision, the scheduling backend, and supported providers
-with their rate limits. Deployment tooling can send the instance's `INTERNAL_PROBE_TOKEN`
-(at least 32 random characters) as the bearer token instead. Never log it.
+Without a credential, you get only `{ "status": ... }`. For more, send a
+[project API key](/glossary#project-api-key) or
+[personal access token](/glossary#personal-access-token). You then see the state of
+each part, app and worker releases, the scheduling system, and provider rate limits.
 
 ```bash
 curl -sS "$BISIBILITY_BASE_URL/health" \
   -H "Authorization: Bearer $BISIBILITY_API_KEY"
 ```
 
-The detailed body is for operators and may change; SDKs read only `status`. To
-fix a degraded state, see [Troubleshooting](/self-hosting/troubleshooting).
+On a self-hosted instance, deployment tools can send `INTERNAL_PROBE_TOKEN` (at
+least 32 random characters) as the bearer token instead. Never log it.
+
+The details may change, so SDKs read only `status`. To fix a `degraded` state,
+see [Troubleshooting](/self-hosting/troubleshooting).
 
 ## OpenAPI and capabilities
 
 - `GET /api/v1/openapi.json` returns the OpenAPI 3.1 document behind the
   **API Reference** tab.
-- `GET /api/v1/capabilities` lists the supported API versions (`apiVersions`), the
-  scheduling backend (`scheduler_driver`, where `none` means the instance runs
-  without a worker), and every operation with its input schema. Operation names
-  are the REST operation IDs, such as `listKeywords`; the
-  [MCP server](/sdks/mcp) uses its own tool names, such as `list_keywords`.
+- `GET /api/v1/capabilities` lists the supported API versions (`apiVersions`)
+  and the scheduling system (`scheduler_driver`, where `none` means no worker).
+  It also lists each operation with its input. `operationId` is the REST name, such
+  as `listKeywords`. `mcp_tool` is the [MCP server](/sdks/mcp) name, such as
+  `list_keywords`.
 - `GET /api/v1/llms.txt` returns a plain-text summary of the API for AI agents.
 
 To pin an API version, see [API version declarations](/api/overview#api-version-declarations).
 
 ## Cost estimate
 
-`GET /api/v1/cost-estimate` estimates rank-tracking usage and cost, the same
-way the onboarding calculator does. `GET /api/v1/provider-rates` returns the
-provider prices it uses.
+`GET /api/v1/cost-estimate` estimates what rank tracking will use and cost, as
+onboarding does. `GET /api/v1/provider-rates` returns the provider prices it uses.
 
 | Query | Description |
 | - | - |
@@ -67,16 +72,21 @@ provider prices it uses.
 | `depth` | Results to check: `10`, `20`, `50`, or `100` (default). |
 | `provider` | SERP provider. Defaults to `dataforseo`. |
 | `option` | Optional rate option from `/provider-rates`. For `dataforseo`, choose `standard` (default), `priority`, or `live`. |
+| `plan` | Optional plan from `/provider-rates`, for providers that sell plans, such as `serpapi`. |
 
 ```http
 GET /api/v1/cost-estimate?keywords=1&locations=1&devices=1&frequency=daily&depth=20
 ```
 
 This returns 1 check and 2 result pages per run, and 60 result pages per month.
-`checks_per_run` counts rank checks; `result_pages_per_run` and
-`monthly_billing_units` count result pages, which grow with depth. Manual and
-paused schedules return zero monthly usage. If the cron expression is missing or
-invalid, the monthly fields are `null`. Estimates assume full depth, so real usage can be lower.
+Here, `checks_per_run` counts rank checks. `result_pages_per_run` and
+`monthly_billing_units` count result pages, which grow with depth. Manual and paused
+schedules return zero monthly usage. If the cron expression is missing or invalid,
+the monthly fields are `null`.
+
+The estimate assumes one full-depth read per check. SerpApi can use fewer
+searches, because a check can stop early. DataForSEO can cost more, because some
+checks [read the results twice](/integrations#dataforseo).
 
 ## Related operations
 

@@ -3,83 +3,109 @@ title: "Prompt Tracker"
 description: "Track chosen AI prompts over time and read their answers, citations, and history."
 ---
 
-**Prompt Tracker** records repeated answers to prompts you choose, from the sources
-you choose, and keeps every answer and citation as evidence. **Prompt Research**
-suggests prompts to track. **Brand Visibility** and prompt comparison are separate
-one-off tools in the [Research workspace](/api/research-workspace); their
-results are never merged into one score. For the app workflow, see
-[Prompt Tracker](/guides/prompt-tracker).
+**Prompt Tracker** asks AI engines your questions again and again, so you can see how
+the answers change. It keeps every answer and the pages it cites. For the app
+workflow, see [Prompt Tracker](/guides/prompt-tracker).
+
+Runs need your own DataForSEO [provider connection](/integrations), not
+[Credits](/glossary#credits).
+
+**Brand Visibility** and prompt comparison are separate one-off tools in the
+[Research workspace](/api/research-workspace).
 
 ## Configure topics, prompts, and schedules
 
 All routes start with `/api/v1/projects/{project_id}/prompt-tracker`. Reads and
-`POST /runs/preview` need the `read` scope. Configuring, launching, retrying, and
-canceling need the `write` scope.
+`POST /runs/preview` need the `read` [scope](/glossary#scope). Configuring, launching,
+retrying, and canceling need the `write` scope.
 
 Manage `topics`, `prompts`, and `schedules` with `GET` and `POST` on the
 collection and `PATCH` and `DELETE` on one item. `DELETE` archives the item; its
-evidence stays available. Editing a prompt creates a new revision, so history
-stays comparable. Each source names its type (`consumer_scrape`, `model_api`,
-or `google_aio`), engine, model, and market. Unsupported options are rejected
-before any paid call.
+evidence stays available. Editing a prompt's text creates a new revision, so earlier
+answers stay linked to the wording they measured.
 
-No paid calls run by default. Schedules start disabled. Creating prompts,
-previewing runs, or accepting suggestions does not start a baseline run. Your
-consent is tied to the configuration and credentials. Changing either requires
-a new review. Missed schedule occurrences are recorded, not caught up later.
+Each source names its engine and one of these types:
+
+- `consumer_scrape`: the answer as users see it in the AI app
+- `model_api`: the answer straight from the model
+- `google_aio`: the AI Overview in Google results
+
+`model_api` needs a model. The other two need a language and a location instead.
+
+Schedules start disabled. Creating prompts, previewing runs, or accepting suggestions
+never starts a paid run.
+
+Your consent covers the prompts, configuration, credentials, and budget you reviewed.
+If any of them changes, scheduled runs stop until you preview the cost and consent
+again. Missed scheduled runs are recorded, not caught up later.
 
 ## Preview and launch a run
 
-For each `model_api` configuration, include `max_output_tokens`,
-`cost_policy: "provider_actual_cost"`,
-`actual_cost_acknowledgement: "non_guaranteed_estimate_v1"`,
-and a positive `estimated_cost_limit_cents` in `parameters`. The actual charge
-can exceed this advisory limit.
-
 1. Send `prompt_ids` and `configurations` to `POST /runs/preview` to check the
    selection and get a free cost estimate.
-2. To launch, send the same selection to `POST /runs` with a stable
-   `Idempotency-Key` header, `consent: true`, and a future UTC `deadline` in
-   ISO 8601 format. Copy `credential_connection_id`, `credential_version`,
-   `budget_revision`, and `consent_revision` from the fresh preview into the body.
-   Reuse the key only for an identical retry.
-3. Read progress with `GET /runs`, `GET /runs/{run_id}`, and
+2. To launch, send the same selection to `POST /runs` with:
+   - a stable `Idempotency-Key` header
+   - `consent: true`
+   - a future UTC `deadline` in ISO 8601 format
+   - `credential_connection_id`, `credential_version`, `budget_revision`, and
+     `consent_revision`, copied from the fresh preview
+3. Read progress with `GET /runs` and `GET /runs/{run_id}`. Read the answers with
    `GET /runs/{run_id}/samples` (cursor pagination).
 
-`POST /runs/{run_id}/cancel` stops new submissions. For requests already submitted,
-results are still collected and charges still apply. If the provider response is
-unclear, bisibility keeps the submission for reconciliation and never retries
-it automatically.
+Reuse the key only to resend an identical request; this never starts a second run.
+
+For each `model_api` configuration, include these fields in `parameters`:
+
+- `max_output_tokens`
+- `cost_policy: "provider_actual_cost"`
+- `actual_cost_acknowledgement: "non_guaranteed_estimate_v1"`
+- a positive `estimated_cost_limit_cents`
+
+If any single prompt's estimate exceeds this limit, the run is rejected. Actual charges
+can be higher.
+
+`POST /runs/{run_id}/cancel` stops new requests to the provider. You still get, and pay
+for, the results of requests already sent. If the provider's response is unclear,
+bisibility never sends that request again automatically.
 
 ## Read evidence and compare periods
 
-Each answer keeps the exact prompt revision, source, requested and effective
-market, model (or unknown), answer text, cited URLs, and observation time.
-Cached answers keep their original time and do not count as fresh observations.
-Mention and citation rates show how many answers they are based on, and pending,
-failed, and partial results stay visible. Brand matching is heuristic; it is not
-a sentiment, traffic, or popularity measure.
+Each answer keeps the exact prompt revision, source, requested and actual market, model
+(or unknown), text, cited URLs, and time.
 
-`GET /history`, `GET /trends`, and `GET /export` return history, period
-comparisons, and CSV or JSON downloads. A comparison needs the same prompt
-revision, source, model, market, and brand settings, with at least 90% coverage
-in both periods; otherwise it reports insufficient coverage. A partial download
-is marked as partial and includes a cursor to resume it.
+Cached answers keep their original time and do not count as fresh. Mention and
+citation rates show how many answers they are based on. Pending, failed, and partial
+results stay visible. bisibility finds your brand by matching its name in the text, so
+a match can be wrong.
+
+| Path | Returns |
+| - | - |
+| `GET /history` | Past runs. |
+| `GET /trends` | A comparison of two runs. |
+| `GET /export` | The answers of one run as CSV or JSON. |
+
+A comparison needs two completed runs of up to 100 answers each, with the same prompt
+revisions, sources, models, market, and brand settings. Both need at least 90% of the
+expected answers. Otherwise the result has `comparable: false` and a `reason`.
+
+A partial download is marked as partial and includes a cursor to resume it.
 
 ## Prompt Research
 
-**Prompt Research** generates prompt ideas from your [Project Context](/guides/project-context).
+These endpoints generate prompt ideas from your [Project Context](/guides/project-context).
+In the app, [Prompt Research](/guides/prompt-research) is a different tool.
+
 All paths start with `/api/v1/projects/{project_id}/prompt-research/suggestions`.
 Getting starter templates and previewing suggestions need the `read` scope.
 Generating and accepting suggestions need the `write` scope.
 
 1. Call `POST .../suggestions` to get your context and starter templates for free.
 2. Call `POST .../suggestions/preview` to review the model, language, country, output
-   limit, context, and competitors. The reviewed context is limited to 5,000
-   characters and is never truncated silently.
-3. Call `POST .../suggestions/generate` to run the model with your own provider
-   keys. Include the unchanged preview, actual-cost consent, and a UUID
-   `Idempotency-Key`. Any change to the inputs needs a new preview.
+   limit, context, and competitors. Context and competitors cannot exceed 5,000
+   characters in total.
+3. Call `POST .../suggestions/generate` within five minutes of the preview to run the
+   model with your own DataForSEO key. Include the unchanged preview, `consent: true`,
+   and a UUID `Idempotency-Key`. Any change to the inputs needs a new preview.
 4. Call `POST .../suggestions/accept` to turn selected drafts into **Prompt Tracker**
    prompts.
 
@@ -88,10 +114,10 @@ another paid attempt.
 
 ## MCP and agents
 
-MCP tools use the same handlers and scopes. The `ai-visibility-audit` agent
-skill reads context, tracking scope, coverage, and evidence before recommending
-changes, avoids paid lookups by default, and saves an approved analysis as an
-[Agent Report](/guides/agent-reports). Method names are in the
+MCP tools follow the same rules and scopes. The `ai-visibility-audit` agent skill
+reads your context and evidence before recommending changes. It avoids paid
+lookups by default and can save an approved analysis in
+[Reports](/guides/agent-reports). Method names are in the
 [SDK method reference](/sdks/methods).
 
 ## Related operations

@@ -3,41 +3,48 @@ title: "Teams and roles"
 description: "Invite members to a project, choose their roles, and transfer ownership."
 ---
 
-Each project has its own team. Open **Settings > Team** to manage members and invitations.
+Each project has its own team. New members do not see your other projects. The Owner and
+Admins manage the team in **Settings > Team**.
 
 ## Roles
 
 | Role | Stored as | What you can do |
 | - | - | - |
 | **Owner** | `owner` | Manage everything, including billing, project deletion, and ownership transfers. |
-| **Admin** | `admin` | Manage settings, members, providers, API keys, and deletions. |
-| **Editor** | `member` | Manage keywords, tags, alert rules, and views. |
+| **Admin** | `admin` | Manage settings, members, providers, API keys, and deletions. Read the audit log. |
+| **Editor** | `member` | Add and edit keywords, tags, alert rules, and views. Cannot delete keywords, tags, or alert rules. |
 | **Viewer** | `viewer` | Read dashboards, exports, and reports. |
 | **Viewer / audit** | `auditor` | Do everything a Viewer can do and read the audit log. You cannot assign this role in **Team**. |
 
-A project has exactly one Owner. Only the Owner can appoint or remove Admins and
-transfer ownership. bisibility never lets you remove or demote the last member who
-can manage the team.
+A project has exactly one Owner. Only the Owner can invite, change, or remove Admins and
+transfer ownership.
 
 ## Invite a member
 
 1. Select **Invite member**.
 2. Enter the email address and choose a role.
 3. Select **Send invite**. To share the link yourself, select **Copy invite link** on the
-   confirmation screen.
+   next screen.
 
-The invited person signs in with that exact email address and opens the link. Invitations
-expire after seven days. Resending creates a new link and restarts the seven days; revoking
-deletes the invitation.
+The invited person opens the link, signs in with that exact email address, and selects
+**Accept invite**. Invites last seven days. Resending creates a new link for seven more.
+Revoking an invite cancels it.
 
-A self-hosted instance needs a configured email provider before it can create
-invitations. See [Email delivery](/self-hosting/email).
+On the hosted Cloud, the project owner's plan limits how many people can join. Viewers do
+not count. See [pricing](https://bisibility.com/pricing).
 
-## Change a role or transfer ownership
+A self-hosted instance needs an email provider to create invites. See
+[Email delivery](/self-hosting/email).
 
-Open the member's menu and choose **Change role** or **Transfer ownership**. Every invite,
-role change, removal, and ownership transfer is recorded in the [Audit log](/audit-log).
+## Change a role, remove a member, or transfer ownership
+
+Open the member's menu and choose **Change role**, **Remove from project**, or
+**Transfer ownership**. After a transfer, the old Owner becomes an Admin.
+
+When a member leaves, the API keys they created stop working.
+
+The [Audit log](/audit-log) records invites, role changes, removals, and transfers.
 
 ## Next step
 
-Automate member management with the [Team](/api/team) API.
+Manage members from code with the [Team](/api/team) API.

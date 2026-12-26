@@ -9,30 +9,37 @@ per click. It uses your DataForSEO connection and does not start rank checks.
 ## Before you begin
 
 - Connect DataForSEO in [Providers](/integrations).
+- On the hosted Cloud, new lookups need a paid plan. Pay with Credits or use your own
+  DataForSEO account. See [Research costs](/guides/research-costs) for prices and reuse.
 - To find weak spots with your own DataForSEO account, make sure it can use the
   DataForSEO Backlinks API.
-- Read [Research costs](/guides/research-costs) to see how lookups are priced
-  and reused.
+- You need the Editor role or higher to run a lookup.
 
 ## Run research
 
 1. Open **Keyword Research**.
-2. Choose a country. **Keyword Research** starts with your project default when
-   set and ignores the market switcher in the header. The language comes from
-   your tracked market or the country's default.
-3. Enter up to five seed keywords. Each seed is priced separately.
-4. Choose a mode: **Auto**, **Related**, **Suggestions**, or **Ideas**, and how
-   many results you want (100, 300, or 500).
-5. Optionally, turn on **Clickstream-adjusted search volume** to separate close
-   keyword variants. It costs more.
-6. Select **Research**. The button shows the price, or **Research free, cached**
+2. Choose a country. The market switcher in the header does not change it. The
+   language comes from your tracked market or the country's default.
+3. Enter up to five phrases as seed keywords. Each seed is priced separately.
+4. Choose a mode. **Auto** tries **Related**, then **Suggestions**, then **Ideas**,
+   until it has enough results. The other modes use one source.
+5. Choose 100, 300, or 500 results.
+6. To separate close keyword variants, turn on **Clickstream-adjusted search
+   volume**. It costs more.
+7. Select **Research**. The button shows the price, or **Research free, cached**
    when a saved result is reused.
+8. In **Review cost**, check the price, then select **Start**.
 
 ## Read the results
 
-Each row shows **Keyword**, **Volume**, **Trend**, **Keyword difficulty** (**KD**),
-**CPC**, **Intent**, and **Source**. Phrases you already track are marked **Tracked**.
-Use **Export** for CSV or JSON.
+- **Volume**: estimated monthly searches. **Trend** shows the change over time.
+- **Keyword difficulty** (**KD**): how hard page one is to reach, from 0 (easy) to
+  100 (hard).
+- **CPC**: what advertisers pay on average for one click.
+- **Intent**: what the searcher wants to do, such as learn or buy.
+- **Source**: the mode that found the phrase.
+
+Phrases you already track are marked **Tracked**. Use **Export** for CSV or JSON.
 
 ## Find weak spots
 
@@ -46,19 +53,19 @@ ranks, a small site can often compete for the phrase too.
 4. Select a keyword to see **Who ranks on Google today**: each site with its domain
    strength from 0 to 1000.
 
-A site counts as weak when its strength is below 100. In **Filters**, you can raise
-that limit to 150 or 200 and keep only keywords with a weak site in the top 3, top 5,
-or top 10. Your own site is shown but never counted.
+A site counts as weak when its strength is below 100. In **Filters**, raise that
+limit to 150 or 200, or keep only keywords with a weak site in the top 3, 5, or 10.
+Your own site is shown but never counted.
 
 - **Not checked** means nobody has checked the keyword yet. It is not a zero.
-- **Rank unknown** means DataForSEO returned no strength for the sites.
+- **Rank unknown** means DataForSEO returned no strength for some sites.
 
-Domain strength comes from links only. Compare the content of the ranking pages too:
-a weak spot is a hint, not a promise that you will rank.
+Domain strength comes from links only, so compare the content of the ranking pages
+too. A weak spot is a hint, not a promise that you will rank.
 
 Results stay in the project until a new check replaces them. **Find weak spots** is
 free for keywords checked in the last 7 days. To pay for today's results sooner, open
-the keyword and choose **Refresh now**. The check does not start rank tracking.
+the keyword and choose **Refresh now**.
 
 A phrase with a Google search operator, such as `site:`, cannot be checked and costs
 nothing.
@@ -69,10 +76,9 @@ Select one or more rows, then choose:
 
 - **Save for later** to keep the idea for free on
   [Saved Keywords](/guides/saved-keywords).
-- **Add to tracking** to open the add-keyword drawer and start
-  rank checks. See [Read rank results](/guides/rank-measurements).
+- **Add to tracking** to set up rank checks. See
+  [Read rank results](/guides/rank-measurements).
 
 ## Next step
 
-Review your shortlist on [Saved Keywords](/guides/saved-keywords). For request
-fields, see the [Keyword Research](/api/keyword-research) API.
+To run research from code, see the [Keyword Research](/api/keyword-research) API.

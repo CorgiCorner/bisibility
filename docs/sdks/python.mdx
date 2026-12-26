@@ -3,7 +3,11 @@ title: "Python SDK"
 description: "Install and authenticate the Python SDK, then list projects."
 ---
 
+import SdkAuthenticate from "../snippets/sdk-authenticate.mdx";
+
 ## Install
+
+You need Python 3.10 or later.
 
 ```bash
 pip install bisibility
@@ -13,17 +17,12 @@ These examples are tested with `bisibility==0.11.1`.
 
 ## Authenticate
 
-Set your [project API key or personal access token](/sdks/overview#authenticate)
-and the API root:
-
-```bash
-export BISIBILITY_API_KEY="your-api-key"
-export BISIBILITY_BASE_URL="https://your-host.example/api/v1"
-```
+<SdkAuthenticate />
 
 ## List projects
 
-Paste this into a new file and run it:
+Paste this into `list_projects.py`, then run `python list_projects.py` in the
+same terminal:
 
 {/* docs-example:start python-client-usage */}
 {/* Generated from examples/python/list_projects.py. Do not edit. */}
@@ -47,7 +46,8 @@ print("OK python-list-projects")
 
 It prints each project ID and name, then `OK python-list-projects`. The
 [full Python example](https://github.com/CorgiCorner/bisibility/blob/main/examples/python/quickstart.py)
-also adds a keyword, runs a rank check, and cleans up.
+also adds a keyword, runs a [paid rank check](/api/checks), and deletes the
+keyword, which needs the **Admin** or **Owner** role.
 
 ## Use the async client
 
@@ -73,9 +73,9 @@ async def main():
 asyncio.run(main())
 ```
 
-Without a context manager, call `await client.aclose()` when you are done.
-The async `run_rank_check_and_wait` method has a
-[known limit](/sdks/behavior#known-limits-in-current-packages).
+Without `async with`, call `await client.aclose()` when you are done.
+To [wait for a rank check](/sdks/behavior#wait-for-a-rank-check) in the async
+client, use version 0.12.0 or later. Older versions can return too early.
 
 ## Next steps
 

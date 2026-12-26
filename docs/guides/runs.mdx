@@ -3,28 +3,32 @@ title: "Run rank checks"
 description: "Start a rank check, review its cost, and follow the run until results arrive."
 ---
 
-A rank check looks up where your site appears in Google for one tracked target:
-a keyword in one market on one device. A run is a batch of rank checks.
-You can start a run manually, through [Schedules](/guides/schedules), or via the API.
+A rank check looks up where your site appears in Google for one
+[tracked target](/glossary#tracked-target). A run is a batch of rank checks. You can start
+a run manually, through [Schedules](/guides/schedules), or via the API.
 
 ## Before you begin
 
-- Connect a SERP provider in **Providers**. You can add keywords without one,
+- You need the Editor role or higher. On the hosted Cloud, you also need a
+  [paid plan](https://bisibility.com/pricing).
+- Connect a SERP provider in [Providers](/integrations). You can add keywords without one,
   but you cannot run checks.
-- Set a measurement policy in **Settings > Tracking**. The run dialog links to it
+- Set a measurement policy in **Settings > Tracking**. It decides which results count as
+  [fresh](/guides/rank-measurements#coverage-and-freshness). The run dialog links to it
   when it is missing.
 - Track at least one keyword. See [Add your first keywords](/guides/choose-first-keywords).
 
 ## Start a run
 
 1. Open **Rank Tracker** and select the keywords to check.
-2. Select **Run checks** (or **Run check** for one keyword) and choose the depth.
+2. Select **Run checks** (or **Run check** for one keyword) and choose the
+   [depth](/guides/rank-measurements#measurement-measurement-depth).
 3. Review the scope and the estimated cost, then select **Start run**. Nothing
    is sent to the provider before you start.
 4. Follow progress in **Runs**. When the run finishes, open it to read positions,
    ranking URLs, and the result of each target.
 
-New projects also offer **Run first check** in their getting-started steps.
+New projects also offer **Run first check** in the **Get set up** checklist.
 
 ## What a run costs
 
@@ -32,24 +36,24 @@ Each rank check is a paid request to your provider. The cost depends on the
 provider, the depth (Top 10, 20, 50, or 100), and the number of targets. One keyword
 in one market on desktop and mobile is two targets.
 
-- When DataForSEO checks allow a second read, the run dialog shows the maximum
-  cost for both reads. A second read can occur if your site ranked in the
-  previous check but is now missing, or if the first read returned no results.
-- By default a check stops reading once it finds your site, which saves requests.
-  To collect full results for competitor reports, choose **Full search results**
-  in **Settings > Tracking > Check defaults**.
-- If a selected keyword is already in another run, the dialog warns you. If you start
-  anyway, you pay twice for those positions.
-- A monthly limit in **Usage** stops only the paid requests it covers. Project
-  limits can apply to one funding source. Provider limits can cover app and
-  scheduled checks separately from API, MCP, SDK, and CLI requests.
+- **Second reads**: DataForSEO can read the results a second time. This happens if your
+  site ranked in the previous check but is now missing, or if the first read returned no
+  results. The run dialog shows the maximum cost for both reads. To allow only one,
+  turn off **Restore altered Google results** in **Settings > Advanced**. Your site can then
+  wrongly look missing. See [DataForSEO](/integrations#dataforseo).
+- **Early stop**: a SerpApi check at Top 10, 50, or 100 stops by default once it finds your
+  site, which costs less. Other checks request the full depth. To collect full results for
+  competitor reports, choose **Full search results** in **Settings > Tracking > Check defaults**.
+- **Overlapping runs**: the dialog warns you if a selected keyword is already in another
+  run. If you start anyway, you pay twice for those positions.
+- **Monthly limits**: a limit in **Usage** can stop paid checks. See
+  [Budget cap](/integrations#budget-cap).
 
 ## Find and filter runs
 
 **Runs** lists rank checks, **Prompt Tracker** runs, and **Search Console** imports. Use
 **Source** to pick one kind and **Status** to narrow the list. **Needs attention**
-shows blocked work and past failures. Hover over a status chip, or select the info icon
-next to the **Status** column, to read what it means.
+shows blocked work and past failures. Hover over a status to read what it means.
 
 Rank check statuses:
 
@@ -63,30 +67,32 @@ Rank check statuses:
 | **Succeeded** | Every target got a result. |
 | **Partial** | Some targets got a result, and others did not. |
 | **Deferred** | The run postponed its targets and charged nothing for them. |
+| **Skipped** | The run had no active keywords to check. |
 | **Failed** | No target got a result because its checks failed or were skipped. |
 | **Cancelled** | The run stopped on request and keeps the results it already got. |
 | **Not confirmed** | The run finished, but it has no recorded result. |
 
-Search Console import statuses are explained in [Search Console](/guides/search-console).
+For imports, see [Search Console](/guides/search-console).
 
-A run with no fixed time spreads its checks across the day, week, or month.
-Until the first check starts, it stays **Queued** and shows **First check in**.
+A scheduled run with no fixed time spreads its checks across the day, week, or month.
+Until the first check starts, it stays **Queued**. Open the run to see **First check in**.
 
 ## Manage a run
 
 - Filter by **Planned** under **Status**. On an upcoming run, choose **Run now**
   to start it immediately or **Skip once** to skip it. The schedule itself does not change.
-- **Cancel run**: targets not yet sent stop at once. Targets already with the
+- **Cancel run** stops targets that were not sent yet. Targets already with the
   provider finish and are billed. Completed results are kept.
-- **Retry**: after a **Failed**, **Partial**, or **Deferred** run, retry its failed or deferred
-  targets as a new paid run. The original run and its results stay unchanged.
+- **Retry**: open a **Failed**, **Partial**, or **Deferred** run and select its retry
+  button, such as **Retry 3 failed targets**. This starts a new paid run for those targets.
+  The original run and its results stay unchanged.
 
 ### Not confirmed
 
-A target is **Not confirmed** when bisibility could not confirm whether the
-provider received the request. bisibility does not retry it automatically because
-you could be charged twice. Run the target again if you need a fresh result. A run with a
-**Not confirmed** target cannot end as **Succeeded**.
+Sometimes bisibility cannot tell whether the provider received a request. It marks that
+target **Not confirmed** and does not retry it automatically, because you could be charged
+twice. Run the target again if you need a fresh result. A run with a **Not confirmed**
+target cannot end as **Succeeded**.
 
 ## Next step
 

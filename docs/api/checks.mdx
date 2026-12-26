@@ -5,11 +5,16 @@ description: "Run a rank check for one keyword now and read its result."
 
 Run a rank check when you need a fresh position for one keyword right away. The
 check uses the keyword's own location-language market and device. To check the
-phrase in another language, add it as a separate keyword with a qualified
-`location_key`, such as `ES/Andalusia/Malaga@en`. See
-[Markets and languages](/markets).
+phrase in another language, [add it as a separate keyword](/api/keywords) with
+that language's [`location_key`](/markets), such as `ES/Andalusia/Malaga@en`.
 
 ## Run a rank check
+
+You need `write` [permission](/authentication#permission-levels), a connected
+[SERP provider](/integrations), and a
+[measurement policy](/guides/rank-measurements#coverage-and-freshness), set in
+**Settings > Tracking**. The hosted Cloud also needs a
+[paid plan](https://bisibility.com/pricing).
 
 ```bash
 curl "$BISIBILITY_BASE_URL/keywords/kw_a00000000000000000000000/checks" \
@@ -20,23 +25,20 @@ curl "$BISIBILITY_BASE_URL/keywords/kw_a00000000000000000000000/checks" \
   -d '{}'
 ```
 
-The body is optional:
+The `Idempotency-Key` lets you [retry](/api/overview#retry-writes-safely)
+without paying twice. The body is optional:
 
 | Field | Description |
 | - | - |
-| `provider_id` | A connected SERP provider, such as `dataforseo`. Defaults to the first provider in the project's chain. |
-| `estimate_only` | Set to `true` for a `200` response with `estimated_cost_cents` without starting a run or contacting the provider. Use a new `Idempotency-Key` to run the check. |
-| `max_cost_cents` | Refuse with `cost_limit_exceeded` if the estimated cost is higher. `0` always refuses a fresh check because checks are never cached. |
+| `provider_id` | A connected SERP provider, such as `dataforseo`. Defaults to the first in your [fallback order](/integrations#serp-fallback-order). |
+| `estimate_only` | Set to `true` for a `200` response with `estimated_cost_cents` and no check. Use a new `Idempotency-Key` to run the check. |
+| `max_cost_cents` | The highest estimate you accept, in whole US cents. `0` refuses every check. A higher cap cannot stop a check whose estimate is `null` (unknown). |
 
 The MCP tool is `run_rank_check`; see [Paid MCP tools](/agents/paid-tools).
 
 ## Read the result
 
-When you run the check, expect one of two success responses.
-
-**`201` Completed.** The check finished during the request. The body is the
-rank check, with `position`, `ranking_url`, `observation_completeness`, `cost_cents`,
-and its `run`. See [Rank history](/api/rank-history#read-a-rank-check) for each field.
+**`201` Completed.** The check finished during the request:
 
 ```json
 {
@@ -65,38 +67,44 @@ and its `run`. See [Rank history](/api/rank-history#read-a-rank-check) for each 
 }
 ```
 
+See [Rank history](/api/rank-history#read-a-rank-check) for each field and what a
+`null` `position` means.
+
 **`202` Queued.** The check runs in the background:
 
 ```json
 { "id": "rcr_a00000000000000000000000", "status": "queued" }
 ```
 
-`id` is the run ID. Poll the run with this request:
+`id` is the run ID. Request the run every few seconds:
 
 ```http
 GET /api/v1/projects/{project_id}/rank-check-runs/{run_id}
 ```
 
-If `polling_state` is `"blocked"`, pause polling and check `blocked_reason`.
-When `terminal` is `true`, stop polling and read the keyword's history for a
-row whose `run_id` matches:
+If `polling_state` is `"blocked"`, pause and check `blocked_reason`.
+When `terminal` is `true`, stop and find the row with the same `run_id` in the
+keyword's history:
 
 ```http
 GET /api/v1/keywords/{keyword_id}/rank-checks?status=completed&limit=10
 ```
 
-If no row matches, check the run's `status` and `outcome`. A canceled run or
-a deferred check can leave no completed result.
+If no row matches, the check failed, was canceled or was
+[deferred](/api/rank-check-runs#deferred-checks). Check the run's `status` and `outcome`.
 
 ## Failures
 
 | Status | Code | Cause |
 | - | - | - |
 | `400` | [`validation_failed`](/api/errors#validation_failed) | The body is invalid. |
+| `402` | [`credits_exhausted`](/api/errors#credits_exhausted) | Your Credits do not cover the check. |
+| `403` | [`subscription_required`](/api/errors#subscription-required) or [`activation_required`](/api/errors#activation-required) | The project has no active paid access. |
 | `404` | [`not_found`](/api/errors#not_found) | The keyword is not in your project. |
+| `409` | [`conflict`](/api/errors#conflict) | The keyword is archived, already being checked or in a paused market, or no measurement policy is set. |
 | `409` | [`provider_unavailable`](/api/errors#provider_unavailable) | No connected SERP provider is available. |
 | `422` | [`cost_limit_exceeded`](/api/errors#cost_limit_exceeded) | The estimate is above `max_cost_cents`. |
-| `429` | [`budget_exhausted`](/api/errors#budget_exhausted) | The monthly provider budget is used up. |
+| `429` | [`budget_exhausted`](/api/errors#budget_exhausted) | The monthly provider budget is used up or not set. |
 | `502` | [`provider_unavailable`](/api/errors#provider_unavailable) | The provider request failed. |
 
 ## Related operations
