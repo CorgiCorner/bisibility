@@ -1,43 +1,43 @@
 model MeteringOperation {
-  operation_pk           String            @id
-  namespace              String
-  principal              String
-  operation_id           String
-  state                  String
-  version                Int
-  semantic_hash          String
-  budget_epochs          Json
-  reservation_expires_at DateTime          @db.Timestamptz
-  lease_id               String?
-  lease_holder           String?
-  lease_expires_at       DateTime?         @db.Timestamptz
-  lease_kind             String?
-  created_at             DateTime          @db.Timestamptz
-  updated_at             DateTime          @db.Timestamptz
-  input                  Json
-  warnings               Json
-  alerts                 Json              @default("[]")
-  receipts               MeteringReceipt[]
-  commands               MeteringCommand[]
-  events                 MeteringEvent[]
-  paidAttemptContext     MeteringPaidAttemptContext?
+  operation_pk                   String                          @id
+  namespace                      String
+  principal                      String
+  operation_id                   String
+  state                          String
+  version                        Int
+  semantic_hash                  String
+  budget_epochs                  Json
+  reservation_expires_at         DateTime                        @db.Timestamptz
+  lease_id                       String?
+  lease_holder                   String?
+  lease_expires_at               DateTime?                       @db.Timestamptz
+  lease_kind                     String?
+  created_at                     DateTime                        @db.Timestamptz
+  updated_at                     DateTime                        @db.Timestamptz
+  input                          Json
+  warnings                       Json
+  alerts                         Json                            @default("[]")
+  receipts                       MeteringReceipt[]
+  commands                       MeteringCommand[]
+  events                         MeteringEvent[]
+  paidAttemptContext             MeteringPaidAttemptContext?
   modelPlaygroundPaymentAttempts ModelPlaygroundPaymentAttempt[]
-  providerDispatchIdentity ProviderDispatchIdentity?
-  providerOperationEvidence ProviderOperationEvidence?
-  providerIncidentOperations ProviderIncidentOperation[]
-  historyImports         MeteringHistoryImport[] @ignore
-  historyReferences      MeteringHistoryReference[] @ignore
-  historyCloseout        MeteringHistoryCloseout? @ignore
-  unknownCloseout        MeteringUnknownCloseout?
+  providerDispatchIdentity       ProviderDispatchIdentity?
+  providerOperationEvidence      ProviderOperationEvidence?
+  providerIncidentOperations     ProviderIncidentOperation[]
+  historyImports                 MeteringHistoryImport[]         @ignore
+  historyReferences              MeteringHistoryReference[]      @ignore
+  historyCloseout                MeteringHistoryCloseout?        @ignore
+  unknownCloseout                MeteringUnknownCloseout?
+
+  measurement_native_dispatch_proofs   MeasurementNativeDispatchProof[]
+  measurement_snapshot_dispatch_proofs MeasurementSnapshotDispatchProof[]
 
   @@unique([namespace, operation_id])
   // Migration-managed partial expression index: platform project scope and created_at.
   @@index([namespace, principal, created_at], map: "metering_operation_principal_created_idx")
   @@index([namespace, state, reservation_expires_at], map: "metering_operation_expiry_idx")
   @@map("metering_operation")
-
-  measurement_native_dispatch_proofs   MeasurementNativeDispatchProof[]
-  measurement_snapshot_dispatch_proofs MeasurementSnapshotDispatchProof[]
 }
 
 model MeteringReceipt {
@@ -87,7 +87,7 @@ model MeteringCommand {
 }
 
 model MeteringBudget {
-  sequence BigInt @default(autoincrement())
+  sequence    BigInt   @default(autoincrement())
   namespace   String
   budget_id   String
   version     Int
@@ -144,7 +144,7 @@ model MeteringAlert {
   alert_key String @id
   namespace String
   budget_id String
-  epoch String
+  epoch     String
   threshold String
 
   @@unique([namespace, budget_id, epoch, threshold])
@@ -153,8 +153,8 @@ model MeteringAlert {
 }
 
 model MeteringRequestCommand {
-  namespace String
-  command_id String
+  namespace     String
+  command_id    String
   identity_hash String
 
   @@id([namespace, command_id])
@@ -162,11 +162,11 @@ model MeteringRequestCommand {
 }
 
 model MeteringRequestCount {
-  bucket_key String @id
-  namespace String
-  day DateTime @db.Date
-  body Json
-  count Decimal @db.Decimal(38,0)
+  bucket_key String   @id
+  namespace  String
+  day        DateTime @db.Date
+  body       Json
+  count      Decimal  @db.Decimal(38, 0)
 
   @@index([namespace, day], map: "metering_request_count_window_idx")
   @@map("metering_request_count")
@@ -197,32 +197,32 @@ model MeteringUsageEvidence {
   discarded         Boolean  @default(false)
   measurementStatus String   @default("unknown")
 
+  local_original_submit_proofs LocalOriginalSubmitProof[]
+
   @@index([projectId, principal, createdAt], map: "metering_usage_evidence_project_principal_idx")
   @@index([connectionId, correlationId, measurementStatus], map: "metering_usage_evidence_pending_idx")
   @@map("metering_usage_evidence")
-
-  local_original_submit_proofs LocalOriginalSubmitProof[]
 }
 
 // Immutable attribution and send fence survive project/connection deletion; amounts live in Store.
 model MeteringPaidAttemptContext {
-  namespace         String
-  operation_id      String
-  principal         String
-  context           Json
-  dispatch_lease_id String?
-  fenced_at         DateTime? @db.Timestamptz
-  fenced_at_iso     String?
-  submissionCompletedAt DateTime? @map("submission_completed_at") @db.Timestamptz
-  completionAcknowledgedAt DateTime? @map("completion_acknowledged_at") @db.Timestamptz
-  ownershipSupersededAt DateTime? @map("ownership_superseded_at") @db.Timestamptz
-  debit_id          String?
-  operation         MeteringOperation @relation(fields: [namespace, operation_id], references: [namespace, operation_id], onDelete: NoAction, onUpdate: NoAction, map: "metering_paid_attempt_operation_fk")
+  namespace                String
+  operation_id             String
+  principal                String
+  context                  Json
+  dispatch_lease_id        String?
+  fenced_at                DateTime?         @db.Timestamptz
+  fenced_at_iso            String?
+  submissionCompletedAt    DateTime?         @map("submission_completed_at") @db.Timestamptz
+  completionAcknowledgedAt DateTime?         @map("completion_acknowledged_at") @db.Timestamptz
+  ownershipSupersededAt    DateTime?         @map("ownership_superseded_at") @db.Timestamptz
+  debit_id                 String?
+  operation                MeteringOperation @relation(fields: [namespace, operation_id], references: [namespace, operation_id], onDelete: NoAction, onUpdate: NoAction, map: "metering_paid_attempt_operation_fk")
+
+  local_original_submit_proofs LocalOriginalSubmitProof[]
 
   @@id([namespace, operation_id])
   @@map("metering_paid_attempt_context")
-
-  local_original_submit_proofs LocalOriginalSubmitProof[]
 }
 
 model MeteringSchemaVersion {

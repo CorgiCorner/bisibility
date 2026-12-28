@@ -4,7 +4,7 @@ import { dataforseo, type ProviderModule, type ProviderRequest } from "@usagekit
 export const MAPS_POST_OPERATION = "serp.google.maps.task_post";
 export const MAPS_GET_OPERATION = "serp.google.maps.task_get.advanced";
 export const MAPS_PRICE_VERSION = "maps-standard-100-20261012-v1";
-export const MAPS_PRICE_EXPIRES_AT = "2026-10-26T00:00:00.000Z";
+const MAPS_PRICE_VALID_FROM = "2026-10-12";
 const source = "https://dataforseo.com/pricing/serp/google-maps-serp-api";
 const docs = "https://docs.dataforseo.com/v3/serp-google-maps-task_post/";
 const neutralFields = [
@@ -21,12 +21,12 @@ const fields = new Set([...neutralFields, "depth", "priority"]);
 const operators =
   /(?:^|\s)-?(?:allinanchor|allintext|allintitle|allinurl|cache|define|definition|filetype|id|inanchor|info|intext|intitle|inurl|link|site):/iu;
 
+/**
+ * A list price has a start and no end date, like every other provider price. Measured charges
+ * replace it when they are higher, and a fixed end date stopped every launch once it passed.
+ */
 export function mapsPriceCurrent(now: Date) {
-  return (
-    Number.isFinite(now.getTime()) &&
-    now >= new Date("2026-10-12T00:00:00.000Z") &&
-    now < new Date(MAPS_PRICE_EXPIRES_AT)
-  );
+  return Number.isFinite(now.getTime()) && now >= new Date(MAPS_PRICE_VALID_FROM);
 }
 export function mapsRequestOptions(request: ProviderRequest): Record<string, string> {
   let body: unknown = request.body;
@@ -117,13 +117,13 @@ export function createDataForSeoMapsModule(now: () => Date = () => new Date()): 
       prices: [
         ...dataforseo.descriptor.prices,
         {
-          validFrom: "2026-10-12",
+          validFrom: MAPS_PRICE_VALID_FROM,
           operation: MAPS_POST_OPERATION,
           option: { priority: "normal", mapsPriceVersion: MAPS_PRICE_VERSION },
           unit: "cents",
           perUnit: "0.06",
           source,
-          checkedAt: "2026-10-12",
+          checkedAt: "2026-12-28",
         },
       ],
     },

@@ -1,22 +1,22 @@
 // Per-project refresh schedule for `/app/projects` cards (OSS opt-in + Cloud verified defaults)
 // and append-only historical metric points for weekly/monthly sparklines.
 model ProjectOverviewSchedule {
-  id                    String    @id @default(cuid())
-  projectId             String    @unique
-  project               Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  domainOverviewCadence String    @default("inherit") // inherit | off | weekly | monthly
-  backlinksCadence      String    @default("off")     // off | monthly
-  siteAuditCadence         String    @default("off")     // off | weekly | monthly
+  id                       String    @id @default(cuid())
+  projectId                String    @unique
+  project                  Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  domainOverviewCadence    String    @default("inherit") // inherit | off | weekly | monthly
+  backlinksCadence         String    @default("off") // off | monthly
+  siteAuditCadence         String    @default("off") // off | weekly | monthly
   siteAuditMaxPages        Int?
   siteAuditPausedReason    String?
   siteAuditPauseNotifiedAt DateTime?
-  lastDomainOverviewAt  DateTime?
-  lastBacklinksAt       DateTime?
-  lastSiteAuditAt       DateTime?
-  lastStatus            String?   // ok | skipped | failed
-  lastErrorCode         String?
-  createdAt             DateTime  @default(now())
-  updatedAt             DateTime  @updatedAt
+  lastDomainOverviewAt     DateTime?
+  lastBacklinksAt          DateTime?
+  lastSiteAuditAt          DateTime?
+  lastStatus               String? // ok | skipped | failed
+  lastErrorCode            String?
+  createdAt                DateTime  @default(now())
+  updatedAt                DateTime  @updatedAt
 
   @@map("project_overview_schedules")
 }
@@ -25,7 +25,7 @@ model ProjectOverviewMetricPoint {
   id               String   @id @default(cuid())
   projectId        String
   project          Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  source           String   // domain_overview | backlinks | site_audit
+  source           String // domain_overview | backlinks | site_audit
   capturedAt       DateTime @default(now())
   organicTraffic   Int?
   organicKeywords  Int?

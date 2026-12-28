@@ -1,19 +1,19 @@
 /// Public link for a challenge report. The token itself is never stored:
 /// `tokenHash` is the sha256 of a 32-byte base64url secret, matching badge links.
 model AgentReportShareLink {
-  id          String    @id @default(cuid())
-  publicId    String    @unique
+  id          String                       @id @default(cuid())
+  publicId    String                       @unique
   projectId   String
-  project     Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  tokenHash   String    @unique
+  project     Project                      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  tokenHash   String                       @unique
   settings    Json
   expiresAt   DateTime?
   revokedAt   DateTime?
-  viewCount   Int       @default(0)
+  viewCount   Int                          @default(0)
   createdById String?
-  createdBy   User?     @relation("ReportShareLinkCreator", fields: [createdById], references: [id], onDelete: SetNull)
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
+  createdBy   User?                        @relation("ReportShareLinkCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt   DateTime                     @default(now())
+  updatedAt   DateTime                     @updatedAt
   reports     AgentReportShareLinkReport[]
   days        AgentReportShareLinkDay[]
 

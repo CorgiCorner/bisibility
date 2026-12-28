@@ -60,7 +60,7 @@ model MeteringHistoryImport {
   operation_id      String
   created_operation Boolean
   body              Json
-  operation         MeteringOperation @relation(fields: [namespace, operation_id], references: [namespace, operation_id], onDelete: NoAction, onUpdate: NoAction)
+  operation         MeteringOperation        @relation(fields: [namespace, operation_id], references: [namespace, operation_id], onDelete: NoAction, onUpdate: NoAction)
   closeout          MeteringHistoryCloseout? @ignore
 
   @@id([migration_id, source_id])

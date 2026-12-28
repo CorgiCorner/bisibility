@@ -7,10 +7,7 @@ import type { LocalQuote } from "@/lib/local-monitoring/quote";
 import { executionTargetKey } from "@/lib/local-monitoring/target-key";
 import type { ExecutionTargetV1, PointRevision } from "@/lib/local-monitoring/types";
 import { localDigest, localKeywordRevision } from "@/lib/local-monitoring-store/canonical";
-import {
-  MAPS_PRICE_EXPIRES_AT,
-  mapsPriceCurrent,
-} from "@/lib/provider-rates/dataforseo-maps-module";
+import { mapsPriceCurrent } from "@/lib/provider-rates/dataforseo-maps-module";
 import { buildProviderTag } from "@/lib/provider-usage/tag";
 import { createMapsAdapter } from "@/lib/providers/local-search/maps-adapter";
 import { mapsCapability, mapsTaskRequest } from "@/lib/providers/local-search/maps-capability";
@@ -215,11 +212,7 @@ export const resolveManualLocalDriver: ManualLocalDriverFactory = async (tx, inp
           nativeEstimates: sumMapsNative(rows.map((row) => row.quantities)),
           issuedAt: value.now.toISOString(),
           expiresAt: new Date(
-            Math.min(
-              value.now.getTime() + 120_000,
-              Date.parse(capability.expiresAt),
-              Date.parse(MAPS_PRICE_EXPIRES_AT),
-            ),
+            Math.min(value.now.getTime() + 120_000, Date.parse(capability.expiresAt)),
           ).toISOString(),
           effectiveOptions: {
             surface: definition.axes.surface,

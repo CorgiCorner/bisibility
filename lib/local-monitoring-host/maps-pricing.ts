@@ -18,7 +18,7 @@ export async function priceMapsRequest(
   request: ProviderRequest,
   now: Date,
 ) {
-  if (!mapsPriceCurrent(now)) throw new Error("Maps price snapshot expired.");
+  if (!mapsPriceCurrent(now)) throw new Error("Maps price is not available for this date.");
   const matched = nativeProviderCatalog.match("dataforseo", request);
   const price = localPriceBinding(request);
   if (

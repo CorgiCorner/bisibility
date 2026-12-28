@@ -9,7 +9,6 @@ import {
   finderRequestOptions,
 } from "@/lib/provider-rates/dataforseo-finder-module";
 import {
-  MAPS_PRICE_EXPIRES_AT,
   MAPS_PRICE_VERSION,
   mapsPriceCurrent,
   mapsRequestOptions,
@@ -77,10 +76,9 @@ export function mapsTaskRequest(binding: LocalProviderBinding) {
 }
 
 export function mapsCapability(now: Date) {
-  if (!mapsPriceCurrent(now))
-    throw new Error("Maps pricing snapshot expired; review provider support and price.");
+  if (!mapsPriceCurrent(now)) throw new Error("Maps price is not available for this date.");
   return registeredCapability(
-    new Date(Math.min(now.getTime() + 600_000, Date.parse(MAPS_PRICE_EXPIRES_AT))).toISOString(),
+    new Date(now.getTime() + 600_000).toISOString(),
     MAPS_ADAPTER_VERSION,
     now >= new Date("2026-10-14T00:00:00.000Z"),
   );

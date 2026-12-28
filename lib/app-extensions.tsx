@@ -60,7 +60,12 @@ function onboardingCostCalculatorPath(_locale: AppLocale) {
 
 async function guardAccountSurface(_userId: string): Promise<void> {}
 
+async function entryPathWithoutProjects(): Promise<string | null> {
+  return null;
+}
+
 export const appExtensions = {
+  entryPathWithoutProjects,
   guardAccountSurface,
   getSupportWidgetPayload,
   renderHead,

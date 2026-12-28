@@ -3,7 +3,7 @@ import { mapsFixture, receiptTime } from "@/lib/providers/local-search/maps-test
 import { decimalQuantity } from "@usagekit/providers";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { loadNativeCatalogPolicy, nativeProviderCatalog } from "./catalog-policy";
-import { MAPS_POST_OPERATION, MAPS_PRICE_EXPIRES_AT } from "./dataforseo-maps-module";
+import { MAPS_POST_OPERATION } from "./dataforseo-maps-module";
 import { loadNativeProviderQuote } from "./native-quote";
 
 vi.mock("@/lib/db/prisma", () => ({ prisma: {} }));
@@ -33,7 +33,7 @@ function measured(amount: string) {
     }),
   });
 }
-async function quote() {
+async function quote(now = receiptTime) {
   const f = mapsFixture();
   const match = nativeProviderCatalog.match("dataforseo", f.request);
   if (match.operation === "unknown") throw new Error("Actual Maps descriptor missing.");
@@ -43,7 +43,7 @@ async function quote() {
     "local_scan",
     match.operation.id,
     match.options,
-    receiptTime,
+    now,
   );
   const floor = nativeProviderCatalog.estimate(
     { id: binding.connectionId, provider: "dataforseo", fundingSource: "byok" },
@@ -90,9 +90,20 @@ describe("Maps measured receipt pricing and retained current catalog floor", () 
       decimalQuantity("0.06", "cents"),
     );
   });
-  it("cannot recover a price version when the source window has expired", async () => {
+  it("keeps quoting long after the list price was reviewed", async () => {
+    const later = new Date("2030-01-01T00:00:00.000Z");
+    vi.setSystemTime(later);
     measured("0.07");
-    vi.setSystemTime(new Date(MAPS_PRICE_EXPIRES_AT));
-    await expect(quote()).rejects.toThrow("confirmed monetary estimate");
+    const { actual, floor } = await quote(later);
+    expect(actual.priceVersion).toBe(floor.priceVersion);
+    expect(actual.quantities.find((q) => q.unit === "cents")).toEqual(
+      decimalQuantity("0.07", "cents"),
+    );
+  });
+  it("has no price before the list price starts", async () => {
+    const earlier = new Date("2026-10-11T23:59:59.999Z");
+    vi.setSystemTime(earlier);
+    measured("0.07");
+    await expect(quote(earlier)).rejects.toThrow("confirmed monetary estimate");
   });
 });

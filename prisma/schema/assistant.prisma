@@ -1,30 +1,30 @@
 model AssistantConversation {
-  id          String   @id @default(cuid())
+  id          String             @id @default(cuid())
   projectId   String
   userId      String
   title       String
-  activeRunId String?  @unique
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  activeRunId String?            @unique
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
   messages    AssistantMessage[]
   runs        AssistantRun[]
   /// Project and account deletion remove the transcript, tool results and run evidence with them.
-  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  project     Project            @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user        User               @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([projectId, userId, updatedAt])
   @@map("assistant_conversations")
 }
 
 model AssistantMessage {
-  id             String @id @default(cuid())
+  id             String                @id @default(cuid())
   conversationId String
   seq            Int
   role           String
   parts          Json
   runId          String?
-  partial        Boolean @default(false)
-  createdAt      DateTime @default(now())
+  partial        Boolean               @default(false)
+  createdAt      DateTime              @default(now())
   conversation   AssistantConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
 
   @@unique([conversationId, seq])
@@ -32,7 +32,7 @@ model AssistantMessage {
 }
 
 model AssistantRun {
-  id                String @id @default(cuid())
+  id                String                @id @default(cuid())
   conversationId    String
   projectId         String
   userId            String
@@ -47,14 +47,14 @@ model AssistantRun {
   /// Per-turn output cap the run was started with, never above the model's catalog maximum.
   maxOutputTokens   Int?
   requestId         String
-  stepCount         Int @default(0)
-  inputTokens       Int @default(0)
-  outputTokens      Int @default(0)
-  costMicroUsd      Decimal? @db.Decimal(38, 0)
-  costCertainty     String @default("unknown")
+  stepCount         Int                   @default(0)
+  inputTokens       Int                   @default(0)
+  outputTokens      Int                   @default(0)
+  costMicroUsd      Decimal?              @db.Decimal(38, 0)
+  costCertainty     String                @default("unknown")
   errorCode         String?
-  createdAt         DateTime @default(now())
-  updatedAt         DateTime @updatedAt
+  createdAt         DateTime              @default(now())
+  updatedAt         DateTime              @updatedAt
   finishedAt        DateTime?
   conversation      AssistantConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
   attempts          AssistantAttempt[]
@@ -67,25 +67,25 @@ model AssistantRun {
 }
 
 model AssistantAttempt {
-  id                String @id @default(cuid())
-  operationId       String @unique
+  id                String       @id @default(cuid())
+  operationId       String       @unique
   runId             String
   step              Int
   providerRequestId String?
   status            String
-  reservedMicroUsd  Decimal @db.Decimal(38, 0)
-  settledMicroUsd   Decimal? @db.Decimal(38, 0)
+  reservedMicroUsd  Decimal      @db.Decimal(38, 0)
+  settledMicroUsd   Decimal?     @db.Decimal(38, 0)
   /// Open wallet hold for a credits attempt. Null for your-key attempts.
   creditHoldId      String?
   /// Platform key the attempt was dispatched on, frozen at dispatch: a stored key id, "env" for
   /// the environment key, null for your-key attempts and attempts dispatched before keys existed.
   providerKeyId     String?
   /// 0 for the step's first call; n for the n-th next key after pre-run key refusals.
-  keyAttempt        Int @default(0)
+  keyAttempt        Int          @default(0)
   usage             Json?
   dispatchedAt      DateTime?
-  createdAt         DateTime @default(now())
-  updatedAt         DateTime @updatedAt
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
   run               AssistantRun @relation(fields: [runId], references: [id], onDelete: Cascade)
 
   @@unique([runId, step, keyAttempt])
@@ -94,7 +94,7 @@ model AssistantAttempt {
 }
 
 model AssistantToolCall {
-  id                 String @id @default(cuid())
+  id                 String       @id @default(cuid())
   runId              String
   conversationId     String
   projectId          String
@@ -112,8 +112,8 @@ model AssistantToolCall {
   /// Signed reasoning blocks of that step, replayed before its tool calls (Anthropic thinking).
   providerReasoning  Json?
   expiresAt          DateTime
-  createdAt          DateTime @default(now())
-  updatedAt          DateTime @updatedAt
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
   run                AssistantRun @relation(fields: [runId], references: [id], onDelete: Cascade)
 
   @@index([runId, status])
@@ -122,18 +122,18 @@ model AssistantToolCall {
 }
 
 model AssistantCredential {
-  id              String @id @default(cuid())
-  userId          String
-  provider        String
-  encryptedSecret String
-  last4           String
-  versionHash     String
-  status          String @default("active")
+  id                   String   @id @default(cuid())
+  userId               String
+  provider             String
+  encryptedSecret      String
+  last4                String
+  versionHash          String
+  status               String   @default("active")
   monthlyLimitMicroUsd Decimal? @db.Decimal(38, 0)
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
   /// Account deletion removes the user's encrypted provider keys.
-  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user                 User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([userId, provider])
   @@map("assistant_credentials")
@@ -154,7 +154,6 @@ model AssistantFundingPreference {
   @@unique([userId, projectId, provider])
   @@map("assistant_funding_preferences")
 }
-
 
 /// Shared funding choice for Assistant and Model Playground. Missing means automatic selection.
 model ProjectAiFundingPreference {

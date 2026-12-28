@@ -27,25 +27,25 @@ enum CostItemPriceReason {
 /// Account-scoped SEO cost. `ownerId` is `Project.ownerId`: the account that
 /// owns the workspace, not the per-project metering budget key.
 model CostItem {
-  id           String            @id @default(cuid())
-  publicId     String            @unique
+  id           String                @id @default(cuid())
+  publicId     String                @unique
   ownerId      String
-  owner        User              @relation("CostItemOwner", fields: [ownerId], references: [id], onDelete: Cascade)
-  name         String            @db.VarChar(120)
-  customType   String?           @db.VarChar(80)
+  owner        User                  @relation("CostItemOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  name         String                @db.VarChar(120)
+  customType   String?               @db.VarChar(80)
   kind         CostItemKind
-  catalogKey   String?           @db.VarChar(64)
-  planLabel    String            @default("") @db.VarChar(80)
+  catalogKey   String?               @db.VarChar(64)
+  planLabel    String                @default("") @db.VarChar(80)
   billing      CostItemBilling
   amountMinor  Int
-  currency     String            @db.Char(3)
-  startedOn    DateTime          @db.Date
-  endedOn      DateTime?         @db.Date
+  currency     String                @db.Char(3)
+  startedOn    DateTime              @db.Date
+  endedOn      DateTime?             @db.Date
   split        CostItemSplit
   createdById  String
-  createdBy    User              @relation("CostItemCreator", fields: [createdById], references: [id], onDelete: Cascade)
-  createdAt    DateTime          @default(now())
-  updatedAt    DateTime          @updatedAt
+  createdBy    User                  @relation("CostItemCreator", fields: [createdById], references: [id], onDelete: Cascade)
+  createdAt    DateTime              @default(now())
+  updatedAt    DateTime              @updatedAt
   projects     CostItemProject[]
   priceChanges CostItemPriceChange[]
 

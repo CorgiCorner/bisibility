@@ -1,18 +1,16 @@
 // Immutable paid-retry lineage. Composite scope and captured original item authority are SQL-owned.
 model LocalMonitorRetrySelection {
- id String @id
- projectId String
- monitorId String
- parentRunId String
- parentOccurrenceId String
- definitionRevisionId String
- scheduleIntentId String
- parentExpectedCount Int
- sourceHash String
- selectedProofHash String
- createdAt DateTime @default(now())
- @@unique([projectId,id])
- @@map("local_monitor_retry_selections")
+  id                   String   @id
+  projectId            String
+  monitorId            String
+  parentRunId          String
+  parentOccurrenceId   String
+  definitionRevisionId String
+  scheduleIntentId     String
+  parentExpectedCount  Int
+  sourceHash           String
+  selectedProofHash    String
+  createdAt            DateTime @default(now())
 
   local_monitor_retry_members    LocalMonitorRetryMember[]
   local_monitor_revisions        LocalMonitorRevision       @relation(fields: [projectId, definitionRevisionId], references: [projectId, id], onDelete: NoAction, onUpdate: NoAction, map: "local_monitor_retry_selection_projectId_definitionRevision_fkey")
@@ -22,22 +20,27 @@ model LocalMonitorRetrySelection {
   local_monitor_launch_intents   LocalMonitorLaunchIntent   @relation(fields: [projectId, id], references: [projectId, id], onDelete: Cascade, onUpdate: NoAction)
   local_monitors                 LocalMonitor               @relation(fields: [projectId, monitorId], references: [projectId, id], onDelete: Cascade, onUpdate: NoAction)
   local_measurement_runs         LocalMeasurementRun        @relation(fields: [projectId, parentRunId], references: [projectId, id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([projectId, id])
+  @@map("local_monitor_retry_selections")
 }
+
 model LocalMonitorRetryMember {
- selectionId String
- projectId String
- parentItemId String
- targetId String
- targetKey String
- recordVersion Int
- recordSnapshot Json
- nativeState String
- nativeProof String
- @@id([selectionId,targetId])
- @@unique([selectionId,parentItemId])
- @@map("local_monitor_retry_members")
+  selectionId    String
+  projectId      String
+  parentItemId   String
+  targetId       String
+  targetKey      String
+  recordVersion  Int
+  recordSnapshot Json
+  nativeState    String
+  nativeProof    String
 
   local_measurement_run_items    LocalMeasurementRunItem    @relation(fields: [projectId, parentItemId], references: [projectId, id], onDelete: NoAction, onUpdate: NoAction)
   local_monitor_retry_selections LocalMonitorRetrySelection @relation(fields: [projectId, selectionId], references: [projectId, id], onDelete: Cascade, onUpdate: NoAction)
   local_measurement_targets      LocalMeasurementTarget     @relation(fields: [projectId, targetId], references: [projectId, id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([selectionId, targetId])
+  @@unique([selectionId, parentItemId])
+  @@map("local_monitor_retry_members")
 }

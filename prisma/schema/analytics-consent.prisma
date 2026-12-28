@@ -16,8 +16,8 @@ model UserAnalyticsConsent {
 }
 
 model AnalyticsPersonDeletion {
-  distinctId String   @id
-  createdAt  DateTime @default(now())
+  distinctId    String    @id
+  createdAt     DateTime  @default(now())
   lastAttemptAt DateTime?
 
   @@map("analytics_person_deletions")

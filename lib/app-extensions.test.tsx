@@ -66,6 +66,7 @@ describe("Plausible head extension", () => {
 describe("app extension registry", () => {
   it("preserves the exact private and public registry shape", () => {
     const expectedKeys = [
+      "entryPathWithoutProjects",
       "guardAccountSurface",
       "getSupportWidgetPayload",
       "renderHead",

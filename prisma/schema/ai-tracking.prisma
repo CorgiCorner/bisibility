@@ -68,18 +68,18 @@ model AiTopic {
 
 model AiPrompt {
   modelPlaygroundPresets ModelPlaygroundPreset[]
-  id         String             @id @default(cuid())
-  publicId   String             @unique
-  projectId  String
-  project    Project            @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  topicId    String?
-  topic      AiTopic?           @relation(fields: [projectId, topicId], references: [projectId, id], onDelete: Restrict)
-  label      String?
-  pausedAt   DateTime?
-  archivedAt DateTime?
-  createdAt  DateTime           @default(now())
-  updatedAt  DateTime           @updatedAt
-  revisions  AiPromptRevision[]
+  id                     String                  @id @default(cuid())
+  publicId               String                  @unique
+  projectId              String
+  project                Project                 @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  topicId                String?
+  topic                  AiTopic?                @relation(fields: [projectId, topicId], references: [projectId, id], onDelete: Restrict)
+  label                  String?
+  pausedAt               DateTime?
+  archivedAt             DateTime?
+  createdAt              DateTime                @default(now())
+  updatedAt              DateTime                @updatedAt
+  revisions              AiPromptRevision[]
 
   @@unique([projectId, id])
   @@index([projectId, archivedAt, pausedAt])
@@ -87,22 +87,22 @@ model AiPrompt {
 }
 
 model AiPromptRevision {
-  id        String             @id @default(cuid())
-  publicId  String             @unique
-  projectId String
-  project   Project            @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  promptId  String
-  prompt    AiPrompt           @relation(fields: [projectId, promptId], references: [projectId, id], onDelete: Cascade)
-  ordinal   Int
-  category  AiPromptCategory   @default(neutral)
-  text      String
-  textHash  String             @db.VarChar(64)
-  createdAt DateTime           @default(now())
-  samples   AiTrackingSample[]
-  generationId String?
+  id                String                          @id @default(cuid())
+  publicId          String                          @unique
+  projectId         String
+  project           Project                         @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  promptId          String
+  prompt            AiPrompt                        @relation(fields: [projectId, promptId], references: [projectId, id], onDelete: Cascade)
+  ordinal           Int
+  category          AiPromptCategory                @default(neutral)
+  text              String
+  textHash          String                          @db.VarChar(64)
+  createdAt         DateTime                        @default(now())
+  samples           AiTrackingSample[]
+  generationId      String?
   generationDraftId String?
-  generation AiTrackingSuggestionGeneration? @relation(fields: [projectId, generationId], references: [projectId, id], onDelete: Restrict)
-  provenance Json?
+  generation        AiTrackingSuggestionGeneration? @relation(fields: [projectId, generationId], references: [projectId, id], onDelete: Restrict)
+  provenance        Json?
 
   @@unique([projectId, id])
   @@unique([promptId, ordinal])
@@ -131,24 +131,24 @@ model AiTrackingSchedule {
 }
 
 model AiTrackingRun {
-  id                 String             @id @default(cuid())
-  publicId           String             @unique
+  id                 String              @id @default(cuid())
+  publicId           String              @unique
   projectId          String
-  project            Project            @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  project            Project             @relation(fields: [projectId], references: [id], onDelete: Cascade)
   scheduleId         String?
   schedule           AiTrackingSchedule? @relation(fields: [projectId, scheduleId], references: [projectId, id], onDelete: Restrict)
   plannedAt          DateTime?
   actorId            String
   idempotencyKey     String
-  payloadHash        String             @db.VarChar(64)
+  payloadHash        String              @db.VarChar(64)
   launchPayload      Json
   competitorSnapshot Json
-  state              AiTrackingRunState @default(planned)
+  state              AiTrackingRunState  @default(planned)
   reasonCode         String?
   reasonDetails      Json?
-  retryOfRunId        String?
-  createdAt          DateTime           @default(now())
-  updatedAt          DateTime           @updatedAt
+  retryOfRunId       String?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
   finishedAt         DateTime?
   samples            AiTrackingSample[]
 
@@ -160,35 +160,35 @@ model AiTrackingRun {
 }
 
 model AiTrackingSample {
-  id                      String                 @id @default(cuid())
-  publicId                String                 @unique
-  projectId               String
-  project                 Project                @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  runId                   String
-  run                     AiTrackingRun          @relation(fields: [projectId, runId], references: [projectId, id], onDelete: Cascade)
-  promptRevisionId        String
-  promptRevision          AiPromptRevision       @relation(fields: [projectId, promptRevisionId], references: [projectId, id], onDelete: Restrict)
-  source                  AiTrackingSource
-  engine                  AiTrackingEngine
-  configurationHash       String                 @db.VarChar(64)
-  replicateOrdinal        Int                    @default(0)
-  plan                    Json
-  attemptId               String
-  dispatch                AiTrackingDispatch     @default(planned)
-  measurement             AiTrackingMeasurement  @default(unknown)
-  providerTaskId          String?
-  nextPollAt              DateTime?
-  claimedAt               DateTime?
-  evidence                Json?
-  raw                     Json?
-  answerText              String?
-  receipt                 Json?
-  resultHash              String?                @db.VarChar(64)
-  createdAt               DateTime               @default(now())
-  updatedAt               DateTime               @updatedAt
-  finishedAt              DateTime?
-  citations               AiTrackingCitation[]
-  observations            AiTrackingEntityObservation[]
+  id                String                        @id @default(cuid())
+  publicId          String                        @unique
+  projectId         String
+  project           Project                       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  runId             String
+  run               AiTrackingRun                 @relation(fields: [projectId, runId], references: [projectId, id], onDelete: Cascade)
+  promptRevisionId  String
+  promptRevision    AiPromptRevision              @relation(fields: [projectId, promptRevisionId], references: [projectId, id], onDelete: Restrict)
+  source            AiTrackingSource
+  engine            AiTrackingEngine
+  configurationHash String                        @db.VarChar(64)
+  replicateOrdinal  Int                           @default(0)
+  plan              Json
+  attemptId         String
+  dispatch          AiTrackingDispatch            @default(planned)
+  measurement       AiTrackingMeasurement         @default(unknown)
+  providerTaskId    String?
+  nextPollAt        DateTime?
+  claimedAt         DateTime?
+  evidence          Json?
+  raw               Json?
+  answerText        String?
+  receipt           Json?
+  resultHash        String?                       @db.VarChar(64)
+  createdAt         DateTime                      @default(now())
+  updatedAt         DateTime                      @updatedAt
+  finishedAt        DateTime?
+  citations         AiTrackingCitation[]
+  observations      AiTrackingEntityObservation[]
 
   @@unique([projectId, id])
   @@unique([runId, promptRevisionId, configurationHash, replicateOrdinal], map: "ai_tracking_sample_identity_key")
@@ -199,12 +199,12 @@ model AiTrackingSample {
 }
 
 model AiTrackingCitation {
-  id        String           @id @default(cuid())
-  sampleId  String
-  sample    AiTrackingSample @relation(fields: [sampleId], references: [id], onDelete: Cascade)
-  url       String
-  title     String?
-  position  Int
+  id       String           @id @default(cuid())
+  sampleId String
+  sample   AiTrackingSample @relation(fields: [sampleId], references: [id], onDelete: Cascade)
+  url      String
+  title    String?
+  position Int
 
   @@unique([sampleId, position])
   @@map("ai_tracking_citations")

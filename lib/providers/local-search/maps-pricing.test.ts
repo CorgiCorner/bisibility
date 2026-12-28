@@ -2,12 +2,11 @@ import {
   createDataForSeoMapsModule,
   MAPS_GET_OPERATION,
   MAPS_POST_OPERATION,
-  MAPS_PRICE_EXPIRES_AT,
   mapsRequestOptions,
 } from "@/lib/provider-rates/dataforseo-maps-module";
 import { createCatalog, decimalQuantity } from "@usagekit/providers";
 import { describe, expect, it } from "vitest";
-import { mapsTaskRequest } from "./maps-capability";
+import { mapsCapability, mapsTaskRequest } from "./maps-capability";
 import { sumMapsNative } from "./maps-native-quantity";
 import {
   mapsAcceptedEnvelope,
@@ -48,10 +47,29 @@ describe("registered source-dated Maps native pricing", () => {
       parseLocalSubmission({ ...response, cost: "invalid" }, true, 1, receiptTime).usage.costCents,
     ).toBeNull();
   });
-  it("expires new quotes and retains a free exact task-get operation", () => {
+  it("keeps the price and a ten minute capability after the original review window", () => {
+    const later = new Date("2030-01-01T00:00:00.000Z");
     const f = mapsFixture();
     const catalog = createCatalog({
-      providers: [createDataForSeoMapsModule(() => new Date(MAPS_PRICE_EXPIRES_AT))],
+      providers: [createDataForSeoMapsModule(() => later)],
+      enabled: ["dataforseo"],
+      now: () => later,
+    });
+    const match = catalog.match("dataforseo", f.request);
+    if (match.operation === "unknown") throw new Error("Missing Maps operation.");
+    const estimate = catalog.estimate(
+      { id: "connection", provider: "dataforseo", fundingSource: "byok" },
+      match.operation.id,
+      match.options,
+    );
+    expect(estimate.source).toBe("list");
+    expect(estimate.quantities).toContainEqual(decimalQuantity("0.06", "cents"));
+    expect(mapsCapability(later).expiresAt).toBe("2030-01-01T00:10:00.000Z");
+  });
+  it("has no price before its start and retains a free exact task-get operation", () => {
+    const f = mapsFixture();
+    const catalog = createCatalog({
+      providers: [createDataForSeoMapsModule(() => new Date("2026-10-11T23:59:59.999Z"))],
       enabled: ["dataforseo"],
       now: () => receiptTime,
     });

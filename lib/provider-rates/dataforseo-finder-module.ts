@@ -99,7 +99,7 @@ export function createDataForSeoLocalModule(now: () => Date = () => new Date()):
             additionalPageFactor: "1",
           },
           source,
-          checkedAt: "2026-10-14",
+          checkedAt: "2026-12-28",
         },
       ],
     },

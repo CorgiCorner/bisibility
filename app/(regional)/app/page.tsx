@@ -1,3 +1,4 @@
+import { appExtensions } from "@/lib/app-extensions";
 import { canProjectAction } from "@/lib/auth/capabilities";
 import { projectSeoChallengeEnabled } from "@/lib/challenge-report/feature";
 import { isProjectReadOnly } from "@/lib/deployment/project-write-mode";
@@ -20,7 +21,7 @@ export default async function AppEntryPage({
     redirect("/onboarding?new=1&challenge=1");
   }
   if (workspaces.length === 0) {
-    redirect("/onboarding");
+    redirect((await appExtensions.entryPathWithoutProjects()) ?? "/onboarding");
   }
   redirect("/app/projects");
 }

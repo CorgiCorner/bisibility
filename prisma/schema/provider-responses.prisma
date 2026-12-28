@@ -1,8 +1,8 @@
 // Native provider payloads are separate from normalized product data and accounting receipts.
 model ProviderResponseCapture {
-  id               String   @id
+  id               String    @id
   projectId        String
-  project          Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  project          Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
   connectionId     String?
   provider         String
   feature          String
@@ -13,8 +13,8 @@ model ProviderResponseCapture {
   payloadEncrypted String
   payloadHash      String
   payloadBytes     Int
-  encoding         String   @default("gzip-json-v1")
-  capturedAt       DateTime @default(now())
+  encoding         String    @default("gzip-json-v1")
+  capturedAt       DateTime  @default(now())
   expiresAt        DateTime?
 
   @@index([projectId, capturedAt])

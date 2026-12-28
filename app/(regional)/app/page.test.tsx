@@ -3,8 +3,12 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   listWorkspaces: vi.fn(),
+  entry: vi.fn(async (): Promise<string | null> => null),
 }));
 
+vi.mock("@/lib/app-extensions", () => ({
+  appExtensions: { entryPathWithoutProjects: mocks.entry },
+}));
 vi.mock("@/lib/challenge-report/feature", () => ({
   projectSeoChallengeEnabled: vi.fn(async () => true),
 }));
@@ -30,6 +34,13 @@ describe("app entry page", () => {
     expect(redirect).toHaveBeenCalledWith("/onboarding");
   });
 
+  it("honors a deployment entry path only without projects", async () => {
+    mocks.listWorkspaces.mockResolvedValue([]);
+    mocks.entry.mockResolvedValueOnce("/app/alternate");
+    await expect(AppEntryPage()).rejects.toThrow("NEXT_REDIRECT:/app/alternate");
+    expect(mocks.entry).toHaveBeenCalledOnce();
+  });
+
   it("opens /app/projects by default when there is at least one project", async () => {
     mocks.listWorkspaces.mockResolvedValue([
       { onboardingCompletedAt: null, publicId: "prj_single" },
@@ -38,6 +49,7 @@ describe("app entry page", () => {
     await expect(AppEntryPage()).rejects.toThrow("NEXT_REDIRECT:/app/projects");
 
     expect(redirect).toHaveBeenCalledWith("/app/projects");
+    expect(mocks.entry).not.toHaveBeenCalled();
   });
 
   it("opens /app/projects even when multiple projects or a default project exist", async () => {
@@ -57,6 +69,7 @@ describe("app entry page", () => {
     await expect(AppEntryPage()).rejects.toThrow("NEXT_REDIRECT:/app/projects");
 
     expect(redirect).toHaveBeenCalledWith("/app/projects");
+    expect(mocks.entry).not.toHaveBeenCalled();
   });
 
   it("routes challenge entry to the default project pages view when present", async () => {

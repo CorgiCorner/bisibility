@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.57.4] - 2026-12-28
+
+### Fixed
+
+- Fixed local rank monitors refusing every new Google Maps and Local Finder run because the stored provider price had an end date.
+
 ## [0.57.3] - 2026-12-28
 
 ### Added

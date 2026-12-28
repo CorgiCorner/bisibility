@@ -75,7 +75,7 @@ model SiteAuditOriginPacing {
 
 model SiteAuditDispatchTurn {
   ownerId  String
-  owner    User @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  owner    User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
   priority Int
   servedAt DateTime
 
@@ -94,13 +94,13 @@ model SiteAuditOriginRequest {
 }
 
 model SiteAuditRetention {
-  reportId          String      @id
-  report            AgentReport @relation(fields: [reportId], references: [id], onDelete: Cascade)
-  frontierUntil     DateTime?
-  frontierPurgedAt  DateTime?
-  detailsUntil      DateTime?
-  detailsPurgedAt   DateTime?
-  summaryUntil      DateTime?
+  reportId         String      @id
+  report           AgentReport @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  frontierUntil    DateTime?
+  frontierPurgedAt DateTime?
+  detailsUntil     DateTime?
+  detailsPurgedAt  DateTime?
+  summaryUntil     DateTime?
 
   @@index([frontierUntil, reportId])
   @@index([detailsUntil, reportId])

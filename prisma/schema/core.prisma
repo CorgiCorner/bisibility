@@ -263,45 +263,45 @@ enum OnboardingQuizStatus {
 }
 
 model User {
-  assistantConversations AssistantConversation[]
-  assistantCredentials   AssistantCredential[]
-  assistantFundingPreferences AssistantFundingPreference[]
-  achievementState AchievementState?
-  achievementDays AchievementDay[]
-  achievementAwards AchievementAward[]
-  achievementMails AchievementMail[]
-  achievementEnrollments AchievementEnrollment[]
-  projectSeoChallenges ProjectSeoChallenge[]
+  assistantConversations       AssistantConversation[]
+  assistantCredentials         AssistantCredential[]
+  assistantFundingPreferences  AssistantFundingPreference[]
+  achievementState             AchievementState?
+  achievementDays              AchievementDay[]
+  achievementAwards            AchievementAward[]
+  achievementMails             AchievementMail[]
+  achievementEnrollments       AchievementEnrollment[]
+  projectSeoChallenges         ProjectSeoChallenge[]
   analyticsConsent             UserAnalyticsConsent?
-  providerComparisonPreviews ProviderComparisonPreview[]
-  providerComparisonRuns ProviderComparisonRun[]
+  providerComparisonPreviews   ProviderComparisonPreview[]
+  providerComparisonRuns       ProviderComparisonRun[]
   measurementSettingsMutations MeasurementSettingsMutation[]
   scheduleReviewReceipts       ScheduleReviewReceipt[]
   siteAuditDispatchTurns       SiteAuditDispatchTurn[]
-  id                           String                   @id @default(cuid())
-  publicId                     String                   @unique
+  id                           String                         @id @default(cuid())
+  publicId                     String                         @unique
   name                         String
-  email                        String                   @unique
-  emailVerified                Boolean                  @default(false)
-  twoFactorEnabled             Boolean                  @default(false)
+  email                        String                         @unique
+  emailVerified                Boolean                        @default(false)
+  twoFactorEnabled             Boolean                        @default(false)
   image                        String?
-  role                         Role                     @default(member)
-  isInstanceAdmin              Boolean                  @default(false)
+  role                         Role                           @default(member)
+  isInstanceAdmin              Boolean                        @default(false)
   deactivatedAt                DateTime?
   marketingEmailUnsubscribedAt DateTime?
   siteAuditEmailUnsubscribedAt DateTime?
-  dateFormat                   String                   @default("auto")
-  uiLocale                     String                   @default("en")
+  dateFormat                   String                         @default("auto")
+  uiLocale                     String                         @default("en")
   uiLocaleSelectedAt           DateTime?
   /// Project opened first at sign-in. The entry page ignores it without a membership.
   defaultProjectId             String?
-  defaultProject               Project?                 @relation("UserDefaultProject", fields: [defaultProjectId], references: [id], onDelete: SetNull)
+  defaultProject               Project?                       @relation("UserDefaultProject", fields: [defaultProjectId], references: [id], onDelete: SetNull)
   researchHistoryPins          ResearchHistoryPin[]
   welcomeFollowupRequestedAt   DateTime?
   welcomeFollowupStartedAt     DateTime?
   welcomeFollowupFinishedAt    DateTime?
   welcomeFollowupExpiredAt     DateTime?
-  pausedSearchAnalyticsImports SearchAnalyticsImport[]  @relation("SearchImportPausedBy")
+  pausedSearchAnalyticsImports SearchAnalyticsImport[]        @relation("SearchImportPausedBy")
   sessions                     Session[]
   accounts                     Account[]
   twoFactors                   TwoFactor[]
@@ -312,16 +312,16 @@ model User {
   oauthRefreshTokens           OauthRefreshToken[]
   oauthAccessTokens            OauthAccessToken[]
   oauthConsents                OauthConsent[]
-  projects                     Project[]                @relation("ProjectOwner")
-  costItemsOwned               CostItem[]               @relation("CostItemOwner")
-  costItemsCreated             CostItem[]               @relation("CostItemCreator")
+  projects                     Project[]                      @relation("ProjectOwner")
+  costItemsOwned               CostItem[]                     @relation("CostItemOwner")
+  costItemsCreated             CostItem[]                     @relation("CostItemCreator")
   memberships                  Membership[]
-  auditLogs                    AuditLog[]               @relation("AuditActor")
-  createdApiKeys               ApiKey[]                 @relation("ApiKeyCreator")
-  tagPageRulesUpdated          TagPageRule[]            @relation("TagPageRuleUpdatedBy")
-  aiSourceTypesSet             AiSourceTypeOverride[]   @relation("AiSourceTypeSetBy")
-  aiSourcePlanItemsAdded       AiSourcePlanItem[]       @relation("AiSourcePlanAddedBy")
-  aiProjectEnginesUpdated      AiProjectEngine[]        @relation("AiProjectEngineUpdatedBy")
+  auditLogs                    AuditLog[]                     @relation("AuditActor")
+  createdApiKeys               ApiKey[]                       @relation("ApiKeyCreator")
+  tagPageRulesUpdated          TagPageRule[]                  @relation("TagPageRuleUpdatedBy")
+  aiSourceTypesSet             AiSourceTypeOverride[]         @relation("AiSourceTypeSetBy")
+  aiSourcePlanItemsAdded       AiSourcePlanItem[]             @relation("AiSourcePlanAddedBy")
+  aiProjectEnginesUpdated      AiProjectEngine[]              @relation("AiProjectEngineUpdatedBy")
   notifications                Notification[]
   notificationPreferences      NotificationPreference[]
   weeklyDigestSends            WeeklyDigestSend[]
@@ -329,27 +329,23 @@ model User {
   sentInvites                  Invite[]
   createdAlertRules            AlertRule[]
   alertRuleRecipients          AlertRuleRecipient[]
-  savedViews                   SavedView[]                 @relation("SavedViewCreator")
-  personalSavedViews           SavedView[]                 @relation("SavedViewOwner")
+  savedViews                   SavedView[]                    @relation("SavedViewCreator")
+  personalSavedViews           SavedView[]                    @relation("SavedViewOwner")
   projectSurfacePreferences    UserProjectSurfacePreference[]
   savedViewCreationRequests    SavedViewCreationRequest[]
   slackConnections             SlackConnection[]
   createdMigrationTokens       MigrationToken[]
   personalAccessTokens         PersonalAccessToken[]
   devicePushTokens             DevicePushToken[]
-  writeModeChangedProjects     Project[]                @relation("ProjectWriteModeChangedBy")
-  signalsCreated               Signal[]                 @relation("SignalCreator")
-  pageSnapshotsCreated         PageSnapshot[]           @relation("PageSnapshotCreator")
+  writeModeChangedProjects     Project[]                      @relation("ProjectWriteModeChangedBy")
+  signalsCreated               Signal[]                       @relation("SignalCreator")
+  pageSnapshotsCreated         PageSnapshot[]                 @relation("PageSnapshotCreator")
   createdIngestHooks           IngestHook[]
-  createdReportShareLinks      AgentReportShareLink[]   @relation("ReportShareLinkCreator")
+  createdReportShareLinks      AgentReportShareLink[]         @relation("ReportShareLinkCreator")
   onboardingQuizResponses      OnboardingQuizResponse[]
-  requestedRankCheckRuns       RankCheckRun[]           @relation("RankCheckRunRequestedBy")
-  createdAt                    DateTime                 @default(now())
-  updatedAt                    DateTime                 @updatedAt
-
-  // Migration-only partial index: users (welcomeFollowupStartedAt) for pending worker intents.
-  @@index([defaultProjectId])
-  @@map("users")
+  requestedRankCheckRuns       RankCheckRun[]                 @relation("RankCheckRunRequestedBy")
+  createdAt                    DateTime                       @default(now())
+  updatedAt                    DateTime                       @updatedAt
 
   business_assignment_revisions     BusinessAssignmentRevision[]
   business_identity_revisions       BusinessIdentityRevision[]
@@ -364,6 +360,10 @@ model User {
   local_monitor_recurring_approvals LocalMonitorRecurringApproval[]
   local_monitor_revisions           LocalMonitorRevision[]
   local_monitor_schedule_intents    LocalMonitorScheduleIntent[]
+
+  // Migration-only partial index: users (welcomeFollowupStartedAt) for pending worker intents.
+  @@index([defaultProjectId])
+  @@map("users")
 }
 
 model Session {
@@ -490,35 +490,35 @@ model LegacyOauthConsent {
 }
 
 model OauthClient {
-  id                      String              @id @default(cuid())
-  clientId                String              @unique
-  clientSecret            String?
-  disabled                Boolean?            @default(false)
-  skipConsent             Boolean?
-  enableEndSession        Boolean?
-  subjectType             String?
-  scopes                  String[]
-  userId                  String?
-  user                    User?               @relation(fields: [userId], references: [id], onDelete: Cascade)
-  createdAt               DateTime?           @default(now())
-  updatedAt               DateTime?           @updatedAt
-  name                    String?
-  uri                     String?
-  icon                    String?
-  contacts                String[]
-  tos                     String?
-  policy                  String?
-  softwareId              String?
-  softwareVersion         String?
-  softwareStatement       String?
-  redirectUris            String[]
-  postLogoutRedirectUris  String[]
-  tokenEndpointAuthMethod String?
-  grantTypes              String[]
-  responseTypes           String[]
-  public                  Boolean?
-  type                    String?
-  requirePKCE             Boolean?
+  id                               String                @id @default(cuid())
+  clientId                         String                @unique
+  clientSecret                     String?
+  disabled                         Boolean?              @default(false)
+  skipConsent                      Boolean?
+  enableEndSession                 Boolean?
+  subjectType                      String?
+  scopes                           String[]
+  userId                           String?
+  user                             User?                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt                        DateTime?             @default(now())
+  updatedAt                        DateTime?             @updatedAt
+  name                             String?
+  uri                              String?
+  icon                             String?
+  contacts                         String[]
+  tos                              String?
+  policy                           String?
+  softwareId                       String?
+  softwareVersion                  String?
+  softwareStatement                String?
+  redirectUris                     String[]
+  postLogoutRedirectUris           String[]
+  tokenEndpointAuthMethod          String?
+  grantTypes                       String[]
+  responseTypes                    String[]
+  public                           Boolean?
+  type                             String?
+  requirePKCE                      Boolean?
   referenceId                      String?
   metadata                         Json?
   clientDiscoveryId                String?
@@ -539,28 +539,28 @@ model OauthClient {
 }
 
 model OauthRefreshToken {
-  id           String             @id @default(cuid())
-  token        String             @unique
-  clientId     String
-  client       OauthClient        @relation(fields: [clientId], references: [clientId], onDelete: Cascade)
-  sessionId    String?
-  session      Session?           @relation(fields: [sessionId], references: [id], onDelete: SetNull)
-  userId       String
-  user         User               @relation(fields: [userId], references: [id], onDelete: Cascade)
-  referenceId  String?
-  expiresAt    DateTime
-  createdAt    DateTime           @default(now())
-  revoked                   DateTime?
-  authTime                  DateTime?
-  scopes                    String[]
-  authorizationCodeId       String?
-  resources                 Json?
-  requestedUserInfoClaims   String[]              @default([])
-  rotatedAt                 DateTime?
-  rotationReplayResponse    String?
-  rotationReplayExpiresAt   DateTime?
-  confirmation              Json?
-  accessTokens              OauthAccessToken[]
+  id                      String             @id @default(cuid())
+  token                   String             @unique
+  clientId                String
+  client                  OauthClient        @relation(fields: [clientId], references: [clientId], onDelete: Cascade)
+  sessionId               String?
+  session                 Session?           @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  userId                  String
+  user                    User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  referenceId             String?
+  expiresAt               DateTime
+  createdAt               DateTime           @default(now())
+  revoked                 DateTime?
+  authTime                DateTime?
+  scopes                  String[]
+  authorizationCodeId     String?
+  resources               Json?
+  requestedUserInfoClaims String[]           @default([])
+  rotatedAt               DateTime?
+  rotationReplayResponse  String?
+  rotationReplayExpiresAt DateTime?
+  confirmation            Json?
+  accessTokens            OauthAccessToken[]
 
   @@index([clientId])
   @@index([sessionId])
@@ -570,23 +570,23 @@ model OauthRefreshToken {
 }
 
 model OauthAccessToken {
-  id           String             @id @default(cuid())
-  token        String             @unique
-  clientId     String
-  client       OauthClient        @relation(fields: [clientId], references: [clientId], onDelete: Cascade)
-  sessionId    String?
-  session      Session?           @relation(fields: [sessionId], references: [id], onDelete: SetNull)
-  userId       String?
-  user         User?              @relation(fields: [userId], references: [id], onDelete: Cascade)
-  referenceId  String?
+  id                      String             @id @default(cuid())
+  token                   String             @unique
+  clientId                String
+  client                  OauthClient        @relation(fields: [clientId], references: [clientId], onDelete: Cascade)
+  sessionId               String?
+  session                 Session?           @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  userId                  String?
+  user                    User?              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  referenceId             String?
   refreshId               String?
   refreshToken            OauthRefreshToken? @relation(fields: [refreshId], references: [id], onDelete: Cascade)
   expiresAt               DateTime
-  createdAt               DateTime            @default(now())
+  createdAt               DateTime           @default(now())
   scopes                  String[]
   authorizationCodeId     String?
   resources               Json?
-  requestedUserInfoClaims String[]            @default([])
+  requestedUserInfoClaims String[]           @default([])
   revoked                 DateTime?
   confirmation            Json?
 
@@ -599,11 +599,11 @@ model OauthAccessToken {
 }
 
 model OauthConsent {
-  id          String      @id @default(cuid())
-  clientId    String
-  client      OauthClient @relation(fields: [clientId], references: [clientId], onDelete: Cascade)
-  userId      String?
-  user        User?       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id                      String      @id @default(cuid())
+  clientId                String
+  client                  OauthClient @relation(fields: [clientId], references: [clientId], onDelete: Cascade)
+  userId                  String?
+  user                    User?       @relation(fields: [userId], references: [id], onDelete: Cascade)
   referenceId             String?
   scopes                  String[]
   resources               Json?
@@ -703,135 +703,131 @@ model WaitlistInterest {
 }
 
 model Project {
-  assistantConversations AssistantConversation[]
-  aiFundingPreferences ProjectAiFundingPreference[]
-  assistantFundingPreferences AssistantFundingPreference[]
-  modelPlaygroundPreviews ModelPlaygroundPreview[]
-  modelPlaygroundRuns ModelPlaygroundRun[]
-  modelPlaygroundPresets ModelPlaygroundPreset[]
-  seoChallenges ProjectSeoChallenge[]
-  providerResponseCaptures ProviderResponseCapture[]
-  providerLookupCacheEntries ProviderLookupCache[]
-  domainVerifications ProjectDomainVerification[]
-  providerComparisonPreviews ProviderComparisonPreview[]
-  providerComparisonRuns ProviderComparisonRun[]
-  historyEvidenceReplayRuns HistoryEvidenceReplayRun[]
-  historyEvidenceReplayReceipts HistoryEvidenceReplayReceipt[]
-  measurementSettingsMutations MeasurementSettingsMutation[]
-  scheduleReviewReceipts ScheduleReviewReceipt[]
-  measurementTargetEpoch BigInt @default(0)
-  measurementPolicyEpoch BigInt @default(0)
-  measurementPolicyConfig Json?
+  assistantConversations            AssistantConversation[]
+  aiFundingPreferences              ProjectAiFundingPreference[]
+  assistantFundingPreferences       AssistantFundingPreference[]
+  modelPlaygroundPreviews           ModelPlaygroundPreview[]
+  modelPlaygroundRuns               ModelPlaygroundRun[]
+  modelPlaygroundPresets            ModelPlaygroundPreset[]
+  seoChallenges                     ProjectSeoChallenge[]
+  providerResponseCaptures          ProviderResponseCapture[]
+  providerLookupCacheEntries        ProviderLookupCache[]
+  domainVerifications               ProjectDomainVerification[]
+  providerComparisonPreviews        ProviderComparisonPreview[]
+  providerComparisonRuns            ProviderComparisonRun[]
+  historyEvidenceReplayRuns         HistoryEvidenceReplayRun[]
+  historyEvidenceReplayReceipts     HistoryEvidenceReplayReceipt[]
+  measurementSettingsMutations      MeasurementSettingsMutation[]
+  scheduleReviewReceipts            ScheduleReviewReceipt[]
+  measurementTargetEpoch            BigInt                             @default(0)
+  measurementPolicyEpoch            BigInt                             @default(0)
+  measurementPolicyConfig           Json?
   // On: DataForSEO rank tasks ask for the unaltered results page and may read a missing keyword again.
-  restoreAlteredSerpResults Boolean @default(true)
-  usageDisplaySettings Json?
-  lookupCacheTtlSeconds Int?
-  providerUiRevision               BigInt                           @default(0)
-  id                               String                           @id @default(cuid())
-  publicId                         String                           @unique
-  name                             String
+  restoreAlteredSerpResults         Boolean                            @default(true)
+  usageDisplaySettings              Json?
+  lookupCacheTtlSeconds             Int?
+  providerUiRevision                BigInt                             @default(0)
+  id                                String                             @id @default(cuid())
+  publicId                          String                             @unique
+  name                              String
   // Optional: a workspace exists before the user says which domain to track.
-  domain                           String?
-  brandAliases                     String[]                         @default([])
-  brandExcludedNames               String[]                         @default([])
-  domainRatingChecks               DomainRatingCheck[]
-  isSample                         Boolean                          @default(false)
-  trackingScope                    String                           @default("country")
-  writeMode                        ProjectWriteMode                 @default(active)
-  writeModeChangedAt               DateTime?
-  providerIncidentsRetiredThrough DateTime?
-  writeModeChangedById             String?
-  writeModeChangedBy               User?                            @relation("ProjectWriteModeChangedBy", fields: [writeModeChangedById], references: [id], onDelete: SetNull)
-  defaultForUsers                  User[]                           @relation("UserDefaultProject")
-  onboardingCompletedAt            DateTime?
-  competitorSetupOutcome           CompetitorSetupOutcome?
-  competitorSetupDecidedAt         DateTime?
-  ownerId                          String
-  owner                            User                             @relation("ProjectOwner", fields: [ownerId], references: [id], onDelete: Cascade)
-  members                          Membership[]
-  costItemProjects                 CostItemProject[]
-  keywords                         Keyword[]
-  markets                          ProjectMarket[]
-  savedKeywords                    SavedKeyword[]
-  tags                             Tag[]
-  competitors                      Competitor[]
-  competitorSuggestionDismissals   CompetitorSuggestionDismissal[]
-  defaults                         ProjectDefaults?
-  providerConnections              ProviderConnection[]
-  queuedRankCheckBatches           QueuedRankCheckBatch[]
-  aiTopics                         AiTopic[]
-  aiPrompts                        AiPrompt[]
-  aiPromptRevisions                AiPromptRevision[]
-  aiTrackingSuggestionGenerations  AiTrackingSuggestionGeneration[]
-  aiTrackingSchedules              AiTrackingSchedule[]
-  aiTrackingRuns                   AiTrackingRun[]
-  aiTrackingSamples                AiTrackingSample[]
-  aiProjectEngines                 AiProjectEngine[]
-  aiSourceTypeOverrides            AiSourceTypeOverride[]
-  aiSourcePlanItems                AiSourcePlanItem[]
-  rankCheckRuns                    RankCheckRun[]
-  checkSchedules                   CheckSchedule[]
-  backlinkSnapshots                BacklinkSnapshot[]
-  domainOverviewSnapshots          DomainOverviewSnapshot[]
-  overviewSchedule                 ProjectOverviewSchedule?
-  overviewMetricPoints             ProjectOverviewMetricPoint[]
-  keywordSerpChecks                KeywordSerpCheck[]
-  keywordResearchSnapshots         KeywordResearchSnapshot[]
-  researchHistoryPins              ResearchHistoryPin[]
-  context                          ProjectContext?
-  agentReports                     AgentReport[]
-  reportShareLinks                 AgentReportShareLink[]
-  siteAuditRuns                    SiteAuditRun[]
-  pageTrafficSnapshots             PageTrafficSnapshot[]
-  searchAnalyticsDaily             SearchAnalyticsDaily[]
-  searchAnalyticsQueryDaily        SearchAnalyticsQueryDaily[]
-  searchAnalyticsPageDaily         SearchAnalyticsPageDaily[]
-  searchAnalyticsQueryPageDaily    SearchAnalyticsQueryPageDaily[]
-  searchAnalyticsAiDaily           SearchAnalyticsAiDaily[]
-  searchAnalyticsAiPageDaily       SearchAnalyticsAiPageDaily[]
-  searchAnalyticsImports           SearchAnalyticsImport[]
-  searchAnalyticsSyncPartitions    SearchAnalyticsSyncPartition[]
-  observationRuns                  ObservationRun[]
-  searchAnalyticsRequestUsage      SearchAnalyticsRequestUsage[]
-  searchInsightsPropertyRegistry   SearchInsightsPropertyRegistry[]
-  searchInsightsWindowFacts        SearchInsightsWindowFacts[]
-  organicSessionsDaily             OrganicSessionsDaily[]
-  organicSessionsPageDaily         OrganicSessionsPageDaily[]
-  conversionDaily                  ConversionDaily[]
-  conversionGoals                  ConversionGoal[]
-  apiKeys                          ApiKey[]
-  ingestHooks                      IngestHook[]
-  auditLogs                        AuditLog[]
-  alertRules                       AlertRule[]
-  signals                          Signal[]
+  domain                            String?
+  brandAliases                      String[]                           @default([])
+  brandExcludedNames                String[]                           @default([])
+  domainRatingChecks                DomainRatingCheck[]
+  isSample                          Boolean                            @default(false)
+  trackingScope                     String                             @default("country")
+  writeMode                         ProjectWriteMode                   @default(active)
+  writeModeChangedAt                DateTime?
+  providerIncidentsRetiredThrough   DateTime?
+  writeModeChangedById              String?
+  writeModeChangedBy                User?                              @relation("ProjectWriteModeChangedBy", fields: [writeModeChangedById], references: [id], onDelete: SetNull)
+  defaultForUsers                   User[]                             @relation("UserDefaultProject")
+  onboardingCompletedAt             DateTime?
+  competitorSetupOutcome            CompetitorSetupOutcome?
+  competitorSetupDecidedAt          DateTime?
+  ownerId                           String
+  owner                             User                               @relation("ProjectOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  members                           Membership[]
+  costItemProjects                  CostItemProject[]
+  keywords                          Keyword[]
+  markets                           ProjectMarket[]
+  savedKeywords                     SavedKeyword[]
+  tags                              Tag[]
+  competitors                       Competitor[]
+  competitorSuggestionDismissals    CompetitorSuggestionDismissal[]
+  defaults                          ProjectDefaults?
+  providerConnections               ProviderConnection[]
+  queuedRankCheckBatches            QueuedRankCheckBatch[]
+  aiTopics                          AiTopic[]
+  aiPrompts                         AiPrompt[]
+  aiPromptRevisions                 AiPromptRevision[]
+  aiTrackingSuggestionGenerations   AiTrackingSuggestionGeneration[]
+  aiTrackingSchedules               AiTrackingSchedule[]
+  aiTrackingRuns                    AiTrackingRun[]
+  aiTrackingSamples                 AiTrackingSample[]
+  aiProjectEngines                  AiProjectEngine[]
+  aiSourceTypeOverrides             AiSourceTypeOverride[]
+  aiSourcePlanItems                 AiSourcePlanItem[]
+  rankCheckRuns                     RankCheckRun[]
+  checkSchedules                    CheckSchedule[]
+  backlinkSnapshots                 BacklinkSnapshot[]
+  domainOverviewSnapshots           DomainOverviewSnapshot[]
+  overviewSchedule                  ProjectOverviewSchedule?
+  overviewMetricPoints              ProjectOverviewMetricPoint[]
+  keywordSerpChecks                 KeywordSerpCheck[]
+  keywordResearchSnapshots          KeywordResearchSnapshot[]
+  researchHistoryPins               ResearchHistoryPin[]
+  context                           ProjectContext?
+  agentReports                      AgentReport[]
+  reportShareLinks                  AgentReportShareLink[]
+  siteAuditRuns                     SiteAuditRun[]
+  pageTrafficSnapshots              PageTrafficSnapshot[]
+  searchAnalyticsDaily              SearchAnalyticsDaily[]
+  searchAnalyticsQueryDaily         SearchAnalyticsQueryDaily[]
+  searchAnalyticsPageDaily          SearchAnalyticsPageDaily[]
+  searchAnalyticsQueryPageDaily     SearchAnalyticsQueryPageDaily[]
+  searchAnalyticsAiDaily            SearchAnalyticsAiDaily[]
+  searchAnalyticsAiPageDaily        SearchAnalyticsAiPageDaily[]
+  searchAnalyticsImports            SearchAnalyticsImport[]
+  searchAnalyticsSyncPartitions     SearchAnalyticsSyncPartition[]
+  observationRuns                   ObservationRun[]
+  searchAnalyticsRequestUsage       SearchAnalyticsRequestUsage[]
+  searchInsightsPropertyRegistry    SearchInsightsPropertyRegistry[]
+  searchInsightsWindowFacts         SearchInsightsWindowFacts[]
+  organicSessionsDaily              OrganicSessionsDaily[]
+  organicSessionsPageDaily          OrganicSessionsPageDaily[]
+  conversionDaily                   ConversionDaily[]
+  conversionGoals                   ConversionGoal[]
+  apiKeys                           ApiKey[]
+  ingestHooks                       IngestHook[]
+  auditLogs                         AuditLog[]
+  alertRules                        AlertRule[]
+  signals                           Signal[]
   syncPauses                        ProjectSyncPause[]
-  sitemapSnapshots                 SitemapSnapshot[]
-  pages                            ProjectPage[]
-  pageVitals                       PageVitals[]
-  pageSnapshots                    PageSnapshot[]
-  indexingDays                     PageIndexingDay[]
-  indexingSitemaps                 PageIndexingSitemap[]
-  urlPresenceChanges               UrlPresenceChange[]
-  urlPresences                     UrlPresence[]
-  webhookEndpoints                 WebhookEndpoint[]
-  slackConnection                  SlackConnection?
-  notifications                    Notification[]
-  notificationPreferences          NotificationPreference[]
-  providerIncidents                ProviderIncident[]
+  sitemapSnapshots                  SitemapSnapshot[]
+  pages                             ProjectPage[]
+  pageVitals                        PageVitals[]
+  pageSnapshots                     PageSnapshot[]
+  indexingDays                      PageIndexingDay[]
+  indexingSitemaps                  PageIndexingSitemap[]
+  urlPresenceChanges                UrlPresenceChange[]
+  urlPresences                      UrlPresence[]
+  webhookEndpoints                  WebhookEndpoint[]
+  slackConnection                   SlackConnection?
+  notifications                     Notification[]
+  notificationPreferences           NotificationPreference[]
+  providerIncidents                 ProviderIncident[]
   providerIncidentDeliveryWatermark ProviderIncidentDeliveryWatermark?
-  weeklyDigestSends                WeeklyDigestSend[]
-  savedViews                       SavedView[]
-  surfacePreferences               UserProjectSurfacePreference[]
+  weeklyDigestSends                 WeeklyDigestSend[]
+  savedViews                        SavedView[]
+  surfacePreferences                UserProjectSurfacePreference[]
   savedViewCreationRequests         SavedViewCreationRequest[]
-  invites                          Invite[]
-  migrationTokens                  MigrationToken[]
-  cloudImportJobs                  CloudImportJob[]
-  createdAt                        DateTime                         @default(now())
-  updatedAt                        DateTime                         @updatedAt
-
-  @@index([ownerId])
-  @@index([writeModeChangedById])
-  @@map("projects")
+  invites                           Invite[]
+  migrationTokens                   MigrationToken[]
+  cloudImportJobs                   CloudImportJob[]
+  createdAt                         DateTime                           @default(now())
+  updatedAt                         DateTime                           @updatedAt
 
   business_assignment_heads         BusinessAssignmentHead[]
   business_assignment_revisions     BusinessAssignmentRevision[]
@@ -857,8 +853,11 @@ model Project {
   local_monitor_schedule_intents    LocalMonitorScheduleIntent[]
   local_monitors                    LocalMonitor[]
   local_original_submit_proofs      LocalOriginalSubmitProof[]
-}
 
+  @@index([ownerId])
+  @@index([writeModeChangedById])
+  @@map("projects")
+}
 
 model Membership {
   id                  String    @id @default(cuid())
@@ -930,75 +929,75 @@ model ProjectMarket {
   createdAt            DateTime                   @default(now())
   updatedAt            DateTime                   @updatedAt
 
+  business_assignment_heads BusinessAssignmentHead[]
+
   @@unique([projectId, locationId])
+  @@unique([projectId, id], map: "project_markets_scope_business_key")
   @@index([projectId, status, createdAt, id])
   @@index([locationId])
-  @@unique([projectId, id], map: "project_markets_scope_business_key")
   @@map("project_markets")
-
-  business_assignment_heads BusinessAssignmentHead[]
 }
 
 // The legacy expression index remains for its existing consumers. textNormalized is a
 // migration-owned stored generated column, represented with dbgenerated for Prisma 7.
 model Keyword {
-  providerComparisonPreviews ProviderComparisonPreview[]
-  providerComparisonRuns ProviderComparisonRun[]
+  providerComparisonPreviews    ProviderComparisonPreview[]
+  providerComparisonRuns        ProviderComparisonRun[]
   historyEvidenceReplayReceipts HistoryEvidenceReplayReceipt[]
-  measurementSnapshotRequests MeasurementSnapshotRequestBinding[]
-  measurementTargetEpoch BigInt @default(0)
-  measurementPolicyEpoch BigInt @default(0)
-  measurementTargets MeasurementTargetRevision[]
-  measurementPolicies MeasurementPolicyRevision[]
-  measurementHead MeasurementDefinitionHead?
-  measurementBindings MeasurementExecutionBinding[]
-  id                   String                   @id @default(cuid())
-  publicId             String                   @unique
-  projectId            String
-  text                 String
-  textNormalized       String?                  @default(dbgenerated("lower((regexp_replace(text, '^[\t\n\u000b\u000c\r    -     　﻿]+|[\t\n\u000b\u000c\r    -     　﻿]+$'::text, ''::text, 'g'::text) COLLATE \"en-US-x-icu\"))"))
-  location             String
-  locationId           String
-  device               Device                   @default(desktop)
-  checkScheduleId      String?
-  targetUrl            String?
-  topic                String?
-  intent               String?
-  project              Project                  @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  locationRef          Location                 @relation(fields: [locationId], references: [id], onDelete: Restrict)
-  checkSchedule        CheckSchedule?           @relation(fields: [checkScheduleId], references: [id], onDelete: SetNull, onUpdate: NoAction)
-  tags                 KeywordTag[]
-  schedule             KeywordSchedule?
-  dispatchState        KeywordDispatchState?
-  queuedRankCheckTasks QueuedRankCheckTask[]
-  rankChecks           RankCheck[]
-  rankCheckRunItems    RankCheckRunItem[]
-  trafficSnapshots     KeywordTrafficSnapshot[]
-  alertTargets         AlertRuleTarget[]
-  triggeredAlerts      TriggeredAlert[]
-  signals              Signal[]
-  archivedAt           DateTime?
-  createdAt            DateTime                 @default(now())
-  updatedAt            DateTime                 @updatedAt
+  measurementSnapshotRequests   MeasurementSnapshotRequestBinding[]
+  measurementTargetEpoch        BigInt                              @default(0)
+  measurementPolicyEpoch        BigInt                              @default(0)
+  measurementTargets            MeasurementTargetRevision[]
+  measurementPolicies           MeasurementPolicyRevision[]
+  measurementHead               MeasurementDefinitionHead?
+  measurementBindings           MeasurementExecutionBinding[]
+  id                            String                              @id @default(cuid())
+  publicId                      String                              @unique
+  projectId                     String
+  text                          String
+  textNormalized                String?                             @default(dbgenerated("lower((regexp_replace(text, '^[\t\n\u000b\u000c\r    -     　﻿]+|[\t\n\u000b\u000c\r    -     　﻿]+$'::text, ''::text, 'g'::text) COLLATE \"en-US-x-icu\"))"))
+  location                      String
+  locationId                    String
+  device                        Device                              @default(desktop)
+  checkScheduleId               String?
+  targetUrl                     String?
+  topic                         String?
+  intent                        String?
+  project                       Project                             @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  locationRef                   Location                            @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  checkSchedule                 CheckSchedule?                      @relation(fields: [checkScheduleId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  tags                          KeywordTag[]
+  schedule                      KeywordSchedule?
+  dispatchState                 KeywordDispatchState?
+  queuedRankCheckTasks          QueuedRankCheckTask[]
+  rankChecks                    RankCheck[]
+  rankCheckRunItems             RankCheckRunItem[]
+  trafficSnapshots              KeywordTrafficSnapshot[]
+  alertTargets                  AlertRuleTarget[]
+  triggeredAlerts               TriggeredAlert[]
+  signals                       Signal[]
+  archivedAt                    DateTime?
+  createdAt                     DateTime                            @default(now())
+  updatedAt                     DateTime                            @updatedAt
+
+  business_assignment_heads                                           BusinessAssignmentHead[]
+  check_schedules_keywords_projectId_checkScheduleIdTocheck_schedules CheckSchedule?           @relation("keywords_projectId_checkScheduleIdTocheck_schedules", fields: [projectId, checkScheduleId], references: [projectId, id], onDelete: NoAction, onUpdate: NoAction, map: "measurement_keyword_schedule_project")
+  local_measurement_targets                                           LocalMeasurementTarget[]
+  local_monitor_keywords                                              LocalMonitorKeyword[]
 
   @@unique([projectId, text, locationId, device])
+  @@unique([projectId, id], map: "keywords_scope_business_key")
   @@index([projectId])
   @@index([projectId, textNormalized])
   @@index([projectId, topic])
   @@index([locationId])
   @@index([checkScheduleId])
-  @@unique([projectId, id], map: "keywords_scope_business_key")
   @@map("keywords")
-
-  business_assignment_heads                                           BusinessAssignmentHead[]
-  check_schedules_keywords_projectId_checkScheduleIdTocheck_schedules CheckSchedule?                      @relation("keywords_projectId_checkScheduleIdTocheck_schedules", fields: [projectId, checkScheduleId], references: [projectId, id], onDelete: NoAction, onUpdate: NoAction, map: "measurement_keyword_schedule_project")
-  local_measurement_targets                                           LocalMeasurementTarget[]
-  local_monitor_keywords                                              LocalMonitorKeyword[]
 }
 
 model SavedKeyword {
-  id             String   @id @default(cuid())
-  publicId       String   @unique
+  id             String             @id @default(cuid())
+  publicId       String             @unique
   projectId      String
   text           String
   normalizedText String
@@ -1010,11 +1009,11 @@ model SavedKeyword {
   cpc            Float?
   intent         String?
   trend          Json?
-  variantCount   Int      @default(0)
+  variantCount   Int                @default(0)
   sourceSeed     String?
   source         SavedKeywordSource @default(manual)
-  savedAt        DateTime @default(now())
-  project        Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  savedAt        DateTime           @default(now())
+  project        Project            @relation(fields: [projectId], references: [id], onDelete: Cascade)
 
   @@unique([projectId, normalizedText, location, countryCode, languageCode], map: "saved_keywords_market_pair_key")
   @@index([projectId, savedAt])
@@ -1022,7 +1021,7 @@ model SavedKeyword {
 }
 
 model Location {
-  measurementEpoch BigInt @default(0)
+  measurementEpoch BigInt            @default(0)
   id               String            @id @default(cuid())
   kind             LocationKind
   displayName      String
@@ -1146,37 +1145,37 @@ model KeywordSchedule {
 }
 
 model CheckSchedule {
-  measurementEpoch BigInt @default(0)
-  @@unique([projectId,id], map: "measurement_check_schedule_project_id")
-  id             String             @id @default(cuid())
-  publicId       String             @unique
-  projectId      String
-  project        Project            @relation(fields: [projectId], references: [id], onDelete: Cascade, onUpdate: NoAction)
-  name           String
-  archivedAt     DateTime?
-  frequency      RankCheckFrequency
-  cronExpression String?
+  measurementEpoch         BigInt                            @default(0)
+  id                       String                            @id @default(cuid())
+  publicId                 String                            @unique
+  projectId                String
+  project                  Project                           @relation(fields: [projectId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  name                     String
+  archivedAt               DateTime?
+  frequency                RankCheckFrequency
+  cronExpression           String?
   /// Local time in 24-hour HH:mm format.
-  timeOfDay      String?
+  timeOfDay                String?
   /// Null uses the project time zone.
-  timezone       String?
-  jitterMinutes  Int                @default(60)
-  serpDepth      Int?
+  timezone                 String?
+  jitterMinutes            Int                               @default(60)
+  serpDepth                Int?
   /// Null uses the project provider policy.
-  providerPolicy String?
-  enabled        Boolean            @default(true)
-  keywords       Keyword[]
-  rankCheckRuns  RankCheckRun[]
+  providerPolicy           String?
+  enabled                  Boolean                           @default(true)
+  keywords                 Keyword[]
+  rankCheckRuns            RankCheckRun[]
   legacyMeasurementDefault MeasurementLegacyScheduleDefault? @ignore
-  createdAt      DateTime           @default(now())
-  updatedAt      DateTime           @updatedAt
-
-  @@index([projectId])
-  @@index([projectId, archivedAt])
-  @@map("check_schedules")
+  createdAt                DateTime                          @default(now())
+  updatedAt                DateTime                          @updatedAt
 
   keywords_keywords_projectId_checkScheduleIdTocheck_schedules Keyword[]                    @relation("keywords_projectId_checkScheduleIdTocheck_schedules")
   local_monitor_schedule_intents                               LocalMonitorScheduleIntent[]
+
+  @@unique([projectId, id], map: "measurement_check_schedule_project_id")
+  @@index([projectId])
+  @@index([projectId, archivedAt])
+  @@map("check_schedules")
 }
 
 model KeywordDispatchState {
@@ -1190,68 +1189,68 @@ model KeywordDispatchState {
 
 model RankCheck {
   historyEvidenceReplayReceipts HistoryEvidenceReplayReceipt[]
-  definitionExecutionToken String?
-  definitionWorkflowId String?
-  definitionExecutionPrincipal Json?
-  measurementSnapshotRequests MeasurementSnapshotRequestBinding[]
-  measurementBindings MeasurementExecutionBinding[]
-  @@unique([keywordId,id], map: "measurement_rank_check_keyword_id")
-  id                   String               @id @default(cuid())
-  publicId             String               @unique
-  keywordId            String
-  keyword              Keyword              @relation(fields: [keywordId], references: [id], onDelete: Cascade)
-  position             Int?
-  previousPosition     Int?
-  rankingUrl           String?
-  expectedUrlAtCheck   String?
+  definitionExecutionToken      String?
+  definitionWorkflowId          String?
+  definitionExecutionPrincipal  Json?
+  measurementSnapshotRequests   MeasurementSnapshotRequestBinding[]
+  measurementBindings           MeasurementExecutionBinding[]
+  id                            String                              @id @default(cuid())
+  publicId                      String                              @unique
+  keywordId                     String
+  keyword                       Keyword                             @relation(fields: [keywordId], references: [id], onDelete: Cascade)
+  position                      Int?
+  previousPosition              Int?
+  rankingUrl                    String?
+  expectedUrlAtCheck            String?
   /// Allowed values: "running", "completed", "failed", "deferred".
-  status               String               @default("completed")
-  error                String?
-  errorCode            String?
-  checkedAt            DateTime             @default(now())
-  provider             String
+  status                        String                              @default("completed")
+  error                         String?
+  errorCode                     String?
+  checkedAt                     DateTime                            @default(now())
+  provider                      String
   /// Allowed values when set: "scheduled", "manual".
-  trigger              String?
+  trigger                       String?
   /// Legacy Temporal schedule ID written by rank-check activities, not a CheckSchedule ID.
-  scheduleId           String?
-  runId                String?
-  run                  RankCheckRun?        @relation(fields: [runId], references: [id], onDelete: SetNull, onUpdate: NoAction)
-  runItem              RankCheckRunItem?
-  workflowRunId        String?
-  scheduledAt          DateTime?
-  startedAt            DateTime?
-  finishedAt           DateTime?
+  scheduleId                    String?
+  runId                         String?
+  run                           RankCheckRun?                       @relation(fields: [runId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  runItem                       RankCheckRunItem?
+  workflowRunId                 String?
+  scheduledAt                   DateTime?
+  startedAt                     DateTime?
+  finishedAt                    DateTime?
   /// Original terminal persistence time; never changed by recovery.
-  terminalPersistedAt  DateTime?
-  comparisonAllowed    Boolean?
+  terminalPersistedAt           DateTime?
+  comparisonAllowed             Boolean?
   /// Applied restore marker shared by notifications, tray and digest.
-  recoveryRestoredAt    DateTime?
-  deferredReason       String?
-  requestedDepth       Int?
-  normalizationVersion String?              @default("v1")
-  costCents            Decimal?             @db.Decimal(10, 4)
-  estimatedCostCents   Decimal?             @db.Decimal(10, 4)
-  billingUnits         Int?
+  recoveryRestoredAt            DateTime?
+  deferredReason                String?
+  requestedDepth                Int?
+  normalizationVersion          String?                             @default("v1")
+  costCents                     Decimal?                            @db.Decimal(10, 4)
+  estimatedCostCents            Decimal?                            @db.Decimal(10, 4)
+  billingUnits                  Int?
   /// Compact top-100 organic snapshot as [{ domain, position }]. Null means unavailable or legacy.
-  organicRanks         Json?
-  raw                  Json?
-  attempts             Json?
-  viaFallback          Boolean              @default(false)
-  degradedToCountry    Boolean              @default(false)
+  organicRanks                  Json?
+  raw                           Json?
+  attempts                      Json?
+  viaFallback                   Boolean                             @default(false)
+  degradedToCountry             Boolean                             @default(false)
   /// Finish time captured before recovery changes the check. Null on legacy rows.
-  preRecoveryFinishedAt DateTime?
+  preRecoveryFinishedAt         DateTime?
   /// Written when recovery is enqueued or a waiting candidate is stored. Null until then.
-  recoveryProvenance   Json?
-  partialEvidence      ProviderPartialEvidence[]
-  attemptCount         Int                  @default(1)
-  triggeredAlerts       TriggeredAlert[]
-  alertEvaluationIntent AlertEvaluationIntent?
-  queuedTasks           QueuedRankCheckTask[]
-  recoveryResult       RankCheckResultEvidence?
-  observationRun       ObservationRun?
-  createdAt            DateTime             @default(now())
-  updatedAt            DateTime             @updatedAt
+  recoveryProvenance            Json?
+  partialEvidence               ProviderPartialEvidence[]
+  attemptCount                  Int                                 @default(1)
+  triggeredAlerts               TriggeredAlert[]
+  alertEvaluationIntent         AlertEvaluationIntent?
+  queuedTasks                   QueuedRankCheckTask[]
+  recoveryResult                RankCheckResultEvidence?
+  observationRun                ObservationRun?
+  createdAt                     DateTime                            @default(now())
+  updatedAt                     DateTime                            @updatedAt
 
+  @@unique([keywordId, id], map: "measurement_rank_check_keyword_id")
   @@unique([keywordId, checkedAt])
   @@index([keywordId, checkedAt(sort: Desc), id(sort: Desc)])
   @@index([checkedAt])
@@ -1268,63 +1267,63 @@ model RankCheck {
 
 model RankCheckRun {
   definitionExecutionOrigin Json?
-  recoveryGrant           RankCheckRunRecoveryGrant?
+  recoveryGrant             RankCheckRunRecoveryGrant?
   /// Removed from user-facing history; retained for scheduler idempotency and accounting.
-  deletedAt               DateTime?
-  id                      String                 @id @default(cuid())
-  publicId                String                 @unique
-  projectId               String
-  project                 Project                @relation(fields: [projectId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  deletedAt                 DateTime?
+  id                        String                     @id @default(cuid())
+  publicId                  String                     @unique
+  projectId                 String
+  project                   Project                    @relation(fields: [projectId], references: [id], onDelete: Cascade, onUpdate: NoAction)
   /// Allowed values: "manual", "scheduled", "api", "retry".
-  trigger                 String
+  trigger                   String
   /// ProviderRequestSource of the launcher; null for legacy rows.
-  source                  String?
-  credentialKind          String?
-  credentialId            String?
+  source                    String?
+  credentialKind            String?
+  credentialId              String?
   /// Allowed values: "single", "selected", "filter", "all", "scheduled_due", "retry_failed", "rerun", "legacy_schedule".
-  selectionKind           String
-  selectionSpec           Json
-  selectionHash           String
-  idempotencyKey          String?
+  selectionKind             String
+  selectionSpec             Json
+  selectionHash             String
+  idempotencyKey            String?
   /// Allowed values: "planned", "blocked", "queued", "running", "cancelling", "completed", "cancelled".
-  status                  String                 @default("queued")
+  status                    String                     @default("queued")
   /// Allowed values when set: "succeeded", "partial", "failed", "deferred".
-  outcome                 String?
-  blockedReason           String?
+  outcome                   String?
+  blockedReason             String?
   /// Original blocker when an unmaterialized scheduled occurrence expires.
-  expiryBlockedReason     String?
-  requestedCount          Int                    @default(0)
-  totalCount              Int                    @default(0)
-  skippedCount            Int                    @default(0)
-  completedCount          Int                    @default(0)
-  failedCount             Int                    @default(0)
-  deferredCount           Int                    @default(0)
-  cancelledCount          Int                    @default(0)
-  keywordCount            Int                    @default(0)
-  targetCount             Int                    @default(0)
-  estimatedCostCents      Int                    @default(0)
-  costCents               Int                    @default(0)
-  requestedById           String?
-  requestedBy             User?                  @relation("RankCheckRunRequestedBy", fields: [requestedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
-  checkScheduleId         String?
-  checkSchedule           CheckSchedule?         @relation(fields: [checkScheduleId], references: [id], onDelete: SetNull, onUpdate: NoAction)
-  plannedFor              DateTime?
-  launchedAt              DateTime?
-  claimedAt               DateTime?
-  startedAt               DateTime?
-  finishedAt              DateTime?
-  parentRunId             String?
-  parentRun               RankCheckRun?          @relation("RankCheckRunParent", fields: [parentRunId], references: [id], onDelete: SetNull, onUpdate: NoAction)
-  childRuns               RankCheckRun[]         @relation("RankCheckRunParent")
+  expiryBlockedReason       String?
+  requestedCount            Int                        @default(0)
+  totalCount                Int                        @default(0)
+  skippedCount              Int                        @default(0)
+  completedCount            Int                        @default(0)
+  failedCount               Int                        @default(0)
+  deferredCount             Int                        @default(0)
+  cancelledCount            Int                        @default(0)
+  keywordCount              Int                        @default(0)
+  targetCount               Int                        @default(0)
+  estimatedCostCents        Int                        @default(0)
+  costCents                 Int                        @default(0)
+  requestedById             String?
+  requestedBy               User?                      @relation("RankCheckRunRequestedBy", fields: [requestedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  checkScheduleId           String?
+  checkSchedule             CheckSchedule?             @relation(fields: [checkScheduleId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  plannedFor                DateTime?
+  launchedAt                DateTime?
+  claimedAt                 DateTime?
+  startedAt                 DateTime?
+  finishedAt                DateTime?
+  parentRunId               String?
+  parentRun                 RankCheckRun?              @relation("RankCheckRunParent", fields: [parentRunId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  childRuns                 RankCheckRun[]             @relation("RankCheckRunParent")
   /// Allowed values when set: "retry_failed", "retry_deferred", "rerun".
-  parentRelation          String?
-  orchestrationWorkflowId String?                @unique
-  items                   RankCheckRunItem[]
-  rankChecks              RankCheck[]
-  trayDismissals          RunTrayDismissal[]
-  queuedRankCheckBatches  QueuedRankCheckBatch[]
-  createdAt               DateTime               @default(now())
-  updatedAt               DateTime               @updatedAt
+  parentRelation            String?
+  orchestrationWorkflowId   String?                    @unique
+  items                     RankCheckRunItem[]
+  rankChecks                RankCheck[]
+  trayDismissals            RunTrayDismissal[]
+  queuedRankCheckBatches    QueuedRankCheckBatch[]
+  createdAt                 DateTime                   @default(now())
+  updatedAt                 DateTime                   @updatedAt
 
   @@unique([projectId, idempotencyKey])
   @@index([projectId, startedAt, id])
@@ -1335,7 +1334,7 @@ model RankCheckRun {
 }
 
 model RankCheckRunItem {
-  definitionIntent Json?
+  definitionIntent   Json?
   id                 String             @id @default(cuid())
   runId              String
   run                RankCheckRun       @relation(fields: [runId], references: [id], onDelete: Cascade, onUpdate: NoAction)
@@ -1368,38 +1367,38 @@ model RankCheckRunItem {
 }
 
 model ObservationRun {
-  definitionBindingId String?
-  definitionBinding           MeasurementExecutionBinding? @relation(fields: [projectId, definitionBindingId], references: [projectId, id], onDelete: NoAction, onUpdate: NoAction, map: "measurement_observation_binding_fk")
-  @@index([definitionBindingId], map: "measurement_observation_binding_index")
-  id              String            @id @default(cuid())
-  rankCheckId     String?           @unique
-  rankCheck       RankCheck?        @relation(fields: [rankCheckId], references: [id], onDelete: Cascade)
-  neutralExecutionItemId String?   @unique
-  projectId       String
-  project         Project           @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  provider        String
+  definitionBindingId    String?
+  definitionBinding      MeasurementExecutionBinding? @relation(fields: [projectId, definitionBindingId], references: [projectId, id], onDelete: NoAction, onUpdate: NoAction, map: "measurement_observation_binding_fk")
+  id                     String                       @id @default(cuid())
+  rankCheckId            String?                      @unique
+  rankCheck              RankCheck?                   @relation(fields: [rankCheckId], references: [id], onDelete: Cascade)
+  neutralExecutionItemId String?                      @unique
+  projectId              String
+  project                Project                      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  provider               String
   /// Allowed values: "web_serp", "maps", "local_finder"; capability admission is separate.
-  surface         String
+  surface                String
   /// Allowed values: "google".
-  engine          String
+  engine                 String
   /// Request as sent: { depth, stopOnMatch, findTargetsIn, forcedAiOverview }.
-  requestPolicy   Json
+  requestPolicy          Json
   /// Allowed values: "complete", "truncated_by_stop_on_match", "unknown".
-  completeness    String
+  completeness           String
   /// Requested scope as { location, language, device }.
-  configuredScope Json
+  configuredScope        Json
   /// Provider-proven effective scope; absent proof remains unknown.
-  effectiveScope  Json?
-  executedAt      DateTime
-  items           ObservationItem[]
-  createdAt       DateTime          @default(now())
-
-  @@index([projectId, executedAt(sort: Desc)])
-  @@unique([projectId, id], map: "observation_runs_scope_business_key")
-  @@map("observation_runs")
+  effectiveScope         Json?
+  executedAt             DateTime
+  items                  ObservationItem[]
+  createdAt              DateTime                     @default(now())
 
   business_match_heads        BusinessMatchHead[]
-  local_measurement_run_items LocalMeasurementRunItem?     @relation(fields: [projectId, neutralExecutionItemId], references: [projectId, id], onDelete: Cascade, onUpdate: NoAction, map: "observation_runs_neutral_project_fk")
+  local_measurement_run_items LocalMeasurementRunItem? @relation(fields: [projectId, neutralExecutionItemId], references: [projectId, id], onDelete: Cascade, onUpdate: NoAction, map: "observation_runs_neutral_project_fk")
+
+  @@unique([projectId, id], map: "observation_runs_scope_business_key")
+  @@index([definitionBindingId], map: "measurement_observation_binding_index")
+  @@index([projectId, executedAt(sort: Desc)])
+  @@map("observation_runs")
 }
 
 model ObservationItem {
@@ -1436,11 +1435,11 @@ model ObservationItem {
   rawFragment      Json
   createdAt        DateTime       @default(now())
 
-  @@index([observationRunId, resultKind])
-  @@unique([id, observationRunId], map: "observation_items_scope_business_key")
-  @@map("observation_items")
-
   business_match_heads BusinessMatchHead[]
+
+  @@unique([id, observationRunId], map: "observation_items_scope_business_key")
+  @@index([observationRunId, resultKind])
+  @@map("observation_items")
 }
 
 model RankCheckRawPurgeProgress {
@@ -1462,40 +1461,40 @@ model RankCheckRawPurgeProgress {
 }
 
 model QueuedRankCheckBatch {
-  definitionWorkflowId String?
+  definitionWorkflowId    String?
   definitionWorkflowRunId String?
-  id              String                @id
-  projectId       String
-  project         Project               @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  runId           String?
-  run             RankCheckRun?         @relation(fields: [runId], references: [id], onDelete: SetNull, onUpdate: NoAction)
-  connectionId    String?
-  connection      ProviderConnection?   @relation(fields: [connectionId], references: [id], onDelete: SetNull)
-  provider        String                @default("dataforseo")
-  priority        String
-  state           String
+  id                      String                 @id
+  projectId               String
+  project                 Project                @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  runId                   String?
+  run                     RankCheckRun?          @relation(fields: [runId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  connectionId            String?
+  connection              ProviderConnection?    @relation(fields: [connectionId], references: [id], onDelete: SetNull)
+  provider                String                 @default("dataforseo")
+  priority                String
+  state                   String
   /// ProviderRequestSource of the request that queued the batch.
-  source          String?
+  source                  String?
   /// "manual" | "scheduled".
-  trigger         String?
-  credentialKind  String?
-  credentialId    String?
-  claimedAt       DateTime
-  queueDeadlineAt DateTime
-  submittedAt     DateTime?
-  ambiguousAt     DateTime?
-  terminalAt      DateTime?
-  expiresAt       DateTime?
-  error           String?
+  trigger                 String?
+  credentialKind          String?
+  credentialId            String?
+  claimedAt               DateTime
+  queueDeadlineAt         DateTime
+  submittedAt             DateTime?
+  ambiguousAt             DateTime?
+  terminalAt              DateTime?
+  expiresAt               DateTime?
+  error                   String?
   /// Set on the one batch that repeats checks from a parent batch.
-  parentBatchId   String?
+  parentBatchId           String?
   /// Prepared by code that quoted a second read. Older rows stay false.
-  secondReadAllowed Boolean @default(false)
-  parentBatch     QueuedRankCheckBatch? @relation("QueuedSecondReadBatch", fields: [parentBatchId], references: [id], onDelete: SetNull)
-  childBatches    QueuedRankCheckBatch[] @relation("QueuedSecondReadBatch")
-  tasks           QueuedRankCheckTask[]
-  createdAt       DateTime              @default(now())
-  updatedAt       DateTime              @updatedAt
+  secondReadAllowed       Boolean                @default(false)
+  parentBatch             QueuedRankCheckBatch?  @relation("QueuedSecondReadBatch", fields: [parentBatchId], references: [id], onDelete: SetNull)
+  childBatches            QueuedRankCheckBatch[] @relation("QueuedSecondReadBatch")
+  tasks                   QueuedRankCheckTask[]
+  createdAt               DateTime               @default(now())
+  updatedAt               DateTime               @updatedAt
 
   @@index([parentBatchId])
   @@index([projectId, createdAt])
@@ -1506,35 +1505,35 @@ model QueuedRankCheckBatch {
 }
 
 model QueuedRankCheckTask {
-  measurementBindings MeasurementExecutionBinding[]
-  @@unique([keywordId,id], map: "measurement_queued_task_keyword_id")
-  id                        String               @id
+  measurementBindings       MeasurementExecutionBinding[]
+  id                        String                        @id
   batchId                   String
-  batch                     QueuedRankCheckBatch @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  batch                     QueuedRankCheckBatch          @relation(fields: [batchId], references: [id], onDelete: Cascade)
   keywordId                 String
-  keyword                   Keyword              @relation(fields: [keywordId], references: [id], onDelete: Cascade)
+  keyword                   Keyword                       @relation(fields: [keywordId], references: [id], onDelete: Cascade)
   rankCheckId               String
-  rankCheck                 RankCheck            @relation(fields: [rankCheckId], references: [id], onDelete: Cascade)
+  rankCheck                 RankCheck                     @relation(fields: [rankCheckId], references: [id], onDelete: Cascade)
   /// 1 is the first provider task for the check. 2 is its single repeat.
-  readOrdinal               Int                  @default(1) @db.SmallInt
+  readOrdinal               Int                           @default(1) @db.SmallInt
   /// The first-read task this repeat belongs to. Null on the first read.
   firstReadTaskId           String?
   /// First-read result held until the repeat is collected or skipped.
   readSnapshot              Json?
-  providerTaskId            String?              @unique
+  providerTaskId            String?                       @unique
   providerTag               String?
   meteringContext           Json?
   recoveryContextHash       String?
   state                     String
-  costCents                 Decimal?             @db.Decimal(10, 4)
+  costCents                 Decimal?                      @db.Decimal(10, 4)
   /// Provider cost recovery state: evidence for a recovered cost or the operator-facing reason it is unavailable.
   costEvidence              Json?
   error                     String?
-  persistenceLeaseOwner     String?              @unique
+  persistenceLeaseOwner     String?                       @unique
   persistenceLeaseExpiresAt DateTime?
-  createdAt                 DateTime             @default(now())
-  updatedAt                 DateTime             @updatedAt
+  createdAt                 DateTime                      @default(now())
+  updatedAt                 DateTime                      @updatedAt
 
+  @@unique([keywordId, id], map: "measurement_queued_task_keyword_id")
   @@unique([rankCheckId, readOrdinal])
   @@unique([batchId, keywordId, readOrdinal])
   @@index([batchId, state])
@@ -1613,11 +1612,11 @@ model InstanceSetting {
 }
 
 model InstanceMailConfig {
-  id                 String   @id
-  provider           String
-  sender             String
-  credentialsCipher  String
-  updatedAt          DateTime @updatedAt
+  id                String   @id
+  provider          String
+  sender            String
+  credentialsCipher String
+  updatedAt         DateTime @updatedAt
 
   @@map("instance_mail_config")
 }
@@ -1749,44 +1748,43 @@ model KeywordTrafficSnapshot {
 }
 
 model ProviderConnection {
-  modelPlaygroundColumns ModelPlaygroundColumn[]
-  recoveryAccount ProviderConnectionRecovery?
-  accountIncidents ProviderAccountIncident[]
-  blockedAttempts ProviderBlockedAttempt[]
-  providerUiRevision                         BigInt                   @default(0)
-  id                                          String                   @id @default(cuid())
-  publicId                                    String                   @unique
-  projectId                                   String
-  project                                     Project                  @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  kind                                        ProviderKind
-  provider                                    String
-  status                                      ProviderStatus
-  priority                                    Int                      @default(100)
-  enabled                                     Boolean                  @default(true)
-  credentialsEncrypted                        String?
-  credentialSource                            ProviderCredentialSource @default(own)
+  modelPlaygroundColumns      ModelPlaygroundColumn[]
+  recoveryAccount             ProviderConnectionRecovery?
+  accountIncidents            ProviderAccountIncident[]
+  blockedAttempts             ProviderBlockedAttempt[]
+  providerUiRevision          BigInt                      @default(0)
+  id                          String                      @id @default(cuid())
+  publicId                    String                      @unique
+  projectId                   String
+  project                     Project                     @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  kind                        ProviderKind
+  provider                    String
+  status                      ProviderStatus
+  priority                    Int                         @default(100)
+  enabled                     Boolean                     @default(true)
+  credentialsEncrypted        String?
+  credentialSource            ProviderCredentialSource    @default(own)
   /// Own-keys budget for the app surface (app and schedules), in the provider catalog unit.
   /// Credits budget for the app surface, in cents of charged credits price. Null = no budget.
   /// Credits budget for the programmatic surface, in cents of charged credits price. Null = no budget.
-  rates                                       ProviderConnectionRate[]
-  queuedRankCheckBatches                      QueuedRankCheckBatch[]
-  lastUsedAt                                  DateTime?
-  firstSyncRequestedAt                        DateTime?
-  firstSyncStartedAt                          DateTime?
-  firstSyncFinishedAt                         DateTime?
-  analyticsDataSyncedAt                       DateTime?
-  createdAt                                   DateTime                 @default(now())
-  updatedAt                                   DateTime                 @updatedAt
+  rates                       ProviderConnectionRate[]
+  queuedRankCheckBatches      QueuedRankCheckBatch[]
+  lastUsedAt                  DateTime?
+  firstSyncRequestedAt        DateTime?
+  firstSyncStartedAt          DateTime?
+  firstSyncFinishedAt         DateTime?
+  analyticsDataSyncedAt       DateTime?
+  createdAt                   DateTime                    @default(now())
+  updatedAt                   DateTime                    @updatedAt
+  local_measurement_run_items LocalMeasurementRunItem[]
 
   @@unique([projectId, provider])
+  @@unique([projectId, id], map: "provider_connections_project_id_local_unique")
   @@index([projectId])
   @@index([projectId, kind, priority])
   @@index([kind, firstSyncFinishedAt, firstSyncStartedAt, firstSyncRequestedAt], map: "provider_connections_first_sync_intent_idx")
   // Migration-only partial index: firstSyncStartedAt for pending worker intents.
   @@map("provider_connections")
-
-  @@unique([projectId, id], map: "provider_connections_project_id_local_unique")
-  local_measurement_run_items LocalMeasurementRunItem[]
 }
 
 model ProviderConnectionRate {
@@ -1827,23 +1825,23 @@ model PageTrafficSnapshot {
 }
 
 model ApiKey {
-  id         String    @id @default(cuid())
-  publicId   String    @unique
-  projectId  String
-  project    Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  name       String
-  hashedKey  String    @unique
-  prefix     String
-  scopes     String[]  @default(["read", "write", "admin"])
+  id          String    @id @default(cuid())
+  publicId    String    @unique
+  projectId   String
+  project     Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  name        String
+  hashedKey   String    @unique
+  prefix      String
+  scopes      String[]  @default(["read", "write", "admin"])
   /// The person whose current project role caps what this key can do. Null after that
   /// person's account is deleted, which leaves the key without rights.
   createdById String?
   createdBy   User?     @relation("ApiKeyCreator", fields: [createdById], references: [id], onDelete: SetNull)
-  expiresAt  DateTime?
-  lastUsedAt DateTime?
-  revokedAt  DateTime?
-  createdAt  DateTime  @default(now())
-  updatedAt  DateTime  @updatedAt
+  expiresAt   DateTime?
+  lastUsedAt  DateTime?
+  revokedAt   DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
 
   @@index([projectId])
   @@index([prefix])
@@ -1944,22 +1942,22 @@ model AuditLog {
 }
 
 model Signal {
-  id          String         @id @default(cuid())
-  publicId    String         @unique
-  projectId   String
-  project     Project        @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  keywordId   String?
-  keyword     Keyword?       @relation(fields: [keywordId], references: [id], onDelete: SetNull)
-  source      SignalSource
-  type        String
-  severity    SignalSeverity @default(info)
-  url         String?
-  payload     Json?
-  happenedAt  DateTime       @default(now())
-  createdById String?
-  createdBy   User?          @relation("SignalCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  id           String         @id @default(cuid())
+  publicId     String         @unique
+  projectId    String
+  project      Project        @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  keywordId    String?
+  keyword      Keyword?       @relation(fields: [keywordId], references: [id], onDelete: SetNull)
+  source       SignalSource
+  type         String
+  severity     SignalSeverity @default(info)
+  url          String?
+  payload      Json?
+  happenedAt   DateTime       @default(now())
+  createdById  String?
+  createdBy    User?          @relation("SignalCreator", fields: [createdById], references: [id], onDelete: SetNull)
   pageSnapshot PageSnapshot?
-  createdAt   DateTime       @default(now())
+  createdAt    DateTime       @default(now())
 
   @@index([projectId, happenedAt(sort: Desc)])
   @@index([projectId, source, happenedAt])
@@ -2325,22 +2323,22 @@ model SlackConnection {
 }
 
 model SavedView {
-  id          String   @id @default(cuid())
-  publicId    String   @unique
-  projectId   String
-  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  createdById String?
-  createdBy   User?    @relation("SavedViewCreator", fields: [createdById], references: [id], onDelete: SetNull)
-  visibility  SavedViewVisibility @default(project)
-  ownerId     String?
-  owner       User?    @relation("SavedViewOwner", fields: [ownerId], references: [id], onDelete: Cascade)
-  revision    Int      @default(1)
-  name        String
+  id               String                         @id @default(cuid())
+  publicId         String                         @unique
+  projectId        String
+  project          Project                        @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  createdById      String?
+  createdBy        User?                          @relation("SavedViewCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  visibility       SavedViewVisibility            @default(project)
+  ownerId          String?
+  owner            User?                          @relation("SavedViewOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  revision         Int                            @default(1)
+  name             String
   /// Product surface that owns this view. Existing rows default to keyword views.
-  surface     String   @default("keywords")
-  config      Json
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  surface          String                         @default("keywords")
+  config           Json
+  createdAt        DateTime                       @default(now())
+  updatedAt        DateTime                       @updatedAt
   personalDefaults UserProjectSurfacePreference[]
   creationRequests SavedViewCreationRequest[]
 
@@ -2350,21 +2348,21 @@ model SavedView {
 }
 
 model UserProjectSurfacePreference {
-  id                 String    @id @default(cuid())
-  userId             String
-  user               User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  projectId          String
-  project            Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  surface            String
-  revision           Int       @default(1)
-  schemaVersion      Int       @default(1)
-  defaultSavedViewId  String?
+  id                       String     @id @default(cuid())
+  userId                   String
+  user                     User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projectId                String
+  project                  Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  surface                  String
+  revision                 Int        @default(1)
+  schemaVersion            Int        @default(1)
+  defaultSavedViewId       String?
   defaultSavedViewPublicId String?
-  defaultSavedView    SavedView? @relation(fields: [defaultSavedViewId], references: [id], onDelete: SetNull)
-  defaultPresetId    String    @default("general")
-  presentation       Json?
-  createdAt          DateTime  @default(now())
-  updatedAt          DateTime  @updatedAt
+  defaultSavedView         SavedView? @relation(fields: [defaultSavedViewId], references: [id], onDelete: SetNull)
+  defaultPresetId          String     @default("general")
+  presentation             Json?
+  createdAt                DateTime   @default(now())
+  updatedAt                DateTime   @updatedAt
 
   @@unique([userId, projectId, surface])
   @@index([projectId])
@@ -2373,17 +2371,17 @@ model UserProjectSurfacePreference {
 }
 
 model SavedViewCreationRequest {
-  id                 String    @id @default(cuid())
-  userId             String
-  user               User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  projectId          String
-  project            Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  requestId          String
-  inputHash          String
-  savedViewPublicId  String
-  savedViewId        String?
-  savedView          SavedView? @relation(fields: [savedViewId], references: [id], onDelete: SetNull)
-  createdAt          DateTime  @default(now())
+  id                String     @id @default(cuid())
+  userId            String
+  user              User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projectId         String
+  project           Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  requestId         String
+  inputHash         String
+  savedViewPublicId String
+  savedViewId       String?
+  savedView         SavedView? @relation(fields: [savedViewId], references: [id], onDelete: SetNull)
+  createdAt         DateTime   @default(now())
 
   @@unique([userId, projectId, requestId])
   @@index([projectId])
@@ -2392,24 +2390,24 @@ model SavedViewCreationRequest {
 }
 
 model Notification {
-  id             String           @id @default(cuid())
-  publicId       String           @unique
-  userId         String
-  user           User             @relation(fields: [userId], references: [id], onDelete: Cascade)
-  projectId      String?
-  project        Project?         @relation(fields: [projectId], references: [id], onDelete: SetNull)
-  type           NotificationType
-  title          String
-  body           String?
-  payload        Json?
-  idempotencyKey String?
-  readAt         DateTime?
-  createdAt      DateTime         @default(now())
-  version        Int              @default(1)
-  updatedAt      DateTime         @default(now()) @updatedAt
-  withdrawnAt    DateTime?
+  id                         String                    @id @default(cuid())
+  publicId                   String                    @unique
+  userId                     String
+  user                       User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projectId                  String?
+  project                    Project?                  @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  type                       NotificationType
+  title                      String
+  body                       String?
+  payload                    Json?
+  idempotencyKey             String?
+  readAt                     DateTime?
+  createdAt                  DateTime                  @default(now())
+  version                    Int                       @default(1)
+  updatedAt                  DateTime                  @default(now()) @updatedAt
+  withdrawnAt                DateTime?
   legacyProjectQuarantinedAt DateTime?
-  checkSummary   CheckNotificationSummary?
+  checkSummary               CheckNotificationSummary?
 
   @@unique([userId, idempotencyKey])
   @@index([userId, readAt])
@@ -2419,35 +2417,35 @@ model Notification {
 }
 
 model NotificationPreference {
-  id          String   @id @default(cuid())
-  userId      String
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  projectId   String
-  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  alertEmail  Boolean  @default(true)
-  alertInApp  Boolean  @default(true)
+  id                            String                   @id @default(cuid())
+  userId                        String
+  user                          User                     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projectId                     String
+  project                       Project                  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  alertEmail                    Boolean                  @default(true)
+  alertInApp                    Boolean                  @default(true)
   /// Mobile push for fired alerts, on the member's registered devices.
-  alertPush   Boolean  @default(true)
-  checkEmail  Boolean  @default(false)
-  checkInApp  Boolean  @default(false)
+  alertPush                     Boolean                  @default(true)
+  checkEmail                    Boolean                  @default(false)
+  checkInApp                    Boolean                  @default(false)
   /// Separate from checkInApp. On for a missing row and for every stored row.
-  providerIncidentInApp Boolean @default(true)
+  providerIncidentInApp         Boolean                  @default(true)
   /// All, Important, or None. Existing rows are Important; checkInApp is unchanged.
-  checkNotificationSetting CheckNotificationSetting @default(important)
+  checkNotificationSetting      CheckNotificationSetting @default(important)
   /// Top-N boundary for a significant rank move. Inclusive range 1-100.
-  checkNotificationTopN Int @default(10)
+  checkNotificationTopN         Int                      @default(10)
   /// Position move that counts as significant. Inclusive range 1-100.
-  checkNotificationPositionMove Int @default(5)
-  inviteEmail Boolean  @default(true)
-  inviteInApp Boolean  @default(true)
-  importEmail Boolean  @default(true)
-  importInApp Boolean  @default(true)
-  reportEmail Boolean  @default(true)
-  siteAuditEmail     Boolean            @default(true)
-  siteAuditEmailMode SiteAuditEmailMode @default(every_crawl)
-  siteAuditInApp     Boolean            @default(true)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  checkNotificationPositionMove Int                      @default(5)
+  inviteEmail                   Boolean                  @default(true)
+  inviteInApp                   Boolean                  @default(true)
+  importEmail                   Boolean                  @default(true)
+  importInApp                   Boolean                  @default(true)
+  reportEmail                   Boolean                  @default(true)
+  siteAuditEmail                Boolean                  @default(true)
+  siteAuditEmailMode            SiteAuditEmailMode       @default(every_crawl)
+  siteAuditInApp                Boolean                  @default(true)
+  createdAt                     DateTime                 @default(now())
+  updatedAt                     DateTime                 @updatedAt
 
   @@unique([userId, projectId])
   @@index([projectId])
@@ -2853,14 +2851,14 @@ model SearchInsightsWindowFacts {
 /// One durable entry per normalized GSC property used by a project. Archived rows preserve
 /// historical data keys after the selected property changes or the connection is removed.
 model SearchInsightsPropertyRegistry {
-  projectId     String
-  project       Project                      @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  propertyKey   String
+  projectId       String
+  project         Project                      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  propertyKey     String
   permissionLevel String?
-  status        SearchInsightsPropertyStatus
-  ga4PropertyId String?
-  activatedAt   DateTime                     @default(now())
-  archivedAt    DateTime?
+  status          SearchInsightsPropertyStatus
+  ga4PropertyId   String?
+  activatedAt     DateTime                     @default(now())
+  archivedAt      DateTime?
 
   @@id([projectId, propertyKey])
   @@index([projectId, status])
@@ -3158,89 +3156,96 @@ model ProjectContext {
 
 model AgentReport {
   modelPlaygroundRun ModelPlaygroundRun?
-  siteAuditRun SiteAuditRun?
+  siteAuditRun       SiteAuditRun?
   siteAuditRetention SiteAuditRetention?
-  shareLinkReports AgentReportShareLinkReport[]
-  cacheReuseUntil DateTime?
-  id          String   @id @default(cuid())
-  publicId    String   @unique
-  projectId   String
-  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  kind        String   @db.VarChar(64)
-  title       String   @db.VarChar(160)
-  body        Json
-  provenance  Json
-  createdById String?
-  createdAt   DateTime @default(now())
+  shareLinkReports   AgentReportShareLinkReport[]
+  cacheReuseUntil    DateTime?
+  id                 String                       @id @default(cuid())
+  publicId           String                       @unique
+  projectId          String
+  project            Project                      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  kind               String                       @db.VarChar(64)
+  title              String                       @db.VarChar(160)
+  body               Json
+  provenance         Json
+  createdById        String?
+  createdAt          DateTime                     @default(now())
 
-  @@index([projectId, createdAt, id])
   @@unique([projectId, id], map: "agent_reports_project_id_model_unique")
+  @@index([projectId, createdAt, id])
   @@index([projectId, kind, createdAt, id])
   @@map("agent_reports")
 }
 
 model AchievementState {
-  userId String @id
-  user User @relation(fields:[userId], references:[id], onDelete:Cascade)
-  enabled Boolean @default(true)
-  showHeader Boolean @default(true)
-  emailEnabled Boolean @default(true)
-  timeZone String @default("UTC")
-  epoch Int @default(1)
-  revision Int @default(0)
-  presenceCurrent Int @default(0)
-  presenceLongest Int @default(0)
+  userId          String   @id
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  enabled         Boolean  @default(true)
+  showHeader      Boolean  @default(true)
+  emailEnabled    Boolean  @default(true)
+  timeZone        String   @default("UTC")
+  epoch           Int      @default(1)
+  revision        Int      @default(0)
+  presenceCurrent Int      @default(0)
+  presenceLongest Int      @default(0)
   presenceLastDay String?
-  practiceCurrent Int @default(0)
-  practiceLongest Int @default(0)
+  practiceCurrent Int      @default(0)
+  practiceLongest Int      @default(0)
   practiceLastDay String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
   @@map("achievement_states")
 }
+
 model AchievementDay {
-  id String @id @default(cuid())
-  userId String
-  user User @relation(fields:[userId], references:[id], onDelete:Cascade)
-  epoch Int
-  kind String
-  localDay String
-  timeZone String
-  acceptedAt DateTime @default(now())
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  epoch       Int
+  kind        String
+  localDay    String
+  timeZone    String
+  acceptedAt  DateTime  @default(now())
   processedAt DateTime?
+
   @@unique([userId, epoch, kind, localDay])
   @@index([processedAt, userId])
   @@index([userId, epoch, localDay])
   @@map("achievement_days")
 }
+
 model AchievementAward {
-  id String @id @default(cuid())
-  userId String
-  user User @relation(fields:[userId], references:[id], onDelete:Cascade)
-  kind String
-  epoch Int
-  definitionVersion Int @default(1)
-  earnedDay String
-  earnedAt DateTime @default(now())
-  timeZone String
-  shareTokenHash String? @unique
-  @@unique([userId,kind,definitionVersion])
+  id                String   @id @default(cuid())
+  userId            String
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind              String
+  epoch             Int
+  definitionVersion Int      @default(1)
+  earnedDay         String
+  earnedAt          DateTime @default(now())
+  timeZone          String
+  shareTokenHash    String?  @unique
+
+  @@unique([userId, kind, definitionVersion])
   @@map("achievement_awards")
 }
+
 model AchievementMail {
-  id String @id @default(cuid())
-  userId String
-  user User @relation(fields:[userId], references:[id], onDelete:Cascade)
-  epoch Int
-  awardDay String
-  timeZone String
-  dueAt DateTime
-  status String @default("queued")
-  claimedAt DateTime?
+  id         String    @id @default(cuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  epoch      Int
+  awardDay   String
+  timeZone   String
+  dueAt      DateTime
+  status     String    @default("queued")
+  claimedAt  DateTime?
   finishedAt DateTime?
-  reason String?
-  @@unique([userId,epoch,awardDay])
-  @@index([status,dueAt])
+  reason     String?
+
+  @@unique([userId, epoch, awardDay])
+  @@index([status, dueAt])
   @@map("achievement_mails")
 }
 
@@ -3287,8 +3292,8 @@ model MeasurementLegacyScheduleDefault {
   scheduleId String        @id
   schedule   CheckSchedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
 
-  @@ignore
   @@map("measurement_legacy_schedule_defaults")
+  @@ignore
 }
 
 model ProjectSyncPause {
@@ -3304,16 +3309,16 @@ model ProjectSyncPause {
 }
 
 model DomainRatingCheck {
-  id String @id @default(cuid())
-  projectId String
-  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  domain String
-  day DateTime @db.Date
-  version String @default("dr3")
-  source String
-  rating Float?
-  error String?
-  createdAt DateTime @default(now())
+  id          String    @id @default(cuid())
+  projectId   String
+  project     Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  domain      String
+  day         DateTime  @db.Date
+  version     String    @default("dr3")
+  source      String
+  rating      Float?
+  error       String?
+  createdAt   DateTime  @default(now())
   completedAt DateTime?
 
   @@unique([projectId, domain, day])
@@ -3351,24 +3356,24 @@ model MailFeedbackEvent {
 }
 
 model ProjectDomainVerification {
-  id String @id @default(cuid())
-  projectId String
-  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  domain String
-  method String
-  token String @unique
-  issuedAt DateTime @default(now())
+  id              String    @id @default(cuid())
+  projectId       String
+  project         Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  domain          String
+  method          String
+  token           String    @unique
+  issuedAt        DateTime  @default(now())
   /// Last successful proof time; reads expire it after 72 hours.
-  verifiedAt DateTime?
-  lastCheckedAt DateTime?
+  verifiedAt      DateTime?
+  lastCheckedAt   DateTime?
   lastCheckResult String?
-  proofScope String?
-  failures Int @default(0)
-  revision Int @default(0)
-  revokedAt DateTime?
-  noticeSentAt DateTime?
-  nextCheckAt DateTime?
-  updatedAt DateTime @updatedAt
+  proofScope      String?
+  failures        Int       @default(0)
+  revision        Int       @default(0)
+  revokedAt       DateTime?
+  noticeSentAt    DateTime?
+  nextCheckAt     DateTime?
+  updatedAt       DateTime  @updatedAt
 
   @@unique([projectId, domain])
   @@index([nextCheckAt])
