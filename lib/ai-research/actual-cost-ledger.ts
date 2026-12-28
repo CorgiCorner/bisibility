@@ -7,6 +7,7 @@ import { makePublicId } from "@/lib/db/public-id-resources";
 import { assertProjectWritable } from "@/lib/deployment/project-write-mode";
 import { type AgentReport, Prisma } from "@/lib/generated/prisma/client";
 import { readCanonicalUsage } from "@/lib/metering/usage-read";
+import { closedByOperator, recorded } from "./actual-cost-closure";
 import { settleLateNoDispatch, settleNoDispatchInTransaction } from "./no-dispatch-settlement";
 import type { AiResearchContext, AiResearchOutcome } from "./service";
 import type { AiResearchResult } from "./types";
@@ -82,13 +83,7 @@ async function reconciled(
   );
   if (
     tags.some((tag) => !receipts.some((receipt) => receipt.tag === tag)) ||
-    receipts.some(
-      (receipt) =>
-        receipt.measurementStatus !== "recorded" ||
-        !Number.isFinite(Number(receipt.costCents)) ||
-        Number(receipt.costCents) < 0 ||
-        receipt.usageQuantity === null,
-    )
+    !receipts.every(recorded)
   )
     return row;
   const body = row.body as unknown as { result: AiResearchResult };
@@ -227,6 +222,7 @@ export async function checkActualCostAttempt({
         );
       return { created: false, row: await reconciled(tx, existing, settled) };
     }
+    // Closed reports stay unknown for good. The first one that still counts ends the loop.
     const unresolved = await tx.agentReport.findMany({
       where: {
         projectId: context.projectId,
@@ -235,19 +231,15 @@ export async function checkActualCostAttempt({
           provenance: { path: ["actualCostState"], equals: state },
         })),
       },
-      take: 10,
+      orderBy: [{ createdAt: "asc" }, { id: "asc" }],
     });
-    if (unresolved.length >= 10)
-      throw new AiResearchValidationError(
-        "usage_reconciliation_required",
-        "Too many unresolved requests require operator review.",
-      );
     for (const row of unresolved) {
       const resolved = await reconciled(tx, row, settled);
       if (
         !["confirmed", "refused"].includes(
           String((resolved.provenance as Record<string, unknown>).actualCostState),
-        )
+        ) &&
+        !(await closedByOperator(tx, resolved))
       )
         throw new AiResearchValidationError(
           "usage_reconciliation_required",

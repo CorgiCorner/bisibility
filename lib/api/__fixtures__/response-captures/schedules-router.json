@@ -39,7 +39,7 @@
             },
             "settings": {},
             "next_run_at": null,
-            "monthly_cost_estimate_cents": 96,
+            "monthly_cost_estimate_cents": 0.96,
             "target_summary": {
               "prompts": 2
             },
@@ -251,7 +251,7 @@
             },
             "settings": {},
             "next_run_at": null,
-            "monthly_cost_estimate_cents": 96,
+            "monthly_cost_estimate_cents": 0.96,
             "target_summary": {
               "prompts": 2
             },
@@ -348,7 +348,7 @@
             },
             "settings": {},
             "next_run_at": null,
-            "monthly_cost_estimate_cents": 96,
+            "monthly_cost_estimate_cents": 0.96,
             "target_summary": {
               "prompts": 2
             },

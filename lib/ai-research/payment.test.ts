@@ -101,6 +101,28 @@ it("rejects changed request, source, actor and recurring cadence", () => {
     }).accept({ quoteToken: recurring.payment.quoteToken }, true),
   ).toThrow("payment_quote_changed");
 });
+it("refuses a quote once the same request is estimated higher than the signed price", () => {
+  const quote = aiOwnPaymentQuote({ ...input, estimatedCostCents: 2 }),
+    accepted = { quoteToken: quote.payment.quoteToken };
+  const at = (estimatedCostCents: number) =>
+    aiOwnPaymentQuote({ ...input, estimatedCostCents }).accept(accepted, true);
+  expect(() => at(3)).toThrow("payment_quote_changed");
+  expect(() => at(2.0001)).toThrow("payment_quote_changed");
+  expect(at(2)).toBeDefined();
+  expect(at(1)).toBeDefined();
+});
+it("accepts an unchanged total that was only summed in another order", () => {
+  const signed = 0.3 + 0.2 + 0.1,
+    summedAgain = 0.1 + 0.2 + 0.3;
+  expect(summedAgain).toBeGreaterThan(signed);
+  const quote = aiOwnPaymentQuote({ ...input, estimatedCostCents: signed });
+  expect(
+    aiOwnPaymentQuote({ ...input, estimatedCostCents: summedAgain }).accept(
+      { quoteToken: quote.payment.quoteToken },
+      true,
+    ),
+  ).toBeDefined();
+});
 it("requires fresh acceptance and never offers hosted advisory execution", () => {
   expect(() => aiOwnPaymentQuote(input).accept(undefined, true)).toThrow("payment_quote_required");
   expect(() =>

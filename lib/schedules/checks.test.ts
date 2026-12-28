@@ -1,3 +1,4 @@
+import { trackingModelForecast } from "@/lib/ai-tracking/admission/pricing";
 import { defaultPromptRunEstimateUsd } from "@/lib/ai-tracking/tracking-engine-prices";
 import { scheduledRunsPerMonth } from "@/lib/cost-estimate/project-estimate";
 import { beforeEach, expect, it, vi } from "vitest";
@@ -21,7 +22,9 @@ vi.mock("@/lib/db/prisma", () => ({
 }));
 beforeEach(() => {
   vi.clearAllMocks();
-  mocks.activePrompts.mockResolvedValue(aiFixture.promptIds.map((publicId) => ({ publicId })));
+  mocks.activePrompts.mockResolvedValue(
+    aiFixture.promptIds.map((publicId) => ({ publicId, revisions: [{ text: "Question" }] })),
+  );
   mocks.rank.mockResolvedValue([rankFixture]);
   mocks.rankRuns.mockResolvedValue([
     {
@@ -36,19 +39,21 @@ beforeEach(() => {
   ]);
 });
 it.each([
-  { reason: "one paused prompt", active: [aiFixture.promptIds[0]], cents: 48 },
-  { reason: "one archived prompt", active: [aiFixture.promptIds[0]], cents: 48 },
+  { reason: "one paused prompt", active: [aiFixture.promptIds[0]], cents: 0.48 },
+  { reason: "one archived prompt", active: [aiFixture.promptIds[0]], cents: 0.48 },
   { reason: "all targets inactive", active: [], cents: 0 },
   { reason: "a paused topic", active: [], cents: 0 },
   { reason: "an archived topic", active: [], cents: 0 },
 ])("matches the active-target AI page estimate with $reason", async ({ active, cents }) => {
-  mocks.activePrompts.mockResolvedValue(active.map((publicId) => ({ publicId })));
+  mocks.activePrompts.mockResolvedValue(
+    active.map((publicId) => ({ publicId, revisions: [{ text: "Question" }] })),
+  );
   const [row] = await projectAiSchedules("project", [aiFixture], priceNow);
   const oldAi =
     (defaultPromptRunEstimateUsd(active.length, priceNow.getTime()) ?? 0) *
     100 *
     (scheduledRunsPerMonth("custom_cron", aiFixture.cron) ?? 0);
-  expect(row.monthly_cost_estimate_cents).toBe(oldAi);
+  expect(row.monthly_cost_estimate_cents).toBeCloseTo(oldAi, 10);
   expect(row.monthly_cost_estimate_cents).toBe(cents);
   expect(row.target.ids).toEqual(aiFixture.promptIds);
   expect(row.target_summary.prompts).toBe(2);
@@ -59,7 +64,10 @@ it.each([
       pausedAt: null,
       OR: [{ topicId: null }, { topic: { is: { archivedAt: null, pausedAt: null } } }],
     },
-    select: { publicId: true },
+    select: {
+      publicId: true,
+      revisions: { orderBy: { ordinal: "desc" }, select: { text: true }, take: 1 },
+    },
   });
 });
 it("loads billable prompt IDs once for multiple schedules", async () => {
@@ -69,7 +77,7 @@ it("loads billable prompt IDs once for multiple schedules", async () => {
     priceNow,
   );
   expect(mocks.activePrompts).toHaveBeenCalledOnce();
-  expect(rows.map((row) => row.monthly_cost_estimate_cents)).toEqual([96, 96]);
+  expect(rows.map((row) => row.monthly_cost_estimate_cents)).toEqual([0.96, 0.96]);
 });
 it("projects rank membership, stable ids, state, retained history and existing per-run pricing", async () => {
   const [row] = await listRankSchedules("project", "current");
@@ -117,7 +125,7 @@ it("preserves rank and AI totals for the characterized fixture using existing pr
     state: "active",
     target_summary: { prompts: 2 },
     last_run_state: "completed",
-    monthly_cost_estimate_cents: oldAi,
+    monthly_cost_estimate_cents: expect.closeTo(oldAi, 10),
   });
   expect(scheduleCostTotal([...rank, ...ai])).toEqual({ cents: oldRank + oldAi, unknown: 0 });
 });
@@ -172,6 +180,35 @@ it("keeps the AI page's standard AIO price estimate", async () => {
     ],
   };
   expect((await projectAiSchedules("project", [ai], priceNow))[0].monthly_cost_estimate_cents).toBe(
-    96,
+    0.96,
   );
+});
+it("prices AIO prompts with search operators at the run preview's higher rate", async () => {
+  const configuration = {
+    ...aiFixture.configurations[0],
+    endpoint: "serp/google/organic/task_post",
+    engine: "google" as const,
+    source: "google_aio" as const,
+  };
+  const texts = ["best rank tracker", "site:example.com pricing"];
+  mocks.activePrompts.mockResolvedValue(
+    aiFixture.promptIds.map((publicId, index) => ({
+      publicId,
+      revisions: [{ text: texts[index] }],
+    })),
+  );
+  const [aio, consumer] = await projectAiSchedules(
+    "project",
+    [{ ...aiFixture, configurations: [configuration] }, aiFixture],
+    priceNow,
+  );
+  let perRun = 0;
+  for (const text of texts)
+    perRun += await trackingModelForecast(configuration, text, Date.now() + 1000);
+  expect(perRun).toBeCloseTo(0.72, 10);
+  expect(aio.monthly_cost_estimate_cents).toBeCloseTo(
+    perRun * (scheduledRunsPerMonth("custom_cron", aiFixture.cron) ?? 0),
+    6,
+  );
+  expect(consumer.monthly_cost_estimate_cents).toBe(0.96);
 });

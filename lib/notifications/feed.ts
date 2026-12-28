@@ -12,6 +12,7 @@ import { appPath, appRootPath } from "@/lib/routing/app-path";
 import { checkSummaryCopyRenderer } from "./check-summaries/copy";
 import { notificationDisplay, relativeTimeLabel } from "./format";
 import { incidentCopyRenderer } from "./incident-copy";
+import { notificationTypePresentation } from "./notification-types";
 import {
   ALL_PROJECTS_NOTIFICATION_SCOPE,
   type NotificationProjectScope,
@@ -64,6 +65,23 @@ function requiredPublicId(value: string | null, prefix: "ntf", resource: string)
   return value;
 }
 
+/** The feed is part of every project page, so one row that cannot be rendered keeps a plain label. */
+function readableCopy(
+  row: NotificationRow,
+  render: () => { title: string; body: string | null },
+): { title: string; body: string | null } {
+  try {
+    return render();
+  } catch (error) {
+    console.error("[notifications] stored copy could not be rendered", {
+      error: error instanceof Error ? error.name : "unknown",
+      notification: row.publicId,
+      type: row.type,
+    });
+    return { title: notificationTypePresentation(row.type).label, body: null };
+  }
+}
+
 function mapNotification(
   row: NotificationRow,
   now: Date,
@@ -72,12 +90,13 @@ function mapNotification(
   renderSummary?: Awaited<ReturnType<typeof checkSummaryCopyRenderer>>,
 ) {
   const summary = row.type === "manual_run_summary" || row.type === "scheduled_window_summary";
-  const copy =
+  const copy = readableCopy(row, () =>
     row.type === "provider_incident" && render
       ? render(row.payload)
       : summary && renderSummary
         ? renderSummary(row.type as "manual_run_summary" | "scheduled_window_summary", row.payload)
-        : row;
+        : row,
+  );
   const display = notificationDisplay(row.type, row.body, row.payload, row.project);
   const accountBlock =
     row.payload &&

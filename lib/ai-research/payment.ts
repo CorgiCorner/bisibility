@@ -13,6 +13,7 @@ import {
   paymentFingerprint,
   readPaymentToken,
 } from "@/lib/action-payment/token";
+import { canonicalJson } from "@/lib/ai-tracking/identity";
 import { Prisma } from "@/lib/generated/prisma/client";
 import type { NativeRequestGuard } from "@/lib/metering/paid-attempt-types";
 import type { SerpProvider } from "@/lib/providers/types";
@@ -49,6 +50,32 @@ export type AiPaymentSource = {
   };
   provider: SerpProvider;
 };
+/**
+ * Digest of what the user agreed to pay for. The definition is compared again after it was stored
+ * in jsonb, which owns its key order, so the digest must depend on the value alone.
+ */
+function definitionDigest(feature: string, scope: "manual" | "recurring", definition: unknown) {
+  // The JSON pass drops undefined keys the way storage does; null still differs from missing.
+  const stored: unknown = JSON.parse(JSON.stringify(definition));
+  return paymentFingerprint([feature, "advisory", scope, canonicalJson(stored)]);
+}
+/** Consents accepted before the digest became canonical hashed the definition as it was built. */
+function legacyDefinitionDigest(
+  feature: string,
+  scope: "manual" | "recurring",
+  definition: unknown,
+) {
+  return paymentFingerprint([feature, "advisory", scope, definition]);
+}
+/**
+ * Totals are float sums whose order can differ between a review and its acceptance. Eight decimals
+ * of a dollar are finer than any price step and drop that noise.
+ */
+function estimateRose(signedUsd: string | undefined, currentUsd: string) {
+  if (signedUsd === undefined) return true;
+  const comparable = (usd: string) => new Prisma.Decimal(usd).toDecimalPlaces(8);
+  return comparable(currentUsd).gt(comparable(signedUsd));
+}
 export function aiOwnPaymentQuote(input: {
   source: AiPaymentSource;
   actorId?: string | null;
@@ -63,12 +90,7 @@ export function aiOwnPaymentQuote(input: {
   const option = actionPaymentOption(input.source, input.feature);
   if (option?.payableUnit.kind !== "currency" || option.payableUnit.code !== "USD")
     throw new ActionPaymentError("payment_unavailable");
-  const definition = paymentFingerprint([
-    input.feature,
-    "advisory",
-    input.scope ?? "manual",
-    input.definition,
-  ]);
+  const definition = definitionDigest(input.feature, input.scope ?? "manual", input.definition);
   const request = paymentFingerprint([
     input.source.project.id,
     input.actorId ?? null,
@@ -122,6 +144,11 @@ export function aiOwnPaymentQuote(input: {
       }
       const original = readPaymentToken(accepted.quoteToken);
       if (original.request !== request || original.route !== route)
+        throw new ActionPaymentError("payment_quote_changed");
+      // The user agreed to the signed estimate; a higher one needs a new review.
+      if (
+        estimateRose(original.children.operation?.amount, signed.payload.children.operation.amount)
+      )
         throw new ActionPaymentError("payment_quote_changed");
       return sealActionPaymentConsent({
         version: 1,
@@ -219,6 +246,8 @@ export function assertAiPaymentDefinition(
     actorId: string;
     feature: string;
     definition: unknown;
+    /** The same definition in each key order that an older release could have hashed. */
+    legacyDefinitions?: unknown[];
     scope: "manual" | "recurring";
     executionId?: string;
   },
@@ -230,8 +259,13 @@ export function assertAiPaymentDefinition(
     original.actorId !== input.actorId ||
     original.scope !== input.scope ||
     (input.executionId && original.executionId !== input.executionId) ||
-    original.definition !==
-      paymentFingerprint([input.feature, "advisory", input.scope, input.definition])
+    !(
+      original.definition === definitionDigest(input.feature, input.scope, input.definition) ||
+      (input.legacyDefinitions ?? [input.definition]).some(
+        (definition) =>
+          original.definition === legacyDefinitionDigest(input.feature, input.scope, definition),
+      )
+    )
   )
     throw new ActionPaymentError("payment_quote_changed");
 }

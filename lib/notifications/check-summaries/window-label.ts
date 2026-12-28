@@ -2,7 +2,12 @@ import { type AppLocale, intlLocale } from "@/i18n/config";
 
 const DAY = 24 * 60 * 60_000;
 
-/** Pure client/server formatter. Bounds are instants; the end remains exclusive. */
+/**
+ * Pure client/server formatter. Bounds are instants; the end remains exclusive.
+ *
+ * The bounds come from stored payloads, so an unreadable, empty or reversed window returns null
+ * instead of throwing: one bad row must never take down the page that lists it.
+ */
 export function formatCheckWindowLabel({
   start,
   end,
@@ -16,8 +21,12 @@ export function formatCheckWindowLabel({
 }) {
   const from = new Date(start);
   const to = new Date(end);
-  if (!Number.isFinite(from.getTime()) || !Number.isFinite(to.getTime()) || to <= from) {
-    throw new RangeError("Invalid check summary window.");
+  // The offsets around the start are read below, so the days beside it must be real dates too.
+  const readable = [from.getTime() - DAY, from.getTime() + DAY, to.getTime()].every((time) =>
+    Number.isFinite(new Date(time).getTime()),
+  );
+  if (!readable || to <= from) {
+    return null;
   }
   const clock = new Intl.DateTimeFormat(intlLocale(locale), {
     timeZone,

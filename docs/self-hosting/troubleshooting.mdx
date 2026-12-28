@@ -89,6 +89,58 @@ from trying the next provider. See
 [SERP fallback order](/integrations#serp-fallback-order) and
 [Budget cap](/integrations#budget-cap).
 
+### Close a request whose cost stays unknown
+
+A crash or a timeout can leave a request to your own DataForSEO account without an
+answer. bisibility then cannot know its cost, so it pauses that connection. If your
+DataForSEO usage page does not settle the cost either, an instance admin can close the
+request. The cost stays unknown, and nothing is sent or charged again.
+
+1. List the requests that keep a connection paused. Use your `METERING_NAMESPACE`
+   value, or `default` if you never set it.
+
+   ```bash
+   docker compose exec app npm run db:metering:closeout-unknown -- --list --namespace default
+   ```
+
+2. Save the ones to close in `closeout.json`. Copy each `operationId` and
+   `expectedVersion`, and keep them in the listed order, at most 25 at a time. For
+   `operator`, use your own ID: the `publicId` of your row in the `users` table.
+
+   ```json
+   {
+     "policy": "native-byok-cost-unknown-v1",
+     "namespace": "default",
+     "operator": "usr_YOUR_ID",
+     "reason": "DataForSEO shows no charge for these requests",
+     "evidenceRef": "DataForSEO usage page, checked 2026-12-01",
+     "recordedAt": "2026-12-01T12:00:00Z",
+     "operations": [{ "operationId": "OPERATION_ID", "expectedVersion": 2 }]
+   }
+   ```
+
+3. Preview the closeout. This changes nothing and prints a `planHash`.
+
+   ```bash
+   docker compose run --rm --no-deps -v "$PWD/closeout.json:/tmp/closeout.json:ro" app \
+     npm run db:metering:closeout-unknown -- --manifest /tmp/closeout.json
+   ```
+
+4. Apply the same file with that hash.
+
+   ```bash
+   docker compose run --rm --no-deps -v "$PWD/closeout.json:/tmp/closeout.json:ro" app \
+     npm run db:metering:closeout-unknown -- --manifest /tmp/closeout.json \
+     --apply --policy native-byok-cost-unknown-v1 --expected-hash PLAN_HASH
+   ```
+
+5. Check the account on the project's provider page. Paid requests start again after
+   that free check passes.
+
+A request that may still be running is refused, and the command says why. A stopped
+rank check can be closed after 15 minutes, any other request after an hour. If the
+provider reports the cost later, bisibility records it as usual.
+
 ## Worker restart loops
 
 The worker does not include a Temporal server. It must connect to one. Check in order:

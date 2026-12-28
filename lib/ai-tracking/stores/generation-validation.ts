@@ -4,6 +4,7 @@ import { SuggestionGenerationError } from "@/lib/ai-tracking/suggestions/generat
 import { Prisma } from "@/lib/generated/prisma/client";
 import { meterOperationReference, receiptOperationId } from "@/lib/metering/operation-reference";
 import { canonicalReceipt, readCanonicalUsage } from "@/lib/metering/usage-read";
+import { closedUnknownUsage } from "@/lib/provider-usage/uncertainty-closeout-state";
 import { z } from "zod";
 import type { GenerationReceipt } from "./generation-contract";
 import { reconcileProjectGenerations } from "./generation-reconciliation";
@@ -45,18 +46,33 @@ export async function requireResolvedGenerations(
   exceptId?: string,
 ) {
   await reconcileProjectGenerations(tx, projectId, exceptId);
-  const unresolved = await tx.aiTrackingSuggestionGeneration.findFirst({
+  const open = await tx.aiTrackingSuggestionGeneration.findMany({
     where: {
       projectId,
       ...(exceptId ? { id: { not: exceptId } } : {}),
       OR: [{ state: { in: ["claimed", "submission_started", "submission_unknown"] } }],
     },
-    select: { publicId: true },
+    select: { publicId: true, attemptId: true },
+    orderBy: [{ createdAt: "asc" }, { id: "asc" }],
   });
+  // An operator can close a request whose cost stays unknown; it must not hold later work.
+  const closed = open.length
+    ? new Set(
+        (
+          await readCanonicalUsage(
+            Prisma.sql`"projectId"=${projectId} AND feature='ai_tracking'
+              AND "correlationId" IN (${Prisma.join(open.map((row) => row.attemptId))}) AND ${closedUnknownUsage}`,
+            tx,
+          )
+        ).map((row) => row.correlationId),
+      )
+    : new Set<string | null>();
+  const unresolved = open.find((row) => !closed.has(row.attemptId));
   const unknown = unresolved
     ? []
     : await readCanonicalUsage(
-        Prisma.sql`"projectId"=${projectId} AND feature='ai_tracking' AND "measurementStatus"<>'recorded'`,
+        Prisma.sql`"projectId"=${projectId} AND feature='ai_tracking' AND "measurementStatus"<>'recorded'
+          AND NOT ${closedUnknownUsage}`,
         tx,
       );
   if (unresolved || unknown.length)

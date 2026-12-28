@@ -1,4 +1,5 @@
 import { evidenceRunsPath } from "@/lib/checks/evidence-runs-query";
+import { isPublicIdOfType } from "@/lib/db/public-id";
 import type { EvidenceProjection } from "@/lib/provider-evidence/projection/model";
 import { projectRunRankCheckPath } from "@/lib/routing/project-runs-path";
 import { z } from "zod";
@@ -48,9 +49,11 @@ export function summaryRunsHref(
   projectRef: string,
   target: z.infer<typeof storedSummaryPayloadSchema>["linkTarget"],
 ) {
-  return "run" in target
+  if (!("run" in target)) return evidenceRunsPath(projectRef, target);
+  // A stored ID can be unreadable. The list of runs is a safe place to land.
+  return isPublicIdOfType(target.run, "rcr")
     ? projectRunRankCheckPath(projectRef, target.run)
-    : evidenceRunsPath(projectRef, target);
+    : evidenceRunsPath(projectRef);
 }
 /** Replays the stored IDs, order, classifications and positions, never fresh aggregation. */
 export function summaryDetailsModel(input: {

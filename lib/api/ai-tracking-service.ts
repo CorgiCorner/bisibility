@@ -14,6 +14,7 @@ import {
 import { resolveTrackingConnection } from "@/lib/ai-tracking/queries/connections";
 import { listTrackingRuns } from "@/lib/ai-tracking/queries/runs";
 import { listTrackingSamples } from "@/lib/ai-tracking/queries/samples";
+import { isTrackingOccurrence } from "@/lib/ai-tracking/scheduling/occurrences";
 import { planTrackingRunSchema, scheduleInputSchema } from "@/lib/ai-tracking/schema";
 import {
   archivePrompt,
@@ -144,6 +145,22 @@ export async function mutateTrackingCatalog(
         )
       : null;
     if (id && !saved) throw new Error("Schedule not found.");
+    // The accepted payment covers the runs of the cadence. Each due time starts a paid run, so any
+    // other time would add runs that nobody reviewed.
+    const paid = [input.configuration, saved?.configuration as unknown].some((entry) => {
+      const plan = entry as Partial<PlanTrackingRunInput> | undefined;
+      return plan?.paymentConsent || plan?.acceptedPayment || plan?.requirePayment;
+    });
+    if (
+      paid &&
+      input.nextRunAt &&
+      !isTrackingOccurrence(
+        input.cron ?? saved?.cron ?? "",
+        input.timezone ?? saved?.timezone ?? "",
+        new Date(input.nextRunAt),
+      )
+    )
+      throw new Error("The next run of a paid schedule must match its cadence.");
     if (id && !input.configuration) {
       if (input.enabled && !saved?.enabled)
         throw new Error("Enabling requires reviewed configuration and explicit budget consent.");

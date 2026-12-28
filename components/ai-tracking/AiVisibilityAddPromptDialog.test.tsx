@@ -87,7 +87,7 @@ it("shows a per-run cost only when the server sent a bound", () => {
   expect(screen.queryByText(/per run/)).not.toBeInTheDocument();
   cleanup();
   dialog({
-    enginePrices: { usdByEngine: { chat_gpt: 0.12, gemini: 0.12, google: 0.12 } },
+    enginePrices: { usdByEngine: { chat_gpt: 0.0012, gemini: 0.0012, google: 0.0012 } },
   });
   expect(screen.getByText(/per run/)).toBeInTheDocument();
 });

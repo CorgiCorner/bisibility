@@ -7,6 +7,7 @@ import type { Prisma } from "@/lib/generated/prisma/client";
 import { resolveSerpDepth } from "@/lib/serp/constants";
 import { readScheduleState } from "./current-state";
 import { DataSyncStateError, ScheduleTransitionError, scheduleNotFound } from "./errors";
+import { currentPromptText, latestPromptText } from "./prompt-text";
 import {
   aiUnitCents,
   providerForPolicy,
@@ -41,7 +42,10 @@ export async function loadAi(
 ) {
   const row = await db.aiTrackingSchedule.findFirst({ where: { projectId, publicId: id } });
   if (!row) throw scheduleNotFound();
-  const prompts = await db.aiPrompt.findMany({ where: { projectId } });
+  const prompts = await db.aiPrompt.findMany({
+    include: { revisions: latestPromptText },
+    where: { projectId },
+  });
   const current = publicTrackingSchedule(row, prompts);
   const storedConfiguration = row.configuration as {
     configurations?: SourceConfiguration[];
@@ -57,10 +61,12 @@ export async function loadAi(
     ),
   );
   const activePrompts = prompts.filter((prompt) => !prompt.archivedAt && !prompt.pausedAt);
-  const beforeActive = activePrompts.filter((prompt) => beforePromptIds.has(prompt.id)).length;
-  const afterActive = activePrompts.filter(
-    (prompt) => afterPromptIds.has(prompt.id) || afterPromptIds.has(prompt.publicId),
-  ).length;
+  const beforeActive = activePrompts
+    .filter((prompt) => beforePromptIds.has(prompt.id))
+    .map(currentPromptText);
+  const afterActive = activePrompts
+    .filter((prompt) => afterPromptIds.has(prompt.id) || afterPromptIds.has(prompt.publicId))
+    .map(currentPromptText);
   const beforeCadence: ReviewCadence = {
     archived: Boolean(row.archivedAt),
     cronExpression: row.cron,
@@ -98,8 +104,12 @@ export async function loadAi(
     projectDepth,
     now,
     operation,
-    quote(beforeCadence, beforeActive, aiUnitCents(current.configuration.configurations, now)),
-    quote(afterCadence, afterActive, aiUnitCents(configurations, now)),
+    quote(
+      beforeCadence,
+      beforeActive.length,
+      aiUnitCents(current.configuration.configurations, beforeActive, now),
+    ),
+    quote(afterCadence, afterActive.length, aiUnitCents(configurations, afterActive, now)),
     false,
     beforeRoute,
     afterRoute,

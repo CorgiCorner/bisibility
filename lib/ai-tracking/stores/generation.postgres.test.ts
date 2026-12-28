@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { payloadHash } from "@/lib/ai-tracking/identity";
 import type { SuggestionGenerationPreview } from "@/lib/ai-tracking/suggestions/generation-schema";
+import { suggestionPaymentQuote } from "@/lib/ai-tracking/suggestions/payment";
 import { requirePublicId } from "@/lib/db/public-id-resources";
 import type { PrismaClient } from "@/lib/generated/prisma/client";
 import {
@@ -297,5 +298,39 @@ describe("durable generation data", () => {
       costCents: "0.1",
     });
     expect((await start("settled-new-key")).created).toBe(true);
+  });
+  it("pays for one generation with one accepted quote", async () => {
+    vi.stubEnv("BISIBILITY_SECRETS_KEY", Buffer.alloc(32, 7).toString("base64"));
+    const project = await trackingProject(db.client, "generation-quote");
+    const source = {
+      project: { id: project.project.id, ownerId: project.project.ownerId },
+      connection: { ...project.connection, credentialsEncrypted: "fictional-cipher" },
+    };
+    const quote = suggestionPaymentQuote(
+      {
+        projectId: project.project.id,
+        actorId: project.project.ownerId,
+        origin: { source: "api" },
+      } as Parameters<typeof suggestionPaymentQuote>[0],
+      { source, preview } as unknown as Parameters<typeof suggestionPaymentQuote>[1],
+    );
+    const accepted = quote.accept({ quoteToken: quote.payment.quoteToken }, true);
+    const paid = {
+      ...preview,
+      credentialConnectionId: requirePublicId(project.connection.publicId, "conn"),
+      paymentConsent: accepted,
+    };
+    const { row } = await start("quoted", paid, project);
+    expect((await start("quoted", paid, project)).row.id).toBe(row.id);
+    await claimSuggestionGeneration(project.project.id, row.id, row.attemptId);
+    await proveNoDispatch(project.project.id, row.id, {
+      attemptId: row.attemptId,
+      expectedState: "claimed",
+      reason: "Fixture ended before native admission",
+    });
+    await expect(start("quoted-again", paid, project)).rejects.toMatchObject({
+      reason: "payment_already_executed",
+    });
+    vi.unstubAllEnvs();
   });
 });

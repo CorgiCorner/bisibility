@@ -31,7 +31,10 @@ vi.mock("@/lib/db/prisma", () => ({
   prisma: {
     rankCheckRun: { findMany: async () => [] },
     aiTrackingRun: { findMany: async () => [] },
-    aiPrompt: { findMany: async () => ai.promptIds.map((publicId) => ({ publicId })) },
+    aiPrompt: {
+      findMany: async () =>
+        ai.promptIds.map((publicId) => ({ publicId, revisions: [{ text: "Question" }] })),
+    },
   },
 }));
 
@@ -141,7 +144,7 @@ it("keeps API totals identical to the web service and active-total aggregation",
   ).toEqual(scheduleCostTotal(webRows));
   expect(
     scheduleCostTotal(body.data.filter((row: { group: string }) => row.group === "tracking")),
-  ).toEqual({ cents: 299.6, unknown: 0 });
+  ).toEqual({ cents: 204.56, unknown: 0 });
   expect(
     body.data
       .map((row: { monthly_cost_estimate_cents: number | null }) => row.monthly_cost_estimate_cents)

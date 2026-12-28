@@ -1,6 +1,7 @@
 "use client";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
+import { formatUsdEstimate } from "@/lib/format/money";
 import type { ScheduleChangePreview } from "@/lib/schedules/review-preview";
 import { useLocale, useTranslations } from "next-intl";
 
@@ -23,9 +24,7 @@ export function ScheduleCostReviewDialog({
   const t = useTranslations("shared.scheduleReview");
   const locale = useLocale();
   const money = (cents: number | null) =>
-    cents === null
-      ? t("unknown")
-      : new Intl.NumberFormat(locale, { style: "currency", currency: "USD" }).format(cents / 100);
+    cents === null ? t("unknown") : formatUsdEstimate(cents, locale);
   return (
     <Modal
       open

@@ -21,7 +21,7 @@ function model(input: Partial<Parameters<typeof buildEnginesPageModel>[0]> = {})
     connected: true,
     enabled: [{ engine: "chat_gpt", source: "consumer_scrape" }],
     hasRankChecks: true,
-    prices: { usdByEngine: { chat_gpt: 0.12, gemini: 0.08 } },
+    prices: { usdByEngine: { chat_gpt: 0.0012, gemini: 0.0008 } },
     recentByEngine: { "consumer_scrape:chat_gpt": 3 },
     toggleable,
     ...input,

@@ -49,8 +49,13 @@ export function createHarness(includeResultExtensions = true) {
         "credentialsEncrypted" TEXT,"updatedAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
         enabled BOOLEAN NOT NULL DEFAULT true,status TEXT NOT NULL DEFAULT 'connected',priority INT NOT NULL DEFAULT 100,
         UNIQUE("projectId",id),UNIQUE("projectId",provider));
-      CREATE TABLE metering_paid_attempt_context(namespace TEXT,operation_id TEXT,context JSONB);
-      CREATE TABLE metering_operation(namespace TEXT,operation_id TEXT,state TEXT);
+      CREATE TABLE metering_paid_attempt_context(namespace TEXT,operation_id TEXT,context JSONB,
+        principal TEXT,dispatch_lease_id TEXT,fenced_at TIMESTAMPTZ);
+      CREATE TABLE metering_operation(namespace TEXT,operation_id TEXT,state TEXT,operation_pk TEXT,
+        principal TEXT,version INTEGER,input JSONB);
+      CREATE TABLE metering_receipt(operation_pk TEXT,sequence INTEGER,body JSONB);
+      CREATE TABLE metering_unknown_closeout(operation_pk TEXT,namespace TEXT,operation_id TEXT,
+        version INTEGER,input JSONB,policy TEXT,attempt_id TEXT,credential_version TEXT);
       CREATE TABLE ai_prompts(id TEXT PRIMARY KEY,"projectId" TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,UNIQUE("projectId",id));
       CREATE TABLE agent_reports(id TEXT PRIMARY KEY,"projectId" TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE);
       CREATE TABLE keyword_schedules(id TEXT PRIMARY KEY,enabled BOOLEAN);

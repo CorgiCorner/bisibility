@@ -8,7 +8,9 @@ import { lockProjectForProviderMutation } from "@/lib/provider-allocations/proje
 import { refreshOperationIncident } from "@/lib/provider-evidence/incidents/refresh";
 import { lockRecoveryTask } from "@/lib/provider-evidence/recovery/lease";
 import { reconcileSpendingGates } from "@/lib/provider-usage/reconcile-gates";
+import { lockDirectOwners } from "./direct";
 import { unknownCloseoutManifest } from "./manifest";
+import { UnknownCloseoutRefusal } from "./refusal";
 import { unknownCloseoutSnapshot } from "./snapshot";
 
 async function controls(tx: Prisma.TransactionClient, readOnly: boolean) {
@@ -18,7 +20,7 @@ async function controls(tx: Prisma.TransactionClient, readOnly: boolean) {
     row?.isolation !== (readOnly ? "repeatable read" : "read committed") ||
     row.readOnly !== (readOnly ? "on" : "off")
   )
-    throw new Error(
+    throw new UnknownCloseoutRefusal(
       "An explicit read-only snapshot or ReadCommitted apply transaction is required",
     );
 }
@@ -59,17 +61,20 @@ export async function applyUnknownCloseout(
     { id: string }[]
   >`SELECT id FROM users WHERE "publicId"=${manifest.operator}
     AND "isInstanceAdmin" AND "emailVerified" AND "deactivatedAt" IS NULL FOR SHARE`;
-  if (!actor) throw new Error("An active verified instance administrator is required");
+  if (!actor)
+    throw new UnknownCloseoutRefusal("An active verified instance administrator is required");
   const first = await unknownCloseoutSnapshot(tx, manifest, now);
   for (const id of [...new Set(first.rows.map((row) => row.project))].sort())
     await lockProjectForProviderMutation(tx, id);
   for (const id of [...new Set(first.rows.map((row) => row.connection))].sort())
     await tx.$queryRaw`SELECT id FROM provider_connections WHERE id=${id} FOR UPDATE`;
   for (const row of first.rows) {
-    if (!row.task_id) throw new Error("Original task missing");
-    await lockRecoveryTask(tx, row.task_id);
-    await tx.$queryRaw`SELECT id FROM queued_rank_check_tasks WHERE id=${row.task_id} FOR UPDATE`;
-    await tx.$queryRaw`SELECT id FROM rank_checks WHERE id=${row.rank_check_id} FOR UPDATE`;
+    if (row.task_id) {
+      await lockRecoveryTask(tx, row.task_id);
+      await tx.$queryRaw`SELECT id FROM queued_rank_check_tasks WHERE id=${row.task_id} FOR UPDATE`;
+    } else await lockDirectOwners(tx, row);
+    if (row.rank_check_id)
+      await tx.$queryRaw`SELECT id FROM rank_checks WHERE id=${row.rank_check_id} FOR UPDATE`;
     await tx.$queryRaw`SELECT id FROM provider_recovery_intents WHERE "operationPk"=${row.operation_pk} FOR UPDATE`;
     await tx.$queryRaw`SELECT "operationPk" FROM provider_operation_evidence WHERE "operationPk"=${row.operation_pk} FOR UPDATE`;
   }
@@ -83,7 +88,7 @@ export async function applyUnknownCloseout(
   }
   const snapshot = await unknownCloseoutSnapshot(tx, manifest, now);
   if (snapshot.planHash !== expectedHash)
-    throw new Error("Closeout changed; review a fresh preview");
+    throw new UnknownCloseoutRefusal("Closeout changed; review a fresh preview");
   if (snapshot.replayed)
     return {
       planHash: expectedHash,
@@ -119,7 +124,7 @@ export async function applyUnknownCloseout(
   }
   const meter = await createTransactionMeter(tx);
   for (const row of snapshot.rows) {
-    if (!row.credential_version) throw new Error("Original credential missing");
+    if (!row.credential_version) throw new UnknownCloseoutRefusal("Original credential missing");
     const account = await tx.providerConnectionRecovery.findUnique({
       where: { connectionId: row.connection },
     });

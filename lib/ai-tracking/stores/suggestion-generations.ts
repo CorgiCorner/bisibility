@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { bindAiPaymentExecution } from "@/lib/ai-research/payment";
+import { ActionPaymentError } from "@/lib/action-payment/token";
+import { bindAiPaymentExecution, readAiPaymentConsent } from "@/lib/ai-research/payment";
 import { boundedRaw, boundedUtf8, payloadHash } from "@/lib/ai-tracking/identity";
 import { suggestionGenerationPreviewSchema } from "@/lib/ai-tracking/suggestions/generation-schema";
 import { makePublicId } from "@/lib/db/public-id-resources";
@@ -80,7 +81,12 @@ export function startSuggestionGeneration(
         await tx.competitor.findFirst({ where: { projectId, publicId: competitor.id } }),
         "Reviewed competitor",
       );
-    const id = randomUUID();
+    // One accepted quote pays for one generation, as for a manual run.
+    const id = preview.paymentConsent
+      ? readAiPaymentConsent(preview.paymentConsent).id
+      : randomUUID();
+    if (await tx.aiTrackingSuggestionGeneration.findUnique({ where: { id }, select: { id: true } }))
+      throw new ActionPaymentError("payment_already_executed");
     const paymentConsent = bindAiPaymentExecution(preview.paymentConsent, id);
     const row = await tx.aiTrackingSuggestionGeneration.create({
       data: {

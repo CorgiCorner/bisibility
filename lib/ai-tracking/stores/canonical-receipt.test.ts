@@ -91,7 +91,7 @@ test("historical IDs normalize to the actual namespaced operation reference", as
 test("known business completion does not bypass unknown canonical paid history", async () => {
   usage.mockResolvedValue([{ measurementStatus: "unknown" }]);
   const tx = {
-    aiTrackingSuggestionGeneration: { findFirst: async () => null },
+    aiTrackingSuggestionGeneration: { findMany: async () => [] },
   } as unknown as TrackingTransaction;
   await expect(requireResolvedGenerations(tx, "project")).rejects.toMatchObject({
     reason: "usage_reconciliation_required",

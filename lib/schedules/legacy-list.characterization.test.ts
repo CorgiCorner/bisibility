@@ -36,10 +36,10 @@ describe("current schedule pricing characterization", () => {
 
   it("uses the AI page's server price at any date", () => {
     const perRun = defaultPromptRunEstimateUsd(aiFixture.promptIds.length, priceNow.getTime());
-    expect(perRun).toBe(0.24);
-    expect((perRun ?? 0) * 100 * (scheduledRunsPerMonth("custom_cron", aiFixture.cron) ?? 0)).toBe(
-      96,
-    );
-    expect(defaultPromptRunEstimateUsd(2, Date.parse("2027-06-01T00:00:00Z"))).toBe(0.24);
+    expect(perRun).toBe(0.0024);
+    expect(
+      (perRun ?? 0) * 100 * (scheduledRunsPerMonth("custom_cron", aiFixture.cron) ?? 0),
+    ).toBeCloseTo(0.96, 10);
+    expect(defaultPromptRunEstimateUsd(2, Date.parse("2027-06-01T00:00:00Z"))).toBe(0.0024);
   });
 });

@@ -12,7 +12,7 @@ import {
   TRACKING_PRICE_CHECKED_AT,
   TRACKING_PRICE_REVIEW_LOG_MESSAGE,
   trackingModelForecast,
-  trackingPriceBound,
+  trackingPriceBoundCents,
 } from "./pricing";
 
 const configuration: SourceConfiguration = {
@@ -80,8 +80,8 @@ it("keeps pricing checks after the review date and only reminds maintainers once
   const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
   const late = Date.parse("2027-06-01T12:00:00Z");
   const consumer = { ...configuration, source: "consumer_scrape" as const };
-  expect(trackingPriceBound(consumer, late)).toBe(0.12);
-  expect(trackingPriceBound(consumer, late)).toBe(0.12);
+  expect(trackingPriceBoundCents(consumer, late)).toBe(0.12);
+  expect(trackingPriceBoundCents(consumer, late)).toBe(0.12);
   expect(warn).toHaveBeenCalledTimes(1);
   expect(warn).toHaveBeenCalledWith(
     TRACKING_PRICE_REVIEW_LOG_MESSAGE,

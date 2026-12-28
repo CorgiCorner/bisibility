@@ -1,5 +1,5 @@
 import "server-only";
-import { trackingPriceBound } from "@/lib/ai-tracking/admission/pricing";
+import { trackingPriceBoundCents } from "@/lib/ai-tracking/admission/pricing";
 import type {
   SourceConfiguration,
   TrackingEngine,
@@ -21,7 +21,7 @@ export function trackingEngineEstimateUsd(engine: string, now = Date.now()): num
   const source = trackingSourceForEngine(resolved);
   if (source === "model_api") return null;
   try {
-    return trackingPriceBound(queuedConfiguration(resolved, source), now);
+    return trackingPriceBoundCents(queuedConfiguration(resolved, source), now) / 100;
   } catch {
     return null;
   }

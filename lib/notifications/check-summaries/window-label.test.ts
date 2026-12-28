@@ -42,15 +42,17 @@ describe("CN-4 viewer-timezone half-open labels", () => {
       }),
     ).toBe("02.00–03.00");
   });
-  it("does not invent a valid range from invalid or reversed instants", () => {
+  it("does not invent a valid range from invalid, empty or reversed instants", () => {
     for (const [start, end] of [
       ["invalid", "2026-10-25T01:00:00Z"],
       ["2026-10-25T01:00:00Z", "invalid"],
+      ["2026-10-25T01:00:00Z", "2026-10-25T01:00:00Z"],
       ["2026-10-25T01:00:00Z", "2026-10-25T00:00:00Z"],
+      // The first and last instants a date can hold: the day beside them does not exist.
+      ["+275760-09-12T23:00:00.000Z", "+275760-09-13T00:00:00.000Z"],
+      ["-271821-04-20T00:00:00.000Z", "-271821-04-20T01:00:00.000Z"],
     ] as const) {
-      expect(() => formatCheckWindowLabel({ start, end, timeZone: "UTC", locale: "en" })).toThrow(
-        RangeError,
-      );
+      expect(formatCheckWindowLabel({ start, end, timeZone: "UTC", locale: "en" })).toBeNull();
     }
   });
 });

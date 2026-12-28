@@ -9,6 +9,7 @@ import { AlertBanner } from "@/components/ui/AlertBanner";
 import { mutateAiTrackingAction as mutateAiTrackingActionCapacityAction } from "@/lib/actions/ai-tracking";
 import { setDataSyncScheduleState } from "@/lib/actions/data-sync-schedule";
 import type { TrackingScheduleList } from "@/lib/ai-tracking/projections/schedule-list";
+import { formatUsdEstimate } from "@/lib/format/money";
 import { projectSchedulesPath } from "@/lib/routing/project-schedules-path";
 import { scheduleCostTotal } from "@/lib/schedules/cost-total";
 import type { DataSyncKind, Schedule } from "@/lib/schedules/types";
@@ -112,9 +113,7 @@ export function SchedulesWorkspace({
       {total ? (
         <p className="m-0 text-[12px] text-fg-muted">
           {t("unified.monthlyCost", {
-            amount: new Intl.NumberFormat(locale, { style: "currency", currency: "USD" }).format(
-              total.cents / 100,
-            ),
+            amount: formatUsdEstimate(total.cents, locale),
           })}
           {total.unknown > 0 ? ` · ${t("unified.unknownCosts", { count: total.unknown })}` : ""}
         </p>

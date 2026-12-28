@@ -115,12 +115,13 @@ export function NotificationRow({
         ? t("summary.manualTitle")
         : typeof data.windowStart === "string" && typeof data.windowEnd === "string"
           ? t("summary.clientScheduledTitle", {
-              window: formatCheckWindowLabel({
-                start: data.windowStart,
-                end: data.windowEnd,
-                timeZone,
-                locale: parseLocale(locale) ?? "en",
-              }),
+              window:
+                formatCheckWindowLabel({
+                  start: data.windowStart,
+                  end: data.windowEnd,
+                  timeZone,
+                  locale: parseLocale(locale) ?? "en",
+                }) ?? "?",
               timeZone,
             })
           : item.title;

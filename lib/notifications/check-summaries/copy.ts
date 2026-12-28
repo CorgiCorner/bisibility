@@ -10,6 +10,19 @@ function object(value: Prisma.JsonValue | null | undefined): Prisma.JsonObject {
   return value && typeof value === "object" && !Array.isArray(value) ? value : {};
 }
 
+/** Only the scheduled title names its window; a manual run is identified by the run itself. */
+function scheduledWindow(data: Prisma.JsonObject, locale: AppLocale) {
+  if (typeof data.windowStart !== "string" || typeof data.windowEnd !== "string") return "?";
+  return (
+    formatCheckWindowLabel({
+      start: data.windowStart,
+      end: data.windowEnd,
+      timeZone: "UTC",
+      locale,
+    }) ?? "?"
+  );
+}
+
 export async function checkSummaryCopyRenderer(locale: AppLocale) {
   const messages = await loadCoreMessages(locale, ["shell"]);
   const t = createIntlTranslator(locale, messages, { timeZone: "UTC" });
@@ -29,20 +42,13 @@ export async function checkSummaryCopyRenderer(locale: AppLocale) {
     });
     if (incidents > 0)
       body.push(t("shell.notifications.summary.linkedIncidents", { count: incidents }));
-    const window =
-      typeof data.windowStart === "string" && typeof data.windowEnd === "string"
-        ? formatCheckWindowLabel({
-            start: data.windowStart,
-            end: data.windowEnd,
-            timeZone: "UTC",
-            locale,
-          })
-        : "";
     return {
       title:
         type === "manual_run_summary"
           ? t("shell.notifications.summary.manualTitle")
-          : t("shell.notifications.summary.scheduledTitle", { window }),
+          : t("shell.notifications.summary.scheduledTitle", {
+              window: scheduledWindow(data, locale),
+            }),
       body: body.join(", "),
     };
   };

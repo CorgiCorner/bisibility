@@ -1,3 +1,4 @@
+import { ActionPaymentError } from "@/lib/action-payment/token";
 import type { CostReceipt, SamplePlan } from "@/lib/ai-tracking/contract";
 import {
   assertTrackingDeadline,
@@ -17,6 +18,23 @@ import {
 import { ProviderUsagePersistenceError } from "@/lib/providers/usage";
 import { TrackingDispatchDeniedError, type TrackingExecutionPorts } from "./ports";
 
+/**
+ * Saves what the only POST of this attempt returned. A recovery that ran in the meantime may have
+ * already marked the sample as unknown, and the answer must not be lost then.
+ */
+async function recordAnswer(
+  ports: TrackingExecutionPorts,
+  plan: SamplePlan,
+  next: "submitted" | "submission_unknown",
+  taskId: string | undefined,
+  receipt: CostReceipt,
+) {
+  return (
+    (await ports.transition(plan, "submission_started", next, taskId, receipt)) ||
+    (await ports.transition(plan, "submission_unknown", next, taskId, receipt))
+  );
+}
+
 async function preserveReceivedResponse(
   ports: TrackingExecutionPorts,
   plan: SamplePlan,
@@ -34,7 +52,11 @@ async function preserveReceivedResponse(
     retrieval: expected === "collecting",
   });
   const taskId = error.envelope.tasks?.[0]?.id ?? knownTaskId;
-  if (!(await ports.transition(plan, expected, "submission_unknown", taskId, receipt))) return;
+  const saved =
+    expected === "submission_started"
+      ? await recordAnswer(ports, plan, "submission_unknown", taskId, receipt)
+      : await ports.transition(plan, expected, "submission_unknown", taskId, receipt);
+  if (!saved) return;
   await ports.settle(plan, receipt, taskOutcome(error.envelope) === "failed", taskId);
 }
 
@@ -71,11 +93,17 @@ export async function executeTrackingSample(
   ) {
     if (sample.dispatch === "submission_started")
       await ports.transition(plan, "submission_started", "submission_unknown");
+    // The attempt that saved this cost may have stopped before the ledger accepted it.
+    else if (sample.receipt && sample.receipt.amountUsd !== null)
+      await ports.settle(plan, sample.receipt, false);
     return "submission_unknown";
   }
   if (sample.providerTaskId) {
     if (!options.forceCollection && sample.nextPollAt && Date.parse(sample.nextPollAt) > Date.now())
       return "collecting";
+    // The purchase may have been saved without reaching the ledger. Collection may never succeed.
+    if (sample.dispatch !== "collecting" && sample.receipt && sample.receipt.amountUsd !== null)
+      await ports.settle(plan, sample.receipt, false, sample.providerTaskId);
     if (
       sample.dispatch !== "collecting" &&
       !(await ports.transition(plan, sample.dispatch, "collecting"))
@@ -122,7 +150,7 @@ export async function executeTrackingSample(
     const result = normalizeTrackingResponse(plan, {}, new Date().toISOString());
     const message = error instanceof Error ? error.message : "";
     const reason =
-      error instanceof TrackingProviderAccessError
+      error instanceof TrackingProviderAccessError || error instanceof ActionPaymentError
         ? error.reason
         : /model|capabilit|pricing|price/i.test(message)
           ? "unsupported_or_unpriced_model"
@@ -252,14 +280,19 @@ export async function executeTrackingSample(
     return persisted ? "blocked" : "deferred";
   }
   if (plan.endpoint.endsWith("task_post") && taskId && taskOutcome(envelope) !== "failed") {
-    if (!(await ports.transition(plan, "submission_started", "submitted", taskId, receipt)))
-      return "deferred";
+    if (!(await recordAnswer(ports, plan, "submitted", taskId, receipt))) return "deferred";
     // Settle the original operation with the purchase; GET may later correct its refund.
     await ports.settle(plan, receipt, false, taskId);
     return "submitted";
   }
   if (taskOutcome(envelope) === "unknown") {
-    await ports.transition(plan, "submission_started", "submission_unknown", taskId, receipt);
+    // The result is unclear, but a reported cost is a fact. It is saved with the sample first, so
+    // a retry can still settle it.
+    if (
+      (await recordAnswer(ports, plan, "submission_unknown", taskId, receipt)) &&
+      receipt.amountUsd !== null
+    )
+      await ports.settle(plan, receipt, false, taskId);
     return "submission_unknown";
   }
   return finish(ports, plan, envelope, receipt, "submission_started");

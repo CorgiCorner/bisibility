@@ -1,4 +1,4 @@
-import { trackingPriceBound } from "@/lib/ai-tracking/admission/pricing";
+import { trackingRunBoundCents } from "@/lib/ai-tracking/admission/pricing";
 import type { TrackingScheduleListItem } from "@/lib/ai-tracking/projections/schedule-list";
 import { scheduledRunsPerMonth } from "@/lib/cost-estimate/project-estimate";
 import type { RankCheckFrequency } from "@/lib/settings/options";
@@ -12,19 +12,17 @@ export function monthlyScheduleCost(perRunCents: number | null, cadence: Schedul
   return perRunCents === null || runs === null ? null : Number((perRunCents * runs).toFixed(6));
 }
 
+/** Takes the text of each active prompt, because search operators change its price. */
 export function aiScheduleCost(
   schedule: TrackingScheduleListItem,
-  activePromptCount: number,
+  activePrompts: readonly string[],
   now: Date,
 ) {
-  if (activePromptCount === 0) return 0;
+  if (activePrompts.length === 0) return 0;
   if (!schedule.configurations.length) return null;
   try {
-    const perPrompt = schedule.configurations.reduce(
-      (sum, configuration) => sum + trackingPriceBound(configuration, now.getTime()) * 100,
-      0,
-    );
-    return monthlyScheduleCost(perPrompt * activePromptCount, {
+    const perRun = trackingRunBoundCents(schedule.configurations, activePrompts, now.getTime());
+    return monthlyScheduleCost(perRun, {
       frequency: "custom_cron",
       cron_expression: schedule.cron,
       timezone: schedule.timezone,

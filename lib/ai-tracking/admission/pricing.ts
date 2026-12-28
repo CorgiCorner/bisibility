@@ -36,12 +36,33 @@ export function remindTrackingPriceReview(
 export function resetTrackingPriceReviewReminder() {
   trackingPriceReviewLogged = false;
 }
-export function trackingPriceBound(configuration: SourceConfiguration, now = Date.now()) {
+const SEARCH_OPERATOR =
+  /(?:allinanchor|allintext|allintitle|allinurl|define|filetype|id|inanchor|info|intext|intitle|inurl|link|site):/i;
+/** Google bills an AI Overview query that contains a search operator at five times the base. */
+function searchOperatorMultiplier(configuration: SourceConfiguration, prompt: string) {
+  return configuration.source === "google_aio" && SEARCH_OPERATOR.test(prompt) ? 5 : 1;
+}
+/** Upper price of one request in cents; screens that show dollars divide by 100. */
+export function trackingPriceBoundCents(configuration: SourceConfiguration, now = Date.now()) {
   remindTrackingPriceReview(now);
   const queued = configuration.endpoint.endsWith("task_post");
   if (configuration.source === "consumer_scrape") return queued ? 0.12 : 0.4;
   if (configuration.source === "google_aio") return queued ? 0.12 : 0.4;
   throw new Error("Responses requires a fresh official token-price forecast.");
+}
+/** Upper price in cents of one run that sends every prompt to every configuration. */
+export function trackingRunBoundCents(
+  configurations: readonly SourceConfiguration[],
+  prompts: readonly string[],
+  now = Date.now(),
+) {
+  return configurations.reduce((sum, configuration) => {
+    const requests = prompts.reduce(
+      (count, prompt) => count + searchOperatorMultiplier(configuration, prompt),
+      0,
+    );
+    return sum + trackingPriceBoundCents(configuration, now) * requests;
+  }, 0);
 }
 export async function trackingModelForecast(
   configuration: SourceConfiguration,
@@ -49,12 +70,8 @@ export async function trackingModelForecast(
   deadline: number,
 ) {
   remindTrackingPriceReview();
-  if (configuration.source !== "model_api") {
-    const searchOperator =
-      /(?:allinanchor|allintext|allintitle|allinurl|define|filetype|id|inanchor|info|intext|intitle|inurl|link|site):/i;
-    const multiplier = configuration.source === "google_aio" && searchOperator.test(prompt) ? 5 : 1;
-    return trackingPriceBound(configuration) * multiplier;
-  }
+  if (configuration.source !== "model_api")
+    return trackingPriceBoundCents(configuration) * searchOperatorMultiplier(configuration, prompt);
   if (
     configuration.parameters.cost_policy !== "provider_actual_cost" ||
     configuration.parameters.actual_cost_acknowledgement !== "non_guaranteed_estimate_v1"

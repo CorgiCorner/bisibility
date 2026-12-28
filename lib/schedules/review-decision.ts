@@ -22,7 +22,7 @@ const EXEMPT = new Set(["archive", "delete", "manual", "noop", "pause", "restore
 export type SpendQuote = {
   cadence: ReviewCadence | null;
   members: number;
-  /** Per member, per run. Null when the list price is unknown. */
+  /** Per member, per run; an average when members differ. Null when the list price is unknown. */
   unitCents: number | null;
 };
 
@@ -84,7 +84,8 @@ function projectQuote(input: ScheduleSpend, quote: SpendQuote) {
 
 function perRunCents(quote: SpendQuote) {
   if (!cadenceIsActive(quote.cadence) || quote.members <= 0) return 0;
-  return quote.unitCents === null ? null : quote.members * quote.unitCents;
+  // An average can carry a float remainder that would read as a price change.
+  return quote.unitCents === null ? null : Number((quote.members * quote.unitCents).toFixed(6));
 }
 
 function quoteRuns(cadence: ReviewCadence | null, now: Date, windowStart?: Date) {

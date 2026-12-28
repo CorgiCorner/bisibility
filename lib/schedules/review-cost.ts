@@ -1,4 +1,4 @@
-import { trackingPriceBound } from "@/lib/ai-tracking/admission/pricing";
+import { trackingRunBoundCents } from "@/lib/ai-tracking/admission/pricing";
 import type { SourceConfiguration } from "@/lib/ai-tracking/contract";
 import { pagesPerCheck } from "@/lib/cost-estimate/estimate";
 import { unitCostCentsFor } from "@/lib/cost-estimate/project-estimate";
@@ -278,17 +278,19 @@ export async function readRestoreAlteredSerpResults(
   return project?.restoreAlteredSerpResults;
 }
 
-/** Per-prompt cents for one run. Member count is applied by the projection. */
+/**
+ * Average cents of one prompt in one run. Prompts can differ in price, so this depends on their
+ * text. Member count is applied by the projection, which restores the run total.
+ */
 export function aiUnitCents(
   configurations: readonly SourceConfiguration[],
+  prompts: readonly string[],
   now: Date,
 ): number | null {
   if (configurations.length === 0) return null;
+  if (prompts.length === 0) return 0;
   try {
-    return configurations.reduce(
-      (sum, configuration) => sum + trackingPriceBound(configuration, now.getTime()) * 100,
-      0,
-    );
+    return trackingRunBoundCents(configurations, prompts, now.getTime()) / prompts.length;
   } catch {
     return null;
   }

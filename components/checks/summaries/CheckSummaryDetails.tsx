@@ -112,7 +112,7 @@ export function CheckSummaryDetails({
                   end: details.windowEnd,
                   locale,
                   timeZone,
-                })}
+                }) ?? "?"}
               </>
             )}
           </p>

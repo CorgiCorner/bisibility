@@ -172,6 +172,7 @@ describe("previewScheduleChange", () => {
         id: "prompt_1",
         pausedAt: null,
         publicId: "aip_a00000000000000000000000",
+        revisions: [{ text: "Question" }],
         topicId: null,
       },
     ]);
@@ -202,7 +203,9 @@ describe("previewScheduleChange", () => {
       ],
       promptIds: ["prompt_1"],
     };
-    mocks.aiPrompt.mockResolvedValue([{ archivedAt: null, id: "prompt_1", pausedAt: null }]);
+    mocks.aiPrompt.mockResolvedValue([
+      { archivedAt: null, id: "prompt_1", pausedAt: null, revisions: [{ text: "Question" }] },
+    ]);
     const enabled = await previewScheduleChange(
       "project_1",
       actor,

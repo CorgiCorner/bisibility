@@ -11,7 +11,7 @@ import {
   ProviderAllocationExhaustedError,
 } from "@/lib/metering/admission-errors";
 import { ProviderLookupSignal } from "@/lib/provider-lookups/lookup-failure";
-import { nextTrackingOccurrence, trackingOccurrenceKey } from "./occurrences";
+import { isTrackingOccurrence, nextTrackingOccurrence, trackingOccurrenceKey } from "./occurrences";
 
 export async function planDueTrackingSchedules(now = new Date()) {
   const schedules = await prisma.aiTrackingSchedule.findMany({
@@ -37,6 +37,14 @@ export async function planDueTrackingSchedules(now = new Date()) {
       continue;
     }
     const configuration = schedule.configuration as unknown as PlanTrackingRunInput;
+    // The accepted payment covers the cadence, and an earlier version could store another time.
+    if (
+      configuration.paymentConsent &&
+      !isTrackingOccurrence(schedule.cron, schedule.timezone, schedule.nextRunAt)
+    ) {
+      await advance();
+      continue;
+    }
     const input: PlanTrackingRunInput = {
       ...configuration,
       idempotencyKey: trackingOccurrenceKey(schedule.id, schedule.nextRunAt),

@@ -223,4 +223,24 @@ describe("original native generation receipt reconciliation", () => {
       await db.client.aiTrackingSuggestionGeneration.findUnique({ where: { id: f.row.id } }),
     ).toMatchObject({ state: "submission_started" });
   });
+  it("ends an abandoned generation when the cost arrives after its closure", async () => {
+    const f = await fixture(false);
+    await db.client.$transaction(async (tx) => {
+      // Only the presence of the closure matters here, not the interrupted attempt behind it.
+      await tx.$executeRaw`SET LOCAL session_replication_role = replica`;
+      await tx.$executeRaw`INSERT INTO metering_unknown_closeout
+        (operation_pk,namespace,operation_id,version,input,attempt_id,credential_version,policy,plan_hash,actor_id,recorded_at)
+        SELECT operation_pk,namespace,operation_id,version,input,'attempt','original-v1','native-byok-cost-unknown-v1',${"a".repeat(64)},'owner',now()
+        FROM metering_operation WHERE operation_id=${`legacy:${f.ledger.id}`}`;
+    });
+    expect(await reconcileSuggestionGeneration(f.project.id, f.row.id)).toBeNull();
+    await correctCanonicalUsage(db.client, f.ledger.id, {
+      measurementStatus: "recorded",
+      costCents: "1",
+    });
+    expect((await f.start("after-late-cost")).created).toBe(true);
+    expect(
+      await db.client.aiTrackingSuggestionGeneration.findUnique({ where: { id: f.row.id } }),
+    ).toMatchObject({ state: "failed", receipt: { amountUsd: "0.01", state: "confirmed" } });
+  });
 });

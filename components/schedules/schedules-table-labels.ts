@@ -1,3 +1,4 @@
+import { formatUsdEstimate } from "@/lib/format/money";
 import { type CronField, parseCronExpression } from "@/lib/rank-check/cron";
 import { scheduleWeekdayNames } from "@/lib/schedules/cadence-label";
 import type { useTranslations } from "next-intl";
@@ -39,7 +40,7 @@ export function memberLabel(row: SchedulesTableRow, t: SchedulesT) {
 
 export function perRunLabel(cents: number | null | undefined, locale: string) {
   if (cents === null || cents === undefined) return "-";
-  return `~${new Intl.NumberFormat(locale, { currency: "USD", style: "currency" }).format(cents / 100)}`;
+  return `~${formatUsdEstimate(cents, locale)}`;
 }
 
 export function nextLabel(row: SchedulesTableRow, t: SchedulesT) {

@@ -123,7 +123,11 @@ export async function collectSummary(tx: Prisma.TransactionClient, target: Summa
     target.kind === "manual"
       ? await tx.rankCheck.aggregate({ where: { runId: target.runId }, _min: { checkedAt: true } })
       : null;
-  const start = target.kind === "scheduled" ? target.window.start : (first?._min.checkedAt ?? end);
+  // A run can finish before its check is closed: a repeated paid claim ends the run first, and the
+  // failure then stamps a later checkedAt. The window still has to start no later than it ends.
+  const firstCheckedAt = first?._min.checkedAt ?? end;
+  const start =
+    target.kind === "scheduled" ? target.window.start : firstCheckedAt < end ? firstCheckedAt : end;
   const history = await tx.rankCheck.findMany({
     where: {
       keywordId: { in: [...new Set(routed.map((r) => r.keywordId))] },

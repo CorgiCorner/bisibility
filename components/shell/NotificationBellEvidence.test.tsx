@@ -53,6 +53,24 @@ describe("UI-1 evidence bell", () => {
       screen.getByRole("link", { name: /Scheduled checks: 08:00–09:00 \(Europe\/Warsaw\)/ }),
     ).toBeVisible();
   });
+  it("keeps the bell when a stored window is reversed", () => {
+    mocks.feed = null;
+    const payload = {
+      ...(item.payload as object),
+      windowStart: "2026-10-24T07:00:00.130Z",
+      windowEnd: "2026-10-24T07:00:00.000Z",
+    };
+    render(
+      <NotificationBellClient
+        {...props}
+        feed={{ items: [{ ...item, payload }], unreadCount: 1 }}
+        timeZone="Europe/Warsaw"
+      />,
+    );
+    expect(
+      screen.getByRole("link", { name: /Scheduled checks: \? \(Europe\/Warsaw\)/ }),
+    ).toBeVisible();
+  });
   it("renders scheduled counts with a summary-details primary link and separate runs and incident links", () => {
     mocks.feed = null;
     render(<NotificationBellClient {...props} />);

@@ -270,6 +270,32 @@ describe("isolated PostgreSQL tracking stores", () => {
       await db.client.aiTrackingRun.findUniqueOrThrow({ where: { id: run.id } }),
     ).toMatchObject({ state: "completed" });
   });
+  it("lets a late answer fill in an unknown sample, but never replace its cost", async () => {
+    const prompt = await createPrompt(a.project.id, { text: "Late answer" });
+    const run = await planTrackingRun(a.project.id, launch(prompt.id, "late-answer"));
+    const { id, attemptId } = run.samples[0];
+    await claimTrackingSample(a.project.id, id, attemptId);
+    const move = (
+      expectedDispatch: "claimed" | "submission_started" | "submission_unknown",
+      nextDispatch: "submission_started" | "submission_unknown",
+      amountUsd?: string,
+    ) =>
+      transitionTrackingSample(a.project.id, id, {
+        attemptId,
+        expectedDispatch,
+        nextDispatch,
+        ...(amountUsd
+          ? { receipt: { providerCostEntryId: null, amountUsd, state: "derived" as const } }
+          : {}),
+      });
+    await move("claimed", "submission_started");
+    await move("submission_started", "submission_unknown");
+    expect(await move("submission_unknown", "submission_unknown", "0.004")).toMatchObject({
+      dispatch: "submission_unknown",
+      receipt: { amountUsd: "0.004" },
+    });
+    expect(await move("submission_unknown", "submission_unknown", "0.009")).toBeNull();
+  });
   it("cancels unstarted work while retaining purchased collection and stable cursors", async () => {
     const prompt = await createPrompt(a.project.id, { text: "Cancel" });
     const run = await planTrackingRun(a.project.id, launch(prompt.id, "cancel"));

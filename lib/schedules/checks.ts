@@ -7,6 +7,7 @@ import { activeTrackingPromptWhere } from "@/lib/ai-tracking/stores/shared";
 import { prisma } from "@/lib/db/prisma";
 import { listCheckScheduleRows } from "@/lib/queries/check-schedule-list";
 import { aiScheduleCost, monthlyScheduleCost } from "./list-pricing";
+import { currentPromptText, latestPromptText } from "./prompt-text";
 import { type AiSchedule, type RankSchedule, scheduleState } from "./types";
 
 export async function listRankSchedules(projectId: string, status: "current" | "archived") {
@@ -86,10 +87,12 @@ export async function projectAiSchedules(
     }),
     prisma.aiPrompt.findMany({
       where: activeTrackingPromptWhere(projectId),
-      select: { publicId: true },
+      select: { publicId: true, revisions: latestPromptText },
     }),
   ]);
-  const activeIds = new Set(activePrompts.map((prompt) => prompt.publicId));
+  const activeText = new Map(
+    activePrompts.map((prompt) => [prompt.publicId, currentPromptText(prompt)]),
+  );
   return rows.map((ai): AiSchedule => {
     const last = runs.find((run) => run.schedule?.publicId === ai.id);
     return {
@@ -110,7 +113,7 @@ export async function projectAiSchedules(
       target_summary: { prompts: ai.promptIds.length },
       monthly_cost_estimate_cents: aiScheduleCost(
         ai,
-        ai.promptIds.filter((id) => activeIds.has(id)).length,
+        ai.promptIds.flatMap((id) => activeText.get(id) ?? []),
         now,
       ),
       ai,

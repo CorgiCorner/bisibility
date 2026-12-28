@@ -72,6 +72,19 @@ it("records no active prompts and missed occurrences as skipped without paid adm
   await planDueTrackingSchedules(now);
   expect(mocks.launch).not.toHaveBeenCalled();
 });
+it("never pays for a stored time outside the reviewed cadence", async () => {
+  const configuration = { ...schedule.configuration, paymentConsent: "consent" };
+  const stored = { ...schedule, cron: "0 9 * * 1", configuration };
+  mocks.db.aiTrackingSchedule.findMany.mockResolvedValueOnce([stored]);
+  await planDueTrackingSchedules(now);
+  expect(mocks.launch).not.toHaveBeenCalled();
+  expect(mocks.db.aiTrackingSchedule.updateMany).toHaveBeenCalledWith(
+    expect.objectContaining({ data: { nextRunAt: new Date("2026-10-12T09:00:00Z") } }),
+  );
+  mocks.db.aiTrackingSchedule.findMany.mockResolvedValueOnce([{ ...schedule, configuration }]);
+  await planDueTrackingSchedules(now);
+  expect(mocks.launch).toHaveBeenCalledTimes(1);
+});
 it("initializes resumed schedules after now without a missed-run launch", async () => {
   mocks.db.aiTrackingSchedule.findMany.mockResolvedValueOnce([{ ...schedule, nextRunAt: null }]);
   await planDueTrackingSchedules(now);

@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.57.3] - 2026-12-28
+
+### Added
+
+- Self-hosted admins can close interrupted DataForSEO requests that paused a connection (CorgiCorner/bisibility#14, thanks @polarisdigital-legacy).
+
+### Changed
+
+- AI runs and schedules now ask for a new cost review when the estimate rises after your approval.
+
+### Fixed
+
+- Fixed AI prompt cost estimates that were shown 100 times too high (CorgiCorner/bisibility#12, thanks @polarisdigital-legacy).
+- Fixed AI prompt runs and schedules that stopped as blocked after you approved their cost (CorgiCorner/bisibility#12, thanks @polarisdigital-legacy).
+- Fixed project pages failing when a manual run summary had an invalid time window (CorgiCorner/bisibility#13, thanks @polarisdigital-legacy).
+- Fixed schedule cost estimates that were too low for AI Overview prompts with search operators.
+
 ## [0.57.2] - 2026-12-26
 
 ### Changed

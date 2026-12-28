@@ -1,3 +1,4 @@
+import { ActionPaymentError } from "@/lib/action-payment/token";
 import type { CostReceipt, DispatchState } from "@/lib/ai-tracking/contract";
 import type { TrackingEnvelope } from "@/lib/ai-tracking/providers/envelope";
 import { meteringNamespace } from "@/lib/metering/runtime";
@@ -114,6 +115,78 @@ describe("durable tracking execution", () => {
     expect(await executeTrackingSample(test.ports, "project", "sample")).toBe("submission_unknown");
     expect(test.submit).toHaveBeenCalledTimes(1);
   });
+  it("records the reported cost of an answer it cannot read", async () => {
+    const test = harness();
+    test.submit.mockResolvedValueOnce({
+      status_code: 20000,
+      tasks: [{ status_code: 20000, cost: 0.004 }],
+    });
+    expect(await executeTrackingSample(test.ports, "project", "sample")).toBe("submission_unknown");
+    expect(test.ports.settle).toHaveBeenCalledExactlyOnceWith(
+      test.plan,
+      expect.objectContaining({ amountUsd: "0.004" }),
+      false,
+      undefined,
+    );
+  });
+  it("settles a reported cost on retry when the ledger refused it at first", async () => {
+    const test = harness();
+    test.submit.mockResolvedValueOnce({
+      status_code: 20000,
+      tasks: [{ status_code: 20000, cost: 0.004 }],
+    });
+    vi.mocked(test.ports.settle).mockRejectedValueOnce(new Error("ledger unavailable"));
+    await expect(executeTrackingSample(test.ports, "project", "sample")).rejects.toThrow("ledger");
+    expect(await executeTrackingSample(test.ports, "project", "sample")).toBe("submission_unknown");
+    expect(test.submit).toHaveBeenCalledTimes(1);
+    expect(test.ports.settle).toHaveBeenLastCalledWith(
+      test.plan,
+      expect.objectContaining({ amountUsd: "0.004" }),
+      false,
+    );
+  });
+  it("keeps an answer that arrives after a recovery marked the sample as unknown", async () => {
+    for (const answer of [
+      { tasks: [{ status_code: 20000, cost: 0.004 }], result: "submission_unknown", id: undefined },
+      { tasks: [{ status_code: 20100, id: "late", cost: 0.004 }], result: "submitted", id: "late" },
+    ]) {
+      const test = harness();
+      test.submit.mockImplementationOnce(async () => {
+        expect(await executeTrackingSample(test.ports, "project", "sample")).toBe(
+          "submission_unknown",
+        );
+        return { status_code: 20000, tasks: answer.tasks };
+      });
+      expect(await executeTrackingSample(test.ports, "project", "sample")).toBe(answer.result);
+      expect(test.submit).toHaveBeenCalledTimes(1);
+      expect(await test.ports.load("project", "sample")).toMatchObject({
+        dispatch: answer.result,
+        receipt: { amountUsd: "0.004" },
+      });
+      expect(test.ports.settle).toHaveBeenCalledWith(
+        test.plan,
+        expect.objectContaining({ amountUsd: "0.004" }),
+        false,
+        answer.id,
+      );
+    }
+  });
+  it("settles a saved purchase before collection, even if collection keeps failing", async () => {
+    const test = harness("submitted");
+    vi.mocked(test.ports.settle).mockRejectedValueOnce(new Error("ledger unavailable"));
+    vi.mocked(test.ports.collect).mockRejectedValue(new Error("provider unavailable"));
+    await expect(executeTrackingSample(test.ports, "project", "sample")).rejects.toThrow("ledger");
+    expect(test.ports.collect).not.toHaveBeenCalled();
+    await expect(executeTrackingSample(test.ports, "project", "sample")).rejects.toThrow(
+      "provider",
+    );
+    expect(test.ports.settle).toHaveBeenLastCalledWith(
+      test.plan,
+      expect.objectContaining({ amountUsd: "0.0102" }),
+      false,
+      "provider-task",
+    );
+  });
   it("crash after submission_started is recovered as unknown without POST", async () => {
     const test = harness("submission_started");
     expect(await executeTrackingSample(test.ports, "project", "sample")).toBe("submission_unknown");
@@ -154,7 +227,8 @@ describe("durable tracking execution", () => {
     );
     await executeTrackingSample(test.ports, "project", "sample");
     expect(test.ports.collect).toHaveBeenCalledTimes(1);
-    expect(test.ports.settle).toHaveBeenCalledTimes(1);
+    // The saved purchase first, then the final cost.
+    expect(test.ports.settle).toHaveBeenCalledTimes(2);
     expect(test.submit).not.toHaveBeenCalled();
   });
   it("cancellation before dispatch prevents the paid transport", async () => {
@@ -292,6 +366,19 @@ describe("durable tracking execution", () => {
       expect.objectContaining({ evidence: expect.objectContaining({ providerStatus: reason }) }),
     );
   });
+  it("records why an accepted payment was refused instead of a generic refusal", async () => {
+    const test = harness();
+    vi.mocked(test.ports.prepare).mockRejectedValueOnce(
+      new ActionPaymentError("payment_quote_changed"),
+    );
+    expect(await executeTrackingSample(test.ports, "project", "sample")).toBe("blocked");
+    expect(test.ports.persist).toHaveBeenCalledWith(
+      test.plan,
+      expect.objectContaining({
+        evidence: expect.objectContaining({ providerStatus: "payment_quote_changed" }),
+      }),
+    );
+  });
   it("credential rotation for a submitted task retains its pending refund without another POST", async () => {
     const test = harness("submitted");
     vi.mocked(test.ports.collect).mockRejectedValueOnce(
@@ -309,7 +396,13 @@ describe("durable tracking execution", () => {
       state: "refund_pending",
     });
     expect(test.submit).not.toHaveBeenCalled();
-    expect(test.ports.settle).not.toHaveBeenCalled();
+    expect(test.ports.settle).toHaveBeenCalledTimes(1);
+    expect(test.ports.settle).toHaveBeenCalledWith(
+      test.plan,
+      retained?.receipt,
+      false,
+      "provider-task",
+    );
   });
   it("persists backoff after a failed GET and replacement workers honor the retained poll time", async () => {
     const test = harness("submitted");

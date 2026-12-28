@@ -63,5 +63,6 @@ describe("UI-5 stored summary replay", () => {
     expect(summaryRunsHref("prj_test", { run: "rcr_aaaaaaaaaaaaaaaaaaaaaaaa" })).toBe(
       "/app/prj_test/runs/rank-checks/rcr_aaaaaaaaaaaaaaaaaaaaaaaa",
     );
+    expect(summaryRunsHref("prj_test", { run: "invalid" })).toBe("/app/prj_test/runs?view=checks");
   });
 });

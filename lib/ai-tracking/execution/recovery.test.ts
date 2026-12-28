@@ -77,7 +77,8 @@ it("retains one provider task through three pending GETs and one successful coll
   expect(test.submit).toHaveBeenCalledTimes(1);
   expect(test.ports.collect).toHaveBeenCalledTimes(4);
   expect(test.ports.persist).toHaveBeenCalledTimes(1);
-  expect(test.ports.settle).toHaveBeenCalledTimes(2);
+  // At submission, again before the first collection, and with the final cost.
+  expect(test.ports.settle).toHaveBeenCalledTimes(3);
   expect(test.ledger).toEqual(new Map([["ledger", "0.0032"]]));
 });
 it("restarts after ledger settlement before result persistence using GET and the original ledger", async () => {

@@ -1,4 +1,5 @@
 import { disconnectProviderConnection } from "@/lib/api/provider-disconnect";
+import { Prisma } from "@/lib/metering/store/host-sql";
 import type { DisconnectProviderInput } from "@/lib/schemas/provider";
 import { beforeEach, expect, it, vi } from "vitest";
 import { columnId, connectionId } from "./contract-fixtures.test-support";
@@ -18,13 +19,11 @@ beforeEach(() => {
   mocks.transaction.mockImplementation((work) =>
     db.transaction((tx) =>
       work({
-        $queryRaw: async (parts: TemplateStringsArray, ...args: unknown[]) =>
-          (
-            await tx.query(
-              parts.reduce((sql, part, i) => sql + (i ? `$${i}` : "") + part, ""),
-              args,
-            )
-          ).rows,
+        // Prisma.sql merges nested fragments, as the real client does.
+        $queryRaw: async (parts: TemplateStringsArray, ...args: unknown[]) => {
+          const query = Prisma.sql(parts, ...args);
+          return (await tx.query(query.text, query.values)).rows;
+        },
         providerConnection: {
           findUnique: async ({
             where,

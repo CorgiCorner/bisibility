@@ -123,6 +123,34 @@ describe("AI schedule consent at the shared server mutation path", () => {
     expect(mocks.approve).not.toHaveBeenCalled();
   });
 
+  it("starts a paid schedule only at the times of its cadence", async () => {
+    const paid = { ...metadata, enabled: true, configuration: { paymentConsent: "consent" } };
+    mocks.listSchedules.mockResolvedValue([savedSchedule(paid)]);
+    const patch = (value: Record<string, unknown>) =>
+      mutateTrackingCatalog("project_1", "schedules", "PATCH", value, "ais_weekly");
+    const now = { nextRunAt: "2026-12-26T10:00:00.000Z" };
+    const refused = "The next run of a paid schedule must match its cadence.";
+    await expect(patch(now)).rejects.toThrow(refused);
+    // Repeating the reviewed configuration does not buy another run either.
+    const reviewed = { ...configuration, requirePayment: true, paymentScope: "recurring" };
+    await expect(patch({ ...now, configuration: reviewed, consent: true })).rejects.toThrow(
+      refused,
+    );
+    await expect(
+      mutateTrackingCatalog("project_1", "schedules", "POST", {
+        ...metadata,
+        ...now,
+        configuration: reviewed,
+      }),
+    ).rejects.toThrow(refused);
+    expect(mocks.updateSchedule).not.toHaveBeenCalled();
+    await patch({ name: "Renamed", nextRunAt: "2026-12-28T09:00:00.000Z" });
+    await patch({ nextRunAt: null });
+    mocks.listSchedules.mockResolvedValue([savedSchedule({ ...paid, configuration: {} })]);
+    await patch(now);
+    expect(mocks.updateSchedule).toHaveBeenCalledTimes(3);
+  });
+
   it("passes only an explicit consent flag to approval for a reviewed enable", async () => {
     await mutateTrackingCatalog(
       "project_1",

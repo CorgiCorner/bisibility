@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { nextTrackingOccurrence, trackingOccurrenceKey } from "./occurrences";
+import { isTrackingOccurrence, nextTrackingOccurrence, trackingOccurrenceKey } from "./occurrences";
 
 it("resolves local cron across spring DST without mass missed catch-up", () => {
   const next = nextTrackingOccurrence(
@@ -24,4 +24,13 @@ it("keys occurrences by unique schedule and UTC instant including autumn DST", (
   expect(nextTrackingOccurrence("30 2 * * *", "Europe/Warsaw", next).getTime()).toBeGreaterThan(
     next.getTime(),
   );
+});
+
+it("recognizes the times of a cadence, also when a clock change moves one", () => {
+  const daily = (at: string) => isTrackingOccurrence("30 2 * * *", "Europe/Warsaw", new Date(at));
+  expect(daily("2026-03-28T01:30:00.000Z")).toBe(true);
+  expect(daily("2026-03-29T01:30:00.000Z")).toBe(true);
+  expect(daily("2026-03-30T00:30:00.000Z")).toBe(true);
+  expect(daily("2026-03-30T01:30:00.000Z")).toBe(false);
+  expect(isTrackingOccurrence("0 9 * * 1", "UTC", new Date("2026-12-26T09:00:00Z"))).toBe(false);
 });

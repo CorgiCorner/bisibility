@@ -127,6 +127,32 @@ describe.skipIf(!url)("check summaries PostgreSQL delivery", () => {
     await prisma.notification.deleteMany({ where: { projectId: f.project.id } });
     expect(await recomputeCheckSummary({ ...target, runId: anonymous.id }, options)).toBe(0);
   });
+  it("a manual run that finished before its only check was closed stores an ordered window", async () => {
+    const f = await summaryFixture();
+    const run = await makeRun(f);
+    await prisma.rankCheck.update({
+      where: { id: f.check.id },
+      data: {
+        runId: run.id,
+        trigger: "manual",
+        status: "failed",
+        position: null,
+        checkedAt: date("07:00:00.130"),
+        finishedAt: date("07:00:00.130"),
+        terminalPersistedAt: date("07:00:00.130"),
+      },
+    });
+    const target = { kind: "manual" as const, projectId: f.project.id, runId: run.id };
+    expect(await recomputeCheckSummary(target, options)).toBe(1);
+    const stored = await prisma.notification.findFirstOrThrow({
+      where: { projectId: f.project.id, type: "manual_run_summary" },
+    });
+    expect(stored.payload).toMatchObject({
+      windowStart: run.finishedAt!.toISOString(),
+      windowEnd: run.finishedAt!.toISOString(),
+      counts: { failed: 1 },
+    });
+  });
   it("CN-3/CN-5 manual runs with only legacy or cutoff-late checks create no empty bell", async () => {
     const f = await summaryFixture("all");
     const run = await makeRun(f);

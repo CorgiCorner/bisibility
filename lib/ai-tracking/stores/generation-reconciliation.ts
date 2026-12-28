@@ -23,12 +23,18 @@ export async function reconcileGenerationInTransaction(
   id: string,
 ) {
   const row = await tx.aiTrackingSuggestionGeneration.findFirst({
-    where: { projectId, id, state: "submission_unknown" },
+    where: { projectId, id, state: { in: ["submission_unknown", "submission_started"] } },
   });
   const operationId = receiptOperationId(row?.receipt);
   if (!row || !operationId || !row.usageTag) return null;
   const ledger = await canonicalReceipt(tx, projectId, operationId, row.credentialConnectionId);
   if (!ledger?.costCents || ledger.costCents.isNegative()) return null;
+  // A generation that still waits may be running. Only a closure proves that its process is gone.
+  if (row.state === "submission_started") {
+    const [closed] = await tx.$queryRaw<unknown[]>`SELECT 1 FROM metering_unknown_closeout
+      WHERE namespace=${ledger.namespace} AND operation_id=${ledger.id}`;
+    if (!closed) return null;
+  }
   const preview = suggestionGenerationPreviewSchema.safeParse(row.preview);
   const retained = retainedReceiptSchema.safeParse(row.receipt);
   const credential = actorCredentialSchema.safeParse(row.actorCredential);
@@ -55,8 +61,7 @@ export async function reconcileGenerationInTransaction(
       projectId,
       id,
       attemptId: row.attemptId,
-      state: "submission_unknown",
-
+      state: row.state,
       receipt: { equals: jsonInput(row.receipt) },
     },
     data: {
@@ -88,15 +93,15 @@ export async function reconcileProjectGenerations(
   projectId: string,
   exceptId?: string,
 ) {
+  // Closed generations stay unknown for good, so a page limit would hide newer ones behind them.
   const candidates = await tx.aiTrackingSuggestionGeneration.findMany({
     where: {
       projectId,
-      state: "submission_unknown",
+      state: { in: ["submission_unknown", "submission_started"] },
       ...(exceptId ? { id: { not: exceptId } } : {}),
     },
     select: { id: true },
     orderBy: [{ createdAt: "asc" }, { id: "asc" }],
-    take: 100,
   });
   for (const candidate of candidates)
     await reconcileGenerationInTransaction(tx, projectId, candidate.id);

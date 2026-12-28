@@ -124,7 +124,7 @@ describe("schedule spend review", () => {
   });
 
   it("requires review when an AI configuration runs more often", () => {
-    const unit = aiUnitCents([configuration], now);
+    const unit = aiUnitCents([configuration], ["First question", "Second question"], now);
     const decision = assessScheduleSpend(
       spend({
         after: {

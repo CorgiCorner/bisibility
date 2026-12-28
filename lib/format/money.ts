@@ -17,3 +17,15 @@ export function formatUsdCents(cents: number): string {
 }
 
 export const formatMoneyCents = formatUsdCents;
+
+/**
+ * Formats an estimate in USD cents for the locale. Amounts under a dollar keep up to four decimals,
+ * because one prompt can cost a fraction of a cent and must not read as free.
+ */
+export function formatUsdEstimate(cents: number, locale: string): string {
+  return new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: Math.abs(cents) < 100 ? 4 : 2,
+  }).format(cents / 100);
+}

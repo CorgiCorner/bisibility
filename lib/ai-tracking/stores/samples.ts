@@ -18,7 +18,7 @@ const NEXT: Record<DispatchState, DispatchState[]> = {
   submission_started: ["submitted", "submission_unknown", "terminal"],
   submitted: ["collecting", "submission_unknown", "terminal"],
   collecting: ["submission_unknown", "terminal"],
-  submission_unknown: ["submitted", "collecting", "terminal"],
+  submission_unknown: ["submission_unknown", "submitted", "collecting", "terminal"],
   terminal: [],
 };
 export interface TransitionTrackingSampleInput {
@@ -80,6 +80,13 @@ export function transitionTrackingSample(
       },
     });
     if (!sample) return null;
+    // A late answer may only fill in what is missing, never replace a task or a cost.
+    if (
+      input.expectedDispatch === "submission_unknown" &&
+      input.nextDispatch === "submission_unknown" &&
+      (sample.providerTaskId || (sample.receipt as Partial<CostReceipt> | null)?.amountUsd != null)
+    )
+      return null;
     let operationRef = input.receipt?.operationRef ?? null;
     if (receiptOperationId(input.receipt)) {
       const operation = requireFound(
