@@ -55,9 +55,19 @@ export function dispatchReasons(database: DatabaseHeartbeat, now: Date): Dispatc
 export function rankScheduleLine(database: DatabaseHeartbeat) {
   if (!database.collectionAvailable) return "Unavailable - rank schedules were not evaluated";
   const schedule = database.schedule;
+  const blocked =
+    schedule.planBlockedSchedules > 0
+      ? [
+          `${countWithNoun(schedule.planBlockedSchedules, "schedule")} blocked, no active plan (${countWithNoun(schedule.planBlockedKeywords, "keyword")})`,
+        ]
+      : [];
   return [
-    countWithNoun(schedule.activeSchedules, "active schedule"),
-    countWithNoun(schedule.activeScheduledKeywords, "scheduled runnable keyword"),
+    countWithNoun(schedule.activeSchedules - schedule.planBlockedSchedules, "active schedule"),
+    countWithNoun(
+      schedule.activeScheduledKeywords - schedule.planBlockedKeywords,
+      "scheduled runnable keyword",
+    ),
+    ...blocked,
     countWithNoun(schedule.plannedOverdue, "overdue planned run"),
   ].join(" · ");
 }

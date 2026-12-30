@@ -135,6 +135,7 @@
         "schedule": "Προγραμματισμός"
       },
       "editor": {
+        "advancedSettings": "Ρυθμίσεις για προχωρημένους",
         "always": "Πάντα {label}",
         "cancel": "Ακύρωση",
         "cronExpression": "Έκφραση cron",

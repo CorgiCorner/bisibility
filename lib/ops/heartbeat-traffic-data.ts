@@ -13,6 +13,8 @@ export type TrafficHeartbeatRow = TrafficMetrics & {
   connectionId?: string | null;
   errorClass?: string | null;
   failureEscalated?: boolean;
+  /** Last finished import from this source; set only when the run history holds no success. */
+  lastImportAt?: string;
   latestSuccessAt: string | null;
   project: string;
   projectId?: string;
@@ -20,7 +22,30 @@ export type TrafficHeartbeatRow = TrafficMetrics & {
   status: string;
 };
 
+// Older runs are pruned, so a missing success here does not mean the source never worked.
 const HISTORY_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
+
+async function addLastImports(rows: readonly TrafficHeartbeatRow[]) {
+  const missing = rows.filter(
+    (row) => row.projectId && row.latestSuccessAt === null && row.status !== "inactive",
+  );
+  if (missing.length === 0) return;
+  const imports = await prisma.searchAnalyticsImport.groupBy({
+    _max: { lastSyncFinishedAt: true },
+    by: ["projectId", "source"],
+    where: {
+      projectId: { in: [...new Set(missing.flatMap((row) => row.projectId ?? []))] },
+      source: { in: [...new Set(missing.map((row) => row.provider))] },
+    },
+  });
+  const finishedAt = new Map(
+    imports.map((row) => [`${row.projectId}:${row.source}`, row._max.lastSyncFinishedAt]),
+  );
+  for (const row of missing) {
+    const at = finishedAt.get(`${row.projectId}:${row.provider}`);
+    if (at) row.lastImportAt = at.toISOString();
+  }
+}
 
 export async function collectTrafficHeartbeat(now: Date, since: Date) {
   const historySince = new Date(now.getTime() - HISTORY_WINDOW_MS);
@@ -181,5 +206,7 @@ export async function collectTrafficHeartbeat(now: Date, since: Date) {
     }
   }
 
-  return [...grouped.values()];
+  const rows = [...grouped.values()];
+  await addLastImports(rows);
+  return rows;
 }

@@ -135,6 +135,7 @@
         "schedule": "Urnik"
       },
       "editor": {
+        "advancedSettings": "Napredne nastavitve",
         "always": "Vedno {label}",
         "cancel": "Prekliči",
         "cronExpression": "Izraz cron",

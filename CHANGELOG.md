@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.58.1] - 2026-12-31
+
+### Changed
+
+- During setup, open the account menu to see your full email address or sign out, even on a small screen.
+- Suggested names for weekly schedules now use the weekday in your language.
+
+### Fixed
+
+- For domains using Cloudflare DNS, manual verification now checks Cloudflare’s nameservers if a lookup misses a new TXT record.
+- Schedule cost reviews now exclude prompts from paused and archived topics.
+- The daily operations digest now shows the last known import time for traffic sources with no recent successful sync.
+- Updated the npm lockfile to include security fixes in js-yaml 4.3.3 and ws 8.23.4.
+
+## [0.58.0] - 2026-12-30
+
+Only release candidates were published for this version. See 0.58.1 for the changes.
+
 ## [0.57.4] - 2026-12-28
 
 ### Fixed

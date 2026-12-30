@@ -1,6 +1,8 @@
 import type { DatabaseHeartbeat, TrafficHeartbeatRow } from "@/lib/ops/heartbeat-data";
 
 const HOUR_MS = 60 * 60 * 1000;
+// Traffic run history is pruned after this many days.
+const HISTORY_DAYS = 30;
 
 export function relativeTime(value: string | Date, now: Date) {
   const milliseconds = new Date(value).getTime() - now.getTime();
@@ -36,7 +38,7 @@ export function trafficCounts(rows: TrafficHeartbeatRow[]) {
 }
 
 export function isLikelyMisconfigured(row: TrafficHeartbeatRow) {
-  return row.latestSuccessAt === null && row.errorClass === "config_invalid";
+  return row.latestSuccessAt === null && !row.lastImportAt && row.errorClass === "config_invalid";
 }
 
 function providerTrafficLine(provider: string, rows: TrafficHeartbeatRow[]) {
@@ -58,12 +60,15 @@ export function trafficLines(database: DatabaseHeartbeat, now: Date) {
   const unhealthy = rows.filter((row) => !row.status.startsWith("succeeded_"));
   if (unhealthy.length === 0) return summary;
   const details = unhealthy.slice(0, 5).map((row) => {
-    const fresh = row.latestSuccessAt ? relativeTime(row.latestSuccessAt, now) : "never";
+    const successAt = row.latestSuccessAt ?? row.lastImportAt;
+    const fresh = successAt
+      ? `last success ${relativeTime(successAt, now)}`
+      : `no success in the last ${HISTORY_DAYS} d`;
     const errorClass = row.errorClass ? `; class ${row.errorClass}` : "";
     const misconfigured = isLikelyMisconfigured(row)
       ? "; likely misconfigured - check Integrations"
       : "";
-    return `${row.provider.toUpperCase()} / ${row.project}: ${row.status}${errorClass}; last success ${fresh}${misconfigured}`;
+    return `${row.provider.toUpperCase()} / ${row.project}: ${row.status}${errorClass}; ${fresh}${misconfigured}`;
   });
   if (unhealthy.length > 5) details.push(`and ${unhealthy.length - 5} more`);
   return `${summary}\n${details.join("\n")}`;

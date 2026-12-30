@@ -6,7 +6,12 @@ import type { KeywordCreateChange } from "@/lib/schemas/keyword-create-review";
 import { resolveSerpDepth, type SerpDepth } from "@/lib/serp/constants";
 import type { ScheduleStateCommand } from "./current-state";
 import type { ScheduleCreateInput, ScheduleUpdateInput } from "./mutations";
-import { currentPromptText, latestPromptText } from "./prompt-text";
+import {
+  currentPromptText,
+  isActivePrompt,
+  latestPromptText,
+  promptTopicState,
+} from "./prompt-text";
 import {
   aiUnitCents,
   providerForPolicy,
@@ -182,13 +187,17 @@ async function loadAiCreate(
   const configurations = input.configuration.configurations;
   const prompts = promptIds.length
     ? await db.aiPrompt.findMany({
-        select: { archivedAt: true, id: true, pausedAt: true, revisions: latestPromptText },
+        select: {
+          archivedAt: true,
+          id: true,
+          pausedAt: true,
+          revisions: latestPromptText,
+          topic: promptTopicState,
+        },
         where: { OR: [{ id: { in: promptIds } }, { publicId: { in: promptIds } }], projectId },
       })
     : [];
-  const active = prompts
-    .filter((prompt) => !prompt.archivedAt && !prompt.pausedAt)
-    .map(currentPromptText);
+  const active = prompts.filter(isActivePrompt).map(currentPromptText);
   const cadence: ReviewCadence = {
     archived: false,
     cronExpression: input.cron,

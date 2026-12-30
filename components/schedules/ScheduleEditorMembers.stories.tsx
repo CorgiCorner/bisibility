@@ -7,15 +7,22 @@ import { ScheduleEditorMembers } from "./ScheduleEditorMembers";
 const meta = {
   title: "dashboard-schedule-editor-members",
   component: ScheduleEditorMembers,
-  parameters: { chromatic: { viewports: [375, 768, 1024] }, layout: "fullscreen" },
+  parameters: {
+    chromatic: { viewports: [375, 768, 1024] },
+    layout: "fullscreen",
+    themeControls: false,
+  },
   decorators: [
     (Story) => (
       <FeatureMessagesProvider locale="en" messages={scheduleMessages} timeZone="UTC">
         <Story />
       </FeatureMessagesProvider>
     ),
-    (Story) => (
-      <ThemeRoot className="min-h-screen bg-bg p-5 text-fg" data-theme="light">
+    (Story, context) => (
+      <ThemeRoot
+        className="min-h-screen bg-bg p-4 text-fg sm:p-5"
+        data-theme={context.parameters.theme ?? "light"}
+      >
         <div className="mx-auto max-w-[1180px]">
           <Story />
         </div>
@@ -52,18 +59,14 @@ export const Empty: Story = {
 
 export const ThemeDark: Story = {
   name: "theme-dark",
-  decorators: [
-    (Story) => (
-      <FeatureMessagesProvider locale="en" messages={scheduleMessages} timeZone="UTC">
-        <Story />
-      </FeatureMessagesProvider>
-    ),
-    (Story) => (
-      <ThemeRoot className="min-h-screen bg-bg p-5 text-fg" data-theme="dark">
-        <div className="mx-auto max-w-[1180px]">
-          <Story />
-        </div>
-      </ThemeRoot>
-    ),
-  ],
+  parameters: { theme: "dark" },
+};
+
+export const Compact: Story = {
+  args: { compact: true },
+};
+
+export const CompactDark: Story = {
+  args: { compact: true },
+  parameters: { theme: "dark" },
 };

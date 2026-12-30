@@ -135,6 +135,7 @@
         "schedule": "Jadwal"
       },
       "editor": {
+        "advancedSettings": "Pengaturan lanjutan",
         "always": "Selalu {label}",
         "cancel": "Batal",
         "cronExpression": "Ekspresi cron",

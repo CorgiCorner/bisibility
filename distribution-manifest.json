@@ -1,22 +1,22 @@
 {
   "schemaVersion": 3,
-  "release": "v0.57.4",
+  "release": "v0.58.1",
   "source": {
     "repository": "https://github.com/CorgiCorner/bisibility",
-    "tag": "v0.57.4"
+    "tag": "v0.58.1"
   },
   "images": {
-    "web": "ghcr.io/corgicorner/bisibility:0.57.4",
-    "worker": "ghcr.io/corgicorner/bisibility-worker:0.57.4"
+    "web": "ghcr.io/corgicorner/bisibility:0.58.1",
+    "worker": "ghcr.io/corgicorner/bisibility-worker:0.58.1"
   },
   "artifacts": {
     "composeCompatibility": {
       "name": "docker-compose.self-host.yml",
-      "sha256": "ab06c7454beaf565dbfaa8f9de6d1939acf164f050be8d9a9fb0d333abbf8354"
+      "sha256": "0b2af74f71800ebbae2d15bb70da5f354778dc1bbcd6a6b15661f9e1be363245"
     },
     "composeCore": {
       "name": "compose.yaml",
-      "sha256": "02bdf4ed9de511163b84749d63e5468a398566ed0de5bf5d0ff7055c4570d1d2"
+      "sha256": "953cc8d929166ea73ac4174896bb45ac43ce243e131f1987de557f886b648263"
     },
     "composeTemporal": {
       "name": "compose.temporal.yaml",
@@ -24,7 +24,7 @@
     },
     "composeWorker": {
       "name": "compose.worker.yaml",
-      "sha256": "aacb3865f7c7abd44c16ea5d9c71cec644dd17998f13c827a977d0459ca10559"
+      "sha256": "4e95bf87f3cc6e91062914a4d9ac1c3da7cc37b32e42a3a1b1631a29a7a1b2f3"
     },
     "environment": {
       "name": "bisibility.env.example",

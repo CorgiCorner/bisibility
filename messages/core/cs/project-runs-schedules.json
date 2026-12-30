@@ -135,6 +135,7 @@
         "schedule": "Rozvrh"
       },
       "editor": {
+        "advancedSettings": "Pokročilá nastavení",
         "always": "Vždy {label}",
         "cancel": "Zrušit",
         "cronExpression": "Výraz cron",

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { checkDnsProof, detectDnsProvider } from "./dns-check";
+import { checkDnsProof, detectDnsProvider, resolveTxtAtCloudflare } from "./dns-check";
 import { isCloudflareNameserver } from "./dns-provider";
 
 describe("DNS domain proof", () => {
@@ -34,6 +34,62 @@ describe("DNS domain proof", () => {
         throw new Error("ABC secret");
       }),
     ).toBe("unavailable");
+  });
+});
+
+describe("DNS proof at the zone's own nameservers", () => {
+  const proof = [["bisibility-site-verification=ABC"]];
+  const cachedAbsence = async () => {
+    throw { code: "ENOTFOUND" };
+  };
+
+  it("finds a new record that the resolver still remembers as absent", async () => {
+    const atSource = vi.fn().mockResolvedValue(proof);
+    expect(await checkDnsProof("example.com", "ABC", cachedAbsence, 5_000, atSource)).toBe(
+      "verified",
+    );
+    expect(atSource).toHaveBeenCalledWith("_bisibility.example.com", "example.com");
+  });
+
+  it("stays missing when the nameservers have no matching record, fail or hang", async () => {
+    for (const atSource of [
+      async () => [["bisibility-site-verification=OLD"]],
+      async () => {
+        throw new Error("refused");
+      },
+      () => new Promise<string[][]>(() => {}),
+    ])
+      expect(await checkDnsProof("example.com", "ABC", cachedAbsence, 5, atSource)).toBe("missing");
+  });
+
+  it("does not ask the nameservers when the first lookup already answered or failed", async () => {
+    const atSource = vi.fn().mockResolvedValue(proof);
+    expect(await checkDnsProof("example.com", "ABC", async () => proof, 5_000, atSource)).toBe(
+      "verified",
+    );
+    expect(
+      await checkDnsProof("example.com", "ABC", () => new Promise(() => {}), 1, atSource),
+    ).toBe("timeout");
+    expect(atSource).not.toHaveBeenCalled();
+  });
+
+  it("queries only Cloudflare nameservers", async () => {
+    const resolve4 = vi.fn().mockResolvedValue(["192.0.2.1"]);
+    const queryTxt = vi.fn().mockResolvedValue(proof);
+    const lookup = (nameservers: string[]) =>
+      resolveTxtAtCloudflare("_bisibility.example.com", "example.com", {
+        resolveNs: async () => nameservers,
+        resolve4,
+        queryTxt,
+      });
+
+    expect(await lookup(["ns1.example.org"])).toEqual([]);
+    expect(resolve4).not.toHaveBeenCalled();
+    expect(queryTxt).not.toHaveBeenCalled();
+
+    expect(await lookup(["ns1.example.org", "ada.ns.cloudflare.com"])).toEqual(proof);
+    expect(resolve4).toHaveBeenCalledWith("ada.ns.cloudflare.com");
+    expect(queryTxt).toHaveBeenCalledWith(["192.0.2.1"], "_bisibility.example.com");
   });
 });
 

@@ -8,10 +8,12 @@ import {
 } from "@/lib/actions/domain-verification";
 import { CLOUDFLARE_DNS_RECORDS_URL } from "@/lib/domain-verification/dns-provider";
 import { routerMock } from "@/tests/next-navigation";
-import { screen, waitFor } from "@testing-library/react";
+import { act, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, expect, it, vi } from "vitest";
+import { StrictMode } from "react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DomainVerificationCard } from "./DomainVerificationCard";
+import { DOMAIN_CONNECT_CHECK_DELAYS_MS } from "./domain-connect-return";
 
 vi.mock("@/lib/actions/domain-verification", () => ({
   startProjectDomainVerification: vi.fn(),
@@ -299,4 +301,87 @@ it("shows error feedback when Check now reports timeout or unavailable", async (
   render(<DomainVerificationCard projectId="prj_example" canEdit initial={pending} />);
   await user.click(screen.getByRole("button", { name: "Check now" }));
   expect(await screen.findByText("Could not update domain verification. Try again.")).toBeVisible();
+});
+
+describe("return from the DNS provider", () => {
+  const verified = { ...pending, verified_at: "2026-12-30T12:00:00.000Z" };
+  const totalDelay = DOMAIN_CONNECT_CHECK_DELAYS_MS.reduce((sum, delay) => sum + delay, 0);
+  const advance = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    window.history.replaceState({}, "", "/app/settings?tab=dns&domainConnect=returned");
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    window.history.replaceState({}, "", "/");
+  });
+
+  it("keeps checking until the new record is visible, then finishes", async () => {
+    vi.mocked(checkProjectDomainVerification)
+      .mockResolvedValueOnce({ ...pending, last_check_result: "missing" })
+      .mockResolvedValueOnce({ ...pending, last_check_result: "timeout" })
+      .mockResolvedValue(verified);
+    const onVerified = vi.fn();
+    render(
+      <StrictMode>
+        <DomainVerificationCard
+          projectId="prj_example"
+          canEdit
+          initial={pending}
+          onVerified={onVerified}
+        />
+      </StrictMode>,
+    );
+    await advance(0);
+    expect(checkProjectDomainVerification).toHaveBeenCalledTimes(1);
+    expect(screen.getByText(/Checking the new DNS record/)).toBeVisible();
+    expect(screen.getByRole("button", { name: "Check now" })).toBeDisabled();
+    expect(window.location.search).toBe("?tab=dns");
+
+    await advance(totalDelay);
+    expect(checkProjectDomainVerification).toHaveBeenCalledTimes(3);
+    expect(screen.getByText("Verified by DNS")).toBeVisible();
+    expect(screen.queryByText(/Checking the new DNS record/)).not.toBeInTheDocument();
+    expect(onVerified).toHaveBeenCalledTimes(1);
+  });
+
+  it("explains what happens next when the record is still not visible", async () => {
+    vi.mocked(checkProjectDomainVerification).mockResolvedValue({
+      ...pending,
+      last_check_result: "missing",
+    });
+    render(<DomainVerificationCard projectId="prj_example" canEdit initial={pending} />);
+    await advance(totalDelay);
+    expect(checkProjectDomainVerification).toHaveBeenCalledTimes(
+      DOMAIN_CONNECT_CHECK_DELAYS_MS.length,
+    );
+    expect(screen.getByText(/The DNS record is not visible yet/)).toBeVisible();
+    expect(screen.getByRole("button", { name: "Check now" })).toBeEnabled();
+  });
+
+  it("does not check after a cancelled setup and keeps the manual record", async () => {
+    window.history.replaceState(
+      {},
+      "",
+      "/app/settings?tab=dns&domainConnect=returned&error=access_denied&error_description=user_cancel",
+    );
+    render(<DomainVerificationCard projectId="prj_example" canEdit initial={pending} />);
+    await advance(totalDelay);
+    expect(checkProjectDomainVerification).not.toHaveBeenCalled();
+    expect(screen.getByText(/setup at your DNS provider was not finished/)).toBeVisible();
+    expect(screen.getByText("bisibility-site-verification=CHALLENGE")).toBeVisible();
+    expect(window.location.search).toBe("?tab=dns");
+  });
+
+  it("stops checking when the card closes", async () => {
+    vi.mocked(checkProjectDomainVerification).mockResolvedValue(pending);
+    const view = render(
+      <DomainVerificationCard projectId="prj_example" canEdit initial={pending} />,
+    );
+    await advance(0);
+    view.unmount();
+    await advance(totalDelay);
+    expect(checkProjectDomainVerification).toHaveBeenCalledTimes(1);
+  });
 });

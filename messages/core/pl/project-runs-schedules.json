@@ -47,7 +47,7 @@
       "allSchedules": "Wszystkie harmonogramy",
       "archivedSchedules": "Zarchiwizowane harmonogramy",
       "copyScheduleId": "Kopiuj ID harmonogramu",
-      "unsavedSubtitle": "Jeszcze nie zapisano. Harmonogram zacznie działać z ustawioną częstotliwością, gdy zapiszesz go z co najmniej jednym słowem kluczowym.",
+      "unsavedSubtitle": "Sprawdzanie pozycji rozpocznie się po zapisaniu harmonogramu z co najmniej jedną frazą.",
       "scheduleStatus": "Status harmonogramu",
       "schedules": "Harmonogramy",
       "searchKeywords": "Szukaj słów kluczowych",
@@ -135,6 +135,7 @@
         "schedule": "Harmonogram"
       },
       "editor": {
+        "advancedSettings": "Ustawienia zaawansowane",
         "always": "Zawsze {label}",
         "cancel": "Anuluj",
         "cronExpression": "Wyrażenie cron",

@@ -135,6 +135,7 @@
         "schedule": "스케줄"
       },
       "editor": {
+        "advancedSettings": "고급 설정",
         "always": "항상 {label}",
         "cancel": "취소",
         "cronExpression": "Cron 표현식",

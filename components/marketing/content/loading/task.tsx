@@ -103,7 +103,7 @@ export function OnboardingLoadingPage() {
       <div aria-busy="true">
         <div aria-hidden="true">
           <section className="mt-6">
-            <SkeletonBlock className="h-[36px] w-[310px] rounded-control" />
+            <SkeletonBlock className="h-[36px] w-[310px] max-w-full rounded-control" />
             <div className="mt-3 max-w-[560px]">
               <TextStack widths={["100%", "76%"]} />
             </div>

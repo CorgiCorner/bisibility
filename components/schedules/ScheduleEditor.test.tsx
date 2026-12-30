@@ -1,7 +1,13 @@
-import { renderWithProjectRunsMessages as render } from "@/i18n/test-support/render-with-feature-messages";
+import { mergeMessageCatalogs } from "@/i18n/catalog-contract";
+import {
+  renderWithProjectRunsMessages as render,
+  renderWithFeatureMessages,
+} from "@/i18n/test-support/render-with-feature-messages";
 import { projectSchedulesPath } from "@/lib/routing/project-schedules-path";
+import polishSchedules from "@/messages/core/pl/project-runs-schedules.json";
+import polishShared from "@/messages/core/pl/shared.json";
 import { routerMock } from "@/tests/next-navigation";
-import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ComponentProps } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -47,6 +53,82 @@ function renderEditor(
 }
 
 describe("ScheduleEditor", () => {
+  it("uses localized weekday and month day labels without changing the saved values", async () => {
+    const user = userEvent.setup();
+    renderWithFeatureMessages(
+      <ScheduleEditor
+        connectedProviders={connectedProviders}
+        isNew
+        pendingMembers={[
+          { name: "release notes", publicId: "kw_one", pending: true, targetCount: 1 },
+        ]}
+        projectId="prj_story"
+        projectDefaults={projectDefaults}
+        projectTimezone="Europe/Warsaw"
+        schedule={{ ...schedule, name: "", publicId: "new", keywordCount: 0 }}
+      />,
+      { locale: "pl", messages: mergeMessageCatalogs(polishShared, polishSchedules) },
+    );
+    const frequency = screen.getByRole("button", { name: "Częstotliwość" });
+    const name = screen.getByRole("textbox", { name: "Nazwa" });
+    await user.click(frequency);
+    await user.click(screen.getByRole("menuitem", { name: "Co tydzień" }));
+    expect(name).toHaveValue("Co tydzień · pon. 06:00");
+    expect(document.querySelector("input[name=weekday]")).toHaveValue("Monday");
+    await user.click(frequency);
+    await user.click(screen.getByRole("menuitem", { name: "Co miesiąc" }));
+    expect(name).toHaveValue("Co miesiąc · 1. 06:00");
+    expect(screen.getByRole("button", { name: "Dzień miesiąca" })).toHaveTextContent("1.");
+    expect(document.querySelector("input[name=dayOfMonth]")).toHaveValue("1st");
+  });
+
+  it("keeps all cadences reachable in a prefilled draft without sending any requests", async () => {
+    const user = userEvent.setup();
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    renderEditor(projectDefaults, {
+      isNew: true,
+      members: [],
+      schedule: { ...schedule, name: "", publicId: "new", keywordCount: 0 },
+      pendingMembers: [
+        {
+          name: "release notes",
+          publicId: "kw_one",
+          pending: true,
+          market: "United States",
+          device: "Desktop",
+          targetCount: 1,
+        },
+      ],
+    });
+    expect(screen.getByText("release notes")).toBeVisible();
+    expect(screen.getByText("United States × Desktop")).toBeVisible();
+    expect(screen.getAllByRole("columnheader")).toHaveLength(2);
+    const draft = screen.getByTestId("schedule-editor-draft-members");
+    expect(within(draft).queryByRole("separator")).toBeNull();
+    expect(screen.getByRole("button", { name: "Add keywords" })).toHaveAttribute(
+      "data-size",
+      "input",
+    );
+    expect(screen.getByText("release notes").closest('[role="row"]')).toHaveClass("h-auto!");
+    expect(screen.getByRole("button", { name: "Time zone" })).toHaveTextContent("Europe/Madrid");
+    const frequency = screen.getByRole("button", { name: "Frequency" });
+    expect(frequency).toHaveTextContent("Daily");
+    await user.click(frequency);
+    expect(screen.getAllByRole("menuitem").map((item) => item.textContent)).toEqual([
+      "Daily",
+      "Weekly",
+      "Monthly",
+      "Custom cron",
+    ]);
+    await user.click(screen.getByRole("menuitem", { name: "Weekly" }));
+    expect(screen.getByRole("button", { name: "Day of week" })).toBeVisible();
+    expect(screen.getByRole("textbox", { name: "Name" })).toHaveValue("Weekly · Mon 06:00");
+    await user.click(screen.getByText("Advanced settings"));
+    expect(screen.getByRole("button", { name: "Depth" })).toBeVisible();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it.each(["weekly", "monthly"])(
     "only offers calendar day selection after a time is set for %s",
     (frequency) => {

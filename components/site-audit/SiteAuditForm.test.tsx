@@ -3,8 +3,12 @@ import type { ActiveSiteAudit, SiteAuditAllowance } from "@/lib/site-audit/allow
 import en from "@/messages/core/en/project-site-audit.json";
 import sharedEn from "@/messages/core/en/shared.json";
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { SiteAuditForm } from "./SiteAuditForm";
+
+vi.mock("@/components/settings/general/DomainVerificationCard", () => ({
+  DomainVerificationCard: () => <div data-testid="domain-verification-card" />,
+}));
 
 const run = vi.fn(async () => undefined);
 
@@ -42,6 +46,33 @@ const allowance = {
 } satisfies SiteAuditAllowance;
 
 describe("site audit form", () => {
+  afterEach(() => window.history.replaceState({}, "", "/"));
+
+  it("opens domain verification again after a return from the DNS provider", () => {
+    const form = () => (
+      <FeatureMessagesProvider locale="en" messages={{ ...sharedEn, ...en }} timeZone="UTC">
+        <SiteAuditForm
+          allowance={{ ...allowance, maxPages: 500, verification: "unverified", alternatives: [] }}
+          busy={false}
+          canRun
+          maxPages={500}
+          run={run}
+          verification={{ projectId: "prj_example", initial: null, onVerified: vi.fn() }}
+          workerEnabled={false}
+        />
+      </FeatureMessagesProvider>
+    );
+    const view = render(form());
+    expect(screen.queryByTestId("domain-verification-card")).toBeNull();
+    view.unmount();
+
+    window.history.replaceState({}, "", "/app/audit?domainConnect=returned");
+    render(form());
+    expect(screen.getByTestId("domain-verification-card")).toBeVisible();
+    // The card itself consumes the marker.
+    expect(window.location.search).toBe("?domainConnect=returned");
+  });
+
   it("shows the current account pool and compares plans for the typed size without losing the draft", () => {
     renderForm(allowance.maxPages, allowance);
     expect(screen.getByText(/34,100 pages left this month/)).toBeTruthy();

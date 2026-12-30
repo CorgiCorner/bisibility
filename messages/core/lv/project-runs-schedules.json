@@ -135,6 +135,7 @@
         "schedule": "Grafiks"
       },
       "editor": {
+        "advancedSettings": "Papildu iestatījumi",
         "always": "Vienmēr {label}",
         "cancel": "Atcelt",
         "cronExpression": "Cron izteiksme",

@@ -5,9 +5,12 @@ import { feedbackClass } from "@/components/onboarding/onboarding-form-utils";
 import { Button } from "@/components/ui/Button";
 import { Menu } from "@/components/ui/Menu";
 import { MenuItem } from "@/components/ui/MenuItem";
+import { Tooltip } from "@/components/ui/Tooltip";
 import { createCloudImportWorkspace } from "@/lib/capacity/client-actions";
 import { presentActionError } from "@/lib/ui/action-error";
+import { ArrowCounterClockwiseIcon } from "@phosphor-icons/react/dist/csr/ArrowCounterClockwise";
 import { DotsThreeIcon as DotsThree } from "@phosphor-icons/react/dist/csr/DotsThree";
+import { FolderOpenIcon } from "@phosphor-icons/react/dist/csr/FolderOpen";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { type KeyboardEvent as ReactKeyboardEvent, useId, useState, useTransition } from "react";
@@ -36,7 +39,11 @@ function MenuOptionContent({
 
 export function OnboardingProjectOptions({
   action,
-}: Readonly<{ action: OnboardingWizardActions["installSampleDataAction"] }>) {
+  inline = false,
+}: Readonly<{
+  action: OnboardingWizardActions["installSampleDataAction"];
+  inline?: boolean;
+}>) {
   const t = useTranslations("onboarding.projectOptions");
   const sharedErrors = useSharedErrorMessages();
   const router = useRouter();
@@ -89,6 +96,45 @@ export function OnboardingProjectOptions({
         setPendingAction(null);
       }
     });
+  }
+
+  if (inline) {
+    return (
+      <div className="flex min-w-0 flex-wrap items-center justify-center gap-1 sm:justify-start">
+        {action ? (
+          <Tooltip content={t("sampleHelp")} placement="top" semantics="description">
+            <Button
+              disabled={pending}
+              loading={pendingAction === "sample"}
+              onClick={handleLoadSample}
+              size="input"
+              startIcon={<FolderOpenIcon weight="regular" aria-hidden size={16} />}
+              variant="ghost"
+            >
+              {t("sampleProject")}
+            </Button>
+          </Tooltip>
+        ) : null}
+        <Tooltip content={t("restoreProjectTooltip")} placement="top" semantics="description">
+          <Button
+            disabled={pending}
+            loading={pendingAction === "restore"}
+            loadingLabel={t("openingImport")}
+            onClick={handleRestoreProject}
+            size="input"
+            startIcon={<ArrowCounterClockwiseIcon weight="regular" aria-hidden size={16} />}
+            variant="ghost"
+          >
+            {t("restoreProject")}
+          </Button>
+        </Tooltip>
+        {error ? (
+          <p className={`m-0 mt-1 ${feedbackClass} text-red-text`} role="alert">
+            {error}
+          </p>
+        ) : null}
+      </div>
+    );
   }
 
   return (

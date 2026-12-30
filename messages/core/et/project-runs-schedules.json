@@ -135,6 +135,7 @@
         "schedule": "Ajakava"
       },
       "editor": {
+        "advancedSettings": "Täpsemad seaded",
         "always": "Alati {label}",
         "cancel": "Tühista",
         "cronExpression": "Croni avaldis",

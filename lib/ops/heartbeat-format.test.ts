@@ -28,6 +28,8 @@ function healthyInput(): HeartbeatEventInput {
       schedule: {
         activeSchedules: 1,
         activeScheduledKeywords: 1,
+        planBlockedSchedules: 0,
+        planBlockedKeywords: 0,
         plannedOverdue: 0,
         oldestPlannedFor: null,
         tracked: 1,
@@ -265,10 +267,29 @@ describe("heartbeat Slack digest", () => {
     const event = buildHeartbeatEvent(input);
 
     expect(event.fields?.Traffic).toContain(
-      "last success never; likely misconfigured - check Integrations",
+      "no success in the last 30 d; likely misconfigured - check Integrations",
     );
     expect(event.severity).toBe("warning");
     expect(event.title).toBe("bisibility daily digest - 1 warning");
+  });
+
+  it("shows the last import when the run history no longer holds a success", () => {
+    const input = healthyInput();
+    const traffic = input.database.traffic[0];
+    expect(traffic).toBeDefined();
+    if (!traffic) return;
+    input.database.traffic[0] = {
+      ...traffic,
+      errorClass: "config_invalid",
+      lastImportAt: new Date(input.now.getTime() - 45 * 24 * 60 * 60 * 1000).toISOString(),
+      latestSuccessAt: null,
+      status: "needs_reauth",
+    };
+
+    const event = buildHeartbeatEvent(input);
+
+    expect(event.fields?.Traffic).toContain("last success 45.0 d ago");
+    expect(event.fields?.Traffic).not.toContain("likely misconfigured");
   });
 
   it("keeps a never-successful provider_4xx failure at error severity", () => {

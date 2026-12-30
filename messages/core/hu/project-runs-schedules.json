@@ -135,6 +135,7 @@
         "schedule": "Ütemezés"
       },
       "editor": {
+        "advancedSettings": "Speciális beállítások",
         "always": "Mindig {label}",
         "cancel": "Mégse",
         "cronExpression": "Cron-kifejezés",
