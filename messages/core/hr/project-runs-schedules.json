@@ -135,6 +135,7 @@
         "schedule": "Raspored"
       },
       "editor": {
+        "advancedSettings": "Napredne postavke",
         "always": "Uvijek {label}",
         "cancel": "Odustani",
         "cronExpression": "Cron izraz",

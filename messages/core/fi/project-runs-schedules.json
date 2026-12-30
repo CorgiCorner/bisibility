@@ -135,6 +135,7 @@
         "schedule": "Ajastus"
       },
       "editor": {
+        "advancedSettings": "Lisäasetukset",
         "always": "Aina {label}",
         "cancel": "Peruuta",
         "cronExpression": "Cron-lauseke",

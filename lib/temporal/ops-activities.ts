@@ -46,6 +46,8 @@ function emptyDatabaseHeartbeat(message: string): DatabaseHeartbeat {
     schedule: {
       activeSchedules: 0,
       activeScheduledKeywords: 0,
+      planBlockedSchedules: 0,
+      planBlockedKeywords: 0,
       plannedOverdue: 0,
       oldestPlannedFor: null,
       tracked: 0,

@@ -22,7 +22,7 @@ export function suggestedScheduleName(cadence: ScheduleNameCadence, labels: Sche
   const time = cadence.timeOfDay || labels.noFixedTime;
   switch (cadence.frequency) {
     case "weekly":
-      return labels.weekly(cadence.weekday.slice(0, 3), time);
+      return labels.weekly(cadence.weekday, time);
     case "monthly":
       return labels.monthly(cadence.dayOfMonth, time);
     case "custom_cron":

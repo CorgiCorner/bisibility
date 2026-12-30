@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.58.0] - 2026-12-30
+
+### Changed
+
+- During setup, open the account menu to see your full email address or sign out, even on a small screen.
+- The schedule editor can open with keywords selected for review. Suggested weekly schedule names now use the weekday in your language.
+- After you return from one-click domain verification, Bisibility checks for the new DNS record and explains what to do if it hasn’t appeared.
+
+### Fixed
+
+- Schedule cost reviews now exclude prompts from paused and archived topics.
+- The daily operations digest now lists schedules blocked by a missing plan and shows when each traffic source last synced.
+
 ## [0.57.4] - 2026-12-28
 
 ### Fixed

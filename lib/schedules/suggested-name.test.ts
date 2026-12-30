@@ -19,7 +19,7 @@ const english: ScheduleNameLabels = {
   daily: (time) => `Daily ${time}`,
   monthly: (day, time) => `Monthly · ${day} ${time}`,
   noFixedTime: "No fixed time",
-  weekly: (weekday, time) => `Weekly · ${weekday} ${time}`,
+  weekly: (weekday, time) => `Weekly · ${weekday.slice(0, 3)} ${time}`,
 };
 
 // A locale whose words and order differ, proving the name is assembled from the catalog only.
@@ -28,7 +28,7 @@ const polish: ScheduleNameLabels = {
   daily: (time) => `Codziennie ${time}`,
   monthly: (day, time) => `Miesięcznie · ${day} ${time}`,
   noFixedTime: "Bez stałej godziny",
-  weekly: (weekday, time) => `Co tydzień · ${weekday} ${time}`,
+  weekly: (weekday, time) => `Co tydzień · ${weekday === "Monday" ? "pon." : weekday} ${time}`,
 };
 
 describe("automatic schedule names", () => {
@@ -51,7 +51,7 @@ describe("automatic schedule names", () => {
       "Codziennie Bez stałej godziny",
     );
     expect(suggestedScheduleName({ ...daily, frequency: "weekly" }, polish)).toBe(
-      "Co tydzień · Mon 06:00",
+      "Co tydzień · pon. 06:00",
     );
   });
 

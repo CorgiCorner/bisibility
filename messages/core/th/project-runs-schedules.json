@@ -135,6 +135,7 @@
         "schedule": "กำหนดเวลา"
       },
       "editor": {
+        "advancedSettings": "การตั้งค่าขั้นสูง",
         "always": "{label} เสมอ",
         "cancel": "ยกเลิก",
         "cronExpression": "นิพจน์ Cron",

@@ -161,6 +161,60 @@ describe("SchedulePage", () => {
     expect(screen.queryByRole("button", { name: "Copy schedule ID" })).not.toBeInTheDocument();
   });
 
+  const manual = {
+    device: "Desktop",
+    market: "Poland",
+    name: "release notes",
+    publicId: "kw_one",
+    scheduleId: null,
+    sourceName: null,
+    tags: [],
+    targetCount: 1,
+    manual: true,
+  };
+  it.each([["kw_one"], [["kw_one", "kw_one"]]])(
+    "preselects manual keywords once in a new draft (%j)",
+    async (keyword) => {
+      mocks.listCandidates.mockResolvedValue([
+        manual,
+        { ...manual, publicId: "kw_two", name: "not selected" },
+      ]);
+      render(
+        await SchedulePage({
+          params: Promise.resolve({ project: "prj_1", publicId: "new" }),
+          searchParams: Promise.resolve({ keyword }),
+        }),
+      );
+      expect(screen.getAllByText("release notes")).toHaveLength(1);
+      expect(screen.queryByText("not selected")).toBeNull();
+      expect(screen.getByRole("button", { name: "Actions for release notes" })).toBeVisible();
+      expect(screen.getByRole("button", { name: "Save schedule" })).toBeVisible();
+      expect(mocks.getSchedule).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each([
+    ["new", ["kw_one", "kw_other_project"]],
+    ["new", ["kw_one", "kw_assigned"]],
+    ["new", ["kw_one", "kw_nonmanual"]],
+    ["sch_1", ["kw_one"]],
+  ] as const)("ignores incomplete or inapplicable selections on %s (%j)", async (publicId, ids) => {
+    mocks.listCandidates.mockResolvedValue([
+      manual,
+      { ...manual, publicId: "kw_assigned", scheduleId: "sch_2", name: "assigned" },
+      { ...manual, publicId: "kw_nonmanual", manual: false, name: "not manual" },
+    ]);
+    render(
+      await SchedulePage({
+        params: Promise.resolve({ project: "prj_1", publicId }),
+        searchParams: Promise.resolve({ keyword: [...ids] }),
+      }),
+    );
+    expect(screen.queryByText("release notes")).toBeNull();
+    expect(screen.queryByText("assigned")).toBeNull();
+    expect(screen.queryByText("not manual")).toBeNull();
+  });
+
   it("returns not found instead of rendering the new schedule for an unknown id", async () => {
     mocks.getSchedule.mockResolvedValue(null);
     vi.mocked(notFound).mockImplementation(() => {

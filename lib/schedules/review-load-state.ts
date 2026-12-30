@@ -7,7 +7,12 @@ import type { Prisma } from "@/lib/generated/prisma/client";
 import { resolveSerpDepth } from "@/lib/serp/constants";
 import { readScheduleState } from "./current-state";
 import { DataSyncStateError, ScheduleTransitionError, scheduleNotFound } from "./errors";
-import { currentPromptText, latestPromptText } from "./prompt-text";
+import {
+  currentPromptText,
+  isActivePrompt,
+  latestPromptText,
+  promptTopicState,
+} from "./prompt-text";
 import {
   aiUnitCents,
   providerForPolicy,
@@ -43,7 +48,7 @@ export async function loadAi(
   const row = await db.aiTrackingSchedule.findFirst({ where: { projectId, publicId: id } });
   if (!row) throw scheduleNotFound();
   const prompts = await db.aiPrompt.findMany({
-    include: { revisions: latestPromptText },
+    include: { revisions: latestPromptText, topic: promptTopicState },
     where: { projectId },
   });
   const current = publicTrackingSchedule(row, prompts);
@@ -60,7 +65,7 @@ export async function loadAi(
       (id) => internalByPublicId.get(id) ?? id,
     ),
   );
-  const activePrompts = prompts.filter((prompt) => !prompt.archivedAt && !prompt.pausedAt);
+  const activePrompts = prompts.filter(isActivePrompt);
   const beforeActive = activePrompts
     .filter((prompt) => beforePromptIds.has(prompt.id))
     .map(currentPromptText);

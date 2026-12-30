@@ -25,6 +25,8 @@ function input(): HeartbeatEventInput {
       schedule: {
         activeSchedules: 1,
         activeScheduledKeywords: 1,
+        planBlockedSchedules: 0,
+        planBlockedKeywords: 0,
         plannedOverdue: 0,
         oldestPlannedFor: null,
         tracked: 1,
@@ -129,5 +131,23 @@ describe("dispatch health is independent of worker liveness and check outcomes",
     expect(event.fields?.["Needs attention"]).toContain("16 new skipped overlap");
     expect(event.fields?.["Rank dispatch"]).toContain("0 expired unlinked claims");
     expect(JSON.stringify(event)).not.toMatch(/SQL failure|dispatcher failed|outage/i);
+  });
+
+  it("does not present schedules without an active plan as active", () => {
+    const fixture = input();
+    fixture.database.schedule = {
+      ...fixture.database.schedule,
+      activeSchedules: 4,
+      activeScheduledKeywords: 130,
+      planBlockedSchedules: 3,
+      planBlockedKeywords: 129,
+      tracked: 130,
+    };
+    const event = buildHeartbeatEvent(fixture);
+    expect(event.fields?.["Rank schedules"]).toBe(
+      "1 active schedule · 1 scheduled runnable keyword · 3 schedules blocked, no active plan (129 keywords) · 0 overdue planned runs",
+    );
+    // A missing plan is an account state, not an operations failure.
+    expect(event.severity).toBe("info");
   });
 });

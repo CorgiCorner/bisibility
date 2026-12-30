@@ -135,6 +135,7 @@
         "schedule": "Zamanlama"
       },
       "editor": {
+        "advancedSettings": "Gelişmiş ayarlar",
         "always": "Her zaman {label}",
         "cancel": "İptal",
         "cronExpression": "Cron ifadesi",

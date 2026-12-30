@@ -60,7 +60,7 @@ export async function renderQuickCreateOnboarding(input: {
           dataResidencyMessage: input.dataResidencyMessage,
           initialWebsite: input.initialWebsite,
           locale: input.locale,
-          options: <OnboardingProjectOptions action={installSampleDataAction} />,
+          options: <OnboardingProjectOptions action={installSampleDataAction} inline />,
           resultProjectRef: input.resultProjectRef,
           saveMarketsAction: saveOnboardingMarkets,
           updateProjectAction: updateOnboardingProject,

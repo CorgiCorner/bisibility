@@ -135,6 +135,7 @@
         "schedule": "スケジュール"
       },
       "editor": {
+        "advancedSettings": "詳細設定",
         "always": "常に{label}",
         "cancel": "キャンセル",
         "cronExpression": "cron式",

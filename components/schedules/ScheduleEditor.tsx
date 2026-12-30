@@ -7,6 +7,7 @@ import { zodResolver } from "@/lib/forms/zod-resolver";
 import { projectSchedulesPath } from "@/lib/routing/project-schedules-path";
 import { suggestedScheduleName } from "@/lib/schedules/suggested-name";
 import { rankMembershipChange, rankScheduleChange } from "@/lib/schedules/web-change";
+import { cn } from "@/lib/ui/cn";
 import { VIEWER_PREVIEW_ONLY_LABEL } from "@/lib/ui/viewer-affordances";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -48,7 +49,8 @@ export function ScheduleEditor({
   schedule,
 }: Readonly<ScheduleEditorProps>) {
   const t = useTranslations("projectRuns.schedules");
-  const scheduleNames = useScheduleNameLabels();
+  const scheduleNames = useScheduleNameLabels((day) => t("cadenceLabels.dayOfMonth", { day }));
+  const prefilled = !embedded && isNew && initialPendingMembers.length > 0;
   const router = useRouter();
   const spendReview = useScheduleSpendReview(projectId);
   const [createdId, setCreatedId] = useState<string | null>(null);
@@ -175,12 +177,18 @@ export function ScheduleEditor({
             : "grid min-w-0 gap-3.5 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)]"
         }
       >
-        <section className="order-2 min-w-0 overflow-hidden rounded-card border border-border bg-bg-elev lg:order-1">
-          <header className="border-b border-border px-4 py-3.5">
+        <section
+          className={cn(
+            "min-w-0 overflow-hidden rounded-card border border-border bg-bg-elev",
+            prefilled ? "order-first self-start" : "order-2 lg:order-1",
+          )}
+        >
+          <header className={prefilled ? "sr-only" : "border-b border-border px-4 py-3.5"}>
             <h2 className="m-0 text-[15px] font-semibold text-fg">{t("schedule")}</h2>
           </header>
           <fieldset className="contents" disabled={!canEdit}>
             <ScheduleEditorFields
+              prefilled={prefilled}
               connectedProviders={connectedProviders}
               form={form}
               projectDefaults={projectDefaults}
@@ -195,6 +203,7 @@ export function ScheduleEditor({
           <div className="order-1 min-w-0 self-start lg:order-2">
             <ScheduleEditorMembers
               canEdit={canEdit}
+              compact={prefilled}
               memberCount={storedMembers.length + pendingMembers.length}
               memberSummary={memberSummary}
               onOpenDrawer={() => setPickerOpen(true)}
@@ -208,7 +217,12 @@ export function ScheduleEditor({
           </div>
         )}
       </div>
-      <div className="flex flex-wrap items-center justify-end gap-2.5">
+      <div
+        className={cn(
+          "flex flex-wrap items-center justify-end gap-2.5",
+          prefilled && "max-sm:flex-col-reverse max-sm:items-stretch",
+        )}
+      >
         {message ? (
           <span className="mr-auto text-[12px] text-fg-muted" role="alert">
             {message}

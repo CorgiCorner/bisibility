@@ -135,6 +135,7 @@
         "schedule": "Planning"
       },
       "editor": {
+        "advancedSettings": "Geavanceerde instellingen",
         "always": "Altijd {label}",
         "cancel": "Annuleren",
         "cronExpression": "Cron-expressie",

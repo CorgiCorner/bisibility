@@ -10317,6 +10317,7 @@ export type CoreMessages = {
         readonly toSchedule: "to {name}";
       };
       readonly editor: {
+        readonly advancedSettings: "Advanced settings";
         readonly always: "Always {label}";
         readonly cancel: "Cancel";
         readonly cronExpression: "Cron expression";
@@ -12096,9 +12097,11 @@ export type CoreMessages = {
       readonly copyName: "Copy {name}";
       readonly description: "Verify ownership to unlock features for your domain.";
       readonly domainConnectButton: "Connect with {provider}";
+      readonly domainConnectCancelled: "The setup at your DNS provider was not finished. Try again, or add the TXT record yourself.";
       readonly domainConnectConnecting: "Connecting to {provider}...";
       readonly domainConnectHint: "{provider} supports 1-click Domain Connect setup. Click below to create the verification TXT record automatically.";
-      readonly domainConnectReturnedChecking: "Returned from DNS provider — checking verification record...";
+      readonly domainConnectPending: "The DNS record is not visible yet. We will check again automatically, or you can click Check now.";
+      readonly domainConnectReturnedChecking: "Checking the new DNS record. This can take up to 30 seconds.";
       readonly error: "Could not update domain verification. Try again.";
       readonly notFound: "Verification proof not found yet. Add the record or connect Search Console, then try again.";
       readonly recordFullHost: "Full host";

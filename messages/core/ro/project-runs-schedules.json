@@ -135,6 +135,7 @@
         "schedule": "Programare"
       },
       "editor": {
+        "advancedSettings": "Setări avansate",
         "always": "Întotdeauna {label}",
         "cancel": "Anulează",
         "cronExpression": "Expresie cron",

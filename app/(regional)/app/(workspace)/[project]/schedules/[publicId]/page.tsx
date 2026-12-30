@@ -32,7 +32,7 @@ import { notFound } from "next/navigation";
 type SchedulePageProps = {
   params: Promise<{ project: string; publicId: string }>;
   referenceIso?: string;
-  searchParams?: Promise<{ cursor?: string; saved?: string }>;
+  searchParams?: Promise<{ cursor?: string; saved?: string; keyword?: string | string[] }>;
 };
 
 export default async function SchedulePage({
@@ -45,6 +45,7 @@ export default async function SchedulePage({
   const { projectId, publicId: projectPublicId } = await resolveProjectAccess(project);
   const readable = await requireReadableProject(projectPublicId);
   const isNew = scheduleId === "new";
+  const requested = new Set(isNew && query?.keyword ? [query.keyword].flat() : []);
   let defaults: Awaited<ReturnType<typeof getRequestProjectDefaults>>;
   let schedules: Awaited<ReturnType<typeof listCheckScheduleRows>>;
   let schedule: Awaited<ReturnType<typeof getCheckSchedule>> | null;
@@ -55,7 +56,7 @@ export default async function SchedulePage({
       getRequestProjectDefaults(projectId),
       listCheckScheduleRows(projectId),
       isNew ? Promise.resolve(null) : getCheckSchedule(projectId, scheduleId),
-      listScheduleMemberCandidates(projectPublicId),
+      listScheduleMemberCandidates(projectPublicId, { checkManual: requested.size > 0 }),
       getRequestSerpProviderChain(projectId),
     ]);
   } catch (error) {
@@ -75,6 +76,15 @@ export default async function SchedulePage({
     "check_schedule",
   );
   if (isNew && !canEdit) notFound();
+  // A stale link must never move assigned keywords or silently stage only part of the selection.
+  const selected = candidates.filter(
+    (candidate) =>
+      requested.has(candidate.publicId) && candidate.manual && candidate.scheduleId === null,
+  );
+  const pendingMembers =
+    selected.length === requested.size
+      ? selected.map((candidate) => ({ ...candidate, pending: true }))
+      : [];
   const history = schedule?.archivedAt
     ? await scheduleRunHistory(projectId, scheduleId, query?.cursor)
     : null;
@@ -196,12 +206,18 @@ export default async function SchedulePage({
             ) : null}
             <UnscheduledKeywordsNotice
               canEdit={canEdit}
-              candidates={candidates}
+              candidates={
+                pendingMembers.length
+                  ? candidates.filter((candidate) => !requested.has(candidate.publicId))
+                  : candidates
+              }
               schedules={schedules}
               projectId={projectPublicId}
             />
             <ScheduleEditor
+              key={pendingMembers.map((member) => member.publicId).join(",")}
               canEdit={canEdit}
+              pendingMembers={pendingMembers}
               candidates={candidates}
               connectedProviders={connectedProviders}
               isNew={isNew}

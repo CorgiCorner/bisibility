@@ -135,6 +135,7 @@
         "schedule": "Lịch trình"
       },
       "editor": {
+        "advancedSettings": "Cài đặt nâng cao",
         "always": "Luôn {label}",
         "cancel": "Hủy",
         "cronExpression": "Biểu thức cron",

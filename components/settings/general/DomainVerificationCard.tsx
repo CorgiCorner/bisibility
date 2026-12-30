@@ -4,6 +4,10 @@ import {
   DomainVerificationPanels,
   DomainVerificationStatusBadge,
 } from "@/components/settings/general/DomainVerificationPanels";
+import {
+  type DomainConnectReturnMessage,
+  useDomainConnectReturn,
+} from "@/components/settings/general/use-domain-connect-return";
 import { settingsCardNaturalFrameClassName } from "@/components/settings/shell/settings-layout";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -18,7 +22,7 @@ import type { DnsProvider } from "@/lib/domain-verification/dns-provider";
 import type { verificationResource } from "@/lib/domain-verification/service";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useRef, useState, useTransition } from "react";
+import { useCallback, useEffect, useState, useTransition } from "react";
 
 type Verification = ReturnType<typeof verificationResource>;
 type DomainConnectInfo = NonNullable<Awaited<ReturnType<typeof detectProjectDomainConnect>>>;
@@ -62,12 +66,11 @@ export function DomainVerificationCard({
   }, [initial]);
   const [dnsProvider, setDnsProvider] = useState<DnsProvider | null>(null);
   const [domainConnect, setDomainConnect] = useState<DomainConnectInfo | null>(null);
-  const [message, setMessage] = useState<"error" | "copied" | "notFound" | "returning" | null>(
+  const [message, setMessage] = useState<"copied" | "notFound" | DomainConnectReturnMessage | null>(
     null,
   );
   const [pending, startTransition] = useTransition();
   const [dcPending, setDcPending] = useState(false);
-  const checkedReturnRef = useRef(false);
   const isVerified = Boolean(verification?.verified_at);
 
   const finishVerified = useCallback(() => {
@@ -102,30 +105,14 @@ export function DomainVerificationCard({
     };
   }, [canEdit, isVerified, projectId]);
 
-  useEffect(() => {
-    if (!canEdit || isVerified || checkedReturnRef.current) return;
-    if (typeof window === "undefined") return;
-    const url = new URL(window.location.href);
-    if (url.searchParams.get("domainConnect") !== "returned") return;
-
-    checkedReturnRef.current = true;
-    url.searchParams.delete("domainConnect");
-    window.history.replaceState({}, "", `${url.pathname}${url.search}${url.hash}`);
-
-    setMessage("returning");
-    startTransition(async () => {
-      try {
-        const next = await checkProjectDomainVerification({ projectId });
-        setVerification(next);
-        setMessage(null);
-        if (next?.verified_at) {
-          finishVerified();
-        }
-      } catch {
-        setMessage("error");
-      }
-    });
-  }, [canEdit, finishVerified, isVerified, projectId]);
+  const { checking: checkingReturn, messageRef } = useDomainConnectReturn({
+    enabled: canEdit && !isVerified,
+    onChecked: setVerification,
+    onMessage: setMessage,
+    onVerified: finishVerified,
+    projectId,
+  });
+  const busy = pending || checkingReturn;
 
   function run(method?: "dns_txt" | "search_console") {
     startTransition(async () => {
@@ -241,7 +228,7 @@ export function DomainVerificationCard({
         isVerified={isVerified}
         onCopy={(value) => void copy(value)}
         onDomainConnect={() => void handleDomainConnect()}
-        pending={pending}
+        pending={busy}
         providersHref={providersHref}
         showCloudflareSetup={showCloudflareSetup}
         showDomainConnect={showDomainConnect}
@@ -251,7 +238,7 @@ export function DomainVerificationCard({
         <Button
           size="sm"
           variant="outline"
-          disabled={!canEdit || pending}
+          disabled={!canEdit || busy}
           onClick={() => run("dns_txt")}
         >
           {t("startDns")}
@@ -260,19 +247,14 @@ export function DomainVerificationCard({
           <Button
             size="sm"
             variant="outline"
-            disabled={!canEdit || pending}
+            disabled={!canEdit || busy}
             onClick={() => run("search_console")}
           >
             {t("startSearch")}
           </Button>
         )}
         {verification && (
-          <Button
-            size="sm"
-            variant="secondary"
-            disabled={!canEdit || pending}
-            onClick={() => run()}
-          >
+          <Button size="sm" variant="secondary" disabled={!canEdit || busy} onClick={() => run()}>
             {t("check")}
           </Button>
         )}
@@ -281,8 +263,8 @@ export function DomainVerificationCard({
         <p className="m-0 text-xs text-fg-muted">{reassuranceNote}</p>
       ) : null}
       {message && (
-        <p role="status" className="text-sm text-fg-muted">
-          {message === "returning" ? t("domainConnectReturnedChecking") : t(message)}
+        <p ref={messageRef} role="status" className="text-sm text-fg-muted">
+          {t(message)}
         </p>
       )}
     </>

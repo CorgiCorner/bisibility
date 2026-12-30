@@ -135,6 +135,7 @@
         "schedule": "Tidsplan"
       },
       "editor": {
+        "advancedSettings": "Avancerede indstillinger",
         "always": "Altid {label}",
         "cancel": "Annuller",
         "cronExpression": "Cron-udtryk",
