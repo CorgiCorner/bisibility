@@ -12,6 +12,7 @@ const mocks = vi.hoisted(() => ({
   providerFindMany: vi.fn(),
   rankFindMany: vi.fn(),
   dispatch: vi.fn(),
+  importGroupBy: vi.fn(),
   schedule: vi.fn(),
   transaction: vi.fn(),
 }));
@@ -35,6 +36,7 @@ vi.mock("@/lib/db/prisma", () => ({
     keyword: { count: mocks.keywordCount, findMany: mocks.keywordFindMany },
     project: { findMany: mocks.projectFindMany },
     rankCheck: { findMany: mocks.rankFindMany },
+    searchAnalyticsImport: { groupBy: mocks.importGroupBy },
   },
 }));
 
@@ -60,6 +62,7 @@ describe("database heartbeat aggregation", () => {
       },
     ]);
     mocks.projectFindMany.mockResolvedValue([]);
+    mocks.importGroupBy.mockResolvedValue([]);
     mocks.opsFindMany.mockResolvedValue([
       {
         fields: { "Schedule ID": "rank-check-1", Status: "failed" },
@@ -78,6 +81,8 @@ describe("database heartbeat aggregation", () => {
     mocks.schedule.mockResolvedValue({
       activeSchedules: 0,
       activeScheduledKeywords: 0,
+      planBlockedSchedules: 0,
+      planBlockedKeywords: 0,
       plannedOverdue: 0,
       oldestPlannedFor: null,
       tracked: 0,
@@ -209,6 +214,8 @@ describe("database heartbeat aggregation", () => {
       schedule: {
         activeSchedules: 0,
         activeScheduledKeywords: 0,
+        planBlockedSchedules: 0,
+        planBlockedKeywords: 0,
         plannedOverdue: 0,
         oldestPlannedFor: null,
         tracked: 0,
@@ -301,6 +308,33 @@ describe("database heartbeat aggregation", () => {
     );
     expect(event.fields?.Traffic).not.toContain("provider_4xx");
     expect(event.severity).toBe("warning");
+  });
+
+  it("falls back to the last finished import of the same source for an old connection", async () => {
+    mocks.providerFindMany.mockResolvedValue(
+      ["gsc", "ga4"].map((provider) => ({
+        id: `connection_${provider}`,
+        project: { domain: "docs.example", id: "project_1", name: "Docs" },
+        provider,
+        status: "needs_reauth",
+      })),
+    );
+    mocks.operationalFindMany.mockResolvedValue([]);
+    mocks.rankFindMany.mockResolvedValue([]);
+    mocks.importGroupBy.mockResolvedValue([
+      {
+        _max: { lastSyncFinishedAt: new Date("2026-05-01T11:00:00.000Z") },
+        projectId: "project_1",
+        source: "gsc",
+      },
+    ]);
+
+    const { traffic } = await collectDatabaseHeartbeat(now);
+
+    expect(traffic.map((row) => [row.provider, row.lastImportAt, row.latestSuccessAt])).toEqual([
+      ["gsc", "2026-05-01T11:00:00.000Z", null],
+      ["ga4", undefined, null],
+    ]);
   });
 
   it("counts a connection stopped by a permission failure under needs reauth", async () => {
@@ -611,6 +645,8 @@ describe("database heartbeat aggregation", () => {
     const schedule = {
       activeSchedules: 1,
       activeScheduledKeywords: 3,
+      planBlockedSchedules: 0,
+      planBlockedKeywords: 0,
       plannedOverdue: 1,
       oldestPlannedFor: "2026-07-16T10:00:00Z",
       tracked: 4,

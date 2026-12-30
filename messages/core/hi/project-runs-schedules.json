@@ -135,6 +135,7 @@
         "schedule": "शेड्यूल"
       },
       "editor": {
+        "advancedSettings": "उन्नत सेटिंग",
         "always": "हमेशा {label}",
         "cancel": "रद्द करें",
         "cronExpression": "Cron एक्सप्रेशन",

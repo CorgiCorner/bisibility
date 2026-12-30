@@ -135,6 +135,7 @@
         "schedule": "График"
       },
       "editor": {
+        "advancedSettings": "Разширени настройки",
         "always": "Винаги {label}",
         "cancel": "Отказ",
         "cronExpression": "Cron израз",

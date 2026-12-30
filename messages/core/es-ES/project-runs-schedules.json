@@ -135,6 +135,7 @@
         "schedule": "Programación"
       },
       "editor": {
+        "advancedSettings": "Configuración avanzada",
         "always": "Siempre {label}",
         "cancel": "Cancelar",
         "cronExpression": "Expresión cron",

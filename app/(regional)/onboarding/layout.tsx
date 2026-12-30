@@ -1,10 +1,9 @@
 import { ReplaySurface } from "@/components/analytics/ReplaySurface";
 import { DateDisplayProvider, DateFormatProvider } from "@/components/dates/DateFormatProvider";
 import { FeatureMessagesProvider } from "@/components/i18n/FeatureMessagesProvider";
-import { OnboardingLogoutButton } from "@/components/onboarding/OnboardingLogoutButton";
+import { OnboardingAccountMenu } from "@/components/onboarding/OnboardingAccountMenu";
 import { renderCapacityNoticeExtension } from "@/components/shell/AccountNoticeExtension";
 import { shellUserEmail } from "@/components/shell/types";
-import { Avatar } from "@/components/ui/Avatar";
 import { BrandLockup } from "@/components/ui/BrandLockup";
 import { ThemeSegments } from "@/components/ui/ThemeSegments";
 import { loadCoreMessages } from "@/i18n/catalog-loader.server";
@@ -26,6 +25,7 @@ async function onboardingRuntime() {
   const runtime = await resolveRegionalDocumentLocale();
   const messages = await loadCoreMessages(runtime.locale, [
     "shared",
+    "shell",
     "auth",
     "onboarding",
     "projectIntegrations",
@@ -60,7 +60,7 @@ export default async function OnboardingLayout({ children }: Readonly<Onboarding
 
   const email = shellUserEmail(session.user);
   const initials = avatarInitials(session.user.name ?? "", email);
-  const avatarSrc = gravatarUrl(email, 22);
+  const avatarSrc = email ? gravatarUrl(email, 28) : null;
   const isDemo = readDemoConfig().kind !== "disabled";
   const supportWidget =
     isCloud && !isDemo
@@ -78,26 +78,13 @@ export default async function OnboardingLayout({ children }: Readonly<Onboarding
     >
       <DateFormatProvider value={dateFormat}>
         <DateDisplayProvider>
-          <main className="flex min-h-dvh flex-col items-center bg-bg px-4 py-[46px] text-fg sm:px-6">
+          <main className="flex min-h-dvh flex-col items-center bg-bg px-4 py-6 text-fg sm:px-6 sm:py-10">
             {supportWidget}
             {await renderCapacityNoticeExtension(runtime.locale)}
             <div className="flex w-full max-w-[940px] flex-1 flex-col">
-              <header className="flex flex-wrap items-center justify-between gap-3">
+              <header className="flex min-w-0 items-center justify-between gap-3">
                 <BrandLockup />
-                <div className="inline-flex items-center gap-3 text-[12.5px] text-fg-muted">
-                  <span data-analytics-block className="inline-flex items-center gap-1.5">
-                    <Avatar
-                      alt=""
-                      className="h-[22px] w-[22px] rounded-control bg-accent-solid text-[9px] font-semibold text-accent-on-solid"
-                      initials={initials}
-                      src={avatarSrc}
-                    />
-                    {email}
-                  </span>
-                  <span aria-hidden className="h-4 w-px bg-border" />
-                  <span className="text-fg-muted">{runtime.t("onboarding.layout.notYou")}</span>
-                  <OnboardingLogoutButton />
-                </div>
+                <OnboardingAccountMenu avatarSrc={avatarSrc} initials={initials} email={email} />
               </header>
               {isDemo ? children : <ReplaySurface kind="onboarding">{children}</ReplaySurface>}
               <div className="mt-auto pt-14">

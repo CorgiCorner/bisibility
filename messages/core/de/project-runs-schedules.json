@@ -135,6 +135,7 @@
         "schedule": "Zeitplan"
       },
       "editor": {
+        "advancedSettings": "Erweiterte Einstellungen",
         "always": "Immer {label}",
         "cancel": "Abbrechen",
         "cronExpression": "Cron-Ausdruck",

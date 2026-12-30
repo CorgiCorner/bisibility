@@ -39,7 +39,8 @@ export async function createScheduleHeartbeatFixture() {
     CREATE TABLE rank_check_runs (
       id text PRIMARY KEY, "projectId" text NOT NULL, "checkScheduleId" text,
       trigger text NOT NULL DEFAULT 'scheduled', "selectionKind" text NOT NULL DEFAULT 'scheduled_due',
-      status text NOT NULL DEFAULT 'planned', "plannedFor" timestamp(3)
+      status text NOT NULL DEFAULT 'planned', "plannedFor" timestamp(3),
+      "blockedReason" text, "expiryBlockedReason" text
     );
     INSERT INTO users (id) VALUES ('owner');
     INSERT INTO projects (id, "ownerId") VALUES ('project', 'owner');

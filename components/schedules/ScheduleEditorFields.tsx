@@ -1,5 +1,6 @@
 "use client";
 
+import { Disclosure } from "@/components/ui/Disclosure";
 import { FieldLabel } from "@/components/ui/FieldLabel";
 import { Input } from "@/components/ui/Input";
 import { MenuSelect } from "@/components/ui/MenuSelect";
@@ -29,6 +30,7 @@ import {
 import { useScheduleNameLabels } from "./useScheduleNameLabels";
 
 type ScheduleEditorFieldsProps = {
+  prefilled?: boolean;
   connectedProviders: readonly ScheduleEditorProvider[];
   form: UseFormReturn<ScheduleEditorValues>;
   projectDefaults: ScheduleEditorProjectDefaults;
@@ -41,6 +43,7 @@ const fieldClass = "";
 const triggerClass = "normal-case tracking-normal";
 
 export function ScheduleEditorFields({
+  prefilled = false,
   connectedProviders,
   form,
   projectDefaults,
@@ -49,7 +52,8 @@ export function ScheduleEditorFields({
 }: Readonly<ScheduleEditorFieldsProps>) {
   const locale = useLocale();
   const t = useTranslations("projectRuns.schedules");
-  const scheduleNames = useScheduleNameLabels();
+  const monthDay = (day: number) => t("cadenceLabels.dayOfMonth", { day });
+  const scheduleNames = useScheduleNameLabels(monthDay);
   const {
     formState: { errors },
     register,
@@ -90,39 +94,94 @@ export function ScheduleEditorFields({
   const overrideHelp = t("editor.overrideHelp");
   const providerOptions = providerSelectOptions(t, projectDefaults, connectedProviders);
   const depthOptions = depthSelectOptions(t, projectDefaults);
+  const frequencies = [
+    { label: t("frequencyDaily"), value: "daily" },
+    { label: t("frequencyWeekly"), value: "weekly" },
+    { label: t("frequencyMonthly"), value: "monthly" },
+    { label: t("editor.customCron"), value: "custom_cron" },
+  ] as const;
+  const advancedSettings = (
+    <div className="flex flex-wrap gap-3.5">
+      <ScheduleEditorSelectField
+        ariaLabel={t("editor.startWindow")}
+        form={form}
+        label={t("editor.startWindow")}
+        labelClass={labelClass}
+        name="jitterMinutes"
+        options={[
+          { label: t("editor.jitterFifteen"), value: "15" },
+          { label: t("editor.jitterExact"), value: "0" },
+          { label: t("editor.jitterSixty"), value: "60" },
+        ]}
+        triggerClassName={triggerClass}
+        help={t("editor.startWindowHelp")}
+      />
+      <ScheduleEditorSelectField
+        ariaLabel={t("editor.depth")}
+        form={form}
+        help={overrideHelp}
+        label={t("editor.depth")}
+        labelClass={labelClass}
+        name="serpDepth"
+        options={depthOptions}
+        triggerClassName={triggerClass}
+      />
+      <ScheduleEditorSelectField
+        ariaLabel={t("provider")}
+        form={form}
+        help={overrideHelp}
+        label={t("provider")}
+        labelClass={labelClass}
+        name="providerPolicy"
+        options={providerOptions}
+        triggerClassName={triggerClass}
+      />
+    </div>
+  );
 
   return (
     <div className="flex flex-col gap-3.5 p-4">
       <div className="flex flex-col gap-1.5">
         <FieldLabel className={labelClass} htmlFor="schedule-name" label={t("name")} />
         <Input
-          aria-describedby="schedule-name-help"
+          aria-describedby={prefilled ? undefined : "schedule-name-help"}
           className={fieldClass}
           id="schedule-name"
           {...register("name")}
         />
-        <span className="text-[11px] leading-5 text-fg-muted" id="schedule-name-help">
-          {t("editor.nameHelp")}
-        </span>
+        {!prefilled ? (
+          <span className="text-[11px] leading-5 text-fg-muted" id="schedule-name-help">
+            {t("editor.nameHelp")}
+          </span>
+        ) : null}
         <ScheduleEditorErrorText text={errors.name?.message} />
       </div>
 
       <div className="flex flex-col gap-1.5">
         <FieldLabel className={labelClass} label={t("frequency")} />
         <input type="hidden" {...register("frequency")} />
-        <SegmentedControl
-          ariaLabel={t("frequency")}
-          fitContent
-          onChange={(value) => setCadenceValue("frequency", value)}
-          options={[
-            { label: t("frequencyDaily"), value: "daily" },
-            { label: t("frequencyWeekly"), value: "weekly" },
-            { label: t("frequencyMonthly"), value: "monthly" },
-            { label: t("editor.customCron"), value: "custom_cron" },
-          ]}
-          size="field"
-          value={frequency}
-        />
+        {prefilled ? (
+          <MenuSelect
+            ariaLabel={t("frequency")}
+            matchTriggerWidth
+            onChange={(value) =>
+              setCadenceValue("frequency", value as ScheduleEditorValues["frequency"])
+            }
+            options={frequencies}
+            size="input"
+            triggerClassName={triggerClass}
+            value={frequency}
+          />
+        ) : (
+          <SegmentedControl
+            ariaLabel={t("frequency")}
+            fitContent
+            onChange={(value) => setCadenceValue("frequency", value)}
+            options={frequencies}
+            size="field"
+            value={frequency}
+          />
+        )}
       </div>
 
       <div data-testid="schedule-cadence-fields">
@@ -152,7 +211,7 @@ export function ScheduleEditorFields({
           </div>
         ) : null}
 
-        <div className="grid grid-cols-2 items-start gap-3.5">
+        <div className={cn("grid items-start gap-3.5", !prefilled && "grid-cols-2")}>
           {frequency === "weekly" && timeOfDay ? (
             <div className="flex min-w-0 flex-1 basis-[200px] flex-col gap-1.5">
               <FieldLabel className={labelClass} label={t("weekday")} />
@@ -179,7 +238,7 @@ export function ScheduleEditorFields({
                 onChange={(value) =>
                   setCadenceValue("dayOfMonth", value as ScheduleEditorValues["dayOfMonth"])
                 }
-                options={monthDays.map((value) => ({ label: value, value }))}
+                options={monthDays.map((value, index) => ({ label: monthDay(index + 1), value }))}
                 triggerClassName={triggerClass}
                 value={watch("dayOfMonth")}
               />
@@ -222,6 +281,9 @@ export function ScheduleEditorFields({
             setValue("timezone", value, { shouldDirty: true, shouldValidate: true })
           }
           options={timezoneOptions}
+          selectedContent={
+            prefilled && !timezone && projectTimezone ? () => projectTimezone : undefined
+          }
           searchable
           searchPlaceholder={t("timezoneSearch")}
           triggerClassName={triggerClass}
@@ -229,42 +291,19 @@ export function ScheduleEditorFields({
         />
       </div>
 
-      <div className="flex flex-wrap gap-3.5">
-        <ScheduleEditorSelectField
-          ariaLabel={t("editor.startWindow")}
-          form={form}
-          label={t("editor.startWindow")}
-          labelClass={labelClass}
-          name="jitterMinutes"
-          options={[
-            { label: t("editor.jitterFifteen"), value: "15" },
-            { label: t("editor.jitterExact"), value: "0" },
-            { label: t("editor.jitterSixty"), value: "60" },
-          ]}
-          triggerClassName={triggerClass}
-          help={t("editor.startWindowHelp")}
-        />
-        <ScheduleEditorSelectField
-          ariaLabel={t("editor.depth")}
-          form={form}
-          help={overrideHelp}
-          label={t("editor.depth")}
-          labelClass={labelClass}
-          name="serpDepth"
-          options={depthOptions}
-          triggerClassName={triggerClass}
-        />
-        <ScheduleEditorSelectField
-          ariaLabel={t("provider")}
-          form={form}
-          help={overrideHelp}
-          label={t("provider")}
-          labelClass={labelClass}
-          name="providerPolicy"
-          options={providerOptions}
-          triggerClassName={triggerClass}
-        />
-      </div>
+      {prefilled ? (
+        <Disclosure
+          title={t("editor.advancedSettings")}
+          variant="inline"
+          titleClassName="text-ui-body font-medium"
+          summaryClassName="min-h-11 sm:min-h-10"
+          contentClassName="pt-3"
+        >
+          {advancedSettings}
+        </Disclosure>
+      ) : (
+        advancedSettings
+      )}
     </div>
   );
 }

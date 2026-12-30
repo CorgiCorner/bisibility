@@ -27,6 +27,8 @@ describe("rank schedule heartbeat aggregate", () => {
     await expect(collect()).resolves.toEqual({
       activeSchedules: 0,
       activeScheduledKeywords: 0,
+      planBlockedSchedules: 0,
+      planBlockedKeywords: 0,
       plannedOverdue: 0,
       oldestPlannedFor: null,
       tracked: 0,
@@ -57,6 +59,8 @@ describe("rank schedule heartbeat aggregate", () => {
     await expect(collect()).resolves.toEqual({
       activeSchedules: 4,
       activeScheduledKeywords: 5,
+      planBlockedSchedules: 0,
+      planBlockedKeywords: 0,
       plannedOverdue: 4,
       oldestPlannedFor: "2026-09-01T06:00:00.000Z",
       tracked: 10,
@@ -106,6 +110,8 @@ describe("rank schedule heartbeat aggregate", () => {
     await expect(collect()).resolves.toEqual({
       activeSchedules: 1,
       activeScheduledKeywords: 1,
+      planBlockedSchedules: 0,
+      planBlockedKeywords: 0,
       plannedOverdue: 1,
       oldestPlannedFor: "2026-09-01T06:00:00.000Z",
       tracked: 1,
@@ -138,6 +144,8 @@ describe("rank schedule heartbeat aggregate", () => {
     await expect(collect()).resolves.toEqual({
       activeSchedules: 1,
       activeScheduledKeywords: 2,
+      planBlockedSchedules: 0,
+      planBlockedKeywords: 0,
       plannedOverdue: 3,
       oldestPlannedFor: "2026-09-01T06:00:00.000Z",
       tracked: 2,
@@ -161,6 +169,8 @@ describe("rank schedule heartbeat aggregate", () => {
     await expect(collect()).resolves.toEqual({
       activeSchedules: 0,
       activeScheduledKeywords: 0,
+      planBlockedSchedules: 0,
+      planBlockedKeywords: 0,
       plannedOverdue: 0,
       oldestPlannedFor: null,
       tracked: 0,
@@ -180,9 +190,39 @@ describe("rank schedule heartbeat aggregate", () => {
     await expect(collect()).resolves.toEqual({
       activeSchedules: 0,
       activeScheduledKeywords: 0,
+      planBlockedSchedules: 0,
+      planBlockedKeywords: 0,
       plannedOverdue: 0,
       oldestPlannedFor: null,
       tracked: 1,
+    });
+  });
+
+  it("counts schedules whose latest due run was refused for a missing plan", async () => {
+    await fixture.db.exec(`
+      INSERT INTO check_schedules (id, "projectId") VALUES
+        ('expired', 'project'), ('recovered', 'project'), ('other-reason', 'project'),
+        ('never-run', 'project');
+      INSERT INTO keywords (id, "projectId", "locationId", "checkScheduleId")
+        SELECT 'keyword-' || id, 'project', 'active', id FROM check_schedules;
+      INSERT INTO keywords (id, "projectId", "locationId", "checkScheduleId")
+        VALUES ('second', 'project', 'active', 'schedule');
+      INSERT INTO rank_check_runs
+        (id, "projectId", "checkScheduleId", status, "plannedFor", "blockedReason", "expiryBlockedReason") VALUES
+        ('waiting', 'project', 'schedule', 'blocked', '2026-09-09 06:00:00', 'operation_unavailable', NULL),
+        ('upcoming', 'project', 'schedule', 'planned', '2026-09-10 06:00:00', NULL, NULL),
+        ('expired', 'project', 'expired', 'completed', '2026-09-08 06:00:00', 'occurrence_expired', 'operation_unavailable'),
+        ('refused-before', 'project', 'recovered', 'completed', '2026-09-07 06:00:00', 'occurrence_expired', 'operation_unavailable'),
+        ('succeeded-after', 'project', 'recovered', 'completed', '2026-09-08 06:00:00', NULL, NULL),
+        ('budget', 'project', 'other-reason', 'blocked', '2026-09-09 06:00:00', 'budget_exhausted', NULL);
+    `);
+
+    await expect(collect()).resolves.toMatchObject({
+      activeSchedules: 5,
+      activeScheduledKeywords: 6,
+      planBlockedSchedules: 2,
+      planBlockedKeywords: 3,
+      plannedOverdue: 0,
     });
   });
 });

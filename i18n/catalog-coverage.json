@@ -1086,8 +1086,8 @@
     "components/onboarding/onboarding-locations.ts",
     "components/onboarding/onboarding-provider-values.ts",
     "components/onboarding/onboarding-wizard-state.ts",
+    "components/onboarding/OnboardingAccountMenu.tsx",
     "components/onboarding/OnboardingDefaultsReview.tsx",
-    "components/onboarding/OnboardingLogoutButton.tsx",
     "components/onboarding/OnboardingNav.tsx",
     "components/onboarding/OnboardingPageHeading.tsx",
     "components/onboarding/OnboardingProjectOptions.tsx",
@@ -1491,12 +1491,14 @@
     "components/settings/experimental/ExperimentalModulesSection.tsx",
     "components/settings/experimental/ExperimentalSettingsLoading.tsx",
     "components/settings/general/DomainChangeConfirmation.tsx",
+    "components/settings/general/domain-connect-return.ts",
     "components/settings/general/DomainVerificationCard.tsx",
     "components/settings/general/general-settings-layout.ts",
     "components/settings/general/GeneralSettingsContent.tsx",
     "components/settings/general/GeneralSettingsLoading.tsx",
     "components/settings/general/GeneralSettingsSection.tsx",
     "components/settings/general/ProjectDetailsCard.tsx",
+    "components/settings/general/use-domain-connect-return.ts",
     "components/settings/migration/MigrateToCloudCheck.rows.ts",
     "components/settings/migration/MigrateToCloudCheck.tsx",
     "components/settings/migration/MigrateToCloudExportPackage.tsx",
@@ -56639,6 +56641,11 @@
         "tags": []
       },
       {
+        "arguments": [],
+        "key": "projectRuns.schedules.editor.advancedSettings",
+        "tags": []
+      },
+      {
         "arguments": [
           [
             "label",
@@ -66026,6 +66033,11 @@
         "tags": []
       },
       {
+        "arguments": [],
+        "key": "projectSettingsGeneral.domainVerification.domainConnectCancelled",
+        "tags": []
+      },
+      {
         "arguments": [
           [
             "provider",
@@ -66043,6 +66055,11 @@
           ]
         ],
         "key": "projectSettingsGeneral.domainVerification.domainConnectHint",
+        "tags": []
+      },
+      {
+        "arguments": [],
+        "key": "projectSettingsGeneral.domainVerification.domainConnectPending",
         "tags": []
       },
       {

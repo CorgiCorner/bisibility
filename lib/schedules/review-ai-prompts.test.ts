@@ -23,6 +23,7 @@ const prompts = Array.from({ length: 50 }, (_, index) => ({
   pausedAt: null as Date | null,
   publicId: `aip_${String(index + 1).padStart(23, "0")}`,
   revisions: [{ text: "Which rank tracker is best?" }],
+  topic: null as { archivedAt: Date | null; pausedAt: Date | null } | null,
 }));
 const promptIds = prompts.map((prompt) => prompt.id);
 const mocks = vi.hoisted(() => ({ prompts: vi.fn(), schedule: vi.fn() }));
@@ -303,6 +304,46 @@ describe("AI schedule prompt membership pricing", () => {
         requires_review: true,
         review_reasons: ["cost_increase"],
       });
+    },
+  );
+
+  it.each(["archivedAt", "pausedAt"] as const)(
+    "excludes prompts whose topic has %s from stored, proposed and new quotes",
+    async (inactiveField) => {
+      const topic = { archivedAt: null, pausedAt: null };
+      const inTopics = [
+        { ...prompts[0], topic },
+        { ...prompts[1], topic: { ...topic, [inactiveField]: now } },
+        prompts[2],
+      ];
+      mocks.prompts.mockResolvedValue(inTopics);
+      const ids = promptIds.slice(0, 3);
+      storedSchedule(ids.slice(0, 2));
+      const updated = await loadScheduleSpend(projectId, update(ids), now);
+      expect(updated.spend.before.members).toBe(1);
+      expect(updated.spend.after.members).toBe(2);
+      expect(assessScheduleSpend(updated.spend)).toMatchObject({
+        cost_before_cents: 3.6,
+        cost_after_cents: 7.2,
+      });
+      const created = await loadScheduleSpend(
+        projectId,
+        {
+          body: {
+            input: {
+              configuration: trackingConfiguration(ids),
+              cron: "0 9 * * *",
+              enabled: true,
+              name: "Daily",
+              timezone: "UTC",
+            },
+            kind: "ai",
+          },
+          op: "create",
+        },
+        now,
+      );
+      expect(created.spend.after.members).toBe(2);
     },
   );
 

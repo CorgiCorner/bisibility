@@ -1,6 +1,7 @@
 "use client";
 
 import { DomainVerificationCard } from "@/components/settings/general/DomainVerificationCard";
+import { readDomainConnectReturn } from "@/components/settings/general/domain-connect-return";
 import { Button } from "@/components/ui/Button";
 import type { verificationResource } from "@/lib/domain-verification/service";
 import { appPath } from "@/lib/routing/app-path";
@@ -10,7 +11,7 @@ import {
   type SiteAuditAllowance,
 } from "@/lib/site-audit/allowance";
 import { useFormatter, useTranslations } from "next-intl";
-import { useId, useState, useTransition } from "react";
+import { useEffect, useId, useState, useTransition } from "react";
 
 export type SiteAuditVerification = {
   projectId: string;
@@ -36,6 +37,10 @@ export function SiteAuditAllowancePanel({
   const [showVerification, setShowVerification] = useState(
     () => allowance.verification === "unverified" && allowance.maxPages === 0,
   );
+  // The verification card reads the return marker, so it has to be open after a return.
+  useEffect(() => {
+    if (readDomainConnectReturn(window.location.href)) setShowVerification(true);
+  }, []);
   const concurrent = atSiteAuditConcurrencyLimit(allowance);
   const selectedPlan =
     !concurrent && requested > allowance.maxPages

@@ -135,6 +135,7 @@
         "schedule": "Grafikas"
       },
       "editor": {
+        "advancedSettings": "Išplėstiniai nustatymai",
         "always": "Visada {label}",
         "cancel": "Atsisakyti",
         "cronExpression": "Cron išraiška",

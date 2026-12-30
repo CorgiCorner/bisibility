@@ -135,6 +135,7 @@
         "schedule": "Schema"
       },
       "editor": {
+        "advancedSettings": "Avancerade inställningar",
         "always": "Alltid {label}",
         "cancel": "Avbryt",
         "cronExpression": "Cron-uttryck",

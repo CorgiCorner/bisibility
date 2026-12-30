@@ -135,6 +135,7 @@
         "schedule": "Schedule"
       },
       "editor": {
+        "advancedSettings": "Advanced settings",
         "always": "Always {label}",
         "cancel": "Cancel",
         "cronExpression": "Cron expression",

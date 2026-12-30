@@ -10,14 +10,6 @@
     },
     {
       "anchor": "function:OnboardingLayout",
-      "fingerprint": "3a484a6cdc0162ca18c9ce4c3e686060bf55d6b27831539310259d964054c4d3",
-      "kind": "jsx-expression",
-      "path": "app/(regional)/onboarding/layout.tsx",
-      "reason": "Current consumer function:OnboardingLayout in app/(regional)/onboarding/layout.tsx resolves the symbolic selector \"onboarding.layout.notYou\" through its scoped typed presentation function. The selector is retained data, not standalone English display copy.",
-      "text": "onboarding.layout.notYou"
-    },
-    {
-      "anchor": "function:OnboardingLayout",
       "fingerprint": "8325434f3548c77cd22ad2e192ac705110636ec8c87adc7fd574ca039477d5f6",
       "kind": "jsx-expression",
       "path": "app/(regional)/onboarding/layout.tsx",
@@ -2306,7 +2298,9 @@
       "components/settings/conversions/conversions-settings-layout.ts",
       "components/settings/developers/developer-settings-layout.ts",
       "components/settings/developers/useDeveloperActionError.ts",
+      "components/settings/general/domain-connect-return.ts",
       "components/settings/general/general-settings-layout.ts",
+      "components/settings/general/use-domain-connect-return.ts",
       "components/settings/migration/MigrateToCloudCheck.rows.ts",
       "components/settings/migration/useChunkedTransfer.ts",
       "components/settings/migration/useMigrationHoldState.ts",
@@ -9183,12 +9177,12 @@
     },
     {
       "kind": "render",
-      "path": "components/onboarding/OnboardingDefaultsReview.tsx",
+      "path": "components/onboarding/OnboardingAccountMenu.tsx",
       "status": "migrated"
     },
     {
       "kind": "render",
-      "path": "components/onboarding/OnboardingLogoutButton.tsx",
+      "path": "components/onboarding/OnboardingDefaultsReview.tsx",
       "status": "migrated"
     },
     {
@@ -11672,6 +11666,11 @@
       "status": "migrated"
     },
     {
+      "kind": "ui-data",
+      "path": "components/settings/general/domain-connect-return.ts",
+      "status": "migrated"
+    },
+    {
       "kind": "render",
       "path": "components/settings/general/DomainVerificationCard.tsx",
       "status": "migrated"
@@ -11709,6 +11708,11 @@
     {
       "kind": "render",
       "path": "components/settings/general/ProjectDetailsCard.tsx",
+      "status": "migrated"
+    },
+    {
+      "kind": "ui-data",
+      "path": "components/settings/general/use-domain-connect-return.ts",
       "status": "migrated"
     },
     {

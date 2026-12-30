@@ -135,6 +135,7 @@
         "schedule": "Розклад"
       },
       "editor": {
+        "advancedSettings": "Розширені налаштування",
         "always": "Завжди {label}",
         "cancel": "Скасувати",
         "cronExpression": "Вираз cron",
